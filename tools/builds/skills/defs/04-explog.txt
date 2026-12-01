@@ -1,0 +1,294 @@
+@expgraph EXPLOG
+S Know the graphs of aˣ and eˣ: always positive, through (0, 1), x-axis as asymptote, so aˣ = negative number has no solution.
+K R-exp-graphs
+C 1.06a
+W B1: state eˣ > 0 for all x as the reason for rejecting a negative value
+Q Why has e^(x/2) = −1 no solution? [1]
+L e^(x/2) > 0 for every real x || B1 || graph never below the axis
+A eˣ is always positive
+V solve(exp(x/2)+1,x)==[]
+
+@logdef EXPLOG
+S Use the definition: log_a x = y means aʸ = x (x > 0); ln is log base e, the inverse of eˣ; log_a 1 = 0 and log_a a = 1.
+K R-log-definition
+P expgraph
+C 1.06c 1.06e
+W B1: convert between log form and index form
+Q Solve log₂ x = 0 and evaluate log₃ 81. [2]
+L log₂ x = 0 ⇒ x = 2⁰ = 1 || B1 || definition
+L 3⁴ = 81 so log₃ 81 = 4 || B1 || definition
+A x = 1; 4
+V log(81,3)==4
+
+@lngraph EXPLOG
+S Sketch y = ln x: defined for x > 0 only, through (1, 0), increasing, with the y-axis as an asymptote.
+K R-exp-graphs
+P logdef
+C 1.06d
+W B1: curve in quadrants 1 and 4, through (1, 0), approaching the y-axis
+Q Where does y = ln x cross the x-axis? [1]
+L ln x = 0 at x = 1 || B1 || ln 1 = 0
+A (1, 0)
+V log(1)==0
+
+@loglaws EXPLOG
+S Use the three laws: log a + log b = log ab, log a − log b = log(a/b), k log a = log aᵏ.
+K R-log-laws
+P logdef
+C 1.06f
+W B1: each law applied correctly, especially k log a = log aᵏ
+Q Write 2 log₂ x − log₂ 5 as one logarithm. [1]
+L log₂ x² − log₂ 5 = log₂(x²/5) || B1 || power then quotient law
+A log₂(x²/5)
+V simplify(expand_log(log(X**2/5),force=True)-(2*log(X)-log(5)))==0
+
+@logcomb EXPLOG
+S Combine several log terms (and constants written as logs, 3 = log₂ 8) into a single logarithm.
+K R-log-laws
+P loglaws
+C 1.06f
+W M1: product/sum law used
+W M1: quotient law used
+Q Write log₃(x + 6) − log₃ x + log₃ 2 as one log. [2]
+L log₃(2(x + 6)) − log₃ x || M1 || sum law
+L log₃(2(x + 6)/x) || M1 || quotient law
+A log₃(2(x + 6)/x)
+V simplify(expand_log(log(2*(X+6)/X),force=True)-(log(X+6)-log(X)+log(2)))==0
+
+@logremove EXPLOG
+S Remove logs from log_a(expression) = c by writing expression = aᶜ, then solve.
+K R-log-definition
+P logdef logcomb
+C 1.06c
+W M1: expression = a^c
+W A1: solve the resulting equation
+Q Solve log₃(2(x + 6)/x) = 2. [2]
+L 2(x + 6)/x = 9 || M1 || index form
+L 2x + 12 = 9x, x = 12/7 || A1 || solve
+A x = 12/7
+V solve(2*(x+6)-9*x,x)==[Rational(12,7)]
+
+@expsolve EXPLOG
+S Solve aˣ = b or e^(kx) = b by taking logs: x = ln b / ln a or x = (ln b)/k, giving exact or decimal answers.
+K T-exp-equations R-log-definition
+P logdef
+C 1.06g
+W M1: take logs (ln) of both sides correctly
+W A1: x exact or to the accuracy asked
+Q Solve e^(2x) = 7. [2]
+L 2x = ln 7 || M1 || take ln
+L x = (ln 7)/2 ≈ 0.973 || A1 || exact and decimal
+A x = ½ ln 7
+V simplify(solve(exp(2*x)-7,x)[0]-log(7)/2)==0
+
+@samebase EXPLOG
+S Solve an exponential equation by writing both sides as powers of the same base and equating indices.
+K T-exp-equations R-indices
+P idx
+C 1.06g
+W M1: same base on both sides, equate the indices
+W A1: solution
+Q Solve 3^(2z − 1) = 27. [2]
+L 3^(2z − 1) = 3³, so 2z − 1 = 3 || M1 || equate indices
+L z = 2 || A1 || solve
+A z = 2
+V solve(2*z-1-3,z)==[2] if (z:=Symbol('z')) else True
+
+@logboth EXPLOG
+S Solve an equation with x in two different powers (aˣ = b·cˣ): take logs, use the laws, collect x terms and factorise to an exact answer.
+K T-exp-equations R-log-laws
+P loglaws expsolve
+C 1.06f 1.06g
+W M1: take logs of both sides
+W A1: each side expanded with the power law
+W A1: x collected and factorised
+W A1: exact x
+Q Solve 5ˣ = 2 × 3ˣ exactly. [3]
+L x ln 5 = ln 2 + x ln 3 || M1 || logs both sides
+L x(ln 5 − ln 3) = ln 2 || A1 || collect x
+L x = ln 2 / ln(5/3) || A1 || exact
+A x = ln 2 / ln(5/3)
+V abs(5**(log(2)/log(Rational(5,3))) - 2*3**(log(2)/log(Rational(5,3)))).evalf()<1e-9
+
+@logdom EXPLOG
+S Reject a solution that makes the argument of a logarithm zero or negative, stating the reason.
+K R-log-definition V-detailed-reasoning
+P logdef
+C 1.06c
+W A1/B1: 'x = −2√2 rejected because log₂ x needs x > 0'
+Q x² = 8 came from log₂ x = ... Which root is valid? [1]
+L x = 2√2 only; x = −2√2 rejected since log₂ x is undefined for x ≤ 0 || B1 || domain
+A x = 2√2
+V solve(x**2-8,x)==[-2*sqrt(2),2*sqrt(2)]
+
+@dexpk EXPLOG
+S Differentiate e^(kx) to ke^(kx), and interpret: the rate of change is proportional to the amount (dm/dt = 2m for m = Ae^(2t)).
+K R-exp-derivative
+P expgraph
+C 1.06b
+W M1/B1: derivative ke^(kx)
+W A1/E1: gradient value, or 'rate of change is k × the quantity' in context
+Q m = 150e^(2t). What does the model say about dm/dt? [2]
+L dm/dt = 300e^(2t) || M1 || ke^(kt)
+L = 2m: rate of growth is proportional to the membership || E1 || interpret
+A dm/dt = 2m
+V simplify(diff(150*exp(2*t),t)-2*150*exp(2*t))==0
+
+@emeval EXPLOG
+S Evaluate an exponential model at a given time.
+K T-exp-modelling
+C 1.06i
+W B1: value to sensible accuracy
+Q P = 100eᵗ. Find P at t = 4. [1]
+L 100e⁴ = 5460 || B1 || substitute
+A 5460
+V abs(100*exp(4)-5459.8).evalf()<0.1
+
+@emwhen EXPLOG
+S Find when an exponential model reaches a value: substitute, isolate the exponential, take logs, solve, and answer in context (round to the right whole week/year).
+K T-exp-equations T-exp-modelling V-context
+P expsolve emeval
+C 1.06g 1.06i
+W M1: equation with the exponential isolated
+W M1: take logs and solve
+W A1: answer with units / in context
+Q T = 25 + 75e^(−t/5). When is T = 45? [3]
+L 75e^(−t/5) = 20 || M1 || isolate
+L −t/5 = ln(4/15) || M1 || logs
+L t = 6.6 min || A1 || units
+A 6.6 minutes
+V abs(-5*log(Rational(20,75))-6.61).evalf()<0.01
+
+@emparam EXPLOG
+S Find a model's parameters from given conditions (initial value at t = 0, a rate, or a second data point).
+K T-exp-modelling R-exp-derivative
+P emeval dexpk
+C 1.06i
+W B1: initial value from t = 0
+W M1: second condition substituted
+W A1: parameter
+Q T = 25 + ae^(−kt), T(0) = 100 and dT/dt = −15 at t = 0. Find a and k. [3]
+L a = 75 || B1 || t = 0
+L dT/dt = −75k e^(−kt) = −15 at t = 0 || M1 || rate condition
+L k = 1/5 || A1 || solve
+A a = 75, k = 0.2
+V solve(-75*k+15,k)==[Rational(1,5)]
+
+@eminterp EXPLOG
+S Interpret the constants in an exponential model (initial amount, long-term value it approaches) in context.
+K T-exp-modelling V-context
+P emeval
+C 1.06i
+W B1: meaning of the constant in context
+Q In T = 25 + 75e^(−t/5), what is 25? [1]
+L as t → ∞, e^(−t/5) → 0, so T → 25: the room temperature || B1 || long-term value
+A long-term (room) temperature
+V limit(25+75*exp(-t/5),t,oo)==25
+
+@emcrit EXPLOG
+S Suggest a refinement to an exponential model (e.g. a limiting value so growth levels off) or how a parameter changes for a new situation.
+K M-model-critique V-context
+P eminterp
+C 1.06i
+W B1: specific suggestion linked to the context
+Q How can m = 150e^(2t) be changed to level off at 60 000? [1]
+L use m = 60000 − Ae^(−kt) (approaches 60 000) || B1 || limiting value
+A a model with limit 60 000
+V limit(60000-59850*exp(-2*t),t,oo)==60000
+
+@pctgrowth EXPLOG
+S Model percentage growth with a multiplier (350 × 1.03ⁿ), combine stages, and use logs to find when it first exceeds a value (whole number of years).
+K T-exp-modelling T-exp-equations
+P expsolve
+C 1.06i 1.06g
+W M1: multiplier model for each stage
+W M1: inequality, take logs
+W A1: n value
+W A1: whole-number answer in context
+Q £200 grows by 4% a year. First whole year it exceeds £300? [3]
+L 200 × 1.04ⁿ > 300 || M1 || model
+L n > ln 1.5/ln 1.04 = 10.34 || M1 || logs
+L 11 years || A1 || first whole year
+A 11 years
+V 200*Float('1.04')**11>300 and 200*Float('1.04')**10<300
+
+@logkax EXPLOG
+S Linearise y = kaˣ: log y = log k + x log a, so plotting log y against x gives gradient log a and intercept log k.
+K R-log-linear R-log-laws
+P loglaws
+C 1.06h
+W M1: take logs with the laws correctly
+W A1: log y = log k + x log a with m and c identified
+Q Linearise P = 3 × 2ᵗ. [2]
+L log P = log 3 + t log 2 || M1 || logs
+L gradient log 2, intercept log 3 || A1 || identify
+A log P = log 3 + t log 2
+V simplify(expand_log(log(3*2**t),force=True)-(log(3)+t*log(2)))==0
+
+@logaxn EXPLOG
+S Linearise y = axⁿ: log y = log a + n log x, so plot log y against log x; gradient n, intercept log a.
+K R-log-linear R-log-laws
+P loglaws
+C 1.06h
+W B1: state the variables to plot (log y and log x)
+W A1: identify n as the gradient
+Q What straight-line graph comes from Q = aPⁿ? [2]
+L log Q = log a + n log P || B1 || logs
+L plot log Q against log P: gradient n || A1 || identify
+A log Q vs log P, gradient n
+V simplify(expand_log(log(5*X**3),force=True)-(log(5)+3*log(X)))==0
+
+@loggrad EXPLOG
+S Read the gradient and intercept of a log graph and convert back: k = 10^intercept, a = 10^gradient (or n = gradient).
+K T-log-graph R-log-definition
+P logkax logaxn
+C 1.06h
+W M1: intercept read and 10^c computed
+W A1: k
+W M1: gradient of the line and 10^m
+W A1: a
+Q log₁₀ P = 1.5 + 0.6t. Find k and a in P = kaᵗ. [4]
+L k = 10^1.5 || M1 || intercept
+L k ≈ 31.6 || A1 || value
+L a = 10^0.6 || M1 || gradient
+L a ≈ 3.98 || A1 || value
+A k ≈ 31.6, a ≈ 3.98
+V abs(10**Float('1.5')-31.62)<0.01 and abs(10**Float('0.6')-3.981)<0.001
+
+@logplot EXPLOG
+S Plot transformed points (x, log y) accurately and draw a line of best fit.
+K T-log-graph T-data-diagrams
+P logkax
+C 1.06h
+W B1: points plotted (within the tolerance)
+W B1: reasonable line of best fit
+Q Point to plot for t = 2, P = 250 on a log₁₀ P graph. [1]
+L (2, 2.40) || B1 || log₁₀ 250 = 2.398
+A (2, 2.40)
+V abs(log(250,10)-2.398).evalf()<0.001
+
+@logpredict EXPLOG
+S Predict from a log-linear model and explain why the prediction may be unreliable (extrapolation beyond the data).
+K R-log-linear M-model-critique V-context
+P loggrad
+C 1.06h
+W B1: prediction from the line or model
+W E1: reason it may be unreliable (outside the data range; model may not continue)
+Q log y = 2.5 − 0.2x. When is y < 20? [2]
+L log 20 = 1.301; 2.5 − 0.2x < 1.301, x > 6.0 so week 7 || B1 || predict
+L extrapolation: the trend may not continue || E1 || caution
+A week 7
+V solve(Float('2.5')-Float('0.2')*x-log(20,10),x)[0]>6
+
+@decay EXPLOG learn-last
+S Use exponential decay and half-life: N = N₀e^(−kt) with half-life ln 2 / k.
+K T-exp-modelling
+P expsolve
+C 1.06i
+W M1: N₀/2 = N₀e^(−kT) gives T = ln 2/k
+W A1: value
+Q k = 0.1 per year. Half-life? [2]
+L e^(−0.1T) = 1/2 || M1 || half of N₀
+L T = 10 ln 2 ≈ 6.93 years || A1 || solve
+A 6.93 years
+V abs(10*log(2)-6.931).evalf()<0.001
