@@ -13,3 +13,9 @@
 - Break the 113 knowledge items into ~250–300 numbered can-do statements, each with: prerequisites (skill numbers), what it combines with + templates, exact working with marks + worked example (from data/knowledge-working.json), every real question (data/knowledge-index.json), group (examined / learn-last).
 - Dependency order -> the study plan ("learn 1,2,3,4 then how they fit with 5,6,7,8").
 - Completeness proof: map all 1425 marking points in analysis/p*.json to the skill(s) that earn them; any unmapped point = a missing skill, add it; report 100% coverage. Add group-2 spec items as learn-last skills.
+
+## User decisions (01:55)
+- The student does not use the textbook: drop the textbook guide from the app's main structure (keep the data in the repo; no pointers to the book). Venn/tree and other missing-topic lessons stay (examined content).
+- Build the atomic skill list exactly as above.
+- NEW separate section "Every question: which skills, and how they earn the marks" (data/question-walkthroughs.json): for EVERY one of the 531 parts in all 19 papers: the numbered skills it needs in the order used; how to recognise from the wording/set-up that those skills apply; a mark-by-mark walkthrough (each mark-scheme line -> the skill that earns it -> exactly what to write); traps; links to the real question and mark-scheme cut-outs. Built from the same marking-point -> skill mapping used for the completeness check; verified against the real mark schemes by a checker agent.
+- Study plan: examined skills by dependency order and mark weight; "learn last" spec items at the end.
