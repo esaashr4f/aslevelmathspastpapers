@@ -10,3 +10,12 @@ The student's instruction: **assume the reader knows nothing about AS level math
 6. Say exactly what to write in the exam, and what NOT to write (refused wordings), with the evidence (paper, question).
 7. Every number in every example is checked by running Python. Every claim about marking cites a real mark scheme or examiners' report.
 8. Paraphrase OCR material; never copy the textbook.
+
+## Learner profile (docs/learner-profile.md) — overrides anything above where they differ
+- Concept content: premises first (each labelled definition / convention / established result), then one justified step at a time; derive results rather than state them; show how you'd think of each step.
+- Order: a concrete case with real numbers → the mechanism/logic → the general result → "so what do I do with this in the exam".
+- No analogies in place of logic. No "just memorise". No "does that make sense?" — end sections with a reasoning problem instead.
+- Mark with ⚠ anything that is a simplification or stops being true beyond AS, and separately state what the exam expects.
+- Include provenance/history and how mathematicians viewed the idea where it genuinely illuminates it (short, accurate, sourced).
+- Exam technique (marks, notation, s.f., show-that) is kept in its own clearly separate sections/pages, after the concept.
+- Checks are reasoning problems, not flashcard recall: the memorise sheet becomes a reference with the reason/derivation behind each result, and its "recall drill" becomes short reasoning problems.
