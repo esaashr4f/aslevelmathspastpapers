@@ -177,6 +177,7 @@ def build_parts():
             'session': session_label(slug), 'total': a.get('total_marks', 75),
             'qp': files['qp'], 'ms': files['ms'], 'er': er_file, 'combined': files['qp'] == files['ms'],
             'questions': list(qregions.keys()), 'qregions': qregions,
+            'sizes': {k: {pg: [round(v[0], 1), round(v[1], 1)] for pg, v in sizes[k].items()} for k in ('qp', 'ms')},
             'overview': (ex or {}).get('overview', []), 'afl': (ex or {}).get('assessment_for_learning', []),
             'mbox': (ex or {}).get('misconceptions_box', []),
         })
@@ -505,6 +506,9 @@ def main():
         'patterns': {k: patterns.get(k) for k in ('timing', 'trends', 'weight_vs_spec', 'outlook', 'outlook_note', 'links_within_part')},
         'boundaries': gb,
         'plan': plan,
+        'index': {'templates': [[t['id'], t['name'], t.get('section', '')] for t in tpls],
+                  'knowledge': [[k['id'], k['name'], k['kind']] for k in kitems],
+                  'working': sorted(working)},
         'docs': {
             'findings': open(P('docs', 'findings.md'), encoding='utf-8').read() if os.path.exists(P('docs', 'findings.md')) else '',
             'combinations': open(P('docs', 'combinations.md'), encoding='utf-8').read() if os.path.exists(P('docs', 'combinations.md')) else '',

@@ -3669,6 +3669,247 @@
    "questions": 8
   },
   {
+   "id": "R-trig-exact",
+   "name": "Exact trig values",
+   "premises": [
+    {
+     "statement": "For an angle θ measured anticlockwise from the positive x-axis, the point on the unit circle (radius 1, centre O) at angle θ has coordinates (cos θ, sin θ); tan θ = sin θ / cos θ where cos θ ≠ 0. For acute angles this agrees with SOH CAH TOA in a right-angled triangle.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Pythagoras: in a right-angled triangle, hypotenuse² = sum of squares of the other two sides.",
+     "kind": "established result"
+    },
+    {
+     "statement": "An equilateral triangle has all angles 60°; its altitude bisects the base and the apex angle. A right isosceles triangle has angles 45°, 45°, 90°.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Spec requirement: exact values of sin and cos for 0°, 30°, 45°, 60°, 90°, 180° and multiples, and of tan for 0°, 30°, 45°, 60°, 180° and multiples.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Take an equilateral triangle of side 2 and cut it down the middle: a right triangle with hypotenuse 2, base 1 and height √(4 − 1) = √3, angles 30°, 60°, 90°. Read off: sin 30° = 1/2, cos 30° = √3/2, tan 30° = 1/√3 = √3/3; sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3. Take a right isosceles triangle with legs 1: hypotenuse √2, so sin 45° = cos 45° = 1/√2 = √2/2, tan 45° = 1. Check on a calculator: sin 60° = 0.866025… and √3/2 = 0.866025… ✓.",
+   "derivation": [
+    "30° and 60°: from the half-equilateral triangle (premise 3) with sides 1, √3, 2 (√3 from Pythagoras). Opposite/hypotenuse etc. give the values above. How you'd think of it: you only need to remember the triangle, not the table.",
+    "45°: from the right isosceles triangle with sides 1, 1, √2.",
+    "0° and 90°: on the unit circle, angle 0° is the point (1, 0): cos 0° = 1, sin 0° = 0, tan 0° = 0. Angle 90° is (0, 1): cos 90° = 0, sin 90° = 1, tan 90° = 1/0 undefined.",
+    "Other angles by symmetry of the unit circle: sin(180° − θ) = sin θ, cos(180° − θ) = −cos θ (reflection in the y-axis); sin(180° + θ) = −sin θ, cos(180° + θ) = −cos θ (half-turn); sin(360° − θ) = −sin θ, cos(360° − θ) = cos θ (reflection in the x-axis). So sin 150° = 1/2, cos 120° = −1/2, tan 240° = tan 60° = √3, sin 330° = −1/2.",
+    "Pattern check: sin 0°, 30°, 45°, 60°, 90° = √0/2, √1/2, √2/2, √3/2, √4/2 — an easy cross-check, and cos runs the same list backwards (cos θ = sin(90° − θ)).",
+    "Use in exam work: in an equation like tan 3p = √3, recognise √3 = tan 60° to write exact angles; in an area ½ab sin C with C = 45°, write sin 45° = √2/2 to keep an exact answer."
+   ],
+   "statement": "sin 0° = 0, sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, sin 90° = 1; cos 0° = 1, cos 30° = √3/2, cos 45° = √2/2, cos 60° = 1/2, cos 90° = 0; tan 0° = 0, tan 30° = √3/3, tan 45° = 1, tan 60° = √3, tan 90° undefined. Values at other multiples (120°, 135°, 150°, 180°, 210°, …) follow by the unit-circle symmetries with the sign from the quadrant.",
+   "beyond_as": [
+    "⚠ In radians (A-level Year 2) the same angles are π/6, π/4, π/3, π/2. Exam calculators must be in degree mode for AS questions; a radian-mode calculator gives wrong values (the mark scheme for a cosine-rule chord question flags this; see R-cosine-rule).",
+    "⚠ Most angles have no 'nice' exact value; sin 1° is algebraic but involves cube roots of complex numbers. Only multiples of 3° have expressions in real square roots. AS only needs the listed angles.",
+    "⚠ 'tan 90° is undefined' is not the same as 'tan 90° = ∞'. tan θ grows without bound as θ → 90° from below and goes to −∞ from above."
+   ],
+   "history": "Tables of chords (equivalent to sines) go back to Hipparchus (2nd century BC) and Ptolemy's Almagest (c. 150 AD), whose table started from exactly these constructible angles (from the equilateral triangle, square and pentagon) and built others by half- and sum-angle formulae.",
+   "uses": [
+    "Exact angles in trig equations {trig-equation-basic} {trig-multiple-angle}: [P1 jun2018 3(i)], [P1 jun2018 3(ii)], [P1 nov2020 3(a)], [P1 jun2025 4(b)].",
+    "sin t = 1/2 from a disguised cubic or quadratic {polynomial-in-disguise} {trig-identity-quadratic}: [P1 specimen 6(b)], [P1 jun2019 3(b)], [P1 jun2022 4(b)].",
+    "Exact areas with ½ab sin C {triangle-trig-rules}: [P2 jun2018 1(ii)], [P1 jun2019 6(a)], [P1 nov2021 1(a)].",
+    "cos 60° = 1/2 in a right-angled triangle {triangle-trig-rules}: [P1 jun2019 6(b)].",
+    "cos 45° = √2/2 for a displacement along a line of gradient 1 {circle-tangent-geometry}: [P1 jun2024 8]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write the exact value of the trig ratio in the working, e.g. sin 45° in ½ × 20 × BC × sin 45° = 75√2 (M1) [P2 jun2018 1(ii)]; ½xy sin 60° = (x + y)√3 then sin 60° = √3/2 to reach 4x + 4y = xy [P1 jun2019 6(a)].",
+     "For trig equations under DR, the principal angle and the second angle in range must be written: 3p = 60°, 240° (B1) before p = 20°, 80° [P1 jun2018 3(ii)].",
+     "Both signs from a squared equation: sin t = 0.5 and −0.5 (B1) [P1 jun2018 3(i)].",
+     "Reject impossible values with a statement: 'sin t = −3 has no solution' (B1) [P1 jun2019 3(b)], [P1 jun2022 4(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "½ × 20 × BC × sin 45° = 75√2",
+      "mark": "M1",
+      "why": "area formula with the given area",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "BC = 15",
+      "mark": "A1",
+      "why": "using sin 45° = √2/2 exactly",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "½ × 3 × 4 × sin 30°",
+      "mark": "M1",
+      "why": "area with sin 30° = 1/2",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "= 3",
+      "mark": "A1",
+      "why": "exact area",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "½xy sin 60° = (x + y)√3 ⇒ (√3/4)xy = (x + y)√3 ⇒ xy = 4x + 4y",
+      "mark": "M1",
+      "why": "M1 area equation, A1 sufficient working to the given result",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "sin t = 0.5 and −0.5",
+      "mark": "B1",
+      "why": "both square roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(i)"
+      }
+     },
+     {
+      "line": "t = 30°, 150°, 210°, 330°",
+      "mark": "B1",
+      "why": "B1 for 30, 150; B1 for 210, 330",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(i)"
+      }
+     },
+     {
+      "line": "3p = 60°, 240°",
+      "mark": "B1",
+      "why": "tan⁻¹√3 = 60° and the next solution in the stretched range",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(ii)"
+      }
+     },
+     {
+      "line": "p = 20°, 80°",
+      "mark": "B1",
+      "why": "B1 20 seen, B1 both with no others",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(ii)"
+      }
+     },
+     {
+      "line": "tan 3x = 1 ⇒ 3x = 45° or 225° ⇒ x = 15° or 75°",
+      "mark": "A1",
+      "why": "after B1 tan 3x = 1 and M1 tan⁻¹1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "sin x = −3 has no solution; sin x = 0.5 ⇒ x = 30°, 150°",
+      "mark": "B1",
+      "why": "B1 for the explicit rejection; A1 for 30, 150 no extras",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "cos²θ = 1/4 ⇒ θ = 60°, 120°; sin θ = 0 ⇒ θ = 0°, 180°",
+      "mark": "A1",
+      "why": "A1 60, A1 120, B1 for 0 and 180",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "3(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "15.0 from correct working [P2 jun2018 1(ii)].",
+     "Verification by substituting 4x + 4y for xy [P1 jun2019 6(a)].",
+     "−0.5 implied by all four answers [P1 jun2018 3(i)].",
+     "360° included among the sin θ = 0 solutions; extra 240°/300° not penalised on the A1s [P1 nov2020 3(a)].",
+     "Ignoring solutions outside the range [P1 jun2019 3(b)]."
+    ],
+    "refused": [
+     "Just crossing out sin x = −3, or an incorrect reason for rejecting it [P1 jun2022 4(b)], [P1 jun2019 3(b)].",
+     "Bare answers under DR: SC B0 B1 B0 [P1 jun2018 3(ii)].",
+     "Notation such as sin θ² for sin²θ [P1 nov2020 3(a)]."
+    ],
+    "dr": "Several exact-angle equations are DR: [P1 jun2018 3(ii)] (3p = 60°, 240° must be seen), [P1 nov2020 3(a)], [P1 jun2022 4(b)], [P1 jun2019 3(b)], [P1 specimen 6(b)] — the trig value and how each angle is obtained must be written."
+   },
+   "worked_example": {
+    "question": "Triangle PQR has PQ = 6 cm, PR = 8 cm and angle QPR = 60°. Find, in exact form, (a) the area of the triangle, (b) the length QR. [5 marks]",
+    "lines": [
+     {
+      "text": "Area = ½ × 6 × 8 × sin 60°",
+      "mark": "M1",
+      "why": "½ab sin C with the included angle."
+     },
+     {
+      "text": "= 24 × √3/2 = 12√3 cm²",
+      "mark": "A1",
+      "why": "sin 60° = √3/2 exactly (Python: 20.78…)."
+     },
+     {
+      "text": "QR² = 6² + 8² − 2 × 6 × 8 × cos 60°",
+      "mark": "M1",
+      "why": "Cosine rule for the side opposite the 60° angle."
+     },
+     {
+      "text": "= 36 + 64 − 96 × 1/2 = 52",
+      "mark": "A1",
+      "why": "cos 60° = 1/2."
+     },
+     {
+      "text": "QR = √52 = 2√13 cm",
+      "mark": "A1",
+      "why": "Simplified surd (√52 = √(4 × 13))."
+     }
+    ],
+    "answer": "Area 12√3 cm²; QR = 2√13 cm"
+   },
+   "traps": [
+    "Only the positive square root: sin²t = 0.25 also needs sin t = −0.5 [P1 jun2018 3(i)].",
+    "Dividing by sin θ in 4sin²θ = tan²θ and losing sin θ = 0 (θ = 0°, 180°) [P1 nov2020 3(a)].",
+    "Not extending the range for multiple angles: for 0 ≤ p < 90°, 3p runs over 0 ≤ 3p < 270° [P1 jun2018 3(ii)].",
+    "Leaving sin x = −3 without a stated reason [P1 jun2022 4(b)], [P1 jun2019 3(b)].",
+    "Mixing up sin 30° and cos 30° — rebuild the half-equilateral triangle rather than guessing."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Using the unit circle, find the exact values of sin 225°, cos 225° and tan 225°, explaining the signs.",
+     "answer": "225° = 180° + 45°, in the third quadrant where x < 0 and y < 0: sin 225° = −√2/2, cos 225° = −√2/2, tan 225° = (−)/(−) = 1."
+    },
+    {
+     "question": "Show that sin²60° + cos²60° = 1 using the exact values, and explain why this had to happen.",
+     "answer": "3/4 + 1/4 = 1. It must, because (cos θ, sin θ) is on the unit circle x² + y² = 1."
+    },
+    {
+     "question": "Why is tan 30° = 1/√3 the reciprocal of tan 60°?",
+     "answer": "In the 30-60-90 triangle the side opposite 30° is the side adjacent to 60° and vice versa, so tan 30° = 1/√3 and tan 60° = √3/1. In general tan(90° − θ) = 1/tan θ."
+    }
+   ],
+   "questions": 12
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -4356,6 +4597,252 @@
     }
    ],
    "questions": 13
+  },
+  {
+   "id": "T-line-circle",
+   "name": "Line and circle problems",
+   "premises": [
+    {
+     "statement": "A point lies on both a line and a circle exactly when its coordinates satisfy both equations; so intersections are the solutions of the two equations solved simultaneously.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Substituting a line into a circle equation gives a quadratic in one variable. Its discriminant Δ decides: Δ > 0 two intersection points (a chord), Δ = 0 one point (the line is a tangent), Δ < 0 no intersection.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Tangent ⟂ radius at the point of contact; the perpendicular from the centre to a chord bisects it.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Two circles of radii r₁, r₂ touch (externally) when the distance between their centres is r₁ + r₂.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Circle (x − 2)² + (y − 6)² = 25 and line y = x/2. Substitute: (x − 2)² + (x/2 − 6)² = 25 → x² − 4x + 4 + x²/4 − 6x + 36 = 25 → (5/4)x² − 10x + 15 = 0 → x² − 8x + 12 = 0 → (x − 2)(x − 6) = 0. Two points (2, 1) and (6, 3): a chord of length √(16 + 4) = 2√5. Its midpoint (4, 2) is at distance √(4 + 16) = 2√5 from the centre, and 5² = (2√5)² + (√5)², half-chord √5 ✓. Shifting the line to y = x/2 + c, it becomes a tangent when the discriminant is zero: c = 5 ± 5√5/2 (Python).",
+   "derivation": [
+    "Choose what to eliminate: with y = mx + c, substitute for y (avoids fractions). With x + 3y = 7, substitute x = 7 − 3y.",
+    "Expand carefully: (mx)² = m²x², not mx² — a common slip [P1 jun2022 7(a)].",
+    "Collect into ax² + bx + c = 0. Now the question decides the next step: intersection points → solve; 'does it meet?' / 'tangent' / 'set of m' → discriminant.",
+    "Tangent via geometry instead: radius to the contact point is ⟂ the tangent, so the contact point is where the line through the centre with the perpendicular gradient meets the tangent; the radius is the distance from the centre to that point [P2 nov2021 7(b)].",
+    "Two circles touching: centres and radii first (complete the square), then the distance between centres is the sum of radii; with a given direction (gradient 1), the centre moves by (k, k) with √2 k = distance [P1 jun2024 8].",
+    "Angle between two tangents from a point P: centre O, radius r, distance d = OP; each tangent makes a right angle with its radius, so sin(half-angle) = r/d. And to find a circle from two tangents, draw the normals at the contact points: they meet at the centre [P1 jun2018 8]."
+   ],
+   "statement": "To find where line L meets circle C, substitute L into C to obtain a quadratic. Its real roots give the intersection points; its discriminant decides chord (Δ > 0), tangent (Δ = 0) or miss (Δ < 0). Equivalently, L is a tangent ⇔ the perpendicular distance from the centre to L equals r, and the contact point is the foot of the perpendicular from the centre.",
+   "beyond_as": [
+    "⚠ The perpendicular distance formula |ax₀ + by₀ + c|/√(a² + b²) from (x₀, y₀) to ax + by + c = 0 is not on the AS spec; at AS you find the foot of the perpendicular by solving simultaneously. It is a fast check, though.",
+    "⚠ Two circles can also touch internally (distance between centres = |r₁ − r₂|). AS questions specify the configuration."
+   ],
+   "history": null,
+   "uses": [
+    "Set of gradients for which a line through the origin meets a circle, and the tangent case {line-meets-curve-discriminant}: [P1 jun2022 7(a)], [P1 jun2022 7(b)].",
+    "Tangent from a radius gradient {circle-tangent-geometry}: [P1 specimen 2(b)].",
+    "Circle from two tangents via normals {circle-tangent-geometry}: [P1 jun2018 8].",
+    "Tangent point of a given line and an area {circle-tangent-geometry}: [P2 nov2021 7(b)].",
+    "Unknown in a circle equation from the radius {circle-centre-radius}: [P1 jun2019 2].",
+    "Touching circles with centres on a line {circle-tangent-geometry}: [P1 jun2024 8]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Substitute the line into the circle (M1), form the discriminant in the parameter only (M1), rearrange to a quadratic inequality (M1), critical values (A1), final set with the right inequality signs (A1) [P1 jun2022 7(a)].",
+     "Interpretation of the boundary case: substitute m = 2, repeated root x = 1, 'the line is a tangent' [P1 jun2022 7(b)].",
+     "For a tangent point: line AB, substitute into the circle, simplify to a three-term quadratic, solve (BC allowed in that 'Determine') [P2 nov2021 7(b)].",
+     "For touching circles: centre (B1) and radius (B1) of the given circle, centre of the other as (3 + k, k) (M1), distance 10 = 2r between centres (M1) [P1 jun2024 8]."
+    ],
+    "mark_lines": [
+     {
+      "line": "x² + (mx)² − 6x − 2mx + 5 = 0 ⇒ (1 + m²)x² − (6 + 2m)x + 5 = 0",
+      "mark": "M1",
+      "why": "substitute y = mx into the circle",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "(6 + 2m)² − 20(1 + m²) ≥ 0",
+      "mark": "M1",
+      "why": "discriminant in m only",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "−16m² + 24m + 16 ≥ 0",
+      "mark": "M1",
+      "why": "rearranged to a quadratic inequality",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "critical values 2 and −1/2; −1/2 ≤ m ≤ 2",
+      "mark": "A1",
+      "why": "A1 critical values, A1 non-strict set (cao)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "m = 2: 5x² − 10x + 5 = 0, i.e. (x − 1)² = 0, repeated root",
+      "mark": "A1",
+      "why": "after M1 for substituting m = 2",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "so y = 2x is a tangent to the circle",
+      "mark": "A1",
+      "why": "geometric interpretation",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "Line AB: y = (4/5)x − 11",
+      "mark": "B1",
+      "why": "line from the two points",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "Substitute into the circle → three-term quadratic → x = 5, D(5, −7)",
+      "mark": "M1",
+      "why": "M1* substitute, M1dep* simplify, A1 x = 5 (BC)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "Area OBD = ½ × 11 × 5 = 27.5",
+      "mark": "M1",
+      "why": "base OB on the y-axis, height = x of D; A1 27.5",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "Centre of D = (3 + k, k), distance between centres 10 ⇒ k = 10 cos 45° = 5√2",
+      "mark": "M1",
+      "why": "touching equal circles: centres 2r apart",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "8"
+      }
+     },
+     {
+      "line": "(3 + 5√2, 5√2)",
+      "mark": "A1",
+      "why": "centre in the first quadrant",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "8"
+      }
+     },
+     {
+      "line": "Tangent at B: gradient −3/4 from radius gradient 4/3",
+      "mark": "M1",
+      "why": "negative reciprocal of radius gradient",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "ft their quadratic for the discriminant [P1 jun2022 7(a)].",
+     "A diagram of the circle centre (3, 1) with the line touching it, or 'only one intersection point' [P1 jun2022 7(b)].",
+     "Using radius CD with gradient −5/4 from C instead of substituting [P2 nov2021 7(b)].",
+     "Centre on the y-axis by symmetry [P1 jun2018 8]; comparing coefficients for the radius condition [P1 jun2019 2]."
+    ],
+    "refused": [
+     "Strict inequality −1/2 < m < 2 — the tangent cases give real (repeated) solutions [P1 jun2022 7(a)].",
+     "Discriminant containing both x and m [P1 jun2022 7(a)] (examiners' report).",
+     "'The line meets the circle' without saying tangent / one point [P1 jun2022 7(b)].",
+     "Using the y-coordinate of D as the height of triangle OBD [P2 nov2021 7(b)]."
+    ],
+    "dr": "[P1 jun2022 7(a)] and [P1 jun2018 8] are DR: the substitution, the discriminant (or the normal lines) and the solving must all be written out."
+   },
+   "worked_example": {
+    "question": "The circle C has equation (x − 2)² + (y − 6)² = 25 and the line L has equation y = x/2. (a) Find the coordinates of the points where L meets C. (b) Find the exact length of the chord. [6 marks]",
+    "lines": [
+     {
+      "text": "(x − 2)² + (x/2 − 6)² = 25",
+      "mark": "M1",
+      "why": "Substitute the line into the circle."
+     },
+     {
+      "text": "x² − 4x + 4 + x²/4 − 6x + 36 = 25 ⇒ (5/4)x² − 10x + 15 = 0",
+      "mark": "A1",
+      "why": "Expand both brackets: (x/2)² = x²/4."
+     },
+     {
+      "text": "x² − 8x + 12 = 0 ⇒ (x − 2)(x − 6) = 0",
+      "mark": "M1",
+      "why": "Multiply by 4/5 and factorise (Python roots 2, 6)."
+     },
+     {
+      "text": "Points (2, 1) and (6, 3)",
+      "mark": "A1",
+      "why": "y from the line, y = x/2."
+     },
+     {
+      "text": "Length = √((6 − 2)² + (3 − 1)²) = √20",
+      "mark": "M1",
+      "why": "Distance formula."
+     },
+     {
+      "text": "= 2√5",
+      "mark": "A1",
+      "why": "Exact simplified surd."
+     }
+    ],
+    "answer": "(2, 1) and (6, 3); chord length 2√5"
+   },
+   "traps": [
+    "Not substituting y = mx, or getting a discriminant with x still in it [P1 jun2022 7(a)].",
+    "Expanding (mx)² as mx² [P1 jun2022 7(a)].",
+    "Strict inequality losing the tangent cases [P1 jun2022 7(a)].",
+    "Using the y-coordinate as the height of triangle OBD [P2 nov2021 7(b)].",
+    "Distance between touching equal circles taken as r instead of 2r; assuming radius 4 from '16' [P1 jun2024 8]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Find the values of c for which y = x + c is a tangent to x² + y² = 8, and give the points of contact.",
+     "answer": "x² + (x + c)² = 8 ⇒ 2x² + 2cx + c² − 8 = 0. Δ = 4c² − 8(c² − 8) = 64 − 4c² = 0 ⇒ c = ±4. c = 4: x = −2, point (−2, 2); c = −4: x = 2, point (2, −2). Both radii (from O) have gradient −1, perpendicular to the line's gradient 1 ✓."
+    },
+    {
+     "question": "Without solving, explain why the line y = 10 cannot meet the circle (x − 2)² + (y − 6)² = 9.",
+     "answer": "The circle spans y = 6 − 3 to 6 + 3, i.e. 3 ≤ y ≤ 9. The line y = 10 is above the top of the circle."
+    },
+    {
+     "question": "A chord of a circle of radius 13 has length 24. How far is the chord from the centre, and which property did you use?",
+     "answer": "The perpendicular from the centre bisects the chord, giving a right triangle with hypotenuse 13 and side 12: distance √(169 − 144) = 5."
+    }
+   ],
+   "questions": 7
   }
  ]
 }
