@@ -10,3 +10,9 @@ Design (built after the knowledge-working agents finish; data/map.json + the app
 7. Learning order = the Map's dependency (topological) order -> study plan. The numbered skill list (data/skills.json) is the "can do" side of the same nodes.
 8. History/philosophy notes only where they genuinely explain.
 Do NOT copy the structure or wording of the Physics "Every Logical Chain" doc (docs/physics-benchmark.md is background only).
+
+## View toggle (Esa's request)
+The Learn hub has a toggle: **Map** (the design above) ⇄ **Plain list**.
+- Plain list = the 113 knowledge items exactly as originally planned, before the learner profile: grouped by kind (booklet / recall / techniques / conventions / statistics conventions / modelling / Large Data Set / calculator), each item showing only: name, the plain statement of what it is (data/knowledge.json `text`), the exam working (what examiners expect, the mark-by-mark lines, accepted alternatives, refused working, DR requirements — from data/knowledge-working-*.json `working`), one worked example, traps, and every question it appears in (data/knowledge-index.json). No premises, derivations, try-it-first prompts, history or ⚠ layers.
+- Each item has a "Copy for a Claude chat" button: copies the item's name, statement and spec codes as a short prompt, so Esa can study the understanding side in a separate chat.
+- The toggle choice is remembered per device.
