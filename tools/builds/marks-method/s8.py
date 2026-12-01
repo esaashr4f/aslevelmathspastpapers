@@ -71,11 +71,11 @@ GROUPS = [
         "id": "not-all-information-used",
         "title": "A condition, product or boundary left out",
         "parts": ["1/jun2024/8", "2/jun2022/8(b)", "2/jun2019/4(b)", "2/jun2023/1", "2/jun2023/7(b)", "2/jun2022/6(c)"],
-        "mechanism": "Each piece of information in a question is usually one equation or one boundary. Two unknowns need two equations; a region bounded by three curves needs three inequalities; k² < c has a negative critical value too; the x-term of a product of brackets comes from every pair of terms whose powers add to 1.",
+        "mechanism": "Each piece of information in a question is usually one equation or one boundary. Two unknowns need two equations; a region bounded by three curves needs three inequalities; k² > c and k² < c both have a negative critical value (k² > c gives the two-piece region k < −√c or k > √c); the x-term of a product of brackets comes from every pair of terms whose powers add to 1.",
         "prevention": [
             "List the givens and turn each into an equation or inequality before solving.",
             "Count unknowns and equations.",
-            "For k² < c write −√c < k < √c (both critical values).",
+            "Use both critical values: k² > c gives k < −√c or k > √c (join with 'or', never 'and'); k² < c gives −√c < k < √c.",
             "For a coefficient in a product, list every pair of terms whose powers add to the required power.",
         ],
         "related_traps": ["region-boundaries", "boundary-condition", "use-given-value"],

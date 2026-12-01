@@ -757,6 +757,7 @@ function fmt(s) {
   h = h.replace(CITE, (m, p, sl, q) => `<a class="qref" href="#q-p${p}-${sl}-${hs(q)}">P${p} ${SESS_SHORT(sl)} ${q}</a>`);
   h = h.replace(/\{([a-z0-9-]+)\}/g, (m, id) => IX.tpl[id] ? `<a href="#exam-templates-${id}">${esc(IX.tpl[id].name)}</a>` : m);
   h = h.replace(/⚠/g, '<span class="wsign">⚠</span>');
+  h = h.replace(/\^\(([^()<>^]{1,14})\)/g, '<sup>$1</sup>').replace(/\^(−?-?[0-9]+(?:\.[0-9]+)?|[a-zA-Zθ])(?![\w(])/g, '<sup>$1</sup>');
   h = h.replace(/\n/g, '<br>');
   return h;
 }
@@ -1942,13 +1943,17 @@ PG['exam-walk'].render = async (item, main) => {
   if (i >= 0) {
     const o = list[i]; const pid = walkPid(o); const p = pid && IX.parts[pid];
     const skills = arr(o.skills || o.skills_in_order || o.skill_order).map(s => typeof s === 'object' ? s : { id: s });
-    const marks = arr(o.marks || o.mark_by_mark || o.walkthrough || o.steps).map(m => typeof m === 'string' ? markLines([m])[0] : { text: m.line ?? m.text ?? m.write ?? m.do ?? '', mark: m.mark ?? m.code ?? '', why: [m.why, m.skill && (skById[m.skill] ? `Skill ${skById[m.skill].n ?? m.skill}` : m.skill)].filter(Boolean).join(' · ') });
-    const done = new Set(['id', 'pid', 'part', 'part_id', 'paper', 'slug', 'session', 'q', 'skills', 'skills_in_order', 'skill_order', 'marks', 'mark_by_mark', 'walkthrough', 'steps', 'recognise', 'traps', 'title']);
+    const marks = arr(o.lines || o.mark_by_mark || o.walkthrough || o.steps || (Array.isArray(o.marks) ? o.marks : null)).map(m => typeof m === 'string' ? markLines([m])[0] : { text: m.line ?? m.text ?? m.write ?? m.do ?? '', mark: m.mark ?? m.code ?? '', why: [m.why, m.skill && (skById[m.skill] ? `Skill ${skById[m.skill].n ?? m.skill}` : m.skill)].filter(Boolean).join(' · ') });
+    const done = new Set(['id', 'pid', 'part', 'part_id', 'paper', 'slug', 'session', 'q', 'skills', 'skills_in_order', 'skill_order', 'marks', 'mark_by_mark', 'walkthrough', 'steps', 'recognise', 'traps', 'title', 'lines', 'plan', 'answer', 'dont_lose', 'check', 'template']);
     const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !done.has(k)));
     main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-walk">Every question</a><span class="gl" style="--c:var(--exam)">Walkthrough</span><h1>${esc(pid ? qLabel(pid) : o.title || 'Part ' + (i + 1))}${p ? ` <span class="muted" style="font-weight:500">· ${esc(p.topic)}</span>` : ''}</h1>${p ? `<p class="lede">${fmt(p.context)}</p><div class="row"><a class="btn sm" href="#${qHash(pid)}">Open the question and mark scheme</a>${p.tpl ? `<a class="chip" href="#exam-templates-${esc(p.tpl)}">${esc(p.tplName || p.tpl)}</a>` : ''}</div>` : ''}</header>
       ${skills.length ? `<section class="stack" style="gap:6px"><h4>Skills in the order you use them</h4><ol class="chain">${skills.map(s => `<li><span>${skById[s.id] ? `<a href="#learn-skills-${esc(s.id)}"><b class="mono">${esc(skById[s.id].n ?? s.id)}</b></a> ${fmt(skById[s.id].statement)}` : `<b>${fmt(s.statement || s.name || s.id || '')}</b>`}${s.recognise || s.why ? `<br><span class="small muted">${fmt(s.recognise || s.why)}</span>` : ''}</span></li>`).join('')}</ol></section>` : ''}
       ${o.recognise ? `<section class="stack" style="gap:6px"><h4>How to recognise it</h4>${Array.isArray(o.recognise) ? `<ul>${o.recognise.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : `<p>${fmt(o.recognise)}</p>`}</section>` : ''}
-      ${marks.length ? `<section class="stack" style="gap:6px"><h4>Mark by mark</h4>${bookLines(marks)}</section>` : ''}
+      ${arr(o.plan).length ? `<section class="stack" style="gap:6px"><h4>The plan, before you write anything</h4><ol>${arr(o.plan).map(x => `<li>${fmt(x)}</li>`).join('')}</ol></section>` : ''}
+      ${marks.length ? `<section class="stack" style="gap:6px"><h4>Mark by mark${typeof o.marks === 'number' ? ` · ${o.marks} marks` : ''}</h4>${bookLines(marks, null, o.answer || null)}</section>` : ''}
+      ${arr(o.dont_lose).length ? `<div class="pen"><h4>How marks are lost on this part</h4><ul>${arr(o.dont_lose).map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>` : ''}
+      ${o.check ? `<div class="tick"><h4>End-of-part check</h4><p>${fmt(o.check)}</p></div>` : ''}
+      ${o.template && IX.tpl[o.template] ? `<p class="small">Template: <a href="#exam-templates-${esc(o.template)}">${esc(IX.tpl[o.template].name)}</a></p>` : ''}
       ${arr(o.traps).length ? `<div class="pen"><h4>Traps</h4><ul>${arr(o.traps).map(t => `<li>${fmt(typeof t === 'string' ? t : t.text || t.trap || JSON.stringify(t))}</li>`).join('')}</ul></div>` : ''}
       ${Object.keys(rest).length ? auto(rest) : ''}
       <div class="row">${i > 0 ? `<a class="btn" href="#exam-walk-${esc(idOf(list[i - 1], i - 1))}">← Previous part</a>` : ''}${i < list.length - 1 ? `<a class="btn" href="#exam-walk-${esc(idOf(list[i + 1], i + 1))}">Next part →</a>` : ''}</div></div>`;
