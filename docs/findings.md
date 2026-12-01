@@ -20,3 +20,11 @@
 - Multi-stage motion: leaving out a phase or a delay loses the total.
 - N2L for the right body with all its forces; after a string breaks, find a new acceleration.
 - Final answers need "y =" ; lines with integer coefficients "= 0" when asked; circle with r² on the right.
+
+## Top Paper 1 near misses (78 items, 28 leniencies)
+- Hypothesis tests dominate: p not defined (B1B0, 9 sessions); P(X = x) instead of the cumulative tail (9); assertive conclusion "proves"/"is not greater" loses the last A1 (9); hypotheses not about the parameter, e.g. "H0 = 0.08" (6); wrong number of tails (6).
+- Binomial conditions must be in context; "the probability is independent" is refused (8 sessions).
+- DR answered without working scores 0 or only a special case (8 sessions).
+- Extra solutions inside the interval cost the A1 (7); impossible roots must be rejected with a reason, not crossed out (6).
+- Large Data Set questions: compare with a contrast, not one column (6). Missing + c (6). Line before a given answer must be shown (6).
+- Drift: "reject H1" accepted in 2019/2022, refused 2024–2026. Integral sign/dx left in the answer penalised in 2018, ignored in 2019. 2018 accepts 2 s.f., later schemes 3 s.f.
