@@ -1271,7 +1271,7 @@ for (const g of ['learn', 'exam', 'prac', 'ref']) {
   page(g, g, GROUPS[g].t, '', async (item, main) => {
     const ps = PAGES.filter(p => p.grp === g && !p.hub && !p.hidden);
     main.innerHTML = `<div class="page"><header class="phead"><h1 style="color:${GROUPS[g].c}">${esc(GROUPS[g].t)}</h1><p class="lede">${esc(HUB_LEDE[g])}</p></header>
-    <div class="hubgrp">${ps.map(p => { const w = p.src && !p.src.some(live); return `<a class="hubit" href="#${p.id}" style="--c:${GROUPS[g].c};--ct:${GROUPS[g].ct}"><span class="tile">${icon(g, 18)}</span><span class="m"><b>${esc(p.title)}</b><small>${esc(p.desc)}</small></span><span class="n">${w ? 'soon' : esc(navCount(p))}</span><span class="chev" aria-hidden="true">›</span></a>`; }).join('')}</div></div>`;
+    <div class="hubgrp">${ps.map((p, i) => { const w = p.src && !p.src.some(live); return `<a class="hubit" href="#${p.id}" style="--c:${GROUPS[g].c};--ct:${GROUPS[g].ct}"><span class="tile" aria-hidden="true">${GCODE[g]}${i + 1}</span><span class="m"><b>${esc(p.title)}</b><small>${esc(p.desc)}</small></span><span class="n">${w ? 'soon' : esc(navCount(p))}</span><span class="chev" aria-hidden="true">›</span></a>`; }).join('')}</div></div>`;
   }, { hub: true, hidden: true });
 }
 const HUB_LEDE = {
