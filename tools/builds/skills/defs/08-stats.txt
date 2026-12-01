@@ -32,14 +32,15 @@ A as stated
 V verbal
 
 @strat STATS
-S Give the advantage of a stratified sample: each group (stratum) is represented in proportion to its size.
+S Give the advantage of a stratified sample in context: each group (stratum) is represented in proportion to its size. ⚠ You won't be asked to carry out stratified sampling (spec 2.01d); knowing the proportional idea for a comment is fine.
 K S-sampling-methods
 P srs
 C 2.01c 2.01d
 W E1: groups represented in proportion
-Q 60% of a school are girls. A stratified sample of 50 has how many girls? [1]
-L 0.6 × 50 = 30, so girls are represented in proportion || E1 || proportional strata
-A 30
+Q 60% of a school's pupils are girls. Give one advantage of taking a stratified sample of 50 pupils by gender rather than a simple random sample. [1]
+L Girls and boys are each represented in proportion to their numbers in the school || E1 || advantage stated in context (P1 June 2018 9(i): 'groups represented in proportion')
+L (Side illustration, not required at AS: you will only describe or critique stratified sampling. In proportion means 0.6 × 50 = 30 girls and 20 boys.) || — || not a marking step
+A girls and boys represented in proportion (30 girls, 20 boys)
 V Rational(6,10)*50==30
 
 @sysquota STATS learn-last
@@ -94,9 +95,9 @@ P gmean sdlist
 C 2.02g
 W A1: sd estimate
 Q Classes 0–10 (f = 4), 10–20 (f = 6). Estimate the sd. [1]
-L √(Σfx²/Σf − 11²) = √(1370/10 − 121) = 4.90 || A1 || formula
+L √(Σfx²/Σf − 11²) = √(1450/10 − 11²) = √24 = 4.90 || A1 || Σfx² = 4 × 5² + 6 × 15² = 1450, mean 11
 A 4.90
-V abs(sqrt(Rational(25*4+225*6,10)-121)-4.899).evalf()<0.001
+V 25*4+225*6==1450 and Rational(1450,10)-121==24 and abs(sqrt(24)-4.899).evalf()<0.001
 
 @varf STATS
 S Use a given variance formula Σfx²/Σf − x̄² and square-root for the standard deviation.
@@ -360,10 +361,10 @@ P ldsstruct
 C 2.02a
 W B1: identify which current age group becomes the target group later
 W B1: use its size to judge the future need
-Q A care home opening in 5 years serves 80+ for 15 years. Which ages now matter? [1]
-L those now 60–74 will be 80+ during that period (ages + 5 to + 20) || B1 || cohort shift
-A 60–74
-V 60+20==80
+Q A care home opening in 5 years' time will serve people aged 80+ for the following 15 years (years 5 to 20 from now). Which people, by their age now, will it serve? [1]
+L Everyone now aged 60 and over: those now 75+ are already 80+ when it opens (75 + 5 = 80), and those now 60–74 reach 80 during the 15 years (60 + 20 = 80) || B1 || cohort shift: add 5 for the opening, 20 for the end
+A everyone now aged 60 and over (75+ from opening; 60–74 as they reach 80)
+V 75+5==80 and 60+20==80
 
 @ldsclaim LDS
 S Support or oppose a claim with specific figures quoted from the data, in context.
@@ -592,9 +593,9 @@ W M1: correct complement / cumulative
 W A1: value
 Q Y ~ B(6, 0.318). P(Y ≥ 4). [2]
 L 1 − P(Y ≤ 3) || M1 || complement
-L = 0.0854 || A1 || value
-A 0.0854
-V abs(sum(binomial(6,j)*Float('0.318')**j*Float('0.682')**(6-j) for j in (4,5,6))-0.0854)<0.0005
+L = 0.0857 || A1 || value with p = 0.318 (with the unrounded p = 0.31765… it is 0.0854: keep full calculator values when p came from an earlier part)
+A 0.0857
+V abs(sum(binomial(6,j)*Float('0.318')**j*Float('0.682')**(6-j) for j in (4,5,6))-0.0857)<0.00005
 
 @bform PROB
 S Write and use the binomial formula P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ, e.g. to show two probabilities are equal.

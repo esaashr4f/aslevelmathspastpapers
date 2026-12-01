@@ -3451,13 +3451,13 @@
       "why": "complement"
      },
      {
-      "text": "= 0.0854",
+      "text": "= 0.0857",
       "mark": "A1",
-      "why": "value"
+      "why": "value with p = 0.318 (with the unrounded p = 0.31765… it is 0.0854: keep full calculator values when p came from an earlier part)"
      }
     ],
-    "answer": "0.0854",
-    "checked": "sympy: abs(sum(binomial(6,j)*Float('0.318')**j*Float('0.682')**(6-j) for j in (4,5,6))-0.0854)<0.0005"
+    "answer": "0.0857",
+    "checked": "sympy: abs(sum(binomial(6,j)*Float('0.318')**j*Float('0.682')**(6-j) for j in (4,5,6))-0.0857)<0.00005"
    },
    "parts": [
     {
@@ -5173,14 +5173,6 @@
    },
    "parts": [
     {
-     "paper": "p1-jun2022",
-     "q": "11(a)(ii)",
-     "points": [
-      0
-     ],
-     "marks": 1.0
-    },
-    {
      "paper": "p1-jun2025",
      "q": "11",
      "points": [
@@ -5213,7 +5205,7 @@
      "marks": 1.0
     }
    ],
-   "marks_weight": 5.0,
+   "marks_weight": 4.0,
    "group": "examined",
    "spec": [
     "2.04a",
@@ -6161,10 +6153,11 @@
      "paper": "p1-jun2022",
      "q": "11(a)(ii)",
      "points": [
+      0,
       1,
       2
      ],
-     "marks": 2.0
+     "marks": 3.0
     },
     {
      "paper": "p1-jun2025",
@@ -6222,7 +6215,7 @@
      "marks": 3.0
     }
    ],
-   "marks_weight": 20.0,
+   "marks_weight": 21.0,
    "group": "examined",
    "spec": [
     "2.03a",
@@ -8484,16 +8477,16 @@
     }
    ],
    "example": {
-    "question": "A care home opening in 5 years serves 80+ for 15 years. Which ages now matter? [1]",
+    "question": "A care home opening in 5 years' time will serve people aged 80+ for the following 15 years (years 5 to 20 from now). Which people, by their age now, will it serve? [1]",
     "lines": [
      {
-      "text": "those now 60–74 will be 80+ during that period (ages + 5 to + 20)",
+      "text": "Everyone now aged 60 and over: those now 75+ are already 80+ when it opens (75 + 5 = 80), and those now 60–74 reach 80 during the 15 years (60 + 20 = 80)",
       "mark": "B1",
-      "why": "cohort shift"
+      "why": "cohort shift: add 5 for the opening, 20 for the end"
      }
     ],
-    "answer": "60–74",
-    "checked": "sympy: 60+20==80"
+    "answer": "everyone now aged 60 and over (75+ from opening; 60–74 as they reach 80)",
+    "checked": "sympy: 75+5==80 and 60+20==80"
    },
    "parts": [
     {
@@ -22815,7 +22808,7 @@
    "n": 277,
    "key": "strat",
    "area": "STATS",
-   "statement": "Give the advantage of a stratified sample: each group (stratum) is represented in proportion to its size.",
+   "statement": "Give the advantage of a stratified sample in context: each group (stratum) is represented in proportion to its size. ⚠ You won't be asked to carry out stratified sampling (spec 2.01d); knowing the proportional idea for a comment is fine.",
    "knowledge": [
     "S-sampling-methods"
    ],
@@ -22833,15 +22826,20 @@
     }
    ],
    "example": {
-    "question": "60% of a school are girls. A stratified sample of 50 has how many girls? [1]",
+    "question": "60% of a school's pupils are girls. Give one advantage of taking a stratified sample of 50 pupils by gender rather than a simple random sample. [1]",
     "lines": [
      {
-      "text": "0.6 × 50 = 30, so girls are represented in proportion",
+      "text": "Girls and boys are each represented in proportion to their numbers in the school",
       "mark": "E1",
-      "why": "proportional strata"
+      "why": "advantage stated in context (P1 June 2018 9(i): 'groups represented in proportion')"
+     },
+     {
+      "text": "(Side illustration, not required at AS: you will only describe or critique stratified sampling. In proportion means 0.6 × 50 = 30 girls and 20 boys.)",
+      "mark": "—",
+      "why": "not a marking step"
      }
     ],
-    "answer": "30",
+    "answer": "girls and boys represented in proportion (30 girls, 20 boys)",
     "checked": "sympy: Rational(6,10)*50==30"
    },
    "parts": [
@@ -22892,13 +22890,13 @@
     "question": "Classes 0–10 (f = 4), 10–20 (f = 6). Estimate the sd. [1]",
     "lines": [
      {
-      "text": "√(Σfx²/Σf − 11²) = √(1370/10 − 121) = 4.90",
+      "text": "√(Σfx²/Σf − 11²) = √(1450/10 − 11²) = √24 = 4.90",
       "mark": "A1",
-      "why": "formula"
+      "why": "Σfx² = 4 × 5² + 6 × 15² = 1450, mean 11"
      }
     ],
     "answer": "4.90",
-    "checked": "sympy: abs(sqrt(Rational(25*4+225*6,10)-121)-4.899).evalf()<0.001"
+    "checked": "sympy: 25*4+225*6==1450 and Rational(1450,10)-121==24 and abs(sqrt(24)-4.899).evalf()<0.001"
    },
    "parts": [
     {
@@ -23593,7 +23591,7 @@
    "n": 292,
    "key": "n3l",
    "area": "MECH",
-   "statement": "Use Newton's third law: the force of A on B equals the force of B on A in size and is opposite in direction (crate pushes down on the car floor).",
+   "statement": "Use Newton's third law: the force of A on B equals the force of B on A in size and is opposite in direction (the car pushes down on the crate floor; the crate floor pushes up on the car).",
    "knowledge": [
     "R-newton-laws"
    ],
@@ -23611,7 +23609,7 @@
     }
    ],
    "example": {
-    "question": "The floor pushes up on a crate with 8910 N. Force of the crate on the floor? [1]",
+    "question": "The crate floor pushes up on the car with 8910 N. Force of the car on the crate? [1]",
     "lines": [
      {
       "text": "8910 N downwards",
