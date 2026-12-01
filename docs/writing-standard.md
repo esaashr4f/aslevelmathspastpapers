@@ -18,4 +18,5 @@ The student's instruction: **assume the reader knows nothing about AS level math
 - Mark with ⚠ anything that is a simplification or stops being true beyond AS, and separately state what the exam expects.
 - Include provenance/history and how mathematicians viewed the idea where it genuinely illuminates it (short, accurate, sourced).
 - Exam technique (marks, notation, s.f., show-that) is kept in its own clearly separate sections/pages, after the concept.
-- Checks are reasoning problems, not flashcard recall: the memorise sheet becomes a reference with the reason/derivation behind each result, and its "recall drill" becomes short reasoning problems.
+- Checks: KEEP the flashcards (data/memorise.json cards stay, as an optional tool), and ADD alongside each card the reason/derivation behind the result plus short reasoning problems.
+- The profile ADDS to the content; it never replaces or thins it. Every existing requirement stays in full: complete coverage, exact working mark by mark, every real question, verified numbers, audits. Depth and quality come first.
