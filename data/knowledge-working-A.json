@@ -1486,6 +1486,246 @@
    "questions": 7
   },
   {
+   "id": "R-factor-theorem",
+   "name": "Factor theorem",
+   "premises": [
+    {
+     "statement": "A polynomial f(x) is a sum of terms a·xⁿ with n a non-negative integer, e.g. f(x) = 2x³ − 3x² − 11x + 6. Its degree is the highest power.",
+     "kind": "definition"
+    },
+    {
+     "statement": "(x − a) is a factor of f(x) means f(x) = (x − a)q(x) for some polynomial q(x).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Division of polynomials: for any polynomial f(x) and number a, there is a polynomial q(x) and a constant R with f(x) ≡ (x − a)q(x) + R. (Long division or comparing coefficients produces them; R is constant because the remainder must have lower degree than the divisor x − a.)",
+     "kind": "established result"
+    },
+    {
+     "statement": "A product is zero if and only if at least one factor is zero (real numbers have no zero divisors).",
+     "kind": "established result"
+    },
+    {
+     "statement": "≡ means 'identically equal' (true for every x); ⇔ means 'if and only if' (each statement implies the other).",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "f(x) = 2x³ − 3x² − 11x + 6. Try x = 3: 2(27) − 3(9) − 11(3) + 6 = 54 − 27 − 33 + 6 = 0. So (x − 3) is a factor, and indeed f(x) = (x − 3)(2x² + 3x − 2) = (x − 3)(2x − 1)(x + 2) (checked by Python). Try x = 1: 2 − 3 − 11 + 6 = −6 ≠ 0, so (x − 1) is not a factor, and dividing f(x) by (x − 1) leaves remainder −6. Try x = 1/2: 2/8 − 3/4 − 11/2 + 6 = 0.25 − 0.75 − 5.5 + 6 = 0, so (2x − 1) is a factor.",
+   "derivation": [
+    "Start from premise 3: f(x) ≡ (x − a)q(x) + R. This holds for every x, so in particular for x = a.",
+    "Put x = a: f(a) = (a − a)q(a) + R = 0 × q(a) + R = R. So the remainder on dividing by (x − a) is f(a) (this is the remainder theorem). How you'd think of it: pick the x that kills the term you do not know.",
+    "(⇐) If f(a) = 0 then R = 0, so f(x) ≡ (x − a)q(x): (x − a) is a factor.",
+    "(⇒) If (x − a) is a factor, f(x) = (x − a)q(x), so f(a) = 0 × q(a) = 0.",
+    "Together: (x − a) is a factor ⇔ f(a) = 0.",
+    "For (ax − b) with a ≠ 0: ax − b = a(x − b/a), and a constant multiple does not affect being a factor, so (ax − b) is a factor ⇔ (x − b/a) is a factor ⇔ f(b/a) = 0. The value to substitute is the x that makes the bracket zero: 2x + 1 = 0 at x = −1/2.",
+    "Finding a factor to try: if f has integer coefficients and (x − a) is a factor with a an integer, then a must divide the constant term (the constant of f is (−a) × constant of q). So test divisors of the constant: ±1, ±2, ±3, ±6 for constant 6."
+   ],
+   "statement": "For a polynomial f(x) and constants a, b (a ≠ 0 in the second form): (x − a) is a factor of f(x) ⇔ f(a) = 0; (ax − b) is a factor of f(x) ⇔ f(b/a) = 0. More generally (remainder theorem) the remainder when f(x) is divided by (x − a) is f(a).",
+   "beyond_as": [
+    "⚠ The theorem tells you about linear factors with a real root. A cubic with real coefficients always has at least one real root, but a quartic like x⁴ + 1 has no real linear factors at all yet does factorise into real quadratics: (x² + √2x + 1)(x² − √2x + 1).",
+    "⚠ The remainder theorem is examined in the full A level, not as a separate AS requirement; at AS you use f(a) = 0 ⇔ factor.",
+    "⚠ The rational-root test (try divisors of the constant / divisors of the leading coefficient) finds rational roots only. Irrational roots like (1 ± √5)/2 are never found by testing small numbers."
+   ],
+   "history": "The idea that a root a gives a factor (x − a) appears in Descartes' La Géométrie (1637). It underlies the Fundamental Theorem of Algebra (proved convincingly by Gauss, 1799, and later Argand, 1814): every polynomial of degree n has exactly n complex roots counted with multiplicity, so it splits into n linear factors over the complex numbers.",
+   "uses": [
+    "Show a given linear expression is a factor {cubic-factor-theorem}: [P1 specimen 6(a)], [P2 jun2025 4(b)].",
+    "Find an unknown coefficient from a known factor {cubic-factor-theorem}: [P2 nov2021 1], [P1 jun2022 2(a)], [P2 nov2020 4(a)].",
+    "Solve a cubic: find one factor, then the quadratic factor {cubic-factor-theorem}: [P1 jun2019 3(a)(ii)]; also in kinematics with a known root T = 30 {two-bodies-meet-overtake}: [P2 jun2024 11(b)].",
+    "Read the number of real linear factors from a graph {graphical-solution-roots}: [P1 nov2021 3(c)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write f(value) with the substitution visible, then '= 0', then a conclusion sentence. Under DR you need an intermediate line without brackets or indices, e.g. 1/2 + 1 + 7/2 − 5 = 0 [P1 specimen 6(a)].",
+     "The conclusion '(2x + 1) is a factor' must be stated — it is the second mark [P2 jun2025 4(b)], the E1 in [P1 specimen 6(a)].",
+     "If the question says 'use the factor theorem', long division earns nothing for that part [P2 nov2020 4(a)].",
+     "To find an unknown: substitute, set equal to 0, solve: 16 + 2k − 4 = 0 [P2 nov2021 1].",
+     "In a show-that for the unknown, at least one intermediate line before k = −37 [P2 nov2020 4(a)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "f(1/2) = 4(1/8) + 4(1/4) + 7(1/2) − 5 = 1/2 + 1 + 7/2 − 5 = 0",
+      "mark": "M1",
+      "why": "evaluate with an intermediate line (DR) (M1*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "f(1/2) = 0, so (2x − 1) is a factor",
+      "mark": "E1",
+      "why": "conclusion stated (E1dep*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "f(½) = 6(1/8) + k(1/4) + 57(1/2) − 20 = 0",
+      "mark": "M1",
+      "why": "substitute x = ½ and set equal to 0 (one slip allowed)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "3/4 + k/4 + 17/2 = 0 ⇒ k = −37",
+      "mark": "A1",
+      "why": "AG with an intermediate line",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "f(2) = 2(8) + 2k − 4 = 0",
+      "mark": "M1",
+      "why": "sets f(2) = 0",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "1"
+      }
+     },
+     {
+      "line": "k = −6",
+      "mark": "A1",
+      "why": "correct value",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "1"
+      }
+     },
+     {
+      "line": "5 × 2³ − 4 × 2² + 2a − 2 = 0 (40 − 16 + 2a − 2 = 0)",
+      "mark": "M1",
+      "why": "substitute x = 2 and equate to 0",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "a = −11",
+      "mark": "A1",
+      "why": "correct (no working: SC B1 only)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "f(−1/2) = 2(−1/8) − 3(1/4) + 4(−1/2) + 3 = −1/4 − 3/4 − 2 + 3 = 0",
+      "mark": "M1",
+      "why": "substitute x = −1/2",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "… = 0 so (2x + 1) is a factor",
+      "mark": "A1",
+      "why": "AG with the conclusion stated",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "f(1) = 0 so (x − 1) is a factor",
+      "mark": "B1",
+      "why": "factor stated or implied, first step to solve the cubic",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "3(a)(ii)"
+      }
+     },
+     {
+      "line": "Only one intersection with the x-axis, so not three real linear factors",
+      "mark": "B1",
+      "why": "each real linear factor gives an x-intercept",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "3(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Dividing f(x) by (2x − 1) and stating there is no remainder [P1 specimen 6(a)] (when the question does not insist on the factor theorem).",
+     "Division by (x − 2) to get 5x² + 6x + 1 and remainder condition [P1 jun2022 2(a)]; any other complete method, e.g. division [P2 nov2021 1].",
+     "Long division to factorise the cubic once T = 30 is known [P2 jun2024 11(b)]."
+    ],
+    "refused": [
+     "Long division when the factor theorem is specified: no marks [P2 nov2020 4(a)].",
+     "'f(1/2) = 0' stated with no arithmetic under DR [P1 specimen 6(a)]; a = −11 with no working gets only SC B1 [P1 jun2022 2(a)].",
+     "f(−½) = 0 without the concluding statement loses the A1 [P2 jun2025 4(b)].",
+     "Calculator roots of the cubic under DR: SC B1 only [P1 jun2019 3(a)(ii)]; no factorisation shown [P2 jun2024 11(b)]."
+    ],
+    "dr": "DR factor-theorem questions need the substituted arithmetic on the page, not just f(a) = 0: 'an intermediate line without brackets or indices' [P1 specimen 6(a)]; 'at least one intermediate line' [P2 nov2020 4(a)]; DR solve of a cubic gives only SC B1 for bare answers [P1 jun2019 3(a)(ii)]; factorisation must be shown, not calculator roots [P2 jun2024 11(b)]."
+   },
+   "worked_example": {
+    "question": "f(x) = 2x³ − 3x² − 11x + 6. In this question you must show detailed reasoning. (a) Use the factor theorem to show that (x − 3) is a factor of f(x). (b) Show that (2x − 1) is also a factor of f(x). [4 marks]",
+    "lines": [
+     {
+      "text": "f(3) = 2(3)³ − 3(3)² − 11(3) + 6",
+      "mark": "M1",
+      "why": "Substitute the value that makes x − 3 zero."
+     },
+     {
+      "text": "= 54 − 27 − 33 + 6 = 0, so (x − 3) is a factor",
+      "mark": "A1",
+      "why": "Intermediate line without indices, '= 0', and the conclusion."
+     },
+     {
+      "text": "2x − 1 = 0 when x = 1/2: f(1/2) = 2(1/8) − 3(1/4) − 11(1/2) + 6",
+      "mark": "M1",
+      "why": "Use f(b/a) for (ax − b)."
+     },
+     {
+      "text": "= 1/4 − 3/4 − 11/2 + 6 = 0, so (2x − 1) is a factor",
+      "mark": "A1",
+      "why": "Arithmetic shown and conclusion stated (Python: f(1/2) = 0)."
+     }
+    ],
+    "answer": "f(3) = 0 and f(1/2) = 0, so (x − 3) and (2x − 1) are factors; f(x) = (x − 3)(2x − 1)(x + 2)"
+   },
+   "traps": [
+    "Substituting the wrong sign: x = −2 for factor (x − 2) [P2 nov2021 1]; x = 1/2 for factor (2x + 1) [P2 jun2025 4(b)].",
+    "No concluding statement [P2 jun2025 4(b)], [P1 specimen 6(a)].",
+    "Using long division when the factor theorem is required [P2 nov2020 4(a)], [P2 jun2025 4(b)] (examiners' report).",
+    "Losing the minus sign in a = −11 [P1 jun2022 2(a)] (examiners' report).",
+    "Confusing roots with factors: x = 2 is a root of f(x) = 0 exactly when (x − 2) is a factor of f(x); the substitution for factor (x − 2) is x = 2, not x = −2 [P2 nov2021 1]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without dividing, find the remainder when x³ + 4x − 7 is divided by (x + 2), and explain why your method works.",
+     "answer": "f(−2) = −8 − 8 − 7 = −23. Since f(x) ≡ (x + 2)q(x) + R for all x, putting x = −2 kills the first term, leaving R = −23."
+    },
+    {
+     "question": "Explain why x³ + x + 10 cannot have (x − 3) as a factor without computing f(3), using only signs. Then find a factor it does have.",
+     "answer": "For x > 0 every term is positive, so f(3) > 0 ≠ 0. Try divisors of 10 that are negative: f(−2) = −8 − 2 + 10 = 0, so (x + 2) is a factor; f(x) = (x + 2)(x² − 2x + 5), and the quadratic has Δ = 4 − 20 < 0, so x = −2 is the only real root."
+    },
+    {
+     "question": "A cubic f has f(1) = 0, f(2) = 0 and f(3) = 0, and the coefficient of x³ is 4. Write down f(x) and f(0).",
+     "answer": "f(x) = 4(x − 1)(x − 2)(x − 3) (three factors, degree 3, leading coefficient 4). f(0) = 4(−1)(−2)(−3) = −24."
+    }
+   ],
+   "questions": 8
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -1711,6 +1951,247 @@
     }
    ],
    "questions": 11
+  },
+  {
+   "id": "T-poly-division",
+   "name": "Polynomial division and factorising cubics",
+   "premises": [
+    {
+     "statement": "Factor theorem: (x − a) is a factor of f(x) ⇔ f(a) = 0; (ax − b) is a factor ⇔ f(b/a) = 0.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Two polynomials are identically equal (≡) exactly when the coefficients of each power of x are equal. (A non-zero polynomial of degree n has at most n roots, so a polynomial that is zero for every x must have all coefficients zero.)",
+     "kind": "established result"
+    },
+    {
+     "statement": "If f(x) is a cubic and (x − a) is a factor, then f(x) = (x − a)(px² + qx + r) with p equal to the x³ coefficient of f and −a·r equal to the constant term of f.",
+     "kind": "established result"
+    },
+    {
+     "statement": "'Factorise completely' means write as a product of factors none of which can be factorised further over the real numbers (at AS, with rational coefficients where possible).",
+     "kind": "convention"
+    },
+    {
+     "statement": "A quadratic factor with negative discriminant has no real roots, so contributes no real solutions.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Factorise f(x) = 3x³ + 5x² − 4x − 4. Divisors of the constant −4: ±1, ±2, ±4. f(1) = 3 + 5 − 4 − 4 = 0, so (x − 1) is a factor. Write f(x) = (x − 1)(px² + qx + r). x³: p = 3. Constant: −r = −4, r = 4. x²: q − p = 5 ⇒ q = 8. Check with the x term: r − q = 4 − 8 = −4 ✓. So f(x) = (x − 1)(3x² + 8x + 4) = (x − 1)(3x + 2)(x + 2). Roots x = 1, −2/3, −2 (Python agrees).",
+   "derivation": [
+    "Step 1: find one linear factor using the factor theorem. How you'd think: the question usually hands you one ('given (x − 2) is a factor'), or test small divisors of the constant term.",
+    "Step 2: find the quadratic factor. Three equivalent methods. (i) Inspection/comparing coefficients: write f(x) ≡ (x − a)(px² + qx + r), get p from x³ and r from the constant, then q from the x² (or x) coefficient, and check with the remaining coefficient. (ii) Long division: divide the leading term each time (3x³ ÷ x = 3x²), multiply back, subtract, repeat. (iii) Using a second root found by the factor theorem.",
+    "Why comparing coefficients is legitimate: the identity holds for all x, so by premise 2 the coefficients must match. This is a stronger statement than 'the two sides are equal for some x'.",
+    "Step 3: factorise the quadratic (or apply the discriminant). If it factorises, the cubic is a product of three linear factors. If its discriminant is negative, the only real root is from the linear factor.",
+    "Step 4 (solving): f(x) = 0 ⇔ one of the factors is 0 (zero-product property). Write all roots.",
+    "Disguised cubics: if a question gives 4sin³t + 4sin²t + 7sin t − 5 = 0, let x = sin t; the cubic's roots give values of sin t, which must then be in [−1, 1] [P1 specimen 6(b)]."
+   ],
+   "statement": "To factorise a cubic f(x): find a with f(a) = 0 (or b/a with f(b/a) = 0); write f(x) ≡ (x − a)(px² + qx + r) and find p, q, r by comparing coefficients or by long division; then factorise or examine px² + qx + r using its discriminant q² − 4pr. The real roots of f(x) = 0 are a and the real roots of px² + qx + r = 0.",
+   "beyond_as": [
+    "⚠ At AS you divide only by linear factors (spec: 'simple algebraic division', degree ≤ 3 normally). Dividing by quadratics and dealing with remainders is beyond AS.",
+    "⚠ Not every cubic has a rational root: x³ − 2 = 0 has only the root ∛2. Then the factor theorem with small numbers fails, and Cardano's formula or numerical methods are needed. AS questions always supply a convenient factor."
+   ],
+   "history": "Long division of polynomials mirrors long division of numbers in base x; Newton's Arithmetica Universalis (1707) treated algebraic division as 'universal arithmetic'. Synthetic division (a shortcut) is attributed to Paolo Ruffini (1809) and W. G. Horner (1819).",
+   "uses": [
+    "Find the quadratic factor and fully factorise {cubic-factor-theorem}: [P2 nov2020 4(b)], [P1 jun2022 2(b)], [P1 jun2019 3(a)(ii)].",
+    "Show a cubic has only one real root via a negative discriminant {cubic-factor-theorem}: [P2 jun2025 4(c)].",
+    "Solve a disguised cubic (trig or exponential) {polynomial-in-disguise}: [P1 specimen 6(b)].",
+    "Kinematics: use a given root T = 30 to find the other time {two-bodies-meet-overtake}: [P2 jun2024 11(b)].",
+    "Area problems that lead to a cubic in the limit a {integral-condition-find-unknown}: [P2 jun2019 7]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The quadratic factor must be found by a visible method: (x − 2)(px² + qx + r) or long division; 'inspection must show 2x² and ±3' [P1 jun2019 3(a)(ii)], [P1 jun2022 2(b)].",
+     "Quoted factors from a calculator's polynomial solver earn no method mark under DR [P2 nov2020 4(b)], [P1 jun2022 2(b)].",
+     "Factorise COMPLETELY: stopping at (2x − 1)(3x² − 17x + 20) loses the last A1 [P2 nov2020 4(b)].",
+     "For 'only one real root': quadratic factor, its discriminant written (4 − 12 = −8), Δ < 0, AND the statement that the only root is x = −1/2 from the linear factor [P2 jun2025 4(c)].",
+     "In a disguised cubic, connect the equations (x = sin t), find the quadratic factor, and use the discriminant to rule out further solutions (E1) [P1 specimen 6(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "6x³ − 37x² + 57x − 20 = (2x − 1)(3x² + … − 20)",
+      "mark": "M1",
+      "why": "quadratic factor with correct x² coefficient and constant",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "= (2x − 1)(3x² − 17x + 20)",
+      "mark": "A1",
+      "why": "correct quadratic factor",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "= (2x − 1)(3x − 5)(x − 4)",
+      "mark": "A1",
+      "why": "complete factorisation",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "5x³ − 4x² − 11x − 2 = (x − 2)(px² + qx + r)",
+      "mark": "M1",
+      "why": "attempt at the quadratic factor (or division), ft their a",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "= (x − 2)(5x² + 6x + 1)",
+      "mark": "A1",
+      "why": "quadratic factor",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "= (x − 2)(5x + 1)(x + 1)",
+      "mark": "A1",
+      "why": "all factors (method must be seen)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "(2x + 1)(x² − 2x + 3)",
+      "mark": "M1",
+      "why": "M1* form (2x + 1)(x² + bx + c), A1 for x² − 2x + 3",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(c)"
+      }
+     },
+     {
+      "line": "Δ = (−2)² − 4(1)(3) = 4 − 12 = −8 < 0",
+      "mark": "M1",
+      "why": "discriminant of the quadratic factor (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(c)"
+      }
+     },
+     {
+      "line": "so x² − 2x + 3 = 0 has no real roots; the only real root of f(x) = 0 is x = −1/2",
+      "mark": "A1",
+      "why": "negative discriminant plus 'only one real root' conclusion",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(c)"
+      }
+     },
+     {
+      "line": "(T − 30)(T² + 30T − 1180) = 0",
+      "mark": "M1",
+      "why": "M1* factorise using (T − 30), A1 for T² + 30T − 1180",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "11(b)"
+      }
+     },
+     {
+      "line": "T = 22.5 (positive root, not 30)",
+      "mark": "A1",
+      "why": "the other meeting time",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "11(b)"
+      }
+     },
+     {
+      "line": "4x³ + 4x² + 7x − 5 = (2x − 1)(2x² + 3x + 5); Δ = 9 − 40 < 0 so no further solutions",
+      "mark": "E1",
+      "why": "explicit use of discriminant < 0 (after M1 A1 for the quadratic factor and M1 attempt to solve)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "6(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Long division giving 3x² and an x term [P2 nov2020 4(b)], [P2 jun2025 4(c)], [P2 jun2024 11(b)].",
+     "A second root found by the factor theorem and the factor stated [P2 nov2020 4(b)].",
+     "Formula on their quadratic instead of factorising [P1 jun2019 3(a)(ii)].",
+     "Solving the quadratic factor by formula or BC instead of the discriminant [P2 jun2025 4(c)]; calculus to show no further solutions [P1 specimen 6(b)].",
+     "Not explicitly rejecting the negative root in the kinematics cubic is condoned [P2 jun2024 11(b)]."
+    ],
+    "refused": [
+     "Calculator solutions turned into factors: M0 A0 A0 [P1 jun2022 2(b)]; quoted solver factors score no method mark [P2 nov2020 4(b)].",
+     "Graphical or turning-point arguments for 'only one real root' without the factor/discriminant scored nothing [P2 jun2025 4(c)] (examiners' report).",
+     "Extra angles in the trig 'hence solve' lose the A1 [P1 specimen 6(b)]."
+    ],
+    "dr": "Most cubic-factorising parts are DR. The quadratic factor must be derived, not read from a calculator: [P1 jun2019 3(a)(ii)] (SC B1 for bare answers), [P2 nov2020 4(b)], [P1 jun2022 2(b)] ('method must be seen'), [P2 jun2024 11(b)] ('factorisation must be shown'), [P1 specimen 6(b)] (the connection x = sin t must be shown)."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Given that (x − 1) is a factor of f(x) = 3x³ + 5x² − 4x − 4, solve f(x) = 0. [4 marks]",
+    "lines": [
+     {
+      "text": "f(1) = 3 + 5 − 4 − 4 = 0, so (x − 1) is a factor",
+      "mark": "B1",
+      "why": "Confirms the given factor (stated or implied)."
+     },
+     {
+      "text": "3x³ + 5x² − 4x − 4 ≡ (x − 1)(3x² + qx + 4); x²: q − 3 = 5 ⇒ q = 8",
+      "mark": "M1",
+      "why": "Quadratic factor by comparing coefficients, shown."
+     },
+     {
+      "text": "= (x − 1)(3x² + 8x + 4) = (x − 1)(3x + 2)(x + 2)",
+      "mark": "A1",
+      "why": "Check x term: 4 − 8 = −4 ✓. Then factorise the quadratic: 3 × 4 = 12 = 6 × 2."
+     },
+     {
+      "text": "x = 1, x = −2/3, x = −2",
+      "mark": "A1",
+      "why": "All three roots (Python confirms)."
+     }
+    ],
+    "answer": "x = 1, −2/3, −2"
+   },
+   "traps": [
+    "Stopping at linear × quadratic when 'factorise completely' is asked [P2 nov2020 4(b)].",
+    "Writing solutions as if they were factors (x = −1 ⇒ '(x − 1) is a factor') [P1 jun2022 2(b)] (examiners' report).",
+    "(−2)² written as −4 in the discriminant [P2 jun2025 4(c)] (examiners' report).",
+    "Calling (2x + 1) 'the root' — the root is x = −1/2 [P2 jun2025 4(c)].",
+    "In a trig cubic, not explaining why 2x² + 3x + 5 gives no more solutions [P1 specimen 6(b)].",
+    "Using T = 30 or a negative root, or substituting into v instead of a [P2 jun2024 11(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "You know (x + 2) is a factor of x³ − 3x² − 6x + 8. Find the quadratic factor using only the x³ and constant terms, then check it using the x² term.",
+     "answer": "(x + 2)(x² + qx + 4): x³ coefficient 1, constant 2 × 4 = 8 ✓. x²: q + 2 = −3 ⇒ q = −5. Check x term: 4 + 2q = 4 − 10 = −6 ✓. Quadratic x² − 5x + 4 = (x − 1)(x − 4)."
+    },
+    {
+     "question": "Explain why a cubic with real coefficients must have at least one real root, but may have exactly one.",
+     "answer": "A cubic goes to +∞ at one end and −∞ at the other (the x³ term dominates), and polynomials are continuous, so it must cross the x-axis. After removing that linear factor the quadratic may have Δ < 0, giving no more real roots, e.g. (x + 2)(x² − 2x + 5)."
+    },
+    {
+     "question": "4sin³t + 4sin²t + 7sin t − 5 = 0 factorises as (2 sin t − 1)(2sin²t + 3 sin t + 5) = 0. Explain fully why the only solutions in 0° ≤ t ≤ 360° are 30° and 150°.",
+     "answer": "2 sin t − 1 = 0 gives sin t = 1/2, t = 30° or 150°. The quadratic factor in s = sin t has Δ = 9 − 40 = −31 < 0, so no real s makes it zero, hence no further t."
+    }
+   ],
+   "questions": 7
   }
  ]
 }
