@@ -1010,7 +1010,7 @@ const HUB_LEDE = {
 };
 
 /* ================= the Map ================= */
-const MAP_LAYERS_ORDER = ['algebra', 'coord', 'trig', 'explog', 'calculus', 'vectors', 'stats', 'mech'];
+const MAP_LAYERS_ORDER = ['algebra', 'coord', 'trig', 'explog', 'calculus', 'vectors', 'stats', 'mech', 'technique'];
 function knowStage() { const m = {}; for (const s of D.core.plan) for (const t of s.tasks) if (t.id.startsWith('k-')) m[t.id.slice(2)] = s.id; return m; }
 function copyPrompt(k) { return `I'm studying OCR AS Level Maths (H230) on my own. Explain this from first principles: start from labelled premises (definition / convention / established result), then derive it one justified step at a time, flag with ⚠ anything that stops being true beyond AS, and end with a reasoning problem for me.\n\nTopic: ${k.name}\nStatement: ${k.text}\nSpec codes: ${(k.spec || []).join(', ') || 'see spec'}`; }
 const DEP_KEYS = ['deps', 'depends_on', 'dependencies', 'prereqs', 'prerequisites', 'requires', 'builds_on', 'parents', 'from'];
@@ -1039,7 +1039,7 @@ function mapModel(map, kn) {
   const bands = MAP_LAYERS_ORDER.map(sid => {
     const st = D.core.plan.find(s => s.id === sid);
     const ns = kn.items.filter(k => ks[k.id] === sid).sort((a, b) => b.marks - a.marks).map(k => ({ id: k.id, name: k.name, has: has.has(k.id), marks: k.marks }));
-    return { id: sid, title: st.title, sub: `${ns.length} items · ${st.marks} marks`, nodes: ns };
+    return { id: sid, title: st.title, sub: `${ns.length} items${st.marks ? ` · ${st.marks} marks` : ""}`, nodes: ns };
   }).filter(b => b.nodes.length);
   return { bands, edges: null };
 }

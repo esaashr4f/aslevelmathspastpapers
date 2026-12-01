@@ -287,6 +287,8 @@ def build_plan(parts, knowledge, templates, gaps):
                 for s in p['spec'][:1]:
                     c[sec_layer.get(s[:4], 'algebra')] += p['marks']
         k_stage[it['id']] = c.most_common(1)[0][0] if c else 'algebra'
+        if it.get('kind') in ('V', 'C'):  # exam conventions and calculator skills belong with exam technique
+            k_stage[it['id']] = 'technique'
     t_stage = {}
     for t in templates:
         c = Counter(sec_layer.get(s[:4], 'algebra') for s in t.get('spec', []))
@@ -315,7 +317,8 @@ def build_plan(parts, knowledge, templates, gaps):
         {'id': 'x-wording', 't': 'Wording drill: hypotheses, conclusions, model criticisms', 'go': 'learn-wording', 'kind': 'drill'},
         {'id': 'x-guide', 't': 'Question guide by type', 'go': 'exam-guide', 'kind': 'read'},
         {'id': 'x-calc', 't': 'Calculator: set up and the binomial functions', 'go': 'learn-calc', 'kind': 'read'},
-    ]})
+    ] + [{'id': 'k-' + it['id'], 't': it['name'], 'go': 'learn-map-' + it['id'], 'kind': 'learn', 'marks': it.get('marks', 0)}
+         for it in sorted(knowledge, key=lambda x: -x.get('marks', 0)) if k_stage[it['id']] == 'technique']})
     stages.append({'id': 'mocks', 'title': 'Timed mocks', 'blurb': 'Full papers in 90 minutes, self-marked against the real mark scheme.', 'sections': [], 'marks': 0, 'tasks': [
         {'id': 'm-1', 't': 'Mock: Paper 1, June 2024', 'go': 'prac-mock-p1-jun2024', 'kind': 'mock'},
         {'id': 'm-2', 't': 'Mock: Paper 2, June 2024', 'go': 'prac-mock-p2-jun2024', 'kind': 'mock'},
