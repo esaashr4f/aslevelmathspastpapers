@@ -18,3 +18,10 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 3. merge.py → app/data; app final design + test (Playwright desktop/phone, light/dark).
 4. Publish the artifact: page + data files + PDFs (several publishes; old-spec PDFs not published).
 5. Report to Esa what changed and what is where.
+
+## State at pause (all agents stopped cleanly)
+- app: first full build done (584 checks pass); top priority on resume = MUCH better design.
+- sims: 14 built and number-verified; 4 small text fixes + re-test left (tools/builds/sims/test.js, verify.js).
+- audit-A: items 0–18 of 46 done (0 errors, 2 risky, 5 minor); continue 19–45, then a fixer (includes jun2026 P1 1(a) probable misreading in analysis/p1-jun2026.json too).
+- skills: outline of 326 statements (tools/builds/skills/outline.txt); ids provisional; coverage counts 1415 marking-point rows worth 1425 marks.
+- map: 20 foundations only (F-ARITHMETIC … F-EXAM, capitals to avoid clashing with knowledge ids like F-sd); nodes/ideas/why/order/plain_list to do. Link to skills only after skill ids are final.
