@@ -1,0 +1,132 @@
+{
+ "audit": "analysis/audit-B.json",
+ "items": [
+  {
+   "n": 1,
+   "severity": "error",
+   "target": "map N-TRIG-range exam.detailed_reasoning; plain_list R-trig-graphs working.dr (P2 jun2019 6(b) solver claim)",
+   "source_fixed": [
+    "data/knowledge-working-A.json (R-trig-graphs.working.dr; this JSON is the source for kw-A, no item scripts exist)",
+    "analysis/examiners/p2-jun2019.json (afl Exemplar Q6(b) line no longer says DR does not ban the solver)",
+    "tools/builds/kw-C/part_c.py (stale V-detailed-reasoning alternative removed; refused line added, now identical to data/knowledge-working-C.json)",
+    "tools/builds/calculator/build.py (stale 'solver may be used' sentence replaced by the text already in data/calculator.json)"
+   ],
+   "change": "Clause 'though using the calculator's quadratic solver was accepted ... (examiners' report, Exemplar 3)' deleted. New text: write 6 sin²θ + sin θ − 2 = 0, then the method that solves it (factorise (2 sin θ − 1)(3 sin θ + 2) = 0 or formula with values substituted) before giving sin θ = 1/2, −2/3; candidates who only wrote the two roots from a calculator lost the M1; then θ values and intervals from the graph. Checked: data/memorise.json, marks-method.json, guide.json, nearmiss-guide.json, techniques.json, calculator.json contain no 'solver accepted' claim."
+  },
+  {
+   "n": 2,
+   "severity": "error",
+   "target": "skills S-STATS-009 example",
+   "source_fixed": [
+    "tools/builds/skills/defs/08-stats.txt (@gsd)"
+   ],
+   "change": "Line now '√(Σfx²/Σf − 11²) = √(1450/10 − 11²) = √24 = 4.90' (Σfx² = 4×25 + 6×225 = 1450); sympy check now asserts 1450, 24 and √24 ≈ 4.899."
+  },
+  {
+   "n": 3,
+   "severity": "error",
+   "target": "map N-DATA-variance truth.beyond_as",
+   "source_fixed": [
+    "tools/builds/map/c12_sampling_data.py"
+   ],
+   "change": "Now: '⚠ Calculators and later courses also show the n − 1 version (sx, sₙ₋₁). OCR AS uses ÷ n (σx): in P1 June 2022 8(b) only the ÷ n value 7.93 scored; 8.36 (÷ (n − 1)) did not.' Consistent with F-sd (kw-C), F-DATA foundation, calculator.json, memorise.json, marks-method.json."
+  },
+  {
+   "n": 4,
+   "severity": "risky",
+   "target": "map N-TRANS-combined",
+   "source_fixed": [
+    "tools/builds/map/c04_polynomials_graphs.py"
+   ],
+   "change": "Node kept (same id); retitled 'Describing a single transformation fully'. Statement, try_first (y = x² → (x + 3)²: translation by (−3, 0), (1,1) ↦ (−2,1)), derivation (translate/stretch/reflect) and chk now cover single transformations only, so its 17 evidence parts (all single-transformation questions) are framed as single transformations and nothing is counted as examined combined content. Added ⚠: 'Spec 1.02w: only single transformations are asked; combined ones are beyond what H230 asks.' (composition, e.g. 2(x + 1)² − 3, mentioned only inside the ⚠)."
+  },
+  {
+   "n": 5,
+   "severity": "risky",
+   "target": "skills S-LDS-003 example",
+   "source_fixed": [
+    "tools/builds/skills/defs/08-stats.txt (@ldscohort)"
+   ],
+   "change": "Question states the service window (years 5–20). Answer: everyone now aged 60 and over — those now 75+ are already 80+ at opening (75 + 5 = 80), those now 60–74 reach 80 during the 15 years (60 + 20 = 80). Check: 75+5==80 and 60+20==80."
+  },
+  {
+   "n": 6,
+   "severity": "minor",
+   "target": "map N-DATA-coding; plain_list R-stats-measures statement",
+   "source_fixed": [
+    "tools/builds/map/c12_sampling_data.py",
+    "data/knowledge.json (R-stats-measures text)",
+    "data/knowledge-working-C.json + tools/builds/kw-C/part_a.py (R-stats-measures beyond_as)"
+   ],
+   "change": "Added ⚠ 'Not named in the H230 specification; useful for understanding, not examined as such.' to the node; plain-list statement now 'Mean, median, mode, quartiles, IQR, range, variance; effect of outliers. ⚠ Coding is not named in the H230 specification: useful for understanding, not examined as such.'; same ⚠ added to the knowledge item's beyond_as."
+  },
+  {
+   "n": 7,
+   "severity": "minor",
+   "target": "skills S-STATS-004 example; map plain_list S-sampling-methods worked_example",
+   "source_fixed": [
+    "tools/builds/skills/defs/08-stats.txt (@strat)",
+    "data/knowledge-working-C.json + tools/builds/kw-C/part_d.py (S-sampling-methods)"
+   ],
+   "change": "Both examples now ask for the advantage in context (examinable answer: groups represented in proportion, E1); the calculation stays only as a '—' side illustration flagged '(not required at AS: you will only describe or critique stratified sampling)'. ⚠ added to the skill statement and the knowledge item beyond_as: you won't be asked to carry out stratified sampling (spec 2.01d); knowing the proportional idea for a comment is fine."
+  },
+  {
+   "n": 8,
+   "severity": "minor",
+   "target": "skills S-MECH-037 statement and example",
+   "source_fixed": [
+    "tools/builds/skills/defs/09-mech.txt (@n3l)"
+   ],
+   "change": "Statement: '(the car pushes down on the crate floor; the crate floor pushes up on the car)'. Example: 'The crate floor pushes up on the car with 8910 N. Force of the car on the crate?' → 8910 N downwards. Matches P2 nov2020 9 and S-MECH-023."
+  },
+  {
+   "n": 9,
+   "severity": "minor",
+   "target": "skills S-PROB-015 example",
+   "source_fixed": [
+    "tools/builds/skills/defs/08-stats.txt (@bcum)"
+   ],
+   "change": "With p = 0.318 the value is 0.0857 (scipy 0.085687); line/answer now 0.0857, with the note that the unrounded p = 0.31765… gives 0.0854 (the mark-scheme value; keep full calculator values). Check tolerance tightened to 0.00005."
+  },
+  {
+   "n": 10,
+   "severity": "minor",
+   "target": "map N-IND-fractional and N-COORD-line-models evidence",
+   "source_fixed": [
+    "tools/builds/map/c02_indices_surds.py (kw filter)",
+    "tools/builds/map/c05_coordinates_circles.py (kw filter)"
+   ],
+   "change": "N-IND-fractional now needs an index in the part (kw ^, superscripts, ½, √x, power/index): P1 jun2018 1(ii), P2 jun2019 1, P2 jun2023 2, P2 jun2025 2, P1 jun2026 1(b) left it (they remain on N-SURD-rationalise); marks 70 → 53. N-COORD-line-models kw 'per' (which matched 'perpendicular') changed to \\bper\\b: P2 jun2025 1 and P2 jun2024 8(c) left it (they remain on N-COORD-perpendicular / N-COORD-perp-bisector); marks 20 → 10."
+  },
+  {
+   "n": 11,
+   "severity": "minor",
+   "target": "skills S-PROB-005 parts (p1-jun2022 11(a)(ii) point 0)",
+   "source_fixed": [
+    "tools/builds/skills/mapping.txt"
+   ],
+   "change": "'p1jun2022 11(a)(ii) | plist pcomb pcomb' → 'pcomb pcomb pcomb': the sum-of-products M1 now maps to S-PROB-006 only."
+  },
+  {
+   "n": 12,
+   "severity": "minor",
+   "target": "map plain_list T-expand-factorise traps[2]",
+   "source_fixed": [
+    "data/knowledge-working-A.json (T-expand-factorise.traps)"
+   ],
+   "change": "Now: 'Ignoring the factor x, or drawing the curve touching the axis at x = 0 instead of x = 3 [P1 jun2018 6(ii)] (examiners' report); drawing the curve crossing the axis at the repeated root x = 3 instead of touching it loses the A1 (mark scheme).' (checked against analysis/examiners/p1-jun2018.json and analysis/p1-jun2018.json)."
+  }
+ ],
+ "caret_item": "Skipped as allowed: the ^ powers in skills/map/guide are mostly fractional or expression exponents (x^(3/2), e^(−kt), 2^(3x)) with no clean Unicode form, and the integer ones in map.json come mostly from past-paper context strings in knowledge-index.json; a bulk rewrite risked errors.",
+ "rebuilt": [
+  "python3 tools/builds/skills/build.py → 301 skills; rows 1415/1415; marks 1425/1425; spec 104/104; learn-last 9",
+  "python3 tools/builds/map/build.py → 212 nodes, 113 plain-list items, complete",
+  "python3 tools/builds/map/verify.py → ALL CHECKS PASSED (212 chk, parts covered 531/531)",
+  "python3 tools/check_knowmap.py → all OK; python3 tools/check_examiners.py → all OK"
+ ],
+ "not_touched": [
+  "data/walkthroughs/*.json",
+  "app/data/* (regenerate with tools/merge.py: app/data/core.json still carries the old examiners' Exemplar Q6(b) line until then)",
+  "historical audit logs (analysis/audit-A*.json, audit-teaching*.json)"
+ ]
+}
