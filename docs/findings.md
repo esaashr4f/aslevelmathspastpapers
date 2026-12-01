@@ -28,3 +28,9 @@
 - Extra solutions inside the interval cost the A1 (7); impossible roots must be rejected with a reason, not crossed out (6).
 - Large Data Set questions: compare with a contrast, not one column (6). Missing + c (6). Line before a given answer must be shown (6).
 - Drift: "reject H1" accepted in 2019/2022, refused 2024–2026. Integral sign/dx left in the answer penalised in 2018, ignored in 2019. 2018 accepts 2 s.f., later schemes 3 s.f.
+
+## Paper 2 examiners' reports (7 reports, 183 parts: 42 well, 83 mixed, 58 poor)
+- Top causes: incomplete-solution 30, misconception 30, mechanics-setup 25, wrong-method 21, accuracy-form 18; method-not-shown and proof-rigour 17 each (DR calculator-only answers criticised in every report).
+- Repeat errors across years: integrating velocity without splitting where direction changes (distance vs displacement: nov2020, jun2022, jun2023);
+  new acceleration after a string breaks/slackens (2018, 2019, 2022, 2023, 2025); set/interval notation (2022–2025); exact answers ignored (2022, 2024, 2025).
+- Nov 2020 report is brief (lists of challenging vs well-done questions), so its verdicts are coarser.
