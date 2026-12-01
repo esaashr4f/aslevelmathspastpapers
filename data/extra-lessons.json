@@ -1,0 +1,3027 @@
+{
+ "title": "Extra lessons for examined topics with no other source",
+ "qualification": "OCR AS Level Mathematics A (H230)",
+ "written_for": "docs/learner-profile.md and docs/writing-standard.md: premises labelled, results derived, concrete case first, exam technique separate, ⚠ where AS simplifies.",
+ "verification": "Every number in these lessons was checked in Python (scratchpad build.py), with exact fractions for probabilities and brute-force interval checks for every trigonometric inequality. Real-question references were checked against analysis/p{1,2}-*.json; traps cite the mark schemes (text/p*-ms.txt) and the examiners' reports (analysis/examiners/).",
+ "schema": {
+  "lesson_keys": [
+   "id",
+   "title",
+   "why",
+   "premises",
+   "words",
+   "concrete_case",
+   "explain",
+   "derivations",
+   "beyond_as",
+   "method",
+   "exam_technique",
+   "worked",
+   "diagram",
+   "calculator",
+   "traps",
+   "reasoning_checks",
+   "practice",
+   "real_questions"
+  ],
+  "mark_codes": "M1, A1, B1, E1 (several codes separated by spaces when one line earns more than one mark); empty string for a line that earns no mark on its own"
+ },
+ "lessons": [
+  {
+   "id": "venn",
+   "title": "Venn diagrams, set notation and the rules of probability",
+   "why": "Probability questions in Paper 1 Section B are built on sets: 'neither', 'only', 'at least one', 'given that'. Real evidence: jun2019 P1 Q12 (4 marks, three-set Venn diagram, two people chosen without replacement) was answered poorly; the examiners say most candidates multiplied two simple fractions and ignored the overlap between the events. jun2023 P1 Q9(b) (3 marks) was answered fully by fewer than half, mostly because they used 50 people instead of the 45 who passed at least one subject. Conditional probability read from a table appears in jun2024 P1 Q10(b) and nov2021 P1 Q10(b)(ii). The same ideas (complement, addition, conditional probability, independence) are the foundations of tree diagrams, the binomial distribution and hypothesis testing, so they are worth understanding from the definitions up.",
+   "premises": [
+    {
+     "statement": "A set is a collection of distinct objects, called its elements. We write x ∈ A for 'x is an element of A'.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The sample space S (also written ξ or U, 'the universal set') is the set of all possible outcomes of an experiment. An event is any subset of S.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A ∩ B ('A intersection B') is the set of elements in both A and B. A ∪ B ('A union B') is the set of elements in A or B or both. A′ ('A complement', 'not A') is the set of elements of S that are not in A.",
+     "kind": "definition"
+    },
+    {
+     "statement": "n(A) means the number of elements in a finite set A.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Classical (equally likely) probability: if every outcome in a finite sample space S is equally likely, P(A) = n(A)/n(S). (Laplace, 1812/1814.)",
+     "kind": "definition"
+    },
+    {
+     "statement": "Kolmogorov's axioms (1933): (1) P(A) ≥ 0 for every event A; (2) P(S) = 1; (3) if A and B are mutually exclusive (A ∩ B = ∅) then P(A ∪ B) = P(A) + P(B). The classical definition satisfies all three, and every rule below follows from them.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Events A and B are mutually exclusive if they cannot both happen: A ∩ B = ∅, so P(A ∩ B) = 0.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B)/P(B), defined when P(B) > 0. (Derived below for equally likely outcomes; in Kolmogorov's system it is taken as the definition.)",
+     "kind": "definition"
+    },
+    {
+     "statement": "Events A and B are independent if P(A ∩ B) = P(A) × P(B). When P(B) > 0 this is the same as P(A | B) = P(A): knowing B happened does not change the probability of A.",
+     "kind": "definition"
+    },
+    {
+     "statement": "In a Venn diagram the rectangle is S, each event is a closed curve, and each region of the picture holds a number of elements (or a probability). Every element lies in exactly one region.",
+     "kind": "convention"
+    }
+   ],
+   "words": [
+    {
+     "term": "outcome",
+     "meaning": "One possible result of an experiment, e.g. 'the chosen student is Ali'."
+    },
+    {
+     "term": "sample space (S, ξ)",
+     "meaning": "The set of all outcomes. Drawn as the rectangle of a Venn diagram."
+    },
+    {
+     "term": "event",
+     "meaning": "A set of outcomes, e.g. 'the chosen student studies Physics'. Drawn as a circle (or other closed curve)."
+    },
+    {
+     "term": "intersection A ∩ B",
+     "meaning": "Outcomes in both A and B. The overlap of the circles. Words: 'A and B', 'both'."
+    },
+    {
+     "term": "union A ∪ B",
+     "meaning": "Outcomes in A or B or both. Everything inside at least one circle. Words: 'A or B', 'at least one of A, B'."
+    },
+    {
+     "term": "complement A′",
+     "meaning": "Outcomes not in A. Everything in the rectangle outside circle A. Words: 'not A'."
+    },
+    {
+     "term": "neither",
+     "meaning": "In neither A nor B: the region outside both circles, A′ ∩ B′ = (A ∪ B)′."
+    },
+    {
+     "term": "only A",
+     "meaning": "In A but not in B (or any other set drawn): A ∩ B′ for two sets."
+    },
+    {
+     "term": "exactly one",
+     "meaning": "In one set and not the other: (A ∩ B′) ∪ (A′ ∩ B)."
+    },
+    {
+     "term": "mutually exclusive",
+     "meaning": "Cannot both happen: the circles do not overlap (or the overlap holds 0)."
+    },
+    {
+     "term": "independent",
+     "meaning": "One event happening does not change the probability of the other. Tested by P(A ∩ B) = P(A)P(B). It is about probabilities, not about the picture."
+    },
+    {
+     "term": "conditional probability P(A | B)",
+     "meaning": "The probability of A when we already know B has happened. Read 'A given B'. The vertical bar | means 'given that'."
+    },
+    {
+     "term": "∅",
+     "meaning": "The empty set: a set with no elements."
+    },
+    {
+     "term": "inclusion–exclusion",
+     "meaning": "The counting rule n(A ∪ B) = n(A) + n(B) − n(A ∩ B) and its extension to three sets."
+    }
+   ],
+   "concrete_case": "A class has 30 students. 18 study Physics (P), 12 study Chemistry (C), and 7 study both. Build the diagram from the middle out. (1) Both: 7 goes in the overlap. (2) Physics only: 18 − 7 = 11. (3) Chemistry only: 12 − 7 = 5. (4) At least one subject: 11 + 7 + 5 = 23. (5) Neither: 30 − 23 = 7. Check: 11 + 7 + 5 + 7 = 30. Now probabilities for one student picked at random (each student equally likely): P(P) = 18/30 = 3/5; P(P ∩ C) = 7/30; P(P ∪ C) = 23/30; P(neither) = 7/30; P(exactly one) = (11 + 5)/30 = 16/30 = 8/15. Notice 18/30 + 12/30 = 30/30, which is NOT P(P ∪ C) = 23/30: adding the two circles counts the 7 overlap students twice, and 30/30 − 7/30 = 23/30. Conditional: if we are told the student studies Physics, only the 18 Physics students are possible, and 7 of them study Chemistry, so P(C | P) = 7/18 ≈ 0.389. That is not the same as P(C) = 12/30 = 0.4, and not the same as P(P | C) = 7/12 ≈ 0.583. Independence test: P(P) × P(C) = (18/30)(12/30) = 216/900 = 0.24, but P(P ∩ C) = 7/30 ≈ 0.2333. They are close but not equal, so P and C are not independent. If exactly 7.2 students studied both they would be independent, which is impossible with whole people — independence is a statement about exact numbers.",
+   "explain": [
+    "What a Venn diagram is. The rectangle is the sample space S: every outcome that could happen. Each circle is an event. Two circles cut the rectangle into 4 regions: A only (A ∩ B′), both (A ∩ B), B only (A′ ∩ B), neither (A′ ∩ B′). Three circles cut it into 8 regions. Because the regions do not overlap and together fill S, every outcome is in exactly one region, so the region numbers add up to n(S) (or the region probabilities add up to 1). That single fact is what makes a Venn diagram a calculating tool, not just a picture.",
+    "Why work from the middle out. Word problems usually give totals such as 'n(A) = 18' or 'n(A ∩ B) = 10'. A total like n(A) is a sum of several regions. The only region that is never part of a larger given total is the innermost one (A ∩ B for two sets; A ∩ B ∩ C for three). So you place that first, then subtract it from each pairwise total to get the 'exactly these two' regions, then subtract those from each single total to get the 'only' regions, and finally subtract everything from n(S) to get 'neither'. Each step uses only numbers you have already placed, so nothing is counted twice.",
+    "From counts to probabilities. If one element is chosen at random, 'at random' means every element is equally likely. Then the classical definition P(A) = n(A)/n(S) applies to every region and every union of regions. If the diagram shows probabilities instead of counts, the same reading applies with n(S) replaced by 1.",
+    "Union and the addition rule. To count A ∪ B you want each element once. n(A) + n(B) counts the elements of A ∩ B twice (once in each circle), so subtract n(A ∩ B) once: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Dividing by n(S) gives P(A ∪ B) = P(A) + P(B) − P(A ∩ B). The derivation section proves this from Kolmogorov's axioms, so it holds even when outcomes are not equally likely.",
+    "Complement. A and A′ are mutually exclusive and together make S. So P(A) + P(A′) = P(S) = 1, giving P(A′) = 1 − P(A). This is why 'neither' = 1 − P(A ∪ B): neither is the complement of 'at least one'.",
+    "Conditional probability as shrinking the sample space. 'Given that B has happened' removes every outcome outside B. The new sample space is B. Inside it, the outcomes where A also happens are those in A ∩ B. With equally likely outcomes, P(A | B) = n(A ∩ B)/n(B). On a Venn diagram: cover everything outside circle B; the answer is (overlap)/(whole of B). The denominator is the 'given' set, never the whole rectangle.",
+    "Mutually exclusive versus independent. These are different kinds of statement. Mutually exclusive is about sets: the overlap is empty, P(A ∩ B) = 0. Independent is about probabilities: P(A ∩ B) = P(A)P(B). If both P(A) > 0 and P(B) > 0, then P(A)P(B) > 0, so mutually exclusive events can never be independent. In fact they are strongly dependent: if A happens, B certainly does not. You cannot see independence by looking at the shape of a Venn diagram; you must compute both sides and compare.",
+    "How to test independence with numbers. Compute P(A) and P(B) from the totals of each circle, multiply, and compare with P(A ∩ B) read from the overlap. Equal means independent; not equal means not independent. Equivalent tests: P(A | B) = P(A), or P(B | A) = P(B). Any one is enough, because each is equivalent to the product form when the probabilities are not 0.",
+    "Three sets. Three circles A, B, C give 8 regions: A only, B only, C only, A ∩ B only (that is A ∩ B ∩ C′), A ∩ C only, B ∩ C only, A ∩ B ∩ C, and none. Exam questions often name a combined event such as 'studies Geography but not Psychology' = G ∩ P′; shade it region by region before adding. The extended addition rule is n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C); it is derived below by counting how many times each element is counted.",
+    "Provenance. Euler drew circle diagrams for logic in his Letters to a German Princess (written 1760s, published 1768). John Venn, a Cambridge logician, introduced the diagrams that carry his name in 1880 ('On the diagrammatic and mechanical representation of propositions and reasonings', Philosophical Magazine): unlike Euler's, Venn's diagrams draw every possible region, even empty ones, and mark the empty ones, which is exactly why they work for calculation. George Boole (The Laws of Thought, 1854) had already treated 'and', 'or' and 'not' as an algebra. Andrey Kolmogorov (Grundbegriffe der Wahrscheinlichkeitsrechnung, 1933) built all of probability on three axioms about sets, which is the system used in this lesson and in all modern probability."
+   ],
+   "derivations": [
+    {
+     "result": "Complement rule: P(A′) = 1 − P(A)",
+     "steps": [
+      "Premise (definition): A′ is everything in S not in A, so A ∩ A′ = ∅ and A ∪ A′ = S.",
+      "Because A and A′ are mutually exclusive, axiom 3 gives P(A ∪ A′) = P(A) + P(A′).",
+      "But A ∪ A′ = S and axiom 2 gives P(S) = 1. So P(A) + P(A′) = 1.",
+      "Rearrange: P(A′) = 1 − P(A). Consequence: P(∅) = 1 − P(S) = 0, and since P(A′) ≥ 0, P(A) ≤ 1."
+     ]
+    },
+    {
+     "result": "Addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+     "steps": [
+      "Counting version first. In the concrete case n(P) = 18, n(C) = 12, n(P ∩ C) = 7. The 7 students in both are inside circle P and inside circle C, so n(P) + n(C) = 30 counts them twice. Each student in A ∪ B should be counted once: n(P ∪ C) = 18 + 12 − 7 = 23. In general n(A ∪ B) = n(A) + n(B) − n(A ∩ B); divide by n(S) for equally likely outcomes.",
+      "General proof from the axioms (no equal-likelihood needed). Split A ∪ B into two pieces that do not overlap: A, and the part of B outside A, B ∩ A′. So A ∪ B = A ∪ (B ∩ A′) with A ∩ (B ∩ A′) = ∅.",
+      "Axiom 3: P(A ∪ B) = P(A) + P(B ∩ A′).   (i)",
+      "Split B the same way: B = (B ∩ A) ∪ (B ∩ A′), and these two pieces do not overlap. Axiom 3: P(B) = P(A ∩ B) + P(B ∩ A′), so P(B ∩ A′) = P(B) − P(A ∩ B).   (ii)",
+      "Substitute (ii) into (i): P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+      "Special case: if A and B are mutually exclusive, P(A ∩ B) = 0 and the rule reduces to axiom 3."
+     ]
+    },
+    {
+     "result": "Conditional probability: P(A | B) = P(A ∩ B)/P(B)",
+     "steps": [
+      "Concrete: in the class, 'given the student studies Physics' leaves 18 possible students, all equally likely. 7 of them study Chemistry. So P(C | P) = 7/18.",
+      "General counting: knowing B happened, the possible outcomes are the n(B) outcomes of B, still equally likely among themselves (nothing in the information favours one over another). The favourable ones are those also in A: n(A ∩ B). So P(A | B) = n(A ∩ B)/n(B).",
+      "Divide top and bottom by n(S): P(A | B) = [n(A ∩ B)/n(S)] / [n(B)/n(S)] = P(A ∩ B)/P(B).",
+      "This last form uses only probabilities, so it is taken as the definition of conditional probability in general (Kolmogorov). It needs P(B) > 0: you cannot condition on something impossible.",
+      "Check it behaves like a probability: P(B | B) = P(B)/P(B) = 1 (B is now the whole sample space), and P(A | B) + P(A′ | B) = [P(A ∩ B) + P(A′ ∩ B)]/P(B) = P(B)/P(B) = 1."
+     ]
+    },
+    {
+     "result": "Multiplication rule: P(A ∩ B) = P(B) × P(A | B) = P(A) × P(B | A)",
+     "steps": [
+      "Multiply both sides of P(A | B) = P(A ∩ B)/P(B) by P(B).",
+      "Swapping the names gives P(A ∩ B) = P(A)P(B | A). This is the rule behind multiplying along tree-diagram branches (next lesson)."
+     ]
+    },
+    {
+     "result": "Independence: P(A | B) = P(A) is equivalent to P(A ∩ B) = P(A)P(B)",
+     "steps": [
+      "Suppose P(B) > 0 and P(A | B) = P(A). Then P(A ∩ B)/P(B) = P(A), so P(A ∩ B) = P(A)P(B).",
+      "Conversely, if P(A ∩ B) = P(A)P(B) and P(B) > 0, divide by P(B): P(A | B) = P(A).",
+      "The product form is symmetric in A and B, so independence of A from B is the same as independence of B from A (when P(A) > 0, P(B | A) = P(B) too).",
+      "It also works when P(B) = 0, where P(A | B) is undefined; that is why the product form is the official definition."
+     ]
+    },
+    {
+     "result": "Mutually exclusive events with non-zero probabilities are never independent",
+     "steps": [
+      "Mutually exclusive: P(A ∩ B) = 0.",
+      "If P(A) > 0 and P(B) > 0, then P(A)P(B) > 0.",
+      "So P(A ∩ B) ≠ P(A)P(B): not independent. Intuition matching the logic: knowing A happened makes P(B | A) = 0, which is a change from P(B) > 0."
+     ]
+    },
+    {
+     "result": "If A and B are independent, so are A and B′",
+     "steps": [
+      "A splits into A ∩ B and A ∩ B′ (no overlap), so P(A ∩ B′) = P(A) − P(A ∩ B).",
+      "Independence: P(A ∩ B) = P(A)P(B). So P(A ∩ B′) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(B′)."
+     ]
+    },
+    {
+     "result": "Three-set inclusion–exclusion: n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)",
+     "steps": [
+      "Check how many times the right-hand side counts an element, depending on how many of the sets it belongs to.",
+      "In exactly one set: counted once in the single totals, 0 times in the pair terms, 0 in the triple term: 1 − 0 + 0 = 1.",
+      "In exactly two sets, say A and B: counted in n(A) and n(B) (2 times), subtracted once in n(A ∩ B), not in the triple: 2 − 1 + 0 = 1.",
+      "In all three: counted 3 times in singles, subtracted 3 times in pairs (A ∩ B, A ∩ C, B ∩ C), added once in the triple: 3 − 3 + 1 = 1.",
+      "In none: counted 0 times. So every element of A ∪ B ∪ C is counted exactly once and nothing else is counted: the formula is n(A ∪ B ∪ C)."
+     ]
+    },
+    {
+     "result": "De Morgan's laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′",
+     "steps": [
+      "An outcome is in (A ∪ B)′ exactly when it is not in A or B, i.e. not in A and not in B, i.e. in A′ ∩ B′. So 'neither' = (A ∪ B)′ = A′ ∩ B′.",
+      "An outcome is in (A ∩ B)′ exactly when it is not in both, i.e. it misses at least one: in A′ ∪ B′. (Augustus De Morgan, 1847.)"
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ The classical formula P(A) = n(A)/n(S) only works when the outcomes are equally likely. 'Chosen at random' in an exam means exactly this. A die that is biased, or 'pass/fail' with different rates, does not have equally likely outcomes; then you must use probabilities on the diagram, not counts.",
+    "⚠ Kolmogorov's third axiom is really about infinitely many mutually exclusive events (countable additivity). AS only needs the finite version.",
+    "⚠ For infinite sample spaces (e.g. a random point on a line), an event can have probability 0 without being impossible. So 'P(A ∩ B) = 0' and 'A ∩ B = ∅' are not quite the same thing in general. At AS every sample space is finite or the distinction never arises.",
+    "⚠ For three events, independence needs more than each pair being independent: A, B, C are mutually independent only if also P(A ∩ B ∩ C) = P(A)P(B)P(C). Pairwise independence does not imply this (classic example: two fair coin flips with A = first head, B = second head, C = both the same).",
+    "⚠ OCR's AS specification puts conditional probability in context (Venn diagrams, two-way tables, 'given that' wording); the formula P(A | B) = P(A ∩ B)/P(B) and set-notation conditional questions in full generality are developed further in the full A level (Year 2 statistics). The idea is identical.",
+    "What the exam expects: reading regions and simple unions from a diagram, completing diagrams from words, conditional probability by restricting to the 'given' group, independence tests by comparing P(A ∩ B) with P(A)P(B), and two-person selections without replacement from a diagram (jun2019 Q12, jun2023 Q9(b))."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Write down what S is and how big it is (e.g. 'S = the 100 students').",
+     "why": "Every probability is a fraction of S, and later conditional questions change S; you need to know what you started with."
+    },
+    {
+     "step": 2,
+     "do": "Draw the rectangle and one circle per event, overlapping so that every possible region exists (4 regions for two sets, 8 for three).",
+     "why": "Venn's rule: draw every region even if it may be empty; otherwise you cannot place a number in it."
+    },
+    {
+     "step": 3,
+     "do": "Put the innermost number first (all of the sets at once). If it is unknown, call it x.",
+     "why": "It is the only region that is not part of a bigger given total, so it must be known before you can subtract."
+    },
+    {
+     "step": 4,
+     "do": "Fill the 'exactly two' regions: given pairwise total minus the middle. Then the 'only' regions: given single total minus every region of that circle already filled.",
+     "why": "Each given total is the sum of the regions inside it; subtracting the parts already known leaves the missing part."
+    },
+    {
+     "step": 5,
+     "do": "Fill 'neither': n(S) minus the sum of all regions inside the circles. If you used x, form an equation from a total you have not yet used and solve it.",
+     "why": "The regions partition S, so they must add to n(S) (or to 1)."
+    },
+    {
+     "step": 6,
+     "do": "Check: add all regions and confirm you get n(S) (or 1). Check every given total by adding its regions.",
+     "why": "One subtraction slip spreads to every answer; this check catches it in seconds."
+    },
+    {
+     "step": 7,
+     "do": "Translate the question into set notation and shade the regions it means (e.g. 'Geography but not Psychology' = G ∩ P′).",
+     "why": "Words like 'or', 'only', 'neither', 'at least one' each correspond to a definite set of regions; shading prevents missing one."
+    },
+    {
+     "step": 8,
+     "do": "For 'given that B': cover everything outside B. Answer = (regions of the event inside B) ÷ (total of B).",
+     "why": "Conditional probability = proportion within the restricted sample space B."
+    },
+    {
+     "step": 9,
+     "do": "For independence: compute P(A), P(B), P(A ∩ B) as exact fractions; compare P(A ∩ B) with P(A) × P(B) and state the conclusion in words.",
+     "why": "Independence is defined by this equation; a rounded comparison can mislead when the numbers are close."
+    }
+   ],
+   "exam_technique": [
+    "Write the probability statement you are finding before the number, e.g. 'P(M) = 20/50 = 0.4' — notation is part of the communication and makes method marks easy to award.",
+    "Fractions are accepted and are exact; decimals must be exact or 3 s.f. 'oe' in mark schemes means any equivalent form (e.g. 55/400, 11/80, 0.1375 or 0.138 all scored in nov2021 Q10(b)(i)). Once a correct answer is seen, later wrong simplification is usually ignored ('isw'), but simplifying 20/45 to 4/9 and then slipping cost marks in jun2023 Q9(b): if you simplify, do it carefully, or leave the fraction unsimplified.",
+    "For a conditional answer, show the fraction with the 'given' total as denominator, e.g. P(adult | town A) = 55/120. The mark scheme (nov2021 Q10(b)(ii)) gives the mark for 55/120 oe, and 55/400 scores 0.",
+    "For selections without replacement from a diagram, write the products in full, e.g. 25/100 × 36/99. In jun2019 Q12 every method mark is for a correct product being SEEN; a final answer without products risks 0 if anything is wrong.",
+    "When asked whether events are independent, state the comparison and a conclusion in words: 'P(A)P(B) = 0.24 ≠ 7/30 = P(A ∩ B), so A and B are not independent.' A number without a conclusion is incomplete.",
+    "Do not draw a tree diagram when one line of fractions does the job: the jun2023 examiners' report says many over-complicated Q9(b) with trees and made summing errors, while the best answers were a single product 20/45 × 19/44.",
+    "Command words: 'Find' allows a correct answer alone to score; 'Determine' and 'Show that' need the working (see the command-word rules in the examiners' reports)."
+   ],
+   "worked": [
+    {
+     "question": "80 people were asked whether they own a dog (D) and whether they own a cat (C). 45 own a dog, 30 own a cat and 12 own neither. (a) Draw a Venn diagram showing the number in each region. (b) One of the 80 is chosen at random. Find P(owns exactly one of the two). (c) A dog owner is chosen at random. Find the probability that this person also owns a cat. (d) Determine whether the events D and C are independent.",
+     "lines": [
+      {
+       "text": "At least one pet: n(D ∪ C) = 80 − 12 = 68.",
+       "mark": "M1",
+       "why": "'Neither' is the complement of 'at least one', so subtract from the total. This is the step most people miss: the overlap is not given directly."
+      },
+      {
+       "text": "n(D ∩ C) = n(D) + n(C) − n(D ∪ C) = 45 + 30 − 68 = 7.",
+       "mark": "M1",
+       "why": "Addition rule rearranged: the 7 people who own both were counted twice in 45 + 30."
+      },
+      {
+       "text": "Dog only = 45 − 7 = 38; cat only = 30 − 7 = 23; neither = 12. Check: 38 + 7 + 23 + 12 = 80.",
+       "mark": "A1",
+       "why": "All four regions correct; the check confirms the partition."
+      },
+      {
+       "text": "(b) P(exactly one) = (38 + 23)/80 = 61/80 (= 0.7625).",
+       "mark": "B1",
+       "why": "'Exactly one' = dog only or cat only; these regions do not overlap, so add."
+      },
+      {
+       "text": "(c) P(C | D) = n(C ∩ D)/n(D) = 7/45 (≈ 0.156).",
+       "mark": "B1",
+       "why": "Given a dog owner: the sample space shrinks to the 45 dog owners."
+      },
+      {
+       "text": "(d) P(D) × P(C) = (45/80)(30/80) = 1350/6400 = 27/128 ≈ 0.211.",
+       "mark": "M1",
+       "why": "Product of the two separate probabilities."
+      },
+      {
+       "text": "P(D ∩ C) = 7/80 ≈ 0.0875 ≠ 27/128, so D and C are not independent.",
+       "mark": "A1",
+       "why": "Comparison with the overlap and a conclusion in words. Equivalent: P(C | D) = 7/45 ≈ 0.156 ≠ P(C) = 0.375."
+      }
+     ],
+     "answer": "(a) D only 38, both 7, C only 23, neither 12. (b) 61/80. (c) 7/45. (d) Not independent (7/80 ≠ 27/128)."
+    },
+    {
+     "question": "In a year group of 100 students (the universal set ξ), each may study French (F), German (G) and Spanish (S). 40 study French, 30 study German and 35 study Spanish. 10 study French and German, 9 study French and Spanish, 7 study German and Spanish, and 4 study all three. (a) Complete a three-set Venn diagram. (b) Find the probability that a randomly chosen student studies exactly two of the languages. (c) A student who studies at least two of the languages is chosen at random. Find the probability that this student studies French.",
+     "lines": [
+      {
+       "text": "Middle: n(F ∩ G ∩ S) = 4.",
+       "mark": "",
+       "why": "Start in the middle: the triple overlap is inside every other total."
+      },
+      {
+       "text": "Exactly two: F ∩ G only = 10 − 4 = 6; F ∩ S only = 9 − 4 = 5; G ∩ S only = 7 − 4 = 3.",
+       "mark": "M1",
+       "why": "'10 study French and German' includes the 4 who also study Spanish."
+      },
+      {
+       "text": "Only one: F only = 40 − 6 − 5 − 4 = 25; G only = 30 − 6 − 3 − 4 = 17; S only = 35 − 5 − 3 − 4 = 23.",
+       "mark": "M1",
+       "why": "Each single total minus every region already placed inside that circle."
+      },
+      {
+       "text": "Neither: 100 − (25 + 17 + 23 + 6 + 5 + 3 + 4) = 100 − 83 = 17. Check by inclusion–exclusion: 40 + 30 + 35 − 10 − 9 − 7 + 4 = 83.",
+       "mark": "A1",
+       "why": "All 8 regions correct; two independent routes give 83."
+      },
+      {
+       "text": "(b) P(exactly two) = (6 + 5 + 3)/100 = 14/100 = 7/50.",
+       "mark": "B1",
+       "why": "'Exactly two' excludes the 4 in all three."
+      },
+      {
+       "text": "(c) At least two: 6 + 5 + 3 + 4 = 18 students. Of these, French: 6 + 5 + 4 = 15.",
+       "mark": "M1",
+       "why": "Restrict the sample space to the 18; count the French ones inside it."
+      },
+      {
+       "text": "P(F | at least two) = 15/18 = 5/6.",
+       "mark": "A1",
+       "why": "Conditional probability = favourable inside the restricted set ÷ size of the restricted set."
+      }
+     ],
+     "answer": "(a) F only 25, G only 17, S only 23, F∩G only 6, F∩S only 5, G∩S only 3, all three 4, none 17. (b) 7/50. (c) 5/6."
+    },
+    {
+     "question": "Events A and B satisfy P(A) = 0.4, P(B) = 0.5 and P(A ∪ B) = 0.7. (a) Find P(A ∩ B). (b) Show that A and B are independent. (c) Find P(A | B′). (d) Complete a Venn diagram showing the probability in each region.",
+     "lines": [
+      {
+       "text": "(a) P(A ∪ B) = P(A) + P(B) − P(A ∩ B), so 0.7 = 0.4 + 0.5 − P(A ∩ B).",
+       "mark": "M1",
+       "why": "Addition rule with the one unknown."
+      },
+      {
+       "text": "P(A ∩ B) = 0.2.",
+       "mark": "A1",
+       "why": ""
+      },
+      {
+       "text": "(b) P(A) × P(B) = 0.4 × 0.5 = 0.2 = P(A ∩ B), so A and B are independent.",
+       "mark": "B1",
+       "why": "'Show' needs both sides and the conclusion."
+      },
+      {
+       "text": "(c) P(A ∩ B′) = P(A) − P(A ∩ B) = 0.4 − 0.2 = 0.2; P(B′) = 1 − 0.5 = 0.5.",
+       "mark": "M1",
+       "why": "A splits into the part inside B and the part outside B."
+      },
+      {
+       "text": "P(A | B′) = 0.2/0.5 = 0.4.",
+       "mark": "A1",
+       "why": "Equal to P(A): consistent with independence (A is independent of B′ too, as derived)."
+      },
+      {
+       "text": "(d) A only 0.2, A ∩ B 0.2, B only 0.5 − 0.2 = 0.3, neither 1 − 0.7 = 0.3. Total 0.2 + 0.2 + 0.3 + 0.3 = 1.",
+       "mark": "B1",
+       "why": "Regions of a probability Venn diagram sum to 1."
+      }
+     ],
+     "answer": "(a) 0.2 (b) 0.4 × 0.5 = 0.2 = P(A ∩ B) so independent (c) 0.4 (d) 0.2, 0.2, 0.3, 0.3."
+    },
+    {
+     "question": "In a club of 40 members, 18 play hockey only, 9 play netball only, 6 play both, and the rest play neither. Two different members are chosen at random from those who play at least one of the two sports. Determine the probability that both play netball.",
+     "lines": [
+      {
+       "text": "Play at least one: 18 + 9 + 6 = 33. The 7 who play neither are not eligible.",
+       "mark": "B1",
+       "why": "The selection is from those who play at least one sport, so S is now 33, not 40 (the jun2023 Q9(b) trap)."
+      },
+      {
+       "text": "Netball players among them: 9 + 6 = 15.",
+       "mark": "B1",
+       "why": "Netball = netball only + both."
+      },
+      {
+       "text": "P(both netball) = 15/33 × 14/32.",
+       "mark": "M1",
+       "why": "Without replacement: after one netball player is chosen, 14 netball players remain among 32 people."
+      },
+      {
+       "text": "= 210/1056 = 35/176 ≈ 0.199.",
+       "mark": "A1",
+       "why": "Exact fraction, or 3 s.f."
+      }
+     ],
+     "answer": "35/176 ≈ 0.199"
+    }
+   ],
+   "diagram": "Main teaching diagram (two sets): a rectangle labelled S = 30 students in the top-left corner. Two overlapping circles, left labelled P (Physics), right labelled C (Chemistry), overlapping about one third of their width. Numbers: 11 in the left-only crescent, 7 in the lens-shaped overlap, 5 in the right-only crescent, 7 in the rectangle outside both circles (bottom-right corner). Second diagram (three sets, for worked example 2): rectangle labelled ξ = 100 (ξ used here because S names the Spanish set); three circles F (top-left), G (top-right), S for Spanish (bottom-centre) in the standard symmetric arrangement so that all 8 regions exist. Numbers: F only 25, G only 17, S only 23, F∩G only 6 (top centre lens), F∩S only 5 (left lens), G∩S only 3 (right lens), centre 4, outside 17. Optional shading strip under the diagrams showing six small copies of the two-set diagram with one shaded set each: A ∩ B, A ∪ B, A′, A ∩ B′ ('A only'), (A ∪ B)′ ('neither'), and the region B with A ∩ B darker (for P(A | B) = dark ÷ all of B).",
+   "calculator": "Use exact fractions (calculator lesson 'exact-fractions-surds'): [□/□] numerator [▼] denominator [▶]. For a without-replacement product type [□/□] 25 [▼] 100 [▶] [×] [□/□] 36 [▼] 99 [▶] [+] … [EXE]; in MathI/MathO the result appears as a reduced fraction (e.g. 87/550) and [FORMAT] > Decimal gives 0.1581818…. For an independence test compute P(A) × P(B) as a fraction and compare it exactly with P(A ∩ B). The calculator cannot draw or fill the diagram; the subtractions are yours.",
+   "traps": [
+    {
+     "wrong": "Using the whole group as the denominator after the question restricts it: 20/50 × 19/49 for 'two people chosen from those who passed at least one subject'.",
+     "right": "Find the restricted group first (50 − 5 = 45 passed at least one), then 20/45 × 19/44 = 19/99.",
+     "evidence": "jun2023 P1 Q9(b): examiners' report lists 20/50 × 19/49 ignoring the 5 who passed neither as a common error; the mark scheme's B1 is for the restricted total 45."
+    },
+    {
+     "wrong": "Dividing by the whole table total for a 'given that' question: P(adult | town A) = 55/400.",
+     "right": "Divide by the total of the given group: 55/120.",
+     "evidence": "nov2021 P1 Q10(b)(ii): mark scheme B1 for 55/120 oe; jun2024 P1 Q10(b): examiners note 35/60 and dividing by 42 instead of 40 as errors."
+    },
+    {
+     "wrong": "Multiplying two totals when the events overlap: P(1st History, 2nd Geography-not-Psychology) = 43/100 × 37/99.",
+     "right": "Split by whether the first student is also in the second event: 25/100 × 36/99 + 18/100 × 37/99 = 87/550.",
+     "evidence": "jun2019 P1 Q12: examiners' report says most candidates did this and scored 0; marks needed products like 25/100 × 36/99."
+    },
+    {
+     "wrong": "Thinking 'mutually exclusive' and 'independent' mean the same thing, or that non-overlapping circles show independence.",
+     "right": "Mutually exclusive: P(A ∩ B) = 0. Independent: P(A ∩ B) = P(A)P(B). With non-zero probabilities, mutually exclusive events are always dependent.",
+     "evidence": "Specification 2.03a requires both ideas to be understood and used separately."
+    },
+    {
+     "wrong": "Treating '10 study French and German' as the 'French and German only' region.",
+     "right": "A pairwise total includes the triple overlap: F ∩ G only = 10 − 4 = 6.",
+     "evidence": "Working from the middle out (method steps 3–4); jun2019 P1 Q12 depended on reading overlapping regions correctly."
+    },
+    {
+     "wrong": "Testing independence with rounded decimals (0.24 vs 0.233 'about equal, so independent').",
+     "right": "Compare exactly: 216/900 ≠ 210/900, so not independent.",
+     "evidence": "Independence is defined by an exact equation (premise); a rounded comparison can reverse the conclusion."
+    },
+    {
+     "wrong": "Simplifying a fraction mid-calculation and then mis-multiplying.",
+     "right": "Keep fractions unsimplified until the end or simplify carefully; the mark is for the method seen.",
+     "evidence": "jun2023 P1 Q9(b) examiners' report: 'errors after simplifying 20/45 to 4/9'."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "P(A) = 0.7 and P(B) = 0.6. Can A and B be mutually exclusive? What is the smallest possible value of P(A ∩ B)?",
+     "answer": "No. If they were mutually exclusive, P(A ∪ B) = 0.7 + 0.6 = 1.3 > 1, which is impossible. Since P(A ∪ B) ≤ 1, P(A ∩ B) = P(A) + P(B) − P(A ∪ B) ≥ 0.7 + 0.6 − 1 = 0.3. The smallest value is 0.3 (when P(A ∪ B) = 1)."
+    },
+    {
+     "question": "You are told P(A | B) = P(A) and P(A) > 0. Without any numbers, what is P(B | A)? Justify.",
+     "answer": "P(B | A) = P(B). From P(A | B) = P(A): P(A ∩ B) = P(A)P(B). Then P(B | A) = P(A ∩ B)/P(A) = P(A)P(B)/P(A) = P(B). Independence is symmetric."
+    },
+    {
+     "question": "A Venn diagram shows two circles that do not overlap at all, with P(A) = 0.3 and P(B) = 0.4. Someone says 'the circles are separate, so A and B are independent'. Explain exactly what is wrong.",
+     "answer": "Separate circles mean A ∩ B = ∅, so P(A ∩ B) = 0. But P(A)P(B) = 0.12 ≠ 0, so A and B are not independent. In fact if A happens, B cannot: P(B | A) = 0 ≠ 0.4. Separation in the picture is mutual exclusivity, the opposite of independence here."
+    },
+    {
+     "question": "Why is P(A | B) usually not equal to P(B | A)? Give a numerical example from the class of 30 (P: 18, C: 12, both 7).",
+     "answer": "They have the same numerator P(A ∩ B) but different denominators: P(B) versus P(A). P(C | P) = 7/18 ≈ 0.389, while P(P | C) = 7/12 ≈ 0.583. They are equal only if P(A) = P(B) (or the intersection is empty)."
+    },
+    {
+     "question": "For three sets, someone uses n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C), forgetting the last term. Which elements are now counted wrongly, and how many times?",
+     "answer": "Elements in all three sets: counted 3 times in the singles and subtracted 3 times in the pairs, so counted 0 times. Every element in exactly one or exactly two sets is still counted once. So the answer is too small by exactly n(A ∩ B ∩ C)."
+    }
+   ],
+   "practice": [
+    {
+     "question": "In a group of 25 people, 14 like tea, 9 like coffee and 4 like both. Find the number who like neither, and the probability that a person chosen at random likes neither.",
+     "marks": 2,
+     "answer": "6 people; 6/25",
+     "solution": [
+      "At least one: 14 + 9 − 4 = 19.",
+      "Neither: 25 − 19 = 6.",
+      "P(neither) = 6/25 = 0.24."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "P(A) = 0.3, P(B) = 0.45 and P(A ∩ B) = 0.1. Find (a) P(A ∪ B), (b) P(A′ ∩ B′), (c) P(A ∩ B′).",
+     "marks": 3,
+     "answer": "(a) 0.65 (b) 0.35 (c) 0.2",
+     "solution": [
+      "(a) 0.3 + 0.45 − 0.1 = 0.65.",
+      "(b) Neither = 1 − P(A ∪ B) = 0.35 (De Morgan: A′ ∩ B′ = (A ∪ B)′).",
+      "(c) A only = 0.3 − 0.1 = 0.2."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Using the probabilities in the previous question, find (a) P(A | B), (b) P(B | A′).",
+     "marks": 3,
+     "answer": "(a) 2/9 (b) 1/2",
+     "solution": [
+      "(a) P(A ∩ B)/P(B) = 0.1/0.45 = 2/9 ≈ 0.222.",
+      "(b) P(B ∩ A′) = 0.45 − 0.1 = 0.35; P(A′) = 0.7.",
+      "P(B | A′) = 0.35/0.7 = 1/2."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "P(A) = 0.6, P(B) = 0.25 and P(A ∩ B) = 0.15. (a) Determine whether A and B are independent. (b) Find P(A ∪ B).",
+     "marks": 3,
+     "answer": "(a) Independent, since 0.6 × 0.25 = 0.15 = P(A ∩ B). (b) 0.7",
+     "solution": [
+      "P(A)P(B) = 0.6 × 0.25 = 0.15.",
+      "This equals P(A ∩ B), so A and B are independent.",
+      "P(A ∪ B) = 0.6 + 0.25 − 0.15 = 0.7."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "C and D are mutually exclusive events with P(C) = 0.35 and P(C ∪ D) = 0.8. (a) Find P(D). (b) Explain whether C and D are independent.",
+     "marks": 3,
+     "answer": "(a) 0.45 (b) Not independent: P(C ∩ D) = 0 but P(C)P(D) = 0.1575.",
+     "solution": [
+      "Mutually exclusive: P(C ∪ D) = P(C) + P(D), so P(D) = 0.8 − 0.35 = 0.45.",
+      "P(C ∩ D) = 0.",
+      "P(C)P(D) = 0.35 × 0.45 = 0.1575 ≠ 0, so not independent."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A and B are independent events with P(A) = 0.4 and P(A ∪ B) = 0.76. Find P(B).",
+     "marks": 3,
+     "answer": "0.6",
+     "solution": [
+      "Let P(B) = p. Independence: P(A ∩ B) = 0.4p.",
+      "Addition rule: 0.76 = 0.4 + p − 0.4p = 0.4 + 0.6p.",
+      "0.6p = 0.36, so p = 0.6."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "P(A | B) = 0.3, P(B | A) = 0.2 and P(A ∩ B) = 0.06. (a) Find P(A) and P(B). (b) Find P(A ∪ B). (c) Determine whether A and B are independent.",
+     "marks": 5,
+     "answer": "(a) P(A) = 0.3, P(B) = 0.2 (b) 0.44 (c) Independent",
+     "solution": [
+      "P(B) = P(A ∩ B)/P(A | B) = 0.06/0.3 = 0.2.",
+      "P(A) = P(A ∩ B)/P(B | A) = 0.06/0.2 = 0.3.",
+      "P(A ∪ B) = 0.3 + 0.2 − 0.06 = 0.44.",
+      "P(A)P(B) = 0.06 = P(A ∩ B), so independent (also visible as P(A | B) = 0.3 = P(A))."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "Of 50 students, 22 study Art (A), 25 study Biology (B) and 20 study Computing (C). 9 study Art and Biology, 7 study Art and Computing, 8 study Biology and Computing, and 6 study none of the three. (a) Find how many study all three, and complete a Venn diagram. (b) A student who studies at least one of the subjects is chosen at random. Find the probability that this student studies exactly one subject.",
+     "marks": 6,
+     "answer": "(a) 1 student studies all three; regions: A only 7, B only 9, C only 6, A∩B only 8, A∩C only 6, B∩C only 7, all three 1, none 6. (b) 1/2",
+     "solution": [
+      "At least one: 50 − 6 = 44.",
+      "Inclusion–exclusion with x = all three: 44 = 22 + 25 + 20 − 9 − 7 − 8 + x = 43 + x, so x = 1.",
+      "Pairs only: A∩B 9 − 1 = 8, A∩C 7 − 1 = 6, B∩C 8 − 1 = 7.",
+      "Singles: A 22 − 8 − 6 − 1 = 7; B 25 − 8 − 7 − 1 = 9; C 20 − 6 − 7 − 1 = 6. Check 7 + 9 + 6 + 8 + 6 + 7 + 1 = 44.",
+      "Exactly one: 7 + 9 + 6 = 22; P = 22/44 = 1/2."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A and B are independent. Prove that A′ and B′ are independent.",
+     "marks": 3,
+     "answer": "P(A′ ∩ B′) = P(A′)P(B′), shown below.",
+     "solution": [
+      "P(A′ ∩ B′) = 1 − P(A ∪ B) (De Morgan, complement).",
+      "= 1 − P(A) − P(B) + P(A ∩ B) = 1 − P(A) − P(B) + P(A)P(B) (independence).",
+      "= (1 − P(A))(1 − P(B)) = P(A′)P(B′), so A′ and B′ are independent."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "In a group of 60 people, x own a bicycle and a car, 2x own a bicycle only, 3x own a car only, and 12 own neither. (a) Find x. (b) Determine whether owning a bicycle and owning a car are independent.",
+     "marks": 5,
+     "answer": "(a) x = 8 (b) Not independent: P(Bike)P(Car) = (24/60)(32/60) = 16/75 ≈ 0.213 ≠ 8/60 = 2/15 ≈ 0.133.",
+     "solution": [
+      "x + 2x + 3x + 12 = 60, so 6x = 48, x = 8.",
+      "Bicycle: 2x + x = 24; car: 3x + x = 32; both: 8.",
+      "P(Bike)P(Car) = (24/60)(32/60) = 768/3600 = 16/75.",
+      "P(both) = 8/60 = 2/15 = 160/1200 vs 16/75 = 256/1200: not equal, so not independent."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 1,
+     "slug": "jun2023",
+     "q": "9(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2023",
+     "q": "9(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2019",
+     "q": "12"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2024",
+     "q": "10(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2024",
+     "q": "10(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2024",
+     "q": "10(c)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "10(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "10(b)(i)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "10(b)(ii)"
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "title": "Tree diagrams: multiplying along branches, with and without replacement",
+   "why": "Every multi-stage probability question on Paper 1 is a tree diagram in disguise: two people chosen from a group (jun2019 Q12, jun2023 Q9(b), jun2024 Q10(c)), two or three spins of a spinner (jun2025 Q11, nov2020 Q11(b), jun2026 Q9), goals in three matches (jun2022 Q11(a)). The examiners' reports show the same three failures again and again: treating 'without replacement' as 'with replacement' (jun2024 Q10(c)), forgetting the other order of the same outcome (jun2022 Q11(a)(i), jun2024 Q10(c), jun2026 Q9(b)), and missing cases (jun2018 Q10(ii), nov2020 Q11(b), jun2025 Q11). All three disappear once you know why you multiply along a branch and add between paths.",
+   "premises": [
+    {
+     "statement": "Multiplication rule: P(A ∩ B) = P(A) × P(B | A). This follows directly from the definition of conditional probability P(B | A) = P(A ∩ B)/P(A) (derived in the Venn diagram lesson).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Addition for mutually exclusive events (Kolmogorov's third axiom): if no two of the events can happen together, the probability that one of them happens is the sum of their probabilities.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Complement rule: P(A′) = 1 − P(A).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A tree diagram draws an experiment in stages. Each stage branches into outcomes that are mutually exclusive and cover every possibility at that point. Each branch is labelled with the probability of that outcome GIVEN everything on the path before it.",
+     "kind": "convention"
+    },
+    {
+     "statement": "'With replacement': the item is put back before the next pick, so the situation at each pick is the same and the picks are independent. 'Without replacement': the item is not put back, so the numbers change and later probabilities depend on earlier results.",
+     "kind": "definition"
+    },
+    {
+     "statement": "'At random' means each remaining item is equally likely to be chosen.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Independent events: P(A ∩ B) = P(A)P(B), equivalently P(B | A) = P(B).",
+     "kind": "definition"
+    }
+   ],
+   "words": [
+    {
+     "term": "stage",
+     "meaning": "One step of the experiment, e.g. the first pick or the second spin."
+    },
+    {
+     "term": "branch",
+     "meaning": "A line in the tree for one outcome at one stage, labelled with its probability."
+    },
+    {
+     "term": "path",
+     "meaning": "A route from the start to the end of the tree; it describes one complete combined outcome, e.g. 'red then blue'."
+    },
+    {
+     "term": "with replacement",
+     "meaning": "Each item is returned before the next choice; probabilities stay the same at each stage."
+    },
+    {
+     "term": "without replacement",
+     "meaning": "Items are not returned; numerators and denominators change after each choice."
+    },
+    {
+     "term": "at least one",
+     "meaning": "One or more. Its complement is 'none'."
+    },
+    {
+     "term": "conditional probability P(A | B)",
+     "meaning": "Probability of A given that B is known to have happened."
+    },
+    {
+     "term": "law of total probability",
+     "meaning": "P(B) = P(A)P(B | A) + P(A′)P(B | A′): add the probabilities of every path that ends in B."
+    },
+    {
+     "term": "sample-space grid",
+     "meaning": "A table listing every pair of outcomes of two stages, used instead of a tree when each stage has many outcomes."
+    },
+    {
+     "term": "two-way table",
+     "meaning": "A table of counts classified by two categories (rows and columns), each item in exactly one cell."
+    }
+   ],
+   "concrete_case": "A bag has 5 red and 3 blue counters (8 in total). Two are taken out one after the other, without replacement. Count first, using no rules at all. Label the counters R1–R5, B1–B3. An ordered pair (first, second) of different counters can be chosen in 8 × 7 = 56 ways, all equally likely. Red then red: 5 choices then 4, so 5 × 4 = 20 pairs; P(RR) = 20/56 = 5/14. Red then blue: 5 × 3 = 15 pairs; P(RB) = 15/56. Blue then red: 3 × 5 = 15; P(BR) = 15/56. Blue then blue: 3 × 2 = 6; P(BB) = 6/56 = 3/28. Total 20 + 15 + 15 + 6 = 56. Now compare with the tree: first branch P(R) = 5/8; second branch given red was taken, 4 red of 7 remain, so P(R | R) = 4/7; product 5/8 × 4/7 = 20/56. The product of the branch fractions IS the count of ordered pairs divided by the count of all ordered pairs. With replacement the second pick always has 8 counters: P(RR) = 5/8 × 5/8 = 25/64, P(RB) = P(BR) = 15/64, P(BB) = 9/64. Questions you can now answer: P(same colour) = 20/56 + 6/56 = 26/56 = 13/28 (two paths, added because they are different outcomes). P(at least one blue) = 1 − P(RR) = 1 − 5/14 = 9/14; check: 15/56 + 15/56 + 6/56 = 36/56 = 9/14. P(second is blue) = 15/56 + 6/56 = 21/56 = 3/8 — the same as P(first is blue). P(first red | second blue) = P(RB)/P(second blue) = (15/56)/(21/56) = 15/21 = 5/7.",
+   "explain": [
+    "What a tree diagram is. It lists every complete outcome of a multi-stage experiment as a path. At each node (branching point) the branches are mutually exclusive and exhaustive (exactly one of them happens), so the probabilities on branches leaving one node add to 1. Each branch probability is conditional on the path that leads to it: the second-stage branch 'blue' after 'red' means P(blue second | red first).",
+    "Why multiply along a path. A path such as 'red then blue' is the event R₁ ∩ B₂. The multiplication rule says P(R₁ ∩ B₂) = P(R₁) × P(B₂ | R₁). The first factor is the first branch, the second factor is the second branch. So multiplying along a path is not a separate rule; it is the definition of conditional probability rearranged. The concrete case shows it is also just counting ordered pairs. For three stages, P(A ∩ B ∩ C) = P(A)P(B | A)P(C | A ∩ B): apply the rule twice.",
+    "Why add between paths. Two different paths differ at some stage, so they cannot both happen: they are mutually exclusive. The probability that one of several paths happens is therefore the sum of their probabilities (axiom 3). This is the law of total probability: P(B) = P(A)P(B | A) + P(A′)P(B | A′).",
+    "With versus without replacement. With replacement, the second stage is an exact copy of the first, so P(B₂ | R₁) = P(B₂) and the stages are independent. Without replacement, the bag changes: reduce the count of the colour you took by 1 (numerator) and the total by 1 (denominator). The selections are dependent. A useful consequence of symmetry: without replacement, P(second is blue) = P(first is blue). Before anything is seen, the second counter is just as likely to be any of the 8 as the first is.",
+    "'At least one' via the complement. 'At least one blue' in two picks covers RB, BR, BB — three paths. Its complement 'no blue' is the single path RR. P(at least one) = 1 − P(none) needs one product instead of several, and it scales: in n independent trials each with success probability p, P(at least one success) = 1 − (1 − p)ⁿ.",
+    "Both orders. 'One red and one blue' (order not specified) is two paths, RB and BR. They have the same probability when the factors are the same numbers in a different order (5/8 × 3/7 and 3/8 × 5/7 both equal 15/56), so P = 2 × 15/56. The factor 2 is the number of orders. With three stages and one 'special' result, there are 3 positions for it (jun2022 Q11(a)(i) needed × 3).",
+    "Conditional probability from a tree, including 'backwards'. The branches give P(second | first). If you are asked P(first | second), use the definition: P(first is red | second is blue) = P(R₁ ∩ B₂)/P(B₂). The numerator is one path; the denominator is the sum of every path in which the second is blue. This reversal is Bayes' theorem (Thomas Bayes, published 1763 by Richard Price), but you do not need the name: it is the definition of P(A | B) applied to paths.",
+    "Two selections from a Venn diagram (jun2019 Q12). When the first event and the second event overlap (a person can be in both), the number left for the second pick depends on WHICH region the first person came from. Split the first pick into mutually exclusive cases: (i) the first person is also in the second event — then the second event has one fewer member; (ii) the first person is not — then it still has all its members. Each case is a two-branch path; add the cases. This is the tree-diagram logic applied to regions.",
+    "Choosing the tool. Venn diagram: one selection, several overlapping yes/no attributes. Two-way table: counts classified two ways, every item in one cell (nov2021 Q10, jun2024 Q10). Tree diagram: a sequence of stages, especially when probabilities change (without replacement) or are given as conditional rates ('if it rains, the probability she is late is 0.4'). Sample-space grid: two independent stages with many outcomes each (two spins of a four-sided spinner, jun2025 Q11: the examiners say grids helped). One line of fractions: when the event is a single path, e.g. both from a known group (jun2023 Q9(b) examiners prefer 20/45 × 19/44 to a full tree). Whatever you draw, the arithmetic underneath is the same: multiply within a path, add across paths.",
+    "Provenance. Multiplying probabilities of successive stages was already used by Pascal and Fermat in their 1654 letters on the 'problem of points' (how to split stakes in an unfinished game), and Huygens published the first textbook treatment in 1657 (De ratiociniis in ludo aleae). Conditional probability as a defined quantity, and the reversal P(A | B) from P(B | A), comes from Bayes' essay (1763). The modern definition P(A | B) = P(A ∩ B)/P(B) was fixed by Kolmogorov in 1933."
+   ],
+   "derivations": [
+    {
+     "result": "Multiply along branches: P(first A and then B) = P(A) × P(B | A)",
+     "steps": [
+      "Premise: definition P(B | A) = P(A ∩ B)/P(A), with P(A) > 0.",
+      "Multiply both sides by P(A): P(A ∩ B) = P(A) × P(B | A).",
+      "In a tree, P(A) is the first branch and P(B | A) is the second branch on that path, because each branch is labelled given the path before it (convention). So the path probability is the product of its branches.",
+      "Counting check (5 red, 3 blue, two without replacement): ordered pairs 'red then red' = 5 × 4 = 20 out of 8 × 7 = 56. Product of branches 5/8 × 4/7 = 20/56. Same number, because a fraction of a fraction is a product."
+     ]
+    },
+    {
+     "result": "Add between paths (law of total probability): P(B) = P(A)P(B | A) + P(A′)P(B | A′)",
+     "steps": [
+      "B happens either with A or with A′, never both: B = (A ∩ B) ∪ (A′ ∩ B), and (A ∩ B) ∩ (A′ ∩ B) = ∅.",
+      "Axiom 3: P(B) = P(A ∩ B) + P(A′ ∩ B).",
+      "Multiplication rule on each term: P(B) = P(A)P(B | A) + P(A′)P(B | A′).",
+      "Generalisation: if A₁, …, Aₖ are the mutually exclusive branches at the first stage, P(B) = Σ P(Aᵢ)P(B | Aᵢ)."
+     ]
+    },
+    {
+     "result": "Branches from a node add to 1",
+     "steps": [
+      "At a node reached by path H, the branches are events E₁, …, Eₖ that are mutually exclusive and exhaustive.",
+      "P(E₁ | H) + … + P(Eₖ | H) = [P(E₁ ∩ H) + … + P(Eₖ ∩ H)]/P(H) = P(H)/P(H) = 1, by axiom 3 in the numerator.",
+      "Use: you can fill a missing branch as 1 minus the others, and you can check a tree by adding all final path probabilities (they must total 1)."
+     ]
+    },
+    {
+     "result": "At least one: P(at least one success in n independent trials) = 1 − (1 − p)ⁿ",
+     "steps": [
+      "'At least one success' and 'no successes' are complements: exactly one of them happens.",
+      "No successes = failure on every trial. Independence: P(all fail) = (1 − p) × … × (1 − p) = (1 − p)ⁿ.",
+      "Complement rule: P(at least one) = 1 − (1 − p)ⁿ.",
+      "Without replacement the factors change instead of being equal: e.g. P(no blue in two picks from 5R, 3B) = 5/8 × 4/7 = 5/14, so P(at least one blue) = 9/14."
+     ]
+    },
+    {
+     "result": "Reversing a condition: P(A | B) = P(A)P(B | A) / [P(A)P(B | A) + P(A′)P(B | A′)]",
+     "steps": [
+      "Definition: P(A | B) = P(A ∩ B)/P(B).",
+      "Numerator by the multiplication rule: P(A)P(B | A) (the path 'A then B').",
+      "Denominator by the law of total probability: all paths ending in B.",
+      "This is Bayes' theorem for two cases. On a tree: (the B-path through A) ÷ (all B-paths)."
+     ]
+    },
+    {
+     "result": "Without replacement, P(second is blue) = P(first is blue)",
+     "steps": [
+      "Concrete: P(B₂) = P(R₁)P(B₂ | R₁) + P(B₁)P(B₂ | B₁) = 5/8 × 3/7 + 3/8 × 2/7 = 15/56 + 6/56 = 21/56 = 3/8.",
+      "General: with r red and b blue, P(B₂) = r/(r+b) × b/(r+b−1) + b/(r+b) × (b−1)/(r+b−1) = b(r + b − 1)/[(r+b)(r+b−1)] = b/(r+b).",
+      "Reason without algebra: listing the counters in the order drawn gives a random arrangement; every position is equally likely to hold any particular counter."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ The multiplication rule P(A ∩ B) = P(A)P(B | A) always holds; the shortcut P(A ∩ B) = P(A)P(B) holds only for independent events. Writing P(A)P(B) for dependent events is the most common error in two-selection questions.",
+    "⚠ Reversing conditions (Bayes' theorem) is developed in the full A level; at AS it appears only through reading a tree or table. The reversed probability can be very different from the forward one: in a screening test with P(positive | ill) = 0.95, P(ill | positive) can be far smaller (practice question 5 gives about 0.33).",
+    "⚠ Large populations: when the group is very large compared with the number chosen, 'without replacement' probabilities are almost the same as 'with replacement' ones. This is why the binomial model is often used for sampling without replacement (jun2023 Q11(c)(ii), jun2024 Q13(c) ask exactly this). Exact without-replacement counting leads to the hypergeometric distribution, which is beyond A level.",
+    "⚠ A tree's branches must be mutually exclusive and exhaustive at every node. If a stage can have overlapping outcomes (e.g. 'studies History' and 'studies Geography'), you must first split into non-overlapping regions, as in jun2019 Q12.",
+    "What the exam expects: products of fractions shown, all cases (all orders) included, correct changes without replacement, 'at least one' by complement, conditional probability by restricting to the 'given' outcomes, and a clear conclusion when the question asks you to decide (jun2025 Q11)."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Write what each stage is and whether it is with or without replacement (or independent spins/trials).",
+     "why": "This decides whether the second-stage probabilities change."
+    },
+    {
+     "step": 2,
+     "do": "List the outcomes at each stage so that they are mutually exclusive. If the events overlap (Venn regions), split them into non-overlapping regions first.",
+     "why": "Branches from a node must not overlap, or adding paths double-counts."
+    },
+    {
+     "step": 3,
+     "do": "Draw the tree (or a grid, or just write the paths). Label each second-stage branch as a conditional probability: without replacement, subtract 1 from the count taken and 1 from the total.",
+     "why": "Each branch is P(this | path so far)."
+    },
+    {
+     "step": 4,
+     "do": "Identify every path that gives the required event. For 'one of each' or a total, list all orders (e.g. RB and BR; or (2,3) and (3,2)).",
+     "why": "Different orders are different paths; missing one is the commonest lost mark."
+    },
+    {
+     "step": 5,
+     "do": "Multiply along each chosen path; write each product.",
+     "why": "Multiplication rule. Seen products earn the method marks even if the final arithmetic slips."
+    },
+    {
+     "step": 6,
+     "do": "Add the path probabilities.",
+     "why": "Paths are mutually exclusive."
+    },
+    {
+     "step": 7,
+     "do": "If there are many paths, check whether the complement has fewer: P(event) = 1 − P(complement). Always do this for 'at least one'.",
+     "why": "Fewer products, fewer errors."
+    },
+    {
+     "step": 8,
+     "do": "For P(earlier | later), divide the path(s) with both by the sum of all paths with the 'given' outcome.",
+     "why": "Definition of conditional probability."
+    },
+    {
+     "step": 9,
+     "do": "Check: all paths of the full tree add to 1; the answer is between 0 and 1; and if the question asks you to decide, write a sentence.",
+     "why": "Catches wrong denominators and missing paths; the conclusion carries its own mark (jun2025 Q11 A1FT)."
+    }
+   ],
+   "exam_technique": [
+    "Show each product as fractions before simplifying, e.g. '35/60 × 5/59 × 2'. In jun2024 Q10(c) the M1 is for this product; an answer alone gets only a special-case B1.",
+    "Write the factor for the number of orders explicitly ('× 2', '× 3'). It is the mark most often lost (jun2022 Q11(a)(i), jun2024 Q10(c), jun2026 Q9(b)).",
+    "When there are many cases, organise them: a grid for two stages, or 'by cases on the first value'. The jun2022 Q11(a)(ii) report praises P(first two equal) − P(all three equal), and the jun2025 Q11 report praises a sample-space grid.",
+    "'Determine whether ... more likely than not': compute the probability, compare with 1/2, and write the conclusion unambiguously, e.g. 'P(win) = 1/2, which is not more than 1/2, so Zayn is not correct.' (jun2025 Q11: the final A1FT is for the conclusion.)",
+    "Give exact fractions where they are simple; otherwise 3 s.f. Do not round intermediate products (keep fractions or full calculator values).",
+    "A tree diagram is a tool, not a requirement. If a single product does the job, write it (jun2023 Q9(b) report).",
+    "If a question is a 'Show that' with a given answer (jun2026 Q9(b) 'Show that P(X = 5) = 1/9'), the products must appear and lead to the given value; the A1 is 'AG' (answer given) and needs a correct expression first."
+   ],
+   "worked": [
+    {
+     "question": "A box contains 10 bulbs, of which 3 are faulty. Two bulbs are chosen at random without replacement. Find the probability that (a) both are faulty, (b) exactly one is faulty, (c) at least one is faulty.",
+     "lines": [
+      {
+       "text": "First stage: P(F₁) = 3/10, P(G₁) = 7/10 (G = good). Second stage after F: 2/9 faulty, 7/9 good; after G: 3/9 faulty, 6/9 good.",
+       "mark": "",
+       "why": "Without replacement: remove the bulb taken from both numerator and denominator."
+      },
+      {
+       "text": "(a) P(FF) = 3/10 × 2/9 = 6/90 = 1/15.",
+       "mark": "B1",
+       "why": "One path, product of its branches."
+      },
+      {
+       "text": "(b) P(exactly one) = P(FG) + P(GF) = 3/10 × 7/9 + 7/10 × 3/9",
+       "mark": "M1",
+       "why": "Two orders, two paths, added."
+      },
+      {
+       "text": "= 21/90 + 21/90 = 42/90 = 7/15.",
+       "mark": "A1",
+       "why": ""
+      },
+      {
+       "text": "(c) P(at least one) = 1 − P(GG) = 1 − 7/10 × 6/9 = 1 − 42/90",
+       "mark": "M1",
+       "why": "Complement of 'none faulty' needs one product."
+      },
+      {
+       "text": "= 48/90 = 8/15. Check: (a) + (b) = 1/15 + 7/15 = 8/15.",
+       "mark": "A1",
+       "why": "Two routes agree."
+      }
+     ],
+     "answer": "(a) 1/15 (b) 7/15 (c) 8/15"
+    },
+    {
+     "question": "On any day, the probability that it rains is 0.3. If it rains, the probability that Kiran is late for work is 0.4. If it does not rain, the probability that she is late is 0.1. (a) Find the probability that Kiran is late on a randomly chosen day. (b) Given that Kiran is late, find the probability that it rained.",
+     "lines": [
+      {
+       "text": "Tree: R 0.3 → L 0.4, L′ 0.6; R′ 0.7 → L 0.1, L′ 0.9.",
+       "mark": "",
+       "why": "The conditional rates are second-stage branches; the branch pairs add to 1."
+      },
+      {
+       "text": "(a) P(L) = 0.3 × 0.4 + 0.7 × 0.1",
+       "mark": "M1",
+       "why": "Law of total probability: both paths ending in 'late'."
+      },
+      {
+       "text": "= 0.12 + 0.07 = 0.19.",
+       "mark": "A1",
+       "why": ""
+      },
+      {
+       "text": "(b) P(R | L) = P(R ∩ L)/P(L) = 0.12/0.19",
+       "mark": "M1",
+       "why": "Definition of conditional probability: the late-path through rain over all late-paths."
+      },
+      {
+       "text": "= 12/19 ≈ 0.632.",
+       "mark": "A1",
+       "why": "Note how different this is from P(L | R) = 0.4."
+      }
+     ],
+     "answer": "(a) 0.19 (b) 12/19 ≈ 0.632"
+    },
+    {
+     "question": "A club has 60 members. The Venn diagram shows how many swim (S), play tennis (T) and run (R): S only 12, T only 9, R only 14, S ∩ T only 6, S ∩ R only 4, T ∩ R only 5, all three 2, none 8. A member is chosen at random, then a second member is chosen at random from the remaining members. Find the probability that the first member swims and the second member plays tennis but does not run.",
+     "lines": [
+      {
+       "text": "Second event T ∩ R′ = T only + (S ∩ T only) = 9 + 6 = 15 members. First event S = 12 + 6 + 4 + 2 = 24 members.",
+       "mark": "",
+       "why": "Shade each event region by region (T ∩ R′ excludes the 5 and the 2)."
+      },
+      {
+       "text": "The overlap S ∩ T ∩ R′ = 6. Split the first pick: (i) first is one of these 6; (ii) first is one of the other 24 − 6 = 18 swimmers.",
+       "mark": "M1",
+       "why": "If the first person is also in T ∩ R′, only 14 of that group remain."
+      },
+      {
+       "text": "Case (i): 6/60 × 14/59.",
+       "mark": "M1",
+       "why": "Path: first in S ∩ T ∩ R′, second from the remaining 14 of T ∩ R′ out of 59."
+      },
+      {
+       "text": "Case (ii): 18/60 × 15/59.",
+       "mark": "M1",
+       "why": "First swimmer not in T ∩ R′, so all 15 remain."
+      },
+      {
+       "text": "Total = 84/3540 + 270/3540 = 354/3540 = 1/10.",
+       "mark": "A1",
+       "why": "Mutually exclusive cases added."
+      }
+     ],
+     "answer": "1/10 (= 0.1)"
+    },
+    {
+     "question": "Each shot that Mo takes at a target hits with probability 0.35, independently of other shots. (a) Find the probability that at least one of 4 shots hits. (b) Find the least number of shots needed for the probability of at least one hit to be at least 0.95.",
+     "lines": [
+      {
+       "text": "(a) P(no hits in 4) = 0.65⁴ = 0.17850625.",
+       "mark": "M1",
+       "why": "Independent shots: multiply the miss probability 4 times."
+      },
+      {
+       "text": "P(at least one hit) = 1 − 0.17850625 = 0.821 (3 s.f.).",
+       "mark": "A1",
+       "why": "Complement."
+      },
+      {
+       "text": "(b) Need 1 − 0.65ⁿ ≥ 0.95, i.e. 0.65ⁿ ≤ 0.05.",
+       "mark": "M1",
+       "why": "Same complement idea with n unknown."
+      },
+      {
+       "text": "n ln 0.65 ≤ ln 0.05, so n ≥ ln 0.05 / ln 0.65 = 6.954… (the inequality reverses because ln 0.65 < 0).",
+       "mark": "M1",
+       "why": "Take logs; dividing by a negative number reverses the inequality."
+      },
+      {
+       "text": "Least n = 7. Check: 1 − 0.65⁶ = 0.9246 < 0.95 and 1 − 0.65⁷ = 0.9510 ≥ 0.95.",
+       "mark": "A1",
+       "why": "Checking both neighbours confirms the integer."
+      }
+     ],
+     "answer": "(a) 0.821 (b) 7"
+    }
+   ],
+   "diagram": "Main tree (concrete case, without replacement): start node at the left. Two first-stage branches: upper labelled 'R 5/8', lower 'B 3/8'. From R: upper branch 'R 4/7', lower 'B 3/7'. From B: upper 'R 5/7', lower 'B 2/7'. At the right end of each of the four paths write the outcome and product: 'RR 20/56', 'RB 15/56', 'BR 15/56', 'BB 6/56', and below them 'total 56/56'. Highlight the paths RB, BR and BB in one colour labelled 'at least one blue = 36/56', and RR in another labelled 'none blue = 20/56'. Second small tree beside it for the with-replacement version: all second-stage branches 5/8 and 3/8, products 25/64, 15/64, 15/64, 9/64. Third panel (worked example 3): a three-set Venn diagram S, T, R with the region values listed, the region S ∩ T ∩ R′ (6) hatched and the rest of S (18) dotted, with arrows to two branches '6/60 then 14/59' and '18/60 then 15/59'.",
+   "calculator": "Fractions: [□/□] 3 [▼] 10 [▶] [×] [□/□] 2 [▼] 9 [▶] [EXE] gives 1/15 in MathI/MathO (calculator lesson 'exact-fractions-surds'). Use [FORMAT] > Decimal for a 3 s.f. value. For 'at least one' with powers: 1 [−] 0.65 [x^□] 4 [▶] [EXE]. For the least n, use logs (calculator lesson 'logs-exp') or the Table app with f(x) = 1 − 0.65^x, Start 1, End 10, Step 1, and read the first x with f(x) ≥ 0.95 — as a check only.",
+   "traps": [
+    {
+     "wrong": "Using with-replacement fractions for different people: 35/60 × 5/60.",
+     "right": "Without replacement: 35/60 × 5/59, then × 2 for the two orders.",
+     "evidence": "jun2024 P1 Q10(c): mark scheme rejects 35/60 × 5/60; examiners list with-replacement products, not doubling, and denominators 60 and 60 or 40 and 39 as common errors."
+    },
+    {
+     "wrong": "Forgetting other orders: P(exactly one goal in 3 matches) = (3/25)² × 1/5.",
+     "right": "There are 3 positions for the scoring match: 3 × (3/25)² × 1/5 = 27/3125.",
+     "evidence": "jun2022 P1 Q11(a)(i): examiners' report — 'missing the factor 3 for orders'; also computing (1/5)³ (one goal in every match) was common."
+    },
+    {
+     "wrong": "Missing combinations that give the required total or product (e.g. counting (0, non-zero) but not (non-zero, 0) and (0, 0)).",
+     "right": "List systematically in a grid; P(product 0) = 1 − (5/8)² = 39/64 in jun2018 Q10(ii).",
+     "evidence": "jun2018 P1 Q10(ii): most scored 1 of 3 marks because they missed some of the three ways; nov2020 Q11(b) and jun2025 Q11 reports say the same."
+    },
+    {
+     "wrong": "Multiplying the two group totals when the events overlap: 43/100 × 37/99.",
+     "right": "Split the first pick into the part of the first event that lies inside the second event and the part that does not.",
+     "evidence": "jun2019 P1 Q12 examiners' report."
+    },
+    {
+     "wrong": "Products of two probabilities for a three-stage outcome.",
+     "right": "Three stages ⇒ three factors on every path, e.g. P(1,1,3) = (2/5)(2/5)(1/5).",
+     "evidence": "nov2020 P1 Q11(b) examiners' report: 'some multiplied only two probabilities instead of three'."
+    },
+    {
+     "wrong": "Adding probabilities of successive stages instead of multiplying.",
+     "right": "Successive stages of one path: multiply. Different paths: add.",
+     "evidence": "jun2022 P1 Q11(a)(i) examiners' report lists 'adding probabilities' among common errors."
+    },
+    {
+     "wrong": "An ambiguous final statement after 'Determine whether Zayn is correct'.",
+     "right": "State the probability, compare it with 1/2, and say clearly 'Zayn is incorrect'.",
+     "evidence": "jun2025 P1 Q11: final A1FT for the conclusion; examiners required conclusions to be unambiguous."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without replacement from 5 red and 3 blue, someone says P(second is blue) must depend on the first draw, so it cannot be 3/8. Resolve this.",
+     "answer": "Both statements are about different probabilities. P(second blue | first red) = 3/7 and P(second blue | first blue) = 2/7 do depend on the first draw. The unconditional P(second blue) = 5/8 × 3/7 + 3/8 × 2/7 = 21/56 = 3/8 averages over the first draw, and by symmetry equals P(first blue)."
+    },
+    {
+     "question": "Why can you add the probabilities of the paths RB and BR, but not the probabilities of the events 'first is red' (5/8) and 'second is blue' (3/8) to get P(first red or second blue)?",
+     "answer": "RB and BR are different complete outcomes and cannot both happen, so axiom 3 applies. 'First red' and 'second blue' can happen together (the path RB, probability 15/56), so adding counts that overlap twice: the correct value is 5/8 + 3/8 − 15/56 = 41/56."
+    },
+    {
+     "question": "A test says P(positive | ill) = 0.95. A student concludes that a person who tests positive is 95% likely to be ill. What extra information is needed to judge this, and why?",
+     "answer": "You need P(ill) and P(positive | not ill). P(ill | positive) = P(ill)(0.95)/[P(ill)(0.95) + P(not ill)P(positive | not ill)]. If the illness is rare, the false positives from the large healthy group can outnumber the true positives, making P(ill | positive) small."
+    },
+    {
+     "question": "For n independent trials with success probability p, show that P(at least one success) can never exceed np, and say when 1 − (1 − p)ⁿ ≈ np.",
+     "answer": "P(at least one) = P(S₁ ∪ … ∪ Sₙ) ≤ P(S₁) + … + P(Sₙ) = np, because adding probabilities of overlapping events counts overlaps more than once (addition rule with the intersection terms dropped). When p is small and n is not large, the overlaps are tiny, so 1 − (1 − p)ⁿ ≈ np: e.g. p = 0.01, n = 5 gives 0.04901 versus 0.05."
+    },
+    {
+     "question": "Two values are chosen independently from a distribution, and P(X₁ = X₂) = q. Explain why P(X₁ > X₂) = (1 − q)/2 without listing any cases.",
+     "answer": "The pair (X₁, X₂) has the same distribution as (X₂, X₁) because the two picks are independent and identical, so P(X₁ > X₂) = P(X₂ > X₁). These two events and 'equal' are mutually exclusive and exhaustive, so 2P(X₁ > X₂) + q = 1. (Used in specimen P1 Q9 alternative and nov2021 P1 Q13(b).)"
+    }
+   ],
+   "practice": [
+    {
+     "question": "A fair coin is tossed and a fair six-sided dice is rolled. Find the probability of a head and a six.",
+     "marks": 1,
+     "answer": "1/12",
+     "solution": [
+      "The two are independent: P = 1/2 × 1/6 = 1/12."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A bag contains 4 green and 6 yellow sweets. Two are taken at random with replacement. Find the probability that they are the same colour.",
+     "marks": 2,
+     "answer": "13/25",
+     "solution": [
+      "P(GG) = 4/10 × 4/10 = 16/100.",
+      "P(YY) = 6/10 × 6/10 = 36/100.",
+      "Total 52/100 = 13/25."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Repeat the previous question without replacement.",
+     "marks": 2,
+     "answer": "7/15",
+     "solution": [
+      "P(GG) = 4/10 × 3/9 = 12/90.",
+      "P(YY) = 6/10 × 5/9 = 30/90.",
+      "Total 42/90 = 7/15."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Three machines work independently. Each breaks down on a given day with probability 0.08. Find the probability that at least one breaks down on that day.",
+     "marks": 2,
+     "answer": "0.221",
+     "solution": [
+      "P(none) = 0.92³ = 0.778688.",
+      "P(at least one) = 1 − 0.778688 = 0.221312 ≈ 0.221."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "2% of a population have a condition. A test is positive for 95% of people with the condition and for 4% of people without it. A person is chosen at random and tested. (a) Find P(positive). (b) Given a positive result, find the probability the person has the condition.",
+     "marks": 4,
+     "answer": "(a) 0.0582 (b) 0.326",
+     "solution": [
+      "(a) 0.02 × 0.95 + 0.98 × 0.04 = 0.019 + 0.0392 = 0.0582.",
+      "(b) 0.019/0.0582 = 0.32646… ≈ 0.326.",
+      "Interpretation: about two thirds of positives come from the large healthy group."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A bag has 5 red, 4 blue and 3 white beads. Two beads are taken at random without replacement. Find the probability that they are different colours.",
+     "marks": 3,
+     "answer": "47/66",
+     "solution": [
+      "P(same) = (5×4 + 4×3 + 3×2)/(12×11) = (20 + 12 + 6)/132 = 38/132.",
+      "P(different) = 1 − 38/132 = 94/132 = 47/66 ≈ 0.712."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A sports club has 80 students. Year 12: 18 walk to training and 22 take the bus. Year 13: 25 walk and 15 take the bus. Two different students are chosen at random. Determine the probability that both are in Year 12 and exactly one of them walks.",
+     "marks": 3,
+     "answer": "99/790 ≈ 0.125",
+     "solution": [
+      "Year 12 walkers 18, Year 12 bus users 22.",
+      "P(walker then bus user, both Year 12) = 18/80 × 22/79.",
+      "Two orders: 2 × 18/80 × 22/79 = 792/6320 = 99/790 ≈ 0.125."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "In a group of 50 students: Art only 7, Biology only 9, Computing only 6, Art and Biology only 8, Art and Computing only 6, Biology and Computing only 7, all three 1, none 6. One student is chosen at random, then a second from the remaining students. Find the probability that the first studies Art and the second studies Computing but not Biology.",
+     "marks": 4,
+     "answer": "129/1225 ≈ 0.105",
+     "solution": [
+      "Computing but not Biology: C only 6 + (A ∩ C only) 6 = 12. Art: 7 + 8 + 6 + 1 = 22.",
+      "Overlap of Art with 'C not B' is A ∩ C only = 6.",
+      "First in that overlap: 6/50 × 11/49 = 66/2450.",
+      "First in the other 16 Art students: 16/50 × 12/49 = 192/2450.",
+      "Total 258/2450 = 129/1225 ≈ 0.105."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A bag contains n red counters and 3 blue counters. Two are taken at random without replacement. The probability that they are the same colour is 1/2. Find the possible values of n.",
+     "marks": 5,
+     "answer": "n = 1 or n = 6",
+     "solution": [
+      "P(same) = n(n − 1)/[(n + 3)(n + 2)] + 3·2/[(n + 3)(n + 2)] = [n(n − 1) + 6]/[(n + 3)(n + 2)].",
+      "Set equal to 1/2: 2n² − 2n + 12 = n² + 5n + 6.",
+      "n² − 7n + 6 = 0, (n − 1)(n − 6) = 0.",
+      "n = 1: P = (0 + 6)/(4 × 3) = 1/2 ✓. n = 6: P = (30 + 6)/(9 × 8) = 1/2 ✓. Both are valid."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A spinner gives 1 with probability 0.5, 2 with probability 0.3 and 3 with probability 0.2. It is spun three times. Find the probability that the third score is greater than the sum of the first two.",
+     "marks": 3,
+     "answer": "0.05",
+     "solution": [
+      "The first two scores sum to at least 2, so the third must be 3 and the first two must sum to exactly 2: (1, 1, 3).",
+      "P = 0.5 × 0.5 × 0.2 = 0.05."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 1,
+     "slug": "jun2019",
+     "q": "12"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2023",
+     "q": "9(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2024",
+     "q": "10(c)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2025",
+     "q": "11"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2022",
+     "q": "11(a)(i)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2022",
+     "q": "11(a)(ii)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2020",
+     "q": "11(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "10(ii)"
+    },
+    {
+     "paper": 1,
+     "slug": "specimen",
+     "q": "9"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "13(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "9(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "9(c)"
+    }
+   ]
+  },
+  {
+   "id": "data-types",
+   "title": "Types of data and which diagrams suit them",
+   "why": "Choosing or criticising a diagram is a specification item (2.02i) and it is examined as short, sharp 1-mark explanations that most candidates lose. jun2019 P1 Q8(b): 'why can a histogram not be drawn for method of travel?' — very few candidates said the data are not numerical; 'no class widths', 'not continuous' and 'too much data' all scored 0. jun2019 P1 Q8(a): most candidates used the wrong class width for the age group '0 to 4' because they did not see that age is continuous. jun2023 P1 Q10(d): 'advantage of a histogram over a pie chart' — generic answers ('shows spread', 'easier to read') scored 0. Knowing what kind of variable you have, and what each diagram actually encodes, answers all of these.",
+   "premises": [
+    {
+     "statement": "A variable is a quantity or quality that can differ from one member of a population to another (e.g. height, method of travel).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Categorical (qualitative) data are values that are names of categories, not numbers: e.g. bus, car, walk. Numbers used only as labels (shirt numbers, area codes) are categorical too.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Numerical (quantitative) data are values that are numbers on which arithmetic makes sense (differences and averages mean something).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Discrete numerical data can only take separate values with gaps between them, usually counts: 0, 1, 2, … siblings.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Continuous numerical data can take any value in an interval; they are measured, not counted, and any recorded value is rounded: height, mass, time, age.",
+     "kind": "definition"
+    },
+    {
+     "statement": "In a histogram, the AREA of each bar is proportional to the frequency of its class. So bar height = frequency density = frequency ÷ class width.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A bar chart (or vertical line chart) shows frequency by bar HEIGHT, with gaps between bars; a pie chart shows each category's share of the total as a sector ANGLE, angle = (frequency/total) × 360°.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Age is usually recorded in completed years, so 'aged 0 to 4' means 0 ≤ age < 5, a class of width 5 years.",
+     "kind": "convention"
+    }
+   ],
+   "words": [
+    {
+     "term": "categorical / qualitative",
+     "meaning": "Values are category names (colour, method of travel). No numerical scale."
+    },
+    {
+     "term": "numerical / quantitative",
+     "meaning": "Values are numbers with a meaningful scale."
+    },
+    {
+     "term": "discrete",
+     "meaning": "Numerical, only separate values (counts)."
+    },
+    {
+     "term": "continuous",
+     "meaning": "Numerical, any value in a range (measurements)."
+    },
+    {
+     "term": "class",
+     "meaning": "An interval that groups continuous (or many-valued discrete) data, e.g. 10 ≤ t < 15."
+    },
+    {
+     "term": "class boundaries",
+     "meaning": "The exact ends of a class, e.g. 10 and 15 for 10 ≤ t < 15."
+    },
+    {
+     "term": "class width",
+     "meaning": "Upper boundary − lower boundary."
+    },
+    {
+     "term": "frequency density",
+     "meaning": "Frequency ÷ class width: frequency per unit of the variable."
+    },
+    {
+     "term": "histogram",
+     "meaning": "Diagram for grouped numerical (normally continuous) data; touching bars on a numerical axis, area ∝ frequency."
+    },
+    {
+     "term": "bar chart",
+     "meaning": "Diagram for categorical or discrete data; separate bars, height = frequency."
+    },
+    {
+     "term": "vertical line chart",
+     "meaning": "Like a bar chart but with thin lines; used for discrete numerical data to stress that values in between are impossible."
+    },
+    {
+     "term": "pie chart",
+     "meaning": "A circle divided into sectors whose angles are proportional to frequencies; shows proportions of a whole."
+    },
+    {
+     "term": "proportion",
+     "meaning": "A part divided by the whole, e.g. 30 out of 120 = 0.25."
+    }
+   ],
+   "concrete_case": "A survey of 8 students records: method of travel (bus, walk, car, …), number of siblings (0, 1, 2, …), height in cm (162.4, 175.0, …) and age in years (16, 17, 17, …). Method of travel: categorical — you cannot add 'bus' and 'car', and there is no order or distance between them. Number of siblings: discrete — 1.5 siblings is impossible. Height: continuous — 162.4 cm is really 'somewhere between 162.35 and 162.45'. Age: continuous, even though written as whole numbers: a person recorded as 16 is anywhere from exactly 16 years old to just under 17. Now try to draw a histogram of method of travel. A histogram needs a numerical horizontal axis divided into classes with widths; bar height = frequency ÷ width. 'Bus' has no position on a number line and no width, so frequency density cannot even be defined. The root cause is that the data are not numerical. By contrast, grouped heights 150 ≤ h < 160 (frequency 3), 160 ≤ h < 180 (frequency 4), 180 ≤ h < 185 (frequency 1) give frequency densities 0.3, 0.2 and 0.2 per cm; the middle class is twice as wide, so its bar is lower than its frequency alone suggests, and its area (20 × 0.2 = 4) is correct.",
+   "explain": [
+    "Why the type of data decides the diagram. Each diagram encodes frequency in a particular way, and that encoding only makes sense for some types of data. A bar chart uses height and treats the horizontal axis as a list of labels, so it works for anything you can list: categories or discrete values. A pie chart uses angle as a share of 360°, so it shows proportions of a whole; it works for categories (or a few discrete values) and loses the actual numbers unless the total is stated. A histogram uses area on a continuous numerical axis, so it needs numbers with widths between them.",
+    "Why area (not height) in a histogram. Classes often have different widths. If a class is twice as wide, it would naturally collect about twice as many values even if the data were spread evenly. Plotting height = frequency would make wide classes look too important. Dividing by width gives frequency per unit of the variable (frequency density), which is comparable between classes; then area = density × width = frequency. This is also why a histogram links to probability distributions: area ↔ probability.",
+    "Why a histogram cannot be drawn for categorical data. All of the following are consequences of one fact: there are no class widths, no class boundaries, no frequency density, no ordering. The fact is that the data are not numerical. The mark scheme for jun2019 Q8(b) gives the mark for 'not numerical' (or 'categorical / qualitative') and rejects 'no class widths', 'no class boundaries', 'need continuous data' and 'not grouped' — the examiner wants the root reason, not one of its symptoms.",
+    "Why 'not continuous' is the wrong reason. Discrete numerical data CAN be shown on a histogram if they are grouped (e.g. number of days absent in classes 0–4, 5–9, …, with boundaries placed at 4.5, 9.5, …). So continuity is not what the histogram needs; being numerical is.",
+    "Age is continuous. 'Age 0 to 4' contains everyone from birth up to the day before their 5th birthday, so its class is 0 ≤ age < 5 with width 5, not 4. In jun2019 Q8(a) the frequency was 2143, so frequency density = 2143/5 = 428.6 people per year, and with 1 cm = 1000 units the bar is 0.429 cm tall. Most candidates divided by 4.",
+    "Comparing diagrams in context. A pie chart shows proportions; a histogram (with its scale) gives actual frequencies, from which you can estimate the mean and standard deviation (jun2023 Q10(d)). Two pie charts of different-sized groups can look identical while the groups differ enormously in size. Two bar charts of numbers can mislead about proportions when the totals differ (jun2025 Q10(a): similar numbers of tram users, but Liverpool's employed population was smaller, so its proportion was larger).",
+    "Provenance. William Playfair introduced the line graph and bar chart in The Commercial and Political Atlas (1786) and the pie chart in the Statistical Breviary (1801). Florence Nightingale's 1858 polar-area diagrams of deaths in the Crimean War are an early use of area to carry frequency. The word 'histogram' was introduced by Karl Pearson in his lectures of 1891–1895. The classification of data into nominal, ordinal, interval and ratio scales is due to S. S. Stevens (1946)."
+   ],
+   "derivations": [
+    {
+     "result": "Histogram bar height = frequency ÷ class width",
+     "steps": [
+      "Premise (definition): bar area ∝ frequency. Take the constant as 1 for now: area = frequency.",
+      "A bar is a rectangle: area = width × height.",
+      "So height = frequency ÷ width = frequency density.",
+      "If a scale is given (e.g. 1 cm represents 1000 units of frequency density), divide the density by that unit: 428.6 ÷ 1000 = 0.429 cm."
+     ]
+    },
+    {
+     "result": "Pie chart angle = (frequency ÷ total) × 360°",
+     "steps": [
+      "Premise: each sector's share of the circle equals the category's share of the total.",
+      "Share of circle = angle/360°; share of total = f/N.",
+      "angle/360° = f/N, so angle = (f/N) × 360°. Consequence: the angles encode only f/N, so N is lost unless stated."
+     ]
+    },
+    {
+     "result": "Frequency in part of a class (uniform spread assumption)",
+     "steps": [
+      "Assume values are spread evenly across the class (an assumption, not a fact).",
+      "Then the frequency between a and b inside the class = (b − a) × frequency density.",
+      "Example: class 10 ≤ t < 15 with frequency 30 has density 6; the estimated number with 12 ≤ t < 15 is 3 × 6 = 18."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ The split categorical / discrete / continuous is a simplification. Statisticians distinguish nominal categories (no order: colour), ordinal categories (ordered but no distances: grades A–E, survey ratings), interval scales (differences meaningful, zero arbitrary: °C) and ratio scales (true zero: mass). Ordinal data can be shown in order on a bar chart and have a median, but still no histogram, because the gaps between categories have no size.",
+    "⚠ All recorded continuous data are rounded, so they look discrete in a table. Decide the type by what is being measured, not by how it is written (age, time, length).",
+    "⚠ Discrete data with many values (e.g. marks out of 100) are often treated as continuous and put on a histogram, with boundaries at the half-way points (e.g. 39.5). This is a modelling choice.",
+    "What the exam expects: name the type of data and give the reason in context in one line; use frequency density for histograms; give a specific, contextual comparison of diagrams."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Ask: are the values names or numbers? If names (or numbers used as labels), the data are categorical.",
+     "why": "Only numerical data have a scale for histograms, means and standard deviations."
+    },
+    {
+     "step": 2,
+     "do": "If numerical, ask: counted or measured? Counted → discrete; measured → continuous (even if recorded as whole numbers).",
+     "why": "Continuous data need class boundaries without gaps; discrete data have gaps."
+    },
+    {
+     "step": 3,
+     "do": "Choose the diagram: categorical → bar chart or pie chart; discrete with few values → vertical line chart or bar chart; grouped numerical → histogram (also box plot or cumulative frequency graph).",
+     "why": "Each diagram's encoding (height, angle, area) must make sense for the data."
+    },
+    {
+     "step": 4,
+     "do": "For a histogram: write the exact class boundaries, compute each width, then frequency density = frequency ÷ width, then apply any given scale.",
+     "why": "Area represents frequency, so height must be frequency per unit width."
+    },
+    {
+     "step": 5,
+     "do": "To criticise or compare diagrams, say what information each one shows or hides in this context (actual frequencies vs proportions, shape of distribution, comparing groups of different sizes).",
+     "why": "Mark schemes reject generic statements; they credit a specific contrast."
+    }
+   ],
+   "exam_technique": [
+    "For 'why can a histogram not be drawn': write 'because the data (method of travel) are categorical / not numerical'. Do NOT write 'not continuous', 'no class widths' or 'not grouped' — all rejected (jun2019 Q8(b) mark scheme).",
+    "For 'advantage of a histogram over a pie chart' (jun2023 Q10(d)): a specific advantage such as 'the histogram shows the actual frequencies, so the mean and standard deviation can be estimated; the pie chart shows only proportions'. 'Shows the spread' and 'easier to read' were rejected.",
+    "One-mark explanations: one precise sentence in context. Long essays that never state the key point score 0.",
+    "Show the frequency density calculation (e.g. 2143 ÷ 5 = 428.6) — the M1 is for this (jun2019 Q8(a)); then convert with the scale and give 3 s.f.",
+    "When comparing groups of different sizes, compare proportions (or percentages), and name which group you mean (jun2025 Q10(a) report)."
+   ],
+   "worked": [
+    {
+     "question": "A council collects data on households: (i) the type of heating (gas, electric, oil, heat pump), (ii) the number of people living in the house, (iii) the annual electricity use in kWh. (a) Classify each variable. (b) Explain why a histogram could not be used to display (i). (c) Suggest a suitable diagram for (ii) and for (iii).",
+     "lines": [
+      {
+       "text": "(a) (i) categorical; (ii) discrete numerical (a count); (iii) continuous numerical (a measurement).",
+       "mark": "B1",
+       "why": "Names vs counts vs measurements."
+      },
+      {
+       "text": "(b) Type of heating is categorical (not numerical), so it has no numerical scale on which to place classes.",
+       "mark": "B1",
+       "why": "The root reason; widths and density are only consequences."
+      },
+      {
+       "text": "(c) (ii) vertical line chart or bar chart; (iii) histogram of grouped values (or box plot).",
+       "mark": "B1",
+       "why": "Discrete with few values vs continuous grouped data."
+      }
+     ],
+     "answer": "(a) categorical, discrete, continuous (b) not numerical (c) line/bar chart; histogram"
+    },
+    {
+     "question": "The times, t minutes, taken by 74 people to complete a puzzle are grouped: 0 ≤ t < 10, frequency 20; 10 ≤ t < 15, frequency 30; 15 ≤ t < 30, frequency 24. (a) Find the frequency density for each class. (b) On a histogram, the bar for 0 ≤ t < 10 is 4 cm tall. Find the height of the bar for 15 ≤ t < 30. (c) Estimate the number of people who took between 12 and 20 minutes.",
+     "lines": [
+      {
+       "text": "(a) Widths 10, 5, 15. Densities: 20/10 = 2, 30/5 = 6, 24/15 = 1.6 people per minute.",
+       "mark": "M1 A1",
+       "why": "Frequency density = frequency ÷ class width."
+      },
+      {
+       "text": "(b) Scale: 2 units ↔ 4 cm, so 1 unit ↔ 2 cm. Height = 1.6 × 2 = 3.2 cm.",
+       "mark": "B1",
+       "why": "Heights are proportional to density, not frequency."
+      },
+      {
+       "text": "(c) 12 to 15: 3 × 6 = 18; 15 to 20: 5 × 1.6 = 8.",
+       "mark": "M1",
+       "why": "Assume uniform spread within each class: width of the part × density."
+      },
+      {
+       "text": "Estimate = 18 + 8 = 26 people.",
+       "mark": "A1",
+       "why": ""
+      }
+     ],
+     "answer": "(a) 2, 6, 1.6 (b) 3.2 cm (c) 26"
+    },
+    {
+     "question": "In a Local Authority, 4180 people are aged '15 to 19'. A histogram uses the scale 1 cm = 500 units of frequency density. Find the height of the bar for this class.",
+     "lines": [
+      {
+       "text": "Age 15 to 19 means 15 ≤ age < 20, width 5 years.",
+       "mark": "",
+       "why": "Age is continuous: you are 19 until the day before your 20th birthday."
+      },
+      {
+       "text": "Frequency density = 4180 ÷ 5 = 836.",
+       "mark": "M1",
+       "why": "Divide by the true width (5, not 4)."
+      },
+      {
+       "text": "Height = 836 ÷ 500 = 1.672 ≈ 1.67 cm.",
+       "mark": "A1",
+       "why": "Apply the scale; 3 s.f."
+      }
+     ],
+     "answer": "1.67 cm"
+    }
+   ],
+   "diagram": "Three panels side by side, same small data set. Panel 1 (bar chart, categorical): horizontal axis labelled 'Method of travel' with separate bars Bus 12, Walk 8, Car 5, Cycle 3, gaps between bars, vertical axis 'Frequency' 0 to 14. Panel 2 (pie chart): the same four categories with angles 154.3°, 102.9°, 64.3°, 38.6° (frequency/28 × 360), labelled with percentages only, to show that totals are lost. Panel 3 (histogram, continuous): horizontal axis 't (minutes)' from 0 to 30 with boundaries at 0, 10, 15, 30; touching bars with heights 2, 6, 1.6 on a 'frequency density' axis 0 to 7; each bar annotated with its area (20, 30, 24). Under panel 1 a crossed-out attempted histogram with the note 'Bus has no width: data not numerical'.",
+   "calculator": null,
+   "traps": [
+    {
+     "wrong": "'A histogram cannot be drawn because the data are not continuous' (or 'there are no class widths').",
+     "right": "'Because the data are categorical (not numerical).'",
+     "evidence": "jun2019 P1 Q8(b): mark scheme rejects 'no class boundaries', 'no class widths', 'need continuous data', 'not grouped data'; examiners: very few stated the data are non-numerical."
+    },
+    {
+     "wrong": "Using width 4 for the age class '0 to 4'.",
+     "right": "Width 5: the class is 0 ≤ age < 5.",
+     "evidence": "jun2019 P1 Q8(a): examiners' report — the vast majority used 4; the fix is to treat 'a to b' years as a ≤ age < b + 1."
+    },
+    {
+     "wrong": "Reading a histogram's bar heights as frequencies.",
+     "right": "Frequency = area = width × frequency density.",
+     "evidence": "nov2020 P1 Q8(a) and jun2026 P1 Q10(a): pitfalls 'using bar heights as frequencies'."
+    },
+    {
+     "wrong": "Generic diagram comparisons: 'the histogram shows the spread', 'easier to read'.",
+     "right": "Say what specific information one diagram gives that the other does not, e.g. actual frequencies vs proportions.",
+     "evidence": "jun2023 P1 Q10(d): those phrases rejected in the mark scheme."
+    },
+    {
+     "wrong": "Comparing numbers when the groups have different sizes.",
+     "right": "Compare proportions (number ÷ group total).",
+     "evidence": "jun2025 P1 Q10(a): examiners note some argued from numbers not proportions."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A football team's shirt numbers are 1 to 11. Someone calculates the mean shirt number. Is that meaningful? Classify the data.",
+     "answer": "Not meaningful: shirt numbers are labels, so the data are categorical even though written as numbers. Arithmetic on them (a mean of 6) says nothing about the players."
+    },
+    {
+     "question": "Two pie charts show the age structure of two towns and look identical. Can you conclude that the towns have the same number of children?",
+     "answer": "No. A pie chart shows only proportions. If one town has 10 times the population, it has 10 times as many children even with identical charts."
+    },
+    {
+     "question": "Why can grouped discrete data (days absent 0–4, 5–9, 10–19) be shown on a histogram while method of travel cannot?",
+     "answer": "Days absent are numerical, so classes have boundaries (−0.5 to 4.5, 4.5 to 9.5, 9.5 to 19.5) and widths, and frequency density is defined. Method of travel has no numerical scale at all. The requirement is numerical data, not continuity."
+    },
+    {
+     "question": "In a histogram one class is 0 ≤ x < 10 with frequency 40 and another is 10 ≤ x < 30 with frequency 40. Which bar is taller, and why is that correct?",
+     "answer": "The first: density 4 vs 2. Both classes hold 40 values, but the second spreads them over twice the width, so values are less concentrated there; equal areas show equal frequencies."
+    }
+   ],
+   "practice": [
+    {
+     "question": "Classify each variable as categorical, discrete or continuous: (a) blood group, (b) number of goals in a match, (c) time to run 100 m, (d) shoe size (UK sizes), (e) age in years.",
+     "marks": 3,
+     "answer": "(a) categorical (b) discrete (c) continuous (d) discrete (e) continuous",
+     "solution": [
+      "Blood group: names.",
+      "Goals: counts.",
+      "Time: measured.",
+      "UK shoe sizes come only in steps of a half, so as recorded they are discrete (although foot length is continuous).",
+      "Age: measured time since birth, continuous although recorded in whole years."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Give one reason why a pie chart is more suitable than a histogram for showing the favourite type of music of 200 students.",
+     "marks": 1,
+     "answer": "The data are categorical (not numerical), so a histogram cannot be drawn; a pie chart shows the proportion choosing each type.",
+     "solution": [
+      "Identify the data type: categorical.",
+      "State the consequence for each diagram."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A class 20 ≤ m < 25 (mass in kg) has frequency 35, and the class 25 ≤ m < 40 has frequency 45. On the histogram, the bar for 20 ≤ m < 25 is 7 cm high. Find the height of the bar for 25 ≤ m < 40.",
+     "marks": 3,
+     "answer": "3 cm",
+     "solution": [
+      "Densities: 35/5 = 7 and 45/15 = 3.",
+      "Scale: density 7 ↔ 7 cm, so 1 unit of density ↔ 1 cm.",
+      "Height = 3 × 1 cm = 3 cm. (The frequency is larger, 45 vs 35, but spread over three times the width.)"
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "The ages of 600 residents of a village are grouped as 0 to 17 (150 people), 18 to 64 (330 people), 65 to 89 (120 people). Find the frequency density for each class, stating the class widths you used.",
+     "marks": 3,
+     "answer": "Widths 18, 47, 25; densities 8.33, 7.02, 4.8 people per year",
+     "solution": [
+      "0 to 17 means 0 ≤ age < 18: width 18; 150/18 = 8.33.",
+      "18 to 64 means 18 ≤ age < 65: width 47; 330/47 = 7.02.",
+      "65 to 89 means 65 ≤ age < 90: width 25; 120/25 = 4.8."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "Two towns are compared using bar charts of the number of people who cycle to work: Town P 4000 cyclists out of 50 000 workers, Town Q 3500 cyclists out of 20 000 workers. A councillor says Town P has the greater cycling culture. Comment.",
+     "marks": 2,
+     "answer": "Town Q has the larger proportion (17.5% vs 8%), so the claim, based on numbers, is not supported.",
+     "solution": [
+      "Proportions: P 4000/50 000 = 0.08; Q 3500/20 000 = 0.175.",
+      "Q's proportion is more than twice P's; the bar chart of numbers hides the different totals."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 1,
+     "slug": "jun2019",
+     "q": "8(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2019",
+     "q": "8(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2023",
+     "q": "10(d)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2025",
+     "q": "10(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2020",
+     "q": "8(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "10(a)"
+    }
+   ]
+  },
+  {
+   "id": "sector",
+   "title": "Arc length, sector area and segment area (degrees)",
+   "why": "Circle measurements in degrees appear in Pure questions on triangles and trigonometry. nov2020 P2 Q1 asked for the chord of a sector (radius 9.5 cm, angle 25°) and the area of the segment between the chord and the arc (5 marks in total). The marks were for 'sector minus triangle' set up correctly and for the accuracy; the examiners report lost marks for wrong accuracy and for giving a wrong answer with no method. These results also prepare you for radians in the full A level, where the same formulas become rθ and ½r²θ.",
+   "premises": [
+    {
+     "statement": "π is defined as the ratio circumference ÷ diameter, which is the same for every circle (all circles are similar). So circumference = 2πr.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The area of a circle is πr² (Archimedes, Measurement of a Circle, c. 250 BC).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A full turn is 360° (a convention inherited from Babylonian base-60 astronomy).",
+     "kind": "convention"
+    },
+    {
+     "statement": "Equal angles at the centre of a circle cut off equal arcs and equal sectors: rotating the circle about its centre carries one onto the other.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Area of a triangle = ½ab sin C, where a and b are two sides and C is the angle between them.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A sector is the region bounded by two radii and the arc between them. A segment is the region between a chord and its arc.",
+     "kind": "definition"
+    }
+   ],
+   "words": [
+    {
+     "term": "radius r",
+     "meaning": "Distance from the centre to the circle."
+    },
+    {
+     "term": "arc",
+     "meaning": "Part of the circumference between two points."
+    },
+    {
+     "term": "chord",
+     "meaning": "Straight line segment joining two points on the circle."
+    },
+    {
+     "term": "sector",
+     "meaning": "'Pizza slice': two radii and an arc."
+    },
+    {
+     "term": "segment",
+     "meaning": "Region between a chord and the arc it cuts off."
+    },
+    {
+     "term": "minor / major",
+     "meaning": "The smaller / larger of the two arcs, sectors or segments made by two points."
+    },
+    {
+     "term": "angle at the centre θ",
+     "meaning": "The angle between the two radii, here in degrees."
+    },
+    {
+     "term": "perimeter",
+     "meaning": "Total length of the boundary."
+    }
+   ],
+   "concrete_case": "Radius 6 cm, angle at the centre 40°. The sector is 40/360 = 1/9 of the whole circle, because 9 copies of it fit round the centre. Arc length = 1/9 of the circumference = (1/9)(2π × 6) = 4π/3 ≈ 4.19 cm. Sector area = 1/9 of πr² = (1/9)(36π) = 4π ≈ 12.57 cm². The triangle formed by the two radii and the chord has two sides 6 and included angle 40°: area = ½ × 6 × 6 × sin 40° = 18 sin 40° ≈ 11.57 cm². The segment is the sector with that triangle removed: 4π − 18 sin 40° ≈ 0.996 cm². The chord itself: split the isosceles triangle down the middle into two right-angled triangles with angle 20° at the centre, so half the chord = 6 sin 20° and the chord = 12 sin 20° ≈ 4.10 cm.",
+   "explain": [
+    "Why a fraction of the circle. Because equal angles give equal arcs (rotation symmetry), the arc length is proportional to the angle. Doubling the angle doubles the arc. A full 360° gives the full circumference. So an angle θ gives the fraction θ/360 of everything: of the circumference and of the area.",
+    "Why the segment is sector minus triangle. The sector is made of two non-overlapping pieces: the isosceles triangle (centre and the two ends of the chord) and the segment. So segment = sector − triangle. The triangle's area comes from ½ab sin C with a = b = r and C = θ.",
+    "The chord. In the isosceles triangle, the line from the centre to the midpoint of the chord is perpendicular to the chord and bisects the angle. Each half is a right-angled triangle with hypotenuse r and angle θ/2 opposite half the chord: half-chord = r sin(θ/2). So chord = 2r sin(θ/2). The cosine rule gives the same: chord² = r² + r² − 2r² cos θ.",
+    "A neat link. Sector area = (θ/360)πr² = ½ r × (θ/360)(2πr) = ½ × r × arc length. So if you know the arc and the radius, the sector area is half their product, exactly like a triangle with base = arc and height = r. (Archimedes proved the circle's area this way: a circle has the same area as a right triangle with legs r and 2πr.)",
+    "Major segments and reflex angles. For a reflex angle (between 180° and 360°), sin θ is negative, so −½r² sin θ is positive: the formula sector − ½r² sin θ then ADDS the triangle, which is exactly right (the major segment is the major sector plus the triangle). One formula covers both cases. Alternatively: major segment = whole circle − minor segment.",
+    "Provenance. The idea of a circle's area as half 'radius × circumference' is Archimedes' (c. 250 BC). Degrees (360 per turn) come from Babylonian astronomy. The formula ½ab sin C is in Heron-era and earlier Greek geometry in other forms; in this form it is the standard result in the AS specification (1.05c)."
+   ],
+   "derivations": [
+    {
+     "result": "Arc length = (θ/360) × 2πr",
+     "steps": [
+      "Premise: arc length is proportional to θ (equal angles give equal arcs; so k equal angles give k equal arcs).",
+      "So arc = kθ for some constant k. A full turn (θ = 360°) gives the circumference: k × 360 = 2πr, so k = 2πr/360.",
+      "Arc = (θ/360) × 2πr. Example: r = 6, θ = 40°: 40/360 × 12π = 4π/3 ≈ 4.19 cm."
+     ]
+    },
+    {
+     "result": "Sector area = (θ/360) × πr²",
+     "steps": [
+      "Same argument: sector area is proportional to θ, and θ = 360° gives πr².",
+      "Area = (θ/360) × πr². Example: 40/360 × 36π = 4π ≈ 12.57 cm².",
+      "Equivalent form: ½ × r × arc."
+     ]
+    },
+    {
+     "result": "Area of triangle OAB = ½r² sin θ",
+     "steps": [
+      "OA = OB = r with angle AOB = θ between them.",
+      "½ab sin C with a = b = r, C = θ: area = ½r² sin θ.",
+      "Why ½ab sin C holds: take OA as the base; the height from B to line OA is r sin θ (opposite side in a right-angled triangle with hypotenuse OB = r); area = ½ × base × height = ½ × r × r sin θ."
+     ]
+    },
+    {
+     "result": "Segment area = (θ/360)πr² − ½r² sin θ",
+     "steps": [
+      "Sector = triangle + segment, and these two pieces do not overlap.",
+      "Segment = sector − triangle = (θ/360)πr² − ½r² sin θ.",
+      "Example: 4π − 18 sin 40° ≈ 12.566 − 11.570 = 0.996 cm²."
+     ]
+    },
+    {
+     "result": "Chord = 2r sin(θ/2)",
+     "steps": [
+      "Drop the perpendicular from O to the chord AB, meeting it at M. Triangles OMA and OMB are congruent (common side OM, OA = OB, right angles at M), so M is the midpoint and angle AOM = θ/2.",
+      "In right-angled triangle OMA: AM = r sin(θ/2).",
+      "AB = 2AM = 2r sin(θ/2). Check with the cosine rule: AB² = 2r² − 2r² cos θ = 2r²(1 − cos θ) = 4r² sin²(θ/2) (using cos θ = 1 − 2 sin²(θ/2), a full A level identity)."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ In the full A level, angles are measured in radians: θ radians = θ × 180/π degrees, a full turn is 2π. Then arc = rθ, sector = ½r²θ, segment = ½r²(θ − sin θ). The θ/360 factor disappears because the radian is defined so that arc = rθ. The degree formulas here are exactly the same results.",
+    "⚠ ½r² sin θ is the area of the triangle only when θ ≤ 180°; for reflex θ it is negative and the segment formula still gives the right answer (see explanation).",
+    "⚠ The formula πr² is itself a theorem; proving it needs a limit argument (Archimedes used the method of exhaustion), which is why it is listed as an established result.",
+    "What the exam expects: correct sector and triangle expressions, calculator in degree mode, answers to 3 s.f., and method shown."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Sketch the circle, mark r and θ, and shade what you need (arc, sector, segment, perimeter).",
+     "why": "Segment vs sector vs triangle is easy to confuse without a picture."
+    },
+    {
+     "step": 2,
+     "do": "Write the fraction θ/360 and the formula you are using: arc = (θ/360) × 2πr; sector = (θ/360) × πr².",
+     "why": "Both are 'fraction of the whole circle'."
+    },
+    {
+     "step": 3,
+     "do": "For a segment, write sector − ½r² sin θ with the numbers substituted.",
+     "why": "Segment = sector − isosceles triangle."
+    },
+    {
+     "step": 4,
+     "do": "For a chord, use 2r sin(θ/2) or the cosine rule.",
+     "why": "Needed for segment perimeters (arc + chord)."
+    },
+    {
+     "step": 5,
+     "do": "Check that the calculator is in Degree mode (D in the status bar), evaluate without rounding until the end, and give 3 s.f. with units.",
+     "why": "Radian mode gives a wrong sin; early rounding changes the third figure of a small difference (the segment)."
+    },
+    {
+     "step": 6,
+     "do": "Sanity check: segment < sector; a small angle gives a tiny segment.",
+     "why": "A segment bigger than its sector means a sign or mode error."
+    }
+   ],
+   "exam_technique": [
+    "Write the full expression, e.g. 'Area = (25/360) × π × 9.5² − ½ × 9.5² × sin 25°', before the number: in nov2020 P2 Q1(b) this earns M2, and a wrong answer with no working scores 0 even though a correct bare answer scores 3.",
+    "Give the accuracy asked for. Default is 3 s.f.; nov2020 P2 Q1 examiners noted marks lost through confusing significant figures with decimal places.",
+    "Keep the sector and triangle values unrounded (store them, or compute in one line): the segment is a small difference of two large numbers, so rounding each to 3 s.f. first can change the answer's third figure.",
+    "Units: cm for lengths, cm² for areas.",
+    "Degree mode: a radian-mode calculator makes sin 25° = −0.132, giving nonsense."
+   ],
+   "worked": [
+    {
+     "question": "A sector OAB of a circle has radius 8 cm and angle AOB = 35°. Find (a) the length of the arc AB, (b) the length of the chord AB, (c) the area of the segment between the chord AB and the arc, (d) the perimeter of the segment.",
+     "lines": [
+      {
+       "text": "(a) Arc = (35/360) × 2π × 8 = 4.886… ≈ 4.89 cm.",
+       "mark": "B1",
+       "why": "Fraction of the circumference."
+      },
+      {
+       "text": "(b) AB = 2 × 8 × sin 17.5° = 4.811… ≈ 4.81 cm.",
+       "mark": "M1 A1",
+       "why": "Half-angle in the right-angled half-triangle (or cosine rule: AB² = 64 + 64 − 128 cos 35°)."
+      },
+      {
+       "text": "(c) Segment = (35/360) × π × 8² − ½ × 8² × sin 35°",
+       "mark": "M1 M1",
+       "why": "Sector minus isosceles triangle; each term earns method credit."
+      },
+      {
+       "text": "= 19.547… − 18.354… = 1.19 cm² (3 s.f.).",
+       "mark": "A1",
+       "why": "Subtract unrounded values."
+      },
+      {
+       "text": "(d) Perimeter = arc + chord = 4.886… + 4.811… = 9.70 cm.",
+       "mark": "B1",
+       "why": "A segment's boundary is the arc and the chord (no radii)."
+      }
+     ],
+     "answer": "(a) 4.89 cm (b) 4.81 cm (c) 1.19 cm² (d) 9.70 cm"
+    },
+    {
+     "question": "A sector has radius 7 cm and arc length 10 cm. Find (a) the angle at the centre in degrees, (b) the area of the sector.",
+     "lines": [
+      {
+       "text": "(a) (θ/360) × 2π × 7 = 10, so θ = 10 × 360/(14π)",
+       "mark": "M1",
+       "why": "Arc formula rearranged for θ."
+      },
+      {
+       "text": "= 81.85…° ≈ 81.9°.",
+       "mark": "A1",
+       "why": ""
+      },
+      {
+       "text": "(b) Sector = ½ × r × arc = ½ × 7 × 10 = 35 cm².",
+       "mark": "B1",
+       "why": "From sector = (θ/360)πr² = ½r × (θ/360)(2πr); exact, no rounding of θ needed."
+      }
+     ],
+     "answer": "(a) 81.9° (b) 35 cm²"
+    },
+    {
+     "question": "Points A and B lie on a circle with centre O and radius 5 cm, and angle AOB = 150°. Find the area of the minor segment cut off by the chord AB, and the area of the major segment.",
+     "lines": [
+      {
+       "text": "Minor segment = (150/360) × π × 25 − ½ × 25 × sin 150°",
+       "mark": "M1",
+       "why": "Sector minus triangle."
+      },
+      {
+       "text": "= 125π/12 − 6.25 = 32.72… − 6.25 = 26.5 cm² (3 s.f.).",
+       "mark": "A1",
+       "why": "sin 150° = ½ exactly."
+      },
+      {
+       "text": "Major segment = π × 25 − 26.47… = 78.54… − 26.47… = 52.1 cm².",
+       "mark": "M1 A1",
+       "why": "Whole circle minus minor segment. Check with θ = 210°: (210/360)(25π) − 12.5 sin 210° = 45.81… + 6.25 = 52.06…"
+      }
+     ],
+     "answer": "Minor 26.5 cm²; major 52.1 cm²"
+    }
+   ],
+   "diagram": "A circle with centre O, radius 8 cm. Radii OA and OB with angle AOB = 35° marked at O. Chord AB drawn. The sector OAB is lightly shaded; the segment between chord AB and arc AB is darker. A dashed line from O perpendicular to AB, meeting it at M, with the angle 17.5° marked at O between OA and OM, and the right angle at M. Labels: 'arc AB', 'chord AB', 'r = 8'. A second small diagram shows a reflex angle 210° with the major segment shaded, illustrating sector + triangle.",
+   "calculator": "Check D (Degree) in the status bar first ([SETTINGS] > Calc Settings > Angle Unit > Degree; calculator lesson 'exam-setup'). Compute the segment in one line so nothing is rounded: [□/□] 35 [▼] 360 [▶] [×] [SHIFT][7] (π) [×] 8 [x²] [−] [□/□] 1 [▼] 2 [▶] [×] 8 [x²] [×] [sin] 35 ) [EXE], then [FORMAT] > Decimal (≈ 1.193). Or store the sector in A and the triangle in B ([VARIABLE] > A= > Store, calculator lesson 'store-recall') and compute A − B.",
+   "traps": [
+    {
+     "wrong": "Finding only the sector (or only the triangle) for a segment.",
+     "right": "Segment = sector − triangle; both terms are needed.",
+     "evidence": "nov2020 P2 Q1(b) mark scheme: M2 for sector minus triangle; only a special-case B1 for one correct term."
+    },
+    {
+     "wrong": "Rounding the sector and triangle to 3 s.f. before subtracting.",
+     "right": "Subtract full-accuracy values; round only the final answer.",
+     "evidence": "nov2020 P2 Q1(b): pitfall 'premature rounding gives an answer off at 3 s.f.'; examiners note accuracy lost."
+    },
+    {
+     "wrong": "Calculator in radian mode.",
+     "right": "Degree mode for degree angles.",
+     "evidence": "nov2020 P2 Q1(a) pitfall: radian mode gives a wrong chord; calculator exam rules."
+    },
+    {
+     "wrong": "Giving 2 d.p. when 3 s.f. was required (or the reverse).",
+     "right": "Read the accuracy instruction; the default is 3 s.f.",
+     "evidence": "nov2020 P2 Q1 examiners: 'confusing significant figures with decimal places'."
+    },
+    {
+     "wrong": "Including the two radii in a segment's perimeter.",
+     "right": "Segment perimeter = arc + chord; sector perimeter = arc + 2r.",
+     "evidence": "Definitions of sector and segment (premises)."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "For a fixed radius, what happens to the segment area as θ → 0°? Use the formula to explain why the segment is a small difference of two nearly equal numbers.",
+     "answer": "As θ → 0 both the sector (θ/360)πr² and the triangle ½r² sin θ → 0, and they become almost equal (sin θ is close to θ in radians). The segment shrinks much faster than either. This is why rounding the two terms early ruins the answer."
+    },
+    {
+     "question": "Show that a sector with radius r and arc length s has area ½rs, and explain why it does not depend on knowing θ.",
+     "answer": "Sector = (θ/360)πr² = ½r × (θ/360)2πr = ½r × s. The arc already contains the information about θ (s = (θ/360)2πr), so θ is not needed separately."
+    },
+    {
+     "question": "For which angle θ (0° < θ < 360°) is the segment area exactly half the circle's area? Explain without solving numerically.",
+     "answer": "θ = 180°: the chord is a diameter, the 'triangle' has area ½r² sin 180° = 0, and the segment is the semicircle, area ½πr²."
+    },
+    {
+     "question": "If the radius is doubled and the angle kept the same, by what factor does the segment area change? Why?",
+     "answer": "By 4: every term in (θ/360)πr² − ½r² sin θ is proportional to r², because all lengths double and areas scale with the square of lengths."
+    }
+   ],
+   "practice": [
+    {
+     "question": "A sector has radius 12 cm and angle 75°. Find the exact arc length and the perimeter of the sector.",
+     "marks": 3,
+     "answer": "Arc 5π cm; perimeter 24 + 5π ≈ 39.7 cm",
+     "solution": [
+      "Arc = (75/360) × 24π = 5π ≈ 15.71 cm.",
+      "Perimeter = 2r + arc = 24 + 5π ≈ 39.7 cm."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A sector with angle 40° has area 50 cm². Find its radius.",
+     "marks": 3,
+     "answer": "11.97 cm (3 s.f. 12.0 cm)",
+     "solution": [
+      "(40/360)πr² = 50, so r² = 50 × 360/(40π) = 450/π.",
+      "r = √(450/π) = 11.968… ≈ 12.0 cm."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A chord AB of a circle with centre O and radius 4 cm subtends angle AOB = 100°. Find the area of the major segment.",
+     "marks": 4,
+     "answer": "44.2 cm²",
+     "solution": [
+      "Minor segment = (100/360) × 16π − 8 sin 100° = 13.96… − 7.878… = 6.085….",
+      "Major = 16π − 6.085… = 50.265… − 6.085… = 44.18… ≈ 44.2 cm².",
+      "Check with θ = 260°: (260/360)16π − 8 sin 260° = 36.30… + 7.878… = 44.18…"
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "A chord of length 10 cm is drawn in a circle of radius 8 cm. Find the angle the chord subtends at the centre and the area of the minor segment.",
+     "marks": 5,
+     "answer": "77.4°; 12.0 cm²",
+     "solution": [
+      "Cosine rule: cos θ = (8² + 8² − 10²)/(2 × 8 × 8) = 28/128 = 0.21875.",
+      "θ = 77.36…°.",
+      "Segment = (77.36…/360)π × 64 − 32 sin 77.36…° = 43.21… − 31.22… = 11.98… ≈ 12.0 cm² (3 s.f.)."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A design is formed from a sector of radius 10 cm and angle 60°, with the segment between the chord and the arc removed. Show that the remaining area is 25√3 cm².",
+     "marks": 3,
+     "answer": "Remaining shape is the equilateral triangle: ½ × 10² × sin 60° = 25√3.",
+     "solution": [
+      "Sector − segment = sector − (sector − triangle) = triangle.",
+      "Triangle with sides 10, 10 and angle 60°: ½ × 100 × (√3/2) = 25√3 cm² (≈ 43.3)."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 2,
+     "slug": "nov2020",
+     "q": "1(a)"
+    },
+    {
+     "paper": 2,
+     "slug": "nov2020",
+     "q": "1(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "1(a)"
+    }
+   ]
+  },
+  {
+   "id": "trig-inequalities",
+   "title": "Trigonometric inequalities from a graph",
+   "why": "Solving an inequality needs one step beyond solving the equation: deciding which intervals between the solutions satisfy it. jun2019 P2 Q6(b) (5 marks, 'show detailed reasoning', a graph supplied) was answered poorly: most found the angles but did not turn them into inequalities, used slack signs, missed the intervals next to 0° and 360°, or gave calculator values without the quadratic. The same 'roots then read the graph' skill is needed for quadratic and cubic inequalities (nov2021 P1 Q3(a), specimen P1 Q7(b)).",
+   "premises": [
+    {
+     "statement": "sin θ and cos θ are defined for every angle θ as the y- and x-coordinates of the point at angle θ on the unit circle (measured anticlockwise from the positive x-axis); tan θ = sin θ/cos θ, undefined where cos θ = 0 (90°, 270°, …).",
+     "kind": "definition"
+    },
+    {
+     "statement": "y = sin θ and y = cos θ are continuous with period 360°; y = tan θ has period 180° and vertical asymptotes at 90° + 180°k.",
+     "kind": "established result"
+    },
+    {
+     "statement": "f(θ) > g(θ) exactly where the graph of y = f(θ) lies above the graph of y = g(θ).",
+     "kind": "definition"
+    },
+    {
+     "statement": "A continuous function can only change sign by passing through 0 (intermediate value theorem, Bolzano 1817). So between consecutive solutions of f(θ) = g(θ), with no asymptote between them, the sign of f − g is constant.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Strict inequalities (<, >) exclude the boundary values; non-strict (≤, ≥) include them.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Set notation for a solution: {θ : 30° < θ < 150°}; a union of intervals uses ∪.",
+     "kind": "convention"
+    }
+   ],
+   "words": [
+    {
+     "term": "critical values",
+     "meaning": "The angles where the two sides are equal (or where a side is undefined): the only places the inequality can switch between true and false."
+    },
+    {
+     "term": "interval",
+     "meaning": "All the numbers between two end values, e.g. 30° < θ < 150°."
+    },
+    {
+     "term": "strict / non-strict",
+     "meaning": "< and > exclude the ends; ≤ and ≥ include them."
+    },
+    {
+     "term": "principal value",
+     "meaning": "The single angle the calculator gives for sin⁻¹, cos⁻¹ or tan⁻¹."
+    },
+    {
+     "term": "asymptote",
+     "meaning": "A vertical line the graph approaches but never meets; tan θ is undefined there."
+    },
+    {
+     "term": "test value",
+     "meaning": "A convenient angle inside an interval used to check whether the inequality holds there."
+    }
+   ],
+   "concrete_case": "Solve sin θ > ½ for 0° ≤ θ ≤ 360°. Table of values: θ = 0°, 30°, 60°, 90°, 120°, 150°, 180°, 270°, 360° gives sin θ = 0, 0.5, 0.866, 1, 0.866, 0.5, 0, −1, 0. Equality sin θ = ½ at θ = 30° (principal value) and 180° − 30° = 150°. Between 30° and 150°, sin θ is above ½ (at the test value 90°, sin 90° = 1 > ½). From 0° to 30° and from 150° to 360° it is below. So the solution is 30° < θ < 150°; the end values are excluded because at them sin θ equals ½, not more than ½. In set notation: {θ : 30° < θ < 150°}.",
+   "explain": [
+    "Why find the equation's solutions first. The inequality f(θ) > g(θ) can only change from true to false where f − g changes sign. For continuous functions that happens only where f = g (premise: intermediate value theorem). So the solutions of the equation cut the interval into pieces, and in each piece the inequality is either true everywhere or false everywhere. For tan, an asymptote is also a place where the sign can change without passing through 0, so asymptotes are critical values too.",
+    "Why the graph (or a test value) decides each piece. Once you have the pieces, you only need one piece of information for each: above or below. The graph shows it at a glance; a single test value inside the piece proves it.",
+    "Rewriting first. If the inequality mixes functions, rearrange to one function compared with a constant, or to a quadratic in one function. Example: 6cos²θ > sin θ + 4 becomes 6(1 − sin²θ) > sin θ + 4, i.e. 6sin²θ + sin θ − 2 < 0, i.e. (2 sin θ − 1)(3 sin θ + 2) < 0, so −2/3 < sin θ < ½. Then solve each boundary and read the sine graph.",
+    "Never multiply or divide by an expression whose sign can change. Dividing both sides by cos θ reverses the inequality where cos θ < 0 and keeps it where cos θ > 0. Instead move everything to one side, factorise, and study the sign of each factor on each interval.",
+    "The ends of the given interval are not automatically critical values, but the solution intervals often touch them, e.g. 0° < θ < 30° and 318.2° < θ < 360° in jun2019 P2 Q6(b). Those end pieces are the ones most often forgotten.",
+    "Provenance. The sign-constancy argument is Bolzano's intermediate value theorem (1817), which made precise the idea that a continuous curve cannot get from below a line to above it without crossing it. Using a sketch to read off inequality regions is the same method you use for quadratic inequalities."
+   ],
+   "derivations": [
+    {
+     "result": "The solution set of f(θ) > g(θ) is a union of intervals between consecutive critical values",
+     "steps": [
+      "Let h(θ) = f(θ) − g(θ). The inequality is h(θ) > 0.",
+      "Suppose h is continuous on an interval (a, b) and h(θ) ≠ 0 there. If h were positive at one point and negative at another, the intermediate value theorem would give a zero between them — contradiction. So h has one sign on all of (a, b).",
+      "Hence: list all zeros of h and points where h is undefined; between consecutive ones, test one value; include the zeros themselves only for ≥ or ≤."
+     ]
+    },
+    {
+     "result": "Second solutions in [0°, 360°): sin θ = k gives θ = α and 180° − α; cos θ = k gives θ = α and 360° − α; tan θ = k gives θ = α and α + 180°",
+     "steps": [
+      "Unit circle: points with the same y-coordinate are reflections in the y-axis, angles α and 180° − α.",
+      "Points with the same x-coordinate are reflections in the x-axis, angles α and −α ≡ 360° − α.",
+      "tan has period 180°: tan(α + 180°) = (−sin α)/(−cos α) = tan α.",
+      "Add or subtract 360° to bring answers into the required interval."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ In the full A level the same inequalities are solved in radians (e.g. 0 ≤ θ ≤ 2π) and may involve compound angles like sin(2θ + 30°); the method is identical: transform the interval, solve, read the graph, transform back.",
+    "⚠ The intermediate value theorem needs continuity. tan θ is not continuous at 90° and 270°, which is exactly why asymptotes must be treated as critical values.",
+    "⚠ 'tan θ cos θ = sin θ' is true only where tan θ is defined; at 90° and 270° the left side is undefined, so those angles are excluded from the solution of an inequality containing tan θ cos θ even if sin θ would fit. In jun2019 P2 Q6(b) they are excluded anyway because sin 90° = 1 and sin 270° = −1 lie outside −2/3 < sin θ < ½.",
+    "What the exam expects: the algebra shown (under 'detailed reasoning' calculator-only roots score little), all critical values in the interval, correct strict/non-strict signs, every interval written, and set notation if asked."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Rearrange so one side is 0, or so it is one trig function compared with a constant (use sin²θ + cos²θ = 1 and tan θ = sin θ/cos θ). Do not divide by anything that could be negative or zero.",
+     "why": "Keeps the inequality valid everywhere and makes the boundaries easy to find."
+    },
+    {
+     "step": 2,
+     "do": "If it is quadratic in sin θ (or cos θ, tan θ), factorise and solve the quadratic inequality for that function first, e.g. −2/3 < sin θ < ½.",
+     "why": "A quadratic in s is negative between its roots and positive outside them."
+    },
+    {
+     "step": 3,
+     "do": "Find every angle in the given interval where each boundary equation holds: principal value from the calculator, then the second solution from the symmetry of the graph, then ±360° (or ±180° for tan).",
+     "why": "These are the critical values; missing one shifts every interval."
+    },
+    {
+     "step": 4,
+     "do": "Add any asymptotes of tan θ in the interval to the list of critical values.",
+     "why": "The sign can change across an asymptote."
+    },
+    {
+     "step": 5,
+     "do": "Sketch the graph of the trig function over the interval with horizontal lines at the boundary values (or use the graph given). Mark the critical values.",
+     "why": "Shows which pieces are above or below."
+    },
+    {
+     "step": 6,
+     "do": "Pick the pieces that satisfy the inequality; check one test value in each.",
+     "why": "A test value proves the sign on the whole piece."
+    },
+    {
+     "step": 7,
+     "do": "Write each interval with the correct signs (strict for < >, include ends for ≤ ≥, exclude asymptotes), including pieces touching the ends of the domain. Use set notation and ∪ if asked.",
+     "why": "Each interval and the notation can carry marks."
+    }
+   ],
+   "exam_technique": [
+    "Under 'In this question you must show detailed reasoning': write the rearrangement, the factorisation (or formula), the values of sin θ, and the angles; calculator roots alone were penalised in jun2019 P2 Q6(b).",
+    "Write the critical angles to 1 d.p. when not exact (e.g. 221.8°, 318.2°); keep exact ones exact (30°, 150°).",
+    "State the final answer as inequalities, not as a list of angles: stopping at the angles was the main error in jun2019 P2 Q6(b).",
+    "Signs: that mark scheme condoned ≤ for <, but do not rely on it; nov2021 P1 Q3(a) lost one B1 for ≤ instead of <. Use the sign that matches the question.",
+    "Set notation: {θ : 0° < θ < 30°} ∪ {θ : 150° < θ < 221.8°} ∪ {θ : 318.2° < θ < 360°}. Use ∪ (union), never ∩, to join separate pieces (nov2021 P1 Q3(a) pitfall).",
+    "If you used the given graph, refer to it ('from the graph, 6cos²θ lies above the other curve between …')."
+   ],
+   "worked": [
+    {
+     "question": "Solve cos θ ≤ −0.4 for 0° ≤ θ ≤ 360°.",
+     "lines": [
+      {
+       "text": "cos⁻¹(−0.4) = 113.58° (principal value).",
+       "mark": "M1",
+       "why": "Calculator in degrees; cos⁻¹ gives a value in 0° to 180°."
+      },
+      {
+       "text": "Second solution 360° − 113.58° = 246.42°.",
+       "mark": "A1",
+       "why": "Symmetry of the cosine graph about 180°."
+      },
+      {
+       "text": "The cosine graph is below −0.4 between these values (test 180°: cos 180° = −1 ≤ −0.4).",
+       "mark": "M1",
+       "why": "Read the graph or use a test value."
+      },
+      {
+       "text": "113.6° ≤ θ ≤ 246.4°.",
+       "mark": "A1",
+       "why": "Non-strict, so the end values are included."
+      }
+     ],
+     "answer": "113.6° ≤ θ ≤ 246.4°"
+    },
+    {
+     "question": "In this question you must show detailed reasoning. Solve 2cos²θ + 3 sin θ > 3 for 0° ≤ θ ≤ 360°.",
+     "lines": [
+      {
+       "text": "2(1 − sin²θ) + 3 sin θ > 3 ⇒ 2sin²θ − 3 sin θ + 1 < 0.",
+       "mark": "M1",
+       "why": "Use cos²θ = 1 − sin²θ; multiplying by −1 reverses the inequality."
+      },
+      {
+       "text": "(2 sin θ − 1)(sin θ − 1) < 0 ⇒ ½ < sin θ < 1.",
+       "mark": "M1 A1",
+       "why": "A quadratic with positive leading coefficient is negative between its roots."
+      },
+      {
+       "text": "sin θ = ½ at θ = 30°, 150°; sin θ = 1 at θ = 90° only.",
+       "mark": "B1",
+       "why": "Critical values in the interval."
+      },
+      {
+       "text": "sin θ > ½ for 30° < θ < 150°, but sin θ < 1 excludes θ = 90°.",
+       "mark": "",
+       "why": "At 90° sin θ = 1, not less than 1."
+      },
+      {
+       "text": "{θ : 30° < θ < 90°} ∪ {θ : 90° < θ < 150°}.",
+       "mark": "A1",
+       "why": "Two intervals; 90° must be excluded."
+      }
+     ],
+     "answer": "30° < θ < 90° or 90° < θ < 150°"
+    },
+    {
+     "question": "Solve tan 2θ ≥ 1 for 0° ≤ θ < 180°.",
+     "lines": [
+      {
+       "text": "Let x = 2θ, so 0° ≤ x < 360°.",
+       "mark": "M1",
+       "why": "Transform the interval for the compound angle."
+      },
+      {
+       "text": "tan x = 1 at x = 45°, 225°; asymptotes at x = 90°, 270°.",
+       "mark": "B1",
+       "why": "tan has period 180°; asymptotes are critical values."
+      },
+      {
+       "text": "tan x ≥ 1 for 45° ≤ x < 90° and 225° ≤ x < 270°.",
+       "mark": "M1",
+       "why": "Each branch of tan increases from −∞ to +∞, so it is ≥ 1 from the root up to the asymptote."
+      },
+      {
+       "text": "Divide by 2: 22.5° ≤ θ < 45° or 112.5° ≤ θ < 135°.",
+       "mark": "A1",
+       "why": "The ends at asymptotes are excluded (tan undefined)."
+      }
+     ],
+     "answer": "22.5° ≤ θ < 45° or 112.5° ≤ θ < 135°"
+    }
+   ],
+   "diagram": "Graph of y = sin θ for 0° ≤ θ ≤ 360°, horizontal axis marked every 30°, vertical axis from −1 to 1. Horizontal dashed line y = ½ meeting the curve at 30° and 150°; the part of the curve above the line is drawn thicker, and the θ-axis between 30° and 150° is shaded with open circles at both ends (strict inequality). Second panel (jun2019 P2 Q6 style): y = sin θ with two dashed lines y = ½ and y = −2/3, crossings at 30°, 150°, 221.8°, 318.2°; the three solution intervals (0°, 30°), (150°, 221.8°), (318.2°, 360°) shaded on the axis where the curve lies between the two lines.",
+   "calculator": "Principal values with [SHIFT][cos] (cos⁻¹) −0.4 ) [EXE] in Degree mode (calculator lesson 'trig-inverse'); the second solution is yours. To check which pieces satisfy the inequality, use the Table app (calculator lesson 'table-app'): Define f(x) = 2cos(x)² + 3sin(x) − 3, Start 0, End 360, Step 15; positive rows are where the inequality holds. The table is a check only — under 'detailed reasoning' write the algebra.",
+   "traps": [
+    {
+     "wrong": "Stopping at the critical angles: 'θ = 30°, 150°, 221.8°, 318.2°'.",
+     "right": "Use the graph to turn them into intervals: 0° < θ < 30°, 150° < θ < 221.8°, 318.2° < θ < 360°.",
+     "evidence": "jun2019 P2 Q6(b) examiners' report: 'finding θ values without forming inequalities'."
+    },
+    {
+     "wrong": "Missing the intervals that touch 0° or 360°.",
+     "right": "Check the pieces at both ends of the domain.",
+     "evidence": "jun2019 P2 Q6(b) pitfall in the analysis of the mark scheme."
+    },
+    {
+     "wrong": "Roots from the calculator without the quadratic under detailed reasoning.",
+     "right": "Show the rearrangement and factorisation (2 sin θ − 1)(3 sin θ + 2).",
+     "evidence": "jun2019 P2 Q6(b): M1 is for solving the 3-term quadratic; examiners penalised calculator-only roots."
+    },
+    {
+     "wrong": "Dividing by cos θ (or tan θ) without considering its sign.",
+     "right": "Move everything to one side and factorise; analyse the sign of each factor.",
+     "evidence": "Logic of inequalities (premise); see practice question 5."
+    },
+    {
+     "wrong": "Joining separate intervals with ∩ in set notation.",
+     "right": "Use ∪ for 'or'.",
+     "evidence": "nov2021 P1 Q3(a) pitfall: intersection instead of union loses the notation mark."
+    },
+    {
+     "wrong": "Wrong strict/non-strict signs.",
+     "right": "< or > ⇒ open ends; ≤ or ≥ ⇒ closed; asymptotes always open.",
+     "evidence": "nov2021 P1 Q3(a): ≤ instead of < lost one B1; jun2019 P2 Q6(b) report: 'slack inequality signs'."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Why can't you solve sin θ > cos θ by dividing both sides by cos θ to get tan θ > 1?",
+     "answer": "Dividing by cos θ reverses the inequality where cos θ < 0. On 0° ≤ θ ≤ 360°, sin θ > cos θ holds for 45° < θ < 225°, but tan θ > 1 holds for 45° < θ < 90° and 225° < θ < 270°: the two answers differ on 90°–225° and 225°–270° exactly where cos θ < 0."
+    },
+    {
+     "question": "The equation 2sin²θ − 3 sin θ + 1 = 0 has three solutions in [0°, 360°] (30°, 90°, 150°). Why does the inequality 2sin²θ − 3 sin θ + 1 < 0 not change sign at 90°?",
+     "answer": "At 90°, sin θ = 1 is a maximum of sin θ, so sin θ touches 1 and goes back down without crossing. The factor (sin θ − 1) is ≤ 0 on both sides of 90°, so the product keeps its sign; 90° is a zero but not a sign change, and it is excluded only because the inequality is strict."
+    },
+    {
+     "question": "For sin θ > k on 0° ≤ θ < 360°, for which values of k is the solution set empty, and for which is it all θ except one or more angles?",
+     "answer": "Empty for k ≥ 1 (sin θ never exceeds 1). For k < −1 every θ works. For k = −1 every θ except 270°."
+    },
+    {
+     "question": "A student solves tan θ < 1 on 0° ≤ θ < 360° and answers 0° ≤ θ < 45° and 180° ≤ θ < 225°. What has been missed and why?",
+     "answer": "The pieces after each asymptote: tan θ is negative (so < 1) on 90° < θ < 180° and 270° < θ < 360°. Correct answer: 0° ≤ θ < 45°, 90° < θ < 225°, 270° < θ < 360°. The asymptotes at 90° and 270° are critical values."
+    }
+   ],
+   "practice": [
+    {
+     "question": "Solve sin θ ≤ 0.3 for 0° ≤ θ ≤ 360°.",
+     "marks": 3,
+     "answer": "0° ≤ θ ≤ 17.5° or 162.5° ≤ θ ≤ 360°",
+     "solution": [
+      "sin⁻¹ 0.3 = 17.46°; second solution 162.54°.",
+      "sin θ ≤ 0.3 outside the hump between them.",
+      "0° ≤ θ ≤ 17.5°, 162.5° ≤ θ ≤ 360°."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Solve √3 tan θ < 1 for 0° ≤ θ ≤ 360°.",
+     "marks": 4,
+     "answer": "0° ≤ θ < 30°, 90° < θ < 210°, 270° < θ ≤ 360°",
+     "solution": [
+      "tan θ < 1/√3; tan θ = 1/√3 at 30°, 210°.",
+      "Asymptotes at 90°, 270°.",
+      "Each branch increases; below 1/√3 from the asymptote (or 0°) up to the root.",
+      "0° ≤ θ < 30°, 90° < θ < 210°, 270° < θ ≤ 360°."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Solve 6cos²θ − cos θ − 1 > 0 for 0° ≤ θ ≤ 360°.",
+     "marks": 5,
+     "answer": "0° ≤ θ < 60°, 109.5° < θ < 250.5°, 300° < θ ≤ 360°",
+     "solution": [
+      "(3 cos θ + 1)(2 cos θ − 1) > 0 ⇒ cos θ > ½ or cos θ < −1/3.",
+      "cos θ = ½ at 60°, 300°; cos θ = −1/3 at 109.47°, 250.53°.",
+      "cos θ > ½: 0° ≤ θ < 60° or 300° < θ ≤ 360°.",
+      "cos θ < −1/3: 109.5° < θ < 250.5°."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "In this question you must show detailed reasoning. Solve 3cos²θ > 2 + sin θ for 0° < θ < 360°, giving the critical angles to 1 decimal place.",
+     "marks": 6,
+     "answer": "0° < θ < 25.7°, 154.3° < θ < 230.1°, 309.9° < θ < 360°",
+     "solution": [
+      "3(1 − sin²θ) > 2 + sin θ ⇒ 3sin²θ + sin θ − 1 < 0.",
+      "Roots of 3s² + s − 1 = 0: s = (−1 ± √13)/6 = 0.4343 or −0.7676. So −0.7676 < sin θ < 0.4343.",
+      "sin θ = 0.4343: θ = 25.7°, 154.3°. sin θ = −0.7676: principal value −50.1°, so θ = 230.1°, 309.9°.",
+      "From the sine graph: sin θ < 0.4343 on (0°, 25.7°) and (154.3°, 360°); sin θ > −0.7676 removes (230.1°, 309.9°).",
+      "Answer: 0° < θ < 25.7°, 154.3° < θ < 230.1°, 309.9° < θ < 360°."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "Solve 2 sin θ > tan θ for 0° < θ < 360°, θ ≠ 90°, 270°.",
+     "marks": 6,
+     "answer": "0° < θ < 60°, 90° < θ < 180°, 270° < θ < 300°",
+     "solution": [
+      "Do not divide by cos θ. Write 2 sin θ − sin θ/cos θ > 0 ⇒ sin θ(2 cos θ − 1)/cos θ > 0.",
+      "Critical values: sin θ = 0 at 180°; cos θ = ½ at 60°, 300°; cos θ = 0 at 90°, 270°.",
+      "Signs (sin, 2cos − 1, cos): (0°,60°) +,+,+ ⇒ +; (60°,90°) +,−,+ ⇒ −; (90°,180°) +,−,− ⇒ +; (180°,270°) −,−,− ⇒ −; (270°,300°) −,−,+ ⇒ +; (300°,360°) −,+,+ ⇒ −.",
+      "Answer: 0° < θ < 60°, 90° < θ < 180°, 270° < θ < 300°."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 2,
+     "slug": "jun2019",
+     "q": "6(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "3(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "specimen",
+     "q": "7(b)"
+    }
+   ]
+  },
+  {
+   "id": "radar",
+   "title": "Radar diagrams",
+   "why": "The specification includes 'non-standard representations' of data (2.02a guidance), and the large data set is often presented in unfamiliar diagrams. jun2018 P1 Q13 used two radar diagrams of the 2011 age profiles of Liverpool and Rutland for 7 marks. Part (iii) was answered poorly: the diagrams had different scales, so only proportions could be compared, and answers comparing numbers were rejected. Part (i) needed a precise advantage and disadvantage of using different scales; vague statements scored 0.",
+   "premises": [
+    {
+     "statement": "A radar diagram (radar chart, star plot, spider chart) has one spoke (radius) per category, all starting at a common centre and spaced at equal angles.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The distance of the dot along a spoke from the centre represents the value for that category, on a linear scale usually starting from 0 at the centre and shown by concentric rings.",
+     "kind": "convention"
+    },
+    {
+     "statement": "The dots are joined to form a polygon. The lines between spokes have no meaning in themselves (there is no data 'between' two categories).",
+     "kind": "convention"
+    },
+    {
+     "statement": "If two diagrams use different scales, a given distance represents different numbers on each, but the SHAPE of each polygon still shows how the values compare with each other within that diagram.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The proportion in a category = value ÷ total of all categories.",
+     "kind": "definition"
+    }
+   ],
+   "words": [
+    {
+     "term": "spoke / radius",
+     "meaning": "A line from the centre for one category."
+    },
+    {
+     "term": "scale ring",
+     "meaning": "A concentric circle (or polygon) marking a value, e.g. 50 000."
+    },
+    {
+     "term": "profile",
+     "meaning": "The pattern of values across all the categories: the shape of the polygon."
+    },
+    {
+     "term": "proportion",
+     "meaning": "Value as a fraction of the total."
+    },
+    {
+     "term": "absolute number",
+     "meaning": "The actual count, not a fraction."
+    },
+    {
+     "term": "cohort",
+     "meaning": "A group of people born in the same period, who move into the next age group as time passes."
+    }
+   ],
+   "concrete_case": "Two towns' populations by age group (spokes 1–6: 0–17, 18–29, 30–44, 45–59, 60–74, 75+). Town A: 30 000, 20 000, 25 000, 22 000, 15 000, 8000 (total 120 000). Town B: 3000, 1200, 2000, 2400, 2200, 1200 (total 12 000). Draw A with rings at 10 000, 20 000, 30 000 and B with rings at 1000, 2000, 3000. Both polygons reach the outer ring on spoke 1, because 0–17 is the largest group in each. Proportions: Town A 25.0%, 16.7%, 20.8%, 18.3%, 12.5%, 6.7%; Town B 25.0%, 10.0%, 16.7%, 20.0%, 18.3%, 10.0%. So: the same proportion of children (25%) in both; A has a larger proportion of 18–29s (16.7% vs 10%) and B a larger proportion of over-60s (28.3% vs 19.2%). With different scales the polygons look about the same size, so any statement like 'B has about as many 0–17s as A' would be wildly wrong: A has 10 times as many.",
+   "explain": [
+    "What a radar diagram encodes. Each value is a distance along its own spoke. Reading one value is like reading a bar on a bar chart that has been rotated: find the dot, compare its distance with the rings, interpolate. The polygon joining the dots is only a visual aid to see the profile at once.",
+    "Why the scale matters for comparisons. If two diagrams share a scale, equal distances mean equal numbers, so you can compare absolute numbers category by category. If the scales differ (one ring = 50 000 on one, 5000 on the other), you cannot compare numbers by eye, but you can compare shapes: whether a category is large or small relative to the others in the same place. That is a comparison of proportions. This is exactly the advantage and disadvantage asked for in jun2018 Q13(i).",
+    "Why the polygon area is misleading. For n equally spaced spokes the polygon is made of n triangles, each with two sides rᵢ and rᵢ₊₁ and angle 360°/n between them, so area = ½ sin(360°/n) Σ rᵢrᵢ₊₁. The area depends on which categories are next to each other (the order of the spokes) and grows like the square of the values. So a bigger-looking polygon does not mean a proportionally bigger total, and reordering the spokes changes the area without changing the data.",
+    "When radar diagrams are useful. For several categories measured on the same scale, especially cyclical ones (months of the year, hours of the day, compass directions), and to compare profiles of a few groups. They are poor for precise reading and for many groups at once; a bar chart of percentages is usually clearer.",
+    "Interpreting in context (large data set questions). Age profiles over time: each age group moves into the next older group as years pass (cohorts), and births depend on how many people are of child-bearing age. jun2018 Q13(iv): Liverpool had a large proportion of 18–29s and 30–44s and Rutland a small one, so more births would be expected in Liverpool relative to its population.",
+    "Provenance. Star-shaped plots of several variables are credited to the German statistician Georg von Mayr (1877). They became popular for comparing multivariate profiles in the 20th century, including in sports and product comparisons."
+   ],
+   "derivations": [
+    {
+     "result": "Area of a radar polygon with n equally spaced spokes = ½ sin(360°/n) × (r₁r₂ + r₂r₃ + … + rₙr₁)",
+     "steps": [
+      "The polygon is split by the spokes into n triangles meeting at the centre.",
+      "Triangle i has sides rᵢ and rᵢ₊₁ with angle 360°/n between them, so its area is ½rᵢrᵢ₊₁ sin(360°/n) (area = ½ab sin C).",
+      "Add the n triangles (with rₙ₊₁ = r₁).",
+      "Consequences: doubling every value multiplies the area by 4; swapping the order of spokes changes the products rᵢrᵢ₊₁ and so changes the area. Example with Town A in thousands (30, 20, 25, 22, 15, 8), 6 spokes: area = ½ sin 60° × (600 + 500 + 550 + 330 + 120 + 240) = 1013.2 units²; reordering to (30, 8, 25, 15, 20, 22) gives ½ sin 60° × (240 + 200 + 375 + 300 + 440 + 660) = 959.1 units². Same data, different area."
+     ]
+    },
+    {
+     "result": "Comparing proportions between diagrams with different scales",
+     "steps": [
+      "Proportion in category i = rᵢ/Σr (in that diagram's units).",
+      "Changing the scale multiplies every rᵢ by the same factor, which cancels in rᵢ/Σr.",
+      "So the shape (relative lengths) carries the proportions, whatever the scale; the absolute values need the scale."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ Radar diagrams are not standard in most statistics courses; the exam expects you to read them from first principles, as with any non-standard diagram.",
+    "⚠ The polygon's lines between spokes have no meaning, and the area depends on spoke order. Never compare areas of radar polygons to compare totals.",
+    "⚠ Comparing shapes is only a rough guide to proportions. A precise comparison needs the actual values divided by each total.",
+    "What the exam expects: read a value from a scale (with a sensible range accepted), compare proportions not numbers when scales differ, give one-line advantages and disadvantages, and justify claims in context using both areas."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "Read the key: which category each spoke is, and what each ring is worth on EACH diagram.",
+     "why": "Scales may differ between diagrams."
+    },
+    {
+     "step": 2,
+     "do": "To read a value, locate the dot, see which rings it lies between, and interpolate (state an approximate value).",
+     "why": "Distance along the spoke is the value."
+    },
+    {
+     "step": 3,
+     "do": "To compare two diagrams with different scales, compare proportions: which categories are large or small relative to the others in each diagram. Do not compare numbers by eye.",
+     "why": "Only shape (relative sizes) survives a change of scale."
+    },
+    {
+     "step": 4,
+     "do": "If numbers are needed, estimate each value, add for the total, and divide.",
+     "why": "Turns a visual impression into a checkable proportion."
+    },
+    {
+     "step": 5,
+     "do": "For claims about the future (e.g. births, ageing), name the relevant age group, say whether it is a large or small proportion in EACH place, and link to the claim.",
+     "why": "Mark schemes require both places to be contrasted."
+    }
+   ],
+   "exam_technique": [
+    "Advantage/disadvantage of different scales (jun2018 Q13(i)): one line each — 'Advantage: the shapes (age profiles, proportions) can be compared. Disadvantage: the actual numbers (population sizes) cannot easily be compared.' Vague statements ('easier to see the results', 'can't compare results') were rejected.",
+    "Reading a value: give a single sensible estimate (jun2018 Q13(ii) accepted 75 000 to 95 000 for about 90 000). Check whether the dot is above or below a ring before writing the ring's value.",
+    "Comparing profiles (jun2018 Q13(iii)): name the age group and the place, and use the word 'proportion', e.g. 'Liverpool has a larger proportion of 18–29 year olds than Rutland.' 'Liverpool has more 18–29s' was rejected.",
+    "Justifying a claim (jun2018 Q13(iv)): identify the group that drives the change (people of child-bearing age), and say it is large in one place AND small in the other.",
+    "Keep answers short. The examiners noted long essays that never stated the key point."
+   ],
+   "worked": [
+    {
+     "question": "Two radar diagrams show the numbers of people in six age groups (spokes 1–6: 0–17, 18–29, 30–44, 45–59, 60–74, 75+) in Town A and Town B. Town A's rings are at 10 000, 20 000, 30 000; Town B's rings are at 1000, 2000, 3000. The dots are: Town A 30 000, 20 000, 25 000, 22 000, 15 000, 8000; Town B 3000, 1200, 2000, 2400, 2200, 1200. (a) Estimate the number of 45–59 year olds in Town A. (b) State two main differences between the age profiles of the towns. (c) A councillor says 'Town B has a similar number of children to Town A, because the diagrams look the same on spoke 1.' Comment.",
+     "lines": [
+      {
+       "text": "(a) The dot on spoke 4 lies a little above the 20 000 ring: about 22 000.",
+       "mark": "B1",
+       "why": "Interpolate between rings; a range would be accepted."
+      },
+      {
+       "text": "(b) Town A has a larger proportion of 18–29 year olds than Town B (A: 20 000/120 000 ≈ 17%; B: 1200/12 000 = 10%).",
+       "mark": "E1",
+       "why": "Name the group, the town and 'proportion'."
+      },
+      {
+       "text": "Town B has a larger proportion of people aged 60 and over than Town A (B: 3400/12 000 ≈ 28%; A: 23 000/120 000 ≈ 19%).",
+       "mark": "E1",
+       "why": "Second distinct difference, again as proportions."
+      },
+      {
+       "text": "(c) The scales differ: spoke 1 reaches the outer ring on both, but that ring is 30 000 for A and 3000 for B, so A has about 10 times as many children. The same proportion (25%) are children in both towns, not the same number.",
+       "mark": "E1",
+       "why": "The disadvantage of different scales applied in context."
+      }
+     ],
+     "answer": "(a) about 22 000 (b) A: larger proportion of 18–29s; B: larger proportion of over-60s (c) wrong: same proportion, not same number"
+    },
+    {
+     "question": "Using the data for Towns A and B above: (a) give one advantage and one disadvantage of drawing the two radar diagrams with different scales; (b) assuming no migration, explain why the number of children aged 0–17 might be expected to increase faster, relative to population, in Town A than in Town B over the next ten years.",
+     "lines": [
+      {
+       "text": "(a) Advantage: both polygons fill the diagram, so the shapes (proportions in each age group) are easy to compare.",
+       "mark": "E1",
+       "why": "Different scales preserve shape."
+      },
+      {
+       "text": "Disadvantage: the actual numbers in each age group (the population sizes) cannot easily be compared between the towns.",
+       "mark": "E1",
+       "why": "Distances mean different numbers on each diagram."
+      },
+      {
+       "text": "(b) Most births are to people aged about 18–44.",
+       "mark": "E1",
+       "why": "Identify the group that produces new children."
+      },
+      {
+       "text": "Town A has a larger proportion in these groups (45 000/120 000 = 37.5%) than Town B (3200/12 000 ≈ 26.7%), so more births per head would be expected in A.",
+       "mark": "E1",
+       "why": "Contrast both towns, using proportions."
+      }
+     ],
+     "answer": "(a) proportions comparable / numbers not comparable (b) larger proportion of child-bearing age in A"
+    }
+   ],
+   "diagram": "Two radar diagrams side by side, each with six spokes at 60° intervals, spoke 1 pointing straight up and numbering clockwise. Left: 'Town A', concentric hexagonal rings labelled 10 000, 20 000, 30 000; dots at 30 000 (spoke 1), 20 000 (2), 25 000 (3), 22 000 (4), 15 000 (5), 8000 (6), joined into a polygon. Right: 'Town B', rings 1000, 2000, 3000; dots at 3000, 1200, 2000, 2400, 2200, 1200. A key below: spoke 1 = 0–17, 2 = 18–29, 3 = 30–44, 4 = 45–59, 5 = 60–74, 6 = 75+. A third small panel: the same Town A data with spokes reordered (30, 8, 25, 15, 20, 22) to show a different polygon shape and area for identical data.",
+   "calculator": null,
+   "traps": [
+    {
+     "wrong": "Comparing numbers between diagrams with different scales ('Liverpool has more 18–29s than Rutland').",
+     "right": "Compare proportions: 'Liverpool has a larger proportion of 18–29 year olds than Rutland.'",
+     "evidence": "jun2018 P1 Q13(iii): mark scheme rejects comparing numbers; examiners' report — answered poorly for this reason."
+    },
+    {
+     "wrong": "Vague advantages/disadvantages: 'easier to see the results', 'can't compare results'.",
+     "right": "Advantage: proportions/shape comparable; disadvantage: actual numbers not easily compared.",
+     "evidence": "jun2018 P1 Q13(i) mark scheme rejects both vague phrases."
+    },
+    {
+     "wrong": "Describing only one area when justifying a contrast.",
+     "right": "State the relevant group is large in one area and small in the other.",
+     "evidence": "jun2018 P1 Q13(iv): E1dep needs the contrast; 'this group is larger in L' alone was rejected."
+    },
+    {
+     "wrong": "Reading the ring value when the dot is below it (e.g. 100 000 for a dot just below that ring).",
+     "right": "Check which side of the ring the dot lies and interpolate.",
+     "evidence": "jun2018 P1 Q13(ii) examiners' report."
+    },
+    {
+     "wrong": "Judging totals by polygon area.",
+     "right": "Area depends on spoke order and on squares of the values; add the values instead.",
+     "evidence": "Area formula derived above (½ab sin C on each triangle)."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Two radar diagrams with the SAME scale have polygons of exactly the same shape, but one is twice as large in every direction. What can you say about the totals and the proportions?",
+     "answer": "Every value is doubled, so the total is doubled and every proportion is the same. The polygon's area is 4 times as large, which shows why area overstates the difference."
+    },
+    {
+     "question": "Why is a radar diagram a natural choice for average monthly rainfall, but a poor choice for six unrelated survey questions scored on different scales?",
+     "answer": "Months are cyclical, so December's spoke sits next to January's, and the shape shows the seasonal cycle. Unrelated questions on different scales cannot share rings, and their order is arbitrary, so the shape means nothing."
+    },
+    {
+     "question": "A radar diagram has 4 spokes with values 4, 4, 4, 4. Find its area and compare with values 8, 0, 8, 0 (same total).",
+     "answer": "Area = ½ sin 90° × (16 + 16 + 16 + 16) = 32. For 8, 0, 8, 0: ½ × (0 + 0 + 0 + 0) = 0. Same total, completely different areas: the polygon collapses to a line."
+    }
+   ],
+   "practice": [
+    {
+     "question": "On a radar diagram the rings are at 2000, 4000 and 6000. A dot lies about one quarter of the way from the 4000 ring to the 6000 ring. Estimate the value.",
+     "marks": 1,
+     "answer": "About 4500",
+     "solution": [
+      "Rings 2000 apart; a quarter of 2000 = 500.",
+      "4000 + 500 = 4500."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Explain why the order in which categories are placed around a radar diagram can change the impression it gives, even though it does not change the data.",
+     "marks": 2,
+     "answer": "The polygon area and shape depend on which values are adjacent (area = ½ sin(360°/n) Σ rᵢrᵢ₊₁), so reordering changes the picture though the values are the same.",
+     "solution": [
+      "Each triangle's area depends on the two adjacent values.",
+      "Reordering changes the pairs, so the polygon's area and shape change; the values on each spoke do not."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "Town C has 0–17: 18 000, 18–29: 9000, 30–44: 15 000, 45–59: 16 000, 60–74: 14 000, 75+: 8000. Town D has 0–17: 1500, 18–29: 1600, 30–44: 1400, 45–59: 1000, 60–74: 700, 75+: 300. Their radar diagrams use different scales. State two main differences in the age profiles.",
+     "marks": 2,
+     "answer": "D has a larger proportion of 18–29s (about 24.6% vs 11.25%); C has a larger proportion of people aged 60+ (27.5% vs about 15.4%).",
+     "solution": [
+      "Totals: C 80 000, D 6500.",
+      "18–29: C 9000/80 000 = 11.25%; D 1600/6500 ≈ 24.6%.",
+      "60+: C 22 000/80 000 = 27.5%; D 1000/6500 ≈ 15.4%.",
+      "State each as a comparison of proportions."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "Using Towns C and D, a planner claims that over the next 15 years, assuming no migration, the proportion of residents aged 75+ will rise more in Town C than in Town D. Use the data to justify this claim.",
+     "marks": 2,
+     "answer": "The 60–74 group, who will move into 75+, is a much larger proportion in C (17.5%) than in D (about 10.8%).",
+     "solution": [
+      "Over 15 years most of today's 60–74s become 75+.",
+      "C: 14 000/80 000 = 17.5%; D: 700/6500 ≈ 10.8%.",
+      "So C's 75+ proportion is fed by a larger share of its population."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "13(i)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "13(ii)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "13(iii)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "13(iv)"
+    }
+   ]
+  },
+  {
+   "id": "discrete-distributions",
+   "title": "Discrete probability distributions from a table or formula; the discrete uniform distribution",
+   "why": "A distribution given by a table or a formula appears in almost every Paper 1: find an unknown using 'probabilities sum to 1' (jun2018 Q10(i), nov2021 Q13(a)), then combine two or three independent values (jun2018 Q10(ii), nov2020 Q11(b), specimen Q9, jun2022 Q11, jun2025 Q11, jun2026 Q9). The examiners report candidates missing cases or orders (jun2018 Q10(ii) 'most scored only one mark'), and trying to find n instead of using symmetry for a uniform distribution (nov2021 Q13(b)). jun2024 Q11(b) showed many think a fair (uniform) die has LESS spread than a biased one.",
+   "premises": [
+    {
+     "statement": "A random variable X is a rule that gives a number to each outcome of an experiment (e.g. the score on a spinner). Capital X is the variable; small x is a particular value it can take.",
+     "kind": "definition"
+    },
+    {
+     "statement": "X is discrete if it can take only separate values (a finite list at AS).",
+     "kind": "definition"
+    },
+    {
+     "statement": "The probability distribution of X lists every value x with P(X = x), as a table or a formula.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The events X = x₁, X = x₂, … are mutually exclusive and together cover the sample space, so Σ P(X = x) = 1, and each 0 ≤ P(X = x) ≤ 1.",
+     "kind": "established result"
+    },
+    {
+     "statement": "X has a discrete uniform distribution on n values if each value has probability 1/n.",
+     "kind": "definition"
+    },
+    {
+     "statement": "'Two values of X are chosen at random' means two independent observations X₁, X₂ with the same distribution, so P(X₁ = a and X₂ = b) = P(X = a)P(X = b).",
+     "kind": "convention"
+    }
+   ],
+   "words": [
+    {
+     "term": "random variable",
+     "meaning": "A numerical outcome of a random experiment, written with a capital letter."
+    },
+    {
+     "term": "P(X = x)",
+     "meaning": "The probability that the random variable X takes the particular value x."
+    },
+    {
+     "term": "probability distribution",
+     "meaning": "The full list of values and their probabilities."
+    },
+    {
+     "term": "discrete uniform",
+     "meaning": "All n values equally likely, each with probability 1/n."
+    },
+    {
+     "term": "independent observations",
+     "meaning": "Values whose outcomes do not affect each other's probabilities."
+    },
+    {
+     "term": "Σ",
+     "meaning": "'Sum of': add the expression over every value."
+    },
+    {
+     "term": "P(X ≤ x)",
+     "meaning": "Probability that X is at most x: add P(X = k) for every k ≤ x."
+    }
+   ],
+   "concrete_case": "A fair four-sided spinner has sides 1, 2, 3, 4. Score X: P(X = x) = 1/4 for x = 1, 2, 3, 4 — a discrete uniform distribution. Sum 4 × 1/4 = 1. Now a biased spinner with P(X = x) = kx for x = 1, 2, 3, 4: the probabilities k, 2k, 3k, 4k must add to 1, so 10k = 1 and k = 1/10. Table: x = 1, 2, 3, 4 with probabilities 0.1, 0.2, 0.3, 0.4. Spin it twice. P(both 4) = 0.4 × 0.4 = 0.16. P(total 5) needs the pairs (1, 4), (4, 1), (2, 3), (3, 2): 2(0.1 × 0.4) + 2(0.2 × 0.3) = 0.08 + 0.12 = 0.2. P(the two scores are equal) = 0.1² + 0.2² + 0.3² + 0.4² = 0.01 + 0.04 + 0.09 + 0.16 = 0.3, so by symmetry P(first > second) = (1 − 0.3)/2 = 0.35.",
+   "explain": [
+    "Why probabilities sum to 1. X must take exactly one of its values: the events 'X = x' do not overlap and between them cover everything. By the addition axiom their probabilities add to P(S) = 1. This single equation is how unknowns in a table or formula are found.",
+    "A formula is just a compact table. P(X = x) = 0.05x(x + 1) for x = 1, 2, 3 means: substitute each allowed x. x = 1: 0.1; x = 2: 0.3; x = 3: 0.6. Sum 1. Always tabulate before using it; values outside the stated list have probability 0.",
+    "Combining independent values. Two values X₁, X₂ form a two-stage experiment: a tree with branches P(X = x) at each stage, or a grid with one row per value of X₁ and one column per value of X₂. Each cell's probability is a product (independence). An event like 'sum is 5' or 'product exceeds sum' is a set of cells: list them all, multiply, add.",
+    "The symmetry shortcut. Because X₁ and X₂ have the same distribution and are independent, P(X₁ > X₂) = P(X₂ > X₁). With P(X₁ = X₂) = Σ p², we get P(X₁ > X₂) = (1 − Σ p²)/2. This is the accepted alternative method in specimen Q9 and the intended method in nov2021 Q13(b).",
+    "Uniform distributions. With n equally likely values, P(X₁ = X₂) = n × (1/n)² = 1/n. In nov2021 Q13(b), P(Y₁ = Y₂) = 0.02 gives n = 50, but the question only needs P(Y₁ > Y₂) = (1 − 0.02)/2 = 0.49.",
+    "Spread of a uniform distribution. Equal probabilities put as much weight at the extremes as in the middle, so a uniform distribution on 1–6 is more spread out than a distribution on 1–6 that is concentrated near the middle. jun2024 Q11(b) expected 'larger' for a fair die's standard deviation, with this reason.",
+    "Provenance. Gerolamo Cardano (Liber de ludo aleae, written c. 1564, published 1663) counted equally likely dice outcomes to find probabilities of totals — the uniform distribution and the sample-space grid are this idea. The random variable as a function on the sample space is Kolmogorov's 1933 formalisation."
+   ],
+   "derivations": [
+    {
+     "result": "Σ P(X = x) = 1",
+     "steps": [
+      "For different values a ≠ b, 'X = a' and 'X = b' cannot both happen: mutually exclusive.",
+      "Every outcome gives X some value, so the union of all 'X = x' is S.",
+      "Axiom 3 (finite additivity) and axiom 2: Σ P(X = x) = P(S) = 1."
+     ]
+    },
+    {
+     "result": "For independent X₁, X₂ with the same distribution: P(X₁ = X₂) = Σ p(x)² and P(X₁ > X₂) = (1 − Σ p(x)²)/2",
+     "steps": [
+      "'X₁ = X₂' is the union over x of 'X₁ = x and X₂ = x', mutually exclusive; each has probability p(x) × p(x) by independence. So P(X₁ = X₂) = Σ p(x)².",
+      "Swapping the labels of the two (identical, independent) observations turns 'X₁ > X₂' into 'X₂ > X₁', so these have equal probability.",
+      "'X₁ > X₂', 'X₁ < X₂', 'X₁ = X₂' are mutually exclusive and exhaustive: 2P(X₁ > X₂) + P(X₁ = X₂) = 1.",
+      "Example (specimen Q9: P = 0.6, 0.3, 0.1): Σp² = 0.36 + 0.09 + 0.01 = 0.46, so P(second > first) = 0.54/2 = 0.27."
+     ]
+    },
+    {
+     "result": "Discrete uniform on n values: P(X = x) = 1/n and P(X₁ = X₂) = 1/n",
+     "steps": [
+      "n equal probabilities adding to 1: n × p = 1, so p = 1/n.",
+      "P(X₁ = X₂) = Σ (1/n)² over n values = n/n² = 1/n."
+     ]
+    }
+   ],
+   "beyond_as": [
+    "⚠ OCR's AS specification excludes calculating the mean and variance of a discrete random variable (2.04a guidance). They exist and are defined by E(X) = Σ x P(X = x) and Var(X) = Σ x² P(X = x) − [E(X)]²; they appear in Further Mathematics. The examined AS skills are building and using the table.",
+    "⚠ 'Discrete uniform' does not have to mean the values 1 to n; any n equally likely values (e.g. 0, 5, 10) form a discrete uniform distribution. There is also a continuous uniform distribution (equal probability density over an interval), which is not on the AS course.",
+    "⚠ Independence of repeated values is an assumption of the model. Real 'repeated spins' are independent; 'goals in consecutive matches' (jun2022 Q11) are independent only because the question says so.",
+    "What the exam expects: Σp = 1 written as an equation, tabulated probabilities, systematic listing of every pair or triple (all orders), products of the correct number of factors, and the symmetry shortcut when it fits."
+   ],
+   "method": [
+    {
+     "step": 1,
+     "do": "If the distribution is a formula, substitute every allowed x and write the table.",
+     "why": "A table makes missing values and errors visible."
+    },
+    {
+     "step": 2,
+     "do": "If there are unknowns, write Σ P(X = x) = 1 as an equation (plus any extra condition given) and solve.",
+     "why": "The only general constraint on a distribution."
+    },
+    {
+     "step": 3,
+     "do": "Check each probability is between 0 and 1.",
+     "why": "A negative 'probability' means an error or a rejected root."
+    },
+    {
+     "step": 4,
+     "do": "For two (or three) values, draw a grid (or list) of all combinations and mark the ones that satisfy the event.",
+     "why": "Systematic listing is the cure for missing cases."
+    },
+    {
+     "step": 5,
+     "do": "Multiply the probabilities in each marked combination (one factor per value) and add.",
+     "why": "Independence within a combination; mutual exclusivity between combinations."
+    },
+    {
+     "step": 6,
+     "do": "Look for a shortcut: complement (1 − P(not)), or symmetry P(X₁ > X₂) = (1 − P(X₁ = X₂))/2.",
+     "why": "Fewer terms, fewer slips."
+    },
+    {
+     "step": 7,
+     "do": "Give the answer exactly (fraction) or to 3 s.f.; answer any 'decide' part with a sentence.",
+     "why": "Accuracy and conclusion marks."
+    }
+   ],
+   "exam_technique": [
+    "Write the equation, e.g. '3/8 + 5/16 + 4p + p = 1', for the M1 (jun2018 Q10(i)); sum the probabilities, not x × P (examiners noted some summed xp).",
+    "In 'show that' parts with a given answer (jun2026 Q9(b) 'Show that P(X = 5) = 1/9'), write every product, e.g. 2 × (1/3 × 1/6), before the given value.",
+    "List the combinations explicitly: the B1/M1 in nov2020 Q11(b) and nov2021 Q13(a) is for identifying the outcomes ((1,1,3), (1,1,4), (1,2,4), (2,1,4); or (2,3), (3,2), (3,3)).",
+    "Use the shortcut where it is natural; the mark schemes accept (1 − P(equal))/2 (specimen Q9) and 1 − (5/8)² (jun2018 Q10(ii)).",
+    "Answer only in 'Determine' questions risks 0: jun2026 Q9(c) gave only SC B1 for an unsupported answer."
+   ],
+   "worked": [
+    {
+     "question": "The random variable X has probability distribution P(X = x) = k(x + 1) for x = 0, 1, 2, 3. (a) Find k. (b) Find P(X ≥ 2). (c) Two values of X are chosen at random. Find the probability that their product is 0.",
+     "lines": [
+      {
+       "text": "(a) k(1) + k(2) + k(3) + k(4) = 1 ⇒ 10k = 1 ⇒ k = 1/10.",
+       "mark": "M1 A1",
+       "why": "Probabilities sum to 1; the formula tabulates as k, 2k, 3k, 4k."
+      },
+      {
+       "text": "Table: x = 0, 1, 2, 3 with P = 0.1, 0.2, 0.3, 0.4.",
+       "mark": "",
+       "why": "Write it out before using it."
+      },
+      {
+       "text": "(b) P(X ≥ 2) = 0.3 + 0.4 = 0.7.",
+       "mark": "B1",
+       "why": "Add the values 2 and 3."
+      },
+      {
+       "text": "(c) Product is 0 unless both are non-zero: P(product ≠ 0) = (1 − 0.1)² = 0.81.",
+       "mark": "M1",
+       "why": "Complement: needs X₁ ≠ 0 and X₂ ≠ 0."
+      },
+      {
+       "text": "P(product = 0) = 1 − 0.81 = 0.19.",
+       "mark": "A1",
+       "why": "Direct: 0.1 × 0.1 + 2 × 0.1 × 0.9 = 0.01 + 0.18 = 0.19 (three cases)."
+      }
+     ],
+     "answer": "(a) 1/10 (b) 0.7 (c) 0.19"
+    },
+    {
+     "question": "The random variable X takes values 1, 2, 3, 4 with P(X = 1) = a, P(X = 2) = 0.3, P(X = 3) = b, P(X = 4) = 0.2. It is given that P(X ≤ 2) = 0.45. (a) Find a and b. (b) Two values of X are chosen at random. Find the probability that their sum is 5.",
+     "lines": [
+      {
+       "text": "(a) a + 0.3 = 0.45 ⇒ a = 0.15.",
+       "mark": "B1",
+       "why": "Use the extra condition."
+      },
+      {
+       "text": "0.15 + 0.3 + b + 0.2 = 1 ⇒ b = 0.35.",
+       "mark": "M1 A1",
+       "why": "Sum to 1."
+      },
+      {
+       "text": "(b) Sum 5: (1, 4), (4, 1), (2, 3), (3, 2).",
+       "mark": "B1",
+       "why": "List all orders."
+      },
+      {
+       "text": "P = 2(0.15 × 0.2) + 2(0.3 × 0.35) = 0.06 + 0.21",
+       "mark": "M1",
+       "why": "Products of independent values; two orders each."
+      },
+      {
+       "text": "= 0.27.",
+       "mark": "A1",
+       "why": ""
+      }
+     ],
+     "answer": "(a) a = 0.15, b = 0.35 (b) 0.27"
+    },
+    {
+     "question": "A random variable Y has a discrete uniform distribution on n values. Two values Y₁ and Y₂ are chosen at random, and P(Y₁ = Y₂) = 0.04. (a) Find n. (b) Find P(Y₁ > Y₂).",
+     "lines": [
+      {
+       "text": "(a) P(Y₁ = Y₂) = n × (1/n)² = 1/n = 0.04 ⇒ n = 25.",
+       "mark": "B1",
+       "why": "Each of the n matching pairs has probability 1/n²."
+      },
+      {
+       "text": "(b) By symmetry P(Y₁ > Y₂) = P(Y₁ < Y₂), and the three cases sum to 1:",
+       "mark": "M1",
+       "why": "Identical independent observations."
+      },
+      {
+       "text": "P(Y₁ > Y₂) = ½(1 − 0.04) = 0.48.",
+       "mark": "A1",
+       "why": "Part (a) is not needed for (b)."
+      }
+     ],
+     "answer": "(a) 25 (b) 0.48"
+    }
+   ],
+   "diagram": "A 4 × 4 sample-space grid for two independent spins of the biased spinner P(X = x) = 0.1, 0.2, 0.3, 0.4 (x = 1–4). Rows labelled X₁ = 1–4 with their probabilities in the margin, columns X₂ = 1–4 likewise. Each cell shows the product, e.g. row 2, column 3: 0.06. Cells with total 5 ((1,4), (2,3), (3,2), (4,1)) shaded in one colour (sum 0.2); diagonal cells (equal scores) outlined (sum 0.3); cells above the diagonal (X₂ > X₁) hatched, sum 0.35 = (1 − 0.3)/2.",
+   "calculator": "Tabulate a formula with the Table app (calculator lesson 'table-app'): Define f(x) = (x + 1)/10, Start 0, End 3, Step 1 gives 0.1, 0.2, 0.3, 0.4. Fractions with [□/□] keep results exact (calculator lesson 'exact-fractions-surds'). The calculator's Distribution app is for binomial distributions; there is no menu for a general table, so the products are written by hand.",
+   "traps": [
+    {
+     "wrong": "Missing cases or orders when two values are combined (e.g. product 0 counted only for (0, non-zero)).",
+     "right": "List every pair in a grid; or use a complement: P(product 0) = 1 − P(both non-zero).",
+     "evidence": "jun2018 P1 Q10(ii) examiners' report: most scored 1 of 3 marks for missing combinations; mark scheme accepts 1 − (5/8)²."
+    },
+    {
+     "wrong": "Counting only one order of a pair: P(X = 5) = P(2)P(3).",
+     "right": "Both (2, 3) and (3, 2): 2 × P(2)P(3).",
+     "evidence": "jun2026 P1 Q9(b) pitfall 'counting only one order'; nov2021 P1 Q13(a) pitfall 'missing one ordering'."
+    },
+    {
+     "wrong": "Including a case that fails the condition, e.g. (2, 2) for 'product greater than sum'.",
+     "right": "Check each case: 2 × 2 = 4 = 2 + 2, not greater.",
+     "evidence": "nov2021 P1 Q13(a) pitfall 'including (2,2) where product equals sum'."
+    },
+    {
+     "wrong": "Summing x × P(X = x) instead of P(X = x) to find an unknown.",
+     "right": "Σ P(X = x) = 1.",
+     "evidence": "jun2018 P1 Q10(i) examiners' report."
+    },
+    {
+     "wrong": "Trying to find n for a uniform distribution when only symmetry is needed.",
+     "right": "P(Y₁ > Y₂) = (1 − P(Y₁ = Y₂))/2.",
+     "evidence": "nov2021 P1 Q13(b) pitfall."
+    },
+    {
+     "wrong": "Doubling the values of X instead of pairing sums ('sum of first two is double the sum of the last two').",
+     "right": "Pair the values of the sums: P(S = 4)P(S = 2) + P(S = 6)P(S = 3).",
+     "evidence": "jun2026 P1 Q9(c) mark scheme: doubling X values scores 0."
+    },
+    {
+     "wrong": "Thinking a uniform (fair) distribution has less spread than a biased one centred in the middle.",
+     "right": "Equal probabilities put more weight at the extremes, so the standard deviation is larger.",
+     "evidence": "jun2024 P1 Q11(b) examiners' report: misconception 'equal probabilities imply less spread'."
+    }
+   ],
+   "reasoning_checks": [
+    {
+     "question": "P(X = x) = c/x for x = 1, 2, 3. Explain why c must be 6/11, and why c = 1 is impossible.",
+     "answer": "c(1 + 1/2 + 1/3) = 1 gives c × 11/6 = 1, c = 6/11. With c = 1 the probabilities would sum to 11/6 > 1, breaking the rule that the 'X = x' events (mutually exclusive and exhaustive) have total probability 1."
+    },
+    {
+     "question": "For a discrete uniform distribution on n values, show that P(X₁ > X₂) → ½ as n grows, and explain why.",
+     "answer": "P(X₁ > X₂) = (1 − 1/n)/2 → ½. Ties become rare (probability 1/n), and the two remaining cases are equally likely by symmetry."
+    },
+    {
+     "question": "A distribution has P(X = 1) = 0.5 + q and P(X = 2) = 0.5 − q. For which q is it a valid distribution, and for which q is P(X₁ = X₂) smallest?",
+     "answer": "Valid for −0.5 ≤ q ≤ 0.5 (both between 0 and 1; they already sum to 1). P(X₁ = X₂) = (0.5 + q)² + (0.5 − q)² = 0.5 + 2q², smallest at q = 0, the uniform case: equal probabilities make a tie least likely."
+    },
+    {
+     "question": "Without listing any pairs, explain why P(sum of two fair-die scores is 7) is the largest of all the possible totals.",
+     "answer": "Every first score 1–6 has exactly one partner that makes 7 (7 − x is always between 1 and 6), so 6 of the 36 equally likely pairs give 7. Any other total has some first scores with no valid partner (e.g. total 8 needs first score ≥ 2), so fewer than 6 pairs."
+    }
+   ],
+   "practice": [
+    {
+     "question": "P(X = x) = 0.05x(x + 1) for x = 1, 2, 3. (a) Show that this is a valid probability distribution. (b) Find P(X ≥ 2).",
+     "marks": 3,
+     "answer": "(a) 0.1 + 0.3 + 0.6 = 1, each between 0 and 1 (b) 0.9",
+     "solution": [
+      "x = 1: 0.05 × 2 = 0.1; x = 2: 0.05 × 6 = 0.3; x = 3: 0.05 × 12 = 0.6.",
+      "Sum = 1 and all in [0, 1], so valid.",
+      "P(X ≥ 2) = 0.3 + 0.6 = 0.9."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "X has distribution P(X = 1) = 0.5, P(X = 2) = 0.3, P(X = 3) = 0.2. Two values are chosen at random. Find the probability that the second is greater than the first, (a) by listing cases, (b) by symmetry.",
+     "marks": 4,
+     "answer": "0.31",
+     "solution": [
+      "(a) (1,2): 0.5 × 0.3 = 0.15; (1,3): 0.5 × 0.2 = 0.10; (2,3): 0.3 × 0.2 = 0.06. Total 0.31.",
+      "(b) P(equal) = 0.25 + 0.09 + 0.04 = 0.38; (1 − 0.38)/2 = 0.31."
+     ],
+     "level": "graded"
+    },
+    {
+     "question": "X takes values 0, 1, 2, 3 with probabilities 1/10, 3/10, p, 2p. (a) Find p. (b) Two values of X are chosen at random. Determine the probability that their product is greater than their sum.",
+     "marks": 5,
+     "answer": "(a) p = 1/5 (b) 8/25",
+     "solution": [
+      "1/10 + 3/10 + 3p = 1 ⇒ 3p = 3/5 ⇒ p = 1/5. So P(2) = 1/5, P(3) = 2/5.",
+      "Product > sum: check pairs. (2,3): 6 > 5 ✓; (3,2) ✓; (3,3): 9 > 6 ✓; (2,2): 4 = 4 ✗; any pair containing 0 or 1 fails (0 × b = 0 ≤ 0 + b; 1 × b = b < 1 + b).",
+      "P = 2 × (1/5)(2/5) + (2/5)(2/5) = 4/25 + 4/25 = 8/25 (= 0.32)."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "A six-sided spinner has sides 1, 1, 2, 2, 2, 3, each equally likely to land. The spinner is spun twice and X is the sum of the two scores. (a) Show that P(X = 5) = 1/6. (b) Find the full distribution of X. (c) The spinner is spun four times. Find the probability that the sum of the first two scores is exactly double the sum of the last two.",
+     "marks": 6,
+     "answer": "(a) 1/6 (b) x = 2, 3, 4, 5, 6 with P = 1/9, 1/3, 13/36, 1/6, 1/36 (c) 4/81",
+     "solution": [
+      "Single spin: P(1) = 2/6 = 1/3, P(2) = 3/6 = 1/2, P(3) = 1/6.",
+      "(a) X = 5 from (2,3) and (3,2): 2 × 1/2 × 1/6 = 1/6.",
+      "(b) X = 2: (1/3)² = 1/9; X = 3: 2 × 1/3 × 1/2 = 1/3; X = 4: (1,3), (3,1), (2,2): 2 × 1/18 + 1/4 = 13/36; X = 6: 1/36. Sum 4/36 + 12/36 + 13/36 + 6/36 + 1/36 = 1.",
+      "(c) Sums range from 2 to 6, so the only possibilities are (first two sum 4, last two sum 2) and (first two sum 6, last two sum 3).",
+      "P = 13/36 × 1/9 + 1/36 × 1/3 = 13/324 + 3/324 = 16/324 = 4/81 (≈ 0.0494)."
+     ],
+     "level": "exam"
+    },
+    {
+     "question": "X has probability distribution P(X = x) = (5 − x)/10 for x = 1, 2, 3, 4. Three values of X are chosen at random. Find the probability that the third value is greater than or equal to the sum of the first two.",
+     "marks": 5,
+     "answer": "193/1000 = 0.193",
+     "solution": [
+      "Table: P(1) = 4/10, P(2) = 3/10, P(3) = 2/10, P(4) = 1/10.",
+      "First two sum 2 (1,1), probability 16/100: third ≥ 2 has probability 6/10 ⇒ 96/1000.",
+      "First two sum 3 ((1,2) or (2,1)), probability 24/100: third ≥ 3 has probability 3/10 ⇒ 72/1000.",
+      "First two sum 4 ((1,3), (3,1), (2,2)), probability 8/100 + 8/100 + 9/100 = 25/100: third = 4 has probability 1/10 ⇒ 25/1000.",
+      "First two sum ≥ 5: impossible for the third to reach it. Total = (96 + 72 + 25)/1000 = 193/1000."
+     ],
+     "level": "exam"
+    }
+   ],
+   "real_questions": [
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "10(i)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2018",
+     "q": "10(ii)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2020",
+     "q": "11(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2020",
+     "q": "11(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "13(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "nov2021",
+     "q": "13(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "specimen",
+     "q": "9"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2022",
+     "q": "11(a)(i)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2022",
+     "q": "11(a)(ii)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2022",
+     "q": "11(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2025",
+     "q": "11"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "9(a)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "9(b)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2026",
+     "q": "9(c)"
+    },
+    {
+     "paper": 1,
+     "slug": "jun2024",
+     "q": "11(b)"
+    }
+   ]
+  }
+ ]
+}

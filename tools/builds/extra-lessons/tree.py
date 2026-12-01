@@ -1,0 +1,170 @@
+from common_build import L, W, P, T, Q, R
+
+tree = {
+ "id": "tree",
+ "title": "Tree diagrams: multiplying along branches, with and without replacement",
+ "why": "Every multi-stage probability question on Paper 1 is a tree diagram in disguise: two people chosen from a group (jun2019 Q12, jun2023 Q9(b), jun2024 Q10(c)), two or three spins of a spinner (jun2025 Q11, nov2020 Q11(b), jun2026 Q9), goals in three matches (jun2022 Q11(a)). The examiners' reports show the same three failures again and again: treating 'without replacement' as 'with replacement' (jun2024 Q10(c)), forgetting the other order of the same outcome (jun2022 Q11(a)(i), jun2024 Q10(c), jun2026 Q9(b)), and missing cases (jun2018 Q10(ii), nov2020 Q11(b), jun2025 Q11). All three disappear once you know why you multiply along a branch and add between paths.",
+ "premises": [
+  {"statement": "Multiplication rule: P(A ∩ B) = P(A) × P(B | A). This follows directly from the definition of conditional probability P(B | A) = P(A ∩ B)/P(A) (derived in the Venn diagram lesson).", "kind": "established result"},
+  {"statement": "Addition for mutually exclusive events (Kolmogorov's third axiom): if no two of the events can happen together, the probability that one of them happens is the sum of their probabilities.", "kind": "definition"},
+  {"statement": "Complement rule: P(A′) = 1 − P(A).", "kind": "established result"},
+  {"statement": "A tree diagram draws an experiment in stages. Each stage branches into outcomes that are mutually exclusive and cover every possibility at that point. Each branch is labelled with the probability of that outcome GIVEN everything on the path before it.", "kind": "convention"},
+  {"statement": "'With replacement': the item is put back before the next pick, so the situation at each pick is the same and the picks are independent. 'Without replacement': the item is not put back, so the numbers change and later probabilities depend on earlier results.", "kind": "definition"},
+  {"statement": "'At random' means each remaining item is equally likely to be chosen.", "kind": "convention"},
+  {"statement": "Independent events: P(A ∩ B) = P(A)P(B), equivalently P(B | A) = P(B).", "kind": "definition"}
+ ],
+ "words": [
+  {"term": "stage", "meaning": "One step of the experiment, e.g. the first pick or the second spin."},
+  {"term": "branch", "meaning": "A line in the tree for one outcome at one stage, labelled with its probability."},
+  {"term": "path", "meaning": "A route from the start to the end of the tree; it describes one complete combined outcome, e.g. 'red then blue'."},
+  {"term": "with replacement", "meaning": "Each item is returned before the next choice; probabilities stay the same at each stage."},
+  {"term": "without replacement", "meaning": "Items are not returned; numerators and denominators change after each choice."},
+  {"term": "at least one", "meaning": "One or more. Its complement is 'none'."},
+  {"term": "conditional probability P(A | B)", "meaning": "Probability of A given that B is known to have happened."},
+  {"term": "law of total probability", "meaning": "P(B) = P(A)P(B | A) + P(A′)P(B | A′): add the probabilities of every path that ends in B."},
+  {"term": "sample-space grid", "meaning": "A table listing every pair of outcomes of two stages, used instead of a tree when each stage has many outcomes."},
+  {"term": "two-way table", "meaning": "A table of counts classified by two categories (rows and columns), each item in exactly one cell."}
+ ],
+ "concrete_case": "A bag has 5 red and 3 blue counters (8 in total). Two are taken out one after the other, without replacement. Count first, using no rules at all. Label the counters R1–R5, B1–B3. An ordered pair (first, second) of different counters can be chosen in 8 × 7 = 56 ways, all equally likely. Red then red: 5 choices then 4, so 5 × 4 = 20 pairs; P(RR) = 20/56 = 5/14. Red then blue: 5 × 3 = 15 pairs; P(RB) = 15/56. Blue then red: 3 × 5 = 15; P(BR) = 15/56. Blue then blue: 3 × 2 = 6; P(BB) = 6/56 = 3/28. Total 20 + 15 + 15 + 6 = 56. Now compare with the tree: first branch P(R) = 5/8; second branch given red was taken, 4 red of 7 remain, so P(R | R) = 4/7; product 5/8 × 4/7 = 20/56. The product of the branch fractions IS the count of ordered pairs divided by the count of all ordered pairs. With replacement the second pick always has 8 counters: P(RR) = 5/8 × 5/8 = 25/64, P(RB) = P(BR) = 15/64, P(BB) = 9/64. Questions you can now answer: P(same colour) = 20/56 + 6/56 = 26/56 = 13/28 (two paths, added because they are different outcomes). P(at least one blue) = 1 − P(RR) = 1 − 5/14 = 9/14; check: 15/56 + 15/56 + 6/56 = 36/56 = 9/14. P(second is blue) = 15/56 + 6/56 = 21/56 = 3/8 — the same as P(first is blue). P(first red | second blue) = P(RB)/P(second blue) = (15/56)/(21/56) = 15/21 = 5/7.",
+ "explain": [
+  "What a tree diagram is. It lists every complete outcome of a multi-stage experiment as a path. At each node (branching point) the branches are mutually exclusive and exhaustive (exactly one of them happens), so the probabilities on branches leaving one node add to 1. Each branch probability is conditional on the path that leads to it: the second-stage branch 'blue' after 'red' means P(blue second | red first).",
+  "Why multiply along a path. A path such as 'red then blue' is the event R₁ ∩ B₂. The multiplication rule says P(R₁ ∩ B₂) = P(R₁) × P(B₂ | R₁). The first factor is the first branch, the second factor is the second branch. So multiplying along a path is not a separate rule; it is the definition of conditional probability rearranged. The concrete case shows it is also just counting ordered pairs. For three stages, P(A ∩ B ∩ C) = P(A)P(B | A)P(C | A ∩ B): apply the rule twice.",
+  "Why add between paths. Two different paths differ at some stage, so they cannot both happen: they are mutually exclusive. The probability that one of several paths happens is therefore the sum of their probabilities (axiom 3). This is the law of total probability: P(B) = P(A)P(B | A) + P(A′)P(B | A′).",
+  "With versus without replacement. With replacement, the second stage is an exact copy of the first, so P(B₂ | R₁) = P(B₂) and the stages are independent. Without replacement, the bag changes: reduce the count of the colour you took by 1 (numerator) and the total by 1 (denominator). The selections are dependent. A useful consequence of symmetry: without replacement, P(second is blue) = P(first is blue). Before anything is seen, the second counter is just as likely to be any of the 8 as the first is.",
+  "'At least one' via the complement. 'At least one blue' in two picks covers RB, BR, BB — three paths. Its complement 'no blue' is the single path RR. P(at least one) = 1 − P(none) needs one product instead of several, and it scales: in n independent trials each with success probability p, P(at least one success) = 1 − (1 − p)ⁿ.",
+  "Both orders. 'One red and one blue' (order not specified) is two paths, RB and BR. They have the same probability when the factors are the same numbers in a different order (5/8 × 3/7 and 3/8 × 5/7 both equal 15/56), so P = 2 × 15/56. The factor 2 is the number of orders. With three stages and one 'special' result, there are 3 positions for it (jun2022 Q11(a)(i) needed × 3).",
+  "Conditional probability from a tree, including 'backwards'. The branches give P(second | first). If you are asked P(first | second), use the definition: P(first is red | second is blue) = P(R₁ ∩ B₂)/P(B₂). The numerator is one path; the denominator is the sum of every path in which the second is blue. This reversal is Bayes' theorem (Thomas Bayes, published 1763 by Richard Price), but you do not need the name: it is the definition of P(A | B) applied to paths.",
+  "Two selections from a Venn diagram (jun2019 Q12). When the first event and the second event overlap (a person can be in both), the number left for the second pick depends on WHICH region the first person came from. Split the first pick into mutually exclusive cases: (i) the first person is also in the second event — then the second event has one fewer member; (ii) the first person is not — then it still has all its members. Each case is a two-branch path; add the cases. This is the tree-diagram logic applied to regions.",
+  "Choosing the tool. Venn diagram: one selection, several overlapping yes/no attributes. Two-way table: counts classified two ways, every item in one cell (nov2021 Q10, jun2024 Q10). Tree diagram: a sequence of stages, especially when probabilities change (without replacement) or are given as conditional rates ('if it rains, the probability she is late is 0.4'). Sample-space grid: two independent stages with many outcomes each (two spins of a four-sided spinner, jun2025 Q11: the examiners say grids helped). One line of fractions: when the event is a single path, e.g. both from a known group (jun2023 Q9(b) examiners prefer 20/45 × 19/44 to a full tree). Whatever you draw, the arithmetic underneath is the same: multiply within a path, add across paths.",
+  "Provenance. Multiplying probabilities of successive stages was already used by Pascal and Fermat in their 1654 letters on the 'problem of points' (how to split stakes in an unfinished game), and Huygens published the first textbook treatment in 1657 (De ratiociniis in ludo aleae). Conditional probability as a defined quantity, and the reversal P(A | B) from P(B | A), comes from Bayes' essay (1763). The modern definition P(A | B) = P(A ∩ B)/P(B) was fixed by Kolmogorov in 1933."
+ ],
+ "derivations": [
+  {"result": "Multiply along branches: P(first A and then B) = P(A) × P(B | A)", "steps": [
+   "Premise: definition P(B | A) = P(A ∩ B)/P(A), with P(A) > 0.",
+   "Multiply both sides by P(A): P(A ∩ B) = P(A) × P(B | A).",
+   "In a tree, P(A) is the first branch and P(B | A) is the second branch on that path, because each branch is labelled given the path before it (convention). So the path probability is the product of its branches.",
+   "Counting check (5 red, 3 blue, two without replacement): ordered pairs 'red then red' = 5 × 4 = 20 out of 8 × 7 = 56. Product of branches 5/8 × 4/7 = 20/56. Same number, because a fraction of a fraction is a product."]},
+  {"result": "Add between paths (law of total probability): P(B) = P(A)P(B | A) + P(A′)P(B | A′)", "steps": [
+   "B happens either with A or with A′, never both: B = (A ∩ B) ∪ (A′ ∩ B), and (A ∩ B) ∩ (A′ ∩ B) = ∅.",
+   "Axiom 3: P(B) = P(A ∩ B) + P(A′ ∩ B).",
+   "Multiplication rule on each term: P(B) = P(A)P(B | A) + P(A′)P(B | A′).",
+   "Generalisation: if A₁, …, Aₖ are the mutually exclusive branches at the first stage, P(B) = Σ P(Aᵢ)P(B | Aᵢ)."]},
+  {"result": "Branches from a node add to 1", "steps": [
+   "At a node reached by path H, the branches are events E₁, …, Eₖ that are mutually exclusive and exhaustive.",
+   "P(E₁ | H) + … + P(Eₖ | H) = [P(E₁ ∩ H) + … + P(Eₖ ∩ H)]/P(H) = P(H)/P(H) = 1, by axiom 3 in the numerator.",
+   "Use: you can fill a missing branch as 1 minus the others, and you can check a tree by adding all final path probabilities (they must total 1)."]},
+  {"result": "At least one: P(at least one success in n independent trials) = 1 − (1 − p)ⁿ", "steps": [
+   "'At least one success' and 'no successes' are complements: exactly one of them happens.",
+   "No successes = failure on every trial. Independence: P(all fail) = (1 − p) × … × (1 − p) = (1 − p)ⁿ.",
+   "Complement rule: P(at least one) = 1 − (1 − p)ⁿ.",
+   "Without replacement the factors change instead of being equal: e.g. P(no blue in two picks from 5R, 3B) = 5/8 × 4/7 = 5/14, so P(at least one blue) = 9/14."]},
+  {"result": "Reversing a condition: P(A | B) = P(A)P(B | A) / [P(A)P(B | A) + P(A′)P(B | A′)]", "steps": [
+   "Definition: P(A | B) = P(A ∩ B)/P(B).",
+   "Numerator by the multiplication rule: P(A)P(B | A) (the path 'A then B').",
+   "Denominator by the law of total probability: all paths ending in B.",
+   "This is Bayes' theorem for two cases. On a tree: (the B-path through A) ÷ (all B-paths)."]},
+  {"result": "Without replacement, P(second is blue) = P(first is blue)", "steps": [
+   "Concrete: P(B₂) = P(R₁)P(B₂ | R₁) + P(B₁)P(B₂ | B₁) = 5/8 × 3/7 + 3/8 × 2/7 = 15/56 + 6/56 = 21/56 = 3/8.",
+   "General: with r red and b blue, P(B₂) = r/(r+b) × b/(r+b−1) + b/(r+b) × (b−1)/(r+b−1) = b(r + b − 1)/[(r+b)(r+b−1)] = b/(r+b).",
+   "Reason without algebra: listing the counters in the order drawn gives a random arrangement; every position is equally likely to hold any particular counter."]}
+ ],
+ "beyond_as": [
+  "⚠ The multiplication rule P(A ∩ B) = P(A)P(B | A) always holds; the shortcut P(A ∩ B) = P(A)P(B) holds only for independent events. Writing P(A)P(B) for dependent events is the most common error in two-selection questions.",
+  "⚠ Reversing conditions (Bayes' theorem) is developed in the full A level; at AS it appears only through reading a tree or table. The reversed probability can be very different from the forward one: in a screening test with P(positive | ill) = 0.95, P(ill | positive) can be far smaller (practice question 5 gives about 0.33).",
+  "⚠ Large populations: when the group is very large compared with the number chosen, 'without replacement' probabilities are almost the same as 'with replacement' ones. This is why the binomial model is often used for sampling without replacement (jun2023 Q11(c)(ii), jun2024 Q13(c) ask exactly this). Exact without-replacement counting leads to the hypergeometric distribution, which is beyond A level.",
+  "⚠ A tree's branches must be mutually exclusive and exhaustive at every node. If a stage can have overlapping outcomes (e.g. 'studies History' and 'studies Geography'), you must first split into non-overlapping regions, as in jun2019 Q12.",
+  "What the exam expects: products of fractions shown, all cases (all orders) included, correct changes without replacement, 'at least one' by complement, conditional probability by restricting to the 'given' outcomes, and a clear conclusion when the question asks you to decide (jun2025 Q11)."
+ ],
+ "method": [
+  {"step": 1, "do": "Write what each stage is and whether it is with or without replacement (or independent spins/trials).", "why": "This decides whether the second-stage probabilities change."},
+  {"step": 2, "do": "List the outcomes at each stage so that they are mutually exclusive. If the events overlap (Venn regions), split them into non-overlapping regions first.", "why": "Branches from a node must not overlap, or adding paths double-counts."},
+  {"step": 3, "do": "Draw the tree (or a grid, or just write the paths). Label each second-stage branch as a conditional probability: without replacement, subtract 1 from the count taken and 1 from the total.", "why": "Each branch is P(this | path so far)."},
+  {"step": 4, "do": "Identify every path that gives the required event. For 'one of each' or a total, list all orders (e.g. RB and BR; or (2,3) and (3,2)).", "why": "Different orders are different paths; missing one is the commonest lost mark."},
+  {"step": 5, "do": "Multiply along each chosen path; write each product.", "why": "Multiplication rule. Seen products earn the method marks even if the final arithmetic slips."},
+  {"step": 6, "do": "Add the path probabilities.", "why": "Paths are mutually exclusive."},
+  {"step": 7, "do": "If there are many paths, check whether the complement has fewer: P(event) = 1 − P(complement). Always do this for 'at least one'.", "why": "Fewer products, fewer errors."},
+  {"step": 8, "do": "For P(earlier | later), divide the path(s) with both by the sum of all paths with the 'given' outcome.", "why": "Definition of conditional probability."},
+  {"step": 9, "do": "Check: all paths of the full tree add to 1; the answer is between 0 and 1; and if the question asks you to decide, write a sentence.", "why": "Catches wrong denominators and missing paths; the conclusion carries its own mark (jun2025 Q11 A1FT)."}
+ ],
+ "exam_technique": [
+  "Show each product as fractions before simplifying, e.g. '35/60 × 5/59 × 2'. In jun2024 Q10(c) the M1 is for this product; an answer alone gets only a special-case B1.",
+  "Write the factor for the number of orders explicitly ('× 2', '× 3'). It is the mark most often lost (jun2022 Q11(a)(i), jun2024 Q10(c), jun2026 Q9(b)).",
+  "When there are many cases, organise them: a grid for two stages, or 'by cases on the first value'. The jun2022 Q11(a)(ii) report praises P(first two equal) − P(all three equal), and the jun2025 Q11 report praises a sample-space grid.",
+  "'Determine whether ... more likely than not': compute the probability, compare with 1/2, and write the conclusion unambiguously, e.g. 'P(win) = 1/2, which is not more than 1/2, so Zayn is not correct.' (jun2025 Q11: the final A1FT is for the conclusion.)",
+  "Give exact fractions where they are simple; otherwise 3 s.f. Do not round intermediate products (keep fractions or full calculator values).",
+  "A tree diagram is a tool, not a requirement. If a single product does the job, write it (jun2023 Q9(b) report).",
+  "If a question is a 'Show that' with a given answer (jun2026 Q9(b) 'Show that P(X = 5) = 1/9'), the products must appear and lead to the given value; the A1 is 'AG' (answer given) and needs a correct expression first."
+ ],
+ "worked": [
+  W("A box contains 10 bulbs, of which 3 are faulty. Two bulbs are chosen at random without replacement. Find the probability that (a) both are faulty, (b) exactly one is faulty, (c) at least one is faulty.",
+    [L("First stage: P(F₁) = 3/10, P(G₁) = 7/10 (G = good). Second stage after F: 2/9 faulty, 7/9 good; after G: 3/9 faulty, 6/9 good.", "", "Without replacement: remove the bulb taken from both numerator and denominator."),
+     L("(a) P(FF) = 3/10 × 2/9 = 6/90 = 1/15.", "B1", "One path, product of its branches."),
+     L("(b) P(exactly one) = P(FG) + P(GF) = 3/10 × 7/9 + 7/10 × 3/9", "M1", "Two orders, two paths, added."),
+     L("= 21/90 + 21/90 = 42/90 = 7/15.", "A1", ""),
+     L("(c) P(at least one) = 1 − P(GG) = 1 − 7/10 × 6/9 = 1 − 42/90", "M1", "Complement of 'none faulty' needs one product."),
+     L("= 48/90 = 8/15. Check: (a) + (b) = 1/15 + 7/15 = 8/15.", "A1", "Two routes agree.")],
+    "(a) 1/15 (b) 7/15 (c) 8/15"),
+  W("On any day, the probability that it rains is 0.3. If it rains, the probability that Kiran is late for work is 0.4. If it does not rain, the probability that she is late is 0.1. (a) Find the probability that Kiran is late on a randomly chosen day. (b) Given that Kiran is late, find the probability that it rained.",
+    [L("Tree: R 0.3 → L 0.4, L′ 0.6; R′ 0.7 → L 0.1, L′ 0.9.", "", "The conditional rates are second-stage branches; the branch pairs add to 1."),
+     L("(a) P(L) = 0.3 × 0.4 + 0.7 × 0.1", "M1", "Law of total probability: both paths ending in 'late'."),
+     L("= 0.12 + 0.07 = 0.19.", "A1", ""),
+     L("(b) P(R | L) = P(R ∩ L)/P(L) = 0.12/0.19", "M1", "Definition of conditional probability: the late-path through rain over all late-paths."),
+     L("= 12/19 ≈ 0.632.", "A1", "Note how different this is from P(L | R) = 0.4.")],
+    "(a) 0.19 (b) 12/19 ≈ 0.632"),
+  W("A club has 60 members. The Venn diagram shows how many swim (S), play tennis (T) and run (R): S only 12, T only 9, R only 14, S ∩ T only 6, S ∩ R only 4, T ∩ R only 5, all three 2, none 8. A member is chosen at random, then a second member is chosen at random from the remaining members. Find the probability that the first member swims and the second member plays tennis but does not run.",
+    [L("Second event T ∩ R′ = T only + (S ∩ T only) = 9 + 6 = 15 members. First event S = 12 + 6 + 4 + 2 = 24 members.", "", "Shade each event region by region (T ∩ R′ excludes the 5 and the 2)."),
+     L("The overlap S ∩ T ∩ R′ = 6. Split the first pick: (i) first is one of these 6; (ii) first is one of the other 24 − 6 = 18 swimmers.", "M1", "If the first person is also in T ∩ R′, only 14 of that group remain."),
+     L("Case (i): 6/60 × 14/59.", "M1", "Path: first in S ∩ T ∩ R′, second from the remaining 14 of T ∩ R′ out of 59."),
+     L("Case (ii): 18/60 × 15/59.", "M1", "First swimmer not in T ∩ R′, so all 15 remain."),
+     L("Total = 84/3540 + 270/3540 = 354/3540 = 1/10.", "A1", "Mutually exclusive cases added.")],
+    "1/10 (= 0.1)"),
+  W("Each shot that Mo takes at a target hits with probability 0.35, independently of other shots. (a) Find the probability that at least one of 4 shots hits. (b) Find the least number of shots needed for the probability of at least one hit to be at least 0.95.",
+    [L("(a) P(no hits in 4) = 0.65⁴ = 0.17850625.", "M1", "Independent shots: multiply the miss probability 4 times."),
+     L("P(at least one hit) = 1 − 0.17850625 = 0.821 (3 s.f.).", "A1", "Complement."),
+     L("(b) Need 1 − 0.65ⁿ ≥ 0.95, i.e. 0.65ⁿ ≤ 0.05.", "M1", "Same complement idea with n unknown."),
+     L("n ln 0.65 ≤ ln 0.05, so n ≥ ln 0.05 / ln 0.65 = 6.954… (the inequality reverses because ln 0.65 < 0).", "M1", "Take logs; dividing by a negative number reverses the inequality."),
+     L("Least n = 7. Check: 1 − 0.65⁶ = 0.9246 < 0.95 and 1 − 0.65⁷ = 0.9510 ≥ 0.95.", "A1", "Checking both neighbours confirms the integer.")],
+    "(a) 0.821 (b) 7")
+ ],
+ "diagram": "Main tree (concrete case, without replacement): start node at the left. Two first-stage branches: upper labelled 'R 5/8', lower 'B 3/8'. From R: upper branch 'R 4/7', lower 'B 3/7'. From B: upper 'R 5/7', lower 'B 2/7'. At the right end of each of the four paths write the outcome and product: 'RR 20/56', 'RB 15/56', 'BR 15/56', 'BB 6/56', and below them 'total 56/56'. Highlight the paths RB, BR and BB in one colour labelled 'at least one blue = 36/56', and RR in another labelled 'none blue = 20/56'. Second small tree beside it for the with-replacement version: all second-stage branches 5/8 and 3/8, products 25/64, 15/64, 15/64, 9/64. Third panel (worked example 3): a three-set Venn diagram S, T, R with the region values listed, the region S ∩ T ∩ R′ (6) hatched and the rest of S (18) dotted, with arrows to two branches '6/60 then 14/59' and '18/60 then 15/59'.",
+ "calculator": "Fractions: [□/□] 3 [▼] 10 [▶] [×] [□/□] 2 [▼] 9 [▶] [EXE] gives 1/15 in MathI/MathO (calculator lesson 'exact-fractions-surds'). Use [FORMAT] > Decimal for a 3 s.f. value. For 'at least one' with powers: 1 [−] 0.65 [x^□] 4 [▶] [EXE]. For the least n, use logs (calculator lesson 'logs-exp') or the Table app with f(x) = 1 − 0.65^x, Start 1, End 10, Step 1, and read the first x with f(x) ≥ 0.95 — as a check only.",
+ "traps": [
+  T("Using with-replacement fractions for different people: 35/60 × 5/60.", "Without replacement: 35/60 × 5/59, then × 2 for the two orders.", "jun2024 P1 Q10(c): mark scheme rejects 35/60 × 5/60; examiners list with-replacement products, not doubling, and denominators 60 and 60 or 40 and 39 as common errors."),
+  T("Forgetting other orders: P(exactly one goal in 3 matches) = (3/25)² × 1/5.", "There are 3 positions for the scoring match: 3 × (3/25)² × 1/5 = 27/3125.", "jun2022 P1 Q11(a)(i): examiners' report — 'missing the factor 3 for orders'; also computing (1/5)³ (one goal in every match) was common."),
+  T("Missing combinations that give the required total or product (e.g. counting (0, non-zero) but not (non-zero, 0) and (0, 0)).", "List systematically in a grid; P(product 0) = 1 − (5/8)² = 39/64 in jun2018 Q10(ii).", "jun2018 P1 Q10(ii): most scored 1 of 3 marks because they missed some of the three ways; nov2020 Q11(b) and jun2025 Q11 reports say the same."),
+  T("Multiplying the two group totals when the events overlap: 43/100 × 37/99.", "Split the first pick into the part of the first event that lies inside the second event and the part that does not.", "jun2019 P1 Q12 examiners' report."),
+  T("Products of two probabilities for a three-stage outcome.", "Three stages ⇒ three factors on every path, e.g. P(1,1,3) = (2/5)(2/5)(1/5).", "nov2020 P1 Q11(b) examiners' report: 'some multiplied only two probabilities instead of three'."),
+  T("Adding probabilities of successive stages instead of multiplying.", "Successive stages of one path: multiply. Different paths: add.", "jun2022 P1 Q11(a)(i) examiners' report lists 'adding probabilities' among common errors."),
+  T("An ambiguous final statement after 'Determine whether Zayn is correct'.", "State the probability, compare it with 1/2, and say clearly 'Zayn is incorrect'.", "jun2025 P1 Q11: final A1FT for the conclusion; examiners required conclusions to be unambiguous.")
+ ],
+ "reasoning_checks": [
+  Q("Without replacement from 5 red and 3 blue, someone says P(second is blue) must depend on the first draw, so it cannot be 3/8. Resolve this.", "Both statements are about different probabilities. P(second blue | first red) = 3/7 and P(second blue | first blue) = 2/7 do depend on the first draw. The unconditional P(second blue) = 5/8 × 3/7 + 3/8 × 2/7 = 21/56 = 3/8 averages over the first draw, and by symmetry equals P(first blue)."),
+  Q("Why can you add the probabilities of the paths RB and BR, but not the probabilities of the events 'first is red' (5/8) and 'second is blue' (3/8) to get P(first red or second blue)?", "RB and BR are different complete outcomes and cannot both happen, so axiom 3 applies. 'First red' and 'second blue' can happen together (the path RB, probability 15/56), so adding counts that overlap twice: the correct value is 5/8 + 3/8 − 15/56 = 41/56."),
+  Q("A test says P(positive | ill) = 0.95. A student concludes that a person who tests positive is 95% likely to be ill. What extra information is needed to judge this, and why?", "You need P(ill) and P(positive | not ill). P(ill | positive) = P(ill)(0.95)/[P(ill)(0.95) + P(not ill)P(positive | not ill)]. If the illness is rare, the false positives from the large healthy group can outnumber the true positives, making P(ill | positive) small."),
+  Q("For n independent trials with success probability p, show that P(at least one success) can never exceed np, and say when 1 − (1 − p)ⁿ ≈ np.", "P(at least one) = P(S₁ ∪ … ∪ Sₙ) ≤ P(S₁) + … + P(Sₙ) = np, because adding probabilities of overlapping events counts overlaps more than once (addition rule with the intersection terms dropped). When p is small and n is not large, the overlaps are tiny, so 1 − (1 − p)ⁿ ≈ np: e.g. p = 0.01, n = 5 gives 0.04901 versus 0.05."),
+  Q("Two values are chosen independently from a distribution, and P(X₁ = X₂) = q. Explain why P(X₁ > X₂) = (1 − q)/2 without listing any cases.", "The pair (X₁, X₂) has the same distribution as (X₂, X₁) because the two picks are independent and identical, so P(X₁ > X₂) = P(X₂ > X₁). These two events and 'equal' are mutually exclusive and exhaustive, so 2P(X₁ > X₂) + q = 1. (Used in specimen P1 Q9 alternative and nov2021 P1 Q13(b).)")
+ ],
+ "practice": [
+  P("A fair coin is tossed and a fair six-sided dice is rolled. Find the probability of a head and a six.", 1, "1/12",
+    ["The two are independent: P = 1/2 × 1/6 = 1/12."], "graded"),
+  P("A bag contains 4 green and 6 yellow sweets. Two are taken at random with replacement. Find the probability that they are the same colour.", 2, "13/25",
+    ["P(GG) = 4/10 × 4/10 = 16/100.", "P(YY) = 6/10 × 6/10 = 36/100.", "Total 52/100 = 13/25."], "graded"),
+  P("Repeat the previous question without replacement.", 2, "7/15",
+    ["P(GG) = 4/10 × 3/9 = 12/90.", "P(YY) = 6/10 × 5/9 = 30/90.", "Total 42/90 = 7/15."], "graded"),
+  P("Three machines work independently. Each breaks down on a given day with probability 0.08. Find the probability that at least one breaks down on that day.", 2, "0.221",
+    ["P(none) = 0.92³ = 0.778688.", "P(at least one) = 1 − 0.778688 = 0.221312 ≈ 0.221."], "graded"),
+  P("2% of a population have a condition. A test is positive for 95% of people with the condition and for 4% of people without it. A person is chosen at random and tested. (a) Find P(positive). (b) Given a positive result, find the probability the person has the condition.", 4, "(a) 0.0582 (b) 0.326",
+    ["(a) 0.02 × 0.95 + 0.98 × 0.04 = 0.019 + 0.0392 = 0.0582.", "(b) 0.019/0.0582 = 0.32646… ≈ 0.326.", "Interpretation: about two thirds of positives come from the large healthy group."], "graded"),
+  P("A bag has 5 red, 4 blue and 3 white beads. Two beads are taken at random without replacement. Find the probability that they are different colours.", 3, "47/66",
+    ["P(same) = (5×4 + 4×3 + 3×2)/(12×11) = (20 + 12 + 6)/132 = 38/132.", "P(different) = 1 − 38/132 = 94/132 = 47/66 ≈ 0.712."], "exam"),
+  P("A sports club has 80 students. Year 12: 18 walk to training and 22 take the bus. Year 13: 25 walk and 15 take the bus. Two different students are chosen at random. Determine the probability that both are in Year 12 and exactly one of them walks.", 3, "99/790 ≈ 0.125",
+    ["Year 12 walkers 18, Year 12 bus users 22.", "P(walker then bus user, both Year 12) = 18/80 × 22/79.", "Two orders: 2 × 18/80 × 22/79 = 792/6320 = 99/790 ≈ 0.125."], "exam"),
+  P("In a group of 50 students: Art only 7, Biology only 9, Computing only 6, Art and Biology only 8, Art and Computing only 6, Biology and Computing only 7, all three 1, none 6. One student is chosen at random, then a second from the remaining students. Find the probability that the first studies Art and the second studies Computing but not Biology.", 4, "129/1225 ≈ 0.105",
+    ["Computing but not Biology: C only 6 + (A ∩ C only) 6 = 12. Art: 7 + 8 + 6 + 1 = 22.", "Overlap of Art with 'C not B' is A ∩ C only = 6.", "First in that overlap: 6/50 × 11/49 = 66/2450.", "First in the other 16 Art students: 16/50 × 12/49 = 192/2450.", "Total 258/2450 = 129/1225 ≈ 0.105."], "exam"),
+  P("A bag contains n red counters and 3 blue counters. Two are taken at random without replacement. The probability that they are the same colour is 1/2. Find the possible values of n.", 5, "n = 1 or n = 6",
+    ["P(same) = n(n − 1)/[(n + 3)(n + 2)] + 3·2/[(n + 3)(n + 2)] = [n(n − 1) + 6]/[(n + 3)(n + 2)].", "Set equal to 1/2: 2n² − 2n + 12 = n² + 5n + 6.", "n² − 7n + 6 = 0, (n − 1)(n − 6) = 0.", "n = 1: P = (0 + 6)/(4 × 3) = 1/2 ✓. n = 6: P = (30 + 6)/(9 × 8) = 1/2 ✓. Both are valid."], "exam"),
+  P("A spinner gives 1 with probability 0.5, 2 with probability 0.3 and 3 with probability 0.2. It is spun three times. Find the probability that the third score is greater than the sum of the first two.", 3, "0.05",
+    ["The first two scores sum to at least 2, so the third must be 3 and the first two must sum to exactly 2: (1, 1, 3).", "P = 0.5 × 0.5 × 0.2 = 0.05."], "exam")
+ ],
+ "real_questions": [R(1, "jun2019", "12"), R(1, "jun2023", "9(b)"), R(1, "jun2024", "10(c)"), R(1, "jun2025", "11"), R(1, "jun2022", "11(a)(i)"), R(1, "jun2022", "11(a)(ii)"), R(1, "nov2020", "11(b)"), R(1, "jun2018", "10(ii)"), R(1, "specimen", "9"), R(1, "nov2021", "13(a)"), R(1, "jun2026", "9(b)"), R(1, "jun2026", "9(c)")]
+}

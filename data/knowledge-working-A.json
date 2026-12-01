@@ -3198,6 +3198,477 @@
    "questions": 10
   },
   {
+   "id": "R-circle-equation",
+   "name": "Equation of a circle",
+   "premises": [
+    {
+     "statement": "A circle is the set of all points in a plane at a fixed distance r (the radius) from a fixed point C (the centre).",
+     "kind": "definition"
+    },
+    {
+     "statement": "The distance between (x, y) and (a, b) is √((x − a)² + (y − b)²) (Pythagoras on the horizontal and vertical differences).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Completing the square: x² + Dx = (x + D/2)² − D²/4.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Two forms are used: centre–radius form (x − a)² + (y − b)² = r², and expanded form x² + y² + Dx + Ey + F = 0.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Centre (2, 6), radius 5. The point (5, 10) is 3 across and 4 up from the centre: distance √(9 + 16) = 5, so it is on the circle. The point (6, 3): 4 across, 3 down: √(16 + 9) = 5, on it. The point (4, 4): 2 across, 2 down: √8 ≈ 2.83 < 5, inside. Equation: (x − 2)² + (y − 6)² = 25. Expanded: x² − 4x + 4 + y² − 12y + 36 = 25, i.e. x² + y² − 4x − 12y + 15 = 0 (Python check).",
+   "derivation": [
+    "A point (x, y) is on the circle ⇔ its distance from (a, b) is r (premise 1) ⇔ √((x − a)² + (y − b)²) = r (premise 2).",
+    "Both sides are non-negative, so squaring is reversible: ⇔ (x − a)² + (y − b)² = r². This is why the right-hand side is r², not r.",
+    "Expanding: x² + y² − 2ax − 2by + (a² + b² − r²) = 0. So a circle's expanded equation has: equal coefficients of x² and y², no xy term, D = −2a, E = −2b, F = a² + b² − r².",
+    "Going back: from x² + y² + Dx + Ey + F = 0, complete the square in x and in y separately: (x + D/2)² + (y + E/2)² = D²/4 + E²/4 − F. Centre (−D/2, −E/2); radius √(D²/4 + E²/4 − F).",
+    "Unknown constant in the equation: complete the square with the letter kept, then set the right-hand side equal to r²: e.g. (x − 2)² + (y + k/2)² = k²/4 − 8, and radius 1 means k²/4 − 8 = 1, k = ±6 [P1 jun2019 2].",
+    "Testing a point: substitute it; LHS < r² inside, = r² on, > r² outside."
+   ],
+   "statement": "The circle with centre (a, b) and radius r > 0 has equation (x − a)² + (y − b)² = r². Conversely x² + y² + Dx + Ey + F = 0 is a circle with centre (−D/2, −E/2) and radius √(D²/4 + E²/4 − F), provided D²/4 + E²/4 − F > 0.",
+   "beyond_as": [
+    "⚠ If D²/4 + E²/4 − F = 0 the 'circle' is a single point; if < 0, no real points satisfy it. So not every equation of this shape is a circle.",
+    "⚠ An equation with unequal x² and y² coefficients (e.g. x² + 4y² = 4) is an ellipse; with an xy term it is a rotated conic. Only the equal-coefficient, no-xy form is a circle."
+   ],
+   "history": "The circle's defining property (equal distance from a centre) is Euclid's definition (Elements, Book I, c. 300 BC). Its algebraic equation comes from combining that definition with Pythagoras in Descartes' coordinates (1637).",
+   "uses": [
+    "Find centre and radius by completing the square, or an unknown from the radius {circle-centre-radius}: [P1 jun2025 3(b)], [P1 jun2019 2], [P2 nov2021 7(a)], [P2 jun2022 4].",
+    "Write the equation from a centre and a point on the circle {circle-centre-radius}: [P2 jun2023 6(e)]; or from a normal and a point {tangent-normal-curve}: [P2 specimen 8].",
+    "Circle from tangent conditions, giving the expanded form {circle-tangent-geometry}: [P1 jun2018 8], [P2 nov2020 6].",
+    "Starting point for tangent geometry {circle-tangent-geometry}: [P1 jun2023 8], [P1 jun2024 8]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Left-hand side with the correct signs (B1) and right-hand side r², not r (B1ft their AB²) — it must be an equation [P2 jun2023 6(e)].",
+     "Completed square shown for both x and y, then centre and radius stated separately; radius exact [P2 nov2021 7(a)], [P1 jun2025 3(b)].",
+     "With no y term, there is no y-shift: x² + y² − 6x − 16 = 0 gives (x − 3)² + y² = 25 [P1 jun2025 3(b)].",
+     "When a particular form x² + y² + ax + by + c = 0 is asked, expand to it — (x − 0)² + (y − 5)² = 20 is not enough [P1 jun2018 8].",
+     "Both values of k when two are asked [P1 jun2019 2]."
+    ],
+    "mark_lines": [
+     {
+      "line": "(x + 3)² + (y − 1)²",
+      "mark": "B1",
+      "why": "correct left-hand side for centre A(−3, 1)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(e)"
+      }
+     },
+     {
+      "line": "= 65",
+      "mark": "B1",
+      "why": "RHS = their AB² (ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(e)"
+      }
+     },
+     {
+      "line": "(x − 3)² − 9 + y² − 16 = 0 ⇒ (x − 3)² + y² = 25",
+      "mark": "M1",
+      "why": "M1 substitute completed square, A1ft combined constants",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "Centre (3, 0), radius 5",
+      "mark": "A1",
+      "why": "both correct",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "(x − 2)² + (y + k/2)²",
+      "mark": "M1",
+      "why": "complete the square (M1*); A1 for constants 4 + k²/4 − 12",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "2"
+      }
+     },
+     {
+      "line": "k²/4 − 8 = 1 ⇒ k = ±6",
+      "mark": "M1",
+      "why": "M1dep* radius² = 1; A1 both values",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "2"
+      }
+     },
+     {
+      "line": "x² + (y − 5)² = 20",
+      "mark": "M1",
+      "why": "ft centre and radius",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "8"
+      }
+     },
+     {
+      "line": "x² + y² − 10y + 5 = 0",
+      "mark": "A1",
+      "why": "required form, cao",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "8"
+      }
+     },
+     {
+      "line": "r² = (4 − 3)² + (1 + 2)² = 10; (x − 3)² + (y + 2)² = 10",
+      "mark": "M1",
+      "why": "distance from centre to contact point gives r² (M1), A1 equation",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "6"
+      }
+     },
+     {
+      "line": "PQ² = 6² + 4² = 52; (x − 4)² + (y − 4)² = 52",
+      "mark": "M1",
+      "why": "Pythagoras for PQ², A1ft",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "8"
+      }
+     },
+     {
+      "line": "Centre of C (3, 0), radius 5",
+      "mark": "B1",
+      "why": "B1 each",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "8"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Comparing coefficients with (x − 2)² + (y − b)² = 1; '+ or −' until the final answer [P1 jun2019 2].",
+     "Equivalent forms of the circle; ft their P and Q [P2 specimen 8].",
+     "Finding r² from the discriminant of line-and-circle = 0 [P2 nov2020 6].",
+     "Centre on the y-axis by symmetry, then one normal [P1 jun2018 8]."
+    ],
+    "refused": [
+     "√65 on the right-hand side [P2 jun2023 6(e)] (report: 'AB rather than AB²'); radius 25 or ±5 [P1 jun2025 3(b)].",
+     "Not an equation (just an expression) [P2 jun2023 6(e)].",
+     "Leaving (x − 0)² + (y − 5)² = 20 when x² + y² + ax + by + c = 0 is required [P1 jun2018 8].",
+     "Only k = 6 [P1 jun2019 2]."
+    ],
+    "dr": "[P1 jun2018 8] and [P2 nov2020 6] are DR: centre (via normals or perpendicular line), radius and the equation must each be derived on the page; 'no marks if no working'."
+   },
+   "worked_example": {
+    "question": "The points A(−1, 2) and B(5, 10) are the ends of a diameter of a circle. (a) Find the equation of the circle in the form x² + y² + ax + by + c = 0. (b) Determine whether the point (6, 3) lies inside, on or outside the circle. [6 marks]",
+    "lines": [
+     {
+      "text": "Centre = midpoint = ((−1 + 5)/2, (2 + 10)/2) = (2, 6)",
+      "mark": "B1",
+      "why": "The centre is the midpoint of a diameter."
+     },
+     {
+      "text": "r² = (5 − 2)² + (10 − 6)² = 9 + 16 = 25",
+      "mark": "M1",
+      "why": "Distance from centre to an end of the diameter, squared."
+     },
+     {
+      "text": "(x − 2)² + (y − 6)² = 25",
+      "mark": "A1",
+      "why": "Centre–radius form with r² on the right."
+     },
+     {
+      "text": "x² + y² − 4x − 12y + 15 = 0",
+      "mark": "A1",
+      "why": "Expanded to the requested form: 4 + 36 − 25 = 15 (Python)."
+     },
+     {
+      "text": "(6 − 2)² + (3 − 6)² = 16 + 9 = 25",
+      "mark": "M1",
+      "why": "Substitute the point."
+     },
+     {
+      "text": "= r², so (6, 3) lies on the circle",
+      "mark": "A1",
+      "why": "Comparison and conclusion."
+     }
+    ],
+    "answer": "x² + y² − 4x − 12y + 15 = 0; (6, 3) is on the circle"
+   },
+   "traps": [
+    "r instead of r² on the right [P2 jun2023 6(e)].",
+    "Inventing a y-term: writing (y − 4)² when there is no linear y term [P1 jun2025 3(b)] (examiners' report).",
+    "(y + k)² instead of (y + k/2)², or replacing 0 by 1 on the right-hand side [P1 jun2019 2] (examiners' report).",
+    "Taking the midpoint of two tangent points as the centre, or assuming the origin is the centre [P1 jun2018 8] (examiners' report).",
+    "Sign errors in the centre: (x + 3)² means a = −3 [P2 jun2023 6(e)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain why x² + y² + 4x − 6y + 20 = 0 is not a circle.",
+     "answer": "(x + 2)² + (y − 3)² = 4 + 9 − 20 = −7. A sum of squares cannot be negative, so no real point satisfies it."
+    },
+    {
+     "question": "A circle has its centre (a, 0) on the x-axis and passes through (0, 4) and (8, 0). Find a and the radius r.",
+     "answer": "r = |8 − a| and r² = a² + 16. (8 − a)² = a² + 16 ⇒ 64 − 16a = 16 ⇒ a = 3, r = 5. Check: (0 − 3)² + 4² = 25 ✓."
+    },
+    {
+     "question": "Why does a circle's equation have no xy term, and why must the x² and y² coefficients be equal?",
+     "answer": "It comes from (x − a)² + (y − b)² = r², where x and y appear in separate squares each with coefficient 1: no product xy can arise, and x², y² each appear once with coefficient 1."
+    }
+   ],
+   "questions": 10
+  },
+  {
+   "id": "R-circle-properties",
+   "name": "Circle properties",
+   "premises": [
+    {
+     "statement": "All radii of a circle are equal (definition of a circle).",
+     "kind": "definition"
+    },
+    {
+     "statement": "In an isosceles triangle the base angles are equal, and the line from the apex to the midpoint of the base is perpendicular to the base (congruent triangles, SSS).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Angles in a triangle add to 180°.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A tangent to a circle is a line that meets the circle at exactly one point.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A chord is a line segment joining two points of a circle; a diameter is a chord through the centre.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "Circle centre (2, 6), radius 5, with diameter from A(−1, 2) to B(5, 10). P(6, 3) is on the circle. Gradient AP = (3 − 2)/(6 + 1) = 1/7; gradient BP = (3 − 10)/(6 − 5) = −7. Product −1, so angle APB = 90° — the angle in a semicircle. Chord from (2, 1) to (6, 3): midpoint (4, 2); gradient of chord 1/2; gradient from centre (2, 6) to (4, 2) is −2; product −1, so the line from the centre to the chord's midpoint is perpendicular to it. Tangent at P: radius gradient (3 − 6)/(6 − 2) = −3/4, so tangent gradient 4/3.",
+   "derivation": [
+    "Angle in a semicircle: let AB be a diameter with centre O and P on the circle. OA = OB = OP (premise 1), so triangles OAP and OBP are isosceles: angle OAP = angle OPA = α and angle OBP = angle OPB = β. Angles of triangle APB: α + β + (α + β) = 180°, so α + β = 90° = angle APB.",
+    "Perpendicular from the centre bisects a chord: for chord PQ, OP = OQ, so triangle OPQ is isosceles; by premise 2 the line from O to the midpoint M of PQ is perpendicular to PQ. Conversely the perpendicular from O to PQ lands at M. Consequence: the perpendicular bisector of ANY chord passes through the centre — two chords' bisectors meet at the centre.",
+    "Tangent ⟂ radius: let the tangent touch at T and suppose it were not perpendicular to OT. Then the foot F of the perpendicular from O to the line is a different point, with OF < OT = r (the hypotenuse OT is the longest side of right triangle OFT). Reflect T in F to get T′ on the line with OT′ = OT = r, so T′ is also on the circle — two meeting points, contradicting 'tangent'. Hence the tangent is perpendicular to the radius.",
+    "Two tangents from an external point P are equal in length, and the line PO bisects the angle between them (congruent right triangles sharing hypotenuse PO). This is what makes the half-angle method work in [P1 jun2023 8].",
+    "In coordinates: 'perpendicular' becomes m₁m₂ = −1, 'midpoint' becomes the average of coordinates, 'distance' becomes Pythagoras."
+   ],
+   "statement": "(1) The angle subtended at the circumference by a diameter is 90° (and conversely, if angle APB = 90° then AB is a diameter of the circle through A, P, B). (2) The perpendicular from the centre to a chord bisects the chord; equivalently the perpendicular bisector of any chord passes through the centre. (3) The tangent at a point is perpendicular to the radius at that point. (4) Tangents from an external point are equal and symmetric about the line to the centre.",
+   "beyond_as": [
+    "⚠ These are theorems of Euclidean (flat) geometry. On a sphere, 'circles' and 'lines' (great circles) do not obey them — e.g. angle sums in triangles exceed 180°.",
+    "⚠ The AS spec lists only three properties (semicircle, perpendicular bisector of chord, tangent ⟂ radius); other circle theorems (angles in the same segment, cyclic quadrilaterals) are GCSE and may be used but are not the focus."
+   ],
+   "history": "The angle-in-a-semicircle theorem is traditionally credited to Thales of Miletus (c. 600 BC), one of the first results said to have been proved rather than observed; it appears as Euclid Elements III.31. The tangent–radius result is Euclid III.18.",
+   "uses": [
+    "Tangent at a point via radius gradient {circle-tangent-geometry}: [P1 specimen 2(b)], [P2 nov2020 6].",
+    "Centre from normals to two tangents {circle-tangent-geometry}: [P1 jun2018 8].",
+    "Centre as midpoint of a diameter {circle-centre-radius}: [P1 specimen 2(a)].",
+    "Angle in a semicircle to set up a trig equation {triangle-trig-rules}: [P1 jun2019 6(b)].",
+    "Chord bisected by the line from the centre (symmetry) {circle-centre-radius}: [P2 jun2023 6(f)].",
+    "Tangent point and angle between tangents {circle-tangent-geometry}: [P2 nov2021 7(b)], [P1 jun2023 8]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Radius gradient (M1), then tangent gradient as its negative reciprocal (M1), then the line (A1) [P1 specimen 2(b)].",
+     "State the property used: 'angle ABC = 90°' is its own B1 [P1 jun2019 6(b)].",
+     "For a circle from two tangents: the normal at the tangent point through it (M1), its equation, then centre where normals meet (A1s) [P1 jun2018 8].",
+     "Under DR, intersections of the normal with the tangent solved by hand [P2 nov2020 6].",
+     "For angle between two tangents: centre and radius, a correct diagram (M1), sin α = r/d (B1), then double (M1) [P1 jun2023 8]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Centre = ((3 + 9)/2, (0 + 8)/2) = (6, 4)",
+      "mark": "M1",
+      "why": "midpoint working, A1 (6, 4)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "Gradient CB = 4/3; tangent gradient −3/4",
+      "mark": "M1",
+      "why": "M1 radius gradient, M1 negative reciprocal",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "y − 8 = −3/4(x − 9)",
+      "mark": "A1",
+      "why": "tangent equation oe",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "Angle ABC = 90° (AC is a diameter)",
+      "mark": "B1",
+      "why": "angle in a semicircle (B1*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "cos 60° = x/y, so y = 2x",
+      "mark": "B1",
+      "why": "B1dep* a correct x, y equation",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "Normal at (2, 1): y − 1 = −2(x − 2), i.e. y = −2x + 5; centre (0, 5)",
+      "mark": "M1",
+      "why": "normal through the tangent point (M1, A1, A1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "8"
+      }
+     },
+     {
+      "line": "y + 2 = 3(x − 3) meets x + 3y = 7 at (4, 1)",
+      "mark": "M1",
+      "why": "M1* line through centre, M1dep* solve simultaneously",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "6"
+      }
+     },
+     {
+      "line": "(1, 8)",
+      "mark": "B1",
+      "why": "second intersection by symmetry: 2(3, 4) − (5, 0)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(f)"
+      }
+     },
+     {
+      "line": "Centre (3, 2), radius 1; sin α = 1/√10",
+      "mark": "B1",
+      "why": "right angle between radius and tangent gives the half-angle",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "8"
+      }
+     },
+     {
+      "line": "Angle = 2α = 36.9°",
+      "mark": "M1",
+      "why": "double the angle (M1), A1 36.9°",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "8"
+      }
+     },
+     {
+      "line": "Radius CD ⟂ AB: gradient −5/4 from C",
+      "mark": "M1",
+      "why": "alternative route to the tangent point D (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "M1 for the midpoint may be implied by x = 6 or y = 4 [P1 specimen 2(a)].",
+     "Any equivalent form of the tangent line [P1 specimen 2(b)].",
+     "Symmetry: centre on the y-axis, then one normal [P1 jun2018 8].",
+     "Discriminant method instead of the perpendicular line [P2 nov2020 6]; y = mx + 1 into the circle with discriminant = 0 giving m = 0 or 3/4 [P1 jun2023 8].",
+     "Substituting the line into the circle instead of using CD ⟂ AB [P2 nov2021 7(b)]."
+    ],
+    "refused": [
+     "Using the gradient of the radius (or AB) for the tangent: M1 M0 A0 [P1 specimen 2(b)].",
+     "Tangent gradient used as the normal [P1 jun2018 8]; given gradient instead of perpendicular [P2 nov2020 6].",
+     "Trial and improvement under 'Determine' [P1 jun2019 6(b)] (examiners' report).",
+     "Centre or radius obtained with wrong working (nfww) [P1 jun2023 8]."
+    ],
+    "dr": "DR in [P1 jun2018 8], [P2 nov2020 6], [P1 jun2023 8]: the geometric step (normal through the point; perpendicular line through the centre; the right-angled triangle) and the algebra must be shown by hand."
+   },
+   "worked_example": {
+    "question": "The circle C has centre (2, 6) and radius 5. The point P(6, 3) lies on C. (a) Find the equation of the tangent to C at P, in the form ax + by + c = 0. (b) A(−1, 2) and B(5, 10) are the ends of a diameter. Show that angle APB = 90°. [5 marks]",
+    "lines": [
+     {
+      "text": "Gradient of radius = (3 − 6)/(6 − 2) = −3/4",
+      "mark": "M1",
+      "why": "From centre to P."
+     },
+     {
+      "text": "Tangent gradient = 4/3",
+      "mark": "M1",
+      "why": "Tangent ⟂ radius: negative reciprocal."
+     },
+     {
+      "text": "y − 3 = 4/3(x − 6) ⇒ 4x − 3y − 15 = 0",
+      "mark": "A1",
+      "why": "3y − 9 = 4x − 24, rearranged to integer form."
+     },
+     {
+      "text": "Gradient AP = (3 − 2)/(6 + 1) = 1/7; gradient BP = (3 − 10)/(6 − 5) = −7",
+      "mark": "M1",
+      "why": "Both gradients from P."
+     },
+     {
+      "text": "(1/7)(−7) = −1, so AP ⟂ BP and angle APB = 90°",
+      "mark": "A1",
+      "why": "Product and conclusion — consistent with the angle in a semicircle."
+     }
+    ],
+    "answer": "4x − 3y − 15 = 0; angle APB = 90°"
+   },
+   "traps": [
+    "Using the radius gradient as the tangent gradient [P1 specimen 2(b)], [P2 nov2020 6].",
+    "Taking the midpoint of the two tangent points as the centre [P1 jun2018 8] (examiners' report).",
+    "Not spotting the right angle at B [P1 jun2019 6(b)].",
+    "Not doubling the half-angle, or assuming (0, 1) is on the circle [P1 jun2023 8].",
+    "r = 10 instead of r² = 10 [P2 nov2020 6]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Chords AB and CD of a circle have perpendicular bisectors y = 2x − 1 and y = −x + 8. Find the centre and explain why.",
+     "answer": "Each perpendicular bisector passes through the centre, so the centre is their intersection: 2x − 1 = −x + 8 ⇒ x = 3, y = 5. Centre (3, 5)."
+    },
+    {
+     "question": "A triangle has vertices (0, 0), (8, 0), (0, 6). Without finding the circle's equation by algebra, find the centre and radius of the circle through all three.",
+     "answer": "The angle at (0, 0) is 90°, so the hypotenuse from (8, 0) to (0, 6) is a diameter (converse of the semicircle theorem). Centre = midpoint (4, 3), radius = half of √(64 + 36) = 5."
+    },
+    {
+     "question": "From the point (10, 0) tangents are drawn to the circle x² + y² = 36. Find the length of each tangent and the angle between them.",
+     "answer": "Distance to centre 10, radius 6, right angle at the tangent point: tangent length √(100 − 36) = 8. Half-angle α with sin α = 6/10, α = 36.87°, so the angle between tangents is 73.7°."
+    }
+   ],
+   "questions": 8
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
