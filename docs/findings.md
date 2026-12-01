@@ -45,3 +45,16 @@
 - By type: explain 65% poor (0% well), prove 56% poor, find-equation 40%, sketch 36%, calculate 31%; find-expression 55% well, data-read 57% well.
 - Causes weighted by marks: incomplete-solution 185, misconception 153, method-not-shown 146, algebra-slip 143, wrong-method 131, proof-rigour 98, misread-question 89, notation 86.
 - Paper 1 top cause by part count is context-interpretation (34).
+
+## Corrections (verified with the data)
+- "A without hard questions" is FALSE. An A needs 73% (Nov 2020) to 99% (June 2019) of all non-hard marks; 85–92% in 2024–2025.
+  But 80% of marks inside hard (difficulty-3) parts come before the final mark row: start every hard part.
+- "27 items carry half the marks" is a weighting statistic (each part's marks split across its needs). Parts FULLY covered by the
+  top 27 items are only 14% of marks; top 60 → 55%; top 80 → 84%; all 112 used ids → 100%.
+
+## How marks are structured
+- Marks: M 35% (all non-final rows), A intermediate 14%, B earlier 12.5%, final-row A 21% and B 15%; final rows 38% overall.
+- 163 mark rows are dependent (dep*/dM) on an earlier mark.
+- DR: 59 parts, 240 marks (17%); 37 parts on Paper 1, 22 on Paper 2; 29 of them are "solve".
+- Hard parts: avg 4.9 marks, 4.1 steps, 20% scaffolded; moves chain 56%, algebra 50%, model-translate 33%, choose-method 27%.
+  Standard: 3.1 marks, 2.5 steps, 33% scaffolded. Easy: 1.7 marks, 1.3 steps.
