@@ -58,3 +58,11 @@
 - DR: 59 parts, 240 marks (17%); 37 parts on Paper 1, 22 on Paper 2; 29 of them are "solve".
 - Hard parts: avg 4.9 marks, 4.1 steps, 20% scaffolded; moves chain 56%, algebra 50%, model-translate 33%, choose-method 27%.
   Standard: 3.1 marks, 2.5 steps, 33% scaffolded. Easy: 1.7 marks, 1.3 steps.
+
+## Position, timing, links, trends (tools/patterns.py -> analysis/patterns.json)
+- Section A (Pure) ≈ 60 min of marks, Section B ≈ 30 min on both papers (1.2 min per mark).
+- Hard marks are rare at the start of a section; they cluster at the END of Section A (both papers) and the end of Paper 2 Section B.
+- Hard-part topic pairings: algebra+integration 68 marks, algebra+differentiation 32, kinematics+forces 29, algebra+coordinate geometry 26, differentiation+integration 26.
+- Marks vs spec share: kinematics 2.0×, integration 1.9×, hypothesis testing 1.7×, trig 1.6×; forces 0.54×, sampling 0.27×, units 0.
+- Trends (2018–21 → 2022–25): exponentials/logs 5.3% → 8.0%, proof 3.0% → 0.8%, algebra 19.7% → 16.5%, forces 5.8% → 7.3%.
+- Overdue outcomes (examined ≥30% of sessions, not for ≥3): 1.01c counter-example (last jun2022), 1.02o y=k/x and k/x² (nov2020), 1.07c tangents/normals (jun2023), 2.02d (jun2023). Never examined: 3.01b, 3.03g.
