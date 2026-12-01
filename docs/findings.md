@@ -73,3 +73,9 @@
 - Risky book wording: hypothesis conclusion that doesn't name the proportion; "assumed data at the centre of each class"; "histograms are for continuous data"; proof WE 1.10 doesn't say the bracket is an integer; WE 1.6 never says "so the statement is false"; "units to the left" for a translation; no "point mass" for a particle.
 - No mathematical errors found; 5 misleading items (α used for the H0 proportion; inconsistent cluster-sampling definition; "has changed" conclusion after a one-tailed test; p565 advice not to name the proportion; LDS guide says England only).
 - Practice: book is easier (exams put 24% of marks on long difficulty-3 parts); word-answer questions 9% of book items vs 24% of exam parts; statistics 15% vs 24.5%; hypothesis tests 1.5% vs 4.6% of marks; no LDS practice in chapters (46 exam parts); DR 5.6% vs 11.3%; mechanics over-practised; proof over-supplied. All cited real exam questions are old-spec (2007–2013).
+
+## Updated figures (after the audit fixes changed the data)
+- Examiners' poor rate by difficulty, recomputed after removing the unsupported Nov 2020 P1 verdicts: difficulty 3: 54%, 2: 33%, 1: 17% (was 57/32/17).
+- Hard parts scaffolded: 33% (was 20%) after "hence" parts were correctly marked as scaffolded.
+- 67 hard parts carry 339 of 1425 marks (24%), avg 5.1 marks and 4.2 steps; 80% of their marks come before the final mark row.
+- "Hence" parts rated poor 48% of the time (42/88 commented) vs 23% for other parts (63/280).

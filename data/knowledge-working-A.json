@@ -6745,6 +6745,256 @@
    "questions": 19
   },
   {
+   "id": "T-expand-factorise",
+   "name": "Expanding and factorising",
+   "premises": [
+    {
+     "statement": "Distributive law: a(b + c) = ab + ac for all numbers a, b, c. Expanding brackets is repeated use of it: every term in one bracket multiplies every term in the other.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Factorising is expanding in reverse: writing an expression as a product. 'Fully' means no factor can be factorised further (over the integers/rationals at AS).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Standard products: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b² (difference of two squares).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Zero-product property: AB = 0 ⇔ A = 0 or B = 0. This is why factorised form gives roots.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Like terms (same power of the same variable) can be added; unlike terms cannot.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "(x + 3)² = (x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9, not x² + 9 (check x = 1: 16 vs 10). Then (2x − 1)(x² + 6x + 9) = 2x³ + 12x² + 18x − x² − 6x − 9 = 2x³ + 11x² + 12x − 9 (Python). Factorising 6x² + x − 12: need two numbers with product 6 × (−12) = −72 and sum 1: 9 and −8. 6x² + 9x − 8x − 12 = 3x(2x + 3) − 4(2x + 3) = (2x + 3)(3x − 4). Check: 6x² − 8x + 9x − 12 ✓.",
+   "derivation": [
+    "Expanding a product of two brackets: (a + b)(c + d) = a(c + d) + b(c + d) = ac + ad + bc + bd — four products. For three brackets, expand two first, then multiply by the third.",
+    "Only some terms are needed when a coefficient is asked: the x term of (1 + 2ax + a²x²)(32 − 400x + …) comes from 1 × (−400x) and 2ax × 32, so 64a − 400 [P2 jun2019 4(b)]. How you'd think: list every pair of terms whose powers add to the one you want.",
+    "Factorising — always look first for a common factor: 2x³ − 8x = 2x(x² − 4).",
+    "Then recognise patterns: x² − 4 = (x − 2)(x + 2) (difference of two squares); so 2x³ − 8x = 2x(x − 2)(x + 2).",
+    "Quadratic ax² + bx + c: find two numbers with product ac and sum b, split the middle term, factorise in pairs (as in the concrete case). If none exist with integers, the quadratic may not factorise nicely — use the formula.",
+    "Negative leading coefficient: take −1 out first, or factorise directly with care: 6 + x − x² = (3 − x)(2 + x) [P1 jun2018 2(ii)]. Sign errors here are common.",
+    "Hidden structure: x⁴ − 5x² + 4 is a quadratic in x²: (x² − 1)(x² − 4) = (x − 1)(x + 1)(x − 2)(x + 2). y⁶ + 7y³ − 8 = (y³ + 8)(y³ − 1) [P1 jun2025 1(b)].",
+    "Why factorise: roots (sketching, inequalities, solving), cancelling in fractions, and spotting proof structure such as 3(…) + 2."
+   ],
+   "statement": "Expanding: multiply every term of each bracket by every term of the other(s) and collect like terms. Factorising: take out the highest common factor, then use difference of two squares a² − b² = (a − b)(a + b), perfect squares, or for ax² + bx + c find p, q with pq = ac, p + q = b and split the middle term. A product is zero iff one factor is zero.",
+   "beyond_as": [
+    "⚠ Some polynomials do not factorise over the rationals (x² − 2 = (x − √2)(x + √2) needs surds; x² + 1 needs complex numbers). 'Factorise' at AS means with integer or rational coefficients unless stated.",
+    "⚠ In non-commutative algebra (matrices) (a + b)² = a² + ab + ba + b², which is not a² + 2ab + b²."
+   ],
+   "history": "Factorising and expanding were done geometrically by the Greeks (Euclid Book II proves (a + b)² = a² + 2ab + b² with rectangles). Symbolic algebra that makes these one-line manipulations came with Viète (1591) and Descartes (1637).",
+   "uses": [
+    "Factorise to sketch or find roots {curve-sketching}: [P1 specimen 7(a)], [P1 jun2018 6(ii)], [P1 nov2020 5(b)].",
+    "Factorise to solve quadratic inequalities {quadratic-inequality}: [P1 jun2018 2(ii)], [P1 nov2020 6(a)], [P2 jun2025 5].",
+    "Expand then differentiate, factorise the derivative {kinematics-calculus}: [P2 jun2022 11(b)].",
+    "Factorise to find limits, expand to integrate {area-under-curve} {integral-condition-find-unknown}: [P1 jun2023 5], [P1 nov2020 5(c)], [P2 jun2019 7], [P2 jun2025 7(b)].",
+    "Expand products to find coefficients {binomial-expansion}: [P2 jun2019 4(b)], [P2 jun2023 4(b)].",
+    "Expand (x + h)ⁿ in first principles {first-principles}: [P2 specimen 7], [P2 nov2021 4], [P2 jun2022 8(a)].",
+    "Factorise in proofs and identities {proof-deduction-algebraic} {trig-identity-proof}: [P2 specimen 6(b)], [P1 jun2018 5], [P1 jun2019 5(b)], [P1 nov2021 8(b)], [P1 jun2023 7(a)(ii)], [P1 nov2020 3(b)], [P1 jun2025 4(a)].",
+    "Cubics and disguised polynomials {cubic-factor-theorem} {polynomial-in-disguise}: [P1 jun2019 3(a)(ii)], [P2 nov2020 4(b)], [P1 jun2022 2(b)], [P1 jun2024 7(a)], [P1 jun2025 1(b)].",
+    "Factorising inside surd/index simplification and discriminant work {indices-surds} {discriminant-roots}: [P1 jun2024 9], [P2 jun2024 3(a)]; building a quadratic {complete-the-square}: [P2 jun2025 7(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Factorisation written as a line of working (M1) before roots or regions: (3 − x)(2 + x) [P1 jun2018 2(ii)]; (x − 2)(x + 3) > 0 [P1 nov2020 6(a)]; x(x − 3)² [P1 jun2018 6(ii)]; (3t − 4)(t − 6) [P2 jun2022 11(b)]; x(x² − 4) [P1 jun2023 5].",
+     "Under DR, roots must come from visible factorisation, not a calculator [P1 nov2020 6(a)], [P2 jun2022 11(b)], [P1 jun2023 5], [P2 jun2025 5].",
+     "When expanding to find a coefficient, show the contributing products: 1 × (−400x) + 2ax × 32 [P2 jun2019 4(b)].",
+     "Expanded polynomial before differentiating/integrating a product: v = −t³ + 11t² − 24t (B1) [P2 jun2022 11(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "6 + x − x² = (3 − x)(2 + x); critical values −2, 3",
+      "mark": "M1",
+      "why": "factorise or find critical values",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "2(ii)"
+      }
+     },
+     {
+      "line": "(x − 2)(x + 3) > 0",
+      "mark": "A1",
+      "why": "after M1 attempt to factorise",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "x³ − 6x² + 9x = x(x − 3)²",
+      "mark": "M1",
+      "why": "factorise (or stationary points)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "2x² − x − 3 = (2x − 3)(x + 1): roots 3/2, −1",
+      "mark": "B1",
+      "why": "correct roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "v = t(t − 3)(8 − t) = −t³ + 11t² − 24t",
+      "mark": "B1",
+      "why": "expanded before differentiating",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "11(b)"
+      }
+     },
+     {
+      "line": "−3t² + 22t − 24 = 0 ⇒ (3t − 4)(t − 6) = 0",
+      "mark": "M1",
+      "why": "factorises the derivative (after M1 differentiate, M1 = 0)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "11(b)"
+      }
+     },
+     {
+      "line": "T = 6 (reject 4/3 since T > 3 from the graph)",
+      "mark": "A1",
+      "why": "with reason",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "11(b)"
+      }
+     },
+     {
+      "line": "x³ − 4x = x(x² − 4) = x(x − 2)(x + 2)",
+      "mark": "B1",
+      "why": "B1 factorise, B1 roots 0, ±2",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(1 + 2ax + a²x²)(32 − 400x + …): x terms −400x + 64ax",
+      "mark": "M1",
+      "why": "M1* both contributing x terms",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "64a − 400 = 48 ⇒ a = 7",
+      "mark": "M1",
+      "why": "M1dep* solve; A1 a = 7",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "3(x − 2)(2x + 1) ≤ 9 ⇒ 2x² − 3x − 5 ≤ 0 ⇒ (2x − 5)(x + 1) ≤ 0",
+      "mark": "B1",
+      "why": "factorise, roots 5/2 and −1 (after M1* M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(y³ + 8)(y³ − 1) = 0",
+      "mark": "B1",
+      "why": "factorise the quadratic in y³ (after M1 substitution)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Finding stationary points instead of factorising for the cubic sketch [P1 jun2018 6(ii)].",
+     "BC (calculator) for roots in a non-DR sketch [P1 specimen 7(a)].",
+     "Formula instead of factorising [P1 jun2025 1(b)].",
+     "Incorrect expansion still earns the integration M1 [P1 nov2020 5(c)]."
+    ],
+    "refused": [
+     "Calculator critical values with no factorisation under DR: SC B1 only [P1 nov2020 6(a)]; answers only 0/4 [P1 jun2025 1(b)].",
+     "2a − 400 = 48 (using a instead of 2a) earns only the second M1 [P2 jun2019 4(b)].",
+     "Factorising with wrong signs, e.g. (x − 3)(x + 2) for 6 + x − x² [P1 jun2018 2(ii)] (examiners' report)."
+    ],
+    "dr": "Factorisation is the key visible step in many DR parts: [P1 nov2020 6(a)], [P2 jun2022 11(b)] (quadratic must be solved by hand), [P1 jun2023 5] (roots from x(x² − 4)), [P2 jun2025 5], [P1 jun2025 1(b)] (answers only 0/4)."
+   },
+   "worked_example": {
+    "question": "(a) Expand and simplify (2x − 1)(x + 3)². (b) Factorise completely 6x² + x − 12 and 2x³ − 8x. [6 marks]",
+    "lines": [
+     {
+      "text": "(x + 3)² = x² + 6x + 9",
+      "mark": "M1",
+      "why": "Square the bracket first (not x² + 9)."
+     },
+     {
+      "text": "(2x − 1)(x² + 6x + 9) = 2x³ + 12x² + 18x − x² − 6x − 9",
+      "mark": "M1",
+      "why": "Every term times every term."
+     },
+     {
+      "text": "= 2x³ + 11x² + 12x − 9",
+      "mark": "A1",
+      "why": "Collect like terms (Python check)."
+     },
+     {
+      "text": "6x² + 9x − 8x − 12 = 3x(2x + 3) − 4(2x + 3) = (2x + 3)(3x − 4)",
+      "mark": "M1 A1",
+      "why": "Product 6 × (−12) = −72, sum 1: 9 and −8."
+     },
+     {
+      "text": "2x³ − 8x = 2x(x² − 4) = 2x(x − 2)(x + 2)",
+      "mark": "B1",
+      "why": "Common factor, then difference of two squares."
+     }
+    ],
+    "answer": "(a) 2x³ + 11x² + 12x − 9 (b) (2x + 3)(3x − 4); 2x(x − 2)(x + 2)"
+   },
+   "traps": [
+    "(x + 3)² = x² + 9 (missing the 2ab term).",
+    "Sign errors factorising 6 + x − x² [P1 jun2018 2(ii)].",
+    "Showing the repeated root crossing instead of touching, or ignoring the factor x [P1 jun2018 6(ii)] (examiners' report).",
+    "Considering only one contributing term to a coefficient [P2 jun2019 4(b)].",
+    "Not using the factor 2 and the condition x > 2 in a length problem [P2 jun2025 5].",
+    "Saying −8 has no cube root [P1 jun2025 1(b)] (examiners' report): (−2)³ = −8."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain why x² + 4 cannot be factorised into real linear factors, but x² − 4 can.",
+     "answer": "x² − 4 = (x − 2)(x + 2) has real roots ±2. x² + 4 ≥ 4 > 0 for all real x, so it has no real roots and hence no real linear factors."
+    },
+    {
+     "question": "Find the coefficient of x² in (1 + 2x)³(1 − x)⁴ without expanding fully.",
+     "answer": "(1 + 6x + 12x² + …)(1 − 4x + 6x² − …): x² terms: 1 × 6x² + 6x × (−4x) + 12x² × 1 = 6 − 24 + 12 = −6."
+    },
+    {
+     "question": "Factorise x⁴ − 13x² + 36 fully and state its roots.",
+     "answer": "(x² − 4)(x² − 9) = (x − 2)(x + 2)(x − 3)(x + 3); roots ±2, ±3."
+    }
+   ],
+   "questions": 31
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -9313,6 +9563,608 @@
     }
    ],
    "questions": 16
+  },
+  {
+   "id": "T-proof-deduction",
+   "name": "Proof by deduction",
+   "premises": [
+    {
+     "statement": "A proof is a chain of statements, each following logically from definitions, assumptions or already-proved results, ending in the statement to be proved. Checking examples is not a proof of a general statement.",
+     "kind": "definition"
+    },
+    {
+     "statement": "An integer n is even iff n = 2k for some integer k, and odd iff n = 2k + 1 (or 2k − 1). Consecutive integers are n, n + 1, n + 2, …; consecutive odd numbers are 2k − 1, 2k + 1.",
+     "kind": "definition"
+    },
+    {
+     "statement": "n is divisible by m iff n = m × (an integer). Sums and products of integers are integers.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A real square is non-negative: x² ≥ 0 for every real x, with equality only when x = 0.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Logical direction: you may not start from the statement to be proved and 'arrive' at something true, unless every step is reversible (⇔) and this is made clear.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Claim: the difference of the squares of two consecutive odd numbers is a multiple of 8. Examples: 3² − 1² = 8, 5² − 3² = 16, 9² − 7² = 32. Suggestive, but there are infinitely many cases, so examples prove nothing. Deduction: let the numbers be 2k − 1 and 2k + 1 (k an integer). (2k + 1)² − (2k − 1)² = (4k² + 4k + 1) − (4k² − 4k + 1) = 8k. Since k is an integer, 8k is a multiple of 8. Every case is covered at once because k is arbitrary.",
+   "derivation": [
+    "Step 1 — translate words into algebra using definitions: 'odd' → 2k + 1; 'consecutive' → n, n + 1; 'divisible by 3' → 3 × integer. How you'd think: the general letter represents EVERY case at once.",
+    "Step 2 — manipulate: expand, collect, factorise, aiming for the target form (e.g. 3(…) + 2, (2k)², (a − b)²/4).",
+    "Step 3 — justify the form: say why the bracket is an integer (sums/products of integers), or why a square is ≥ 0.",
+    "Step 4 — conclude in words, linking back to the original claim.",
+    "Inequality proofs: form the difference and show it is ≥ 0, e.g. (a² + b²)/2 − ((a + b)/2)² = (a² − 2ab + b²)/4 = (a − b)²/4 ≥ 0 [P1 jun2023 7(a)(ii)]. Starting from the inequality you want and simplifying is only valid if each step is reversed or clearly reversible.",
+    "Vector proofs are also proofs by deduction: express in terms of base vectors and compare [P1 jun2018 7(b)]."
+   ],
+   "statement": "To prove a general statement by deduction: represent the general case with algebra from the definitions, manipulate it with valid steps to the required form, justify each property used (integer brackets, non-negative squares), and state the conclusion in terms of the original claim.",
+   "beyond_as": [
+    "⚠ Proof by induction and proof by contradiction (e.g. √2 irrational, infinitely many primes) are A-level Year 2 methods; AS uses deduction, exhaustion and counter-example only [spec 1.01a, 1.01c].",
+    "⚠ 'True for many examples' is never proof: n² − n + 41 is prime for n = 1 to 40 but not for n = 41 (41²)."
+   ],
+   "history": "Deductive proof is the hallmark of Greek mathematics: Euclid's Elements (c. 300 BC) derives hundreds of results from a few axioms. Euler's observation that n² + n + 41 is prime for n = 0 to 39 (1772) is a classic warning against generalising from examples.",
+   "uses": [
+    "Divisibility and remainders {proof-deduction-algebraic}: [P2 specimen 6(b)], [P1 jun2018 5].",
+    "Perfect squares of even numbers {proof-deduction-algebraic}: [P1 nov2021 8(b)].",
+    "Inequalities via a square ≥ 0 {proof-deduction-algebraic}: [P1 jun2023 7(a)(ii)].",
+    "Geometric results with vectors {vectors-geometry-proof}: [P1 jun2018 7(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Algebraic expressions for the general case (M1): n, n + 1, n + 2 [P2 specimen 6(b)]; 2k − 1, 2k + 1 [P1 nov2021 8(b)]; N = 3k + 1 or 3k + 2 [P1 jun2018 5].",
+     "The simplified form (A1): 3n² + 6n + 5 [P2 specimen 6(b)]; (2k)² [P1 nov2021 8(b)].",
+     "The structure written: 3(n² + 2n + 1) + 2 and 'remainder 2, so not divisible by 3' (E1) [P2 specimen 6(b)].",
+     "A reason for the key property: 'the base 2k is even' [P1 nov2021 8(b)]; '(a − b)² ≥ 0' must be stated [P1 jun2023 7(a)(ii)].",
+     "A final conclusion that answers the claim (E1) [P1 jun2018 5], [P1 jun2018 7(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "n² + (n + 1)² + (n + 2)²",
+      "mark": "M1",
+      "why": "valid general expressions, squared and summed",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "= 3n² + 6n + 5",
+      "mark": "A1",
+      "why": "simplified (ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "= 3(n² + 2n + 1) + 2, which leaves remainder 2 on division by 3, so never divisible by 3",
+      "mark": "E1",
+      "why": "structure and conclusion",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "m = 2k − 1, n = 2k + 1",
+      "mark": "M1",
+      "why": "consecutive odd numbers in algebra",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "mn + 1 = 4k² − 1 + 1 = 4k²",
+      "mark": "A1",
+      "why": "expansion",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "= (2k)²",
+      "mark": "M1",
+      "why": "perfect square",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "2k is even, so mn + 1 is the square of an even number",
+      "mark": "A1",
+      "why": "conclusion",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "(a² + b²)/2 − ((a + b)/2)²",
+      "mark": "M1",
+      "why": "form the difference (M1*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "= (2a² + 2b² − a² − 2ab − b²)/4",
+      "mark": "M1",
+      "why": "over a common denominator (dM1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "= (a − b)²/4 ≥ 0 since a square is non-negative",
+      "mark": "A1",
+      "why": "must see (a − b)²/4 and ≥ 0",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "N = 3k + 1: N² = 3(3k² + 2k) + 1; N = 3k + 2: N² = 3(3k² + 4k + 1) + 1",
+      "mark": "A1",
+      "why": "after M1 M1; A1 expansions, A1 forms",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "Both are 3p + 1 with p an integer",
+      "mark": "E1",
+      "why": "conclusion (dep on all previous)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "OB = a + c = 2OP ⇒ P is the midpoint of OB; diagonals bisect each other",
+      "mark": "E1",
+      "why": "conclusion after M1 A1 A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "ft their expressions for the A1 [P2 specimen 6(b)].",
+     "2n − 1 and 2n + 1; condone omitting 'k is a positive integer' [P1 nov2021 8(b)]; n and n + 2 with an argument that n + 1 is even.",
+     "Rearranging the inequality to a² + b² − 2ab ≥ 0 and justifying via (a − b)² ≥ 0 [P1 jun2023 7(a)(ii)].",
+     "N = 3k + 1 and 3k − 1 [P1 jun2018 5]."
+    ],
+    "refused": [
+     "Numerical examples instead of a general argument [P2 specimen 6(b)], [P1 nov2021 8(b)], [P1 jun2023 7(a)(ii)].",
+     "Using the same letter as in the question (N = 3p + 1): max M0 M1 A1 A1 E0 [P1 jun2018 5].",
+     "Assuming the given inequality and not reversing the logic [P1 jun2023 7(a)(ii)] (examiners' report).",
+     "PB = ½(a + c) without justification [P1 jun2018 7(b)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "Prove that the difference between the squares of two consecutive odd numbers is always a multiple of 8. [4 marks]",
+    "lines": [
+     {
+      "text": "Let the numbers be 2k − 1 and 2k + 1, where k is an integer",
+      "mark": "M1",
+      "why": "General consecutive odd numbers from the definition."
+     },
+     {
+      "text": "(2k + 1)² − (2k − 1)² = (4k² + 4k + 1) − (4k² − 4k + 1)",
+      "mark": "M1",
+      "why": "Expand both squares."
+     },
+     {
+      "text": "= 8k",
+      "mark": "A1",
+      "why": "Collect terms (Python: 8k)."
+     },
+     {
+      "text": "k is an integer, so 8k is a multiple of 8. Hence the difference is always a multiple of 8.",
+      "mark": "E1",
+      "why": "Justification and conclusion."
+     }
+    ],
+    "answer": "(2k + 1)² − (2k − 1)² = 8k, a multiple of 8."
+   },
+   "traps": [
+    "Checking examples only [P2 specimen 6(b)], [P1 nov2021 8(b)].",
+    "Stating 3n² + 6n + 5 without showing the remainder 2 [P2 specimen 6(b)].",
+    "Using n and n + 2 for odd numbers without saying why n + 1 is even [P1 nov2021 8(b)].",
+    "Not stating why (a − b)² ≥ 0; starting from the result [P1 jun2023 7(a)(ii)].",
+    "Reusing a letter from the question [P1 jun2018 5]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A student 'proves' that 1 = 2 by: let a = b; then a² = ab, a² − b² = ab − b², (a + b)(a − b) = b(a − b), a + b = b, 2b = b, 2 = 1. Find the invalid step.",
+     "answer": "Dividing by (a − b), which is 0 because a = b. Division by zero is not a valid step."
+    },
+    {
+     "question": "Prove that for any real x, x² − 6x + 10 > 0.",
+     "answer": "x² − 6x + 10 = (x − 3)² + 1. (x − 3)² ≥ 0, so the expression ≥ 1 > 0."
+    },
+    {
+     "question": "Explain why 'n(n + 1) is even' can be proved by deduction without splitting into cases, by using one fact about consecutive integers.",
+     "answer": "Of two consecutive integers one is even, so the product has a factor 2. (Proving 'one is even' itself is the odd/even exhaustion; the deduction then follows.)"
+    }
+   ],
+   "questions": 5
+  },
+  {
+   "id": "T-proof-exhaustion",
+   "name": "Proof by exhaustion",
+   "premises": [
+    {
+     "statement": "Proof by exhaustion: split all possibilities into a finite number of cases that together cover everything, and prove the statement in each case.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Division algorithm: every integer n can be written uniquely as n = mk + r with k an integer and r ∈ {0, 1, …, m − 1}. So every integer is 2k or 2k + 1; every integer is 3k, 3k + 1 or 3k + 2 (equivalently 3k, 3k ± 1).",
+     "kind": "established result"
+    },
+    {
+     "statement": "An integer is divisible by m iff its remainder on division by m is 0. If an expression equals m(integer) + r with 0 < r < m, it is not divisible by m.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Sums and products of integers are integers.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Claim: n² + 1 is never a multiple of 4. Try n = 0, 1, 2, 3, 4, 5: n² + 1 = 1, 2, 5, 10, 17, 26 — remainders on division by 4: 1, 2, 1, 2, 1, 2. The pattern alternates with parity. Exhaustion turns the pattern into a proof: every n is even or odd. Even, n = 2k: n² + 1 = 4k² + 1, remainder 1. Odd, n = 2k + 1: n² + 1 = 4k² + 4k + 2 = 4(k² + k) + 2, remainder 2. No case gives remainder 0 [P1 jun2019 5(b)].",
+   "derivation": [
+    "Step 1 — choose the case split that makes the target visible. For 'multiple of 4' with squares, parity works because (2k)² = 4k² and (2k + 1)² = 4(k² + k) + 1. For divisibility by 3, split by remainder mod 3.",
+    "Step 2 — check the cases cover everything: by the division algorithm (premise 2), 2k and 2k + 1 cover all integers; 3k, 3k + 1, 3k + 2 cover all integers. If the claim is about 'N not divisible by 3', only 3k + 1 and 3k + 2 are needed [P1 jun2018 5].",
+    "Step 3 — in each case, rewrite into the form m(integer) + r and identify r. Justify that the bracket is an integer.",
+    "Step 4 — conclude across all cases: 'in every case …, so …'.",
+    "Why every case matters: missing one case leaves a gap where the claim might fail. Most lost marks come from treating only one form [P1 jun2018 5] (examiners' report).",
+    "Exhaustion can also mean checking every member of a finite set (e.g. all primes between 20 and 40)."
+   ],
+   "statement": "To prove a statement about all integers by exhaustion: split the integers into cases by remainder (e.g. 2k, 2k + 1 or 3k, 3k + 1, 3k + 2) which together cover every integer; in each case write the expression as m × (integer) + r; deduce the property in each case; then conclude it holds in all cases.",
+   "beyond_as": [
+    "⚠ Exhaustion only works with finitely many cases. 'Check all integers' is infinite — the algebra (k general) is what makes each case cover infinitely many integers.",
+    "⚠ Modular arithmetic (congruences, n ≡ 2 mod 4) is the university-level language for these arguments; it is not required at AS but the logic is identical.",
+    "⚠ Computer-assisted exhaustion proved the Four Colour Theorem (Appel and Haken, 1976) by checking about 1,900 cases — a famous example of a valid but very long exhaustion proof."
+   ],
+   "history": "The Four Colour Theorem proof (1976) was the first major theorem proved by computer exhaustion and was controversial because no human could check every case; it was re-verified with formal proof software (Gonthier, 2005).",
+   "uses": [
+    "Square of a number not divisible by 3 {proof-deduction-algebraic}: [P1 jun2018 5].",
+    "n² + 1 never a multiple of 4 by odd/even {proof-deduction-algebraic}: [P1 jun2019 5(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "All cases written: N = 3k + 1 AND N = 3k + 2 (or 3k − 1) (M1) [P1 jun2018 5]; even case and odd case [P1 jun2019 5(b)].",
+     "Each case expanded and put in the form m(…) + r: 3(3k² + 2k) + 1, 3(3k² + 4k + 1) + 1 [P1 jun2018 5]; 4(k² + k) + 2 [P1 jun2019 5(b)].",
+     "A reason for non-divisibility: 'leaves remainder 2 when divided by 4', not just 'is not a multiple of 4' [P1 jun2019 5(b)].",
+     "A concluding statement about all cases (E1) [P1 jun2018 5]."
+    ],
+    "mark_lines": [
+     {
+      "line": "N = 3k + 1 or N = 3k + 2 (k an integer)",
+      "mark": "M1",
+      "why": "the cases not divisible by 3",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(3k + 1)² = 9k² + 6k + 1",
+      "mark": "M1",
+      "why": "attempt to square one form",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(3k + 1)² = 3(3k² + 2k) + 1; (3k + 2)² = 3(3k² + 4k + 1) + 1",
+      "mark": "A1",
+      "why": "A1 both expansions, A1 both in the form 3(…) + 1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "In both cases N² = 3p + 1 with p an integer",
+      "mark": "E1",
+      "why": "conclusion (dep on all previous)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "n even, n = 2k: n² + 1 = 4k² + 1, not a multiple of 4",
+      "mark": "B1",
+      "why": "even case",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "n odd, n = 2k + 1: n² + 1 = 4k² + 4k + 2",
+      "mark": "M1",
+      "why": "expand the odd case",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "= 4(k² + k) + 2",
+      "mark": "A1",
+      "why": "A1* form",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "which leaves remainder 2 on division by 4, so is not a multiple of 4",
+      "mark": "A1",
+      "why": "A1dep* explanation",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "N = 3k + 1 and N = 3k − 1 [P1 jun2018 5].",
+     "4k² + 4k + 2 with a clear explanation instead of 4(k² + k) + 2 [P1 jun2019 5(b)]."
+    ],
+    "refused": [
+     "Using N = 3p + 1 (reusing the question's letter p): max M0 M1 A1 A1 E0 [P1 jun2018 5].",
+     "'This is not a multiple of 4' with no reason [P1 jun2019 5(b)].",
+     "Numerical examples [P1 jun2019 5(b)], [P1 jun2018 5]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "Prove by exhaustion that n³ − n is divisible by 3 for every integer n. [5 marks]",
+    "lines": [
+     {
+      "text": "Every integer is of the form 3k, 3k + 1 or 3k + 2, where k is an integer",
+      "mark": "M1",
+      "why": "Cases that cover all integers."
+     },
+     {
+      "text": "n = 3k: n³ − n = 27k³ − 3k = 3(9k³ − k)",
+      "mark": "A1",
+      "why": "Factor 3 visible."
+     },
+     {
+      "text": "n = 3k + 1: n³ − n = 27k³ + 27k² + 9k + 1 − 3k − 1 = 3(9k³ + 9k² + 2k)",
+      "mark": "A1",
+      "why": "Expand and collect (Python check)."
+     },
+     {
+      "text": "n = 3k + 2: n³ − n = 27k³ + 54k² + 36k + 8 − 3k − 2 = 3(9k³ + 18k² + 11k + 2)",
+      "mark": "A1",
+      "why": "Expand and collect (Python check)."
+     },
+     {
+      "text": "Each bracket is an integer, so in every case n³ − n is 3 × an integer: divisible by 3",
+      "mark": "E1",
+      "why": "Conclusion over all cases."
+     }
+    ],
+    "answer": "n³ − n = 3 × (integer) in each of the three cases, so it is always divisible by 3."
+   },
+   "traps": [
+    "Only one form of N considered [P1 jun2018 5] (examiners' report: 'most considered only one form').",
+    "Not stating k is an integer; starting from N² = 3p + 1 [P1 jun2018 5].",
+    "Asserting 4r² + 4r + 2 is not divisible by 4 without reason [P1 jun2019 5(b)].",
+    "Cases that do not cover all integers (e.g. 4k and 4k + 1 only)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Why is the case split 'n = 3k or n = 3k + 1' insufficient for a statement about all integers?",
+     "answer": "It misses integers like 2, 5, 8 (remainder 2). The cases must cover every remainder 0, 1, 2."
+    },
+    {
+     "question": "Prove that the square of any integer leaves remainder 0 or 1 on division by 4, and use it to show 4k + 3 is never a perfect square.",
+     "answer": "Even: (2k)² = 4k². Odd: (2k + 1)² = 4(k² + k) + 1. So squares leave remainder 0 or 1; 4k + 3 leaves remainder 3, so it is not a square."
+    },
+    {
+     "question": "Explain the difference between proof by exhaustion and checking examples.",
+     "answer": "Exhaustion covers EVERY possibility through a finite list of general cases (each with a letter standing for infinitely many integers). Examples check particular numbers and leave infinitely many unchecked."
+    }
+   ],
+   "questions": 2
+  },
+  {
+   "id": "T-counter-example",
+   "name": "Disproof by counter-example",
+   "premises": [
+    {
+     "statement": "A universal statement has the form 'for all x (in some set), if P(x) then Q(x)'.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A counter-example to it is one particular x for which P(x) is true and Q(x) is false. One counter-example proves the statement false (spec 1.01c).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Rational numbers are those expressible as p/q with p, q integers, q ≠ 0; irrational numbers are real numbers that are not rational (e.g. √2, π). Recurring decimals are rational.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A prime is an integer greater than 1 whose only positive divisors are 1 and itself; to show a number is NOT prime, exhibit a factorisation.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "Claim: if m is odd and m > 1 then m² + 4 is prime. m = 3: 13 prime; m = 5: 29 prime; m = 7: 53 prime. Three successes prove nothing. m = 9: 81 + 4 = 85 = 5 × 17, not prime. So the claim is false [P1 jun2019 5(a)]. Note what makes it a counter-example: 9 satisfies the condition (odd, > 1) AND fails the conclusion (85 is not prime, shown by a factor).",
+   "derivation": [
+    "Logic: 'for all x, P(x) ⇒ Q(x)' is false exactly when there is at least one x with P(x) true and Q(x) false. So one such x is a complete disproof — no algebra needed.",
+    "Choosing the example: look where the claim is fragile — small or boundary values (p = 3 for 2ᵖ ≥ p²: 8 < 9 [P1 nov2021 8(a)]), special structure (85 ends in 5), or cancellation (π + 4 and 4 − π sum to 8 [P2 jun2022 3]).",
+    "Check the hypothesis: the example must satisfy the 'if' part. 1/3 and 2/3 are rational, so they cannot disprove a claim about irrational numbers [P2 jun2022 3] (examiners' report).",
+    "Check the failure explicitly: show the calculation that breaks the conclusion (a factor, an inequality with numbers, a rational sum).",
+    "Conclude: say that the statement is therefore false."
+   ],
+   "statement": "To disprove 'for all x, if P(x) then Q(x)': give one specific x, show that P(x) holds, show by explicit calculation that Q(x) fails, and state that the claim is false.",
+   "beyond_as": [
+    "⚠ A counter-example disproves only a universal claim. An existential claim ('there is an x with …') cannot be disproved by an example; it needs a general argument.",
+    "⚠ Failing to find a counter-example is not a proof. Fermat conjectured that 2^(2ⁿ) + 1 is always prime; Euler (1732) found 2³² + 1 = 641 × 6700417."
+   ],
+   "history": "Euler's counter-example to Fermat's conjecture about Fermat numbers (1732) and Lander and Parkin's counter-example to Euler's sum-of-powers conjecture (1966: 27⁵ + 84⁵ + 110⁵ + 133⁵ = 144⁵) show that even great mathematicians' conjectures can fall to a single example.",
+   "uses": [
+    "Prime/not prime claims {disproof-counterexample}: [P2 specimen 6(a)], [P1 jun2019 5(a)].",
+    "Inequality claims for integers {disproof-counterexample}: [P1 nov2021 8(a)].",
+    "Claims about irrational numbers {disproof-counterexample}: [P2 jun2022 3]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "A specific valid example with its calculation (M1/B1): 31: 3² + 1² = 10 [P2 specimen 6(a)]; 9² + 4 = 85 = 5 × 17 [P1 jun2019 5(a)]; 2³ = 8 < 9 = 3² [P1 nov2021 8(a)].",
+     "The explicit reason the conclusion fails: a factorisation for 'not prime' [P1 jun2019 5(a)]; 'the sum is rational' [P2 jun2022 3].",
+     "A concluding statement: '10 is even, so the suggestion is false' (E1) [P2 specimen 6(a)].",
+     "Both numbers genuinely satisfying the hypothesis (irrational) [P2 jun2022 3]."
+    ],
+    "mark_lines": [
+     {
+      "line": "31 is prime and 3² + 1² = 10",
+      "mark": "M1",
+      "why": "valid counter-example worked",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "10 is even, so the suggestion is false",
+      "mark": "E1",
+      "why": "conclusion",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "m = 9: 9² + 4 = 85 = 5 × 17, not prime",
+      "mark": "B1",
+      "why": "counter-example with a factor shown",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "p = 3: 2³ = 8 < 9 = 3²",
+      "mark": "B1",
+      "why": "counter-example",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "8(a)"
+      }
+     },
+     {
+      "line": "x = π + 4 and y = 4 − π are irrational",
+      "mark": "M1",
+      "why": "both irrational",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "3"
+      }
+     },
+     {
+      "line": "x + y = 8, which is rational, so the statement is false",
+      "mark": "A1",
+      "why": "sum shown rational with conclusion",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "3"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "37 giving 3² + 7² = 58 [P2 specimen 6(a)].",
+     "A poorly expressed but correct counter-example [P1 nov2021 8(a)]."
+    ],
+    "refused": [
+     "'85 is not prime' without a factor [P1 jun2019 5(a)].",
+     "Rational numbers such as 1/3 + 2/3 or √4 + √9 for a claim about irrationals [P2 jun2022 3] (examiners' report).",
+     "No comment that the sum is rational [P2 jun2022 3]; no concluding statement [P2 specimen 6(a)].",
+     "An attempted algebraic argument instead of a counter-example [P1 jun2019 5(a)] (examiners' report)."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "Show by counter-example that the statement 'if n is a prime number then 2n + 1 is also prime' is false. [2 marks]",
+    "lines": [
+     {
+      "text": "n = 7, which is prime: 2 × 7 + 1 = 15",
+      "mark": "M1",
+      "why": "Hypothesis satisfied, calculation shown."
+     },
+     {
+      "text": "15 = 3 × 5, so 15 is not prime. Hence the statement is false.",
+      "mark": "E1",
+      "why": "Factor shown and conclusion stated."
+     }
+    ],
+    "answer": "n = 7 gives 15 = 3 × 5, so the statement is false."
+   },
+   "traps": [
+    "Omitting the conclusion [P2 specimen 6(a)].",
+    "Asserting 'not prime' without a factor [P1 jun2019 5(a)].",
+    "Choosing numbers that are not irrational (recurring decimals, √4) [P2 jun2022 3].",
+    "Giving an example that does not satisfy the hypothesis (e.g. m = 2 when m must be odd)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Is 'for all real x, x² ≥ x' true? Prove or disprove.",
+     "answer": "False: x = 0.5 gives 0.25 < 0.5. (It holds for x ≤ 0 and x ≥ 1.)"
+    },
+    {
+     "question": "Explain why 'the product of two irrational numbers is irrational' is disproved by √2 × √2, and give a different counter-example.",
+     "answer": "√2 is irrational and √2 × √2 = 2 is rational. Another: 1 + √2 and 1 − √2 are both irrational, and (1 + √2)(1 − √2) = 1 − 2 = −1 is rational."
+    },
+    {
+     "question": "Someone checks n² − n + 41 for n = 1 to 40 and finds a prime every time. Find a counter-example to 'it is always prime'.",
+     "answer": "n = 41: 41² − 41 + 41 = 41², which is 41 × 41, not prime."
+    }
+   ],
+   "questions": 4
   }
  ]
 }
