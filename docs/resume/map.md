@@ -1,38 +1,24 @@
 # Resume note: The Map (data/map.json)
 
-Status: PAUSED, partial. data/map.json has `"partial": true`.
+Status: COMPLETE. `partial` is false. Rebuild with `python3 tools/builds/map/build.py` and check with `python3 tools/builds/map/verify.py` (it must print ALL CHECKS PASSED).
 
-## Done
-- I read the design and the rules: docs/the-map.md (including the view toggle), learner-profile.md, writing-standard.md, old-spec-rule.md and combinations.md.
-- I checked the shape of every source file:
-  - knowledge.json and knowledge-working-{A,B,C}.json: 113 items. Each item has premises, derivation, statement, beyond_as, history, working{what_examiners_expect, mark_lines(with evidence), accepted_alternatives, refused, dr}, worked_example, traps and reasoning_checks.
-  - knowledge-index.json: the parts for each item. Each part has paper, slug, q, marks, template, context and detail.
-  - templates.json: 66 templates, each with spec codes.
-  - techniques.json: 16 lessons. Each lesson's practice lists its parts.
-  - spec/outcomes.json: 104 codes.
-  - memorise.json cards: these map knowledge ids to spec codes.
-- Builder framework: tools/builds/map/lib.py defines F(), N(), W() and I(). N() takes tf=(prompt, h1, h2, h3, answer), der=[(step, because)], tpl/kw evidence filters, hist ('K' copies the item's history) and ib.
-- Foundations: all 20 are written in tools/builds/map/c00_foundations.py and saved in data/map.json. The foundation ids are uppercase so they cannot clash with knowledge ids such as F-sd:
-  F-ARITHMETIC, F-ORDER, F-COMPLETENESS, F-EQUALITY, F-LOGIC, F-FUNCTION, F-POWER, F-EUCLID, F-UNITCIRCLE, F-DERIVATIVE, F-INTEGRAL, F-E, F-PROBABILITY, F-DATA, F-SIGNIFICANCE, F-VECTOR, F-NEWTON, F-MODEL, F-SI, F-EXAM.
+## What is in data/map.json
+- `foundations` (20): labelled definition / convention / result taken as given (F-ARITHMETIC … F-EXAM).
+- `nodes` (212): ids `N-<AREA>-<slug>`. Each node has try_first (prompt, 3 graded hints, answer); a derivation whose every step has `because` = a foundation or an earlier node (with `because_title`, `because_kind`); statement; truth (statement, ⚠ beyond_as, notes); exam layer (what_to_write, mark_lines, accepted_alternatives, refused, detailed_reasoning, templates, techniques; or a note naming where the node is used when it is not examined on its own); evidence (every past-paper part, H230 only, from knowledge-index.json); marks; history (only where it explains); depends_on; used_by; skills; layer (combinations.md layer).
+- `ideas` (32): organising ideas, each listing the node ids that follow from it.
+- `why_like_that` (22): proofs for rules that look arbitrary (a⁰ = 1, (−)(−) = +, no ÷0, ln needs x > 0, +360°, + c, P ≤ 1, F = ma partly a definition, 0! = 1, n ≠ −1 in ∫xⁿ, …). Each step names its justifying node/foundation.
+- `order` (212): Kahn topological order; ties broken by combinations.md layer, then marks downstream (node marks + all nodes that depend on it).
+- `plain_list`: the 113 knowledge items grouped by kind (booklet, recall, techniques, exam conventions, statistics conventions, modelling, LDS, calculator), each with statement, spec codes, working, worked example, traps, every question, map_nodes and `copy_prompt` (same wording as the app's copyPrompt()).
+- `view_toggle`: Map ⇄ Plain list, remembered per device (localStorage key "mapview", as app/index.html already does).
+- `skills`: linked to data/skills.json frozen ids (tools/builds/skills/ids-frozen.txt) by shared knowledge id, and, when both sides name templates, a shared template. All 301 skills are linked to at least one node; 2 exam-convention nodes have none.
 
-## Not done (next steps)
-1. Write the node content files c01..c12 in dependency order, about 200–240 nodes. Each `because` must point to a foundation or a node defined earlier in the file order.
-   - Planned areas and order: Proof, Algebra (arithmetic, indices, surds, quadratics, simultaneous equations, inequalities, polynomials, graphs, proportion), Coordinate geometry and circles, Binomial expansion, Trigonometry, Exponentials and logs, Differentiation, Integration, Vectors, Sampling and Data, Probability, Distributions, Hypothesis tests, Large Data Set, Mechanics (units, kinematics, suvat, forces, modelling), and Exam conventions (the V-* and C-* items).
-   - Planned node id form: N-<AREA>-<slug>.
-2. Write the `ideas` (about 30), each listing the node ids that follow from it.
-3. Write `why_like_that` (at least 20 entries).
-4. Write build.py, which will:
-   - fill evidence from the parts filtered by tpl/kw;
-   - set exam.mark_lines to the item's mark_lines whose evidence matches the node's parts;
-   - set exam.what_to_write to the item's what_examiners_expect strings that cite those parts;
-   - set exam.templates to the templates of those parts;
-   - set exam.techniques to the lessons whose practice overlaps those parts;
-   - set depends_on to the union of the `because` ids;
-   - build `order` by Kahn's algorithm, using the combinations.md layer first and then downstream marks;
-   - build `plain_list` (113 items grouped by kind, with copy_prompt);
-   - add `skills` from data/skills.json when that file exists.
-5. Write verify.py, which will:
-   - check every try_first answer with sympy;
-   - check that ids are unique and every reference resolves;
-   - check that the why-tree ends at foundations with no cycles;
-   - check that `order` is a valid topological order.
+## Source files (tools/builds/map/)
+- lib.py — F(), N() (now with `chk`: Python/sympy asserts for every number in the node), W() (with optional `chk`), I().
+- c00_foundations.py; c01–c16 node files in dependency order (number/proof, indices/surds, algebra/quadratics, polynomials/graphs/transformations, coordinates/circles, binomial, trig, exp/log, differentiation, integration, vectors, sampling/data, probability/distributions/tests, mechanics, LDS/exam conventions, more); c90_why.py; c91_ideas.py.
+- build.py — regenerates EVERYTHING derived (evidence, exam layer, plain_list) from the CURRENT data/knowledge-working-{A,B,C}.json and data/knowledge-index.json on every run. Re-run it whenever those files change (e.g. after audit fixes). Parts not matched by any node's tpl/kw filter are attached to the item's primary node, so every one of the 531 parts appears on a node.
+- verify.py — runs every chk; unique ids; every because resolves to a foundation or earlier node; why-tree from every node terminates at foundations with no cycles; ideas/why refs resolve; all 113 knowledge ids and all 104 spec codes on a node; order is topological; plain_list complete; skill ids frozen; all parts covered; not partial.
+
+## Notes
+- Audit-A fixes (analysis/audit-A-fixes.json) are picked up automatically by re-running build.py; the last build was after the fixer finished. Hand-written node content does not copy flagged claims; the remainder theorem is marked ⚠ as not on the H230 spec.
+- 6 nodes have no numbers (`chk = "pass  # no numbers in this node"`).
+- App follow-up (docs/resume/app.md): re-run tools/merge.py; write a node renderer (try_first → hints → derivation with clickable `because` → truth/⚠ → exam → evidence) and switch the study plan to `order`.

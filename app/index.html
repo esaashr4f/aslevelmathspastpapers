@@ -168,6 +168,10 @@ main{min-width:0;padding-block:30px 90px;padding-left:max(64px,env(safe-area-ins
 .sheet.tight{padding:14px 18px;box-shadow:var(--sheet-shadow)}
 /* lists inside a sheet become a ledger on the paper itself: no box */
 .sheet.tight:has(>.list),.qnav.sheet.tight{background:transparent;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0}
+/* content sections are loose-leaf: written on the squared paper under a ruled top, not boxed */
+section.sheet{background:transparent;border:0;border-top:1.5px solid var(--ink);border-radius:0;box-shadow:none;padding:14px 0 4px}
+section.sheet>h2:first-child,section.sheet>h3:first-child,section.sheet>.stack>h3:first-child{font:650 1.18rem/1.25 var(--f-display);font-stretch:108%}
+section.sheet.tight{padding:12px 0 4px}
 /* collapsible records: a ruled row until opened, then a sheet */
 details.sheet{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 4px}
 details.sheet:first-of-type{border-top:1px solid var(--line)}
@@ -184,7 +188,8 @@ details.sheet>summary{min-height:28px}
 .bl{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:0 14px;align-items:baseline}
 .bl .txt{white-space:pre-wrap;overflow-wrap:anywhere}
 .bl .why{grid-column:1/2;font:400 .86rem/1.45 var(--f-body);color:var(--muted);padding:0 0 8px}
-.bl>.mk{justify-self:start}
+.bl>.mk{justify-self:start;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;line-height:1.25}
+.bl>.mk::before{align-self:flex-start;margin-top:2px}
 .mk{display:inline-flex;align-items:center;gap:3px;font:italic 600 1rem/1 var(--f-write);color:var(--pen);white-space:nowrap;letter-spacing:.01em}
 .mk::before{content:"";width:13px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--tickic) center/contain no-repeat;mask:var(--tickic) center/contain no-repeat}
 :root{--tickic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15'%3E%3Cpath d='M1.5 8.2C3 9.4 4.4 11 5.6 13.2 8 8 10.6 4.6 14.6 1.6' stroke='black' stroke-width='2.1' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -518,7 +523,9 @@ main[data-g="exam"]{--gc:var(--exam)} main[data-g="prac"]{--gc:var(--prac)} main
 
 /* ---------- flashcards ---------- */
 .deck{display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:660px}
-.flip{min-height:270px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.flip{min-height:270px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--card-rule) 27px,var(--card-rule) 28px);background-position:0 74px;background-size:100% calc(100% - 74px);background-repeat:no-repeat}
+.flip .body{background:none}
 .flip .hint{position:absolute;right:16px;bottom:10px;font:500 .74rem var(--f-body);color:var(--faint)}
 
 /* ---------- mock ---------- */
@@ -1556,7 +1563,7 @@ function genericListPage(key, pid, label, emptyWhat, file, numbered) {
     const sel = item != null ? list.findIndex((o, i) => idOf(o, i) === item) : -1;
     if (sel >= 0) {
       const o = list[sel];
-      main.innerHTML = `<div class="page"><header class="phead"><a class="small" href="#${pid}">← ${esc(P0.title)}</a><h1>${numbered ? `<span class="muted">${esc(o.number ?? o.n ?? sel + 1)}.</span> ` : ''}${fmt(titleOf(o) || label + ' ' + (sel + 1))}</h1></header><div class="sheet">${auto(Object.fromEntries(Object.entries(o).filter(([k2]) => o[k2] !== titleOf(o))))}</div>
+      main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#${pid}">${esc(P0.title)}</a><h1>${numbered ? `<span class="muted">${esc(o.number ?? o.n ?? sel + 1)}.</span> ` : ''}${fmt(titleOf(o) || label + ' ' + (sel + 1))}</h1></header><div class="sheet">${auto(Object.fromEntries(Object.entries(o).filter(([k2]) => o[k2] !== titleOf(o))))}</div>
       <div class="row">${sel > 0 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel - 1], sel - 1))}">← Previous</a>` : ''}${sel < list.length - 1 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel + 1], sel + 1))}">Next →</a>` : ''}</div></div>`;
       return;
     }
@@ -1858,7 +1865,7 @@ page('exam-templates', 'exam', 'Templates', 'The 66 recurring set-ups with their
     return;
   }
   const nOld = old ? old.items.filter(o => o.template === t.id).length : 0;
-  main.innerHTML = `<div class="page"><header class="phead"><a class="small" href="#exam-templates">← Templates</a><span class="gl" style="--c:var(--exam)">${esc(SEC_LABEL[t.section] || t.section)} · ${t.spec.join(', ')}</span><h1>${esc(t.name)}</h1></header>
+  main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-templates">Templates</a><span class="gl" style="--c:var(--exam)">${esc(SEC_LABEL[t.section] || t.section)} · ${t.spec.join(', ')}</span><h1>${esc(t.name)}</h1></header>
     <div class="stats"><div class="stat"><b>${t.stats.marks}</b><span>marks</span></div><div class="stat"><b>${t.stats.parts}</b><span>parts</span></div><div class="stat"><b>${t.stats.n_sessions}</b><span>sessions</span></div><div class="stat"><b>${dots(t.stats.avg_difficulty)}</b><span>average difficulty ${t.stats.avg_difficulty}</span></div><div class="stat"><b>${Math.round(t.stats.poor_rate)}%</b><span>poorly answered</span></div></div>
     <section class="sheet stack"><h3>How to recognise it</h3><p>${fmt(t.recognise)}</p></section>
     ${simBlock(simsFor('templates', t.id))}
@@ -2046,7 +2053,7 @@ page('prac-mock', 'prac', 'Mock exam', '90 minutes per paper, self-marked, grade
   if (liveM && (!item || (m && m[1] === liveM.id))) return liveM.phase === 'mark' ? mockMark(main, liveM) : mockRun(main, liveM);
   if (m && IX.paper[m[1]]) {
     const pp = IX.paper[m[1]]; const gb = D.core.boundaries.sessions[pp.slug];
-    main.innerHTML = `<div class="page"><header class="phead"><a class="small" href="#prac-mock">← Mock exam</a><h1>Mock: ${esc(pp.label)}</h1><p class="lede">${pp.total} marks in 90 minutes, about 1.2 minutes per mark. Work on paper. When time is up, mark yourself against the real mark-scheme cut-outs, one marking point at a time.</p></header>
+    main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#prac-mock">Mock exam</a><h1>Mock: ${esc(pp.label)}</h1><p class="lede">${pp.total} marks in 90 minutes, about 1.2 minutes per mark. Work on paper. When time is up, mark yourself against the real mark-scheme cut-outs, one marking point at a time.</p></header>
       ${liveM ? `<div class="warnbox small">You have another mock in progress (${esc(IX.paper[liveM.id].label)}). Starting this one discards it.</div>` : ''}
       <div class="sheet stack"><dl class="kv"><dt>Questions</dt><dd>${pp.questions.length} (${pp.n_parts} parts)</dd><dt>Hard marks</dt><dd>${pp.hard} of ${pp.total}</dd><dt>Grade boundaries</dt><dd>${gb ? D.core.boundaries.grades.map((g, i) => `${g} ${gb['p' + pp.paper][i]}`).join(' · ') : 'none published for the specimen; the June 2024 boundaries are used as a guide'}</dd>
       <dt>Done before</dt><dd>${hist.filter(h => h.id === pp.id).map(h => `${h.score}/${h.max} (${h.grade}) on ${esc(h.date)}`).join('; ') || 'not yet'}</dd></dl>
@@ -2394,7 +2401,7 @@ PG['prac-set'].render = async (item, main) => {
   const meta = d.meta || {};
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-act="prf" data-k="${k}" data-v="${v}" aria-pressed="${f[k] === v}">${t}</button>`).join('')}</div>`;
   main.innerHTML = `<div class="page"><header class="phead"><h1>Practice set</h1><p class="lede">${Q.length} original questions in the OCR style, each with a full mark scheme and a worked solution. Graded questions build one step at a time; exam questions match the real papers. ${fmt(meta.description ? '' : '')}</p><p class="small muted">${fmt(meta.description || '')}</p></header>
-    ${one ? `<a class="small" href="#prac-set">← All practice questions</a>` : `<div class="stack" style="gap:8px"><div class="row">${seg('paper', [['all', 'Both papers'], ['P1', 'Paper 1'], ['P2', 'Paper 2']])}${seg('level', [['all', 'All levels'], ['graded', 'Graded'], ['exam', 'Exam style']])}</div><div class="row">${seg('target', [['all', 'All aims'], ...Object.entries(PR_TARGET).filter(([k]) => Q.some(q => q.target === k))])}</div><p class="small muted">${list.length} questions · ${Object.keys(got).length} self-marked</p></div>`}
+    ${one ? `<a class="back" href="#prac-set">All practice questions</a>` : `<div class="stack" style="gap:8px"><div class="row">${seg('paper', [['all', 'Both papers'], ['P1', 'Paper 1'], ['P2', 'Paper 2']])}${seg('level', [['all', 'All levels'], ['graded', 'Graded'], ['exam', 'Exam style']])}</div><div class="row">${seg('target', [['all', 'All aims'], ...Object.entries(PR_TARGET).filter(([k]) => Q.some(q => q.target === k))])}</div><p class="small muted">${list.length} questions · ${Object.keys(got).length} self-marked</p></div>`}
     ${list.map(q => `<article class="sheet stack" id="it-${esc(q.id)}"><div class="row" style="justify-content:space-between"><span class="row"><b class="mono">${esc(q.id)}</b><span class="chip">${esc(q.paper)}</span><span class="chip">${q.level === 'graded' ? 'graded' : 'exam style'}</span>${dots(q.difficulty)}${q.template && IX.tpl[q.template] ? `<a class="small" href="#exam-templates-${esc(q.template)}">${esc(IX.tpl[q.template].name)}</a>` : ''}</span><span class="small mono">${q.marks} marks</span></div>
       ${q.stem ? `<p>${fmt(q.stem)}</p>` : ''}${(q.parts || []).map(p => `<div class="row" style="align-items:baseline;flex-wrap:nowrap;gap:10px"><b class="mono">${esc(p.label)}</b><span style="flex:1;min-width:0">${fmt(p.text)}</span><span class="small mono muted">[${p.marks}]</span></div>`).join('')}
       <details><summary class="revealbar"><span>Show the mark scheme and worked solution</span><span aria-hidden="true">›</span></summary><div class="stack" style="margin-top:10px">

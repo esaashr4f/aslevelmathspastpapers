@@ -230,16 +230,22 @@ if os.path.exists(frozen):
         sk = load('data', 'skills.json')
         frozen_ids = {l.strip().split()[0] for l in open(frozen, encoding='utf-8') if l.strip() and not l.startswith('#')}
         byk = defaultdict(list)
+        sk_tpl = {}
         for s in sk.get('skills', []):
             if s['id'] not in frozen_ids:
                 continue
+            sk_tpl[s['id']] = set(s.get('templates') or [])
             for k in s.get('knowledge', []) or []:
                 kid = k if isinstance(k, str) else k.get('id')
                 byk[kid].append(s['id'])
         for n in out_nodes:
+            ntpl = {t['id'] for t in n['exam']['templates']}
             ss = []
             for k in n['knowledge']:
                 for s in byk.get(k, []):
+                    # share a knowledge id; when both sides name templates, they must also share one
+                    if ntpl and sk_tpl.get(s) and not (ntpl & sk_tpl[s]):
+                        continue
                     if s not in ss:
                         ss.append(s)
             n['skills'] = ss

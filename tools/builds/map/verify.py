@@ -154,6 +154,15 @@ if len(pl) != 113:
 for it in pl:
     if not it.get('copy_prompt') or not it.get('working'):
         errs.append(f"plain_list {it['id']}: missing copy_prompt or working")
+fz = os.path.join(ROOT, 'tools', 'builds', 'skills', 'ids-frozen.txt')
+if os.path.exists(fz):
+    fids = {l.split()[0] for l in open(fz, encoding='utf-8') if l.strip() and not l.startswith('#')}
+    for n in mp['nodes']:
+        for s_ in n['skills']:
+            if s_ not in fids:
+                errs.append(f"{n['id']}: unknown skill {s_}")
+if mp.get('partial'):
+    errs.append('map.json still marked partial')
 evid = {(p['paper'], p['slug'], str(p['q'])) for n in mp['nodes'] for p in n['evidence']}
 ki = json.load(open(os.path.join(ROOT, 'data', 'knowledge-index.json'), encoding='utf-8'))['items']
 allp = {(p['paper'], p['slug'], str(p['q'])) for it in ki for p in it['parts']}
