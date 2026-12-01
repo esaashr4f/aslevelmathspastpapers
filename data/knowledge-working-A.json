@@ -3910,6 +3910,751 @@
    "questions": 12
   },
   {
+   "id": "R-sine-rule",
+   "name": "Sine rule",
+   "premises": [
+    {
+     "statement": "Triangle notation: vertices A, B, C; the side opposite A is a = BC, opposite B is b = CA, opposite C is c = AB; A, B, C also denote the angles.",
+     "kind": "convention"
+    },
+    {
+     "statement": "In a right-angled triangle, sin(angle) = opposite/hypotenuse.",
+     "kind": "definition"
+    },
+    {
+     "statement": "sin(180° − θ) = sin θ for all θ (unit-circle symmetry).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Angles in a triangle add to 180°, and in a triangle the larger side is opposite the larger angle.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Triangle with B = 45°, AB = c = 20, AC = b = 16. sin C / c = sin B / b gives sin C = 20 sin 45° / 16 = 0.88388 [P2 jun2018 1(i)]. sin⁻¹ gives C = 62.1°. But sin 117.9° = sin 62.1° too, and 45° + 117.9° = 162.9° < 180°, leaving A = 17.1° > 0. So BOTH triangles exist: the side AC = 16 can swing to meet the line BC at two points. Check: with C = 62.1°, A = 72.9°, a = 16 sin 72.9°/sin 45° ≈ 21.6; with C = 117.9°, A = 17.1°, a ≈ 6.7. Two different triangles fit the data.",
+   "derivation": [
+    "Drop the perpendicular from C to the line AB (length h). In the right triangle on the A side: h = b sin A (premise 2). On the B side: h = a sin B. (If B is obtuse, the foot is outside AB and the angle in the right triangle is 180° − B, but sin(180° − B) = sin B, premise 3, so h = a sin B still.)",
+    "Equate: b sin A = a sin B ⇒ a/sin A = b/sin B. Dropping the perpendicular from A instead gives b/sin B = c/sin C.",
+    "So a/sin A = b/sin B = c/sin C (or flipped: sin A/a = sin B/b = sin C/c — use this form when finding an angle).",
+    "When to use it: you know a side and its opposite angle (a 'matched pair') plus one more side or angle.",
+    "Ambiguous case: finding an angle from sin θ = k (0 < k < 1) gives θ = sin⁻¹k or 180° − sin⁻¹k. The obtuse one is valid only if it leaves a positive third angle. Shortcut: an angle opposite a shorter side than a known angle's side cannot be the larger of the two, and the angle opposite the shortest side is always acute.",
+    "Area link: ½ab sin C = ½bc sin A = ½ca sin B (each is ½ × base × height), the same idea as the derivation."
+   ],
+   "statement": "In any triangle ABC with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C. When solving sin θ = k for an angle θ of a triangle with 0 < k < 1, both θ = sin⁻¹k and θ = 180° − sin⁻¹k must be checked against the angle sum.",
+   "beyond_as": [
+    "⚠ The common ratio a/sin A equals 2R, the diameter of the circumscribed circle — a fact not needed at AS but explaining why the ratio is the same for all three pairs.",
+    "⚠ On a sphere (navigation, astronomy) the sine rule becomes sin a/sin A = sin b/sin B = sin c/sin C with sides measured as angles.",
+    "⚠ The inverse sine on a calculator returns only angles in [−90°, 90°], which is exactly why the obtuse possibility must be added by hand."
+   ],
+   "history": "A version of the sine rule for spherical triangles appears in the work of Islamic astronomers (Abu al-Wafa and others, 10th century); Nasir al-Din al-Tusi (13th century) stated the plane sine rule clearly in his treatise on the quadrilateral.",
+   "uses": [
+    "Find both possible angles in the ambiguous case {triangle-trig-rules}: [P2 jun2018 1(i)].",
+    "Find an angle after finding a side by the cosine rule {triangle-trig-rules}: [P1 nov2021 1(c)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write the sine rule with numbers in place, in any correct arrangement (M1*): sin C/20 = sin 45°/16 [P2 jun2018 1(i)].",
+     "Give sin C as a value (A1) and then the inverse sine (M1dep*) [P2 jun2018 1(i)].",
+     "When 'both possible values' are asked, give the acute and the obtuse angle (final A1, cao) [P2 jun2018 1(i)].",
+     "Angles to the requested accuracy (1 d.p.) [P2 jun2018 1(i)] (examiners' report)."
+    ],
+    "mark_lines": [
+     {
+      "line": "sin C / 20 = sin 45° / 16",
+      "mark": "M1",
+      "why": "sine rule correct in any form (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "sin C = 5√2/8 = 0.8839…",
+      "mark": "A1",
+      "why": "correct value",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "C = sin⁻¹(0.8839) = 62.1°",
+      "mark": "M1",
+      "why": "inverse sine on their value (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "C = 62.1° or 180° − 62.1° = 117.9°",
+      "mark": "A1",
+      "why": "both angles, cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "sin C / 3 = sin 30° / 2.053",
+      "mark": "M1",
+      "why": "correct sine rule with their AC",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(c)"
+      }
+     },
+     {
+      "line": "C = sin⁻¹(0.7306) = 47.0°",
+      "mark": "M1",
+      "why": "inverse sine (may be implied); A1ft 46.9° to 47.1°",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "The cosine rule for the angle instead of the sine rule [P1 nov2021 1(c)].",
+     "47 (2 s.f.) and premature rounding condoned; ft their AC [P1 nov2021 1(c)]."
+    ],
+    "refused": [
+     "Sides and sines swapped (sin x/16 = sin 45°/20): SC B1 only [P2 jun2018 1(i)].",
+     "Only the acute angle when both are asked: final A1 lost [P2 jun2018 1(i)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "In triangle ABC, BC = 7 cm, AC = 9 cm and angle BAC = 40°. Find the two possible sizes of angle ABC, to 1 decimal place, and show that both give a valid triangle. [5 marks]",
+    "lines": [
+     {
+      "text": "sin B / 9 = sin 40° / 7",
+      "mark": "M1",
+      "why": "Matched pair: a = BC = 7 opposite A = 40°; b = AC = 9 opposite B."
+     },
+     {
+      "text": "sin B = 9 sin 40° / 7 = 0.8264…",
+      "mark": "A1",
+      "why": "Python: 0.82644."
+     },
+     {
+      "text": "B = 55.7°",
+      "mark": "M1",
+      "why": "Inverse sine."
+     },
+     {
+      "text": "or B = 180° − 55.7° = 124.3°",
+      "mark": "A1",
+      "why": "sin(180° − θ) = sin θ."
+     },
+     {
+      "text": "C = 180° − 40° − 55.7° = 84.3° > 0 and C = 180° − 40° − 124.3° = 15.7° > 0, so both are valid",
+      "mark": "B1",
+      "why": "Each leaves a positive third angle."
+     }
+    ],
+    "answer": "Angle ABC = 55.7° or 124.3°"
+   },
+   "traps": [
+    "Giving only the acute angle [P2 jun2018 1(i)].",
+    "Giving the third angle of the triangle instead of the requested one [P2 jun2018 1(i)] (examiners' report).",
+    "Taking the obtuse angle without checking it fits [P1 nov2021 1(c)].",
+    "Pairing a side with the wrong angle — always pair a side with the angle OPPOSITE it."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "In triangle ABC, A = 30°, a = 10 and b = 8. Is there an ambiguous case for angle B? Explain.",
+     "answer": "sin B = 8 sin 30°/10 = 0.4, B = 23.6° or 156.4°. But 30° + 156.4° > 180°, so only B = 23.6°. (Also b < a means B < A, so B must be acute.)"
+    },
+    {
+     "question": "Use the sine rule to show that in an isosceles triangle with two equal sides, the base angles are equal.",
+     "answer": "If a = b then sin A = sin B, so A = B or A = 180° − B. The second gives A + B = 180°, impossible with a third positive angle. So A = B."
+    },
+    {
+     "question": "Why does the sine rule fail to find the angle opposite a side when you know all three sides but no angles?",
+     "answer": "Every ratio a/sin A contains an unknown angle, so you have no matched pair. Use the cosine rule first."
+    }
+   ],
+   "questions": 2
+  },
+  {
+   "id": "R-cosine-rule",
+   "name": "Cosine rule",
+   "premises": [
+    {
+     "statement": "Triangle notation: side a opposite angle A, b opposite B, c opposite C.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Pythagoras' theorem for right-angled triangles.",
+     "kind": "established result"
+    },
+    {
+     "statement": "In a right-angled triangle cos(angle) = adjacent/hypotenuse and sin(angle) = opposite/hypotenuse; sin²θ + cos²θ = 1.",
+     "kind": "established result"
+    },
+    {
+     "statement": "cos θ is positive for acute θ, zero at 90°, negative for obtuse θ (0° < θ < 180°), and cos⁻¹ returns a unique angle in [0°, 180°].",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Sides 5, 7, 8. The angle opposite 7: cos θ = (5² + 8² − 7²)/(2 × 5 × 8) = (25 + 64 − 49)/80 = 40/80 = 1/2, so θ = 60° exactly. If the angle were 90°, the formula would reduce to Pythagoras: 7² vs 5² + 8² = 89; the actual 49 is 40 less, and the correction −2bc cos θ = −80 × 1/2 = −40 accounts for exactly that.",
+   "derivation": [
+    "Place A at the origin with side AB along the x-axis: B = (c, 0). Point C is at distance b from A at angle A: C = (b cos A, b sin A) (definition of cos and sin on a circle of radius b).",
+    "a is the distance BC: a² = (b cos A − c)² + (b sin A)² (premise 2, distance formula).",
+    "Expand: a² = b²cos²A − 2bc cos A + c² + b²sin²A = b²(cos²A + sin²A) + c² − 2bc cos A.",
+    "Use sin²A + cos²A = 1: a² = b² + c² − 2bc cos A. This works for obtuse A too, since the coordinates (b cos A, b sin A) are valid for any angle.",
+    "Rearranged for an angle: cos A = (b² + c² − a²)/(2bc). Because cos⁻¹ is unique on 0°–180° (premise 4), the cosine rule never has an ambiguous case — a reason to prefer it for angles when possible.",
+    "Check: A = 90° gives cos A = 0 and Pythagoras a² = b² + c². So the cosine rule is Pythagoras plus a correction for non-right angles.",
+    "When to use: two sides and the included angle (find the third side), or all three sides (find any angle)."
+   ],
+   "statement": "In any triangle ABC: a² = b² + c² − 2bc cos A, equivalently cos A = (b² + c² − a²)/(2bc). (Similarly for b² and c² by relabelling.)",
+   "beyond_as": [
+    "⚠ In vector form, |b − c|² = |b|² + |c|² − 2b·c, where b·c = |b||c|cos A is the scalar product (A-level Year 2/Further Maths). The cosine rule is a special case.",
+    "⚠ Rounding the angle before using it in the cosine rule can noticeably change the answer when the angle is near 0° or 180°; keep full calculator values."
+   ],
+   "history": "Euclid's Elements (II.12 and II.13) states the cosine rule geometrically, as Pythagoras plus or minus a rectangle, for obtuse and acute triangles. The trigonometric form with cosine came with Viète (1579) and later French writers; in France it is still called 'théorème d'Al-Kashi' after Jamshid al-Kashi (15th century), who gave it in usable form.",
+   "uses": [
+    "Chord of a sector, and segment area {triangle-trig-rules}: [P2 nov2020 1(a)].",
+    "Side from two sides and the included angle {triangle-trig-rules}: [P1 nov2021 1(b)], [P2 jun2024 2(b)].",
+    "Show an exact cosine value {triangle-trig-rules}: [P2 jun2025 3(a)].",
+    "Angle in a coordinate triangle {coord-geometry-lines}: [P1 specimen 3]; angle between position vectors {vectors-coordinates}: [P2 jun2022 7(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write the cosine rule with numbers substituted (M1) before the answer: AC² = 3² + 4² − 2 × 3 × 4 cos 30° [P1 nov2021 1(b)].",
+     "In a show-that, at least one simplification step before the given answer: (16 + 81 − 49)/72 = 48/72 = 2/3 — '49 = 49' without an intermediate step is A0 [P2 jun2025 3(a)].",
+     "Use the angle actually between the two sides; for a parallelogram the obtuse angle 134.4° gives the long diagonal [P2 jun2024 2(b)].",
+     "Calculator in degree mode; answers to the requested accuracy [P2 nov2020 1(a)] (examiners' report).",
+     "For coordinates: squared side lengths first (M1, A1), then the cosine rule (M1) [P1 specimen 3]."
+    ],
+    "mark_lines": [
+     {
+      "line": "AB² = 9.5² + 9.5² − 2(9.5)(9.5)cos 25°",
+      "mark": "M1",
+      "why": "cosine rule (or 2r sin(θ/2), or sine rule)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "AB = 4.11 cm",
+      "mark": "A1",
+      "why": "3 s.f.",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "AC² = 3² + 4² − 2 × 3 × 4 × cos 30°",
+      "mark": "M1",
+      "why": "correct cosine rule expression",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "AC = 2.05",
+      "mark": "A1",
+      "why": "3 s.f.",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "BD² = 14² + 5² − 2(14)(5) cos 134.4°",
+      "mark": "M1",
+      "why": "sides 5, 14 with their angle DAB",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "BD = 17.9 cm",
+      "mark": "A1",
+      "why": "1 d.p.",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "cos CAB = (4² + 9² − 7²)/(2 × 4 × 9)",
+      "mark": "M1",
+      "why": "correct cosine rule for the angle",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "= (16 + 81 − 49)/72 = 48/72 = 2/3",
+      "mark": "A1",
+      "why": "AG with at least one simplification step",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "PQ² = 25, QR² = 162, RP² = 169",
+      "mark": "A1",
+      "why": "after M1 for at least one squared length",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "3"
+      }
+     },
+     {
+      "line": "cos PRQ = (162 + 169 − 25)/(2√162√169); angle = 22.4°",
+      "mark": "M1",
+      "why": "cosine rule for the angle (M1), A1 22.4° (3 s.f.)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "3"
+      }
+     },
+     {
+      "line": "cos AOB = (20 + 25 − 53)/(2√20 × 5) = −2√5/25",
+      "mark": "M1",
+      "why": "cosine rule with their lengths; A1 simplifies to AG",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Sine rule or 2(9.5) sin 12.5° for the chord; M1 for the AB² expression [P2 nov2020 1(a)].",
+     "cos θ notation; cos CAB need not be the subject [P2 jun2025 3(a)].",
+     "M1 even if their DAB is acute; awrt 17.9 [P2 jun2024 2(b)].",
+     "Calculator result without an intermediate line condoned in the vector show-that [P2 jun2022 7(a)]."
+    ],
+    "refused": [
+     "'49 = 49' with no intermediate step: A0 [P2 jun2025 3(a)].",
+     "Wrong answer with no working scores 0 [P2 nov2020 1(a)].",
+     "sin DAB used in the cosine rule; omitting the 2; using 45.6° (BD = 11.1, contradicts the diagram) [P2 jun2024 2(b)] (examiners' report)."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "A triangle has sides 5 cm, 7 cm and 8 cm. Show that the angle opposite the 7 cm side is 60°, and hence find the area of the triangle in exact form. [4 marks]",
+    "lines": [
+     {
+      "text": "cos θ = (5² + 8² − 7²)/(2 × 5 × 8)",
+      "mark": "M1",
+      "why": "Cosine rule arranged for the angle opposite 7."
+     },
+     {
+      "text": "= (25 + 64 − 49)/80 = 40/80 = 1/2, so θ = 60°",
+      "mark": "A1",
+      "why": "Intermediate simplification shown before the given answer (Python: 60.000°)."
+     },
+     {
+      "text": "Area = ½ × 5 × 8 × sin 60°",
+      "mark": "M1",
+      "why": "θ is the included angle between the 5 and 8 sides."
+     },
+     {
+      "text": "= 20 × √3/2 = 10√3 cm²",
+      "mark": "A1",
+      "why": "Exact value of sin 60°."
+     }
+    ],
+    "answer": "θ = 60°; area = 10√3 cm²"
+   },
+   "traps": [
+    "Radian mode on the calculator [P2 nov2020 1(a)].",
+    "Confusing s.f. with d.p. [P2 nov2020 1(a)] (examiners' report).",
+    "Assuming a right angle and using Pythagoras [P2 jun2025 3(a)] (examiners' report).",
+    "Using the acute angle 45.6° instead of the obtuse 134.4° [P2 jun2024 2(b)].",
+    "Computing (b² + c² − a²)/2bc with the wrong side as a: a must be OPPOSITE the angle you want."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Using the cosine rule, decide whether the triangle with sides 6, 7, 10 is acute, right or obtuse, without finding any angle.",
+     "answer": "Largest side 10: compare 10² = 100 with 6² + 7² = 85. Since 100 > 85, cos of the largest angle = (85 − 100)/(2 × 42) < 0: obtuse."
+    },
+    {
+     "question": "Explain why the cosine rule never gives two possible angles, while the sine rule can.",
+     "answer": "cos is one-to-one on 0°–180° (it decreases from 1 to −1), so each value gives one angle. sin is symmetric about 90°, so most values give two angles."
+    },
+    {
+     "question": "Two sides of a triangle are 4 and 6. What range of values can the third side take, and how does the cosine rule show it?",
+     "answer": "c² = 16 + 36 − 48 cos C with 0° < C < 180°, so −1 < cos C < 1 gives 4 < c² < 100, i.e. 2 < c < 10 — the triangle inequality."
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "R-trig-identities",
+   "name": "Trig identities",
+   "premises": [
+    {
+     "statement": "For any angle θ, the point at angle θ on the unit circle x² + y² = 1 is (cos θ, sin θ).",
+     "kind": "definition"
+    },
+    {
+     "statement": "tan θ is defined as sin θ / cos θ for cos θ ≠ 0 (for acute angles this agrees with opposite/adjacent, since opposite/adjacent = (opp/hyp)/(adj/hyp)).",
+     "kind": "definition"
+    },
+    {
+     "statement": "An identity (≡) is true for every value of the variable for which both sides are defined; an equation (=) is true only for particular values, which you solve for.",
+     "kind": "convention"
+    },
+    {
+     "statement": "sin²θ means (sin θ)², not sin(θ²).",
+     "kind": "convention"
+    },
+    {
+     "statement": "To prove an identity, start from one side and transform it by valid steps into the other (or transform both sides to the same expression), never assume what is to be proved.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "θ = 30°: sin 30° = 0.5, cos 30° = 0.8660; sin² + cos² = 0.25 + 0.75 = 1; sin/cos = 0.5774 = tan 30° ✓. θ = 200°: sin = −0.3420, cos = −0.9397; squares 0.1170 + 0.8830 = 1.0000; ratio 0.3640 = tan 200° ✓. Equation vs identity: 2cos²x = 2 − sin x is only true for some x (0°, 30°, 150°, 180° in [0°, 180°] [P2 specimen 2]), but sin²x + cos²x = 1 is true for every x.",
+   "derivation": [
+    "sin²θ + cos²θ ≡ 1: the point (cos θ, sin θ) lies on the circle x² + y² = 1 (premise 1), so substitute x = cos θ, y = sin θ. Valid for every θ, including obtuse and negative angles, because the unit-circle definition covers them all. For acute θ it is just Pythagoras in the right triangle with hypotenuse 1.",
+    "tan θ ≡ sin θ / cos θ: this is the definition (premise 2); it is an identity wherever cos θ ≠ 0.",
+    "Useful rearrangements: sin²θ ≡ 1 − cos²θ, cos²θ ≡ 1 − sin²θ; dividing by cos²θ: tan²θ + 1 ≡ 1/cos²θ.",
+    "Why they matter in equations: an equation mixing sin and cos (e.g. 5 sin x − 1 = 2cos²x) cannot be solved until it is in ONE function. Replace cos²x by 1 − sin²x to get a quadratic in sin x [P1 jun2022 4(b)]. How you'd think of it: look at which function appears to an odd power; convert the squared one into it.",
+    "When tan appears: replace tan x by sin x / cos x and multiply through by cos x (allowed when cos x ≠ 0) [P2 jun2018 7(i)].",
+    "Exact values from a known ratio: if cos A = 2/3 and A is an angle of a triangle (0° < A < 180°), then sin A = +√(1 − 4/9) = √5/3; sin is positive for angles in a triangle, but cos can be either sign [P2 jun2025 3(b)], [P1 jun2024 3].",
+    "Proof technique: combine fractions over a common denominator, use sin² + cos² = 1 to make the numerator in one function, then FACTORISE and cancel common factors (never cancel individual terms) [P1 nov2020 3(b)], [P1 jun2025 4(a)]."
+   ],
+   "statement": "For all θ: sin²θ + cos²θ ≡ 1. For all θ with cos θ ≠ 0: tan θ ≡ sin θ / cos θ. Consequences: sin²θ ≡ 1 − cos²θ, cos²θ ≡ 1 − sin²θ, tan²θ + 1 ≡ 1/cos²θ.",
+   "beyond_as": [
+    "⚠ An identity holds only where both sides are defined: (sin²θ − 1 + cos θ)/(1 − cos θ) ≡ cos θ is false at θ = 0° (left side 0/0). The scheme did not require mentioning cos θ ≠ 1 [P1 nov2020 3(b)], but it is the true statement.",
+    "⚠ Dividing an equation by sin θ or cos θ is only valid where they are non-zero, and LOSES solutions where they are zero [P2 specimen 2], [P1 nov2020 3(a)]. Factorise instead.",
+    "⚠ Reciprocal functions sec, cosec, cot and compound-angle/double-angle identities (sin 2θ = 2 sin θ cos θ) are A-level Year 2, not AS."
+   ],
+   "history": "sin² + cos² = 1 is Pythagoras rewritten; it was used implicitly by Ptolemy's chord tables. The notation sin²θ for (sin θ)² is a convention popularised by 18th–19th century writers; it clashes with sin⁻¹ meaning the inverse function, which is why the spec writes both carefully.",
+   "uses": [
+    "Turn an equation into a quadratic in one trig function, then solve {trig-identity-quadratic}: [P2 specimen 2], [P1 jun2022 4(b)], [P2 jun2018 7(i)], [P2 jun2019 6(a)], [P2 nov2021 5(a)].",
+    "Prove an identity {trig-identity-proof}: [P1 nov2020 3(b)], [P1 jun2023 1(a)], [P1 jun2025 4(a)].",
+    "Turn sin/cos equations into tan equations {trig-equation-basic}: [P1 nov2020 3(a)], [P1 jun2023 1(b)].",
+    "Exact sin from cos (or vice versa) in triangles {triangle-trig-rules}: [P2 jun2022 7(b)], [P2 jun2025 3(b)], [P1 jun2024 3]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Each identity used is a visible step: 'tan x = sin x / cos x' (M1) and 'sin²x = 1 − cos²x' (M1) as separate lines [P2 jun2018 7(i)], [P2 nov2021 5(a)].",
+     "Show the step that clears the denominator (multiply by cos x) before the given quadratic [P2 jun2018 7(i)], [P2 nov2021 5(a)].",
+     "tan θ cos θ = sin θ must be shown, not silently replaced (DR) [P2 jun2019 6(a)] (examiners' report).",
+     "In proofs, the factorised numerator and the line before the answer must both be seen [P1 nov2020 3(b)], [P1 jun2023 1(a)], [P1 jun2025 4(a)].",
+     "When solving, write both roots of the quadratic and reject the impossible one with a reason ('sin x = −3 has no solution') [P1 jun2022 4(b)].",
+     "Exact sin from cos via sin² = 1 − cos², giving the single positive value for an angle in a triangle [P2 jun2025 3(b)]; both ± when the angle may be acute or obtuse and the question asks for cos [P1 jun2024 3]."
+    ],
+    "mark_lines": [
+     {
+      "line": "2(1 − sin²x) = 2 − sin x",
+      "mark": "M1",
+      "why": "replace cos²x and simplify",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "2"
+      }
+     },
+     {
+      "line": "2sin²x − sin x = 0",
+      "mark": "A1",
+      "why": "simplified (DR: one simplification step seen)",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "2"
+      }
+     },
+     {
+      "line": "sin x(2 sin x − 1) = 0",
+      "mark": "M1",
+      "why": "solve the two-term quadratic and invert",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "2"
+      }
+     },
+     {
+      "line": "sin x = 1/2: x = 30°, 150°; sin x = 0: x = 0°, 180°",
+      "mark": "A1",
+      "why": "A1 for each pair",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "2"
+      }
+     },
+     {
+      "line": "2 sin x (sin x / cos x) = cos x + 5",
+      "mark": "M1",
+      "why": "use tan x = sin x / cos x",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(i)"
+      }
+     },
+     {
+      "line": "2 sin²x = cos²x + 5 cos x ⇒ 2(1 − cos²x) = cos²x + 5 cos x",
+      "mark": "M1",
+      "why": "use sin²x = 1 − cos²x",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(i)"
+      }
+     },
+     {
+      "line": "3cos²x + 5 cos x − 2 = 0",
+      "mark": "A1",
+      "why": "AG with correct working throughout",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(i)"
+      }
+     },
+     {
+      "line": "6(1 − sin²θ) = (sin θ / cos θ) cos θ + 4 = sin θ + 4",
+      "mark": "M1",
+      "why": "both identities used",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "(1 − cos²θ − 1 + cos θ)/(1 − cos θ) = cos θ(1 − cos θ)/(1 − cos θ)",
+      "mark": "M1",
+      "why": "M1 sin² = 1 − cos², A1 factorised numerator",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "≡ cos θ",
+      "mark": "A1",
+      "why": "cancel, previous line seen",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "cos x + sin x (sin x / cos x) = (cos²x + sin²x)/cos x",
+      "mark": "M1",
+      "why": "M1* tan replaced, dM1 common denominator / identity",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "= 1/cos x",
+      "mark": "A1",
+      "why": "AG, line before seen (www)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "[cos²θ − (1 − sin θ)]/[(1 − sin θ)cos θ] = [sin θ − sin²θ]/[(1 − sin θ)cos θ]",
+      "mark": "M1",
+      "why": "M1* common denominator, M1dep* numerator in sin only",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "= sin θ(1 − sin θ)/[(1 − sin θ)cos θ] = tan θ",
+      "mark": "A1",
+      "why": "factorise and cancel (AG, www)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "4 sin²θ = sin²θ/cos²θ",
+      "mark": "B1",
+      "why": "replace tan² by sin²/cos²",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "2 sin²x = cos²x ⇒ tan²x = 1/2",
+      "mark": "M1",
+      "why": "single function and attempt to solve; A1 35.3°, 145°",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "2(1 − sin²x) = 5 sin x − 1 ⇒ 2 sin²x + 5 sin x − 3 = 0",
+      "mark": "M1",
+      "why": "use cos² = 1 − sin²; then M1 solve",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "sin²AOB = 1 − (−2√5/25)² = 605/625 ⇒ sin AOB = 11√5/25",
+      "mark": "M1",
+      "why": "M1 sin² + cos² = 1, A1 exact value",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "sin CAB = √(1 − 4/9) = √5/3",
+      "mark": "M1",
+      "why": "M1 identity (or right triangle 2, √5, 3), A1 √5/3",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "½ × 3 × 5 × sin α = 5/2 ⇒ sin α = 1/3; cos α = ±√(1 − 1/9) = ±2√2/3",
+      "mark": "M1",
+      "why": "M1dep* identity; A1 each of 2√2/3 and −2√2/3",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "3"
+      }
+     },
+     {
+      "line": "2 (1 − cos²x)/cos x = 3(1 + cos x) ⇒ 5cos²x + 3cos x − 2 = 0",
+      "mark": "M1",
+      "why": "M1 tan² = sin²/cos², M1 sin² = 1 − cos², A1 AG",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "5(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Any valid method to solve the quadratic in sin x [P2 specimen 2]; factorising or the formula [P1 jun2022 4(b)].",
+     "= instead of ≡; manipulating the whole identity to a true statement; no mention of cos θ ≠ 1 [P1 nov2020 3(b)].",
+     "Route via (1 − cos²x)/cos x [P1 jun2023 1(a)]; multiplying by cos θ or (1 + sin θ) [P1 jun2025 4(a)].",
+     "sin²x = 1/3 or cos²x = 2/3 instead of tan²x = 1/2 [P1 jun2023 1(b)].",
+     "Quartic route in sin to sin² = 3/4 [P1 nov2020 3(a)] (accepted, but the report says it was long and error-prone).",
+     "Right-angled triangle with hypotenuse 3 and side 2 for sin CAB [P2 jun2025 3(b)]; 'no need to justify the positive root' for sin AOB [P2 jun2022 7(b)]."
+    ],
+    "refused": [
+     "Crossing out sin x = −3 without a reason [P1 jun2022 4(b)].",
+     "Notation sin θ² or 'cos' with no argument [P1 nov2020 3(a)], [P2 jun2019 6(a)].",
+     "Cancelling individual terms between numerator and denominator [P1 nov2020 3(b)] (examiners' report).",
+     "±√5/3 as the final answer: M1 A0 [P2 jun2025 3(b)]; decimals where exact values are asked [P2 jun2022 7(b)], [P2 jun2025 3(b)].",
+     "Extra solutions in range lose the A1 [P1 jun2023 1(b)], [P1 jun2022 4(b)].",
+     "Using 'sin + cos = 1' [P1 jun2023 1(a)], [P1 jun2025 4(a)] (examiners' reports)."
+    ],
+    "dr": "DR versions: [P2 specimen 2] (one step of simplification must be seen), [P2 jun2019 6(a)] (sufficient working for the AG; tanθ cosθ = sinθ shown), [P1 nov2020 3(a)], [P1 nov2020 3(b)] (factorised line and result must be seen), [P1 jun2022 4(b)] (quadratic solved by hand, sin x = −3 rejected)."
+   },
+   "worked_example": {
+    "question": "(a) Show that the equation 2 tan x sin x = 3 can be written as 2cos²x + 3cos x − 2 = 0. (b) Hence solve 2 tan x sin x = 3 for 0° ≤ x < 360°. [6 marks]",
+    "lines": [
+     {
+      "text": "2 (sin x / cos x) sin x = 3",
+      "mark": "M1",
+      "why": "tan x = sin x / cos x."
+     },
+     {
+      "text": "2 sin²x = 3 cos x",
+      "mark": "",
+      "why": "Multiply both sides by cos x (cos x ≠ 0, since tan x must be defined)."
+     },
+     {
+      "text": "2(1 − cos²x) = 3 cos x ⇒ 2cos²x + 3cos x − 2 = 0",
+      "mark": "M1 A1",
+      "why": "sin²x = 1 − cos²x, then rearrange to the given form."
+     },
+     {
+      "text": "(2 cos x − 1)(cos x + 2) = 0",
+      "mark": "M1",
+      "why": "Factorise the quadratic in cos x."
+     },
+     {
+      "text": "cos x = −2 has no solution since −1 ≤ cos x ≤ 1",
+      "mark": "B1",
+      "why": "Explicit rejection with reason."
+     },
+     {
+      "text": "cos x = 1/2 ⇒ x = 60°, 300°",
+      "mark": "A1",
+      "why": "300° = 360° − 60° (Python: 2 tan x sin x = 3.000 at both)."
+     }
+    ],
+    "answer": "x = 60°, 300°"
+   },
+   "traps": [
+    "Dividing by sin x or sin²x and losing 0° and 180° [P2 specimen 2], [P1 nov2020 3(a)].",
+    "Skipping the multiply-by-cos x step in a show-that [P2 jun2018 7(i)], [P2 nov2021 5(a)]; errors clearing the denominator such as cos 2x [P2 jun2018 7(i)].",
+    "Not square rooting, or only the positive root of tan²x = 1/2, missing 145° [P1 jun2023 1(b)].",
+    "Cancelling terms not factors [P1 nov2020 3(b)].",
+    "Circular or backward working in a proof [P1 jun2025 4(a)] (examiners' report).",
+    "Decimal sine values when 'exact' is asked [P2 jun2022 7(b)], [P2 jun2025 3(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Is sin θ + cos θ = 1 an identity? Test θ = 45° and θ = 90° and explain.",
+     "answer": "θ = 45°: √2/2 + √2/2 = √2 ≈ 1.414 ≠ 1. θ = 90°: 1 + 0 = 1. True for some θ, not all, so it is an equation, not an identity. The identity is about squares."
+    },
+    {
+     "question": "Given tan θ = −3/4 and 90° < θ < 180°, find sin θ and cos θ exactly.",
+     "answer": "In quadrant 2, sin > 0, cos < 0. A 3-4-5 triangle gives |sin| = 3/5, |cos| = 4/5. So sin θ = 3/5, cos θ = −4/5 (ratio −3/4 ✓, squares sum to 1 ✓)."
+    },
+    {
+     "question": "Prove 1 − 2sin²x ≡ 2cos²x − 1 and decide whether (1 − sin x)(1 + sin x) ≡ cos²x.",
+     "answer": "1 − 2sin²x = 1 − 2(1 − cos²x) = 2cos²x − 1 ✓. (1 − sin x)(1 + sin x) = 1 − sin²x = cos²x ✓ — both identities, using sin² + cos² = 1."
+    }
+   ],
+   "questions": 13
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -4843,6 +5588,273 @@
     }
    ],
    "questions": 7
+  },
+  {
+   "id": "T-triangle-solving",
+   "name": "Solving triangles",
+   "premises": [
+    {
+     "statement": "Sine rule: a/sin A = b/sin B = c/sin C.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Cosine rule: a² = b² + c² − 2bc cos A.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Area of a triangle = ½ab sin C, where C is the angle between sides a and b.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Angles in a triangle sum to 180°; the largest angle is opposite the longest side.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Sector area with angle θ° and radius r is (θ/360)πr²; arc length (θ/360)2πr.",
+     "kind": "established result"
+    },
+    {
+     "statement": "'Solving a triangle' means finding its unknown sides and angles (and area) from the given information.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "Triangle ABC with AB = 8, BC = 11 and angle B = 50°. Two sides and the included angle → cosine rule: AC² = 64 + 121 − 176 cos 50° = 71.87, AC = 8.478. Now all sides known. The smallest side is AB = 8, opposite C, so C is acute and the sine rule is safe: sin C = 8 sin 50°/8.478 = 0.7229, C = 46.3°. Then A = 180° − 50° − 46.3° = 83.7°. Area = ½ × 8 × 11 × sin 50° = 33.7. (All by Python; A also checked by the cosine rule: 83.7°.)",
+   "derivation": [
+    "Classify what you are given (S = side, A = angle). SAS (two sides and the included angle): cosine rule for the third side. SSS: cosine rule for an angle. ASA or AAS: third angle from 180°, then sine rule. SSA (two sides and a non-included angle): sine rule — the ambiguous case may give two triangles.",
+    "Why that choice: the sine rule needs a matched pair (side + opposite angle); SAS and SSS have none, so the cosine rule must come first.",
+    "After the first step, prefer the cosine rule for further ANGLES (no ambiguity), or use the sine rule for the angle opposite the SMALLEST side (guaranteed acute).",
+    "Area: ½ab sin C with the included angle; if the area is given, rearrange to find a side or sin C (and remember sin C = k gives two angles) [P2 jun2024 2(a)].",
+    "Segment area = sector area − triangle area = (θ/360)πr² − ½r² sin θ [P2 nov2020 1(b)].",
+    "Keep full calculator accuracy between steps; round only at the end to the requested accuracy."
+   ],
+   "statement": "Given SAS or SSS, start with the cosine rule; given ASA/AAS, use the angle sum then the sine rule; given SSA, use the sine rule and check both θ and 180° − θ. Area = ½ab sin C. Segment area = sector − triangle.",
+   "beyond_as": [
+    "⚠ With SSA there may be 0, 1 or 2 triangles: if b sin A > a there is none (sin B > 1). The exam's 'find both possible values' signals two.",
+    "⚠ 3D problems (angles between lines and planes) reduce to several 2D triangles — beyond the AS focus but built from the same rules."
+   ],
+   "history": null,
+   "uses": [
+    "Ambiguous case with SSA, and area to find a side {triangle-trig-rules}: [P2 jun2018 1(i)], [P2 jun2018 1(ii)].",
+    "SAS chord then segment area {triangle-trig-rules}: [P2 nov2020 1(a)], [P2 nov2020 1(b)].",
+    "SAS side then angle {triangle-trig-rules}: [P1 nov2021 1(b)], [P1 nov2021 1(c)].",
+    "Area gives an angle, then the cosine rule for a diagonal {triangle-trig-rules}: [P2 jun2024 2(a)], [P2 jun2024 2(b)].",
+    "Coordinates → sides → angle {coord-geometry-lines}: [P1 specimen 3]; tangent half-angle in circle geometry {circle-tangent-geometry}: [P1 jun2023 8]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Each rule written with numbers substituted before evaluating — the M1 is for the correct rule with the correct sides/angle [P1 nov2021 1(b)], [P1 nov2021 1(c)], [P2 jun2018 1(i)].",
+     "Area equation set up with the given area: 14 × 5 sin θ = 50 (parallelogram = 2 triangles) [P2 jun2024 2(a)]; ½ × 20 × BC × sin 45° = 75√2 [P2 jun2018 1(ii)].",
+     "Choose the obtuse angle when the diagram/question says obtuse: 180° − 45.6° = 134.4° [P2 jun2024 2(a)].",
+     "Segment: sector minus triangle in one expression (M2) [P2 nov2020 1(b)].",
+     "In DR geometry, the right-angled triangle and the half-angle must be shown [P1 jun2023 8]."
+    ],
+    "mark_lines": [
+     {
+      "line": "14 × 5 × sin θ = 50",
+      "mark": "M1",
+      "why": "correct area equation (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "θ = sin⁻¹(5/7) = 45.6°",
+      "mark": "M1",
+      "why": "M1dep* inverse sine",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "DAB = 180° − 45.6° = 134.4°",
+      "mark": "A1",
+      "why": "obtuse angle as required",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "(25/360)π(9.5)² − ½(9.5)² sin 25°",
+      "mark": "M2",
+      "why": "sector minus triangle",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "= 0.619 cm²",
+      "mark": "A1",
+      "why": "3 s.f.",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "½ × 20 × BC × sin 45° = 75√2 ⇒ BC = 15",
+      "mark": "M1",
+      "why": "M1 area equation, A1 15",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "sin C/20 = sin 45°/16 ⇒ C = 62.1° or 117.9°",
+      "mark": "M1",
+      "why": "M1* sine rule, A1 sin C, M1dep* inverse, A1 both",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "AC² = 9 + 16 − 24 cos 30° ⇒ AC = 2.05",
+      "mark": "M1",
+      "why": "cosine rule (M1), A1 2.05",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "sin ACB = 3 sin 30°/2.05 ⇒ 47.0°",
+      "mark": "M1",
+      "why": "M1 sine rule, M1 inverse sine, A1ft 46.9–47.1",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "1(c)"
+      }
+     },
+     {
+      "line": "AB² = 2(9.5)² − 2(9.5)² cos 25° ⇒ AB = 4.11",
+      "mark": "M1",
+      "why": "cosine rule, A1 4.11",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "BD² = 14² + 5² − 2(14)(5)cos 134.4° ⇒ 17.9",
+      "mark": "M1",
+      "why": "M1 cosine rule, A1 17.9",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "PQ² = 25, QR² = 162, RP² = 169; cosine rule ⇒ 22.4°",
+      "mark": "M1",
+      "why": "squared lengths then cosine rule",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "3"
+      }
+     },
+     {
+      "line": "sin α = 1/√10, angle = 2α = 36.9°",
+      "mark": "B1",
+      "why": "right triangle centre–tangent point–external point; M1 double",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "8"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Using cos for the angle between DA and the vertical [P2 jun2024 2(a)].",
+     "SC B1 for either term correct if M0 for the segment [P2 nov2020 1(b)]; correct answer without working scores full marks there (Find).",
+     "Cosine rule instead of sine rule for the angle; condone premature rounding [P1 nov2021 1(c)].",
+     "Algebraic tangent route via discriminant [P1 jun2023 8]."
+    ],
+    "refused": [
+     "Only one angle when both are asked [P2 jun2018 1(i)].",
+     "Acute 45.6° as the answer for an obtuse angle, or using it to get BD = 11.1 [P2 jun2024 2(a)], [P2 jun2024 2(b)].",
+     "Wrong answer with no working scores 0 [P2 nov2020 1(a)]."
+    ],
+    "dr": "Only [P1 jun2023 8] in this set is DR: the geometric right-angled triangle, sin α = 1/√10 and the doubling must be shown."
+   },
+   "worked_example": {
+    "question": "In triangle ABC, AB = 8 cm, BC = 11 cm and angle ABC = 50°. Find (a) AC, (b) angle BAC, (c) the area of the triangle. Give answers to 3 s.f. [7 marks]",
+    "lines": [
+     {
+      "text": "AC² = 8² + 11² − 2 × 8 × 11 × cos 50°",
+      "mark": "M1",
+      "why": "SAS: cosine rule for the third side."
+     },
+     {
+      "text": "AC² = 71.869…, AC = 8.48 cm",
+      "mark": "A1",
+      "why": "Python: 8.4776."
+     },
+     {
+      "text": "Smallest side AB = 8 is opposite C, so find C first: sin C = 8 sin 50° / 8.4776 = 0.7229",
+      "mark": "M1",
+      "why": "Sine rule for an angle guaranteed acute."
+     },
+     {
+      "text": "C = 46.29°",
+      "mark": "A1",
+      "why": "Inverse sine."
+     },
+     {
+      "text": "A = 180° − 50° − 46.29° = 83.7°",
+      "mark": "A1",
+      "why": "Angle sum (cosine-rule check gives 83.71°)."
+     },
+     {
+      "text": "Area = ½ × 8 × 11 × sin 50°",
+      "mark": "M1",
+      "why": "Included angle B between AB and BC."
+     },
+     {
+      "text": "= 33.7 cm²",
+      "mark": "A1",
+      "why": "Python: 33.706."
+     }
+    ],
+    "answer": "AC = 8.48 cm, angle BAC = 83.7°, area = 33.7 cm²"
+   },
+   "traps": [
+    "Using the sine rule directly for angle A (opposite the longest side, BC = 11): sin⁻¹ gives 83.7°, but you would have to check 96.3° too — finding the angle opposite the smallest side first avoids the issue.",
+    "Missing the obtuse answer [P2 jun2018 1(i)] or choosing the acute angle when obtuse is required [P2 jun2024 2(a)].",
+    "Rounding intermediate values heavily (e.g. AC = 2 instead of 2.053) [P1 nov2021 1(c)] — condoned there, but it can push answers out of range.",
+    "Not doubling the half-angle [P1 jun2023 8]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Given a = 5, b = 12 and A = 30°, how many triangles are possible? Explain using sin B.",
+     "answer": "sin B = 12 sin 30°/5 = 1.2 > 1: impossible. No triangle exists (side a is too short to reach the third side)."
+    },
+    {
+     "question": "Why must you use the cosine rule first when given three sides?",
+     "answer": "The sine rule needs a known angle paired with its opposite side; with SSS no angle is known."
+    },
+    {
+     "question": "A parallelogram has sides 6 and 10 and area 30. Find both possible angles between the sides, and the lengths of both diagonals.",
+     "answer": "60 sin θ = 30 ⇒ sin θ = 1/2, θ = 30° or 150° (the two angles of the same parallelogram). Diagonals: d² = 36 + 100 − 120 cos 30° = 32.08 ⇒ 5.66; d² = 136 − 120 cos 150° = 239.9 ⇒ 15.5."
+    }
+   ],
+   "questions": 10
   }
  ]
 }
