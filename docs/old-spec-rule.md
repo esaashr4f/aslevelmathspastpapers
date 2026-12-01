@@ -7,3 +7,5 @@ The pre-2017 papers (C1, C2, M1, S1, S2, Solomon, Delphis) follow a different sp
 3. Each old-spec item shows its source unit and session (e.g. "Old spec C1, June 2012") and links to its own old mark scheme, with a note that marking conventions may differ from H230 (e.g. old hypothesis-test wording; old accuracy rules).
 4. Old-spec items are never counted in progress, mock scores, "how often examined", templates' stats, or the study plan's priorities. They are offered only AFTER the current-spec questions for a template are done.
 5. Current-spec rules (how to set out working, near misses, statements, mark-by-mark methods) come only from H230 mark schemes and reports.
+
+6. (Esa, later) He only cares about the old spec where it OVERLAPS the current spec. tools/merge.py must copy ONLY parts with on_spec = true into app/data; off-spec parts are dropped entirely (not hidden, not listed, not counted). Notes about old marking conventions stay on the overlapping parts.

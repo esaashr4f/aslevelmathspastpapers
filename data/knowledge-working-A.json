@@ -2118,6 +2118,570 @@
    "questions": 2
   },
   {
+   "id": "R-transformations",
+   "name": "Graph transformations",
+   "premises": [
+    {
+     "statement": "The graph of y = f(x) is the set of all points (x, y) with y = f(x). A point (p, q) is on it exactly when q = f(p).",
+     "kind": "definition"
+    },
+    {
+     "statement": "A translation by the vector (a, b) moves every point (x, y) to (x + a, y + b). A stretch parallel to the y-axis with scale factor k sends (x, y) to (x, ky); parallel to the x-axis, to (kx, y). A reflection in the x-axis sends (x, y) to (x, −y); in the y-axis, to (−x, y).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Exam wording: name the transformation (translation, stretch, reflection), give the vector or the scale factor and direction ('parallel to the y-axis', 'in the y-direction'), or the mirror line. 'Shift', 'move', 'along/on the axis' and 'units' are not accepted wording. Only single transformations are asked at AS.",
+     "kind": "convention"
+    },
+    {
+     "statement": "The equation of a transformed curve must be written as an equation, 'y = …'.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "f(x) = x² − 4x, with roots 0 and 4 and vertex (2, −4). y = f(x + 1) = (x + 1)² − 4(x + 1) = x² − 2x − 3 = (x − 3)(x + 1): roots −1 and 3, vertex (1, −4). Every point moved 1 LEFT, although the equation has '+1'. y = 3f(x) = 3x² − 12x: same roots 0 and 4, vertex (2, −12): y-values tripled. y = f(2x) = 4x² − 8x: roots 0 and 2, vertex (1, −4): x-values HALVED, although the equation has '2'. (All checked in Python.)",
+   "derivation": [
+    "y = f(x) + a: a point (p, q) on y = f(x) has q = f(p). Then (p, q + a) satisfies y = f(x) + a. So every point moves up by a: translation by (0, a). Outside changes act on y in the obvious way.",
+    "y = f(x + a): ask 'which x gives the same output as p did before?' We need x + a = p, i.e. x = p − a. So (p, q) moves to (p − a, q): translation by (−a, 0). How you'd think: inside the bracket you are solving for the new x, which undoes the change — hence the 'opposite' direction.",
+    "y = af(x): if q = f(p), then (p, aq) is on y = af(x). Stretch parallel to the y-axis, scale factor a.",
+    "y = f(ax): we need ax = p, so x = p/a. (p, q) → (p/a, q): stretch parallel to the x-axis, scale factor 1/a. So f(4x) sends (2, 3) to (1/2, 3) [P2 specimen 1(b)(ii)], and 'stretch factor 3 in the x-direction' means replacing x by x/3: y = ln(x/3) [P2 jun2025 6(a)].",
+    "y = −f(x): (p, q) → (p, −q): reflection in the x-axis. y = f(−x): need −x = p, so (p, q) → (−p, q): reflection in the y-axis.",
+    "General rule: a change OUTSIDE f acts on y directly; a change INSIDE f acts on x inversely (undo it). From equation to description: replace x by (x − a) to translate by a in the positive x-direction [P2 jun2018 2(i)], [P2 jun2019 3(b)].",
+    "Same graph, two descriptions: 2^(3x + 2) = 4 × 2^(3x) is a stretch by 4 parallel to the y-axis, and also 2^(3(x + 2/3)) is a translation by (−2/3, 0). Answer the one the question asks for [P2 jun2023 5(a)]."
+   ],
+   "statement": "For a > 0 unless stated: y = f(x) + a is a translation by (0, a); y = f(x + a) is a translation by (−a, 0); y = af(x) is a stretch parallel to the y-axis, scale factor a; y = f(ax) is a stretch parallel to the x-axis, scale factor 1/a; y = −f(x) is a reflection in the x-axis; y = f(−x) is a reflection in the y-axis. A translation by vector (p, q) gives y − q = f(x − p), i.e. y = f(x − p) + q.",
+   "beyond_as": [
+    "⚠ AS asks for single transformations only. With two or more, ORDER matters: y = 2f(x) + 1 (stretch then translate) differs from y = 2(f(x) + 1) = 2f(x) + 2.",
+    "⚠ y = f(ax) with a < 0 combines a stretch and a reflection in the y-axis. y = af(x) with a < 0 likewise combines a stretch and a reflection in the x-axis.",
+    "⚠ Stretches by scale factor between 0 and 1 are still called stretches in the exam (not 'compressions' or 'squashes')."
+   ],
+   "history": null,
+   "uses": [
+    "Write the equation of a transformed curve, with 'y =' {graph-transformations}: [P2 jun2018 2(i)], [P2 jun2019 3(b)], [P2 jun2022 5(c)], [P2 jun2024 4(a)], [P2 jun2025 6(a)].",
+    "Describe a single transformation fully {graph-transformations}: [P2 specimen 1(a)(ii)], [P2 jun2018 2(ii)], [P2 jun2023 5(a)], [P2 jun2025 6(b)].",
+    "Map a point {graph-transformations}: [P2 specimen 1(b)(i)], [P2 specimen 1(b)(ii)], [P2 jun2019 3(c)], [P2 jun2024 4(b)].",
+    "Sketch the transformed graph {graph-transformations}: [P2 specimen 1(a)(i)], [P1 nov2021 3(b)].",
+    "Use a transformed vertex form to find a constant {graph-transformations}: [P2 nov2020 5(b)].",
+    "Vertical translation of a cubic graph to change the number of roots (y = f(x) + k) {graphical-solution-roots}: [P1 jun2019 4(b)]; rescaling a model {pure-model-criticise}: [P1 nov2021 5(d)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Equation answers must begin 'y =' — the A1 is lost without it [P2 jun2018 2(i)], [P2 jun2019 3(b)], [P2 jun2022 5(c)], [P2 jun2024 4(a)]; 'f(x) =' was not credited [P2 jun2025 6(a)].",
+     "Descriptions need the noun AND the details: 'Stretch' (B1) + 'scale factor 5/2 parallel to the y-axis' (B1) [P2 jun2018 2(ii)]; 'Reflection in the x-axis' as a complete statement [P2 specimen 1(a)(ii)].",
+     "A translation is best given as a column vector; if in words, both components with directions [P2 jun2025 6(b)].",
+     "'Determine' questions need the method visible: the translated equation and the substitution [P2 nov2020 5(b)].",
+     "When mapping a point under a translation, translate the point; don't try to rebuild the curve [P2 jun2024 4(b)] (examiners' report)."
+    ],
+    "mark_lines": [
+     {
+      "line": "Graph moved 3 left: vertices (−3, 0), (−2, 2), (−1, 0)",
+      "mark": "M1",
+      "why": "M1 any horizontal translation, A1 key points",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "1(a)(i)"
+      }
+     },
+     {
+      "line": "Reflection in the x-axis",
+      "mark": "B1",
+      "why": "complete statement",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "1(a)(ii)"
+      }
+     },
+     {
+      "line": "(2, 12)",
+      "mark": "B1",
+      "why": "4g(x) multiplies y by 4",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "1(b)(i)"
+      }
+     },
+     {
+      "line": "(1/2, 3)",
+      "mark": "B1",
+      "why": "g(4x) divides x by 4",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "1(b)(ii)"
+      }
+     },
+     {
+      "line": "2/(3 + (x − 4))",
+      "mark": "M1",
+      "why": "translation ±4 parallel to the x-axis applied inside",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "2(i)"
+      }
+     },
+     {
+      "line": "y = 2/(x − 1)",
+      "mark": "A1",
+      "why": "simplified, with 'y ='",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "2(i)"
+      }
+     },
+     {
+      "line": "Stretch",
+      "mark": "B1",
+      "why": "correct type",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "2(ii)"
+      }
+     },
+     {
+      "line": "scale factor 5/2, parallel to the y-axis",
+      "mark": "B1",
+      "why": "factor and direction",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "2(ii)"
+      }
+     },
+     {
+      "line": "y = −1/(x − 2)²",
+      "mark": "A1",
+      "why": "after M1 for −1/(x ± 2)²; must include 'y ='",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "P = (1/2, −2)",
+      "mark": "B1",
+      "why": "B1 each coordinate; only y is halved",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "y = a(x + b − 4)² + c = a(x − 1)² + 2",
+      "mark": "M1",
+      "why": "horizontal translation only (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "−18 = a(3 − 1)² + 2 ⇒ a = −5",
+      "mark": "M1",
+      "why": "M1dep* substitute and solve, A1 a = −5",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "y = −1/(2(x + 2))",
+      "mark": "A1",
+      "why": "after M1 for replacing x by x ± 2; 'y =' needed",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "5(c)"
+      }
+     },
+     {
+      "line": "y = √(2(4x) − 1) = √(8x − 1)",
+      "mark": "A1",
+      "why": "after M1 for replacing x by 4x or x/4; cao with 'y ='",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "(5, 3) → (1, 3)",
+      "mark": "B1",
+      "why": "B1 each coordinate",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "y = ln(x/3)",
+      "mark": "B1",
+      "why": "B2 for the full equation; B1 if 'y =' missing or y = ln(3x)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "Translation by vector (3, −2)",
+      "mark": "B1",
+      "why": "B1 'translation', A1 vector (after M1 A1 for (x − 3)² − 1)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "Stretch, scale factor 4, parallel to the y-axis",
+      "mark": "B1",
+      "why": "B1 factor 4, B1 direction",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "Reflection of the given graph in the y-axis through (−3, 0.5), (−2, 0.5), (−1, 0.5), (−0.5, −1.5)",
+      "mark": "M1",
+      "why": "M1 shape and position, A1 key points within 2 mm",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "3(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "'factor' or 'SF' for scale factor; 'vertically', 'in the y-direction' for parallel to the y-axis [P2 jun2018 2(ii)], [P2 jun2023 5(a)].",
+     "y = ln x − ln 3, y = ln(⅓x) [P2 jun2025 6(a)].",
+     "Translating the point (3, −18) back by (−4, 0) and using the original curve [P2 nov2020 5(b)].",
+     "Words for the vector: '3 in the positive x-direction and 2 in the negative y-direction'; condone 'translate' [P2 jun2025 6(b)].",
+     "x = 1, y = 3 written separately [P2 jun2024 4(b)].",
+     "SC B1 for rewriting as y = 4(2^(3x)) when the description fails [P2 jun2023 5(a)]."
+    ],
+    "refused": [
+     "Missing 'y =' [P2 jun2018 2(i)], [P2 jun2019 3(b)], [P2 jun2022 5(c)], [P2 jun2024 4(a)].",
+     "'in/on/along the y-axis', 'in the positive y direction', 'SF 5/2 units'; describing two transformations scores B0B0 [P2 jun2018 2(ii)].",
+     "'just 4', '4 units', 'upwards' [P2 jun2023 5(a)].",
+     "'shift', 'move', 'transform'; 'to the right' only or 'down' only [P2 jun2025 6(b)].",
+     "'Reflection' without the mirror line [P2 specimen 1(a)(ii)].",
+     "(8, 3) for the image under g(4x) [P2 specimen 1(b)(ii)].",
+     "(1, ±3) unless −3 is rejected (B1 B0); a column vector for a point is SC B1 [P2 jun2024 4(b)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "The curve C has equation y = x² − 4x. (a) Find the equation of C after a translation by the vector (−1, 0), simplifying your answer. (b) State the coordinates of the image of the vertex of C under the transformation y = f(2x), where f(x) = x² − 4x. (c) Describe fully the single transformation that maps C onto y = 3x² − 12x. [6 marks]",
+    "lines": [
+     {
+      "text": "Translation (−1, 0): replace x by x + 1",
+      "mark": "M1",
+      "why": "Moving left by 1 means x − (−1) = x + 1 inside."
+     },
+     {
+      "text": "y = (x + 1)² − 4(x + 1) = x² − 2x − 3",
+      "mark": "A1",
+      "why": "Simplified, with 'y =' (Python check)."
+     },
+     {
+      "text": "Vertex of C: x² − 4x = (x − 2)² − 4, so (2, −4); f(2x) halves x-coordinates",
+      "mark": "M1",
+      "why": "Inside change acts inversely on x."
+     },
+     {
+      "text": "Image (1, −4)",
+      "mark": "A1",
+      "why": "y unchanged by a stretch parallel to the x-axis."
+     },
+     {
+      "text": "3x² − 12x = 3(x² − 4x): Stretch",
+      "mark": "B1",
+      "why": "The whole function is multiplied by 3."
+     },
+     {
+      "text": "scale factor 3, parallel to the y-axis",
+      "mark": "B1",
+      "why": "Factor and direction both needed."
+     }
+    ],
+    "answer": "(a) y = x² − 2x − 3 (b) (1, −4) (c) stretch, scale factor 3, parallel to the y-axis"
+   },
+   "traps": [
+    "Wrong direction for a horizontal translation: x + 4 for 'positive x-direction' [P2 jun2018 2(i)], x − 2 for translation (−2, 0) [P2 jun2022 5(c)], x = 9 instead of 1 [P2 jun2024 4(b)].",
+    "Putting the change outside: 2/(3 + x) + 4 instead of 2/(3 + x − 4) [P2 jun2018 2(i)] (examiners' report).",
+    "Halving x instead of y for a y-stretch: (1/4, −2) [P2 jun2019 3(c)].",
+    "Using x/4 for a stretch of factor 1/4 parallel to the x-axis (that is factor 4) [P2 jun2024 4(a)]; ln(3x) for factor 3 [P2 jun2025 6(a)].",
+    "Reflecting in the x-axis for f(−x) [P1 nov2021 3(b)].",
+    "Ignoring the translation, or translating vertically [P2 nov2020 5(b)].",
+    "Forgetting the original vertex: x² + 1 has vertex (0, 1), so moving to (3, −1) is vector (3, −2), not (3, −1) [P2 jun2025 6(b)].",
+    "Transforming the gradient function instead of the curve [P2 jun2022 5(c)] (examiners' report)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain, using the point-by-point argument, why y = f(x − 3) is the graph of y = f(x) moved 3 to the RIGHT.",
+     "answer": "If (p, q) is on y = f(x), q = f(p). On y = f(x − 3), the x giving output f(p) satisfies x − 3 = p, so x = p + 3: the point (p + 3, q) — 3 to the right."
+    },
+    {
+     "question": "y = sin x is stretched parallel to the x-axis by scale factor 2. Write the new equation and its period, and explain the link.",
+     "answer": "y = sin(x/2). Period 720°: x-values are doubled, so the 360° cycle takes 720°."
+    },
+    {
+     "question": "Show that y = 9x² can be obtained from y = x² both by a stretch parallel to the y-axis and by a stretch parallel to the x-axis, giving each scale factor.",
+     "answer": "9x² = 9(x²): y-stretch factor 9. 9x² = (3x)²: x-stretch factor 1/3. Both give the same set of points."
+    }
+   ],
+   "questions": 18
+  },
+  {
+   "id": "R-curve-shapes",
+   "name": "Standard curve shapes",
+   "premises": [
+    {
+     "statement": "For large |x|, a polynomial behaves like its leading term axⁿ, because every other term is smaller by at least a factor of |x|. So the ends of the graph are decided by the sign of a and whether n is even or odd.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A root of multiplicity m (a factor (x − r)ᵐ): if m is odd the graph crosses the x-axis at r; if m is even it touches the axis there and turns back (the factor (x − r)ᵐ does not change sign).",
+     "kind": "established result"
+    },
+    {
+     "statement": "An asymptote is a line that a curve approaches arbitrarily closely but (for the asymptotes at AS) never reaches.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A sketch shows shape, position and key features (intercepts, turning points, asymptotes) correctly but not to scale; a plot is drawn accurately from a table of values.",
+     "kind": "convention"
+    },
+    {
+     "statement": "The quadrants are numbered anticlockwise: 1st (x > 0, y > 0), 2nd (x < 0, y > 0), 3rd (x < 0, y < 0), 4th (x > 0, y < 0).",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "y = 2/x: x = 1, 2, 10, 100 give y = 2, 1, 0.2, 0.02 → creeps towards the x-axis but never reaches 0; x = 0.1, 0.01 give y = 20, 200 → shoots up the y-axis; x = −1 gives −2: the curve is in quadrants 1 and 3. y = −1/x²: x = ±1 give −1, x = ±0.1 give −100, x = ±10 give −0.01: always negative, symmetric in the y-axis, in quadrants 3 and 4. y = x³ − 6x² + 9x = x(x − 3)²: x = 0 is a single root (crosses), x = 3 is a double root (touches) — the curve has a maximum (1, 4) and a minimum (3, 0) sitting on the axis [P1 jun2018 6(ii)].",
+   "derivation": [
+    "Polynomial ends: for y = ax³ + …, when x is large positive, ax³ dominates: y → +∞ if a > 0. When x is large negative, x³ < 0, so y → −∞ if a > 0. Hence a positive cubic goes from bottom-left to top-right; a negative cubic the opposite. For even degree (x², x⁴) both ends go the same way: up if a > 0, down if a < 0.",
+    "Crossing vs touching: near a root r of multiplicity m, f(x) ≈ C(x − r)ᵐ with C ≠ 0. For odd m, (x − r)ᵐ changes sign as x passes r (the curve crosses); for even m it does not (the curve touches and bounces back). This is why x(x − 3)² touches at x = 3.",
+    "Counting roots: a polynomial of degree n has at most n real roots counted with multiplicity. A positive quartic with four distinct real roots crosses four times; with a repeated root it shows only three axis-meeting points [P1 jun2026 3(b)].",
+    "y = k/x (k > 0): as x → 0⁺, k/x → +∞; as x → ±∞, k/x → 0; k/x is never 0 and is undefined at 0. So the axes x = 0 and y = 0 are asymptotes. Odd function (k/(−x) = −k/x), so the branch in quadrant 3 is the quadrant-1 branch rotated 180° about O.",
+    "y = k/x² (k > 0): always positive (x² > 0), even function, so both branches in quadrants 1 and 2, symmetric about the y-axis, steeper near 0 than k/x. With k < 0 (e.g. −1/x²) the whole thing is reflected into quadrants 3 and 4.",
+    "y = eˣ and y = ln x are reflections of each other in y = x (they are inverse functions): eˣ passes through (0, 1), y = 0 is an asymptote; ln x passes through (1, 0), x = 0 is an asymptote, defined only for x > 0.",
+    "y-intercept: put x = 0. For y = (x + a)(x + 3a)(x − b), y(0) = (a)(3a)(−b) = −3a²b."
+   ],
+   "statement": "Polynomials: degree n with leading coefficient a: odd n — ends go opposite ways (a > 0: bottom-left to top-right); even n — ends go the same way (a > 0: both up). Roots of odd multiplicity are crossed, of even multiplicity touched. y = k/x (k > 0): two branches in quadrants 1 and 3, asymptotes x = 0 and y = 0. y = k/x² (k > 0): two branches in quadrants 1 and 2, symmetric about the y-axis, asymptotes x = 0 and y = 0 (k < 0 reflects them in the x-axis). y = eˣ: through (0, 1), asymptote y = 0. y = ln x: through (1, 0), asymptote x = 0, domain x > 0.",
+   "beyond_as": [
+    "⚠ 'A curve never crosses its asymptote' is true for these AS curves but false in general: y = sin x / x crosses its asymptote y = 0 infinitely often. A horizontal asymptote describes behaviour as x → ±∞ only.",
+    "⚠ Not every turning point of a polynomial is on the axis, and a cubic need not have turning points at all (y = x³ + x has none). The shape 'two humps' is typical, not guaranteed.",
+    "⚠ A stationary point of inflection (like y = x³ at 0) is a triple root behaviour: it crosses AND is flat. AS questions rarely use this."
+   ],
+   "history": "Descartes' coordinate geometry (1637) made it possible to read algebraic properties (roots, degree) as geometric shapes; the systematic classification of curves by degree was begun by Newton (Enumeratio linearum tertii ordinis, 1704, classifying cubic curves).",
+   "uses": [
+    "Sketch reciprocal curves with asymptotes {curve-sketching}: [P1 jun2018 6(i)], [P2 jun2019 3(a)], [P2 nov2020 2(a)].",
+    "Sketch a gradient function of the form k/x² {gradient-function-graph}: [P2 jun2022 5(a)(ii)].",
+    "Sketch factorised cubics, showing repeated roots and orientation {curve-sketching}: [P1 jun2018 6(ii)], [P1 nov2020 5(a)], [P1 specimen 7(a)].",
+    "Identify or reject quartic graphs by leading coefficient and repeated roots {curve-sketching}: [P1 jun2026 3(a)], [P1 jun2026 3(b)].",
+    "Count real roots from the graph {graphical-solution-roots}: [P1 nov2021 3(c)], [P1 jun2019 4(b)].",
+    "Logical connective between x⁵ − 32 = 0 and x = 2: the odd-power curve y = x⁵ is one-to-one, so ⇔ {logic-connectives}: [P2 jun2018 3(ii)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Reciprocal curves: both branches, in the correct quadrants, clearly approaching both axes at all four ends without touching or curling away [P1 jun2018 6(i)], [P2 jun2019 3(a)], [P2 nov2020 2(a)].",
+     "Cubic: correct orientation (B1) and roots on the correct sides of O (B1) [P1 nov2020 5(a)]; minimum on the x-axis at the repeated root, labelled [P1 jun2018 6(ii)].",
+     "When rejecting a graph, name the feature precisely: 'negative x⁴ coefficient', 'repeated root' — 'negative' alone is refused [P1 jun2026 3(b)].",
+     "For two curves on one sketch, they must meet exactly once (in quadrant 1) if that is the truth [P2 nov2020 2(a)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Two branches of y = 2/x in quadrants 1 and 3",
+      "mark": "B1",
+      "why": "B1* correct shape, both branches, no extras",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(i)"
+      }
+     },
+     {
+      "line": "…clearly approaching the axes at all four ends",
+      "mark": "B1",
+      "why": "B1dep* asymptotic behaviour",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(i)"
+      }
+     },
+     {
+      "line": "y = −1/x²: two branches below the x-axis, symmetric, asymptotic to axes",
+      "mark": "B1",
+      "why": "complete correct shape",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "Positive cubic",
+      "mark": "B1",
+      "why": "correct orientation",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "Two roots left of O, one right",
+      "mark": "B1",
+      "why": "roots −3a, −a < 0 < b",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "y = k/x in quadrants 1 and 3, asymptotic to both axes",
+      "mark": "B1",
+      "why": "B2 for complete k/x",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "y = ln x in quadrants 1 and 4 with the y-axis as asymptote",
+      "mark": "B1",
+      "why": "ln x correct",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "y = 1/(2x²): symmetric in quadrants 1 and 2, asymptotic to axes",
+      "mark": "B1",
+      "why": "ft for any k/x² with k > 0",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "5(a)(ii)"
+      }
+     },
+     {
+      "line": "Fig. 1",
+      "mark": "B1",
+      "why": "positive quartic, four distinct roots (cao)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "Fig 2/3: x⁴ coefficient negative; Fig 4: repeated root (only three distinct roots)",
+      "mark": "B1",
+      "why": "B1 two correct reasons, B1 all three",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "x(x − 3)²: minimum on the x-axis at (3, 0), curve through O",
+      "mark": "A1",
+      "why": "after M1 factorise, M1 shape, B1 origin; A1 min on axis, A1 labelled",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "Curve crosses the x-axis only once",
+      "mark": "B1",
+      "why": "so not three real linear factors",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "3(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Slight drift from an asymptote at one end only [P2 jun2019 3(a)], [P2 nov2020 2(a)], [P2 jun2022 5(a)(ii)].",
+     "Finite plotting condoned for k/x [P2 nov2020 2(a)].",
+     "'Repeated root' or 'two of a, b, c, d equal'; 'negative curve' for negative leading coefficient [P1 jun2026 3(b)].",
+     "A correct cubic graph scores full marks regardless of working [P1 jun2018 6(ii)]."
+    ],
+    "refused": [
+     "Curves touching axes more than once, or meeting each other more than once [P2 nov2020 2(a)].",
+     "'Negative' or 'negative gradient' as a reason [P1 jun2026 3(b)].",
+     "Half the graph only: SC B1 [P1 jun2018 6(i)]; upside-down cubic: SC B4 [P1 jun2018 6(ii)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "Sketch y = −(x + 1)²(x − 2), showing the coordinates of all points where the curve meets the axes. [3 marks]",
+    "lines": [
+     {
+      "text": "Expanding the leading term: −x³, so a negative cubic (top-left to bottom-right)",
+      "mark": "B1",
+      "why": "Orientation from the sign of the x³ coefficient."
+     },
+     {
+      "text": "Roots: x = −1 (double, touches), x = 2 (single, crosses)",
+      "mark": "B1",
+      "why": "Multiplicity decides touch or cross."
+     },
+     {
+      "text": "y-intercept: −(1)²(−2) = 2, so (0, 2); curve touches at (−1, 0), crosses at (2, 0)",
+      "mark": "B1",
+      "why": "Python: y(0) = 2; expanded form −x³ + 3x + 2."
+     }
+    ],
+    "answer": "Negative cubic, touching the x-axis at (−1, 0) (a minimum there), passing through (0, 2), crossing at (2, 0)."
+   },
+   "traps": [
+    "Branches in the wrong quadrants (1st and 2nd for 2/x) or only one branch [P1 jun2018 6(i)] (examiners' report).",
+    "Drawing y = 1/x² (above the axis) for y = −1/x² [P2 jun2019 3(a)].",
+    "Tails curling away from asymptotes or large gaps [P2 nov2020 2(a)] (examiners' report).",
+    "ln x crossing the y-axis [P2 nov2020 2(a)].",
+    "Wrong orientation of the cubic [P1 nov2020 5(a)].",
+    "Vague rejection reasons [P1 jun2026 3(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without plotting, decide in which quadrants y = −3/x lies and explain from the formula.",
+     "answer": "For x > 0, −3/x < 0 (quadrant 4); for x < 0, −3/x > 0 (quadrant 2). Asymptotes still the axes."
+    },
+    {
+     "question": "A quartic y = (x − 1)²(x + 2)(x − 4) — how many times does it meet the x-axis, and at which point does it only touch? Which way do its ends go?",
+     "answer": "Meets at x = −2, 1, 4 (three points); touches at x = 1 (double root). Leading term +x⁴: both ends up."
+    },
+    {
+     "question": "Explain why x³ = k has exactly one real solution for every k, but x⁴ = k has two, one or none depending on k.",
+     "answer": "y = x³ is increasing from −∞ to +∞, so every horizontal line meets it once. y = x⁴ is even with minimum 0: k > 0 gives two solutions (±k^(1/4)), k = 0 one, k < 0 none."
+    }
+   ],
+   "questions": 12
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -2584,6 +3148,227 @@
     }
    ],
    "questions": 7
+  },
+  {
+   "id": "T-sketch-curve",
+   "name": "Sketching curves",
+   "premises": [
+    {
+     "statement": "A sketch shows the correct shape, orientation and position, with key points labelled (axis intercepts, turning points) and asymptotes shown, but need not be to scale.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Axis intercepts: the curve meets the y-axis where x = 0 and the x-axis where y = 0 (the roots).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Stationary (turning) points are where dy/dx = 0; the sign of d²y/dx² (negative: maximum, positive: minimum) or the gradient either side decides their nature.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Standard shapes (see R-curve-shapes): polynomial ends from the leading term; odd-multiplicity roots crossed, even touched; y = k/x, k/x², eˣ, ln x and their asymptotes.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Sketch y = x³ − 3x². Factorise: x²(x − 3). Roots: x = 0 (double, so the curve touches there) and x = 3 (crosses). y-intercept: 0. Leading term +x³: bottom-left to top-right. dy/dx = 3x² − 6x = 3x(x − 2) = 0 at x = 0 and 2; y(2) = 8 − 12 = −4. d²y/dx² = 6x − 6: at x = 0 it is −6 (maximum at (0, 0)), at x = 2 it is 6 (minimum at (2, −4)). So the curve comes up from bottom-left, touches the axis at a maximum at O, dips to (2, −4), and crosses at (3, 0). (Checked in Python.)",
+   "derivation": [
+    "Step 1 — what kind of curve? Identify the family (polynomial degree and leading sign, reciprocal, exponential, log). This fixes the overall shape before any calculation.",
+    "Step 2 — intercepts. Put x = 0 for the y-intercept; solve y = 0 (factorise) for x-intercepts. For y = (x + a)(x + 3a)(x − b): x-intercepts −3a, −a, b and y-intercept (a)(3a)(−b) = −3a²b [P1 nov2020 5(b)].",
+    "Step 3 — behaviour at roots: multiplicity odd → crosses, even → touches.",
+    "Step 4 — turning points if required: dy/dx = 0, then y-values, then nature. A repeated root is always a turning point on the axis.",
+    "Step 5 — asymptotes for reciprocal/exponential/log curves: what happens as x → 0 and as x → ±∞.",
+    "Step 6 — draw: a smooth curve through the key points with correct end behaviour, label coordinates or values. Check consistency: e.g. between a maximum and a minimum the curve must cross the axis if they are on opposite sides.",
+    "How you'd think of the order: shape first (cheap, prevents nonsense), then exact points (where the marks are), then a sanity check."
+   ],
+   "statement": "To sketch y = f(x): (1) identify the family and end behaviour; (2) find the y-intercept f(0) and the roots of f(x) = 0 with their multiplicities; (3) find turning points (dy/dx = 0) and their nature where needed; (4) identify asymptotes; (5) draw a smooth curve through the labelled key points with the correct shape at roots and asymptotes.",
+   "beyond_as": [
+    "⚠ At AS, sketching does not require points of inflection, curvature changes or oblique asymptotes. Beyond AS (A-level and university), full curve sketching also uses second derivatives for concavity and limits for asymptotes such as y = x + 1/x approaching y = x.",
+    "⚠ A sketch is evidence, not proof: an argument like 'the graphs cross once' is only accepted if the sketch is genuinely correct (shapes, asymptotes) [P2 nov2020 2(a)]."
+   ],
+   "history": null,
+   "uses": [
+    "Sketch a quadratic or cubic with intercepts {curve-sketching}: [P1 specimen 7(a)], [P1 jun2018 6(ii)], [P1 nov2020 5(a)], [P1 nov2020 5(b)].",
+    "Sketch reciprocal and log curves to compare or count intersections {curve-sketching}: [P1 jun2018 6(i)], [P2 jun2019 3(a)], [P2 nov2020 2(a)].",
+    "Sketch a gradient function from a curve or formula {gradient-function-graph}: [P1 jun2023 3(a)], [P2 jun2022 5(a)(ii)].",
+    "Draw transformed graphs {graph-transformations}: [P2 specimen 1(a)(i)], [P1 nov2021 3(b)].",
+    "Velocity–time graph sketches in mechanics {vt-graph-journey}: [P2 nov2021 10(a)], [P2 jun2023 9(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Intercepts labelled with exact values: roots −1 and 3/2 (B1), y-intercept (0, −3) (B1, needs a curve) [P1 specimen 7(a)]; (0, −3a²b) [P1 nov2020 5(b)].",
+     "For a cubic with a repeated root: factorise or find stationary points (M1), correct orientation (M1), through origin (B1), minimum on the axis (A1), labelled (A1) [P1 jun2018 6(ii)].",
+     "Asymptotic behaviour drawn carefully [P1 jun2018 6(i)], [P2 nov2020 2(a)].",
+     "A gradient-function sketch for a quadratic: a straight line with positive gradient, negative intercept, crossing the axis directly below the minimum — three independent B1s [P1 jun2023 3(a)].",
+     "v–t sketches need the shape and the labels v, t and given values [P2 nov2021 10(a)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Roots x = −1 and x = 3/2",
+      "mark": "B1",
+      "why": "correct roots (BC allowed)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "U-shaped curve, minimum in the correct quadrant, intercepts labelled",
+      "mark": "B1",
+      "why": "good curve (ft their roots)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "y-intercept (0, −3)",
+      "mark": "B1",
+      "why": "needs a curve",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "x³ − 6x² + 9x = x(x − 3)²",
+      "mark": "M1",
+      "why": "factorise (or stationary points x = 1, 3)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "Positive cubic through O touching the axis at (3, 0)",
+      "mark": "A1",
+      "why": "minimum on the x-axis not at O; second A1 for labelling 3",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "x-intercepts −3a, −a, b",
+      "mark": "B1",
+      "why": "all three",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "y-intercept (0, −3a²b)",
+      "mark": "B1",
+      "why": "product of the constants",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "f′ line: negative y-intercept",
+      "mark": "B1",
+      "why": "first of three independent B1s (line must meet the y-axis)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "positive gradient throughout; crosses the x-axis directly below the minimum",
+      "mark": "B1",
+      "why": "B1 each",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "v–t graph: line from O to (25, 6), less steep to 10, then down to 0 at t = 150",
+      "mark": "B1",
+      "why": "shape B1; labels B1 (requires correct shape)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "10(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Values marked on the axes instead of coordinates [P1 nov2020 5(b)].",
+     "Roots found by calculator for a sketch [P1 specimen 7(a)].",
+     "A fully correct graph without working gets full marks [P1 jun2018 6(ii)].",
+     "No values needed when only the shape is asked [P2 jun2023 9(b)]."
+    ],
+    "refused": [
+     "y-intercept mark without a curve [P1 specimen 7(a)].",
+     "Curves meeting the axes or each other more than once when they should not [P2 nov2020 2(a)].",
+     "Upside-down cubic or curve stopping at O: SC B4 maximum [P1 jun2018 6(ii)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "Sketch the curve y = x³ − 3x², giving the coordinates of the turning points and of the points where the curve meets the axes. [5 marks]",
+    "lines": [
+     {
+      "text": "y = x²(x − 3): meets axes at (0, 0) and (3, 0)",
+      "mark": "B1",
+      "why": "Factorise; x = 0 is a double root (touch), x = 3 single (cross)."
+     },
+     {
+      "text": "dy/dx = 3x² − 6x = 3x(x − 2) = 0 ⇒ x = 0 or 2",
+      "mark": "M1",
+      "why": "Stationary points from dy/dx = 0 (must be seen)."
+     },
+     {
+      "text": "Turning points (0, 0) and (2, −4)",
+      "mark": "A1",
+      "why": "y(2) = 8 − 12 = −4."
+     },
+     {
+      "text": "d²y/dx² = 6x − 6: −6 at x = 0 (max), 6 at x = 2 (min)",
+      "mark": "B1",
+      "why": "Nature confirmed (Python)."
+     },
+     {
+      "text": "Positive cubic: up from bottom-left to a maximum at O, down to a minimum at (2, −4), up through (3, 0)",
+      "mark": "B1",
+      "why": "Shape consistent with all the points and orientation."
+     }
+    ],
+    "answer": "Maximum (0, 0) touching the axis, minimum (2, −4), crosses at (3, 0)."
+   },
+   "traps": [
+    "Drawing a sketch that contradicts your own calculations (e.g. a minimum above the axis between two roots).",
+    "Not labelling the minimum at the repeated root (3, 0) [P1 jun2018 6(ii)].",
+    "Sign of the y-intercept −3a²b [P1 nov2020 5(b)].",
+    "Gradient-function line not meeting the y-axis, or not crossing exactly below the minimum [P1 jun2023 3(a)].",
+    "Reciprocal curves in the wrong quadrants or touching the axes [P1 jun2018 6(i)], [P2 jun2019 3(a)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A cubic has a maximum at (1, 4) and a minimum at (3, 0) and positive x³ coefficient. Without its equation, explain how many real roots it has.",
+     "answer": "The minimum is on the axis (a repeated root at x = 3). To the left of the maximum, the curve comes from −∞, so it crosses once before x = 1. Two distinct real roots, one of them repeated: e.g. x(x − 3)²."
+    },
+    {
+     "question": "On one sketch, y = 1/x and y = x² − 3. How many intersections are there, and in which quadrants? Explain from the shapes.",
+     "answer": "Quadrant 1: 1/x falls from +∞ to 0 while x² − 3 rises from −3, so they cross once. Quadrant 3: x² − 3 is negative for −√3 < x < 0, and 1/x goes from 0 to −∞ there; at x = −1, 1/x = −1 > −2 = x² − 3; near x = 0⁻, 1/x → −∞ < −3. And near x = −√3, x² − 3 ≈ 0 > 1/x ≈ −0.58. So there are two crossings for x < 0. Total three intersections (1 in quadrant 1, 2 in quadrant 3)."
+    },
+    {
+     "question": "The graph of y = f(x) is a U-shaped parabola with minimum at x = 2. Describe y = f′(x) and explain each feature.",
+     "answer": "A straight line (derivative of a quadratic is linear) with positive gradient (f″ = 2a > 0), crossing the x-axis at x = 2 (gradient zero at the minimum), negative for x < 2 (f decreasing)."
+    }
+   ],
+   "questions": 13
   }
  ]
 }
