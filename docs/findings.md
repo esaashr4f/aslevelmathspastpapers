@@ -39,3 +39,9 @@
 - Most needed by marks: T-solve-quadratic 107, V-detailed-reasoning 101, V-show-that 91, R-power-rule-diff 87, R-power-rule-int 83, V-exact 83, then suvat/kinematics/N2L.
 - Reconcile at merge: P2 agent used V-determine ONLY for "describe fully" transformation parts; apply the same rule to P1 tags.
 - Possible new items: sector area in degrees, prism surface area/volume, average speed; trig models in context (period/range).
+
+## Examiners' verdicts (both papers, 374 parts commented on)
+- Poorly answered: 17% of difficulty-1 parts, 32% of difficulty-2, 57% of difficulty-3. Well answered: 50% / 12% / 4%.
+- By type: explain 65% poor (0% well), prove 56% poor, find-equation 40%, sketch 36%, calculate 31%; find-expression 55% well, data-read 57% well.
+- Causes weighted by marks: incomplete-solution 185, misconception 153, method-not-shown 146, algebra-slip 143, wrong-method 131, proof-rigour 98, misread-question 89, notation 86.
+- Paper 1 top cause by part count is context-interpretation (34).
