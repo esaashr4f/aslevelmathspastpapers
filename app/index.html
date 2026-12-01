@@ -1728,7 +1728,7 @@ page('ref-strategy', 'ref', 'Exam strategy & findings', 'Marks structure, timing
   const trends = Object.entries(pt.trends || {}).sort((a, b) => b[1].change - a[1].change);
   main.innerHTML = `<div class="page"><header class="phead"><h1>Exam strategy and findings</h1><p class="lede">What the 19 papers show: where the marks sit, how long to spend, what is changing, and the marking rules that drifted.</p></header>
     <div class="stats"><div class="stat"><b>${c.counts.marks}</b><span>marks analysed</span></div><div class="stat"><b>${pt.timing ? pt.timing.minutes_per_mark : 1.2}</b><span>minutes per mark</span></div><div class="stat"><b>${c.stats.flag_dr}%</b><span>under detailed reasoning</span></div><div class="stat"><b>${c.stats.flag_hence}%</b><span>“hence” parts</span></div><div class="stat"><b>${c.stats.boundary_A_range ? c.stats.boundary_A_range.join('–') : ''}</b><span>overall A boundary /150</span></div></div>
-    <section class="sheet prose stack">${md(c.docs.findings)}</section>
+    <section class="sheet stack"><h2>What the analysis found</h2><div class="prose stack">${md(c.docs.findings.replace(/^#\s[^\n]*\n/, ''))}</div></section>
     ${pt.timing ? `<section class="stack"><h2>Timing by section</h2><div class="tw"><table class="t"><thead><tr><th>Section</th><th class="num">Minutes</th></tr></thead><tbody>${Object.entries(pt.timing.section_minutes).map(([k, v]) => `<tr><td>${esc(k.replace('p1-A', 'Paper 1, Section A (pure)').replace('p1-B', 'Paper 1, Section B (statistics)').replace('p2-A', 'Paper 2, Section A (pure)').replace('p2-B', 'Paper 2, Section B (mechanics)'))}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
     <section class="stack"><h2>Trends: early sessions vs recent</h2><div class="tw"><table class="t"><thead><tr><th>Section</th><th class="num">Early %</th><th class="num">Recent %</th><th class="num">Change</th></tr></thead><tbody>${trends.map(([k, v]) => `<tr><td><a href="#ref-spec-${k}">${k}</a> ${esc(v.title)}</td><td class="num">${v.early_pct}</td><td class="num">${v.recent_pct}</td><td class="num" style="color:${v.change > 0 ? 'var(--tick)' : v.change < 0 ? 'var(--pen)' : 'inherit'}">${v.change > 0 ? '+' : ''}${v.change}</td></tr>`).join('')}</tbody></table></div></section>
     <section class="stack"><h2>Weight in the exam vs share of the spec</h2><div class="tw"><table class="t"><thead><tr><th>Section</th><th class="num">Marks %</th><th class="num">Outcomes %</th><th class="num">Ratio</th></tr></thead><tbody>${Object.entries(pt.weight_vs_spec || {}).map(([k, v]) => `<tr><td>${k} ${esc(v.title)}</td><td class="num">${v.marks_pct}</td><td class="num">${v.outcomes_pct}</td><td class="num">${v.ratio}</td></tr>`).join('')}</tbody></table></div></section>
@@ -1762,6 +1762,10 @@ function lessonHtml(o) {
   const take = k => { done.add(k); return o[k]; };
   const sec = (t, body, c) => body ? `<section class="stack" style="gap:8px"><h3${c ? ` style="color:${c}"` : ''}>${t}</h3>${body}</section>` : '';
   if (o.why || o.why_it_matters) h.push(`<p class="lede prose">${fmt(take('why') || take('why_it_matters'))}</p>`);
+  if (o.organising_idea) h.push(`<p class="statement">${fmt(take('organising_idea'))}</p>`);
+  if (o.evidence && typeof o.evidence === 'object' && !Array.isArray(o.evidence) && !isRef(o.evidence)) h.push(`<div class="stats">${Object.entries(o.evidence).filter(([, v]) => typeof v === 'number').map(([k, v]) => `<div class="stat"><b>${esc(v < 1 && v > 0 ? Math.round(v * 100) + '%' : v)}</b><span>${esc(human(k))}</span></div>`).join('')}</div>${Object.entries(take('evidence')).filter(([, v]) => typeof v === 'string').map(([, v]) => `<p class="small muted">${fmt(v)}</p>`).join('')}`);
+  if (o.spot) h.push(sec('How to spot it', `<ul>${[].concat(take('spot')).map(s => `<li>${fmt(s)}</li>`).join('')}</ul>`));
+  if (o.why_it_works) h.push(sec('Why it works', `<ol class="chain">${[].concat(take('why_it_works')).map(s => `<li><span>${fmt(s)}</span></li>`).join('')}</ol>`, 'var(--learn)'));
   if (o.concrete_case) h.push(sec('A concrete case first', bookLines([{ text: take('concrete_case') }])));
   if (o.words) h.push(sec('Words used', `<dl class="kv">${take('words').map(w => `<dt><b>${fmt(w.term)}</b></dt><dd>${fmt(w.meaning || w.definition)}</dd>`).join('')}</dl>`));
   if (o.premises) h.push(sec('Premises', take('premises').map(p => `<div class="premise"><span class="pk ${esc((p.kind || '').split(' ')[0])}">${esc(p.kind || '')}</span><span>${fmt(p.statement || p)}</span></div>`).join(''), 'var(--learn)'));
@@ -1773,8 +1777,10 @@ function lessonHtml(o) {
   if (o.exam_technique) h.push(sec('In the exam', `<ul>${[].concat(take('exam_technique')).map(s => `<li>${fmt(s)}</li>`).join('')}</ul>`, 'var(--exam)'));
   if (o.worked) h.push(sec('Worked examples', [].concat(take('worked')).map(w => bookLines(w.lines ? w.lines.map(l => typeof l === 'string' ? markLines([l])[0] : l) : [], w.question, w.answer)).join('')));
   if (o.calculator) h.push(sec('Calculator', `<p>${fmt(take('calculator'))}</p>`));
+  if (o.variations) h.push(sec('Variations', `<ul>${[].concat(take('variations')).map(s => `<li>${fmt(s)}</li>`).join('')}</ul>`));
   if (o.traps) h.push(sec('Traps', take('traps').map(t => typeof t === 'string' ? `<div class="pen">${fmt(t)}</div>` : `<div class="grid2"><div class="pen">${fmt(t.wrong)}</div><div class="tick">${fmt(t.right)}${t.evidence ? `<div class="small muted" style="margin-top:4px">${typeof t.evidence === 'object' ? qrefs([].concat(t.evidence)) : fmt(t.evidence)}</div>` : ''}</div></div>`).join('')));
   if (o.reasoning_checks) h.push(sec('Reasoning checks', take('reasoning_checks').map(c => `<details class="sheet tight"><summary>${fmt(c.question)}</summary>${bookLines([{ text: c.answer }])}</details>`).join(''), 'var(--prac)'));
+  if (o.practice && o.practice.length && o.practice.every(isRef)) h.push(sec('Every real question, easiest first', `<div>${take('practice').map(r => `<div class="qli">${qref(r)}${r.difficulty ? dots(r.difficulty) : ''}${r.marks ? `<span class="small muted mono">${r.marks} marks</span>` : ''}<span class="det">${fmt((IX.parts[r.pid] || {}).context || '')}</span></div>`).join('')}</div>`, 'var(--prac)'));
   if (o.practice) h.push(sec('Practice', take('practice').map((p, i) => `<article class="sheet tight stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b>${i + 1}.</b><span class="small muted">${p.marks ? p.marks + ' marks' : ''}${p.level ? ' · ' + esc(p.level) : ''}</span></div><p>${fmt(p.question)}</p><details><summary class="small" style="color:var(--pen)"><span class="disc">›</span> Answer and solution</summary><p class="small" style="margin-top:6px"><b>Answer:</b> ${fmt(p.answer)}</p>${p.solution ? bookLines(markLines([].concat(p.solution))) : ''}</details></article>`).join(''), 'var(--prac)'));
   if (o.real_questions) h.push(sec('Real questions', qrefs(take('real_questions'))));
   const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !done.has(k)));
@@ -1788,6 +1794,7 @@ function lessonListPage(key, pid, label, emptyWhat, file) {
     const list = findList(d); const idOf = (o, i) => String(o && o.id != null ? o.id : i);
     const intro = Array.isArray(d) ? {} : Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== list && !['schema', 'verification', 'meta', 'sources'].includes(k)));
     const sel = item != null ? list.findIndex((o, i) => idOf(o, i) === item) : -1;
+    if (list.some(o => o.practice && o.practice.some && o.practice.some(isRef))) await need('parts');
     const rail = `<nav class="rail sheet tight" aria-label="${esc(P0.title)}"><a class="li" href="#${pid}" style="--c:var(--learn)"${sel < 0 ? ' aria-current="true"' : ''}><span class="m">Overview</span></a>${list.map((o, i) => `<a class="li" href="#${pid}-${esc(idOf(o, i))}" style="--c:${GROUPS[P0.grp].c}"${i === sel ? ' aria-current="true"' : ''}><span class="r" style="min-width:1.4em">${i + 1}</span><span class="m">${fmt(titleOf(o) || label + ' ' + (i + 1))}</span></a>`).join('')}</nav>`;
     let body;
     if (sel >= 0) { const o = list[sel]; body = `<article class="stack lg"><header class="phead"><span class="gl" style="--c:${GROUPS[P0.grp].c}">${esc(label)} ${sel + 1} of ${list.length}</span><h1 style="font-size:1.6rem">${fmt(titleOf(o) || label)}</h1></header>${lessonHtml(o)}<div class="row">${sel > 0 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel - 1], sel - 1))}">← ${fmt(titleOf(list[sel - 1]) || 'Previous')}</a>` : ''}${sel < list.length - 1 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel + 1], sel + 1))}">${fmt(titleOf(list[sel + 1]) || 'Next')} →</a>` : ''}</div></article>`; }
@@ -1873,7 +1880,7 @@ const C_ = k => () => (D.core.counts[k] || '');
 Object.assign(PG['learn-cards'], { count: C_('cards') }); Object.assign(PG['learn-wording'], { count: C_('statements') });
 Object.assign(PG['learn-gaps'], { count: C_('gaps') }); Object.assign(PG['exam-nearmiss'], { count: C_('traps') });
 Object.assign(PG['prac-set'], { count: C_('practice') }); Object.assign(PG['prac-old'], { count: C_('oldspec') });
-Object.assign(PG['learn-extra'], { count: () => '7' });
+Object.assign(PG['learn-extra'], { count: C_('extra') });
 /* ================= boot ================= */
 (async function boot() {
   const t = store.get('theme', 'system'); if (t !== 'system') document.documentElement.setAttribute('data-theme', t);

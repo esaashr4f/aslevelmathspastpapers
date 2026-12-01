@@ -503,6 +503,7 @@ def main():
                    'gaps': len(gaps if isinstance(gaps, list) else gaps.get('items', [])),
                    'traps': sum(len(c['traps']) for c in loaded.get('nearmiss', {}).get('chapters', [])),
                    'practice': len((loaded.get('practice') or {}).get('questions', [])) if isinstance(loaded.get('practice'), dict) else 0,
+                   'extra': len((loaded.get('extra') or {}).get('lessons', [])) if isinstance(loaded.get('extra'), dict) else 0,
                    'oldspec': len(old['items']) if old else 0},
         'papers': papers,
         'sessions': [s for s in SESSION_ORDER if any(pp['slug'] == s for pp in papers)],
