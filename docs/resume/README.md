@@ -30,3 +30,4 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 - data/marks-method.json: about 10 audit fixes + fixes-W0 were applied to the data file directly. Do NOT regenerate it from tools/builds/marks-method without first porting those fixes into the scripts (see analysis/audit-*-fixes.json, analysis/fixes-W0.json).
 - memorise: after tools/builds/memorise/build.py always re-run memorise-enrich/apply.py.
 - walkthroughs: data/walkthroughs/*.json → python3 tools/combine_walkthroughs.py → data/question-walkthroughs.json → tools/merge.py.
+- data/walkthroughs/*.json were patched after their builders ran (audit-W fixes + jargon expansions on first use). Do not re-run tools/builds/walkthroughs/* without porting those.
