@@ -1,0 +1,685 @@
+# Skill definitions. Format: "@key AREA [learn-last]" then tagged lines:
+# S statement | K knowledge ids | P prerequisite keys | C spec codes | W working step (one per line, "mark: action")
+# Q example question | L line || mark || why | A answer | V sympy check (Python expression that must be True)
+# V verbal = example has no number to check.
+
+@idx ALG
+S Simplify a product, quotient or power of powers of x into a single power of x using the index laws.
+K R-indices
+C 1.02a
+W M1: write every factor as a power of x (√x = x^(1/2), 1/x² = x^(-2)) and show one correct combined step
+W A1: add indices when multiplying, subtract when dividing, multiply when raising a power to a power
+Q Write (x²√x / x)³ as a single power of x. [2]
+L x²·x^(1/2)/x = x^(3/2) || M1 || correct first combination of indices
+L (x^(3/2))³ = x^(9/2) || A1 || power of a power: multiply 3/2 by 3
+A x^(9/2)
+V simplify((X**2*sqrt(X)/X)**3 - X**Rational(9,2))==0
+
+@idxf ALG
+S Evaluate or rewrite negative and fractional indices exactly, splitting a^(m/n) into an integer power and a root (3^(7/2) = 27√3).
+K R-indices R-surds
+P idx
+C 1.02a
+W M1: show an intermediate step that splits the index, e.g. 3^(7/2) = 3³ × 3^(1/2)
+W A1: give the exact simplified value in the requested form
+Q Write 5^(5/2) in the form a√b with a an integer and b prime. [2]
+L 5^(5/2) = 5² × 5^(1/2) || M1 || split 5/2 = 2 + 1/2
+L = 25√5 || A1 || exact form
+A 25√5
+V simplify(Integer(5)**Rational(5,2) - 25*sqrt(5))==0
+
+@surd ALG
+S Simplify a surd by taking out square factors (√45 = 3√5) and collect like surds.
+K R-surds
+C 1.02b
+W B1: write √(ab) = √a√b with a the largest square factor
+Q Simplify √72 + √50. [2]
+L √72 = 6√2 and √50 = 5√2 || B1 || largest square factors 36 and 25
+L = 11√2 || B1 || collect like surds
+A 11√2
+V simplify(sqrt(72)+sqrt(50)-11*sqrt(2))==0
+
+@rat ALG
+S Rationalise a denominator a + b√c by multiplying top and bottom by the conjugate a − b√c, then simplify.
+K R-surds
+P surd exp
+C 1.02b
+W M1: multiply numerator and denominator by the conjugate of the denominator
+W A1: denominator becomes a² − b²c (a whole number); numerator expanded
+W A1: simplified exact answer in the requested form
+Q Write 4/(3 − √5) in the form p + q√5. [3]
+L 4(3 + √5)/((3 − √5)(3 + √5)) || M1 || multiply by the conjugate
+L denominator = 9 − 5 = 4 || A1 || difference of two squares
+L = 3 + √5 || A1 || cancel the 4
+A 3 + √5
+V simplify(4/(3-sqrt(5)) - (3+sqrt(5)))==0
+
+@surdlin ALG
+S Solve a linear equation with surd coefficients: collect the x terms, factorise out x, divide, then rationalise.
+K R-surds
+P rat surd
+C 1.02b
+W M1: collect x terms on one side and factorise out x
+W M1: divide and rationalise the resulting denominator
+W A1: exact answer in the requested form a + b√c
+Q Solve x√3 + 4 = x + 10, giving x as a + b√3. [3]
+L x(√3 − 1) = 6 || M1 || collect and factorise
+L x = 6(√3 + 1)/(3 − 1) || M1 || rationalise with √3 + 1
+L x = 3 + 3√3 || A1 || simplified
+A x = 3 + 3√3
+V simplify(solve(x*sqrt(3)+4-x-10,x)[0]-(3+3*sqrt(3)))==0
+
+@sqrteq ALG
+S Solve an equation containing a square root by isolating it, squaring both sides and checking each answer in the original equation.
+K T-solve-quadratic R-indices
+P qfac
+C 1.02f
+W M1: square both sides (after isolating the root)
+W A1: solve the resulting equation; keep only answers that satisfy the original
+Q Solve √(x² + 9) = 5. [2]
+L x² + 9 = 25 || M1 || square both sides
+L x = ±4 (both check: √25 = 5) || A1 || both satisfy the original
+A x = 4 or x = −4
+V set(solve(x**2+9-25,x))=={4,-4}
+
+@exp ALG
+S Expand products of two or three brackets, collecting like terms.
+K T-expand-factorise
+C 1.02j
+W B1: multiply every term in one bracket by every term in the other; collect like terms
+Q Expand t(t − 2)(5 − t). [1]
+L (t² − 2t)(5 − t) = −t³ + 7t² − 10t || B1 || multiply out and collect
+A −t³ + 7t² − 10t
+V expand(t*(t-2)*(5-t)) == -t**3+7*t**2-10*t
+
+@fcf ALG
+S Factorise by taking out the highest common factor, including powers of x and fractional powers (x³ − 4x = x(x² − 4)).
+K T-expand-factorise
+C 1.02j
+W B1: take out the highest common factor of every term, including the lowest power of x
+Q Factorise a^(5/2) − a^(3/2). [1]
+L a^(3/2)(a − 1) || B1 || take out the lowest power a^(3/2)
+A a^(3/2)(a − 1)
+V simplify(X**Rational(3,2)*(X-1) - (X**Rational(5,2)-X**Rational(3,2)))==0
+
+@dots ALG
+S Factorise a difference of two squares, a² − b² = (a − b)(a + b), including with surds (a − 1 = (√a − 1)(√a + 1)).
+K T-expand-factorise
+P fcf
+C 1.02j
+W M1: recognise two squares subtracted and write (a − b)(a + b)
+Q Factorise 9x² − 25 and x − 4 (x > 0). [2]
+L 9x² − 25 = (3x − 5)(3x + 5) || M1 || (3x)² − 5²
+L x − 4 = (√x − 2)(√x + 2) || M1 || (√x)² − 2²
+A (3x − 5)(3x + 5); (√x − 2)(√x + 2)
+V expand((3*x-5)*(3*x+5))==9*x**2-25 and simplify((sqrt(X)-2)*(sqrt(X)+2)-(X-4))==0
+
+@algfrac ALG
+S Simplify an algebraic fraction by factorising top and bottom and cancelling common factors.
+K T-simplify-fractions T-expand-factorise
+P fcf dots
+C 1.02j
+W M1: factorise numerator and denominator fully
+W A1: cancel common factors and write in the requested form
+Q Simplify (x² − 9)/(x² + x − 6). [2]
+L (x − 3)(x + 3)/((x + 3)(x − 2)) || M1 || factorise both
+L = (x − 3)/(x − 2) || A1 || cancel (x + 3)
+A (x − 3)/(x − 2)
+V simplify((x**2-9)/(x**2+x-6) - (x-3)/(x-2))==0
+
+@qfac ALG
+S Solve a quadratic equation = 0 by factorising (rearranging to = 0 first), or by the calculator equation solver when allowed, and state both roots.
+K T-solve-quadratic T-expand-factorise
+P exp
+C 1.02d 1.02f
+W M1: rearrange to ax² + bx + c = 0 and factorise (or use a correct method)
+W A1: both roots from the factors
+Q Solve 2x² + 5x − 3 = 0. [2]
+L (2x − 1)(x + 3) = 0 || M1 || factorise
+L x = 1/2 or x = −3 || A1 || both roots
+A x = 1/2, −3
+V set(solve(2*x**2+5*x-3,x))=={Rational(1,2),-3}
+
+@qform ALG
+S Solve a quadratic with the quadratic formula and give the roots exactly in surd form, choosing the root the question allows.
+K R-quadratic-formula T-solve-quadratic
+P qfac surd
+C 1.02d 1.02f
+W M1: substitute a, b, c correctly into x = (−b ± √(b² − 4ac))/2a
+W A1: simplify the surd and give the exact root(s); reject any not allowed
+Q Find the exact positive root of 3k² − 4k − 2 = 0. [2]
+L k = (4 ± √(16 + 24))/6 || M1 || formula with a = 3, b = −4, c = −2
+L = (2 + √10)/3 (positive root) || A1 || √40 = 2√10, divide by 2
+A k = (2 + √10)/3
+V simplify(max(solve(3*k**2-4*k-2,k), key=lambda s: float(s)) - (2+sqrt(10))/3)==0
+
+@cts ALG
+S Complete the square for x² + bx + c: write (x + b/2)² − (b/2)² + c.
+K T-complete-square R-completed-square
+P exp
+C 1.02e
+W M1: write (x + b/2)² ± a constant
+W A1: correct constant c − (b/2)²
+Q Write x² − 10x + 7 as (x + p)² + q. [2]
+L (x − 5)² − 25 + 7 || M1 || half the coefficient of x
+L (x − 5)² − 18 || A1 || constant
+A (x − 5)² − 18
+V expand((x-5)**2-18)==x**2-10*x+7
+
+@cts2 ALG
+S Complete the square for ax² + bx + c with a ≠ 1: take a out of the x terms to get a(x + p)² + q.
+K T-complete-square
+P cts
+C 1.02e
+W B1: a outside the bracket: a(x² + (b/a)x) + c
+W B1: correct bracket (x + b/2a)²
+W B1: correct constant q = c − b²/4a
+Q Write 2x² + 12x + 5 in the form a(x + b)² + c. [3]
+L 2(x² + 6x) + 5 || B1 || a = 2
+L 2(x + 3)² − 18 + 5 || B1 || bracket (x + 3)²
+L 2(x + 3)² − 13 || B1 || c = −13
+A 2(x + 3)² − 13
+V expand(2*(x+3)**2-13)==2*x**2+12*x+5
+
+@vtx ALG
+S Read the turning point (−p, q) and line of symmetry x = −p from a(x + p)² + q, and say whether it is a minimum (a > 0) or maximum (a < 0).
+K R-completed-square
+P cts2
+C 1.02d 1.02e
+W B1: x-coordinate −p (the value making the bracket zero)
+W B1: y-coordinate q
+Q State the turning point of y = 3(x − 4)² + 1 and its nature. [2]
+L x = 4 (bracket zero) || B1 || x-coordinate
+L y = 1, minimum since 3 > 0 || B1 || y-coordinate and nature
+A minimum at (4, 1)
+V solve(diff(3*(x-4)**2+1,x),x)==[4] and (3*(x-4)**2+1).subs(x,4)==1
+
+@vbuild ALG
+S Build a quadratic from its vertex and one other point: write k(x − h)² + m, substitute the point to find k, then expand.
+K R-completed-square T-expand-factorise
+P vtx exp
+C 1.02d 1.02e
+W M1: write k(x − h)² + m using the vertex (h, m)
+W M1: substitute the given point to find k
+W A1: expand to the required form (show-that: show the expansion)
+Q A quadratic has minimum (2, −8) and passes through (0, 4). Find it in the form ax² + bx + c. [3]
+L y = k(x − 2)² − 8 || M1 || vertex form
+L 4 = 4k − 8 so k = 3 || M1 || use (0, 4)
+L y = 3x² − 12x + 4 || A1 || expand
+A y = 3x² − 12x + 4
+V expand(3*(x-2)**2-8)==3*x**2-12*x+4
+
+@ctsroots ALG
+S Use completed-square form p(x + q)² + r (p > 0) to decide the number of real roots: r > 0 none, r = 0 one repeated, r < 0 two.
+K R-completed-square R-discriminant
+P vtx
+C 1.02d
+W M1: relate the sign of r to where the minimum point lies (above, on, below the x-axis)
+W A1: state the number of roots for each case
+Q How many real roots has 2(x − 1)² + 3 = 0? [1]
+L minimum value 3 > 0, so the curve never meets the x-axis: no real roots || B1 || r > 0
+A no real roots
+V solve(2*(x-1)**2+3,x)==[]
+
+@disc ALG
+S Rearrange to ax² + bx + c = 0 and compute the discriminant b² − 4ac, including when a, b or c contain k.
+K R-discriminant T-expand-factorise
+P exp
+C 1.02d
+W B1: rearrange to = 0 and identify a, b, c (with their signs and any k)
+W M1: substitute into b² − 4ac and simplify
+Q Find the discriminant of kx² + (k + 2)x + 1 = 0 in terms of k. [2]
+L a = k, b = k + 2, c = 1 || B1 || identify coefficients
+L (k + 2)² − 4k = k² + 4 || M1 || simplify
+A k² + 4
+V expand((k+2)**2-4*k)==k**2+4
+
+@dcond ALG
+S Choose the discriminant condition for the situation: two distinct roots > 0, repeated root/tangent = 0, no real roots < 0, real roots ≥ 0.
+K R-discriminant
+P disc
+C 1.02d
+W M1: write b² − 4ac (=, <, >, ≥) 0 matching the wording
+Q For which k does x² + 6x + k = 0 have a repeated root? [2]
+L 36 − 4k = 0 || M1 || repeated root means discriminant zero
+L k = 9 || A1 || solve
+A k = 9
+V solve(36-4*k,k)==[9]
+
+@dsolve ALG
+S Solve the resulting equation or inequality in k from the discriminant condition, and use the k found (e.g. the repeated root x = −b/2a).
+K R-discriminant T-solve-inequality
+P dcond qcrit
+C 1.02d
+W M1: solve the equation/inequality in k
+W A1: correct value(s) or set of k; reject values the question excludes
+Q x² + kx + 9 = 0 has a repeated root and k > 0. Find k and the root. [2]
+L k² − 36 = 0, k = 6 (k > 0) || M1 || solve
+L root x = −k/2 = −3 || A1 || repeated root
+A k = 6, x = −3
+V solve(x**2+6*x+9,x)==[-3]
+
+@hid ALG
+S Spot a quadratic in disguise (in x³, √x, x^(3/2), eˣ, sin x, (x + 2)², ...), substitute u for it, and solve the quadratic in u.
+K T-solve-quadratic R-indices
+P qfac idx
+C 1.02f
+W M1: substitute u (state u = x³ etc.) to get au² + bu + c = 0
+W A1: solve for u
+Q Solve x⁶ − 9x³ + 8 = 0 (first step). [2]
+L let u = x³: u² − 9u + 8 = 0 || M1 || quadratic in x³
+L (u − 1)(u − 8) = 0, u = 1 or 8 || A1 || solve
+A x³ = 1 or 8
+V set(solve(x**2-9*x+8,x))=={1,8}
+
+@hidback ALG
+S Convert each u-solution back to x and reject impossible ones with a reason (√x = −5, eˣ = −1, sin x = −3, (x + 2)² = −2 have no solution).
+K T-solve-quadratic R-exp-graphs V-detailed-reasoning
+P hid
+C 1.02f
+W B1: state which u value is rejected and why
+W A1: correct x value(s) from the valid u
+Q Solve x − 2√x − 15 = 0. [3]
+L u = √x: u² − 2u − 15 = 0, u = 5 or −3 || M1 || quadratic in √x
+L √x = −3 is impossible since √x ≥ 0 || B1 || reject with reason
+L x = 25 || A1 || square
+A x = 25
+V solve(X-2*sqrt(X)-15,X)==[25]
+
+@sim2 ALG
+S Solve two linear simultaneous equations by elimination or substitution (calculator allowed when not DR).
+K T-simultaneous
+C 1.02c
+W M1: eliminate one unknown
+W A1: both values
+Q Solve 2a + b = 7 and 3a − b = 8. [2]
+L add: 5a = 15, a = 3 || M1 || eliminate b
+L b = 1 || A1 || substitute back
+A a = 3, b = 1
+V solve([2*a+b-7,3*a-b-8],[a,b])=={a:3,b:1}
+
+@simsub ALG
+S Substitute a linear equation (or one curve's expression) into the other equation to get a single quadratic in one variable, rearranged to = 0.
+K T-simultaneous T-intersections
+P exp
+C 1.02c 1.02q
+W M1: make one variable the subject of the linear equation and substitute
+W A1: correct three-term quadratic = 0
+Q Reduce y = x² − 3x + 1 and y = 2x − 5 to a quadratic. [2]
+L x² − 3x + 1 = 2x − 5 || M1 || equate
+L x² − 5x + 6 = 0 || A1 || rearrange
+A x² − 5x + 6 = 0
+V expand((x**2-3*x+1)-(2*x-5))==x**2-5*x+6
+
+@simpair ALG
+S Substitute each solution back into the linear equation to find the other coordinate and write the intersection points as correctly paired coordinates.
+K T-simultaneous
+P simsub qfac
+C 1.02c
+W M1: substitute each value back into the simpler equation
+W A1: points written as pairs (x, y)
+Q Finish: x² − 5x + 6 = 0 with y = 2x − 5. [2]
+L x = 2 or 3, y = 2(2) − 5 = −1, y = 1 || M1 || substitute back
+L (2, −1) and (3, 1) || A1 || paired
+A (2, −1), (3, 1)
+V solve([y-(x**2-3*x+1), y-(2*x-5)],[x,y])==[(2,-1),(3,1)]
+
+@linineq ALG
+S Solve a linear inequality, reversing the sign when multiplying or dividing by a negative number.
+K R-inequality-rules
+C 1.02g
+W A1: isolate x; reverse the inequality if dividing by a negative
+Q Solve 5 − 3x < 11. [1]
+L −3x < 6 so x > −2 || A1 || divide by −3 reverses the sign
+A x > −2
+V solve_univariate_inequality(5-3*x<11,x,relational=False)==Interval.open(-2,oo)
+
+@qcrit ALG
+S Find the critical values of a quadratic inequality by solving the related equation = 0.
+K T-solve-inequality T-expand-factorise
+P qfac
+C 1.02g
+W M1: rearrange to quadratic (>, <) 0 and factorise or use the formula
+W A1: both critical values
+Q Find the critical values for x² − x − 12 > 0. [2]
+L (x − 4)(x + 3) || M1 || factorise
+L x = 4, x = −3 || A1 || critical values
+A −3 and 4
+V set(solve(x**2-x-12,x))=={-3,4}
+
+@qreg ALG
+S Choose the correct region from a sketch of the parabola: for a > 0, '> 0' is outside the roots (two parts), '< 0' is between them.
+K T-solve-inequality R-inequality-rules
+P qcrit skq
+C 1.02g
+W M1: decide inside or outside from the sketch
+W A1: inequality with correct strict/non-strict signs
+Q Solve x² − x − 12 > 0. [2]
+L positive parabola is above the axis outside its roots || M1 || choose outside
+L x < −3 or x > 4 || A1 || two separate parts
+A x < −3 or x > 4
+V solve_univariate_inequality(x**2-x-12>0,x,relational=False)==Union(Interval.open(-oo,-3),Interval.open(4,oo))
+
+@setn ALG
+S Write a solution set in set notation {x : x < −3} ∪ {x : x > 4} or interval notation (2, 5/2], with the right brackets.
+K V-intervals
+P qreg
+C 1.02h
+W B1: two separate parts joined with ∪ (never ∩, never 'and' for 'or'); open/closed brackets match strict/non-strict
+Q Write x < −3 or x > 4 in set notation. [1]
+L {x : x < −3} ∪ {x : x > 4} || B1 || union of two sets
+A {x : x < −3} ∪ {x : x > 4}
+V Union(Interval.open(-oo,-3),Interval.open(4,oo)).contains(5)
+
+@ineqctx ALG
+S Form an inequality from a context (area, volume, cost) and apply the physical constraints (lengths > 0) to the final range.
+K T-solve-inequality V-context
+P qreg
+C 1.02g
+W M1: write the inequality from the context
+W M1: rearrange to a three-term quadratic (≤ or ≥) 0
+W A1: combine with the constraints, e.g. side x − 2 > 0 gives x > 2
+Q A rectangle has sides x − 1 and x + 3 and area at most 12. Find the possible x. [3]
+L (x − 1)(x + 3) ≤ 12 || M1 || form inequality
+L x² + 2x − 15 ≤ 0, −5 ≤ x ≤ 3 || M1 || solve quadratic
+L x − 1 > 0 so 1 < x ≤ 3 || A1 || length must be positive
+A 1 < x ≤ 3
+V solve_univariate_inequality((x-1)*(x+3)<=12,x,relational=False)==Interval(-5,3)
+
+@regineq ALG
+S Write the inequalities (with ≤/≥ when boundaries are included) that define a region bounded by given lines and curves.
+K R-inequality-rules V-intervals
+C 1.02i
+W B1: one inequality per boundary, the sign chosen by testing a point inside the region
+Q Region inside x ≥ 0 between y = 4 − x (above) and y = x² − 4 (below). [3]
+L y ≤ 4 − x || B1 || below the line
+L y ≥ x² − 4 || B1 || above the curve
+L x ≥ 0 || B1 || right of the y-axis
+A y ≤ 4 − x, y ≥ x² − 4, x ≥ 0
+V (1 <= 4-1) and (1 >= 1**2-4)
+
+@regshade ALG
+S Shade the region satisfying a set of inequalities on a given graph, checking each boundary with a test point.
+K R-inequality-rules T-solve-inequality
+P regineq
+C 1.02i
+W B1: region on the correct side of each boundary
+W B1: all boundaries correct together
+Q Which side of y = 2 − x is y ≥ 2 − x? [1]
+L test (0, 0): 0 ≥ 2 is false, so shade the side not containing the origin (above the line) || B1 || test point
+A above the line
+V not (0 >= 2-0)
+
+@ftshow ALG
+S Show that (ax − b) is a factor using the factor theorem: evaluate f(b/a) with working, get 0, and conclude.
+K R-factor-theorem V-show-that
+C 1.02j
+W M1: substitute x = b/a with an intermediate line
+W A1: f(b/a) = 0 so (ax − b) is a factor (conclusion written)
+Q Show (x − 3) is a factor of x³ − 2x² − 5x + 6. [2]
+L f(3) = 27 − 18 − 15 + 6 || M1 || substitute 3
+L = 0, so (x − 3) is a factor || A1 || conclusion
+A f(3) = 0
+V (x**3-2*x**2-5*x+6).subs(x,3)==0
+
+@ftfind ALG
+S Find an unknown coefficient by setting f(root) = 0 for a given factor.
+K R-factor-theorem
+C 1.02j
+W M1: set f(a) = 0
+W A1: solve the linear equation for the coefficient
+Q (x + 2) is a factor of x³ + kx² − 4. Find k. [2]
+L −8 + 4k − 4 = 0 || M1 || f(−2) = 0
+L k = 3 || A1 || solve
+A k = 3
+V solve((x**3+k*x**2-4).subs(x,-2),k)==[3]
+
+@pdiv ALG
+S Find the quadratic factor of a cubic given a linear factor (compare coefficients or divide).
+K T-poly-division
+P ftshow
+C 1.02j
+W M1: write f(x) = (x − a)(px² + qx + r) with p and r from the x³ and constant terms
+W A1: correct quadratic factor
+Q Find the quadratic factor of x³ − 2x² − 5x + 6 given (x − 3) is a factor. [2]
+L (x − 3)(x² + qx − 2) || M1 || p = 1, r = 6/(−3) = −2
+L x² + x − 2 || A1 || q from the x² term: q − 3 = −2
+A x² + x − 2
+V expand((x-3)*(x**2+x-2))==x**3-2*x**2-5*x+6
+
+@cubfac ALG
+S Factorise a cubic fully into linear factors and solve cubic = 0 (DR: show the factorisation).
+K T-poly-division T-expand-factorise
+P pdiv qfac
+C 1.02j
+W A1: fully factorised form
+W A1: all roots
+Q Solve x³ − 2x² − 5x + 6 = 0. [2]
+L (x − 3)(x + 2)(x − 1) = 0 || A1 || factorise the quadratic factor
+L x = 3, −2, 1 || A1 || all roots
+A x = −2, 1, 3
+V set(solve(x**3-2*x**2-5*x+6,x))=={-2,1,3}
+
+@cub1root ALG
+S Show a cubic equation has only one real root: its quadratic factor has discriminant < 0.
+K R-discriminant T-poly-division
+P pdiv dcond
+C 1.02d 1.02j
+W M1: discriminant of the quadratic factor
+W A1: it is negative, so the only real root comes from the linear factor
+Q Show (x − 1)(x² + 2x + 5) = 0 has exactly one real root. [2]
+L b² − 4ac = 4 − 20 = −16 || M1 || discriminant
+L < 0 so the quadratic has no real roots; only x = 1 || A1 || conclusion
+A one real root x = 1
+V solve((x-1)*(x**2+2*x+5),x)==[1]
+
+@prop ALG
+S Use direct or inverse proportion y = kxⁿ: find k from one pair of values, then use the formula.
+K R-proportion
+P idx
+C 1.02r
+W M1: write y = kxⁿ (or k/xⁿ) and find k
+W M1: rearrange for the unknown
+W A1: value
+Q P ∝ v³ and P = 40 when v = 2. Find v when P = 135. [3]
+L k = 40/8 = 5 || M1 || find k
+L v³ = 135/5 = 27 || M1 || rearrange
+L v = 3 || A1 || cube root
+A v = 3
+V solve(5*X**3-135,X)==[3]
+
+@shapes ALG
+S Know the shapes of polynomial graphs: end behaviour from the sign of the leading term and degree, a repeated root touches the axis, the number of x-axis crossings.
+K R-curve-shapes
+C 1.02m 1.02n
+W B1: sign and degree of the leading term fix both ends; double roots touch, single roots cross
+Q How does y = −(x − 1)²(x + 2) behave? [1]
+L leading term −x³: up on the left, down on the right; touches the axis at x = 1, crosses at x = −2 || B1 || shape facts
+A as described
+V expand(-(x-1)**2*(x+2)).coeff(x,3)==-1
+
+@skq ALG
+S Sketch a quadratic: correct orientation, x-intercepts from the roots, y-intercept, vertex in the right quadrant.
+K T-sketch-curve R-curve-shapes
+P qfac shapes
+C 1.02d 1.02n
+W B1: roots marked on the x-axis
+W B1: correct shape (∪ for a > 0) with intercepts labelled
+W B1: y-intercept (0, c)
+Q Key features for a sketch of y = 2x² − 5x − 3. [3]
+L roots x = −1/2, 3 || B1 || (2x + 1)(x − 3)
+L positive parabola, minimum below the axis between the roots || B1 || shape
+L y-intercept (0, −3) || B1 || x = 0
+A roots −1/2 and 3, y-intercept −3
+V set(solve(2*x**2-5*x-3,x))=={Rational(-1,2),3}
+
+@skc ALG
+S Sketch a cubic from its factorised form: orientation, all intercepts, touching at a repeated root.
+K T-sketch-curve R-curve-shapes
+P shapes fcf
+C 1.02n
+W M1: factorise (or find turning points)
+W M1: correct orientation and overall shape
+W A1: intercepts placed and labelled; repeated root touches
+Q Sketch features of y = x(x − 2)². [3]
+L roots 0 and 2 (double) || M1 || factorised
+L positive cubic: from bottom-left to top-right || M1 || orientation
+L passes through O, touches the axis at (2, 0) || A1 || repeated root
+A crosses at 0, touches at 2
+V factor(x**3-4*x**2+4*x)==x*(x-2)**2
+
+@skr ALG
+S Sketch y = a/x and y = a/x² with both branches in the right quadrants and the axes as asymptotes.
+K R-curve-shapes T-sketch-curve
+C 1.02o
+W B1: correct branches (a/x: quadrants 1 and 3 for a > 0; a/x²: quadrants 1 and 2 for a > 0, 3 and 4 for a < 0)
+W B1: approaching both axes without touching
+Q Which quadrants contain y = −3/x²? [1]
+L −3/x² < 0 for all x ≠ 0: quadrants 3 and 4, symmetric about the y-axis || B1 || sign of y
+A quadrants 3 and 4
+V (-3/x**2).subs(x,2)<0 and (-3/x**2).subs(x,-2)<0
+
+@intercepts ALG
+S Find the axis intercepts of a curve, including in terms of parameters (put y = 0 for x-intercepts, x = 0 for the y-intercept).
+K T-sketch-curve T-expand-factorise
+P shapes
+C 1.02n
+W B1: x-intercepts from each factor
+W B1: y-intercept by putting x = 0
+Q Intercepts of y = (x + a)(x − 2a)(x − b). [2]
+L x = −a, 2a, b || B1 || each factor zero
+L y = (a)(−2a)(−b) = 2a²b || B1 || x = 0
+A (−a,0), (2a,0), (b,0), (0, 2a²b)
+V ((x+a)*(x-2*a)*(x-b)).subs(x,0)==2*a**2*b
+
+@whichgraph ALG
+S Decide which of several graphs could be y = f(x) and give a reason why each other graph cannot (wrong end behaviour, wrong number of roots, touching instead of crossing).
+K R-curve-shapes
+P shapes
+C 1.02m 1.02n
+W B1: correct graph chosen
+W B1: one specific reason per rejected graph
+Q Why can a graph crossing the x-axis 3 times not be y = (x − 1)(x − 2)(x − 3)(x − 4)? [1]
+L the quartic has 4 distinct roots so must cross 4 times || B1 || count roots
+A it has 4 distinct real roots
+V len(solve((x-1)*(x-2)*(x-3)*(x-4),x))==4
+
+@rootsgraph ALG
+S Solve an equation approximately from a graph: rearrange f(x) = 0 into (given curve) = (line or curve), draw it, read the intersections, and count them for the number of roots.
+K T-intersections
+P simsub
+C 1.02p 1.02q
+W M1: rearrange so one side is the plotted curve; the other side is the line/curve to draw
+W A1: the line drawn and roots read at the intersections (accuracy from the scale)
+Q To solve x² − 3x + 1 = 0 using y = x² − 4x + 3, which line is drawn? [2]
+L x² − 4x + 3 = −x + 2 || M1 || subtract (x² − 3x + 1) rearranged
+L draw y = 2 − x || A1 || line
+A y = 2 − x
+V expand((x**2-4*x+3)-(2-x))==x**2-3*x+1
+
+@kroots ALG
+S Find the values of k for which f(x) + k = 0 has a given number of roots using the turning points (shift the graph vertically).
+K T-intersections R-transformations
+P stat rootsgraph
+C 1.02p
+W M1: identify critical k from the turning-point y-values
+W A1: inequality for k
+Q y = x³ − 3x has turning points (−1, 2), (1, −2). For which k does x³ − 3x + k = 0 have one real root? [2]
+L shifting by k: one root when the curve lies wholly above or below at both turning points || M1 || critical k = ±2
+L k > 2 or k < −2 || A1 || inequality
+A k < −2 or k > 2
+V len(real_roots(x**3-3*x+3))==1 and len(real_roots(x**3-3*x+1))==3
+
+@linfactors ALG
+S Relate the number of x-axis crossings of a polynomial to the number of real linear factors.
+K R-factor-theorem R-curve-shapes
+P shapes ftshow
+C 1.02j 1.02n
+W B1: each real linear factor gives an x-intercept; one intersection means at most one real linear factor
+Q y = f(x), a cubic, meets the x-axis once (not touching). Can f be a product of three real linear factors? [1]
+L no: three real linear factors (not repeated) would give three intercepts || B1 || reason
+A no
+V len(real_roots(x**3+x+1))==1
+
+@graphineq ALG
+S Use a given graph to state where f(x) < k (or > k): read the x-ranges where the curve is below (above) the line y = k.
+K T-solve-inequality T-intersections
+P rootsgraph
+C 1.02g 1.02p
+W B1: each correct range read from the graph
+Q y = (x − 1)(x − 3) is below y = 0 where? [1]
+L between the roots: 1 < x < 3 || B1 || curve below the axis
+A 1 < x < 3
+V solve_univariate_inequality((x-1)*(x-3)<0,x,relational=False)==Interval.open(1,3)
+
+@trans ALG
+S Translate a graph: y = f(x − a) + b moves it by vector (a, b); replace x by (x − a) in the equation.
+K R-transformations
+C 1.02w
+W M1: replace x by x − a (shift right by a) / add b
+W A1: equation including 'y ='
+Q Translate y = 1/x² by 3 units in the positive x-direction. [2]
+L replace x by x − 3 || M1 || horizontal shift
+L y = 1/(x − 3)² || A1 || equation
+A y = 1/(x − 3)²
+V (1/(x-3)**2).subs(x,4)==(1/x**2).subs(x,1)
+
+@stretch ALG
+S Stretch a graph: y = af(x) is a stretch parallel to the y-axis, factor a; y = f(ax) is parallel to the x-axis, factor 1/a.
+K R-transformations
+C 1.02w
+W M1: multiply f by a, or replace x by ax
+W A1: equation / scale factor with direction
+Q Stretch y = √(x + 1) parallel to the x-axis, scale factor 1/2. [2]
+L replace x by 2x || M1 || factor 1/2 means x → 2x
+L y = √(2x + 1) || A1 || equation
+A y = √(2x + 1)
+V sqrt(2*x+1).subs(x,Rational(3,2))==sqrt(x+1).subs(x,3)
+
+@reflect ALG
+S Reflect a graph: y = −f(x) in the x-axis, y = f(−x) in the y-axis.
+K R-transformations
+C 1.02w
+W B1: correct mirror line named / every point (x, y) mapped correctly
+Q Image of (2, 5) on y = f(x) for y = f(−x). [1]
+L reflection in the y-axis: (−2, 5) || B1 || x changes sign
+A (−2, 5)
+V (-2)*(-1)==2
+
+@imgpt ALG
+S Find the image of a point under a translation, stretch or reflection.
+K R-transformations
+P trans stretch reflect
+C 1.02w
+W B1: each coordinate transformed correctly
+Q (4, 6) is on y = g(x). Find its image on y = 3g(x) and on y = g(2x). [2]
+L y = 3g(x): (4, 18) || B1 || y multiplied by 3
+L y = g(2x): (2, 6) || B1 || x divided by 2
+A (4, 18); (2, 6)
+V 3*6==18 and Rational(4,2)==2
+
+@desctrans ALG
+S Describe a single transformation fully: its type (translation, stretch, reflection) and its vector, scale factor and direction, or mirror line.
+K R-transformations V-determine
+P trans stretch reflect
+C 1.02w
+W B1: the type named
+W B1: the vector / scale factor and direction / mirror line
+Q Describe the transformation from y = x² to y = (x + 4)² − 1. [2]
+L translation || B1 || type
+L by vector (−4, −1) || B1 || vector
+A translation by (−4, −1)
+V expand((x+4)**2-1).subs(x,-4)==-1
+
+@drawtrans ALG
+S Draw a transformed graph on given axes so that it passes through the images of the key points (intercepts, turning points).
+K R-transformations T-sketch-curve
+P imgpt
+C 1.02w
+W M1: correct type of movement, approximately correct shape and position
+W A1: the images of all key points
+Q y = f(x) passes through (−1, 0), (1, 2), (3, 0). Key points of y = f(x + 2)? [2]
+L shift left by 2 || M1 || horizontal translation
+L (−3, 0), (−1, 2), (1, 0) || A1 || key points
+A (−3,0), (−1,2), (1,0)
+V [p-2 for p in (-1,1,3)]==[-3,-1,1]

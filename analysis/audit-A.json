@@ -1,6 +1,6 @@
 {
- "partial": true,
- "checked": "Items 0–18 read in full (F-binomial-series … R-trig-identities). Every number in their concrete cases, worked examples and reasoning checks was recomputed (by hand or in Python). About 35 mark-scheme claims were checked against text/*-ms.txt or the PDF. Confirmed correct: P2 jun2019 4(a)/1, P1 jun2018 1(ii)/2(i)/2(ii)/6(i)/6(ii)/8, P2 jun2018 8 ('a=27 no working 0/9'), P2 jun2023 1/2/4(a) MR−2/4(b), P2 jun2024 3(a), P2 jun2025 4(c)/7(b), P1 jun2022 7(a) (non-strict), P1 nov2021 6/12(a), P2 nov2020 4(a) (long division no marks), P1 jun2026 1(b)/3(b), P2 jun2018 4(i)-(iii). Items 19–45 NOT yet checked.",
+ "partial": false,
+ "checked": "All 46 items (0–45) read in full. Items 0–18 in the first pass; items 19–45 (R-trig-graphs … T-counter-example) in the second. Every number in the concrete cases, worked examples, mark lines and reasoning checks was recomputed in Python (math/sympy/numpy). That covers roots, logs, trig angles, triangle solutions, log-linear fits, cubic factorisations, binomial terms, vectors and the history facts 2^32+1 = 641×6700417 and 27⁵+84⁵+110⁵+133⁵ = 144⁵. About 35 mark-scheme claims were checked in pass 1 and about 140 in pass 2 (well over 60 in total), against text/*-ms.txt and *-er.txt, with the PDF where the text was garbled (P1 jun2023 7(a)(ii): the scheme has '≥ 0', confirmed). Pass 2 confirmed correct, among others: P2 jun2023 3(a)–(c) (A0 if radians), P2 jun2024 7(a)(ii)/(b), P2 jun2019 6(b), P1 jun2022 4(a)/(b), P2 jun2022 6(a)–(c), P1 jun2025 1(a)/(b)/4(a)/(b)/6(a)/(b)/7(a)/(b), P1 nov2020 3(a)/4(b)/6(a)–(c)/7, P2 nov2020 1/2(a)/4(b)/(c)/11(a) ER, P1 jun2024 1/2(b)/(c)/6/7(b)/9, P2 jun2024 1(a)/2(a)/3(b)/5(a)/(b)/9/11(b), P1 jun2026 4(a)/(b)/7(a)/(b), P2 jun2018 1/3/4(i)/5/6(i)–(v)/7(ii)/9, P1 jun2018 3/4/5/6/7/8, P1 jun2019 2/3(a)(ii)/3(b)/5(a)/(b)/7(a)–(c), P2 jun2019 2(a)/4(b)/5(b)/8(a), P1 jun2022 2(b)/6(a)/(b)/7(a)/(b), P2 jun2022 1/2/3/7(a)/10/11(b), P1 jun2023 1(b)/2(a)–(c)/3(a)/4(a)/(b)/6(a)/7(a)(ii)/8, P2 jun2023 4(b) ER/5(b), P2 jun2025 4(c)/5/6(b)/8(b), P1 nov2021 1(b)/(c)/3(a)/4(a)/(b)/7(a)/(b)/8(b), P2 nov2021 5(b)/7(a)/(b)/10(a), P1/P2 specimen (2(b), 3, 3(a)–(c), 4(a)/(b), 5(a)–(c), 5(b)(i), 6(a)/(b), 7(a), 10(b)), and spec 1.01a/c, 1.06f, 1.10c.",
  "items_checked": [
   0,
   1,
@@ -20,9 +20,7 @@
   15,
   16,
   17,
-  18
- ],
- "items_left": [
+  18,
   19,
   20,
   21,
@@ -51,6 +49,7 @@
   44,
   45
  ],
+ "items_left": [],
  "issues": [
   {
    "item": "R-indices",
@@ -107,7 +106,119 @@
    "evidence": "y = 3(x+1)² + 4 ≥ 4, so 0 < 1/y ≤ 1/4.",
    "fix": "Ask 'Find the greatest value of 1/y, and explain why 1/y has no least value.'",
    "severity": "minor"
+  },
+  {
+   "item": "T-solve-inequality",
+   "where": "traps[5] (P1 jun2024 5(c))",
+   "problem": "The trap 'Forgetting the x < 0 region for 8x − 1/x²' is mathematically false. There is no x < 0 region: for x < 0 both 8x and −1/x² are negative, so 8x − 1/x² < 0. The only solution of 8x − 1/x² ≥ 0 is x ≥ 1/2, which is what the item's own mark line and the scheme give.",
+   "evidence": "(8x³ − 1)/x² ≥ 0 ⇔ x ≥ 1/2 (x ≠ 0), checked. p1-jun2024-ms 5(c): '8x − x⁻² ≥ 0 … x ≥ 1/2, allow >'. p1-jun2024-er 5(c) mentions no such error.",
+   "fix": "Delete the trap, or replace it with a real one: 'multiplying 8x − 1/x² ≥ 0 by x (sign unknown) instead of by x²'.",
+   "severity": "error"
+  },
+  {
+   "item": "T-poly-division",
+   "where": "working.mark_lines[0] (P2 nov2020 4(b))",
+   "problem": "The quadratic factor's constant has the wrong sign: '(2x − 1)(3x² + … − 20)'. For the product's constant to be −20, the quadratic's constant must be +20. The item's next line (3x² − 17x + 20) is correct, so the two lines contradict each other.",
+   "evidence": "p2-nov2020-ms 4(b): '(2x − 1)(3x² + kx + 20)'. sympy: 6x³ − 37x² + 57x − 20 = (2x − 1)(3x − 5)(x − 4).",
+   "fix": "Write (2x − 1)(3x² + kx + 20).",
+   "severity": "error"
+  },
+  {
+   "item": "T-exp-equations",
+   "where": "working.refused[5] (P1 jun2019 7(c)); compare accepted[7]",
+   "problem": "This says the scheme penalised something it actually accepted. The item says crossing out the impossible root is 'NOT enough' in P1 jun2019 7(c) because the B1 needs the rejection 'stated'. But that scheme's B1 guidance accepts 'eg \"Cannot be negative\" or \"Impossible\" or just \"X\"'. The 'Just \"X\" or \"Error\" not enough' rule is from P1 jun2019 3(b) (sin θ = −3), not 7(c).",
+   "evidence": "p1-jun2019-ms 7(c) B1 2.3: 'e^(x/2) = −1 : no solutions stated … eg \"Cannot be negative\" or \"Impossible\" or just \"X\"'. p1-jun2019-ms 3(b) B1: 'Just \"X\" or \"Error\" not enough … because DR'.",
+   "fix": "Cite P1 jun2019 3(b) for 'a cross is not enough'. Say P1 jun2019 7(c) and P2 jun2025 8(b) both accepted a cross or crossing out. Keep the advice to always write a reason.",
+   "severity": "risky"
+  },
+  {
+   "item": "T-complete-square",
+   "where": "working.mark_lines[7], refused[2], what_examiners_expect[3] (P2 jun2022 4)",
+   "problem": "The item says the M1dep* is for equating to r² = 25 and lists 'k from 13 − k = 5' as refused. But the scheme gives the M1dep* for either: 'using either 5 or 5² (e.g., 13 − k = 5 or 13 − k = 25)'. Only the A1 (k = −12 cao) is lost.",
+   "evidence": "p2-jun2022-ms 4: M1dep* 'Setting up an equation for k correctly using either 5 or 5²'.",
+   "fix": "Mark line: 'M1dep* equation for k (13 − k = 25; 13 − k = 5 also earned the M1)'. Refused: 'k = 8 from 13 − k = 5 loses the A1'.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-vector-magnitude",
+   "where": "working.what_examiners_expect[2] (P1 jun2026 4(b)(iii))",
+   "problem": "'|OQ|² = 20, not |OQ| = √20 left with roots' suggests the root form is penalised. The scheme's M1* explicitly allows 'their answer to (b)(i) squared or with √ both sides as appropriate'. What it refuses is equations that still contain i and j.",
+   "evidence": "p1-jun2026-ms 4(b)(iii) M1*: 'Set =20 … (FT their 20 but must be their answer to (b)(i) squared or with √ both sides as appropriate). Do not allow with i and j.'",
+   "fix": "Say: square both sides (√(…) = √20 is accepted, but squaring gives the quadratic directly). Do not present the root form as wrong.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-log-definition",
+   "where": "traps[4] (P1 jun2023 4(a)); detailed_reasoning (P1 jun2025 6(b))",
+   "problem": "(1) The trap 'Rounding 0.7675 to 0.767 …' presents 0.767 as an error, but the scheme accepts any answer in [0.767, 0.768]. The ER calls 0.767 'rounded incorrectly' but says 'few lost marks'. (2) The DR note puts a paraphrase in quotation marks: 'intermediate step required else M1 M0 A0'.",
+   "evidence": "p1-jun2023-ms 4(a): '0.767528… Allow answer in range [0.767, 0.768]'. p1-jun2023-er 4(a). p1-jun2025-ms 6(b): 'An intermediate step must be seen (between first M1 and solution) otherwise M1M0A0.'",
+   "fix": "Trap: 'giving 0.77 (2 s.f.); 0.767 was tolerated by the scheme but is not correctly rounded'. Quote the scheme wording exactly, or remove the quotation marks.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-log-laws",
+   "where": "traps[2], traps[6], detailed_reasoning",
+   "problem": "(1) The trap 'log(kx − 1) + 3 written as log(kx + 2)' is attributed to the ER, but the ER cites a different error: log₂(x² − kx + 1), i.e. subtracting inside the log. (2) The trap 'Giving x = 0 although x > 0 is stated [P1 jun2024 1] (ER)' leaves out that the ER says this 'on this occasion … was not penalised'. (3) The DR note quotes 'must show handling of log₃2 terms else max 2/4'. The scheme says 'NB candidates who do not show ‘handling’ of the terms in log₃2 can score max. 2/4'.",
+   "evidence": "p2-jun2019-er 8(a): 'log2(x² − kx + 1) regularly stated … A few introduced 3² rather than 2³'. p1-jun2024-er Q1. p1-jun2025-ms 6(a).",
+   "fix": "Replace with the ER's error, log₂(x² − (kx − 1)). Add 'not penalised in 2024, but exclude out-of-range values'. Quote the scheme exactly.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-exp-derivative",
+   "where": "working.refused[0] (P2 specimen 3(a)); traps[5] (P2 jun2024 5(a))",
+   "problem": "(1) 'Saying only \"it increases\" … both marks lost' is presented as a scheme ruling, but the specimen scheme says nothing about it (M1 'Gradient of e^kx = ke^kx', E1 'In context'), and the specimen has no ER. (2) The trap 'Taking logs of each term of 3e^(3x) − 21 = 3 separately (ER)' misreports the ER. The ER describes candidates who did NOT differentiate and took logs of the curve equation ('ln y = ln e^(3x) − ln 21x − ln 8').",
+   "evidence": "p2-specimen-qpms 3(a). p2-jun2024-er 5(a).",
+   "fix": "Mark (1) as the item's own judgement, or drop it. Reword (2): 'taking logs of the curve equation term by term instead of differentiating (ER)'.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-trig-graphs",
+   "where": "detailed_reasoning (P2 jun2019 6(b))",
+   "problem": "'The quadratic must be solved by hand (calculator roots penalised)' is overstated. The ER penalised candidates who 'just produced the two roots from their calculator'. But Exemplar 3 in the same ER says the 'detailed reasoning' does not restrict use of the quadratic solve function, provided the quadratic (in X = sin θ) is written and the roots are substituted back.",
+   "evidence": "p2-jun2019-er Q6(b) and Exemplar 3: 'Notice that the ‘detailed reasoning’ does not restrict the use of the quadratic solve function …'.",
+   "fix": "Say: write the quadratic in sin θ explicitly and show how its roots give θ; bare calculator roots were penalised.",
+   "severity": "minor"
+  },
+  {
+   "item": "T-triangle-solving",
+   "where": "working.refused[1] (P2 jun2024 2(b))",
+   "problem": "'using it [45.6°] to get BD = 11.1' is listed as refused. The 2(b) scheme says of the cosine-rule M1: 'Allow this mark even if angle DAB is acute'. Only the A1 is lost.",
+   "evidence": "p2-jun2024-ms 2(b) M1 guidance; p2-jun2024-er 2(b): 'Use of an acute angle (usually 45.6°) led to BD = 11.1'.",
+   "fix": "Say: 'BD = 11.1 from the acute angle: M1 A0'.",
+   "severity": "minor"
+  },
+  {
+   "item": "T-proof-exhaustion",
+   "where": "traps[0], derivation[5]",
+   "problem": "An invented quotation: \"(examiners' report: 'most considered only one form')\". The ER says 'many of these omitted to consider either N = 3k + 2 or N = 3k – 1 as well'. 'Most lost marks come from treating only one form' overstates it too.",
+   "evidence": "p1-jun2018-er Question 5.",
+   "fix": "Quote the ER exactly, or paraphrase without quotation marks ('many considered only one form').",
+   "severity": "minor"
+  },
+  {
+   "item": "T-proof-deduction",
+   "where": "uses[0], what_examiners_expect, mark_lines (P1 jun2018 5; P1 nov2021 8(b))",
+   "problem": "(1) P1 jun2018 5 is filed as proof by deduction. The ER says it 'tests \"proof by exhaustion\" as included in paragraph 1.01a', which is how T-proof-exhaustion treats it. (2) The P1 nov2021 8(b) marks are given as M1 A1 M1 A1 for the m = 2k ± 1 route. That is the scheme's Alternative Method 1, marked M1 M1 A1 A1. The scheme's main method, n(n + 2) + 1 = (n + 1)² with n + 1 even, is listed only as 'accepted'.",
+   "evidence": "p1-jun2018-er Q5; p1-nov2021-ms 8(b) main method and Alternative Method 1.",
+   "fix": "Cite P1 jun2018 5 as exhaustion, or note that it mixes the two. Fix the mark order and present n(n + 2) + 1 = (n + 1)² as the main scheme route.",
+   "severity": "minor"
+  },
+  {
+   "item": "T-poly-division",
+   "where": "detailed_reasoning (P2 jun2024 11(b))",
+   "problem": "'factorisation must be shown' is given in quotation marks as scheme wording, but the scheme has no such phrase. The M1* reads 'Factorising given cubic equation using given linear factor …', under a DR heading.",
+   "evidence": "p2-jun2024-ms 11(b).",
+   "fix": "Remove the quotation marks, or quote the M1* guidance.",
+   "severity": "minor"
+  },
+  {
+   "item": "R-log-linear",
+   "where": "traps[3] (P1 jun2022 6(b)(i))",
+   "problem": "The trap 'log(kaᵗ) = log k × log aᵗ or t log(ka) (examiners' report)' is only half supported. The ER cites 'log₁₀ P = t log₁₀ ka'. The product form 'log k × log aᵗ' is not in that ER. R-log-laws repeats the product-form trap (without the ER label).",
+   "evidence": "p1-jun2022-er 6(b)(i): 'Others took logs of both sides, but then made an error, such as log10 P = t log10 ka.'",
+   "fix": "Attribute only t log(ka) to the ER. Keep log k × log aᵗ as the item's own example.",
+   "severity": "minor"
   }
  ],
- "summary": "Partial audit (paused). Items 0–18: no arithmetic errors found; all worked examples and reasoning-check numbers verify. 7 issues: 0 error, 2 risky (likely misidentified question P1 jun2026 1(a) in R-indices; unsupported claim that the remainder theorem is in the full A level), 5 minor."
+ "summary": "Full audit complete (46 items). 21 issues: 2 error, 3 risky, 16 minor. The arithmetic is almost entirely sound. The two errors are a mathematically false trap (T-solve-inequality: 'x < 0 region' of 8x − 1/x²) and a sign slip in a quadratic factor (T-poly-division, P2 nov2020 4(b)). The risky findings are a likely misidentified question (R-indices, P1 jun2026 1(a)), an unsupported claim about the remainder theorem (R-factor-theorem), and a claim that P1 jun2019 7(c) refused crossing out when its scheme accepts 'just \"X\"' (T-exp-equations). Most minor findings are about how sources are reported: refusals that were really M1 earned / A0 (P2 jun2022 4, P2 jun2024 2(b), P1 jun2026 4(b)(iii)), traps or quotations attributed to examiners' reports that say something different, and paraphrases in quotation marks."
 }

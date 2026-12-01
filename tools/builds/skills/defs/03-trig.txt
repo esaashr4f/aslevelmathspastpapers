@@ -1,0 +1,383 @@
+@exact TRIG
+S Use the exact values of sin, cos and tan of 0°, 30°, 45°, 60°, 90°.
+K R-trig-exact
+C 1.05a
+W B1: exact value used (e.g. sin 60° = √3/2)
+Q Find ½ × 6 × 4 × sin 30° exactly. [1]
+L sin 30° = 1/2, so area = 6 || B1 || exact value
+A 6
+V Rational(1,2)*6*4*sin(pi/6)==6
+
+@tgraph TRIG
+S Use the graphs, symmetries and periods of sin, cos and tan (sin(180 − θ) = sin θ, cos(360 − θ) = cos θ, tan period 180°) to find values for any angle and every solution in an interval.
+K R-trig-graphs
+P exact
+C 1.05a 1.05f
+W M1: second value from the symmetry of the graph (180 − α for sin, 360 − α for cos, α + 180 for tan)
+Q cos θ = 0.6 has principal value 53.13°. The other solution in [0, 360)? [1]
+L 360 − 53.13 = 306.87° || M1 || cos is symmetric about 180°
+A 306.9°
+V abs(cos(rad(Float('306.87')))-0.6)<0.001
+
+@ssin TRIG
+S Solve sin x = k in an interval: principal value sin⁻¹k, second value 180° − that, then add/subtract 360° to stay in range.
+K T-trig-equations R-trig-graphs
+P tgraph
+C 1.05o
+W A1: principal value
+W A1: second value from symmetry; no extra values in the interval
+Q Solve sin x = 1/2 for 0° ≤ x < 360°. [2]
+L x = 30° || A1 || sin⁻¹(1/2)
+L x = 150° || A1 || 180 − 30
+A 30°, 150°
+V sin(rad(30))==Rational(1,2) and sin(rad(150))==Rational(1,2)
+
+@scos TRIG
+S Solve cos x = k in an interval: principal value cos⁻¹k and 360° − that.
+K T-trig-equations R-trig-graphs
+P tgraph
+C 1.05o
+W A1: principal value
+W A1: 360° minus it (and any others in range)
+Q Solve cos x = −1/2 for 0° ≤ x ≤ 360°. [2]
+L x = 120° || A1 || cos⁻¹(−1/2)
+L x = 240° || A1 || 360 − 120
+A 120°, 240°
+V cos(rad(120))==Rational(-1,2) and cos(rad(240))==Rational(-1,2)
+
+@stan TRIG
+S Solve tan x = k in an interval: principal value tan⁻¹k, then add 180° repeatedly.
+K T-trig-equations R-trig-graphs
+P tgraph
+C 1.05o
+W M1: tan⁻¹ of the rearranged value
+W A1: principal value
+W A1: + 180°, no extras
+Q Solve 3 tan x − 2 = 1 for 0° ≤ x < 360°. [3]
+L tan x = 1 || M1 || rearrange
+L x = 45° || A1 || tan⁻¹ 1
+L x = 225° || A1 || + 180
+A 45°, 225°
+V tan(rad(45))==1 and tan(rad(225))==1
+
+@ssq TRIG
+S Solve sin²x = k (or cos²x, tan²x): take ± square roots and solve both equations.
+K T-trig-equations R-trig-graphs
+P ssin scos
+C 1.05o
+W B1: both sin x = +√k and −√k
+W B1: solutions of the positive root
+W B1: solutions of the negative root
+Q Solve cos²x = 1/4 for 0° ≤ x < 360°. [3]
+L cos x = ±1/2 || B1 || both roots
+L 60°, 300° || B1 || cos x = 1/2
+L 120°, 240° || B1 || cos x = −1/2
+A 60°, 120°, 240°, 300°
+V all(cos(rad(d))**2==Rational(1,4) for d in (60,120,240,300))
+
+@nosol TRIG
+S State that sin x = k or cos x = k has no solutions when |k| > 1 (e.g. sin x = −3), as a written reason.
+K R-trig-graphs T-trig-equations
+P tgraph
+C 1.05f 1.05o
+W B1: 'sin x = −3 has no solutions since −1 ≤ sin x ≤ 1'
+Q (2 sin x − 1)(sin x + 3) = 0. Which factor gives no solutions? [1]
+L sin x = −3 is impossible because −1 ≤ sin x ≤ 1 || B1 || stated reason
+A sin x = −3
+V solve(sin(x)+3,x)==[]
+
+@tansc TRIG
+S Replace tan x by sin x / cos x (and tan²x by sin²x/cos²x) and clear the fraction.
+K R-trig-identities
+C 1.05j
+W M1: substitution tan x = sin x/cos x written
+Q Write 2 sin x tan x without tan. [1]
+L 2 sin x × sin x / cos x = 2 sin²x / cos x || M1 || identity
+A 2 sin²x / cos x
+V simplify(2*sin(x)*tan(x) - 2*sin(x)**2/cos(x))==0
+
+@pyth TRIG
+S Replace sin²x by 1 − cos²x (or cos²x by 1 − sin²x) to get an equation in one trig function.
+K R-trig-identities
+C 1.05j
+W M1: sin² + cos² = 1 used correctly
+Q Write 2 cos²x + sin x in terms of sin x. [1]
+L 2(1 − sin²x) + sin x = 2 + sin x − 2 sin²x || M1 || identity
+A 2 + sin x − 2 sin²x
+V simplify(2*cos(x)**2+sin(x) - (2+sin(x)-2*sin(x)**2))==0
+
+@tquad TRIG
+S Rearrange a trig equation into a given quadratic in sin x or cos x (show-that: every step shown, all terms on one side).
+K R-trig-identities V-show-that
+P tansc pyth
+C 1.05j 1.05o
+W A1: reach the printed quadratic with correct working throughout (AG)
+Q Show 2 sin x tan x = cos x + 5 gives 3cos²x + 5cos x − 2 = 0. [3]
+L 2 sin²x = cos²x + 5 cos x || M1 || multiply by cos x
+L 2 − 2cos²x = cos²x + 5 cos x || M1 || sin² = 1 − cos²
+L 3cos²x + 5cos x − 2 = 0 || A1 || rearranged (AG)
+A as given
+V expand((2-2*c**2)-(c**2+5*c)) == -(3*c**2+5*c-2)
+
+@tquadsolve TRIG
+S Solve a quadratic in sin x or cos x by factorising, then solve each resulting trig equation (rejecting impossible ones).
+K T-trig-equations T-solve-quadratic
+P qfac tquad ssin scos nosol
+C 1.05o 1.02f
+W M1: factorise the quadratic in sin x / cos x
+W A1: the values of sin x / cos x
+Q Solve 3cos²x + 5cos x − 2 = 0 for cos x. [2]
+L (3 cos x − 1)(cos x + 2) = 0 || M1 || factorise
+L cos x = 1/3 (cos x = −2 impossible) || A1 || values
+A cos x = 1/3
+V solve(3*c**2+5*c-2,c)==[-2,Rational(1,3)]
+
+@tfact TRIG
+S Factor out sin x (or cos x) instead of dividing by it, so the solutions of sin x = 0 are kept.
+K T-trig-equations
+P ssin
+C 1.05o
+W M1: take sin x out as a factor
+W A1: solutions of sin x = 0 included (0°, 180°, ...)
+Q Solve 2 sin²x − sin x = 0 for 0° ≤ x ≤ 180°. [2]
+L sin x (2 sin x − 1) = 0 || M1 || factorise, do not divide
+L sin x = 0: 0°, 180°; sin x = 1/2: 30°, 150° || A1 || all four
+A 0°, 30°, 150°, 180°
+V all(simplify(2*sin(rad(d))**2-sin(rad(d)))==0 for d in (0,30,150,180))
+
+@tan2 TRIG
+S Convert an equation like 2 sin²x = cos²x into tan²x = 1/2 by dividing by cos²x, then solve.
+K R-trig-identities T-trig-equations
+P tansc ssq
+C 1.05j 1.05o
+W M1: obtain tan²x = k and attempt to solve
+W A1: all solutions in range
+Q Solve 3 sin²x = cos²x for 0° ≤ x ≤ 180°. [2]
+L tan²x = 1/3, tan x = ±1/√3 || M1 || divide by cos²x
+L x = 30°, 150° || A1 || both
+A 30°, 150°
+V simplify(3*sin(rad(30))**2-cos(rad(30))**2)==0 and simplify(3*sin(rad(150))**2-cos(rad(150))**2)==0
+
+@tkx TRIG
+S Solve f(kx + c) = value: change the interval to kx + c, find all values of the compound angle, then undo (subtract c, divide by k).
+K T-trig-equations R-trig-graphs
+P ssin scos stan
+C 1.05o
+W B1/M1: all values of the compound angle in the extended interval
+W M1: correct order of operations back to x
+W A1: all x in range, no extras
+Q Solve tan 2x = 1 for 0° ≤ x < 180°. [3]
+L 0 ≤ 2x < 360: 2x = 45°, 225° || B1 || extend the interval
+L x = 22.5°, 112.5° || M1 || divide by 2
+L no other values in range || A1 || complete
+A 22.5°, 112.5°
+V tan(rad(45))==1 and tan(rad(225))==1
+
+@tid TRIG
+S Prove a trig identity: start from one side, use tan = sin/cos and sin² + cos² = 1, combine fractions, factorise and cancel, showing every line.
+K R-trig-identities T-simplify-fractions V-show-that
+P tansc pyth algfrac
+C 1.05j
+W M1: replace tan / combine over a common denominator
+W M1: use sin² + cos² = 1
+W A1: reach the other side with the previous line shown
+Q Prove (1 − cos²x)/sin x ≡ sin x. [2]
+L (1 − cos²x)/sin x = sin²x/sin x || M1 || identity
+L = sin x || A1 || cancel
+A identity holds
+V simplify((1-cos(x)**2)/sin(x)-sin(x))==0
+
+@tineq TRIG
+S Solve a trig inequality: find the critical angles, then use the graph to choose the intervals where it holds.
+K T-trig-equations R-trig-graphs T-solve-inequality
+P tquadsolve tgraph
+C 1.05f 1.05o 1.02g
+W B1: one correct interval
+W A1: all intervals, correct ends
+Q Solve sin x > 1/2 for 0° < x < 360°. [2]
+L critical angles 30°, 150° || B1 || from sin x = 1/2
+L 30° < x < 150° || A1 || graph above 1/2 between them
+A 30° < x < 150°
+V sin(rad(90))>Rational(1,2) and sin(rad(200))<Rational(1,2)
+
+@tmax TRIG
+S State the greatest and least values of a + b cos(kt + c) (or sin): a ± |b|.
+K R-trig-graphs
+C 1.05f
+W B1: a + |b| and a − |b|
+Q Greatest and least of h = 15 − 14 cos(3t)°. [2]
+L greatest 15 + 14 = 29 (when cos = −1) || B1 || max
+L least 15 − 14 = 1 (when cos = 1) || B1 || min
+A 29 and 1
+V 15-14*(-1)==29 and 15-14*1==1
+
+@tperiod TRIG
+S Find a constant k from a period (period = 360°/k) or the time when a maximum/minimum first occurs (set the angle to 0° or 360°).
+K R-trig-graphs T-trig-equations
+P tmax
+C 1.05f
+W M1: set the compound angle to the value giving the max/min (e.g. 150k = 360)
+W A1: k or the time
+Q h = 15 − 14 cos(kt)° first returns to its least value at t = 150. Find k. [2]
+L cos(150k) = 1 again: 150k = 360 || M1 || one full period
+L k = 2.4 || A1 || solve
+A k = 2.4
+V Rational(360,150)==Rational(12,5)
+
+@tmodel TRIG
+S Solve a trig model for the times at which it takes a value and for how long it stays above a value.
+K T-trig-equations R-trig-graphs V-context
+P scos tkx
+C 1.05o
+W M1: rearrange to cos(kt) = value
+W M1: at least one correct time
+W M1: second time by symmetry and subtract
+W A1: duration to the stated accuracy
+Q h = 15 − 14 cos(2.4t)°. For how long per revolution is h ≥ 20? [4]
+L cos(2.4t) = −5/14 || M1 || rearrange
+L 2.4t = 110.93°, t = 46.22 || M1 || first time
+L 2.4t = 249.07°, t = 103.78; difference || M1 || symmetry
+L 57.6 s || A1 || duration
+A 57.6 s
+V round(float((360-2*acos(Rational(-5,14))*180/pi)/Rational(24,10)),1)==57.6
+
+@tarea TRIG
+S Find the area of a triangle with ½ab sin C (C the angle between sides a and b).
+K R-triangle-area
+P exact
+C 1.05c
+W M1: ½ × a × b × sin C with the included angle
+W A1: area
+Q AB = 5, BC = 8, angle B = 30°. Area? [2]
+L ½ × 5 × 8 × sin 30° || M1 || included angle
+L = 10 || A1 || area
+A 10
+V Rational(1,2)*5*8*sin(pi/6)==10
+
+@tareainv TRIG
+S Find a side or angle from a given area: set ½ab sin C equal to the area and solve.
+K R-triangle-area
+P tarea
+C 1.05c
+W M1: ½ab sin C = area
+W A1: unknown
+Q Area 75√2, AB = 20, B = 45°. Find BC. [2]
+L ½ × 20 × BC × (√2/2) = 75√2 || M1 || equation
+L BC = 15 || A1 || solve
+A 15
+V solve(Rational(1,2)*20*X*sqrt(2)/2-75*sqrt(2),X)==[15]
+
+@cosside TRIG
+S Use the cosine rule a² = b² + c² − 2bc cos A to find a side.
+K R-cosine-rule T-triangle-solving
+C 1.05b
+W M1: correct cosine rule with the included angle
+W A1: side to the stated accuracy
+Q b = 5, c = 14, A = 134.4°. Find a. [2]
+L a² = 25 + 196 − 140 cos 134.4° || M1 || cosine rule
+L a = 17.9 || A1 || 1 d.p.
+A 17.9
+V abs(sqrt(25+196-140*cos(rad(Float('134.4'))))-17.9).evalf()<0.05
+
+@cosang TRIG
+S Use the cosine rule cos A = (b² + c² − a²)/2bc to find an angle (or show its exact cosine).
+K R-cosine-rule T-triangle-solving
+C 1.05b
+W M1: correct rearranged cosine rule for the angle opposite the given side
+W A1: angle / exact cosine
+Q Sides 9, 4, opposite side 7. Show cos A = 2/3. [2]
+L cos A = (81 + 16 − 49)/72 || M1 || cosine rule
+L = 48/72 = 2/3 || A1 || simplified
+A 2/3
+V Rational(81+16-49,72)==Rational(2,3)
+
+@sine TRIG
+S Use the sine rule a/sin A = b/sin B to find a side or an angle, then invert sine.
+K R-sine-rule T-triangle-solving
+C 1.05b
+W M1: correct sine rule with matching opposite pairs
+W M1: inverse sine (for an angle)
+W A1: answer to the stated accuracy
+Q AB = 20, B = 45°, AC = 16. Find sin C. [2]
+L sin C/20 = sin 45°/16 || M1 || sine rule
+L sin C = 5√2/8 ≈ 0.884 || A1 || value
+A sin C = 5√2/8
+V simplify(20*sin(pi/4)/16-5*sqrt(2)/8)==0
+
+@ambig TRIG
+S Handle the ambiguous case: an angle found from sin θ may also be 180° − θ (and a cosine may be ±), so give both possible values when both fit.
+K R-sine-rule R-trig-graphs
+P sine tgraph
+C 1.05b 1.05f
+W M1: inverse sine gives θ
+W A1: both θ and 180° − θ (when the angle sum allows)
+Q sin C = 0.884, C could be? [2]
+L C = 62.1° || M1 || inverse sine
+L or C = 180 − 62.1 = 117.9° || A1 || ambiguous case
+A 62.1° or 117.9°
+V abs(asin(5*sqrt(2)/8)*180/pi-62.1).evalf()<0.05
+
+@sinfromcos TRIG
+S Find an exact sine from an exact cosine (or the reverse) with sin² + cos² = 1, choosing the sign from the angle's range.
+K R-trig-identities R-surds
+P pyth surd
+C 1.05j
+W M1: sin²θ = 1 − cos²θ
+W A1: exact value with the correct sign
+Q cos A = 2/3, A in a triangle. Exact sin A? [2]
+L sin²A = 1 − 4/9 = 5/9 || M1 || identity
+L sin A = √5/3 (positive in a triangle) || A1 || exact
+A √5/3
+V sqrt(1-Rational(4,9))==sqrt(5)/3
+
+@sector TRIG
+S Find a sector area (θ/360)πr², a chord (cosine rule) and a segment area (sector − triangle).
+K R-triangle-area R-cosine-rule
+P tarea cosside
+C 1.05c
+W M2: sector area minus triangle area ½r² sin θ
+W A1: answer
+Q Segment of radius 9.5 cm, angle 25°. [3]
+L (25/360)π(9.5)² − ½(9.5)² sin 25° || M2 || sector minus triangle
+L = 0.619 cm² || A1 || 3 s.f.
+A 0.619 cm²
+V abs(Rational(25,360)*pi*Float('9.5')**2-Rational(1,2)*Float('9.5')**2*sin(rad(25))-0.619).evalf()<0.001
+
+@para TRIG
+S Find a parallelogram's area ab sin θ (two triangles), or an angle from its area, choosing the obtuse angle when asked.
+K R-triangle-area R-trig-graphs
+P tarea ambig
+C 1.05c
+W M1: area = ab sin θ
+W M1: inverse sine
+W A1: the obtuse angle 180° − θ if required
+Q Sides 14 and 5, area 50. Obtuse angle? [3]
+L 70 sin θ = 50 || M1 || equation
+L θ = 45.6° || M1 || inverse sine
+L obtuse angle 134.4° || A1 || 180 − 45.6
+A 134.4°
+V abs(180-asin(Rational(5,7))*180/pi-134.4).evalf()<0.05
+
+@rtri TRIG
+S Choose right-angled triangle trigonometry (SOH CAH TOA) when a right angle is present (e.g. angle in a semicircle, radius ⟂ tangent).
+K R-trig-exact T-triangle-solving
+P exact
+C 1.05a
+W B1: correct ratio linking the known and unknown sides
+Q Right angle at B, angle A = 60°, AB = x, hypotenuse AC = y. Relation? [1]
+L cos 60° = x/y, so y = 2x || B1 || adjacent over hypotenuse
+A y = 2x
+V cos(pi/3)==Rational(1,2)
+
+@bearing TRIG learn-last
+S Use bearings (measured clockwise from north) to find angles inside a triangle before applying the sine or cosine rule.
+K R-sine-rule R-cosine-rule
+P cosside sine
+C 1.05b
+W M1: angle inside the triangle from the bearings (co-interior angles with north lines)
+W A1: side/angle by the cosine or sine rule
+Q A ship sails 5 km on bearing 060°, then 8 km on bearing 150°. Distance from start? [2]
+L the turn makes a 90° angle between the legs || M1 || 150 − 60 = 90
+L √(25 + 64) = 9.43 km || A1 || Pythagoras / cosine rule
+A 9.43 km
+V abs(sqrt(89)-9.434).evalf()<0.001
