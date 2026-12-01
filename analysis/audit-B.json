@@ -1,0 +1,165 @@
+{
+ "items": [
+  {
+   "file": "data/map.json",
+   "path": "nodes[78] (N-TRIG-range).exam.detailed_reasoning[0]; plain_list[1].items[20] (R-trig-graphs).working.dr",
+   "severity": "error",
+   "claim": "[P2 jun2019 6(b)] is DR ... bare roots from a calculator were penalised, though using the calculator's quadratic solver was accepted once the quadratic was written and its roots substituted back (examiners' report, Exemplar 3).",
+   "evidence": "This is the previously-fixed 'solver roots accepted for P2 jun2019 6(b)' claim, now back in two places. Mark scheme 6(b) is DR with M1 'Attempt to solve 3-term quadratic'. The report's main text says 'Because this is a detailed reasoning question we expected to see how the quadratic was solved and penalised those who just produced the two roots from their calculator' (text/p2-jun2019-er.txt Q6(b)). Exemplar 3 does say DR 'does not restrict the use of the quadratic solve function', but the audit rules say this must not be presented as accepted.",
+   "fix": "Delete the clause 'though using the calculator's quadratic solver was accepted ... (examiners' report, Exemplar 3)'. Keep: write the quadratic in sin θ = 0 explicitly, show how it is solved (factorise: (2 sin θ − 1)(3 sin θ + 2) = 0), turn each root into θ, then use the graph for the intervals. Calculator-only roots were penalised."
+  },
+  {
+   "file": "data/skills.json",
+   "path": "skills[277] (S-STATS-009).example.lines[0].text",
+   "severity": "error",
+   "claim": "√(Σfx²/Σf − 11²) = √(1370/10 − 121) = 4.90",
+   "evidence": "Midpoints 5 and 15 with f = 4 and 6 give Σfx² = 4×25 + 6×225 = 1450, not 1370. √(1370/10 − 121) = √16 = 4, not 4.90. The correct value is √(145 − 121) = √24 = 4.899 (checked in python).",
+   "fix": "Change the line to '√(1450/10 − 11²) = √24 = 4.90'."
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[143] (N-DATA-variance).truth.beyond_as[0]",
+   "severity": "error",
+   "claim": "OCR AS accepts either [divisor n or n − 1] unless told; the booklet gives the ÷ n form.",
+   "evidence": "P1 jun2022 8(b) mark scheme: 'SD = 7.93 (3 sf) B1 cao'. analysis/p1-jun2022.json 8(b) notes 'SD cao (population sd)' and lists the pitfall 'Using sample sd (n − 1) giving 8.36'. The map contradicts itself: plain_list[0].items[2].working.refused[0] says 'Sample sd (divisor n − 1, e.g. sx) where the population sd is required (June 2022 8(b))', and foundations F-DATA says 'OCR AS uses ÷ n'.",
+   "fix": "Replace with: '⚠ Calculators and later courses also show the n − 1 version (sx, sₙ₋₁). OCR AS uses ÷ n (σx): in P1 June 2022 8(b) only the ÷ n value 7.93 scored; 8.36 (÷ (n − 1)) did not.'"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[50] (N-TRANS-combined)",
+   "severity": "risky",
+   "claim": "Teaches combined transformations as examinable (e.g. y = x² → 2(x + 1)² − 3 in order; 'Inside changes act on x in reverse order'). truth.beyond_as is empty. The node carries 34 marks of evidence.",
+   "evidence": "The spec 1.02w guidance (spec/outcomes.json and the spec PDF, line 976) says 'Only single transformations will be requested.' All 17 evidence parts are single transformations (e.g. P2 jun2018 2(ii) 'Describe the single transformation', P2 jun2025 6(b) 'single transformation').",
+   "fix": "Add a ⚠: 'H230 AS only asks for single transformations (spec 1.02w); composing several is Year 2.' Either move the 17 evidence parts to N-TRANS-translate/stretch/reflect, or relabel the node as learn-last/beyond AS."
+  },
+  {
+   "file": "data/skills.json",
+   "path": "skills[89] (S-LDS-003).example",
+   "severity": "risky",
+   "claim": "Care home opening in 5 years serves 80+ for 15 years: 'those now 60–74 will be 80+ during that period (ages + 5 to + 20)'; answer 60–74.",
+   "evidence": "The service runs from year 5 to year 20. Everyone now aged 75 or over is already 80+ when it opens, and everyone now aged 60 or over reaches 80 within the window. Restricting the answer to 60–74 leaves out the group that makes up all of the demand at opening, so the cohort reasoning this skill teaches is wrong here.",
+   "fix": "Answer 'everyone now aged 60 and over: those now 75+ from opening, and those now 60–74 as they reach 80 during the 15 years'. Or change the question to 'Which current age band will first become 80+ during years 5–20?'"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[144] (N-DATA-coding); plain_list[1].items[35].statement ('effect of coding')",
+   "severity": "minor",
+   "claim": "Coding (y = ax + b gives ȳ = ax̄ + b, sd(y) = |a| sd(x)) is taught as an ordinary node with no ⚠.",
+   "evidence": "Coding does not appear in spec/outcomes.json 2.02f/2.02g or anywhere in the H230 spec PDF (no occurrence of 'coding'). The node has 1 evidence part and 1 mark.",
+   "fix": "Add a ⚠: 'Not named in the H230 specification; useful for understanding, not examined as such'. Or mark it learn-last."
+  },
+  {
+   "file": "data/skills.json + data/map.json",
+   "path": "skills[276] (S-STATS-004).example; map plain_list[4].items[1] (S-sampling-methods).worked_example part (a)",
+   "severity": "minor",
+   "claim": "Examples teach how to calculate stratified-sample sizes: '0.6 × 50 = 30 girls'; 'stratified sample of 40 by year: 10, 8, 8, 6, 8'.",
+   "evidence": "Spec 2.01d guidance: candidates should be able to critique 'systematic, stratified, cluster and quota sampling, but will not be required to carry them out'. The linked part, P1 jun2018 9(i), only asks for an advantage, and the mark scheme credits 'groups represented in proportion'.",
+   "fix": "Keep the calculation only as a side-illustration, flagged '(not required at AS: you will only describe or critique stratified sampling)'. Make the examinable answer the advantage stated in context."
+  },
+  {
+   "file": "data/skills.json",
+   "path": "skills[291] (S-MECH-037).statement and .example",
+   "severity": "minor",
+   "claim": "Statement: '(crate pushes down on the car floor)'. Example: 'The floor pushes up on a crate with 8910 N. Force of the crate on the floor?' Linked part: P2 nov2020 9(b).",
+   "evidence": "In P2 nov2020 9 the car sits inside the crate. The mark scheme (9(b)) gives 'contact force from car down' on the crate, and 9(c) R = 8910 N is the force between the car and the crate floor: the crate floor pushes up on the car, and the car pushes down on the crate. S-MECH-023 describes it correctly ('normal reaction from the car pushing down on the crate floor'), so the two skills contradict each other.",
+   "fix": "Statement: '(the car pushes down on the crate floor; the crate floor pushes up on the car)'. Example: 'The crate floor pushes up on the car with 8910 N. Force of the car on the crate?' Answer: '8910 N downwards'."
+  },
+  {
+   "file": "data/skills.json",
+   "path": "skills[36] (S-PROB-015).example.lines[1]",
+   "severity": "minor",
+   "claim": "Y ~ B(6, 0.318): P(Y ≥ 4) = 0.0854.",
+   "evidence": "With p = 0.318 exactly as stated, 1 − P(Y ≤ 3) = 0.0857 (scipy). The value 0.0854 comes from the unrounded p = 0.317652 (the P1 jun2018 11(iii) mark scheme answer). Both values are inside the accepted range 0.0845–0.0875, but the line as written does not match its own input.",
+   "fix": "Either write 0.0857, or say 'using the unrounded 0.31765…, P(Y ≥ 4) = 0.0854 (keep full calculator values)'."
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[17] (N-IND-fractional).evidence[2],[4],[12],[18],[21]; nodes[58] (N-COORD-line-models).evidence[6] (and [5])",
+   "severity": "minor",
+   "claim": "Pure surd-rationalising questions are tagged role 'main' for the fractional-indices node: P1 jun2018 1(ii) √2/(1 − √2), P2 jun2019 1, P2 jun2023 2, P2 jun2025 2, P1 jun2026 1(b). P2 jun2025 1 (line perpendicular to 3x + 6y − 5 = 0) is tagged 'main' for straight-line models in context; P2 jun2024 8(c) (perpendicular bisector) is tagged 'also'.",
+   "evidence": "The analysis contexts show these parts use no fractional index and no modelling context. Their marks are counted toward the wrong nodes, which inflates those nodes' marks and order weighting.",
+   "fix": "Move the surd parts to N-SURD-rationalise (or N-SURD-simplify). Move P2 jun2025 1 and P2 jun2024 8(c) to N-COORD-perpendicular / N-COORD-perp-bisector."
+  },
+  {
+   "file": "data/skills.json",
+   "path": "skills[53] (S-PROB-005).parts (p1-jun2022 11(a)(ii) points [0])",
+   "severity": "minor",
+   "claim": "The skill 'List all outcomes that satisfy a condition systematically' is evidenced by P1 jun2022 11(a)(ii), point 0.",
+   "evidence": "That marking point is 'M1: Sum of P(a)² × (1 − P(a)) – at least two products correct'. It is a sum of products (S-PROB-006), not a listing of outcomes.",
+   "fix": "Re-point to S-PROB-006 only, or justify the link in the mapping."
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[2].items[0].traps[2]",
+   "severity": "minor",
+   "claim": "'Showing the repeated root crossing instead of touching, or ignoring the factor x [P1 jun2018 6(ii)] (examiners' report).'",
+   "evidence": "The examiners' report errors for 6(ii) are 'ignoring the factor x', 'curve touching the axis at x = 0 instead of x = 3', 'long division', 'upside down'. 'Crossing instead of touching' comes from the mark-scheme pitfalls, not the report.",
+   "fix": "Attribute 'crossing instead of touching' to the mark scheme, or replace it with the report's 'touching at x = 0 instead of x = 3'."
+  }
+ ],
+ "checked": {
+  "skills_worked_examples_recomputed": 301,
+  "skills_statements_and_working_lines_read": 301,
+  "map_nodes_statement_tryfirst_derivation_truth_read": 212,
+  "map_node_tryfirst_answers_recomputed": 175,
+  "map_plain_list_worked_examples_recomputed": 83,
+  "map_ideas_read": 32,
+  "map_why_like_that_read": 22,
+  "map_foundations_read": 20,
+  "binomial_and_hypothesis_test_values_recomputed_scipy": 34,
+  "exam_claims_checked_against_sources": 104,
+  "exam_claims_breakdown": {
+   "random_map_node_exam_claims": 45,
+   "random_examiners_report_claims": 18,
+   "random_plain_list_informal_ref_claims": 16,
+   "targeted_claims": 25
+  },
+  "pdf_or_pdf_text_checks": {
+   "p1-jun2019-ms (Accept H0)": 1,
+   "p1-jun2024-ms (Accept H1, >0.95)": 1,
+   "p1-jun2025-ms (Accept H0)": 1,
+   "p1-jun2026-ms (Accept H0)": 1,
+   "p2-jun2019-er + ms 6(b)": 2,
+   "p1-jun2022-ms 8(b) sd": 1,
+   "p1-jun2026-qp page 3 rendered as image (1(a), 1(b), 2)": 1,
+   "spec PDF (single transformations, coding, binomial mean in booklet)": 1
+  },
+  "question_references_semantically_checked": 62,
+  "question_references_breakdown": {
+   "skills.parts sampled": 32,
+   "map node evidence sampled": 30
+  },
+  "question_references_structurally_validated": {
+   "skills_parts_and_marking_point_indices": "all (0 missing)",
+   "map_node_evidence": "2038 (0 missing)",
+   "bracketed_[P? slug q]_refs_in_map": 6470,
+   "bad_refs": 0
+  },
+  "structure": {
+   "order_list_unique_and_dependency_respecting": true,
+   "used_by_vs_depends_on_consistent": true,
+   "skill_prereqs_before_skill": true,
+   "skill_n_is_1..301": true,
+   "learn_last_at_end_293_301": true,
+   "marks_weight_equals_sum_of_parts": true
+  },
+  "spec_boundary_greps": [
+   "μ / coefficient of friction (only inside ⚠ or 'refused')",
+   "remainder theorem (⚠ flagged)",
+   "normal distribution (absent)",
+   "radians (⚠ flagged)",
+   "chain/product rule, ln x integral (⚠ flagged)",
+   "conditional probability formula (⚠ flagged)",
+   "friction as given force (in spec 3.03r: OK)",
+   "combined transformations (flagged above)",
+   "coding (flagged above)",
+   "stratified sampling calculation (flagged above)"
+  ],
+  "previously_fixed_errors": {
+   "jun2026 P1 1(a) is (x√x/x³)²": "OK in all 19 places",
+   "P2 nov2020 4(b) quadratic 3x² − 17x + 20": "OK in all 15 places",
+   "solver roots 'accepted' for P2 jun2019 6(b)": "REAPPEARS (2 places), item 1",
+   "'accept H0' taught": "not taught; plain_list[2].items[28] lists it only as condoned/allowed and says 'not recommended'. Verified against the MS PDFs: P1 2019 'Allow Accept H0', P1 2025/2026 'Condone \"Accept H0\"', P1 2022/2023 allowed. Correct, although analysis JSON for 2019/2025/2026 omits it."
+  }
+ }
+}
