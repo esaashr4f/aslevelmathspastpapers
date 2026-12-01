@@ -79,3 +79,17 @@
 - Hard parts scaffolded: 33% (was 20%) after "hence" parts were correctly marked as scaffolded.
 - 67 hard parts carry 339 of 1425 marks (24%), avg 5.1 marks and 4.2 steps; 80% of their marks come before the final mark row.
 - "Hence" parts rated poor 48% of the time (42/88 commented) vs 23% for other parts (63/280).
+
+## Paper 1 vs Paper 2 (add as a section in the app's strategy page)
+| | Paper 1 (Pure + Statistics) | Paper 2 (Pure + Mechanics) |
+|---|---|---|
+| Section B | Statistics ≈ 26 marks | Mechanics ≈ 25 marks |
+| Parts per paper / marks per part | ≈ 30 / 2.5 | ≈ 26 / 2.9 |
+| Hard (difficulty 3) marks | 20% | 28% |
+| Examiners: poorly answered | 25% of parts | 32% of parts |
+| A boundary /75 | 46–57 (typ. ≈ 50) | 43–53 (typ. ≈ 46) |
+| calculate / show-that / exact / hence | 31% / 5% / 4% / 18% | 47% / 14% / 14% / 29% |
+| DR marks | 19% | 15% |
+| in-context words (parts) | 27% | 10% |
+| LDS | 9% of marks | 0 |
+| Top templates | ht-binomial-test, stationary points, vectors, disguised quadratics, discrete distributions, LDS | kinematics-calculus, integral with unknown, tangent/normal, string breaks, pulleys, two bodies meet |
