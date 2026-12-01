@@ -1,5 +1,6 @@
 {
  "intro": "Everything you must know by heart for OCR AS Mathematics A (H230). The formulae booklet gives only the binomial series and ⁿCr, differentiation from first principles, the standard deviation formulae, B(n, p) with its mean and variance, and the suvat equations; everything else here must be recalled. Each card has a prompt (front) and an exact answer (back), with the knowledge items and spec points it covers and how many of the 531 past-paper parts (19 papers, specimen to June 2026) used it (freq, with refs). Drill the cards by covering the back, start with the most-used ones, then learn the one-page sheet and what the booklet leaves out.",
+ "drill_modes": "flip (recall) · reason (show why) · apply (reasoning check)",
  "sections": [
   {
    "id": "proof",
@@ -53,7 +54,19 @@
        "slug": "jun2025",
        "q": "5(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: an integer m is even if m = 2n for some integer n.",
+      "Established result (division by 2): every integer leaves remainder 0 or 1 when divided by 2. So an integer that is not even is 2n + 1 for some integer n.",
+      "Definition: consecutive integers differ by 1, so starting from n they are n, n + 1, n + 2.",
+      "Adding 1 to an odd number gives an even one, so the next odd number is 2 more: 2n + 1, 2n + 3.",
+      "Two numbers that are not stated to be related need different letters (2m and 2n). Writing both as 2n forces them to be equal, so the proof covers only that special case."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that the sum of any two consecutive odd numbers is a multiple of 4.",
+      "answer": "Let the numbers be 2n + 1 and 2n + 3, n an integer. Sum = 4n + 4 = 4(n + 1). n + 1 is an integer, so the sum is a multiple of 4."
+     }
     },
     {
      "id": "proof-mod3",
@@ -73,7 +86,18 @@
        "slug": "jun2018",
        "q": "5"
       }
-     ]
+     ],
+     "why": [
+      "Established result (division algorithm): for any integer n and positive integer d there are unique integers k and r with n = dk + r and 0 ≤ r < d. Here r is the remainder.",
+      "With d = 3 the remainder r can only be 0, 1 or 2, so n = 3k, 3k + 1 or 3k + 2.",
+      "'Unique' means no integer is in two cases. 'There are' means every integer is in some case, including 0 and negatives: −1 = 3(−1) + 2.",
+      "So the three cases form a complete list, which is exactly what a proof by exhaustion needs."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Prove that the square of any integer leaves remainder 0 or 1 when divided by 3 (never 2).",
+      "answer": "(3k)² = 3(3k²), remainder 0. (3k + 1)² = 3(3k² + 2k) + 1, remainder 1. (3k + 2)² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1, remainder 1. These cases cover every integer, so the remainder is never 2."
+     }
     },
     {
      "id": "proof-exhaustion",
@@ -98,7 +122,19 @@
        "slug": "jun2019",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: 'P(n) is true for all n in a set S' means P holds for every single member of S.",
+      "Split S into cases whose union is all of S. Every member of S lies in at least one case.",
+      "So if P is proved in each case, P is proved for every member of S.",
+      "If a case is missing, the members in it are never checked, so nothing has been shown about them.",
+      "The final sentence states step 3 explicitly: the cases cover S, so the result holds for all of S. Without it the logical link is left unsaid."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A student 'proves' that n³ − n is even by checking n = 1, 2, 3, 4. Explain why this is not a proof, then give a proof by exhaustion with two cases.",
+      "answer": "Four values do not cover all integers. Case n even, n = 2k: n³ − n = 2k(4k² − 1), even. Case n odd, n = 2k + 1: n³ − n = (2k + 1)(2k)(2k + 2), even. Every integer is even or odd, so n³ − n is even for all integers n."
+     }
     },
     {
      "id": "proof-counter",
@@ -133,7 +169,18 @@
        "slug": "jun2022",
        "q": "3"
       }
-     ]
+     ],
+     "why": [
+      "Definition: the claim 'for all x, if P(x) then Q(x)' is false exactly when there is at least one x for which P(x) is true and Q(x) is false.",
+      "So a single such x is enough to make the claim false: a counter-example.",
+      "Examples where the claim works only show it holds for those values. An untested value could still fail, so examples never prove a 'for all' claim.",
+      "Showing the working proves that your value really does satisfy the condition and really does fail the conclusion."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Disprove the claim 'n² + n + 41 is prime for every positive integer n'. (It is prime for n = 1 to 39, which shows why examples are not proof.)",
+      "answer": "n = 40 gives 1600 + 40 + 41 = 1681 = 41 × 41, which is not prime. So the claim is false."
+     }
     },
     {
      "id": "logic-arrows",
@@ -188,7 +235,18 @@
        "slug": "jun2022",
        "q": "3"
       }
-     ]
+     ],
+     "why": [
+      "Definition: P ⇒ Q means 'whenever P is true, Q is true'.",
+      "P ⇐ Q is the same statement as Q ⇒ P: the arrow points from the condition to what follows.",
+      "Definition: P ⇔ Q means both P ⇒ Q and Q ⇒ P are true.",
+      "A statement and its converse are separate claims. x = 3 ⇒ x² = 9 is true, but x² = 9 ⇒ x = 3 is false (x = −3), so only x² = 9 ⇐ x = 3 holds."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For real x, insert the strongest correct symbol (⇒, ⇐ or ⇔): (a) x³ = 8 __ x = 2; (b) x > 2 __ x² > 4.",
+      "answer": "(a) ⇔: x³ − 8 = (x − 2)(x² + 2x + 4) and x² + 2x + 4 = (x + 1)² + 3 > 0, so x = 2 is the only real solution. (b) ⇒ only: if x > 2 then x² > 4, but x = −3 gives x² = 9 > 4 without x > 2."
+     }
     },
     {
      "id": "number-sets",
@@ -237,7 +295,18 @@
        "slug": "jun2022",
        "q": "3"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a rational number can be written p/q with p, q integers and q ≠ 0 (division by zero is undefined). An irrational number is a real number that cannot.",
+      "Established result: √2 is irrational. If √2 = p/q in lowest terms, then p² = 2q², so p is even; writing p = 2r gives q² = 2r², so q is even too: a contradiction with 'lowest terms'.",
+      "Definition: a prime is a positive integer with exactly two positive factors, 1 and itself.",
+      "1 has only one positive factor, so it is not prime. The definition is chosen this way so that every integer above 1 has only one prime factorisation (Fundamental Theorem of Arithmetic): if 1 were prime, 6 = 2 × 3 = 1 × 2 × 3 would be two factorisations."
+     ],
+     "beyond_as": "⚠ 'Prime' here means a positive integer. In more advanced algebra (rings), prime elements are defined for other number systems, and −2 counts as a prime element of the integers.",
+     "reasoning_check": {
+      "question": "Decide, with a reason, whether each is rational: (a) 0.142857142857… (b) √2 × √8 (c) √2 + √8.",
+      "answer": "(a) Rational: 0.142857 repeating = 142857/999999 = 1/7. (b) Rational: √2 × √8 = √16 = 4. (c) Irrational: √2 + √8 = 3√2; if 3√2 = p/q then √2 = p/(3q) would be rational, a contradiction."
+     }
     },
     {
      "id": "identity",
@@ -287,7 +356,18 @@
        "slug": "jun2025",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: A ≡ B means A and B are equal for every allowed value of the variable. An equation A = B asks which values make them equal.",
+      "To prove an identity you may not start by assuming it (that is circular). Transform one side, using steps that are true for all values, until it becomes the other side.",
+      "Checking a few values does not prove an identity, but one value where the two sides differ disproves it.",
+      "Established result: two polynomials of degree at most n that agree at n + 1 different values are identical. This is why comparing coefficients is valid for identities."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Is (x + 3)² ≡ x² + 9? Find every x for which (x + 3)² = x² + 9.",
+      "answer": "Not an identity: (x + 3)² − (x² + 9) = 6x, which is not 0 for all x. The equation holds only when 6x = 0, so x = 0."
+     }
     },
     {
      "id": "square-nonneg",
@@ -313,7 +393,19 @@
        "slug": "jun2023",
        "q": "7(a)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Established result (sign rules): positive × positive and negative × negative are both positive.",
+      "So for any real t ≠ 0, t² = t × t > 0, and 0² = 0. Hence t² ≥ 0 for every real t.",
+      "Put t = x + p: (x + p)² ≥ 0 for all real x.",
+      "Add q > 0: (x + p)² + q ≥ q > 0.",
+      "So completing the square proves positivity: it writes a quadratic as (a square) + (a constant), and the constant is the least value."
+     ],
+     "beyond_as": "⚠ True only for real numbers. For complex numbers (A-level Further Maths) i² = −1, and complex numbers cannot be ordered, so 'a square is never negative' has no meaning there.",
+     "reasoning_check": {
+      "question": "Prove that x² − 6x + 10 > 0 for all real x, and state its least value and where it occurs.",
+      "answer": "x² − 6x + 10 = (x − 3)² + 1. (x − 3)² ≥ 0, so the expression is ≥ 1 > 0. Least value 1, at x = 3."
+     }
     },
     {
      "id": "flawed-argument",
@@ -347,7 +439,18 @@
        "slug": "jun2023",
        "q": "11(a)"
       }
-     ]
+     ],
+     "why": [
+      "Dividing both sides by E is valid only if E ≠ 0, because division by zero is undefined. If E = 0 at a solution, that solution is lost.",
+      "Squaring: a = b ⇒ a² = b² is true, but a² = b² ⇒ a = b is false (a = −b also works). So squaring can add false solutions, which must be checked in the original.",
+      "Definition: √(t²) = |t|, not t. So t² = c gives t = ±√c; keeping only + loses a root.",
+      "Reversing an implication: P ⇒ Q does not give Q ⇒ P (see the logic arrows card)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve √(x + 2) = x. A student squares, gets x² − x − 2 = 0 and answers x = 2 or x = −1. Find the error.",
+      "answer": "Squaring can add solutions. Check in the original: x = 2 gives √4 = 2 ✓; x = −1 gives √1 = 1 ≠ −1 ✗. So the only solution is x = 2."
+     }
     }
    ]
   },
@@ -428,7 +531,19 @@
        "slug": "jun2026",
        "q": "1(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: for a positive integer m, aᵐ = a × a × … × a (m factors).",
+      "aᵐ × aⁿ is m factors followed by n more: m + n factors, so aᵐ⁺ⁿ.",
+      "aᵐ ÷ aⁿ (m > n, a ≠ 0): n factors cancel, leaving m − n, so aᵐ⁻ⁿ.",
+      "(aᵐ)ⁿ is n groups of m factors: mn factors, so aᵐⁿ.",
+      "Zero, negative and fractional powers are then defined so that these three laws stay true (see the next two cards)."
+     ],
+     "beyond_as": "⚠ For non-integer powers the laws need a > 0. With a negative base they can fail: ((−1)²)^(1/2) = 1, but (−1)^(2 × 1/2) = −1.",
+     "reasoning_check": {
+      "question": "Without a calculator, show that 4^(x + 1) × 8ˣ ÷ 2^(3x) = 2^(2x + 2).",
+      "answer": "Write each as a power of 2: 4^(x + 1) = 2^(2x + 2) and 8ˣ = 2^(3x). Then 2^(2x + 2) × 2^(3x) ÷ 2^(3x) = 2^(2x + 2 + 3x − 3x) = 2^(2x + 2)."
+     }
     },
     {
      "id": "ind-zero-neg",
@@ -533,7 +648,18 @@
        "slug": "jun2026",
        "q": "6(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "Premise (established, previous card): aᵐ ÷ aⁿ = aᵐ⁻ⁿ when m > n.",
+      "Definition chosen to keep that law true when m = n: aⁿ ÷ aⁿ = 1, and the law would give a⁰. So define a⁰ = 1 (a ≠ 0, because we divided by aⁿ).",
+      "Similarly a⁰ ÷ aⁿ = 1/aⁿ, and the law would give a⁻ⁿ. So define a⁻ⁿ = 1/aⁿ.",
+      "These are definitions, not discoveries: they are the only values that keep the index laws working for all integer powers."
+     ],
+     "beyond_as": "⚠ 0⁰ is left undefined here (a ≠ 0). In combinatorics and series (for example the binomial theorem at x = 0) the convention 0⁰ = 1 is used.",
+     "reasoning_check": {
+      "question": "Continue the pattern 2³ = 8, 2² = 4, 2¹ = 2 (each step divides by 2) to find 2⁰, 2⁻¹ and 2⁻². Then write 3/(4x⁻²) in the form kxⁿ.",
+      "answer": "2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. 3/(4x⁻²) = (3/4) × 1/x⁻² = (3/4)x², so k = 3/4, n = 2."
+     }
     },
     {
      "id": "ind-frac",
@@ -618,7 +744,18 @@
        "slug": "jun2026",
        "q": "1(a)"
       }
-     ]
+     ],
+     "why": [
+      "Premise: keep the law (aᵐ)ⁿ = aᵐⁿ for fractional powers too.",
+      "Then (a^(1/n))ⁿ = a¹ = a, so a^(1/n) must be a number whose nth power is a. Definition: a^(1/n) = ⁿ√a (the positive root when a > 0).",
+      "So a^(m/n) = (a^(1/n))ᵐ = (ⁿ√a)ᵐ, and also a^(m/n) = (aᵐ)^(1/n) = ⁿ√(aᵐ).",
+      "Example: 8^(2/3) = (∛8)² = 2² = 4. Taking the root first keeps the numbers small (∛64 gives the same 4)."
+     ],
+     "beyond_as": "⚠ For a < 0, fractional powers are not well defined over the reals: (−8)^(1/3) = −2, but writing 1/3 as 2/6 gives ⁶√((−8)²) = 2. Beyond AS, a^(m/n) is used only with a > 0; complex powers are multi-valued.",
+     "reasoning_check": {
+      "question": "Without a calculator, find 27^(−2/3), and show that (16x⁴)^(3/4) = 8x³ for x > 0.",
+      "answer": "27^(−2/3) = 1/(∛27)² = 1/3² = 1/9. (16x⁴)^(3/4) = 16^(3/4) × x^(4 × 3/4) = (⁴√16)³ x³ = 2³x³ = 8x³."
+     }
     },
     {
      "id": "surd-rules",
@@ -708,7 +845,19 @@
        "slug": "jun2026",
        "q": "1(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: for a ≥ 0, √a is the non-negative number whose square is a.",
+      "(√a × √b)² = (√a)² × (√b)² = ab, and √a × √b ≥ 0.",
+      "So √a × √b is the non-negative number whose square is ab, which is √(ab) by definition. The same argument gives √(a/b) = √a/√b for b > 0.",
+      "√a × √a = (√a)² = a, straight from the definition.",
+      "√(a + b) ≠ √a + √b: squaring the right side gives a + b + 2√(ab), which is bigger than a + b unless a or b is 0."
+     ],
+     "beyond_as": "⚠ Needs a, b ≥ 0. With negative numbers (complex numbers, A-level Further Maths) √(ab) = √a√b fails: √(−1) × √(−1) = i² = −1, but √((−1)(−1)) = √1 = 1.",
+     "reasoning_check": {
+      "question": "Without a calculator, show that √18 × √8 = 12, and show by numbers that √9 + √16 ≠ √(9 + 16).",
+      "answer": "√18 × √8 = √144 = 12. √9 + √16 = 3 + 4 = 7, but √25 = 5."
+     }
     },
     {
      "id": "surd-simplify",
@@ -738,7 +887,18 @@
        "slug": "jun2026",
        "q": "1(b)"
       }
-     ]
+     ],
+     "why": [
+      "Premise: √(ab) = √a√b for a, b ≥ 0 (previous card).",
+      "Split each number as (largest square factor) × (what is left): 12 = 4 × 3, 20 = 4 × 5, 45 = 9 × 5, 50 = 25 × 2, 72 = 36 × 2.",
+      "Then √(k²m) = √(k²)√m = k√m, giving 2√3, 2√5, 3√5, 5√2, 6√2.",
+      "Use the largest square factor so nothing simplifies further: √72 = 2√18 is correct but not finished, since √18 = 3√2."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, show that √75 − √27 + √12 = 4√3.",
+      "answer": "√75 = 5√3, √27 = 3√3, √12 = 2√3. So 5√3 − 3√3 + 2√3 = 4√3."
+     }
     },
     {
      "id": "surd-rationalise",
@@ -783,7 +943,19 @@
        "slug": "jun2026",
        "q": "1(b)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: give answers with an integer denominator. This makes the form unique, so two answers can be compared at a glance.",
+      "Multiplying top and bottom by the same non-zero number does not change a fraction's value.",
+      "√a × √a = a, so multiplying by √a/√a clears a single surd: 1/√a = √a/a.",
+      "For a + √b, multiply by the conjugate a − √b. The difference of two squares gives (a + √b)(a − √b) = a² − (√b)² = a² − b, which has no surd.",
+      "So 1/(a + √b) = (a − √b)/(a² − b), provided a² ≠ b."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Write 6/(3 − √5) in the form p + q√5 with p, q rational.",
+      "answer": "Multiply by (3 + √5)/(3 + √5): 6(3 + √5)/(9 − 5) = (18 + 6√5)/4 = 9/2 + (3/2)√5."
+     }
     },
     {
      "id": "diff-squares",
@@ -803,7 +975,17 @@
        "slug": "jun2024",
        "q": "9"
       }
-     ]
+     ],
+     "why": [
+      "Expand using the distributive law: (a − b)(a + b) = a² + ab − ab − b².",
+      "The middle terms ab and −ab are equal and opposite, so they cancel: a² − b².",
+      "Any expression that is 'square minus square' factorises this way, including surds: for x ≥ 0, x − 1 = (√x)² − 1² = (√x − 1)(√x + 1)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, find 1001 × 999, and factorise x⁴ − 16 fully over the real numbers.",
+      "answer": "1001 × 999 = (1000 + 1)(1000 − 1) = 1000² − 1 = 999 999. x⁴ − 16 = (x² − 4)(x² + 4) = (x − 2)(x + 2)(x² + 4); x² + 4 has no real factors because its discriminant is −16 < 0."
+     }
     },
     {
      "id": "quad-formula",
@@ -853,7 +1035,19 @@
        "slug": "jun2025",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Start from ax² + bx + c = 0 with a ≠ 0 (otherwise it is not a quadratic). Divide by a: x² + (b/a)x + c/a = 0.",
+      "Complete the square (see the completing-the-square card): (x + b/(2a))² − b²/(4a²) + c/a = 0.",
+      "Rearrange: (x + b/(2a))² = (b² − 4ac)/(4a²).",
+      "Take the square root with both signs (a square root has two signs): x + b/(2a) = ±√(b² − 4ac)/(2a).",
+      "So x = (−b ± √(b² − 4ac))/(2a). History: the completing-the-square method goes back to Babylonian tablets (about 1800 BC) and to al-Khwarizmi's algebra (about 820 AD), who did it geometrically with actual squares."
+     ],
+     "beyond_as": "⚠ When b² − 4ac < 0 the formula still works using complex numbers (A-level Further Maths): there are then two complex roots. 'No real roots' does not mean 'no roots'.",
+     "reasoning_check": {
+      "question": "Solve 2x² − 4x − 3 = 0 exactly, then check that the two roots add up to −b/a.",
+      "answer": "x = (4 ± √(16 + 24))/4 = (4 ± 2√10)/4 = 1 ± (√10)/2. Sum = 2, and −b/a = 4/2 = 2 ✓."
+     }
     },
     {
      "id": "disc-cases",
@@ -938,7 +1132,18 @@
        "slug": "jun2025",
        "q": "4(c)"
       }
-     ]
+     ],
+     "why": [
+      "From the quadratic formula the roots are (−b ± √D)/(2a), where D = b² − 4ac is called the discriminant.",
+      "D > 0: √D is a positive real number, so + and − give two different real roots.",
+      "D = 0: both signs give −b/(2a), one repeated root.",
+      "D < 0: no real number squares to a negative number (square card), so there is no real root."
+     ],
+     "beyond_as": "⚠ D < 0 means no real roots. Over the complex numbers (A-level Further Maths) every quadratic has two roots, counting a repeated root twice.",
+     "reasoning_check": {
+      "question": "Find the values of k for which x² + kx + 9 = 0 has a repeated root, and give the root in each case.",
+      "answer": "Repeated root needs D = k² − 36 = 0, so k = 6 or k = −6. k = 6: (x + 3)² = 0, root x = −3. k = −6: (x − 3)² = 0, root x = 3."
+     }
     },
     {
      "id": "disc-real",
@@ -988,7 +1193,17 @@
        "slug": "jun2025",
        "q": "4(c)"
       }
-     ]
+     ],
+     "why": [
+      "'Real roots' includes the case of one repeated root, so it combines D > 0 and D = 0.",
+      "So the condition is b² − 4ac ≥ 0.",
+      "'Distinct' (different) excludes the repeated case, so 'two distinct real roots' needs the strict inequality D > 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the set of values of k for which kx² + 4x + 1 = 0 has real roots.",
+      "answer": "If k ≠ 0 it is a quadratic: D = 16 − 4k ≥ 0, so k ≤ 4. If k = 0 the equation is 4x + 1 = 0, which has the real root x = −1/4. So every k ≤ 4 works; quote the quadratic condition k ≤ 4 with k ≠ 0 if the question says 'quadratic'."
+     }
     },
     {
      "id": "disc-tangent",
@@ -1020,7 +1235,18 @@
        "slug": "jun2022",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "A point on both graphs satisfies both equations. Substituting the line into the curve gives one equation whose roots are the x-coordinates of the meeting points.",
+      "If that equation is quadratic, the discriminant gives the number of real roots, and so the number of meeting points.",
+      "A tangent to a parabola or circle touches it at exactly one point, so the quadratic has one repeated root: b² − 4ac = 0.",
+      "The repeated root records the line meeting the curve 'twice at the same point'."
+     ],
+     "beyond_as": "⚠ 'Exactly one meeting point' and 'tangent' are not the same in general. The vertical line x = 1 meets y = x² once but is not a tangent, and a tangent to a cubic can cross the curve again elsewhere. The D = 0 test works here because substitution gives a quadratic.",
+     "reasoning_check": {
+      "question": "Find c so that y = 2x + c is a tangent to y = x² + 4x + 5, and find the point of contact.",
+      "answer": "x² + 4x + 5 = 2x + c gives x² + 2x + (5 − c) = 0. D = 4 − 4(5 − c) = 0 gives c = 4. Then x² + 2x + 1 = 0, x = −1, y = 2(−1) + 4 = 2. Contact point (−1, 2)."
+     }
     },
     {
      "id": "cts-form",
@@ -1126,7 +1352,19 @@
        "slug": "jun2025",
        "q": "7(a)"
       }
-     ]
+     ],
+     "why": [
+      "Established result (expand): (x + p)² = x² + 2px + p².",
+      "To match the x² + bx part we need 2p = b, so p = b/2.",
+      "But (x + b/2)² = x² + bx + b²/4 has an extra b²/4.",
+      "Subtract it again: x² + bx + c = (x + b/2)² − b²/4 + c.",
+      "If the x² coefficient is a ≠ 1, take a out of the x terms first so that the bracket starts with x²."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Write 2x² − 12x + 7 in the form a(x + p)² + q and state its minimum value.",
+      "answer": "2(x² − 6x) + 7 = 2[(x − 3)² − 9] + 7 = 2(x − 3)² − 11. Minimum value −11, at x = 3."
+     }
     },
     {
      "id": "cts-vertex",
@@ -1176,7 +1414,18 @@
        "slug": "jun2025",
        "q": "7(a)"
       }
-     ]
+     ],
+     "why": [
+      "(x + p)² ≥ 0, and it equals 0 only at x = −p.",
+      "If a > 0, then a(x + p)² ≥ 0, so y ≥ q, with y = q only at x = −p: a minimum at (−p, q).",
+      "If a < 0, then a(x + p)² ≤ 0, so y ≤ q: a maximum at (−p, q).",
+      "Symmetry: x = −p + s and x = −p − s give (±s)², the same value, so the same y. The curve is symmetric about the line x = −p."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For y = −3(x − 2)² + 5, state the turning point and its nature, and find the other x-value with the same y as x = −1.",
+      "answer": "Turning point (2, 5), a maximum because a = −3 < 0. x = −1 is 3 to the left of the line x = 2, so its mirror image is x = 5 (both give y = −22)."
+     }
     },
     {
      "id": "quad-shape",
@@ -1195,7 +1444,18 @@
        "slug": "specimen",
        "q": "7(a)"
       }
-     ]
+     ],
+     "why": [
+      "Completing the square: y = a(x + b/(2a))² + (c − b²/(4a)).",
+      "The square is ≥ 0 and grows without limit away from the vertex. Multiplied by a > 0 the curve opens upward (∪); by a < 0 it opens downward (∩).",
+      "Putting x = 0 gives y = c, the y-intercept.",
+      "The x-intercepts are where y = 0, which are the roots of ax² + bx + c = 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A quadratic y = ax² + bx + c has a < 0 and c > 0. Explain why it must have two real roots of opposite sign.",
+      "answer": "At x = 0, y = c > 0, so the curve is above the axis there. It is ∩-shaped, so y becomes negative far to the left and far to the right: it crosses the x-axis once on each side of x = 0. (Algebraically: D = b² − 4ac > 0 because −4ac > 0, and the product of the roots c/a < 0.)"
+     }
     },
     {
      "id": "hidden-quad",
@@ -1350,7 +1610,18 @@
        "slug": "jun2025",
        "q": "8(b)"
       }
-     ]
+     ],
+     "why": [
+      "If the equation contains some expression u (such as 2ˣ, √x, sin θ) and also u², substituting u gives au² + bu + c = 0.",
+      "Solve that quadratic for u by any standard method.",
+      "Convert back by solving u = (each value). Some values are impossible because u has a restricted range: 2ˣ > 0, eˣ > 0, √x ≥ 0, −1 ≤ sin θ ≤ 1.",
+      "Reject u-values outside that range, and say why."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve 4ˣ − 5 × 2ˣ − 24 = 0 exactly.",
+      "answer": "4ˣ = (2ˣ)², so with u = 2ˣ: u² − 5u − 24 = 0, (u − 8)(u + 3) = 0. u = 8 gives 2ˣ = 8, x = 3. u = −3 is rejected because 2ˣ > 0 for all x. So x = 3."
+     }
     },
     {
      "id": "factor-thm",
@@ -1410,7 +1681,18 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Established result (polynomial division): f(x) = (x − a)q(x) + r, where the remainder r is a constant, because dividing by a degree-1 polynomial leaves a remainder of degree 0.",
+      "Put x = a: f(a) = 0 × q(a) + r = r. So f(a) is the remainder (remainder theorem).",
+      "(x − a) is a factor exactly when the remainder is 0, so (x − a) is a factor ⇔ f(a) = 0.",
+      "Why try factors of the constant: if f has integer coefficients, leading coefficient 1 and an integer root a, comparing constant terms in f(x) = (x − a)(…) shows a divides the constant term."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that (x − 2) is a factor of f(x) = x³ − 3x² − 4x + 12 and factorise f(x) fully.",
+      "answer": "f(2) = 8 − 12 − 8 + 12 = 0, so (x − 2) is a factor. f(x) = (x − 2)(x² − x − 6) = (x − 2)(x − 3)(x + 2)."
+     }
     },
     {
      "id": "factor-thm-ax",
@@ -1445,7 +1727,17 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "(ax − b) = a(x − b/a), and a is a non-zero constant.",
+      "A constant multiplier does not affect whether something divides f(x) exactly, so (ax − b) is a factor ⇔ (x − b/a) is a factor.",
+      "By the factor theorem, (x − b/a) is a factor ⇔ f(b/a) = 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Given that (2x − 1) is a factor of 2x³ + kx² − 7x + 3, find k.",
+      "answer": "f(1/2) = 2(1/8) + k/4 − 7/2 + 3 = 0, so 1/4 + k/4 − 1/2 = 0, k = 1. Check: 2x³ + x² − 7x + 3 = (2x − 1)(x² + x − 3)."
+     }
     },
     {
      "id": "ineq-negative",
@@ -1475,7 +1767,18 @@
        "slug": "nov2021",
        "q": "2"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a < b means b − a > 0.",
+      "Multiply by c < 0: (b − a)c is positive × negative, so (b − a)c < 0.",
+      "Expand: bc − ac < 0, so ac > bc. The inequality sign has reversed.",
+      "If the sign of the multiplier is unknown (such as x), you cannot know whether to reverse, so move everything to one side and study the sign instead."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A student solves 3/x < 1 by multiplying both sides by x to get x > 3. Find the full correct solution set.",
+      "answer": "3/x − 1 < 0 ⇔ (3 − x)/x < 0. This is negative when x < 0 (top positive, bottom negative) or x > 3 (top negative, bottom positive). So x < 0 or x > 3; the student lost x < 0 by multiplying by a possibly negative x."
+     }
     },
     {
      "id": "ineq-outside",
@@ -1545,7 +1848,18 @@
        "slug": "jun2025",
        "q": "5"
       }
-     ]
+     ],
+     "why": [
+      "Established result: a product of two real numbers is positive exactly when both have the same sign, and negative when the signs differ.",
+      "With a < b: if x < a, both (x − a) and (x − b) are negative, so the product is positive. If x > b, both are positive, so it is positive.",
+      "If a < x < b, (x − a) > 0 and (x − b) < 0, so the product is negative.",
+      "So > 0 outside the roots and < 0 between them. The graph shows the same: y = (x − a)(x − b) is a ∪ shape crossing at a and b."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve 12 + x − x² > 0.",
+      "answer": "12 + x − x² = −(x² − x − 12) = −(x − 4)(x + 3). So −(x − 4)(x + 3) > 0 ⇔ (x − 4)(x + 3) < 0 ⇔ −3 < x < 4."
+     }
     },
     {
      "id": "set-notation",
@@ -1620,7 +1934,18 @@
        "slug": "jun2025",
        "q": "5"
       }
-     ]
+     ],
+     "why": [
+      "Definition: {x : condition} is the set of all x that satisfy the condition.",
+      "Definition: A ∪ B (union) contains everything in A or B or both. So 'or' becomes ∪.",
+      "Definition: A ∩ B (intersection) contains only what is in both. So 'and' becomes ∩.",
+      "No x satisfies both x < −2 and x > 3, so {x : x < −2} ∩ {x : x > 3} is the empty set ∅. That is why 'or' must be written with ∪."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Write the solution of x² − x − 6 ≥ 0 in set notation, and explain why {x : x ≤ −2} ∩ {x : x ≥ 3} would be wrong.",
+      "answer": "(x − 3)(x + 2) ≥ 0 gives x ≤ −2 or x ≥ 3: {x : x ≤ −2} ∪ {x : x ≥ 3}. The intersection would contain only numbers that are both ≤ −2 and ≥ 3: there are none, so it is the empty set."
+     }
     },
     {
      "id": "ineq-region",
@@ -1680,7 +2005,18 @@
        "slug": "jun2024",
        "q": "3(a)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: a solid line means the boundary points are included; a dashed line means they are excluded. The picture then records whether equality is allowed.",
+      "So < and > (no equality) use dashed lines; ≤ and ≥ use solid lines.",
+      "y > f(x) at a given x means the point's y-coordinate is greater than the curve's height there: the point is vertically above the curve.",
+      "So y > f(x) is the region above the curve and y < f(x) is below it."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Is the point (1, 3) in the region y > x² + 2? Is it in the region y ≥ x² + 2, and how is that boundary drawn?",
+      "answer": "At x = 1 the curve has y = 1 + 2 = 3. For y > x² + 2 we need 3 > 3, which is false, so (1, 3) is not in the region (it lies on the dashed boundary). For y ≥ x² + 2, 3 ≥ 3 is true, so it is included, on a solid boundary."
+     }
     },
     {
      "id": "proportion",
@@ -1715,7 +2051,18 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: y ∝ x means the ratio y/x is constant, so y = kx for a constant k ≠ 0. Its graph is a straight line through the origin.",
+      "Definition: y ∝ 1/x means the product xy is constant, so y = k/x.",
+      "y ∝ x² means y/x² is constant, so y = kx².",
+      "There is one unknown, k, so one pair of values is enough to find it."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y ∝ x². (a) If x is multiplied by 3, what happens to y? (b) If y = 20 when x = 2, find y when x = 5.",
+      "answer": "(a) y = k(3x)² = 9kx², so y is multiplied by 9. (b) 20 = k × 4, k = 5, so y = 5 × 25 = 125."
+     }
     },
     {
      "id": "trans-translate",
@@ -1765,7 +2112,19 @@
        "slug": "jun2025",
        "q": "6(b)"
       }
-     ]
+     ],
+     "why": [
+      "Let (x₀, y₀) be on y = f(x), so y₀ = f(x₀).",
+      "y = f(x) + a: at the same x₀ the new height is y₀ + a. Every point moves up by a.",
+      "y = f(x + a): the new curve reaches height y₀ where x + a = x₀, that is at x = x₀ − a. Every point moves left by a.",
+      "This is why 'inside acts the wrong way': you are asking which new x feeds the old input.",
+      "Translation by (p, q) sends (x, y) to (X, Y) = (x + p, y + q). Since y = f(x), Y − q = f(X − p), so Y = f(X − p) + q."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y = x² is translated by the vector (3, −2). Write the new equation and vertex, and check that (4, −1) lies on it.",
+      "answer": "y = (x − 3)² − 2, vertex (3, −2). At x = 4: (4 − 3)² − 2 = −1 ✓."
+     }
     },
     {
      "id": "trans-stretch-y",
@@ -1825,7 +2184,18 @@
        "slug": "jun2025",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "Let (x₀, y₀) be on y = f(x).",
+      "y = af(x) at the same x₀ has height a × y₀. Every y-coordinate is multiplied by a; x-coordinates are unchanged.",
+      "That is a stretch parallel to the y-axis with scale factor a.",
+      "A root has y₀ = 0, and a × 0 = 0, so the x-intercepts do not move."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y = f(x) has a maximum at (2, 5) and a root at x = 7. Find the corresponding points of y = 3f(x). What happens to the maximum for y = −3f(x)?",
+      "answer": "3f(x): maximum at (2, 15), root still x = 7. −3f(x): the point becomes (2, −15) and, because the curve is also reflected in the x-axis, it is now a minimum."
+     }
     },
     {
      "id": "trans-stretch-x",
@@ -1890,7 +2260,18 @@
        "slug": "jun2025",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "Let (x₀, y₀) be on y = f(x).",
+      "y = f(ax) reaches height y₀ where ax = x₀, that is at x = x₀/a.",
+      "So every x-coordinate is divided by a: a stretch parallel to the x-axis with scale factor 1/a.",
+      "At x = 0 both curves give f(0), so the y-intercept does not move."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y = sin x has period 360° and its first maximum at x = 90°. Use the stretch rule to find the period of y = sin 4x and its first maximum for x > 0.",
+      "answer": "Scale factor 1/4 parallel to the x-axis: period 360°/4 = 90°, first maximum at 90°/4 = 22.5°. Check: sin(4 × 22.5°) = sin 90° = 1."
+     }
     },
     {
      "id": "trans-reflect",
@@ -1914,7 +2295,17 @@
        "slug": "nov2021",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Let (x₀, y₀) be on y = f(x).",
+      "y = −f(x) has height −y₀ at x₀: the point (x₀, −y₀). That is a reflection in the x-axis.",
+      "y = f(−x) reaches height y₀ where −x = x₀, that is at x = −x₀: the point (−x₀, y₀). That is a reflection in the y-axis."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For f(x) = x³ − 4x, show that f(−x) = −f(x), and say what this means for the graph.",
+      "answer": "f(−x) = −x³ + 4x = −(x³ − 4x) = −f(x). Reflecting in the y-axis gives the same curve as reflecting in the x-axis, so doing both returns the curve to itself: it has rotational symmetry of order 2 about the origin (an 'odd' function)."
+     }
     },
     {
      "id": "cubic-shape",
@@ -1979,7 +2370,18 @@
        "slug": "jun2026",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "For large |x| the leading term dominates: ax³ + bx² + cx + d = x³(a + b/x + c/x² + d/x³), and the bracket gets close to a.",
+      "So for large |x| the sign of y is the sign of ax³ (cubic) or ax⁴ (quartic).",
+      "x³ is negative for large negative x and positive for large positive x; x⁴ is positive at both ends. Multiplying by a < 0 flips both ends.",
+      "Turning points are where dy/dx = 0. For a cubic dy/dx is a quadratic (at most 2 roots); for a quartic it is a cubic (at most 3)."
+     ],
+     "beyond_as": "⚠ 'The curve goes from negative to positive, so it must cross the axis' uses the Intermediate Value Theorem, which needs the function to be continuous. It is proved in university analysis, not at AS.",
+     "reasoning_check": {
+      "question": "Explain why every cubic equation ax³ + bx² + cx + d = 0 (a ≠ 0) has at least one real root.",
+      "answer": "The ends of a cubic point in opposite directions: y is negative at one end and positive at the other. A polynomial curve is continuous (no gaps), so it must cross the x-axis at least once."
+     }
     },
     {
      "id": "repeated-root",
@@ -2078,7 +2480,18 @@
        "slug": "jun2026",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Near x = a write y = (x − a)ⁿ g(x) with g(a) ≠ 0. Close to a, g(x) has the same sign as g(a), so the sign of y is decided by (x − a)ⁿ.",
+      "n even (for example squared): (x − a)² ≥ 0 on both sides, so y has the same sign on both sides. The curve touches the axis and turns back.",
+      "n odd (for example cubed): (x − a)³ changes sign at a, so the curve crosses the axis.",
+      "dy/dx contains the factor (x − a)ⁿ⁻¹, which is 0 at a when n ≥ 2. So the curve is flat there; for n = 3 it crosses while flat, a stationary point of inflection."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For y = (x − 1)²(x + 2), say where the curve touches and where it crosses the x-axis, and find the y-intercept.",
+      "answer": "Touches at x = 1 (squared factor), crosses at x = −2 (single factor). y-intercept: (0 − 1)²(0 + 2) = 2."
+     }
     },
     {
      "id": "recip-shape",
@@ -2132,7 +2545,18 @@
        "slug": "jun2022",
        "q": "5(c)"
       }
-     ]
+     ],
+     "why": [
+      "At x = 0, k/x would divide by zero, so there is no point on the y-axis.",
+      "As x → 0 from the right, k/x grows without limit; from the left it goes to −∞ (k > 0). So x = 0 is a vertical asymptote.",
+      "As |x| grows, k/x → 0 but never equals 0 (k ≠ 0). So y = 0 is a horizontal asymptote.",
+      "If k > 0, x and y have the same sign: quadrants 1 and 3. If k < 0, opposite signs: quadrants 2 and 4."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that y = 4/x and y = x − 3 meet at two points, and find them.",
+      "answer": "4/x = x − 3 gives x² − 3x − 4 = 0 (x ≠ 0), (x − 4)(x + 1) = 0. Points (4, 1) and (−1, −4)."
+     }
     },
     {
      "id": "recip2-shape",
@@ -2157,7 +2581,18 @@
        "slug": "jun2022",
        "q": "5(a)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "x² > 0 for every x ≠ 0, so k/x² > 0 when k > 0: the whole curve is above the x-axis and never touches it.",
+      "(−x)² = x², so the value at −x equals the value at x: the curve is symmetric in the y-axis.",
+      "x = 0 is excluded (division by zero) and k/x² grows without limit near 0: asymptote x = 0.",
+      "As |x| grows, k/x² → 0 but never equals 0: asymptote y = 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Use the graphs of y = 1/x² and y = x + 1 to decide how many solutions 1/x² = x + 1 has, then confirm.",
+      "answer": "For x < −1 the line is negative and the curve positive: no meeting. For −1 ≤ x < 0 the line is at most 1 but 1/x² > 1: no meeting. For x > 0 the line rises from 1 and the curve falls from +∞ towards 0: exactly one meeting. So one solution. Confirm: x³ + x² − 1 = 0 has one real root, x ≈ 0.755."
+     }
     },
     {
      "id": "intersections",
@@ -2253,7 +2688,17 @@
        "slug": "jun2026",
        "q": "2(b)"
       }
-     ]
+     ],
+     "why": [
+      "A point (x, y) on both graphs has y = f(x) and y = g(x), so f(x) = g(x).",
+      "Conversely, each solution x of f(x) = g(x) gives a common point (x, f(x)).",
+      "So solutions of f(x) = g(x) and intersection points match one-to-one, and counting intersections counts real solutions."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Rearrange x³ − x − 1 = 0 as x³ − x = 1, and use the graphs of y = x³ − x and y = 1 to show it has exactly one real root.",
+      "answer": "y = x³ − x crosses the axis at −1, 0, 1, has a local maximum at x = −1/√3 of height 2/(3√3) ≈ 0.385 and a local minimum below the axis. The line y = 1 is above the local maximum, so it misses the left part of the curve and meets the rising right-hand branch once. So exactly one real root, x ≈ 1.32."
+     }
     }
    ]
   },
@@ -2383,7 +2828,18 @@
        "slug": "jun2025",
        "q": "1"
       }
-     ]
+     ],
+     "why": [
+      "Definition: gradient = change in y per unit change in x.",
+      "A straight line has the same gradient everywhere: any two points on it form similar right-angled triangles, so rise/run is the same.",
+      "From (x₁, y₁) to (x₂, y₂) the rise is y₂ − y₁ and the run is x₂ − x₁, so m = (y₂ − y₁)/(x₂ − x₁).",
+      "Swapping the two points negates top and bottom, so m is unchanged. If x₂ = x₁ the line is vertical and has no gradient."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show, using gradients, that A(1, 2), B(4, 8) and C(−2, −4) all lie on one line through the origin O.",
+      "answer": "Gradient OA = 2/1 = 2, OB = 8/4 = 2, OC = −4/−2 = 2. All three lines from O have the same gradient and share the point O, so they are the same line."
+     }
     },
     {
      "id": "line-point",
@@ -2518,7 +2974,17 @@
        "slug": "jun2026",
        "q": "2(b)"
       }
-     ]
+     ],
+     "why": [
+      "A point (x, y) other than (x₁, y₁) lies on the line exactly when the gradient from (x₁, y₁) to (x, y) is m: (y − y₁)/(x − x₁) = m.",
+      "Multiply by (x − x₁): y − y₁ = m(x − x₁).",
+      "This form also includes the point (x₁, y₁) itself (both sides 0), so it describes the whole line."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the equation of the line through (−2, 5) with gradient −3/4, in the form ax + by + c = 0 with integers a, b, c.",
+      "answer": "y − 5 = −(3/4)(x + 2). Multiply by 4: 4y − 20 = −3x − 6, so 3x + 4y − 14 = 0. Check: 3(−2) + 4(5) − 14 = 0 ✓."
+     }
     },
     {
      "id": "line-forms",
@@ -2598,7 +3064,17 @@
        "slug": "jun2025",
        "q": "1"
       }
-     ]
+     ],
+     "why": [
+      "In y = mx + c, increasing x by 1 increases y by m (gradient), and x = 0 gives y = c (intercept).",
+      "Rearrange ax + by + c = 0 with b ≠ 0: y = (−a/b)x − c/b. So the gradient is −a/b and the y-intercept is −c/b.",
+      "Convention: 'the form ax + by + c = 0' means integer a, b, c. Clearing fractions gives a form that is easy to check and compare."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the gradient and both intercepts of 3x − 5y + 15 = 0.",
+      "answer": "y = (3/5)x + 3: gradient 3/5, y-intercept 3. Setting y = 0: 3x + 15 = 0, x-intercept −5."
+     }
     },
     {
      "id": "line-perp",
@@ -2688,7 +3164,18 @@
        "slug": "jun2025",
        "q": "1"
       }
-     ]
+     ],
+     "why": [
+      "A line with gradient m runs in the direction of the vector (1, m).",
+      "Rotating any vector (p, q) by 90° gives (−q, p). So the perpendicular direction is (−m, 1).",
+      "Its gradient is 1/(−m) = −1/m, so m₁m₂ = −1.",
+      "Parallel lines point in the same direction, so they have equal gradients."
+     ],
+     "beyond_as": "⚠ m₁m₂ = −1 fails for a horizontal line (m = 0) and a vertical line (no gradient), which are still perpendicular. The general test, used at A level with vectors, is that the scalar (dot) product is zero.",
+     "reasoning_check": {
+      "question": "Show that the triangle with vertices A(1, 1), B(5, 3) and C(3, 7) has a right angle, and say where it is.",
+      "answer": "Gradient AB = 2/4 = 1/2. Gradient BC = 4/(−2) = −2. (1/2) × (−2) = −1, so AB ⊥ BC: the right angle is at B."
+     }
     },
     {
      "id": "distance",
@@ -2743,7 +3230,17 @@
        "slug": "jun2023",
        "q": "6(b)"
       }
-     ]
+     ],
+     "why": [
+      "Between (x₁, y₁) and (x₂, y₂) the horizontal gap is |x₂ − x₁| and the vertical gap is |y₂ − y₁|.",
+      "These two gaps are perpendicular, so they are the two shorter sides of a right-angled triangle whose hypotenuse joins the points.",
+      "Pythagoras (established result): distance² = (x₂ − x₁)² + (y₂ − y₁)². Squaring removes the need for the absolute values."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that P(1, 2), Q(4, 6) and R(8, 3) form an isosceles right-angled triangle.",
+      "answer": "PQ² = 3² + 4² = 25, QR² = 4² + 3² = 25, PR² = 7² + 1² = 50. PQ = QR (isosceles), and PQ² + QR² = 50 = PR², so by the converse of Pythagoras the angle at Q is 90°."
+     }
     },
     {
      "id": "midpoint",
@@ -2798,7 +3295,17 @@
        "slug": "jun2024",
        "q": "8(a)"
       }
-     ]
+     ],
+     "why": [
+      "The midpoint is halfway along in x and halfway along in y (similar triangles: halfway along the hypotenuse is halfway along each perpendicular side).",
+      "Halfway in x: x₁ + ½(x₂ − x₁) = (x₁ + x₂)/2. Same for y.",
+      "So the midpoint is the average of the coordinates."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "AB is a diameter of a circle, with A(−1, 4) and B(5, −4). Find the centre and the radius.",
+      "answer": "Centre = midpoint = ((−1 + 5)/2, (4 − 4)/2) = (2, 0). Radius = half of AB = ½√(6² + 8²) = ½ × 10 = 5."
+     }
     },
     {
      "id": "line-model",
@@ -2843,7 +3350,17 @@
        "slug": "jun2026",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "In y = mx + c, increasing x by 1 increases y by m. So m is the change in y per unit of x, with units (units of y) per (unit of x).",
+      "Setting x = 0 gives y = c: the value of y when the input is zero.",
+      "c only has a sensible meaning if x = 0 is inside, or close to, the range of the data; otherwise using it is extrapolation."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A model for the cost £C of hiring a van for d days is C = 45d + 30. Interpret 45 and 30, and find the cost for a week.",
+      "answer": "45: each extra day costs £45. 30: a fixed charge of £30 (the cost when d = 0). One week: 45 × 7 + 30 = £345."
+     }
     },
     {
      "id": "collinear",
@@ -2885,7 +3402,18 @@
        "slug": "jun2026",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "Equal gradients AB and BC mean that line AB and line BC are parallel.",
+      "Through a given point there is exactly one line with a given gradient (line equation card).",
+      "Lines AB and BC both pass through B with the same gradient, so they are the same line: A, B and C are collinear.",
+      "Without the shared point, equal gradients only show two separate parallel lines."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find k so that (1, 3), (3, 7) and (6, k) are collinear.",
+      "answer": "Gradient of the first two points: (7 − 3)/(3 − 1) = 2. The third point needs gradient 2 from (3, 7): (k − 7)/3 = 2, so k = 13."
+     }
     },
     {
      "id": "circle-eq",
@@ -2950,7 +3478,18 @@
        "slug": "jun2025",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a circle with centre (a, b) and radius r is the set of all points at distance r from (a, b).",
+      "Distance formula: √((x − a)² + (y − b)²) = r.",
+      "Both sides are non-negative, so squaring adds no false points: (x − a)² + (y − b)² = r².",
+      "The right-hand side is r², so the radius is its square root."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Is the point (6, 1) inside, on or outside the circle (x − 2)² + (y + 2)² = 30?",
+      "answer": "(6 − 2)² + (1 + 2)² = 16 + 9 = 25. The squared distance from the centre, 25, is less than r² = 30, so the point is inside."
+     }
     },
     {
      "id": "circle-expanded",
@@ -3041,7 +3580,18 @@
        "slug": "jun2025",
        "q": "6(b)"
       }
-     ]
+     ],
+     "why": [
+      "Complete the square in x: x² + 2gx = (x + g)² − g². In y: y² + 2fy = (y + f)² − f².",
+      "Substitute: (x + g)² + (y + f)² = g² + f² − c.",
+      "Compare with (x − a)² + (y − b)² = r²: centre (−g, −f), r² = g² + f² − c.",
+      "A real circle needs r² > 0, so g² + f² − c > 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the centre and radius of x² + y² − 6x + 4y − 12 = 0. For which k is x² + y² − 6x + 4y + k = 0 a circle?",
+      "answer": "(x − 3)² + (y + 2)² = 9 + 4 + 12 = 25: centre (3, −2), radius 5. In general r² = 9 + 4 − k = 13 − k > 0, so k < 13."
+     }
     },
     {
      "id": "circle-semicircle",
@@ -3066,7 +3616,18 @@
        "slug": "jun2019",
        "q": "6(b)"
       }
-     ]
+     ],
+     "why": [
+      "Let O be the centre, AB a diameter and P a point on the circle. By definition OA = OB = OP = r.",
+      "Triangle OAP is isosceles, so ∠OAP = ∠OPA; call it α. Triangle OBP is isosceles, so ∠OBP = ∠OPB; call it β.",
+      "Angles in triangle APB: α + β + (α + β) = 180°, so α + β = 90°.",
+      "∠APB = α + β = 90°. This is Thales' theorem (Thales of Miletus, about 600 BC; Euclid's Elements, Book III, Proposition 31)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A(−3, 0), B(3, 0) and P(1, √8). Show that P lies on the circle with diameter AB, and check ∠APB = 90° using gradients.",
+      "answer": "Centre (0, 0), radius 3: 1² + (√8)² = 9 ✓. Gradient AP = √8/4, gradient BP = √8/(−2). Product = −8/8 = −1, so AP ⊥ BP ✓."
+     }
     },
     {
      "id": "circle-chord",
@@ -3086,7 +3647,18 @@
        "slug": "jun2023",
        "q": "6(f)"
       }
-     ]
+     ],
+     "why": [
+      "Let O be the centre, AB a chord and M the foot of the perpendicular from O to AB.",
+      "OA = OB (radii), OM is shared, and both triangles OMA and OMB have a right angle at M.",
+      "So the triangles are congruent (RHS), giving AM = MB: M is the midpoint.",
+      "Hence the perpendicular bisector of any chord passes through the centre, and two such bisectors meet at the centre."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A chord of length 16 cm is 6 cm from the centre of a circle. Find the radius.",
+      "answer": "The perpendicular from the centre bisects the chord: half-chord 8 cm. r² = 8² + 6² = 100, r = 10 cm."
+     }
     },
     {
      "id": "circle-tangent",
@@ -3131,7 +3703,18 @@
        "slug": "jun2023",
        "q": "8"
       }
-     ]
+     ],
+     "why": [
+      "A tangent touches the circle at P only, so every other point Q of the tangent is outside the circle: OQ > OP.",
+      "So P is the point of the tangent closest to the centre O.",
+      "Established result: the shortest distance from a point to a line is along the perpendicular. Hence OP ⊥ the tangent.",
+      "So tangent gradient = −1/(gradient of OP), by the perpendicular-gradients card."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the equation of the tangent to x² + y² = 25 at (3, 4).",
+      "answer": "Radius gradient 4/3, so tangent gradient −3/4. y − 4 = −(3/4)(x − 3), which gives 3x + 4y = 25."
+     }
     },
     {
      "id": "circle-line",
@@ -3201,7 +3784,17 @@
        "slug": "jun2025",
        "q": "4(c)"
       }
-     ]
+     ],
+     "why": [
+      "Substituting the line into the circle gives one equation whose roots are the x-coordinates of the meeting points.",
+      "The line is y = mx + c, so substitution gives a quadratic in x.",
+      "Discriminant > 0: two real roots, two meeting points. = 0: one repeated root, a tangent. < 0: no real roots, no meeting."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the values of c for which y = x + c is a tangent to x² + y² = 8.",
+      "answer": "x² + (x + c)² = 8 gives 2x² + 2cx + c² − 8 = 0. D = 4c² − 8(c² − 8) = 64 − 4c² = 0, so c = ±4. (Check: distance from O to the line is |c|/√2 = 2√2 = radius.)"
+     }
     },
     {
      "id": "circles-two",
@@ -3260,7 +3853,18 @@
        "slug": "jun2024",
        "q": "8"
       }
-     ]
+     ],
+     "why": [
+      "Let the centres be C₁, C₂ with d = C₁C₂. A common point P has PC₁ = r₁ and PC₂ = r₂.",
+      "Established result (triangle inequality): in triangle PC₁C₂, |r₁ − r₂| ≤ d ≤ r₁ + r₂.",
+      "Equality happens only when P is on the line C₁C₂ (a flat 'triangle'): the circles touch, externally if d = r₁ + r₂, internally if d = |r₁ − r₂|.",
+      "With strict inequalities a genuine triangle exists on each side of C₁C₂, giving two meeting points. Outside the range no P exists."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Circle 1 has centre (0, 0), radius 3; circle 2 has centre (8, 6), radius 7. How do they meet? If they touch, find the point.",
+      "answer": "d = √(64 + 36) = 10 = 3 + 7, so they touch externally. The contact point is 3/10 of the way from (0, 0) to (8, 6): (2.4, 1.8)."
+     }
     }
    ]
   },
@@ -3296,7 +3900,18 @@
        "slug": "jun2025",
        "q": "5(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: ⁿCr is the number of ways to choose r objects from n, ignoring order.",
+      "There is exactly one way to choose none and one way to choose all, so ⁿC₀ = ⁿCₙ = 1. There are n ways to choose one, so ⁿC₁ = n.",
+      "The formula n!/(r!(n − r)!) gives ⁿC₀ = n!/(0! × n!), which equals 1 only if 0! = 1.",
+      "Also n! = n × (n − 1)! gives 1! = 1 × 0!, so 0! = 1. The convention 0! = 1 is the one value consistent with both."
+     ],
+     "beyond_as": "⚠ The gamma function (university level) extends factorials to non-integers, with Γ(n + 1) = n!. At A level the binomial expansion is extended to non-integer powers n, where n(n − 1)…/r! replaces counting.",
+     "reasoning_check": {
+      "question": "Use n! = n × (n − 1)! to explain why 0! = 1, but (−1)! cannot be defined in the same way.",
+      "answer": "Put n = 1: 1! = 1 × 0!, so 0! = 1. Put n = 0: 0! = 0 × (−1)!, so 1 = 0 × (−1)!, which no number satisfies."
+     }
     },
     {
      "id": "ncr-sym",
@@ -3330,7 +3945,17 @@
        "slug": "jun2025",
        "q": "5(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Choosing r objects to include is the same act as choosing n − r objects to leave out.",
+      "So each choice of r matches exactly one choice of n − r: the counts are equal, ⁿCr = ⁿC₍ₙ₋ᵣ₎.",
+      "Algebraically, n!/(r!(n − r)!) is unchanged when r and n − r swap."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Given ¹⁵C₄ = 1365, write down ¹⁵C₁₁, and find ¹⁵C₅ using ⁿC₍ᵣ₊₁₎ = ⁿCr × (n − r)/(r + 1).",
+      "answer": "¹⁵C₁₁ = ¹⁵C₄ = 1365 (11 = 15 − 4). ¹⁵C₅ = 1365 × 11/5 = 3003."
+     }
     },
     {
      "id": "pascal",
@@ -3400,7 +4025,18 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "Each entry is the sum of the two above it: ⁿCr = ⁿ⁻¹C₍ᵣ₋₁₎ + ⁿ⁻¹Cr.",
+      "Reason: to choose r from n, fix one object. Either it is chosen (choose r − 1 from the other n − 1) or it is not (choose r from the other n − 1).",
+      "Equivalently, (a + b)ⁿ = (a + b)ⁿ⁻¹(a + b), so each coefficient collects two coefficients from the row before.",
+      "History: the triangle was known to al-Karaji (about 1000 AD) and Yang Hui (1261) centuries before Pascal's treatise of 1654."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Build row 7 of Pascal's triangle from row 6, and check that its entries add up to 2⁷.",
+      "answer": "Row 6: 1 6 15 20 15 6 1. Row 7: 1 7 21 35 35 21 7 1. Sum = 128 = 2⁷ (set a = b = 1 in (a + b)⁷)."
+     }
     },
     {
      "id": "binom-term",
@@ -3511,7 +4147,18 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "(a + bx)ⁿ is n copies of the bracket multiplied together.",
+      "A term in xʳ comes from taking bx from r of the brackets and a from the other n − r.",
+      "There are ⁿCr ways to choose which r brackets give bx, and each choice gives aⁿ⁻ʳ(bx)ʳ.",
+      "So the term is ⁿCr aⁿ⁻ʳ(bx)ʳ, and its coefficient ⁿCr aⁿ⁻ʳbʳ includes the sign and power of b."
+     ],
+     "beyond_as": "⚠ For n not a positive integer (A level), the expansion never stops (infinite series) and is valid only when |bx/a| < 1.",
+     "reasoning_check": {
+      "question": "Find the coefficient of x³ in (2 − 3x)⁵.",
+      "answer": "⁵C₃ × 2² × (−3)³ = 10 × 4 × (−27) = −1080."
+     }
     },
     {
      "id": "binom-approx",
@@ -3524,7 +4171,17 @@
       "1.04a"
      ],
      "freq": 0,
-     "refs": []
+     "refs": [],
+     "why": [
+      "(1 + 2x)⁶ = 1 + 12x + 60x² + 160x³ + … .",
+      "With x = 0.01 the terms are 1, 0.12, 0.006, 0.00016, …: each is much smaller than the one before, because each contains another factor of the small number x.",
+      "So the first few terms already give the value to several decimal places; the rest change only the later digits."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Use the first three terms of (1 + 2x)⁶ to estimate 1.02⁶, and find the error.",
+      "answer": "x = 0.01: 1 + 0.12 + 0.006 = 1.126. True value 1.126162…, so the error is about 0.00016 (the size of the next term, 160x³ = 0.00016)."
+     }
     },
     {
      "id": "binom-prob-link",
@@ -3589,7 +4246,18 @@
        "slug": "jun2024",
        "q": "4(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "X is the number of successes in n independent trials, each with P(success) = p and P(failure) = q = 1 − p.",
+      "One particular order with r successes has probability pʳqⁿ⁻ʳ (independent events multiply).",
+      "There are ⁿCr different orders (choose which trials succeed). They cannot happen together, so add: P(X = r) = ⁿCr pʳqⁿ⁻ʳ.",
+      "This is exactly the term of (q + p)ⁿ containing pʳ. All terms add to (q + p)ⁿ = 1ⁿ = 1."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "X ~ B(4, 0.3). Use the expansion of (0.7 + 0.3)⁴ to find P(X = 2) and P(X ≥ 1).",
+      "answer": "P(X = 2) = ⁴C₂(0.3)²(0.7)² = 6 × 0.09 × 0.49 = 0.2646. P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.7⁴ = 1 − 0.2401 = 0.7599."
+     }
     }
    ]
   },
@@ -3650,7 +4318,18 @@
        "slug": "jun2025",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Established result: triangles with the same angles are similar, so the ratios of their sides are equal.",
+      "So in a right-angled triangle the ratio opposite/hypotenuse depends only on the angle θ, not on the triangle's size. Definition: sin θ = opp/hyp, cos θ = adj/hyp, tan θ = opp/adj.",
+      "tan θ = opp/adj = (opp/hyp)/(adj/hyp) = sin θ/cos θ.",
+      "Established result (Pythagoras, Euclid's Elements I.47): a² + b² = c², with c the hypotenuse."
+     ],
+     "beyond_as": "⚠ The triangle definitions only work for 0° < θ < 90°. For all other angles, sin and cos are defined by the unit circle (the point at angle θ is (cos θ, sin θ)); that definition is what the AS graphs, CAST and the symmetry rules use.",
+     "reasoning_check": {
+      "question": "A 5 m ladder makes 70° with level ground. How high up the wall does it reach (3 s.f.)? Then show that sin²70° + cos²70° = 1 follows from Pythagoras in this triangle.",
+      "answer": "Height = 5 sin 70° = 4.70 m. Base = 5 cos 70°. Pythagoras: (5 sin 70°)² + (5 cos 70°)² = 5², and dividing by 25 gives sin²70° + cos²70° = 1."
+     }
     },
     {
      "id": "exact-triangles",
@@ -3725,7 +4404,18 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Half-square: a square of side 1 cut along a diagonal. The diagonal is √(1² + 1²) = √2 (Pythagoras), and the angles are 45°, 45°, 90°.",
+      "Half-equilateral: an equilateral triangle of side 2 cut by its line of symmetry. The base becomes 1, the hypotenuse stays 2, and the height is √(2² − 1²) = √3.",
+      "Its angles: 60° (an angle of the equilateral triangle), 30° (half of 60°) and 90°.",
+      "Reading opp/hyp, adj/hyp and opp/adj from these two triangles gives every exact value for 30°, 45° and 60°."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Use the half-equilateral triangle to prove that tan 60° = √3 and that sin 30° = cos 60°.",
+      "answer": "At the 60° angle: opposite = √3, adjacent = 1, so tan 60° = √3. sin 30° and cos 60° are both (side of length 1)/(hypotenuse 2) = 1/2, because the side opposite 30° is the side adjacent to 60°."
+     }
     },
     {
      "id": "exact-30",
@@ -3779,7 +4469,18 @@
        "slug": "jun2022",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Use the half-equilateral triangle: sides 1, √3, 2, with the 30° angle opposite the side of length 1.",
+      "sin 30° = opp/hyp = 1/2.",
+      "cos 30° = adj/hyp = √3/2.",
+      "tan 30° = opp/adj = 1/√3, and multiplying top and bottom by √3 gives √3/3."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, show that 2 sin 30° cos 30° = sin 60°.",
+      "answer": "2 × (1/2) × (√3/2) = √3/2, and sin 60° = √3/2."
+     }
     },
     {
      "id": "exact-45",
@@ -3808,7 +4509,18 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Use the half-square: sides 1, 1, √2, angles 45°, 45°, 90°.",
+      "sin 45° = 1/√2 = √2/2 (rationalise by multiplying top and bottom by √2).",
+      "cos 45° is the same, because the two shorter sides are equal.",
+      "tan 45° = 1/1 = 1."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, find the exact area of a triangle with sides 6 cm and 8 cm and an included angle of 45°.",
+      "answer": "Area = ½ × 6 × 8 × sin 45° = 24 × √2/2 = 12√2 cm²."
+     }
     },
     {
      "id": "exact-60",
@@ -3862,7 +4574,17 @@
        "slug": "jun2022",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Use the half-equilateral triangle: at the 60° angle, opposite = √3, adjacent = 1, hypotenuse = 2.",
+      "sin 60° = √3/2, cos 60° = 1/2.",
+      "tan 60° = √3/1 = √3."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, show that cos²60° − sin²60° = cos 120°.",
+      "answer": "cos²60° − sin²60° = 1/4 − 3/4 = −1/2. cos 120° = −cos 60° = −1/2 (point at 120° is the reflection of the point at 60° in the y-axis)."
+     }
     },
     {
      "id": "exact-90",
@@ -3933,7 +4655,18 @@
        "slug": "jun2024",
        "q": "7(a)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "At 0°, 90°, 180°, 270° the points are (1, 0), (0, 1), (−1, 0), (0, −1).",
+      "Read cos θ as the x-coordinate and sin θ as the y-coordinate: sin = 0, 1, 0, −1 and cos = 1, 0, −1, 0.",
+      "tan θ = sin θ/cos θ, which divides by zero at 90° and 270°, so tan is undefined there."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Use tan θ = sin θ/cos θ to explain why tan 90° is undefined, and what tan θ does as θ increases towards 90°.",
+      "answer": "At 90°, cos θ = 0, and division by 0 is undefined. Just below 90°, sin θ is close to 1 and cos θ is a small positive number, so tan θ becomes very large and positive (tan 89.9° ≈ 573): the graph has an asymptote at 90°."
+     }
     },
     {
      "id": "exact-related",
@@ -4009,7 +4742,18 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Use the unit circle symmetries (next three cards) to move each angle to an acute one, then attach the sign for its quadrant.",
+      "sin 150° = sin(180° − 30°) = sin 30° = 1/2. cos 120° = −cos 60° = −1/2 (reflection in the y-axis changes the sign of x).",
+      "tan 135° = −tan 45° = −1. sin 210° = −sin 30° = −1/2 (210° is in the third quadrant, where y < 0).",
+      "cos 300° = cos(360° − 60°) = cos 60° = 1/2."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, find sin 330°, cos 225° and tan 240°.",
+      "answer": "sin 330° = −sin 30° = −1/2. cos 225° = −cos 45° = −√2/2. tan 240° = tan(180° + 60°) = tan 60° = √3."
+     }
     },
     {
      "id": "sym-sin",
@@ -4049,7 +4793,18 @@
        "slug": "jun2024",
        "q": "2(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "The point at 180° − θ is the reflection of the point at θ in the y-axis: (−cos θ, sin θ).",
+      "Its y-coordinate is the same, so sin(180° − θ) = sin θ.",
+      "So if α = sin⁻¹k, then 180° − α also has sine k: two solutions in [0°, 360°]."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve sin x = 0.6 for 0° ≤ x ≤ 360°, giving answers to 1 d.p.",
+      "answer": "α = sin⁻¹0.6 = 36.9°. The second solution is 180° − 36.87° = 143.1°."
+     }
     },
     {
      "id": "sym-cos",
@@ -4073,7 +4828,18 @@
        "slug": "jun2024",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "The point at −θ is the reflection of the point at θ in the x-axis: (cos θ, −sin θ). Same x-coordinate, so cos(−θ) = cos θ.",
+      "A full turn is 360°, so −θ and 360° − θ give the same point: cos(360° − θ) = cos θ.",
+      "So cos x = k gives α = cos⁻¹k and 360° − α in [0°, 360°]."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve cos x = −0.4 for 0° ≤ x ≤ 360°, to 1 d.p.",
+      "answer": "α = cos⁻¹(−0.4) = 113.6°. Second solution 360° − 113.58° = 246.4°."
+     }
     },
     {
      "id": "sym-tan",
@@ -4117,7 +4883,18 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "The point at 180° + θ is opposite the point at θ through the origin: (−cos θ, −sin θ).",
+      "tan(180° + θ) = (−sin θ)/(−cos θ) = sin θ/cos θ = tan θ. So tan repeats every 180°.",
+      "So tan x = k gives α = tan⁻¹k and α + 180° (then add or subtract 180° to stay in the interval)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve tan x = −2 for 0° ≤ x ≤ 360°, to 1 d.p.",
+      "answer": "tan⁻¹(−2) = −63.4°, which is outside the interval. Add 180°: 116.6°. Add 180° again: 296.6°."
+     }
     },
     {
      "id": "cast",
@@ -4171,7 +4948,18 @@
        "slug": "jun2025",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "First quadrant: x > 0 and y > 0, so cos and sin are positive, and so is tan = y/x.",
+      "Second: x < 0, y > 0: only sin is positive. Third: x < 0, y < 0: y/x > 0, so only tan is positive. Fourth: x > 0, y < 0: only cos is positive.",
+      "Reading the positive function anticlockwise from the fourth quadrant spells C-A-S-T."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Given sin θ = 3/5 and θ is obtuse, find cos θ and tan θ exactly, without a calculator.",
+      "answer": "cos²θ = 1 − 9/25 = 16/25, so cos θ = ±4/5. Obtuse means second quadrant, where cos < 0: cos θ = −4/5. tan θ = (3/5)/(−4/5) = −3/4."
+     }
     },
     {
      "id": "trig-period",
@@ -4260,12 +5048,23 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "Adding 360° returns the point to the same place, so sin and cos repeat every 360°.",
+      "Coordinates of a point on a circle of radius 1 lie between −1 and 1, so −1 ≤ sin x, cos x ≤ 1.",
+      "tan repeats every 180° (previous card). It is undefined where cos x = 0, at x = 90° + 180°n; near those values |tan x| grows without limit, so tan takes every real value."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "How many solutions in 0° ≤ x ≤ 720° does tan x = 5 have? How many does sin x = 0.5 have?",
+      "answer": "tan has period 180°, one solution per 180°: 720/180 = 4 solutions (78.7°, 258.7°, 438.7°, 618.7°). sin x = 0.5 has two solutions per 360°: 4 solutions (30°, 150°, 390°, 510°)."
+     }
     },
     {
      "id": "trig-period-k",
      "front": "Period of sin kx and cos kx; effect of a in a sin x",
-     "back": "Period 360°/k (tan kx: 180°/k). a sin x has amplitude |a|, range −a to a.",
+     "back": "Period 360°/k (tan kx: 180°/k). a sin x has amplitude |a|, range −|a| to |a|.",
      "note": "e.g. cos(kt)° with period 12 gives k = 30.",
      "knowledge": [
       "R-trig-graphs",
@@ -4317,7 +5116,17 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "sin kx repeats when kx increases by 360°, that is when x increases by 360°/k. (Equivalently, x ↦ kx is a stretch of scale factor 1/k parallel to the x-axis.)",
+      "tan kx repeats when kx increases by 180°, so its period is 180°/k.",
+      "a sin x multiplies every height by a (stretch parallel to the y-axis). The heights −1 to 1 become −|a| to |a|; the amplitude (greatest distance from the centre line) is |a|."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A tide model is h = 3 + 2 cos(30t)°, with h in metres and t in hours. Find the period and the greatest and least heights.",
+      "answer": "Period 360°/30 = 12 hours. cos ranges from −1 to 1, so h ranges from 3 − 2 = 1 m to 3 + 2 = 5 m."
+     }
     },
     {
      "id": "trig-graph-points",
@@ -4361,7 +5170,18 @@
        "slug": "jun2024",
        "q": "7(a)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "At 0°, 90°, 180°, 270°, 360° the points are (1, 0), (0, 1), (−1, 0), (0, −1), (1, 0).",
+      "So sin x (the y-coordinate) is 0, 1, 0, −1, 0, and cos x (the x-coordinate) is 1, 0, −1, 0, 1.",
+      "Between these points the values change smoothly, giving the familiar wave shapes."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, find the range of y = 4 − 3 sin x and the value of x in [0°, 360°] where its minimum occurs.",
+      "answer": "sin x goes from −1 to 1, so 3 sin x goes from −3 to 3 and y from 1 to 7. The minimum y = 1 is when sin x = 1, at x = 90°."
+     }
     },
     {
      "id": "trig-bounds",
@@ -4411,7 +5231,18 @@
        "slug": "jun2024",
        "q": "7(a)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "A point on a circle of radius 1 has coordinates between −1 and 1, so −1 ≤ sin x ≤ 1 and −1 ≤ cos x ≤ 1 for every x.",
+      "So an equation such as sin x = 1.5 asks for an impossible value: no solutions.",
+      "In a model like A − B cos(kt) with B > 0, the greatest value comes from cos = −1 and the least from cos = 1."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the greatest and least values of 15 − 14 cos(30t)°, and the first t > 0 at which the greatest value occurs.",
+      "answer": "Greatest: cos = −1 gives 15 + 14 = 29, when 30t = 180, t = 6. Least: cos = 1 gives 15 − 14 = 1."
+     }
     },
     {
      "id": "identity-tan",
@@ -4461,7 +5292,18 @@
        "slug": "jun2025",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "So tan θ = y/x = sin θ/cos θ wherever cos θ ≠ 0. For acute angles this agrees with opp/adj (SOH CAH TOA card).",
+      "It holds for every allowed θ, so it is an identity (≡).",
+      "Use: if sin θ = k cos θ and cos θ ≠ 0, dividing by cos θ gives tan θ = k."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve 3 sin x = 4 cos x for 0° ≤ x ≤ 360°. Explain why dividing by cos x does not lose a solution here.",
+      "answer": "If cos x = 0 then 3 sin x = 0 too, but sin x and cos x cannot both be 0 (sin² + cos² = 1). So cos x ≠ 0 and we may divide: tan x = 4/3, x = 53.1° or 233.1°."
+     }
     },
     {
      "id": "identity-pyth",
@@ -4541,7 +5383,18 @@
        "slug": "jun2025",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition (unit circle): for any angle θ, the point at angle θ anticlockwise from the positive x-axis on the circle x² + y² = 1 is (cos θ, sin θ), and tan θ = sin θ/cos θ.",
+      "The point (cos θ, sin θ) lies on x² + y² = 1, so cos²θ + sin²θ = 1 for every θ.",
+      "For an acute angle the same follows from Pythagoras: (opp/hyp)² + (adj/hyp)² = (opp² + adj²)/hyp² = 1.",
+      "Rearranging gives cos²θ = 1 − sin²θ and sin²θ = 1 − cos²θ, which turn a mixture of sin² and cos into one function."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve 2 sin²x = 3 cos x for 0° ≤ x ≤ 360°.",
+      "answer": "2(1 − cos²x) = 3 cos x gives 2cos²x + 3 cos x − 2 = 0, (2 cos x − 1)(cos x + 2) = 0. cos x = −2 is impossible (|cos x| ≤ 1). cos x = 1/2 gives x = 60° or 300°."
+     }
     },
     {
      "id": "sine-rule",
@@ -4596,7 +5449,18 @@
        "slug": "jun2025",
        "q": "3(a)"
       }
-     ]
+     ],
+     "why": [
+      "In triangle ABC (side a opposite A, and so on), drop the perpendicular h from C to the line AB.",
+      "In the right-angled triangle containing A: h = b sin A. In the one containing B: h = a sin B.",
+      "So a sin B = b sin A, which rearranges to a/sin A = b/sin B. Using another perpendicular brings in c/sin C.",
+      "If B is obtuse the perpendicular falls outside, and the triangle contains 180° − B instead; sin(180° − B) = sin B, so the rule still holds."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "In triangle ABC, A = 40°, B = 65° and a = 8 cm. Find b to 3 s.f.",
+      "answer": "b = a sin B/sin A = 8 sin 65°/sin 40° = 11.3 cm."
+     }
     },
     {
      "id": "cosine-rule-side",
@@ -4646,7 +5510,18 @@
        "slug": "jun2025",
        "q": "3(a)"
       }
-     ]
+     ],
+     "why": [
+      "Put A at the origin with AB along the x-axis: B = (c, 0) and C = (b cos A, b sin A) (unit circle, scaled by b).",
+      "Distance formula: a² = BC² = (b cos A − c)² + (b sin A)².",
+      "Expand: b²cos²A − 2bc cos A + c² + b²sin²A = b²(cos²A + sin²A) + c² − 2bc cos A.",
+      "cos²A + sin²A = 1, so a² = b² + c² − 2bc cos A. At A = 90°, cos A = 0 and this is Pythagoras."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "In triangle ABC, b = 5, c = 7 and A = 60°. Find a exactly.",
+      "answer": "a² = 25 + 49 − 2 × 5 × 7 × 1/2 = 74 − 35 = 39, so a = √39."
+     }
     },
     {
      "id": "cosine-rule-angle",
@@ -4691,7 +5566,17 @@
        "slug": "jun2025",
        "q": "3(a)"
       }
-     ]
+     ],
+     "why": [
+      "Rearrange a² = b² + c² − 2bc cos A: 2bc cos A = b² + c² − a², so cos A = (b² + c² − a²)/(2bc).",
+      "A triangle's angle is between 0° and 180°. In that range cos is positive for acute angles and negative for obtuse angles.",
+      "cos⁻¹ gives exactly one angle in 0° to 180°, so (unlike the sine rule) there is no ambiguous case."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A triangle has sides 5, 7 and 10. Is it acute, right-angled or obtuse? Find its largest angle to 1 d.p.",
+      "answer": "The largest angle is opposite 10: cos θ = (25 + 49 − 100)/(2 × 5 × 7) = −26/70. Negative, so obtuse: θ = 111.8°."
+     }
     },
     {
      "id": "sine-ambiguous",
@@ -4726,7 +5611,18 @@
        "slug": "jun2024",
        "q": "2(b)"
       }
-     ]
+     ],
+     "why": [
+      "The sine rule gives sin B = k (some number between 0 and 1).",
+      "In 0° to 180°, sin B = k has two solutions: B₁ = sin⁻¹k and B₂ = 180° − B₁ (sine symmetry card).",
+      "Each gives a real triangle only if the angles add to less than 180°, i.e. A + B < 180°.",
+      "If both pass, both triangles exist and both answers are valid."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "In triangle ABC, A = 30°, a = 6 and b = 10. Find the possible values of B (1 d.p.) and check both are valid.",
+      "answer": "sin B = 10 sin 30°/6 = 5/6. B = 56.4° or 180° − 56.44° = 123.6°. 30° + 123.6° < 180°, so both are valid."
+     }
     },
     {
      "id": "triangle-area",
@@ -4781,7 +5677,18 @@
        "slug": "jun2025",
        "q": "3(c)"
       }
-     ]
+     ],
+     "why": [
+      "Established result: area of a triangle = ½ × base × perpendicular height.",
+      "Take side a (from C to B) as the base. The height from A to that line is b sin C (right-angled triangle with hypotenuse b and angle C).",
+      "So area = ½ab sin C.",
+      "If C is obtuse, the height uses 180° − C, and sin(180° − C) = sin C, so the formula is unchanged."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A triangle has sides a = 6 and b = 10 and area 15. Find the possible values of the included angle C.",
+      "answer": "½ × 6 × 10 × sin C = 15 gives sin C = 1/2, so C = 30° or C = 150°. Both give genuine triangles."
+     }
     },
     {
      "id": "sector",
@@ -4806,7 +5713,17 @@
        "slug": "nov2020",
        "q": "1(b)"
       }
-     ]
+     ],
+     "why": [
+      "A sector with angle θ° is the fraction θ/360 of the whole circle.",
+      "By symmetry every equal-angle sector is identical, so area and arc length are shared out in proportion to the angle.",
+      "Area = (θ/360) × πr² and arc length = (θ/360) × 2πr (the whole circle has area πr² and circumference 2πr)."
+     ],
+     "beyond_as": "⚠ At A level angles are measured in radians (1 radian is the angle whose arc equals the radius). The formulas become area = ½r²θ and arc length = rθ. Radians are needed for calculus with trig functions.",
+     "reasoning_check": {
+      "question": "Find the exact perimeter of a sector with radius 6 cm and angle 120°.",
+      "answer": "Arc = (120/360) × 2π × 6 = 4π. Perimeter = arc + two radii = 12 + 4π cm."
+     }
     },
     {
      "id": "segment",
@@ -4830,7 +5747,18 @@
        "slug": "nov2020",
        "q": "1(b)"
       }
-     ]
+     ],
+     "why": [
+      "A segment is the region between a chord and the arc.",
+      "It equals the sector minus the isosceles triangle formed by the two radii and the chord.",
+      "Sector area = (θ/360)πr². Triangle area = ½ × r × r × sin θ (two sides r with included angle θ).",
+      "So segment = (θ/360)πr² − ½r² sin θ."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the exact area of the segment cut off by a chord that subtends 60° at the centre of a circle of radius 6 cm.",
+      "answer": "Sector = (60/360)π × 36 = 6π. Triangle = ½ × 36 × sin 60° = 9√3. Segment = 6π − 9√3 ≈ 3.26 cm²."
+     }
     },
     {
      "id": "trig-eq-steps",
@@ -4901,7 +5829,17 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: sin⁻¹k gives one angle only, in −90° to 90° (the principal value). This restriction makes sin⁻¹ a function with one output.",
+      "The sine symmetry gives the second solution 180° − α.",
+      "sin repeats every 360°, so adding or subtracting 360° gives every other solution; keep those inside the interval."
+     ],
+     "beyond_as": "⚠ The principal ranges are conventions: sin⁻¹ and tan⁻¹ give −90° to 90°, cos⁻¹ gives 0° to 180°. The same ranges are used in radians at A level.",
+     "reasoning_check": {
+      "question": "Solve sin x = −0.3 for 0° ≤ x ≤ 360° (1 d.p.).",
+      "answer": "sin⁻¹(−0.3) = −17.46°, outside the interval. Second solution 180° − (−17.46°) = 197.5°. Adding 360° to −17.46° gives 342.5°. So x = 197.5° or 342.5°."
+     }
     },
     {
      "id": "trig-eq-multiple",
@@ -4941,7 +5879,17 @@
        "slug": "jun2025",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "If 0° ≤ x ≤ 360°, then 0° ≤ 2x ≤ 720°.",
+      "So solve for u = 2x over 0° ≤ u ≤ 720°: twice as many solutions as over one turn.",
+      "Each u gives x = u/2. Solving u only over 0° to 360° would lose half the answers."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve cos 2x = 0.5 for 0° ≤ x ≤ 360°.",
+      "answer": "2x in [0°, 720°]: 2x = 60°, 300°, 420°, 660°. So x = 30°, 150°, 210°, 330°."
+     }
     },
     {
      "id": "trig-no-divide",
@@ -4980,7 +5928,17 @@
        "slug": "jun2022",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "Dividing by cos θ assumes cos θ ≠ 0; any solution with cos θ = 0 is lost (flawed-argument card).",
+      "Established result (null factor law): AB = 0 ⇔ A = 0 or B = 0.",
+      "So move everything to one side and factorise; each factor gives its own set of solutions, and none are lost."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve sin θ cos θ = ½ cos θ for 0° ≤ θ ≤ 360°.",
+      "answer": "cos θ(sin θ − ½) = 0. cos θ = 0: θ = 90°, 270°. sin θ = ½: θ = 30°, 150°. Answer: 30°, 90°, 150°, 270°."
+     }
     }
    ]
   },
@@ -4991,7 +5949,7 @@
     {
      "id": "log-def",
      "front": "Definition of logₐ",
-     "back": "y = aˣ ⇔ x = logₐ y  (a > 0, y > 0)",
+     "back": "y = aˣ ⇔ x = logₐ y  (a > 0, a ≠ 1, y > 0)",
      "note": "e.g. log₂ y = 5 ⇔ y = 2⁵ = 32.",
      "knowledge": [
       "R-log-definition"
@@ -5106,7 +6064,19 @@
        "slug": "jun2025",
        "q": "8(b)"
       }
-     ]
+     ],
+     "why": [
+      "For a > 0 and a ≠ 1, y = aˣ is always increasing (a > 1) or always decreasing (0 < a < 1), so each positive y comes from exactly one x.",
+      "Definition: logₐ y is that x. So logₐ is the inverse of 'raise a to the power'.",
+      "aˣ > 0 for every x, so logₐ y exists only for y > 0.",
+      "a = 1 is excluded because 1ˣ = 1 for every x, so 'the power that gives y' would not be one number.",
+      "History: John Napier published logarithms in 1614 and Henry Briggs produced base-10 tables (1617–1624). They turned multiplication into addition for astronomers and navigators."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, find log₂ 32, log₃(1/9) and log₄ 8.",
+      "answer": "2⁵ = 32, so log₂ 32 = 5. 3⁻² = 1/9, so log₃(1/9) = −2. 4^(3/2) = (√4)³ = 8, so log₄ 8 = 3/2."
+     }
     },
     {
      "id": "log-special",
@@ -5130,7 +6100,18 @@
        "slug": "jun2024",
        "q": "5(a)"
       }
-     ]
+     ],
+     "why": [
+      "Premise: logₐ y = x ⇔ aˣ = y (definition).",
+      "a¹ = a, so logₐ a = 1. a⁰ = 1, so logₐ 1 = 0.",
+      "The power that turns a into aˣ is x, so logₐ(aˣ) = x.",
+      "logₐ x is the power that turns a into x, so raising a to it gives x: a^(logₐ x) = x (for x > 0)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, simplify 10^(2 log₁₀ 3) and log₅ 125 − log₅ 1.",
+      "answer": "10^(2 log 3) = 10^(log 9) = 9 (power law, then the inverse property). log₅ 125 − log₅ 1 = 3 − 0 = 3."
+     }
     },
     {
      "id": "ln-def",
@@ -5195,7 +6176,19 @@
        "slug": "jun2025",
        "q": "8(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: e ≈ 2.71828 is the base for which the gradient of y = eˣ at (0, 1) is exactly 1; then the gradient of eˣ equals eˣ everywhere.",
+      "Definition: ln x = logₑ x, the natural logarithm.",
+      "e¹ = e and e⁰ = 1, so ln e = 1 and ln 1 = 0.",
+      "ln and e^ are inverse functions, so e^(ln x) = x (x > 0) and ln(eˣ) = x.",
+      "History: Leonhard Euler introduced the letter e in the 1720s–1730s and showed its central role in his 1748 Introductio."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve e^(2x) = 7 exactly, and show without a calculator that ln(e³ × e⁴) = 7.",
+      "answer": "Take ln: 2x = ln 7, so x = ½ ln 7. ln(e³ × e⁴) = ln(e⁷) = 7."
+     }
     },
     {
      "id": "log-add",
@@ -5255,7 +6248,17 @@
        "slug": "jun2025",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "Let log a = p and log b = q, all in the same base c. By definition a = cᵖ and b = c^q.",
+      "Multiply: ab = cᵖ × c^q = c^(p + q) (index law).",
+      "So log(ab) = p + q = log a + log b. The log of a product is the sum of the logs, because powers add when numbers multiply."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, show that log 8 + log 125 = 3 log 10 (any base), and hence that log₁₀ 8 + log₁₀ 125 = 3.",
+      "answer": "log 8 + log 125 = log(8 × 125) = log 1000 = log 10³ = 3 log 10. In base 10, log₁₀ 10 = 1, so the sum is 3."
+     }
     },
     {
      "id": "log-sub",
@@ -5330,7 +6333,18 @@
        "slug": "jun2025",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "Let log a = p and log b = q (same base c), so a = cᵖ and b = c^q.",
+      "Divide: a/b = cᵖ/c^q = c^(p − q).",
+      "So log(a/b) = log a − log b.",
+      "log a / log b is a different number: log 100 − log 10 = 1 in base 10, but log 100/log 10 = 2."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Without a calculator, show that log₂ 40 − log₂ 5 = 3, and show that log₂ 40 / log₂ 5 is not 3.",
+      "answer": "log₂ 40 − log₂ 5 = log₂(40/5) = log₂ 8 = 3. The ratio is ln 40/ln 5 ≈ 2.29, which is a different quantity."
+     }
     },
     {
      "id": "log-power",
@@ -5420,7 +6434,19 @@
        "slug": "jun2026",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Let log a = p (base c), so a = cᵖ.",
+      "Raise to the power k: aᵏ = (cᵖ)ᵏ = c^(kp) (index law).",
+      "So log(aᵏ) = kp = k log a.",
+      "k = −1 gives log(1/a) = −log a; k = ½ gives log √a = ½ log a.",
+      "This is the step that brings an unknown power down: log(aˣ) = x log a."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Write 2 log 3 + ½ log 16 − log 6 as a single logarithm, and evaluate it in base 6.",
+      "answer": "2 log 3 = log 9 and ½ log 16 = log 4. So log 9 + log 4 − log 6 = log(36/6) = log 6. In base 6 this is 1."
+     }
     },
     {
      "id": "log-solve",
@@ -5551,7 +6577,18 @@
        "slug": "jun2026",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Both sides of aˣ = b are positive, so take logs (any base): equal numbers have equal logs, and because log is one-to-one no solutions are lost or gained.",
+      "Power law: x log a = log b.",
+      "a ≠ 1, so log a ≠ 0, and we may divide: x = log b / log a.",
+      "This is the same as logₐ b, which is the change-of-base rule."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Solve 3^(2x − 1) = 20, showing the log step, and give x to 3 s.f.",
+      "answer": "(2x − 1) ln 3 = ln 20, so 2x − 1 = ln 20/ln 3 = 2.7268…, x = 1.86."
+     }
     },
     {
      "id": "log-invalid",
@@ -5596,7 +6633,18 @@
        "slug": "jun2025",
        "q": "8(b)"
       }
-     ]
+     ],
+     "why": [
+      "logₐ y is defined only for y > 0, because aˣ is always positive (definition).",
+      "Combining logs (log p + log q = log pq) produces an equation that only needs pq > 0, which is also true when p and q are both negative.",
+      "So the combined equation can have roots that make an original log meaningless.",
+      "Each root must therefore be checked in the original equation, and rejected if any log argument is ≤ 0."
+     ],
+     "beyond_as": "⚠ Beyond A level, logarithms of negative (and complex) numbers are defined using complex numbers, but they have infinitely many values. At AS and A level, log is defined only for positive real numbers.",
+     "reasoning_check": {
+      "question": "Solve log₂ x + log₂(x − 2) = 3.",
+      "answer": "log₂(x(x − 2)) = 3, so x² − 2x = 8, x² − 2x − 8 = 0, (x − 4)(x + 2) = 0. x = −2 makes log₂ x undefined, so reject it. x = 4: log₂ 4 + log₂ 2 = 2 + 1 = 3 ✓."
+     }
     },
     {
      "id": "exp-graph",
@@ -5645,7 +6693,18 @@
        "slug": "jun2025",
        "q": "8(b)"
       }
-     ]
+     ],
+     "why": [
+      "a⁰ = 1, so the curve passes through (0, 1).",
+      "aˣ > 0 for every x: positive integer powers multiply positives, a⁻ⁿ = 1/aⁿ is positive, and fractional powers are defined as positive roots.",
+      "If a > 1, increasing x by 1 multiplies y by a > 1, so the curve rises. As x → −∞, aˣ = 1/a^|x| → 0 without reaching it: asymptote y = 0.",
+      "If 0 < a < 1, aˣ = (1/a)^(−x) is the reflection of an increasing curve in the y-axis, so it falls."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Explain, without solving, why 2ˣ = −x has exactly one real solution, and that it lies between −1 and 0.",
+      "answer": "Let f(x) = 2ˣ + x. Both 2ˣ and x increase, so f increases and can be 0 at most once. f(−1) = 0.5 − 1 = −0.5 < 0 and f(0) = 1 > 0, so the root is between −1 and 0 (x ≈ −0.641)."
+     }
     },
     {
      "id": "ln-graph",
@@ -5691,7 +6750,18 @@
        "slug": "jun2025",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "y = ln x is the inverse of y = eˣ, and inverse functions swap x and y, so its graph is the reflection of y = eˣ in the line y = x.",
+      "eˣ takes only positive values, so ln x is defined only for x > 0.",
+      "(0, 1) on y = eˣ becomes (1, 0) on y = ln x; the asymptote y = 0 becomes x = 0.",
+      "eˣ is increasing, so ln x is increasing. ln x < 0 for 0 < x < 1, because those x are e to a negative power."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Explain why ln x = −x² has exactly one solution, and show that it lies between 0.5 and 1.",
+      "answer": "For x > 0, ln x increases and −x² decreases, so they can meet at most once. At x = 0.5: ln 0.5 = −0.693 < −0.25. At x = 1: ln 1 = 0 > −1. The order swaps, so they meet in between (x ≈ 0.653)."
+     }
     },
     {
      "id": "exp-gradient",
@@ -5736,7 +6806,18 @@
        "slug": "jun2024",
        "q": "5(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition of e: the gradient of eˣ at x = 0 is 1, i.e. (eᵘ − 1)/u → 1 as u → 0.",
+      "Chord gradient of e^(kx) from x to x + h: [e^(k(x + h)) − e^(kx)]/h = e^(kx) × k × (e^(kh) − 1)/(kh).",
+      "As h → 0, kh → 0, so (e^(kh) − 1)/(kh) → 1.",
+      "So d/dx e^(kx) = k e^(kx): the rate of change is k times the current value. That is why eˣ models growth and decay, where change is proportional to the amount present."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "N = 500e^(0.04t). Find dN/dt at the moment when N = 800, without finding t.",
+      "answer": "dN/dt = 0.04 × 500e^(0.04t) = 0.04N. When N = 800, dN/dt = 32 per unit time."
+     }
     },
     {
      "id": "exp-model-initial",
@@ -5770,7 +6851,17 @@
        "slug": "jun2018",
        "q": "6(iii)"
       }
-     ]
+     ],
+     "why": [
+      "At t = 0, e^(k × 0) = e⁰ = 1, so N = A + B: the initial value.",
+      "k > 0: e^(kt) grows, so N grows (for B > 0). k < 0: e^(kt) shrinks.",
+      "With k < 0, e^(kt) → 0 as t → ∞ but never reaches 0, so N → A: the long-run value, approached but never reached."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "θ = 20 + 60e^(−0.05t) models the temperature (°C) of a drink after t minutes. State the initial and long-run temperatures, and find when θ = 50 (3 s.f.).",
+      "answer": "Initial: 20 + 60 = 80 °C. Long run: 20 °C (room temperature). 60e^(−0.05t) = 30 gives e^(−0.05t) = 0.5, t = ln 2/0.05 = 13.9 minutes."
+     }
     },
     {
      "id": "half-life",
@@ -5783,7 +6874,18 @@
       "1.06i"
      ],
      "freq": 0,
-     "refs": []
+     "refs": [],
+     "why": [
+      "Definition: the half-life T is the time for N to halve: N₀e^(−kT) = ½N₀.",
+      "Cancel N₀: e^(−kT) = ½. Take ln: −kT = ln ½ = −ln 2, so T = ln 2/k.",
+      "It does not depend on N₀ or on the start time: N(t + T) = N(t) × e^(−kT) = ½N(t). Every interval of length T halves the amount.",
+      "Similarly, the doubling time of e^(kt) is ln 2/k."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A substance has a half-life of 8 hours. Find k (3 s.f.) and the fraction remaining after 24 hours.",
+      "answer": "k = ln 2/8 = 0.0866 per hour. 24 hours is 3 half-lives, so (½)³ = 1/8 remains."
+     }
     },
     {
      "id": "compound",
@@ -5802,7 +6904,18 @@
        "slug": "jun2026",
        "q": "7(a)"
       }
-     ]
+     ],
+     "why": [
+      "An increase of r% adds r/100 of the current amount, so the amount is multiplied by (1 + r/100).",
+      "Each period multiplies the result of the one before, so n periods multiply by (1 + r/100)ⁿ.",
+      "A decrease of r% multiplies by (1 − r/100) each period.",
+      "History: Jacob Bernoulli (1683) asked what happens when interest is compounded more and more often; (1 + 1/m)ᵐ tends to e, which is how e was first met."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "£2000 is invested at 3% per year compound interest. After how many complete years does it first exceed £3000?",
+      "answer": "2000 × 1.03ⁿ > 3000 gives 1.03ⁿ > 1.5, n > ln 1.5/ln 1.03 = 13.7. So 14 years (after 13 years it is £2937.07; after 14, £3025.18)."
+     }
     },
     {
      "id": "loglin-power",
@@ -5851,7 +6964,18 @@
        "slug": "jun2022",
        "q": "6(b)(iii)"
       }
-     ]
+     ],
+     "why": [
+      "Start from y = axⁿ and take logs: log y = log a + log(xⁿ) = log a + n log x.",
+      "Let Y = log y and X = log x: Y = nX + log a.",
+      "That is a straight line in X and Y: gradient n, intercept log a.",
+      "So data from a power law plot as a straight line on log y against log x."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Data obey y = axⁿ. The line of log₁₀ y against log₁₀ x passes through (0, 0.477) and (2, 3.477). Find n and a.",
+      "answer": "Gradient n = (3.477 − 0.477)/2 = 1.5. Intercept log₁₀ a = 0.477, so a = 10^0.477 = 3.00 (3 s.f.)."
+     }
     },
     {
      "id": "loglin-exp",
@@ -5900,7 +7024,17 @@
        "slug": "jun2022",
        "q": "6(b)(iii)"
       }
-     ]
+     ],
+     "why": [
+      "Start from y = kbˣ and take logs: log y = log k + x log b.",
+      "Let Y = log y: Y = (log b)x + log k.",
+      "That is a straight line against x (not log x): gradient log b, intercept log k."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y = kbˣ. The graph of ln y against x has gradient 0.693 and intercept 1.609. Find b and k to 2 s.f.",
+      "answer": "b = e^0.693 = 2.0 and k = e^1.609 = 5.0."
+     }
     },
     {
      "id": "loglin-read",
@@ -5931,7 +7065,18 @@
        "slug": "jun2022",
        "q": "6(b)(iii)"
       }
-     ]
+     ],
+     "why": [
+      "The intercept c is the value of log y where the horizontal variable is 0, and that equals log a (or log k).",
+      "Undo the log: if log₁₀ a = c then a = 10ᶜ; if ln a = c then a = eᶜ.",
+      "In the exponential model the gradient is log b, so b = 10^gradient (or e^gradient).",
+      "Check which axes are logged: log y against log x is a power model, log y against x is exponential."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "log₁₀ P against t is a straight line with gradient −0.15 and intercept 2.3. Write P in the form P = A × bᵗ.",
+      "answer": "A = 10^2.3 = 200 (3 s.f.) and b = 10^(−0.15) = 0.708. So P = 200 × 0.708ᵗ."
+     }
     },
     {
      "id": "exp-limits",
@@ -6012,7 +7157,18 @@
        "slug": "jun2026",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "For k > 0, e^(kt) grows without limit, so the model eventually predicts impossibly large values; real growth is limited by food, space or saturation.",
+      "For k < 0, e^(kt) > 0 for all t, so the model never reaches zero, but real counts are whole numbers and can reach 0.",
+      "The model assumes a constant growth rate k; in reality conditions change.",
+      "History: Malthus (1798) argued populations grow exponentially; Verhulst (1838) added a limiting 'carrying capacity', giving the logistic model."
+     ],
+     "beyond_as": "⚠ A more realistic model is the logistic model (Verhulst, 1838): growth is exponential at first and then levels off at a carrying capacity. It comes from a differential equation, met at A level and beyond.",
+     "reasoning_check": {
+      "question": "A model for the number of rabbits on an island is P = 20e^(0.5t), t in years. Find what it predicts after 30 years, and explain what this shows.",
+      "answer": "P = 20e^15 ≈ 6.5 × 10⁷ rabbits. An island cannot feed 65 million rabbits, so the model fails long term: growth is limited by food and space."
+     }
     }
    ]
   },
@@ -6218,7 +7374,19 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: f′(x) is the limit, as h → 0, of [f(x + h) − f(x)]/h.",
+      "For f(x) = xⁿ, n a positive integer, the binomial expansion gives (x + h)ⁿ = xⁿ + nxⁿ⁻¹h + (terms in h², h³, …).",
+      "So [(x + h)ⁿ − xⁿ]/h = nxⁿ⁻¹ + (terms containing h), which tends to nxⁿ⁻¹.",
+      "A constant k multiplies every chord gradient by k, and the limit of a sum is the sum of the limits, so sums are differentiated term by term.",
+      "For other rational n the same rule holds (established result; its proof needs A-level methods)."
+     ],
+     "beyond_as": "⚠ The rule holds for every real n (with x > 0 when n is not a whole number), but the AS proof covers only positive whole numbers. Products and quotients need the product and quotient rules at A level.",
+     "reasoning_check": {
+      "question": "Differentiate y = (x² + 3)/√x by first writing it as powers of x.",
+      "answer": "y = x^(3/2) + 3x^(−1/2). dy/dx = (3/2)x^(1/2) − (3/2)x^(−3/2)."
+     }
     },
     {
      "id": "diff-common",
@@ -6318,7 +7486,17 @@
        "slug": "jun2026",
        "q": "1(a)"
       }
-     ]
+     ],
+     "why": [
+      "Write each as a power of x: √x = x^(1/2), 1/x = x⁻¹, 1/x² = x⁻².",
+      "Apply d/dx(xⁿ) = nxⁿ⁻¹: (1/2)x^(−1/2), −x⁻², −2x⁻³.",
+      "Rewrite: 1/(2√x), −1/x², −2/x³."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the gradient of y = 4√x − 8/x at x = 4.",
+      "answer": "dy/dx = 4 × 1/(2√x) + 8/x² = 2/√x + 8/x². At x = 4: 2/2 + 8/16 = 1.5."
+     }
     },
     {
      "id": "diff-meaning",
@@ -6427,7 +7605,18 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: dy/dx at a point is the limit of the gradients of chords to that point (next card).",
+      "The tangent is the straight line through the point with that gradient.",
+      "Gradient means change in y per unit change in x, so dy/dx is the rate of change of y with respect to x at that point, in units of y per unit of x.",
+      "History: Newton (1660s, 'fluxions') and Leibniz (published 1684, the dy/dx notation) developed calculus independently."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "The volume of a balloon after t seconds is V = 2t³ cm³. Find the rate at which V is increasing when t = 3, with units.",
+      "answer": "dV/dt = 6t². At t = 3: 54 cm³ s⁻¹."
+     }
     },
     {
      "id": "diff-chord",
@@ -6461,7 +7650,17 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "A chord joins (a, f(a)) to (a + h, f(a + h)). Gradient = rise/run = [f(a + h) − f(a)]/h.",
+      "As h gets smaller, the second point slides towards the first and the chord turns towards the tangent.",
+      "Definition: f′(a) is the limit of the chord gradient as h → 0, when that limit exists."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For f(x) = x², find the chord gradient from x = 3 to x = 3 + h for h = 0.1 and h = 0.01, and show algebraically that it equals 6 + h.",
+      "answer": "h = 0.1: (9.61 − 9)/0.1 = 6.1. h = 0.01: (9.0601 − 9)/0.01 = 6.01. In general (9 + 6h + h² − 9)/h = 6 + h, which tends to 6 = f′(3)."
+     }
     },
     {
      "id": "fp-expand",
@@ -6497,7 +7696,18 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "Expansions (binomial or Pascal rows 2 and 3): (x + h)² = x² + 2xh + h²; (x + h)³ = x³ + 3x²h + 3xh² + h³.",
+      "Subtract f(x): the x² or x³ cancels, so every remaining term contains h.",
+      "Divide by h. This is allowed because h ≠ 0 while we look at the chord.",
+      "Now let h → 0: terms still containing h vanish, leaving the derivative."
+     ],
+     "beyond_as": "⚠ 'Let h → 0' is made precise by the ε–δ definition of a limit (Cauchy and Weierstrass, 19th century). Bishop Berkeley (The Analyst, 1734) criticised early calculus for dividing by h and then treating h as 0; the limit idea answers him.",
+     "reasoning_check": {
+      "question": "Prove from first principles that the derivative of x³ is 3x².",
+      "answer": "[(x + h)³ − x³]/h = (3x²h + 3xh² + h³)/h = 3x² + 3xh + h². As h → 0 this tends to 3x²."
+     }
     },
     {
      "id": "diff-second",
@@ -6548,7 +7758,17 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "dy/dx is itself a function of x (the gradient at each point).",
+      "Definition: d²y/dx² is the derivative of dy/dx, so it is the rate of change of the gradient.",
+      "If d²y/dx² > 0 the gradient is increasing, so the curve bends upward (concave up); if < 0 it bends downward."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For y = x³ − 6x², find where d²y/dx² = 0, and describe how the gradient behaves on each side.",
+      "answer": "dy/dx = 3x² − 12x, d²y/dx² = 6x − 12 = 0 at x = 2. For x < 2 the gradient is decreasing; for x > 2 it is increasing. (2, −16) is where the bending changes direction (a point of inflection)."
+     }
     },
     {
      "id": "tangent",
@@ -6587,7 +7807,17 @@
        "slug": "jun2023",
        "q": "4(b)"
       }
-     ]
+     ],
+     "why": [
+      "The tangent at x = a passes through the point (a, f(a)).",
+      "Its gradient is the gradient of the curve there, f′(a) (definition of the derivative).",
+      "A line through a point with a known gradient: y − f(a) = f′(a)(x − a) (line-equation card)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the tangent to y = x³ − 2x at x = 1, and the other point where it meets the curve.",
+      "answer": "f(1) = −1, f′(x) = 3x² − 2, f′(1) = 1. Tangent: y = x − 2. Meeting: x³ − 2x = x − 2 gives x³ − 3x + 2 = 0 = (x − 1)²(x + 2). The repeated root x = 1 is the tangent point; the other point is (−2, −4)."
+     }
     },
     {
      "id": "normal",
@@ -6627,7 +7857,17 @@
        "slug": "jun2023",
        "q": "7(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: the normal at a point is the line perpendicular to the tangent there.",
+      "Perpendicular gradients multiply to −1, so the normal's gradient is −1/f′(a).",
+      "If f′(a) = 0 the tangent is horizontal and the normal is the vertical line x = a."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the normal to y = x² at (1, 1), and where it meets the curve again.",
+      "answer": "Tangent gradient 2, normal gradient −1/2: y − 1 = −½(x − 1), y = −x/2 + 3/2. Meeting: x² + x/2 − 3/2 = 0, 2x² + x − 3 = 0, (x − 1)(2x + 3) = 0. Other point x = −3/2, y = 9/4."
+     }
     },
     {
      "id": "stationary-def",
@@ -6762,7 +8002,17 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a stationary point is where the gradient is zero, so the tangent is horizontal and y is momentarily not changing.",
+      "dy/dx gives the gradient, so solve dy/dx = 0 for x.",
+      "dy/dx gives gradients, not heights, so the y-coordinate comes from the original equation."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the stationary points of y = x³ − 3x + 1.",
+      "answer": "dy/dx = 3x² − 3 = 0, x = ±1. y(1) = −1, y(−1) = 3. Stationary points (1, −1) and (−1, 3)."
+     }
     },
     {
      "id": "stationary-nature",
@@ -6863,7 +8113,18 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "At a stationary point x = a, f′(a) = 0.",
+      "If f″(a) > 0, f′ is increasing through a, so it goes from negative to zero to positive: the curve falls then rises, a minimum.",
+      "If f″(a) < 0, f′ goes from positive to negative: a maximum.",
+      "f″(a) = 0 gives no conclusion: y = x⁴ (minimum), y = −x⁴ (maximum) and y = x³ (inflection) all have f″(0) = 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For y = x⁴, show that the second-derivative test fails at x = 0, and classify the point another way.",
+      "answer": "dy/dx = 4x³, d²y/dx² = 12x² = 0 at x = 0: no conclusion. Sign test: dy/dx < 0 for x < 0 and > 0 for x > 0, so (0, 0) is a minimum."
+     }
     },
     {
      "id": "stationary-sign",
@@ -6907,7 +8168,17 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a local maximum is a point higher than all nearby points.",
+      "If dy/dx > 0 just before and < 0 just after, the curve rises to the point and then falls: a maximum. − then + gives a minimum.",
+      "If the sign is the same on both sides, the curve keeps rising (or falling) through a flat point: a stationary point of inflection, not a turning point."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Classify the stationary point of y = x³ − 3x² + 3x using the sign of dy/dx.",
+      "answer": "dy/dx = 3x² − 6x + 3 = 3(x − 1)², which is 0 at x = 1 and positive on both sides. So (1, 1) is a stationary point of inflection."
+     }
     },
     {
      "id": "increasing",
@@ -6932,7 +8203,17 @@
        "slug": "jun2024",
        "q": "5(c)"
       }
-     ]
+     ],
+     "why": [
+      "f′(x) is the gradient of the tangent; f′ > 0 means the curve slopes upward there.",
+      "Established result (Mean Value Theorem): if f′(x) > 0 at every point of an interval, then f is increasing on that interval.",
+      "To prove 'increasing for all x', show f′(x) > 0 for every x, for example by completing the square."
+     ],
+     "beyond_as": "⚠ f′ > 0 is enough for increasing but not necessary: x³ is increasing everywhere though f′(0) = 0. Some books call f increasing when f′(x) ≥ 0 and strictly increasing when f′(x) > 0; the H230 specification (1.07o) only asks you to use the sign of dy/dx. The Mean Value Theorem is proved in university analysis.",
+     "reasoning_check": {
+      "question": "Show that f(x) = x³ + 3x² + 6x − 1 is increasing for all x.",
+      "answer": "f′(x) = 3x² + 6x + 6 = 3(x + 1)² + 3. (x + 1)² ≥ 0, so f′(x) ≥ 3 > 0 for all x. So f is increasing for all x."
+     }
     },
     {
      "id": "gradient-sketch",
@@ -6972,7 +8253,17 @@
        "slug": "jun2023",
        "q": "3(a)"
       }
-     ]
+     ],
+     "why": [
+      "f′(x) is the gradient of y = f(x) at x, so the height of the f′ graph is the steepness of f.",
+      "Where f has a stationary point, f′ = 0: an x-intercept of the f′ graph.",
+      "Where f is increasing, f′ > 0 (above the axis); where f is decreasing, f′ < 0 (below)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "y = f(x) is a cubic with positive x³ coefficient, a maximum at x = −1 and a minimum at x = 3. Describe y = f′(x).",
+      "answer": "f′ is a ∪-shaped quadratic crossing the x-axis at −1 and 3: positive for x < −1 (f rising), negative between (f falling), positive for x > 3. Its lowest point is at x = 1, halfway between, where f is falling most steeply. Example: f′(x) = 3(x + 1)(x − 3)."
+     }
     },
     {
      "id": "optimisation",
@@ -7083,7 +8374,18 @@
        "slug": "jun2026",
        "q": "6(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "A greatest or least value of a smooth function inside an interval occurs where the gradient is zero (a stationary point).",
+      "Differentiation needs a function of one variable, so use the constraint to remove the other variables first.",
+      "Set the derivative to zero and solve. Use d²/dx² (or the sign test) to show it is a maximum or minimum.",
+      "Reject impossible values (negative lengths) and answer the question asked (often the maximum value, not x)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A rectangle has perimeter 40 cm. Find the dimensions that give the largest area, and prove it is a maximum.",
+      "answer": "Sides x and 20 − x, so A = x(20 − x) = 20x − x². dA/dx = 20 − 2x = 0 gives x = 10. d²A/dx² = −2 < 0, so a maximum. A 10 cm × 10 cm square, area 100 cm²."
+     }
     },
     {
      "id": "mensuration",
@@ -7143,7 +8445,18 @@
        "slug": "jun2026",
        "q": "6(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: π = circumference/diameter, so circumference = 2πr.",
+      "Circle area = πr²: Archimedes showed the circle has the same area as a triangle with base equal to the circumference and height r: ½ × 2πr × r.",
+      "Trapezium: a diagonal splits it into triangles of areas ½ah and ½bh, total ½(a + b)h.",
+      "Prism: volume = cross-section area × length (stacking equal slices); a cylinder is a prism, πr²h. Its curved surface unrolls into a rectangle 2πr by h."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A closed cylinder has volume 250π cm³ and radius 5 cm. Find its total surface area exactly.",
+      "answer": "πr²h = 250π gives 25h = 250, h = 10. Surface area = 2πr² + 2πrh = 50π + 100π = 150π cm²."
+     }
     }
    ]
   },
@@ -7309,7 +8622,18 @@
        "slug": "jun2026",
        "q": "8"
       }
-     ]
+     ],
+     "why": [
+      "Integration reverses differentiation (fundamental theorem card).",
+      "d/dx[xⁿ⁺¹/(n + 1)] = (n + 1)xⁿ/(n + 1) = xⁿ, so xⁿ⁺¹/(n + 1) is an antiderivative of xⁿ.",
+      "d/dx(constant) = 0, so adding any constant gives another antiderivative: + c.",
+      "n = −1 would mean dividing by n + 1 = 0, so the rule cannot apply there."
+     ],
+     "beyond_as": "⚠ ∫x⁻¹ dx = ln|x| + c (A level). So n = −1 is not a gap in mathematics; it just needs the logarithm function.",
+     "reasoning_check": {
+      "question": "Find ∫(6x² − 4/x³) dx and check by differentiating.",
+      "answer": "6x³/3 − 4x⁻²/(−2) + c = 2x³ + 2x⁻² + c. Check: d/dx = 6x² − 4x⁻³ ✓."
+     }
     },
     {
      "id": "int-common",
@@ -7415,7 +8739,17 @@
        "slug": "jun2026",
        "q": "1(a)"
       }
-     ]
+     ],
+     "why": [
+      "Rewrite as powers: √x = x^(1/2), 1/x² = x⁻², 1/√x = x^(−1/2).",
+      "Add 1 to each power and divide by the new power: x^(3/2)/(3/2), x⁻¹/(−1), x^(1/2)/(1/2).",
+      "Tidy: (2/3)x^(3/2) + c, −1/x + c, 2√x + c."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Evaluate ∫₁⁴ 1/√x dx exactly.",
+      "answer": "[2√x] from 1 to 4 = 2 × 2 − 2 × 1 = 2."
+     }
     },
     {
      "id": "int-constant",
@@ -7511,7 +8845,17 @@
        "slug": "jun2026",
        "q": "8"
       }
-     ]
+     ],
+     "why": [
+      "Every antiderivative is F(x) + c for some constant c (they differ only by a constant, since their derivatives agree).",
+      "So knowing dy/dx gives a whole family of curves, each a vertical shift of the others.",
+      "One known point (x, y) picks out one curve: substitute it to find c."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A curve has dy/dx = 3x² − 4 and passes through (2, 5). Find its equation.",
+      "answer": "y = x³ − 4x + c. At (2, 5): 8 − 8 + c = 5, c = 5. So y = x³ − 4x + 5."
+     }
     },
     {
      "id": "ftc",
@@ -7560,7 +8904,19 @@
        "slug": "jun2025",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Let A(x) be the area under y = f(x) from a to x (f continuous and positive).",
+      "Increasing x by h adds a thin strip: A(x + h) − A(x) lies between h × (smallest f on the strip) and h × (largest f on the strip).",
+      "Divide by h and let h → 0: both bounds tend to f(x), so A′(x) = f(x). A is an antiderivative of f.",
+      "So A(x) = F(x) + c. A(a) = 0 gives c = −F(a), hence the area from a to b is F(b) − F(a).",
+      "History: Newton and Leibniz (late 1600s) made this link the centre of calculus; Isaac Barrow had a geometric version earlier."
+     ],
+     "beyond_as": "⚠ The theorem needs f to be continuous on [a, b]. The strip argument is made rigorous with Riemann sums (Riemann, 1854) in university analysis.",
+     "reasoning_check": {
+      "question": "Use the fundamental theorem to find the area under y = 2x from x = 0 to x = 3, and confirm it with the triangle formula.",
+      "answer": "∫₀³ 2x dx = [x²]₀³ = 9. Triangle: base 3, height 6, area ½ × 3 × 6 = 9 ✓."
+     }
     },
     {
      "id": "definite",
@@ -7645,7 +9001,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "By the fundamental theorem, ∫ₐᵇ f(x) dx = [F(x) + c] at b minus [F(x) + c] at a.",
+      "(F(b) + c) − (F(a) + c) = F(b) − F(a): the constant cancels, so no + c is written.",
+      "Order matters: upper limit minus lower limit."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find k > 0 such that ∫₀ᵏ (3x² + 2x) dx = 12.",
+      "answer": "[x³ + x²]₀ᵏ = k³ + k² = 12. k = 2 works (8 + 4 = 12), and k³ + k² increases for k > 0, so k = 2 is the only positive solution."
+     }
     },
     {
      "id": "area-above",
@@ -7704,7 +9070,17 @@
        "slug": "jun2025",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Fundamental theorem: the area under a positive curve from a to b is F(b) − F(a) = ∫ₐᵇ y dx.",
+      "Find the limits from the question, or from where the curve meets the x-axis.",
+      "Check the curve really is above the axis between the limits (a sketch); otherwise see the next card."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the area enclosed by y = 4 − x² and the x-axis.",
+      "answer": "Roots x = ±2, and y > 0 between them. ∫₋₂² (4 − x²) dx = [4x − x³/3] = (8 − 8/3) − (−8 + 8/3) = 32/3."
+     }
     },
     {
      "id": "area-below",
@@ -7804,7 +9180,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Where y < 0, each thin strip contributes y × (width), a negative amount, so the integral is negative: it measures signed area.",
+      "Area is never negative, so take the size: area = |∫ y dx|.",
+      "Across a root, positive and negative parts cancel, so split the integral at the roots and add the sizes."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the total area between y = x(x − 2) and the x-axis from x = 0 to x = 3, and compare it with ∫₀³ y dx.",
+      "answer": "∫₀² (x² − 2x) dx = −4/3 (below the axis). ∫₂³ (x² − 2x) dx = 4/3. Total area 4/3 + 4/3 = 8/3. But ∫₀³ y dx = 0, because the two parts cancel."
+     }
     },
     {
      "id": "area-between",
@@ -7865,7 +9251,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "At each x the vertical gap between the curves is (upper − lower), which is positive.",
+      "Adding the same constant to both curves does not change the gap, so it does not matter whether they are above or below the x-axis.",
+      "Area = ∫ (upper − lower) dx between the x-values where they meet. Alternatively, integral of the curve ± a triangle or trapezium."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the area enclosed between y = x² and y = 2x.",
+      "answer": "They meet where x² = 2x: x = 0 and x = 2. On 0 < x < 2, 2x > x². Area = ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3."
+     }
     }
    ]
   },
@@ -7931,7 +9327,17 @@
        "slug": "jun2026",
        "q": "4(b)(iii)"
       }
-     ]
+     ],
+     "why": [
+      "xi + yj means x units in the i-direction and y units in the j-direction, at right angles.",
+      "The vector is the hypotenuse of a right-angled triangle with sides |x| and |y|.",
+      "Pythagoras: magnitude = √(x² + y²). It is a length, so a scalar with no direction."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the possible values of k if |ki − 2kj| = √45.",
+      "answer": "√(k² + 4k²) = √(5k²) = √45, so 5k² = 45, k² = 9, k = 3 or k = −3."
+     }
     },
     {
      "id": "vec-dir",
@@ -7965,7 +9371,17 @@
        "slug": "jun2026",
        "q": "4(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "The vector xi + yj forms a right-angled triangle with sides x (along i) and y (along j).",
+      "tan θ = opposite/adjacent = y/x gives the angle with the i-direction.",
+      "tan⁻¹ only returns angles from −90° to 90°, so for vectors pointing left (x < 0) add 180°. A sketch shows the right quadrant."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the direction of −3i + 4j as an angle measured anticlockwise from i (1 d.p.).",
+      "answer": "tan⁻¹(4/−3) = −53.1°, but the vector points up and left (second quadrant). So θ = 180° − 53.13° = 126.9°."
+     }
     },
     {
      "id": "vec-components",
@@ -8006,7 +9422,17 @@
        "slug": "jun2025",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "A vector of length r at angle θ to i is the hypotenuse of a right-angled triangle.",
+      "Adjacent side (along i) = r cos θ; opposite side (along j) = r sin θ.",
+      "With the unit-circle definition of sin and cos this works for any θ, with the signs coming out automatically."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A force of 10 N acts at 210° anticlockwise from i. Write it in i, j form exactly.",
+      "answer": "10 cos 210° = −5√3 and 10 sin 210° = −5. Force = (−5√3 i − 5j) N."
+     }
     },
     {
      "id": "vec-AB",
@@ -8092,7 +9518,17 @@
        "slug": "jun2026",
        "q": "4(b)(iv)"
       }
-     ]
+     ],
+     "why": [
+      "To go from A to B you can go A → O → B.",
+      "A → O is −a (the reverse of a) and O → B is b.",
+      "So AB = −a + b = b − a: end minus start."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A(2, −1) and B(7, 11). Find AB and its length.",
+      "answer": "AB = (7 − 2)i + (11 + 1)j = 5i + 12j. |AB| = √(25 + 144) = 13."
+     }
     },
     {
      "id": "vec-mid",
@@ -8163,7 +9599,17 @@
        "slug": "jun2026",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "To reach the midpoint M of AB: go to A, then half of AB.",
+      "OM = a + ½(b − a).",
+      "= ½a + ½b = ½(a + b)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "M is the midpoint of AB, with a = 3i − 2j and m = i + 4j. Find b.",
+      "answer": "m = ½(a + b), so b = 2m − a = (2 − 3)i + (8 + 2)j = −i + 10j."
+     }
     },
     {
      "id": "vec-ratio",
@@ -8207,7 +9653,17 @@
        "slug": "jun2026",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "P divides AB in the ratio m : n, so AP is m parts of the m + n equal parts of AB.",
+      "So AP = (m/(m + n))AB = (m/(m + n))(b − a).",
+      "OP = OA + AP = a + (m/(m + n))(b − a)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A(1, 2) and B(10, 8). Find the point P that divides AB in the ratio 2 : 1.",
+      "answer": "AB = (9, 6). OP = (1, 2) + (2/3)(9, 6) = (1, 2) + (6, 4) = (7, 6)."
+     }
     },
     {
      "id": "vec-parallel",
@@ -8292,7 +9748,17 @@
        "slug": "jun2026",
        "q": "4(a)"
       }
-     ]
+     ],
+     "why": [
+      "Multiplying a vector by a scalar λ multiplies its length by |λ| and keeps its direction (λ > 0) or reverses it (λ < 0).",
+      "So λb lies along the same line as b: a = λb means a and b are parallel.",
+      "Conversely, parallel vectors have components in the same ratio, so one is a multiple of the other."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find t such that (t + 1)i + 6j is parallel to 2i + 3j.",
+      "answer": "6 = 2 × 3, so λ = 2 and t + 1 = 2 × 2 = 4, t = 3."
+     }
     },
     {
      "id": "vec-unit",
@@ -8305,7 +9771,17 @@
       "1.10e"
      ],
      "freq": 0,
-     "refs": []
+     "refs": [],
+     "why": [
+      "Definition: a unit vector has magnitude 1.",
+      "Dividing a by the positive number |a| scales its length to |a|/|a| = 1 and keeps its direction.",
+      "Multiplying the unit vector by k gives magnitude k in the same direction: k a/|a|."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the vector of magnitude 15 in the direction of 4i − 3j.",
+      "answer": "|4i − 3j| = 5. Unit vector (4i − 3j)/5. Times 15: 12i − 9j (check: √(144 + 81) = 15)."
+     }
     }
    ]
   },
@@ -8350,7 +9826,18 @@
        "slug": "nov2021",
        "q": "10(c)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Definitions: the population is every item you want to know about; a sample is a subset of it; a census collects data on every member.",
+      "A sampling frame is a list of the population members, needed so that members can be numbered and selected.",
+      "Why sample at all: a census can be too slow or expensive, or impossible when testing destroys the item.",
+      "The price of sampling is that a sample may not exactly match the population (sampling variation)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A factory tests the lifetime of its light bulbs by running them until they fail. Explain why a census is unsuitable, and suggest a sampling frame.",
+      "answer": "Testing destroys each bulb, so a census would leave nothing to sell. A suitable frame is a list of the serial numbers of the bulbs made in a given week."
+     }
     },
     {
      "id": "srs",
@@ -8389,7 +9876,17 @@
        "slug": "jun2024",
        "q": "13(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a simple random sample of size n is chosen so that every possible group of n members is equally likely to be the sample.",
+      "Numbering the frame and using random numbers removes human choice, which is where bias would enter.",
+      "Repeats are ignored because a member can be in the sample only once (sampling without replacement); out-of-range numbers match no member."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A population of 650 is numbered 001 to 650. A random number generator gives 512, 871, 046, 512, 330, … . Which members form a sample of 3?",
+      "answer": "512 (use), 871 (out of range, ignore), 046 (use), 512 (repeat, ignore), 330 (use). Sample: 512, 046, 330."
+     }
     },
     {
      "id": "opportunity",
@@ -8413,7 +9910,18 @@
        "slug": "jun2024",
        "q": "13(a)"
       }
-     ]
+     ],
+     "why": [
+      "Opportunity sampling takes whoever is available at a given time and place.",
+      "The people available often share features (where they are, when they are free) that are linked to the thing being measured.",
+      "So the sample differs from the population in a systematic way: it is biased, and no amount of extra data from the same place removes that.",
+      "Its advantage is practical: quick, cheap and easy."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A student asks people at a gym at 7 am how many hours a week they exercise, to estimate the town's average. Explain why the estimate is likely to be biased, and in which direction.",
+      "answer": "People at a gym at 7 am are more likely than the average resident to exercise a lot, so the sample over-represents frequent exercisers. The estimate will probably be too high."
+     }
     },
     {
      "id": "systematic",
@@ -8427,7 +9935,17 @@
       "2.01d"
      ],
      "freq": 0,
-     "refs": []
+     "refs": [],
+     "why": [
+      "With N members and a sample of n, take every kth member, k = N/n, so the sample is spread evenly through the list.",
+      "A random start between 1 and k gives every member the same chance, 1/k, of being chosen.",
+      "If the list has a pattern that repeats every k items, every chosen member sits at the same point in the pattern, so the sample can be badly biased."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "From 1200 houses listed in order, a systematic sample of 40 is needed. Find k, list the first three and the last house chosen if the random start is 17, and explain a risk if every 30th house on the list is a corner house.",
+      "answer": "k = 1200/40 = 30. Houses 17, 47, 77, …, 1187 (17 + 39 × 30). If the pattern of corner houses also repeats every 30, the sample is either all corner houses or none."
+     }
     },
     {
      "id": "stratified",
@@ -8447,7 +9965,18 @@
        "slug": "jun2018",
        "q": "9(i)"
       }
-     ]
+     ],
+     "why": [
+      "Split the population into groups (strata) that differ in a way that matters, for example year group.",
+      "Take from each stratum the same fraction of its members: stratum size/population × sample size.",
+      "Then each group's share of the sample equals its share of the population, so the sample matches the population on that feature.",
+      "Choosing randomly within each stratum keeps the selection free of personal choice."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A school has 420 students in Year 12 and 280 in Year 13. How many from each year should be in a stratified sample of 50?",
+      "answer": "Year 12: 420/700 × 50 = 30. Year 13: 280/700 × 50 = 20."
+     }
     },
     {
      "id": "cluster-quota",
@@ -8496,7 +10025,18 @@
        "slug": "jun2026",
        "q": "11(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Cluster: the population is already divided into natural groups (streets, schools). Choose some groups at random and sample within them. This saves travel and cost.",
+      "Members of one cluster are often similar to each other, so a few clusters may not represent the whole population.",
+      "Quota: the interviewer must fill a set number in each category (e.g. 20 men, 20 women) but chooses who to ask.",
+      "Because the interviewer chooses, quota sampling is not random and can be biased."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A council surveys households about bin collections using whole streets as clusters. Give one advantage over a simple random sample of households, and one disadvantage.",
+      "answer": "Advantage: interviewers visit only a few streets, so it is quicker and cheaper. Disadvantage: households on one street tend to be alike (same housing, same collection day), so the sample may not represent the whole area."
+     }
     },
     {
      "id": "sample-size",
@@ -8515,7 +10055,18 @@
        "slug": "jun2018",
        "q": "9(ii)"
       }
-     ]
+     ],
+     "why": [
+      "Different random samples give different results; this is called sampling variation.",
+      "Established result: the spread of the mean of a random sample of size n is proportional to 1/√n.",
+      "So larger random samples give results that vary less and are more reliable.",
+      "Size does not fix a biased method: a large biased sample is still biased."
+     ],
+     "beyond_as": "⚠ A larger sample only reduces random variation (by a factor of √n); it does not remove bias. In 1936 the Literary Digest poll had about 2.4 million replies from a biased list and still predicted the wrong US election winner.",
+     "reasoning_check": {
+      "question": "By what factor must the size of a random sample increase to halve the typical spread of the sample mean? Check by simulation.",
+      "answer": "Spread ∝ 1/√n, so halving it needs √n to double, which means n × 4. (Simulation: sample means of size 25 and 100 from the same population have spreads in ratio about 2 : 1.)"
+     }
     },
     {
      "id": "histogram",
@@ -8570,7 +10121,18 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "With unequal class widths, bar height = frequency would make wide classes look too big.",
+      "Convention: in a histogram the area of each bar represents its frequency.",
+      "Area = width × height, so the height must be frequency ÷ class width. This height is called the frequency density.",
+      "So areas can be compared directly, and a scale such as '1 cm² = 5 people' converts area to frequency."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "On a histogram, a bar 4 cm wide and 3 cm high represents 30 people. Another bar is 2 cm wide and 5 cm high. How many people does it represent?",
+      "answer": "12 cm² ↔ 30 people, so 1 cm² = 2.5 people. The second bar has area 10 cm², so 25 people."
+     }
     },
     {
      "id": "histogram-part",
@@ -8604,7 +10166,17 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "A histogram bar only tells you how many values are in the class, not where they are within it.",
+      "The flat top of the bar corresponds to assuming the values are spread evenly across the class.",
+      "Under that assumption, a part of the class contains the same fraction of the frequency as its fraction of the width."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "The class 20 ≤ t < 30 has frequency 40. Estimate how many values lie in 20 ≤ t < 24.",
+      "answer": "The part is 4/10 of the class width, so about 4/10 × 40 = 16 values."
+     }
     },
     {
      "id": "class-boundaries",
@@ -8633,7 +10205,17 @@
        "slug": "nov2020",
        "q": "7(c)"
       }
-     ]
+     ],
+     "why": [
+      "A value recorded to the nearest unit as 10 could be anything from 9.5 up to (not including) 10.5.",
+      "So the class '10–14' contains true values from 9.5 up to 14.5: width 5.",
+      "Ages are not rounded but truncated (you are 24 until your 25th birthday), so '20–24' means 20 ≤ a < 25."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Masses are recorded to the nearest 10 g. State the class boundaries and width of the class '50–80'.",
+      "answer": "The recorded values 50, 60, 70, 80 cover true masses from 45 g up to 85 g. Boundaries 45 ≤ m < 85, width 40 g."
+     }
     },
     {
      "id": "median-pos",
@@ -8667,7 +10249,18 @@
        "slug": "jun2025",
        "q": "9(d)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: the median is the middle value of the ordered data, with as many values below it as above.",
+      "With n values, (n − 1)/2 lie on each side, so the median is in position (n − 1)/2 + 1 = (n + 1)/2.",
+      "If (n + 1)/2 is not a whole number, take the mean of the two values either side.",
+      "The quartiles split each half in the same way, giving the 25% and 75% points."
+     ],
+     "beyond_as": "⚠ There are several conventions for quartiles (for example (n + 1)/4 positions, or medians of the halves), and calculators and software can differ slightly. The median itself is the same under all of them.",
+     "reasoning_check": {
+      "question": "For 3, 5, 7, 8, 9, 12, 15, 20 find the median and the quartiles (medians of the halves).",
+      "answer": "n = 8, median position 4.5: (8 + 9)/2 = 8.5. Lower half 3, 5, 7, 8: Q1 = 6. Upper half 9, 12, 15, 20: Q3 = 13.5."
+     }
     },
     {
      "id": "iqr-range",
@@ -8691,7 +10284,17 @@
        "slug": "jun2025",
        "q": "9(d)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: range = largest − smallest. It uses only the two most extreme values.",
+      "Definition: IQR = Q3 − Q1, the spread of the middle half of the data.",
+      "So one extreme value can change the range a lot but leaves the IQR almost unchanged."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For 2, 4, 4, 5, 6, 7, 9, 40 find the range and IQR (medians of the halves). What happens to each if 40 is changed to 10?",
+      "answer": "Range 38. Q1 = 4, Q3 = (7 + 9)/2 = 8, IQR = 4. With 10 instead of 40: range 8, but Q3 is still (7 + 9)/2 = 8, so IQR is still 4."
+     }
     },
     {
      "id": "mean",
@@ -8760,7 +10363,17 @@
        "slug": "jun2026",
        "q": "10(c)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: mean = total of the values ÷ number of values, x̄ = Σx/n.",
+      "In a frequency table each value x appears f times, contributing fx to the total; the number of values is Σf. So x̄ = Σfx/Σf.",
+      "For grouped data the exact values are unknown, so each class is represented by its midpoint. This assumes the values in a class average to its centre, so the result is an estimate."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Estimate the mean of: 0 ≤ x < 10, f = 4; 10 ≤ x < 20, f = 10; 20 ≤ x < 40, f = 6.",
+      "answer": "Midpoints 5, 15, 30. Σfx = 20 + 150 + 180 = 350, Σf = 20. Estimated mean 17.5."
+     }
     },
     {
      "id": "variance",
@@ -8826,7 +10439,18 @@
        "slug": "jun2026",
        "q": "10(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: variance = mean of the squared deviations from the mean, Σ(x − x̄)²/n. Squaring stops positive and negative deviations cancelling.",
+      "Expand: Σ(x² − 2x x̄ + x̄²)/n = Σx²/n − 2x̄(Σx/n) + x̄².",
+      "Σx/n = x̄, so this is Σx²/n − 2x̄² + x̄² = Σx²/n − x̄²: mean of the squares minus the square of the mean.",
+      "The standard deviation is √variance, which is back in the original units."
+     ],
+     "beyond_as": "⚠ When a sample is used to estimate a population's variance, statisticians usually divide by n − 1 (Bessel's correction, shown as sₙ₋₁ on calculators) to remove a bias. AS uses the divisor n, as on this card.",
+     "reasoning_check": {
+      "question": "For 2, 4, 4, 4, 5, 5, 7, 9 find the mean and standard deviation using both Σ(x − x̄)²/n and Σx²/n − x̄².",
+      "answer": "Mean 40/8 = 5. Σ(x − 5)² = 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32, so variance 4. Σx² = 232, 232/8 − 25 = 4 as well. Standard deviation 2."
+     }
     },
     {
      "id": "outlier-iqr",
@@ -8866,7 +10490,17 @@
        "slug": "jun2025",
        "q": "9(e)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: the fences Q1 − 1.5 × IQR and Q3 + 1.5 × IQR were proposed by John Tukey (Exploratory Data Analysis, 1977). They are a rule of thumb, not a law.",
+      "Why 1.5: for normally distributed data the fences fall about 2.7 standard deviations from the mean, so only about 0.7% of values are flagged.",
+      "A value beyond a fence is unusual enough to investigate; it is not automatically an error."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Q1 = 18 and Q3 = 30. Is 49 an outlier? Is 0?",
+      "answer": "IQR = 12, 1.5 × 12 = 18. Fences 0 and 48. 49 > 48, so 49 is an outlier. 0 is not below 0, so it is not an outlier (it sits exactly on the fence)."
+     }
     },
     {
      "id": "outlier-sd",
@@ -8885,7 +10519,17 @@
        "slug": "jun2023",
        "q": "10(c)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: a value more than 2 standard deviations from the mean is called an outlier.",
+      "Reason: for roughly normal (bell-shaped) data about 95% of values lie within 2 standard deviations of the mean, so values outside are uncommon.",
+      "Questions may give a different rule; use the one given."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Data have mean 52 and standard deviation 6. Which of 39, 63 and 65 are outliers?",
+      "answer": "x̄ ± 2σ = 40 to 64. 39 and 65 are outside, so outliers; 63 is not."
+     }
     },
     {
      "id": "resistant",
@@ -8915,7 +10559,18 @@
        "slug": "jun2025",
        "q": "9(d)"
       }
-     ]
+     ],
+     "why": [
+      "The mean uses the size of every value, so one extreme value pulls it towards itself. The standard deviation and range also use extreme values directly.",
+      "The median depends only on which value is in the middle position, not on how far away the extremes are.",
+      "The quartiles are also positional, so the IQR is resistant too.",
+      "So with outliers or skewed data, the median and IQR describe the typical value and spread better."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Salaries (£ thousand) in a small firm: 22, 24, 25, 27, 30, 250. Find the mean and median, and say which better describes a typical salary.",
+      "answer": "Mean = 378/6 = 63. Median = (25 + 27)/2 = 26. Five of the six earn under £31k, so the median (£26k) is more typical; the mean is pulled up by the one salary of £250k."
+     }
     },
     {
      "id": "compare",
@@ -8955,7 +10610,17 @@
        "slug": "jun2025",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "Two distributions can have the same centre but different spreads, or the same spread but different centres.",
+      "So one measure alone cannot describe how they differ: compare one measure of location and one of spread.",
+      "Quote the values so the comparison can be checked, and interpret in context so it means something about the situation."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Class A has median 62 and IQR 8; class B has median 58 and IQR 15. Write two comparisons in context.",
+      "answer": "On average class A scored higher than class B (median 62 compared with 58). Class A's scores were more consistent than class B's (IQR 8 compared with 15)."
+     }
     },
     {
      "id": "cleaning",
@@ -8990,7 +10655,17 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "Data cleaning means finding and dealing with missing values, impossible or mistyped entries, and outliers before analysis.",
+      "A genuine error (wrong units, impossible value) would distort every result, so correct it or remove it, and say why.",
+      "A real but extreme value is part of the population, so removing it would misrepresent the data; keep it unless there is evidence it is wrong."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Recorded heights of adult women (cm) include 165, 172, 1.68, 158 and 210. Which would you correct or remove, which keep, and why?",
+      "answer": "1.68 is clearly in metres: correct it to 168 cm (or remove it). 210 cm is extreme but possible for a person, so keep it unless there is evidence it is a mistake. The rest are ordinary."
+     }
     },
     {
      "id": "correlation",
@@ -9060,7 +10735,17 @@
        "slug": "jun2025",
        "q": "9(e)"
       }
-     ]
+     ],
+     "why": [
+      "Correlation measures how closely two variables move together (direction: positive or negative; strength: strong or weak).",
+      "It says nothing about why. Causation needs a mechanism or a controlled experiment.",
+      "A third factor (a confounding variable) can make both variables rise together without either causing the other."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Across towns, the number of doctors is strongly positively correlated with the number of deaths per year. Explain why this does not show that doctors cause deaths.",
+      "answer": "Both depend on a third factor, the size of the town's population: bigger towns have more doctors and more deaths. The correlation comes from population size, not from doctors causing deaths."
+     }
     },
     {
      "id": "extrapolation",
@@ -9079,7 +10764,17 @@
        "slug": "specimen",
        "q": "5(c)"
       }
-     ]
+     ],
+     "why": [
+      "A model is fitted using data inside a certain range, so it has only been tested there.",
+      "Outside that range nothing checks the model, and the relationship may change. So extrapolation is unreliable, while interpolation is reasonable.",
+      "Convention: the explanatory (independent) variable, which is controlled or comes first, goes on the x-axis, and the response goes on the y-axis."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For children aged 2 to 10, height is modelled by h = 6a + 80 (h in cm, a in years). Predict the height at age 40 and comment.",
+      "answer": "h = 6 × 40 + 80 = 320 cm, which is impossible. Age 40 is far outside the data range: children stop growing, so the linear model fails (extrapolation)."
+     }
     }
    ]
   },
@@ -9169,7 +10864,17 @@
        "slug": "jun2026",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Axiom (Kolmogorov, 1933): the probability that some outcome in the whole sample space happens is 1.",
+      "The values in a probability distribution are mutually exclusive (only one happens) and exhaustive (one must happen).",
+      "So adding their probabilities gives the probability of the whole space: 1."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "P(X = x) = kx for x = 1, 2, 3, 4. Find k and P(X ≥ 3).",
+      "answer": "k(1 + 2 + 3 + 4) = 1, so k = 0.1. P(X ≥ 3) = 0.3 + 0.4 = 0.7."
+     }
     },
     {
      "id": "complement",
@@ -9273,7 +10978,17 @@
        "slug": "jun2026",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "A and 'not A' (A′) cannot both happen, and one of them must happen.",
+      "So P(A) + P(A′) = 1, giving P(A′) = 1 − P(A).",
+      "'At least one' is exactly the opposite of 'none', so P(at least one) = 1 − P(none). This is usually far quicker than adding every case."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A fair die is rolled 4 times. Find P(at least one six).",
+      "answer": "P(no six) = (5/6)⁴ = 625/1296. P(at least one six) = 1 − 625/1296 = 671/1296 ≈ 0.518."
+     }
     },
     {
      "id": "addition-rule",
@@ -9362,7 +11077,17 @@
        "slug": "jun2026",
        "q": "9(b)"
       }
-     ]
+     ],
+     "why": [
+      "P(A) counts every outcome in A; P(B) counts every outcome in B.",
+      "Outcomes in both A and B are counted twice in P(A) + P(B).",
+      "Subtract them once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "In a class of 30, 18 study French, 12 study Spanish and 5 study both. Find the probability that a randomly chosen student studies neither.",
+      "answer": "n(F ∪ S) = 18 + 12 − 5 = 25. Neither: 30 − 25 = 5, so P = 5/30 = 1/6."
+     }
     },
     {
      "id": "mutually-exclusive",
@@ -9421,7 +11146,16 @@
        "slug": "jun2026",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: A and B are mutually exclusive if they cannot happen together, so P(A ∩ B) = 0.",
+      "Put that into the addition rule: P(A ∪ B) = P(A) + P(B) − 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "P(A) = 0.5, P(B) = 0.4 and P(A ∪ B) = 0.9. Are A and B mutually exclusive? Could they be independent?",
+      "answer": "P(A ∩ B) = 0.5 + 0.4 − 0.9 = 0, so they are mutually exclusive. Independence would need P(A ∩ B) = 0.5 × 0.4 = 0.2 ≠ 0, so they are not independent."
+     }
     },
     {
      "id": "independent",
@@ -9496,7 +11230,18 @@
        "slug": "jun2026",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: A and B are independent if knowing that B happened does not change the probability of A: P(A | B) = P(A).",
+      "P(A | B) = P(A ∩ B)/P(B), so P(A ∩ B)/P(B) = P(A).",
+      "Multiply by P(B): P(A ∩ B) = P(A) × P(B). Test independence by computing both sides.",
+      "Mutually exclusive events (with non-zero probabilities) are never independent: if one happens, the other cannot."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "P(A) = 0.3, P(B) = 0.5 and P(A ∪ B) = 0.65. Are A and B independent?",
+      "answer": "P(A ∩ B) = 0.3 + 0.5 − 0.65 = 0.15, and P(A) × P(B) = 0.15. Equal, so independent."
+     }
     },
     {
      "id": "conditional",
@@ -9576,7 +11321,17 @@
        "slug": "jun2026",
        "q": "9(b)"
       }
-     ]
+     ],
+     "why": [
+      "Given that B happened, only the outcomes in B are still possible: B becomes the new whole.",
+      "Of those, the ones where A also happens are in A ∩ B.",
+      "So P(A | B) = P(A ∩ B)/P(B), or n(A ∩ B)/n(B) when counting equally likely items."
+     ],
+     "beyond_as": "⚠ P(A | B) and P(B | A) are usually different; confusing them is the 'prosecutor's fallacy'. Bayes' theorem (A level) connects them.",
+     "reasoning_check": {
+      "question": "Of 200 people, 80 smoke. 30 smokers and 20 non-smokers have a cough. Find P(cough | smoker) and P(smoker | cough).",
+      "answer": "P(cough | smoker) = 30/80 = 0.375. P(smoker | cough) = 30/(30 + 20) = 0.6. Different, because the 'given' group is different."
+     }
     },
     {
      "id": "tree",
@@ -9620,7 +11375,18 @@
        "slug": "jun2024",
        "q": "13(c)"
       }
-     ]
+     ],
+     "why": [
+      "Following a path means both stages happen: P(A and then B) = P(A) × P(B | A), from the definition of conditional probability.",
+      "So multiply along a path.",
+      "Different paths cannot happen together (mutually exclusive), so add the probabilities of the paths you want.",
+      "Without replacement, the first item is removed, so the second stage has one fewer item of that kind and one fewer in total."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A bag has 5 red and 3 blue counters. Two are taken without replacement. Find P(one of each colour).",
+      "answer": "P(R then B) = 5/8 × 3/7 = 15/56. P(B then R) = 3/8 × 5/7 = 15/56. Total 30/56 = 15/28."
+     }
     },
     {
      "id": "expected-freq",
@@ -9639,7 +11405,18 @@
        "slug": "jun2022",
        "q": "11(b)"
       }
-     ]
+     ],
+     "why": [
+      "In many repeats, the proportion of trials that succeed settles near p (that is what the probability means).",
+      "So in n trials about np succeed on average.",
+      "Established result: for X ~ B(n, p), E(X) = np (each trial adds p to the expected total).",
+      "It is an average, not a prediction of the exact count."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A spinner lands on red with probability 0.35. In 240 spins how many reds are expected? Is exactly that number likely?",
+      "answer": "240 × 0.35 = 84. But P(X = 84) for B(240, 0.35) is only about 0.054, so getting exactly 84 is unlikely; values near 84 are typical."
+     }
     },
     {
      "id": "binomial-conditions",
@@ -9694,7 +11471,19 @@
        "slug": "jun2026",
        "q": "11(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "The formula P(X = r) = ⁿCr pʳqⁿ⁻ʳ is derived (binomial-link card) using four facts.",
+      "A fixed number of trials n, so that the sequences can be counted with ⁿCr.",
+      "Two outcomes per trial, so that every trial is a success (p) or a failure (q).",
+      "Independent trials and constant p, so that the probability of a sequence is p × p × … × q, the same factor each time.",
+      "If any of these fails, the derivation fails, so the model may give wrong probabilities."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Five cards are drawn without replacement from a standard pack of 52, and X is the number of hearts. Which binomial condition fails, and why?",
+      "answer": "The probability is not constant and the trials are not independent: P(heart) is 13/52 on the first draw, but 12/51 on the second if a heart was drawn and 13/51 if not."
+     }
     },
     {
      "id": "binom-ge",
@@ -9789,7 +11578,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "X takes whole-number values only.",
+      "So 'X ≥ x' and 'X ≤ x − 1' are complementary: every value is in exactly one of them.",
+      "Hence P(X ≥ x) = 1 − P(X ≤ x − 1), which uses the calculator's cumulative function."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "X ~ B(20, 0.3). Given P(X ≤ 7) = 0.7723, find P(X ≥ 8).",
+      "answer": "P(X ≥ 8) = 1 − P(X ≤ 7) = 1 − 0.7723 = 0.2277."
+     }
     },
     {
      "id": "binom-lt",
@@ -9838,7 +11637,17 @@
        "slug": "jun2024",
        "q": "13(b)"
       }
-     ]
+     ],
+     "why": [
+      "X takes whole-number values, so X < x means X ≤ x − 1.",
+      "P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a − 1): the values up to b, minus those below a.",
+      "Subtracting P(X ≤ a) instead would wrongly remove X = a."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "X ~ B(15, 0.4). Write P(4 < X < 9) using cumulative probabilities and evaluate it.",
+      "answer": "4 < X < 9 means 5 ≤ X ≤ 8. P = P(X ≤ 8) − P(X ≤ 4) = 0.9050 − 0.2173 = 0.6877."
+     }
     }
    ]
   },
@@ -9920,7 +11729,18 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "The question is about the whole population, so the hypotheses are about the population proportion p (a parameter), not about the sample, whose result is already known.",
+      "H₀ gives p one exact value p₀, so that the distribution of X can be calculated.",
+      "H₁ states the change being looked for: p < p₀, p > p₀ or p ≠ p₀.",
+      "Defining p in context says exactly which proportion is being tested; the mark schemes withhold a mark for an undefined p (e.g. Paper 1, June 2018, Q12)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A coin is suspected of being biased towards heads. It is tossed 30 times. Write H₀ and H₁, defining the parameter.",
+      "answer": "H₀: p = 0.5, H₁: p > 0.5, where p is the probability that this coin lands heads."
+     }
     },
     {
      "id": "hyp-tails",
@@ -9994,7 +11814,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "H₁ comes from the claim being investigated, decided before seeing the data.",
+      "If the claim has a direction (increased, decreased), only results in that direction count as evidence: a one-tailed test.",
+      "If the claim is only 'changed' or 'different', results in either direction count: a two-tailed test."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A drug company claims a cure rate of 70%. A doctor thinks the true rate is lower; a regulator only wants to know if it is different. Write H₁ for each.",
+      "answer": "Doctor: H₁: p < 0.7 (one-tailed). Regulator: H₁: p ≠ 0.7 (two-tailed). Both have H₀: p = 0.7."
+     }
     },
     {
      "id": "hyp-dist",
@@ -10094,7 +11924,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "X counts the successes in a sample of n.",
+      "If H₀ is true, each trial succeeds with probability p₀, and (assuming the binomial conditions) X ~ B(n, p₀).",
+      "Every probability in the test is calculated from this distribution, which is why H₀ must give one exact value."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Under H₀: p = 0.25 with a sample of 40, find the expected number of successes and P(X ≥ 16).",
+      "answer": "X ~ B(40, 0.25). E(X) = 40 × 0.25 = 10. P(X ≥ 16) = 1 − P(X ≤ 15) = 0.0262."
+     }
     },
     {
      "id": "pvalue",
@@ -10169,7 +12009,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "With many possible values, any single exact value can be unlikely even when H₀ is true, so P(X = observed) does not measure surprise.",
+      "Instead ask: how likely is a result at least this extreme, in the direction of H₁, if H₀ is true?",
+      "Definition: that tail probability is the p-value. A small p-value means the data would be surprising if H₀ were true."
+     ],
+     "beyond_as": "⚠ A p-value is not the probability that H₀ is true. The American Statistical Association's 2016 statement on p-values warns against that reading.",
+     "reasoning_check": {
+      "question": "Under H₀, X ~ B(20, 0.5), with H₁: p > 0.5. The observed value is 15. Find the p-value, and compare it with P(X = 15).",
+      "answer": "p-value = P(X ≥ 15) = 1 − P(X ≤ 14) = 0.0207. P(X = 15) = 0.0148 is smaller but is the wrong quantity: it ignores the even more extreme results 16 to 20."
+     }
     },
     {
      "id": "hyp-compare",
@@ -10234,7 +12084,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "The significance level α is fixed in advance as the 'surprise threshold'.",
+      "If, assuming H₀, a result this extreme or more has probability below α, the data are too surprising under H₀, so reject H₀.",
+      "In a two-tailed test the α is shared equally between the two tails, so each tail gets α/2: compare the tail probability on the observed side with α/2."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A two-tailed test at the 5% level has H₀: p = 0.3, n = 25. The observed value is 13. Should H₀ be rejected?",
+      "answer": "Expected value 7.5, so 13 is in the upper tail. P(X ≥ 13) = 0.0175 < 0.025, so reject H₀: there is evidence that p has changed."
+     }
     },
     {
      "id": "hyp-conclusion",
@@ -10305,7 +12165,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "Even if H₀ is true, an extreme result can happen, with probability up to α. So a test gives evidence, never proof.",
+      "So the conclusion must be non-definite ('there is sufficient evidence to suggest…'). Mark schemes remove the final mark for a definite conclusion (e.g. Paper 1, June 2019, Q11(b)).",
+      "It must also be in context, about the population proportion, so that it answers the original question."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A test at the 5% level has H₁: p > 0.4, where p is the proportion of customers who prefer brand A. P(X ≥ 12) = 0.068. Write the conclusion.",
+      "answer": "0.068 > 0.05, so do not reject H₀. There is insufficient evidence at the 5% level to suggest that the proportion of customers who prefer brand A is greater than 0.4."
+     }
     },
     {
      "id": "critical-region",
@@ -10325,7 +12195,18 @@
        "slug": "nov2021",
        "q": "12(c)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: the critical region is the set of values of X for which H₀ is rejected.",
+      "X is discrete, so tail probabilities jump in steps and usually cannot equal α exactly.",
+      "Choose the largest tail whose probability is still ≤ α, so the chance of wrongly rejecting a true H₀ stays within α.",
+      "The actual significance level is that tail probability."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "X ~ B(20, 0.5), H₁: p > 0.5, α = 5%. Find the critical region and the actual significance level.",
+      "answer": "P(X ≥ 14) = 0.0577 > 0.05, P(X ≥ 15) = 0.0207 ≤ 0.05. Critical region X ≥ 15; actual significance level 2.07%."
+     }
     },
     {
      "id": "sig-level",
@@ -10374,7 +12255,17 @@
        "slug": "jun2026",
        "q": "11(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "H₀ is rejected exactly when X falls in the critical region.",
+      "If H₀ is true, the probability of that is the tail probability of the critical region.",
+      "So the significance level is the probability of rejecting H₀ when it is actually true: the risk of a false alarm that the tester accepts."
+     ],
+     "beyond_as": "⚠ For a discrete distribution the actual probability of rejecting a true H₀ is the critical region's tail probability, usually less than the nominal α. The nominal α is an upper bound.",
+     "reasoning_check": {
+      "question": "With critical region X ≥ 15 for B(20, 0.5), what is the probability of rejecting H₀ when H₀ is true? What is the probability of rejecting H₀ if in fact p = 0.7?",
+      "answer": "If H₀ is true: P(X ≥ 15) = 0.0207. If p = 0.7: P(X ≥ 15) = 0.416. So even when H₀ is false, this test misses the change more often than not."
+     }
     },
     {
      "id": "hyp-inference",
@@ -10414,7 +12305,17 @@
        "slug": "jun2026",
        "q": "11(b)(ii)"
       }
-     ]
+     ],
+     "why": [
+      "A test uses one sample to infer something about the population proportion p.",
+      "A different random sample from the same population could give a different count (sampling variation).",
+      "So a different sample could lead to a different conclusion; the test controls how often that misleads us, it does not remove it."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Two researchers each test H₀: p = 0.5 against H₁: p > 0.5 at the 5% level, with samples of 20 from the same population. One gets 15 successes, the other 13. Do they agree?",
+      "answer": "15: P(X ≥ 15) = 0.0207 < 0.05, reject H₀. 13: P(X ≥ 13) = 0.1316 > 0.05, do not reject. Same population, different conclusions, because the samples differ."
+     }
     }
    ]
   },
@@ -10440,7 +12341,18 @@
        "slug": "nov2021",
        "q": "11(a)"
       }
-     ]
+     ],
+     "why": [
+      "Convention (SI, 1960): the base units are the kilogram (mass), metre (length) and second (time).",
+      "Velocity = displacement ÷ time, so m s⁻¹. Acceleration = change of velocity ÷ time, so m s⁻².",
+      "The newton is defined by F = ma: 1 N is the force that gives 1 kg an acceleration of 1 m s⁻², so 1 N = 1 kg m s⁻².",
+      "Weight is a force (N); mass is an amount of matter (kg)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Use units to check that s = ut + ½at² is consistent.",
+      "answer": "ut: m s⁻¹ × s = m. at²: m s⁻² × s² = m. Every term is in metres, matching s."
+     }
     },
     {
      "id": "convert",
@@ -10465,7 +12377,17 @@
        "slug": "nov2021",
        "q": "11(a)"
       }
-     ]
+     ],
+     "why": [
+      "1 km = 1000 m and 1 h = 3600 s.",
+      "So 1 km h⁻¹ = 1000 m/3600 s = 1/3.6 m s⁻¹: divide km h⁻¹ by 3.6.",
+      "Convert before using suvat, so that every quantity is in m, s and kg."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Convert 72 km h⁻¹ to m s⁻¹, and 9.8 m s⁻² to km h⁻².",
+      "answer": "72/3.6 = 20 m s⁻¹. 9.8 m s⁻² = 9.8 × 3600² / 1000 km h⁻² = 127 008 km h⁻²."
+     }
     },
     {
      "id": "g-value",
@@ -10530,7 +12452,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Empirical: objects near the Earth's surface fall with acceleration about 9.81 m s⁻² (it varies slightly from place to place).",
+      "Convention: OCR uses g = 9.8 m s⁻² unless told otherwise.",
+      "9.8 is given to 2 significant figures, so answers that use it are only reliable to about 2 or 3 s.f."
+     ],
+     "beyond_as": "⚠ g is not truly constant: it is about 9.78 m s⁻² at the equator and 9.83 m s⁻² at the poles, and it decreases with height (Newton's inverse-square law). 'Constant g' is part of the model.",
+     "reasoning_check": {
+      "question": "A stone falls from rest for 3 s. Find the distance fallen with g = 9.8 and with g = 9.81, and explain why answers are given to 2 or 3 s.f.",
+      "answer": "s = ½gt²: 44.1 m with g = 9.8, 44.145 m with g = 9.81. The answers differ in the fourth figure, so giving more than 3 s.f. would claim precision the value of g does not have."
+     }
     },
     {
      "id": "vector-scalar",
@@ -10645,7 +12577,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: displacement is the change in position (size and direction), a vector. Distance is the total length of path travelled, a scalar.",
+      "Velocity = rate of change of displacement (a vector); speed = rate of change of distance (a scalar) = |velocity|.",
+      "In one dimension the sign of a vector gives its direction."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A runner completes one 400 m lap of a track in 80 s. Find the average speed and the average velocity.",
+      "answer": "Average speed = 400/80 = 5 m s⁻¹. She ends where she started, so displacement is 0 and average velocity is 0 m s⁻¹."
+     }
     },
     {
      "id": "kin-diff",
@@ -10719,7 +12661,17 @@
        "slug": "jun2025",
        "q": "9(b)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: velocity is the rate of change of displacement with time.",
+      "A rate of change is a derivative (differentiation card), so v = ds/dt.",
+      "Acceleration is the rate of change of velocity: a = dv/dt = d²s/dt²."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "s = t³ − 6t² + 9t. Find when the particle is at rest and its acceleration at those times.",
+      "answer": "v = 3t² − 12t + 9 = 3(t − 1)(t − 3), so at rest at t = 1 and t = 3. a = 6t − 12: −6 m s⁻² at t = 1 and 6 m s⁻² at t = 3."
+     }
     },
     {
      "id": "kin-int",
@@ -10778,7 +12730,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "a = dv/dt and v = ds/dt (previous card).",
+      "Integration reverses differentiation, so v = ∫a dt and s = ∫v dt.",
+      "Each integration adds a constant, because many functions have the same derivative. The initial conditions (e.g. at rest at the origin when t = 0) fix the constants."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A particle has a = 6t − 4 and starts from rest at the origin. Find its displacement when t = 3.",
+      "answer": "v = 3t² − 4t + c; v(0) = 0 gives c = 0. s = t³ − 2t² + d; s(0) = 0 gives d = 0. s(3) = 27 − 18 = 9 m."
+     }
     },
     {
      "id": "kin-rest",
@@ -10842,7 +12804,17 @@
        "slug": "jun2025",
        "q": "9(b)"
       }
-     ]
+     ],
+     "why": [
+      "'At rest' means not moving at that instant: v = 0.",
+      "Maximum or minimum velocity is a stationary point of v, so dv/dt = 0, which is a = 0.",
+      "'Returns to the start' means the displacement from the start is zero: s = 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "v = 12t − 3t² for t ≥ 0. Find the maximum velocity, and when the particle is next at rest after t = 0.",
+      "answer": "a = 12 − 6t = 0 at t = 2, v = 24 − 12 = 12 m s⁻¹ (a maximum, since a changes from + to −). v = 3t(4 − t) = 0 at t = 4."
+     }
     },
     {
      "id": "kin-distance",
@@ -10929,7 +12901,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "∫v dt gives the change in displacement.",
+      "If v changes sign, motion one way and motion back partly cancel in that integral.",
+      "Distance counts every metre travelled, so split the interval where v = 0, integrate each piece, and add the sizes."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "v = t² − 4t + 3 for 0 ≤ t ≤ 3. Find the displacement and the distance travelled.",
+      "answer": "v = (t − 1)(t − 3), zero at t = 1. ∫₀¹ v dt = 4/3, ∫₁³ v dt = −4/3. Displacement 0 m; distance 8/3 m."
+     }
     },
     {
      "id": "suvat-when",
@@ -11055,7 +13037,17 @@
        "slug": "jun2025",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "The suvat equations are derived from a straight-line velocity–time graph (see the derivation card).",
+      "A straight v–t line has constant gradient, which means constant acceleration.",
+      "If a changes with time, the v–t graph is curved and the derivation fails, so use calculus instead."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "a = 2t m s⁻², starting from rest. A student uses v = u + at with a = 6 (the value at t = 3) and gets v = 18 m s⁻¹ at t = 3. Find the correct value.",
+      "answer": "v = ∫2t dt = t² (v = 0 at t = 0), so v(3) = 9 m s⁻¹. The student assumed a stayed at 6 all the time, but it grew from 0 to 6."
+     }
     },
     {
      "id": "vertical",
@@ -11108,7 +13100,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Model: the only force is weight, so the acceleration is g downwards and constant, and suvat applies.",
+      "Choose one direction as positive and keep it: with up positive, a = −9.8 m s⁻² throughout, both going up and coming down.",
+      "At the highest point the velocity changes from upward to downward, so it is momentarily 0."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A ball is thrown vertically upwards at 14.7 m s⁻¹ from ground level. Find the greatest height and the time until it lands.",
+      "answer": "v² = u² + 2as: 0 = 14.7² − 2 × 9.8 × s, s = 11.025 ≈ 11.0 m. Landing: s = 0 = 14.7t − 4.9t², t = 3 s."
+     }
     },
     {
      "id": "st-graph",
@@ -11163,7 +13165,17 @@
        "slug": "jun2025",
        "q": "10(b)"
       }
-     ]
+     ],
+     "why": [
+      "The gradient of a graph is the rate of change of the vertical quantity with respect to the horizontal one.",
+      "For displacement against time this is ds/dt, which is velocity.",
+      "A horizontal line has gradient 0: the particle is at rest."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A displacement–time graph is a straight line from (0, 20) to (5, 0), with s in metres and t in seconds. Describe the motion.",
+      "answer": "Gradient = (0 − 20)/5 = −4: the particle moves at constant velocity −4 m s⁻¹, heading back towards the origin, which it reaches at t = 5."
+     }
     },
     {
      "id": "vt-gradient",
@@ -11187,7 +13199,16 @@
        "slug": "jun2023",
        "q": "9(b)"
       }
-     ]
+     ],
+     "why": [
+      "The gradient of a velocity–time graph is dv/dt, which is acceleration.",
+      "A straight line has constant gradient, so constant acceleration."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A velocity–time graph is a straight line from (0, 3) to (4, 11). Find the acceleration and check with v = u + at.",
+      "answer": "a = (11 − 3)/4 = 2 m s⁻². Check: 3 + 2 × 4 = 11 ✓."
+     }
     },
     {
      "id": "vt-area",
@@ -11232,7 +13253,17 @@
        "slug": "jun2025",
        "q": "10(b)"
       }
-     ]
+     ],
+     "why": [
+      "Over a short time Δt the displacement is about v × Δt, a thin strip of area under the v–t graph.",
+      "Adding the strips gives the area: displacement = ∫v dt.",
+      "Where v < 0 the strip is below the axis and counts as negative displacement; distance adds every area as positive."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A v–t graph rises in a straight line from 0 to 8 m s⁻¹ over 4 s, stays at 8 m s⁻¹ until t = 10 s, then falls in a straight line to 0 at t = 12 s. Find the distance travelled.",
+      "answer": "Triangle ½ × 4 × 8 = 16, rectangle 6 × 8 = 48, triangle ½ × 2 × 8 = 8. Total 72 m."
+     }
     },
     {
      "id": "avg-speed",
@@ -11261,7 +13292,17 @@
        "slug": "jun2024",
        "q": "11(a)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: average speed = total distance ÷ total time.",
+      "The mean of the speeds treats each speed equally, but more time is spent at the lower speed, so the lower speed should count more.",
+      "So the two are generally different."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A car travels 60 km at 30 km h⁻¹ and then 60 km at 60 km h⁻¹. Find the average speed.",
+      "answer": "Times: 2 h and 1 h. Average speed = 120/3 = 40 km h⁻¹, not the mean 45."
+     }
     },
     {
      "id": "suvat-derive",
@@ -11280,7 +13321,19 @@
        "slug": "jun2025",
        "q": "10(b)"
       }
-     ]
+     ],
+     "why": [
+      "Premise: constant acceleration a, so the v–t graph is a straight line from u (at time 0) to v (at time t).",
+      "Gradient = acceleration: a = (v − u)/t, so v = u + at.",
+      "Area under the graph = displacement: a trapezium with parallel sides u and v and width t, so s = ½(u + v)t.",
+      "Substitute t = (v − u)/a into s = ½(u + v)t: s = (v² − u²)/(2a), so v² = u² + 2as. Substituting v = u + at instead gives s = ut + ½at².",
+      "History: Nicole Oresme (14th century) used the area idea for uniformly changing speed; Galileo (Two New Sciences, 1638) showed experimentally that falling distance grows as t²."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Derive v² = u² + 2as from v = u + at and s = ½(u + v)t, then check it with u = 3 m s⁻¹, a = 2 m s⁻², t = 4 s.",
+      "answer": "t = (v − u)/a, so s = ½(u + v)(v − u)/a = (v² − u²)/(2a). Check: v = 11, s = ½ × 14 × 4 = 28; 11² = 121 = 9 + 2 × 2 × 28 ✓."
+     }
     }
    ]
   },
@@ -11350,7 +13403,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Empirical law (Newton, Principia, 1687, Law I, building on Galileo's experiments with inclined planes): with no resultant force, an object's velocity does not change.",
+      "So at rest stays at rest, and moving means constant speed in a straight line.",
+      "Equivalently, constant velocity (including rest) ⇔ zero resultant force; a non-zero resultant force is needed to accelerate."
+     ],
+     "beyond_as": "⚠ Newton's laws hold only in a non-accelerating (inertial) frame of reference; in a turning car loose objects seem to accelerate with no force. They also fail at speeds near light (special relativity) and on atomic scales (quantum mechanics).",
+     "reasoning_check": {
+      "question": "A car moves at a constant 20 m s⁻¹ along a straight level road with a driving force of 800 N. Find the total resistance.",
+      "answer": "Constant velocity means zero resultant force, so resistance = driving force = 800 N."
+     }
     },
     {
      "id": "n2",
@@ -11496,7 +13559,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Empirical law (Newton's second law): the acceleration of an object is proportional to the resultant force and inversely proportional to its mass.",
+      "Convention: the newton is chosen so that the constant of proportionality is 1, giving F = ma.",
+      "F is the resultant (vector sum) of all the forces, and a is in the same direction as F."
+     ],
+     "beyond_as": "⚠ F = ma assumes constant mass and speeds far below the speed of light. The general form is: resultant force = rate of change of momentum (A-level Physics).",
+     "reasoning_check": {
+      "question": "A 1200 kg car accelerates uniformly from rest to 15 m s⁻¹ in 10 s against a resistance of 400 N. Find the driving force.",
+      "answer": "a = 15/10 = 1.5 m s⁻². D − 400 = 1200 × 1.5 = 1800, so D = 2200 N."
+     }
     },
     {
      "id": "n3",
@@ -11526,7 +13599,17 @@
        "slug": "nov2020",
        "q": "9(c)"
       }
-     ]
+     ],
+     "why": [
+      "Empirical law (Newton's third law): forces come in pairs. If A pushes or pulls B, then B pushes or pulls A with an equal and opposite force.",
+      "The two forces act on different objects and are of the same type (both gravitational, both contact).",
+      "So they never cancel each other in the equation for one object."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A book of weight 20 N rests on a table. Name the third-law partner of the book's weight, and explain why the normal reaction on the book (also 20 N) is not that partner.",
+      "answer": "The partner is the book's gravitational pull on the Earth: 20 N upwards, acting on the Earth. The normal reaction acts on the book, like the weight, so it cannot be its partner; it equals 20 N because the book is in equilibrium (first law). Its own partner is the book's 20 N push down on the table."
+     }
     },
     {
      "id": "weight",
@@ -11630,7 +13713,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: weight is the gravitational force of the Earth on an object.",
+      "In free fall weight is the only force and the acceleration is g.",
+      "Newton's second law: W = m × g, acting vertically downwards. Mass stays the same everywhere; weight depends on g."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the weight of a 65 kg person on Earth (g = 9.8 m s⁻²) and on the Moon (g = 1.6 m s⁻²). What is the mass in each place?",
+      "answer": "Earth: 65 × 9.8 = 637 N. Moon: 65 × 1.6 = 104 N. Mass is 65 kg in both places."
+     }
     },
     {
      "id": "equilibrium",
@@ -11721,7 +13814,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: a particle is in equilibrium when it is at rest or moving with constant velocity.",
+      "Then its acceleration is 0, so by Newton's second law the resultant force is 0.",
+      "A vector is zero only if every component is zero, so the forces balance in every direction."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Forces (3i + 4j) N, (−5i + 2j) N and F act on a particle in equilibrium. Find F and its magnitude.",
+      "answer": "F = −[(3 − 5)i + (4 + 2)j] = 2i − 6j N. |F| = √(4 + 36) = √40 = 2√10 ≈ 6.32 N."
+     }
     },
     {
      "id": "resultant-vec",
@@ -11777,7 +13880,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Definition: the resultant is the single force with the same effect as all the forces together, their vector sum.",
+      "Vectors add component by component, so add the i parts and the j parts separately.",
+      "Magnitude by Pythagoras; direction from tan θ = (j part)/(i part), checking the quadrant."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Find the resultant of (2i − 3j) N and (4i + 11j) N, its magnitude and its direction from i.",
+      "answer": "R = 6i + 8j N. |R| = 10 N. tan θ = 8/6, θ = 53.1° anticlockwise from i."
+     }
     },
     {
      "id": "n2-vector",
@@ -11842,7 +13955,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "F = ma is a vector equation: force and acceleration point the same way.",
+      "Two vectors are equal only if their components are equal, so F = ma holds separately in the i and j directions.",
+      "So a = F/m component by component, and |a| = √(a₁² + a₂²)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A 4 kg particle has resultant force (12i − 16j) N. Find its acceleration vector and the magnitude of the acceleration.",
+      "answer": "a = (12i − 16j)/4 = 3i − 4j m s⁻². |a| = 5 m s⁻²."
+     }
     },
     {
      "id": "normal-reaction",
@@ -11891,7 +14014,17 @@
        "slug": "jun2025",
        "q": "11(d)"
       }
-     ]
+     ],
+     "why": [
+      "The normal reaction R is the contact force from a surface, perpendicular to it.",
+      "Vertically, Newton's second law (up positive): R − mg = ma. So R = mg only when a = 0 and no other vertical forces act.",
+      "A surface can push but not pull, so R ≥ 0. R = 0 means the object is about to lose contact."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A 70 kg person stands in a lift that is accelerating downwards at 1.2 m s⁻². Find R. What acceleration would make R = 0?",
+      "answer": "Down positive: 70g − R = 70 × 1.2, so R = 70(9.8 − 1.2) = 602 N. R = 0 when the downward acceleration is g = 9.8 m s⁻² (free fall)."
+     }
     },
     {
      "id": "friction",
@@ -11940,7 +14073,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Friction is the part of the contact force that acts along the surface.",
+      "It opposes the motion, or the motion that would happen without it.",
+      "At AS its size is given or found from Newton's second law; it is then treated like any other force."
+     ],
+     "beyond_as": "⚠ At A level friction is modelled by F ≤ μR, with F = μR when sliding (μ is the coefficient of friction). That model, from Amontons (1699) and Coulomb (1785), is itself an empirical approximation.",
+     "reasoning_check": {
+      "question": "A 5 kg box is pulled across a rough horizontal floor by a horizontal 30 N force and accelerates at 2 m s⁻². Find the friction force.",
+      "answer": "30 − F = 5 × 2, so F = 20 N, acting opposite to the motion."
+     }
     },
     {
      "id": "connected",
@@ -12040,7 +14183,18 @@
        "slug": "jun2025",
        "q": "11(c)"
       }
-     ]
+     ],
+     "why": [
+      "An inextensible string keeps a fixed length, so the two particles move the same distance in the same time: same speed and same acceleration (derivatives of equal distances).",
+      "A light string has no mass, so the resultant force on any piece of it is 0 × a = 0: the tension is the same all along it.",
+      "A smooth pulley adds no friction, so the tension is the same on both sides.",
+      "Then write F = ma for each particle separately, with the same a and T."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Particles of mass 3 kg and 5 kg hang on either side of a smooth pulley, joined by a light inextensible string. Find the acceleration and the tension (g = 9.8 m s⁻²).",
+      "answer": "5 kg: 5g − T = 5a. 3 kg: T − 3g = 3a. Add: 2g = 8a, a = 2.45 m s⁻². T = 3(9.8 + 2.45) = 36.75 ≈ 36.8 N."
+     }
     },
     {
      "id": "whole-system",
@@ -12102,7 +14256,18 @@
        "slug": "jun2025",
        "q": "11(a)"
       }
-     ]
+     ],
+     "why": [
+      "Write Newton's second law for each part: for the car D − R₁ − T = m₁a, for the trailer T − R₂ = m₂a.",
+      "The tension appears with opposite signs (Newton's third law), so adding the equations cancels it: D − R₁ − R₂ = (m₁ + m₂)a.",
+      "So the whole system behaves like one body with only external forces, giving a without knowing T.",
+      "Then use one part alone to find T."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A 1000 kg car tows a 400 kg trailer. The driving force is 2500 N; resistances are 300 N on the car and 100 N on the trailer. Find the acceleration and the tension in the tow bar.",
+      "answer": "Whole system: 2500 − 400 = 1400a, a = 1.5 m s⁻². Trailer: T − 100 = 400 × 1.5, T = 700 N."
+     }
     },
     {
      "id": "string-slack",
@@ -12146,7 +14311,17 @@
        "slug": "jun2025",
        "q": "11(b)"
       }
-     ]
+     ],
+     "why": [
+      "A string can only pull, and only while it is taut.",
+      "Once it breaks, or goes slack (for example when one particle hits the floor), the tension is 0.",
+      "So the other particle now moves under its remaining forces only, with a new acceleration, and its speed at that moment is the starting speed for the next stage."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A particle on a rough horizontal surface is moving at 6 m s⁻¹ when the string pulling it breaks. Friction then gives a deceleration of 2 m s⁻². How far does it travel before stopping?",
+      "answer": "v² = u² + 2as: 0 = 36 − 4s, s = 9 m."
+     }
     },
     {
      "id": "model-light",
@@ -12215,7 +14390,17 @@
        "slug": "jun2025",
        "q": "11(c)"
       }
-     ]
+     ],
+     "why": [
+      "If a string had mass m_s, the resultant force on it would be m_s × a, so the tensions at its two ends would differ (unless a = 0).",
+      "Model 'light': the mass is negligible, so the tension is the same throughout.",
+      "Model 'inextensible': the length does not change, so connected particles share the same speed and acceleration."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A rope of mass 0.5 kg drags a 2 kg block across a smooth floor. A 5 N force pulls the front of the rope. Find the tension at the block end, and explain why 'light' is needed for equal tensions.",
+      "answer": "Whole system: 5 = 2.5a, a = 2 m s⁻². Block: T = 2 × 2 = 4 N. The front tension is 5 N; the 1 N difference accelerates the rope's own mass (0.5 × 2). With a light rope the difference would be 0."
+     }
     },
     {
      "id": "model-smooth",
@@ -12250,7 +14435,17 @@
        "slug": "jun2025",
        "q": "11(e)"
       }
-     ]
+     ],
+     "why": [
+      "Model 'smooth': no friction acts on the surface or pulley.",
+      "So on a smooth surface the contact force is only the normal reaction, and on a smooth pulley the tension is the same either side.",
+      "Real surfaces and pulleys have some friction, so smooth-model predictions are idealised (usually overestimating speeds and distances)."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A 2 kg block slides on a horizontal surface with initial speed 4 m s⁻¹. How far does it travel in 3 s if the surface is smooth? How far if a friction force of 3 N acts?",
+      "answer": "Smooth: no horizontal force, constant speed, 12 m. Friction: a = −1.5 m s⁻², it stops when t = 4/1.5 = 8/3 s < 3 s, so it travels 4²/(2 × 1.5) = 16/3 ≈ 5.33 m and then stays at rest."
+     }
     },
     {
      "id": "model-air",
@@ -12271,7 +14466,17 @@
        "slug": "jun2022",
        "q": "12(d)"
       }
-     ]
+     ],
+     "why": [
+      "Model 'particle': the object's mass acts at a single point, so its size, shape and rotation are ignored.",
+      "Ignoring air resistance and treating g as constant means the only force in flight is weight, so the acceleration is g throughout.",
+      "Air resistance acts against motion, so a real object falling has a smaller acceleration and reaches lower speeds than the model predicts."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A ball is dropped from 20 m. Find the speed at which it hits the ground under the model, and say whether a real ball would be faster or slower, and why.",
+      "answer": "v² = 0 + 2 × 9.8 × 20 = 392, v = 19.8 m s⁻¹. A real ball would be slower: air resistance opposes the motion, so its acceleration is less than g."
+     }
     },
     {
      "id": "model-refine",
@@ -12316,7 +14521,17 @@
        "slug": "jun2023",
        "q": "11(d)"
       }
-     ]
+     ],
+     "why": [
+      "Every model leaves things out to make the mathematics manageable.",
+      "Refining a model means putting back one ignored feature that matters in the context: air resistance, friction, size or rotation, variable forces, a more accurate g, or a pulley with mass or friction.",
+      "A good refinement is specific to the situation and says what it would change."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "A sprinter is modelled as a particle with constant acceleration 2 m s⁻² over 100 m from rest. What finishing speed does the model predict? Explain why it is unrealistic and suggest a refinement.",
+      "answer": "v² = 2 × 2 × 100 = 400, v = 20 m s⁻¹. Elite sprinters reach only about 12 m s⁻¹: acceleration falls as speed rises. Refinement: let the acceleration decrease with time (a variable-acceleration model)."
+     }
     }
    ]
   },
@@ -12486,7 +14701,18 @@
        "slug": "jun2026",
        "q": "4(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: 'exact' means no rounding, so surds, fractions, π, e and ln stay as symbols.",
+      "Reason: a decimal is rounded and has lost information, and the error grows in later steps. √2 ≈ 1.414 but 1.414² = 1.999396, not 2.",
+      "Exact forms also keep the structure visible (2√3 shows a factor of √3), which later parts often need.",
+      "Mark-scheme evidence: Paper 1 Nov 2020 Q6(c) says 'must be exact' and rejects a decimal answer only; the June 2022 Paper 2 examiners' report notes many candidates gave decimal sines where an exact value was requested."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that using 1.41 for √2 when finding (√2)⁴ gives an error, and find the exact value.",
+      "answer": "1.41⁴ = 3.953 (to 4 s.f.), but (√2)⁴ = ((√2)²)² = 2² = 4 exactly. The rounding error of 0.004 in √2 grew to about 0.05."
+     }
     },
     {
      "id": "accuracy",
@@ -12580,7 +14806,17 @@
        "slug": "jun2024",
        "q": "7(b)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: non-exact answers are given to 3 significant figures unless the question says otherwise (angles often to 1 d.p.).",
+      "Reason for keeping full accuracy until the end: rounding early introduces an error, and later steps (especially subtracting close numbers) can magnify it.",
+      "Mark-scheme evidence: Paper 2 Nov 2020 Q1(b) notes that premature rounding gives an answer that is wrong at 3 s.f.; the Nov 2020 Paper 2 examiners' report says 2 s.f. answers lost accuracy marks."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "An intermediate result is 2.346 (to 4 s.f.). The next step is 100(x − 2.3). Compare the answer using 2.346 with the answer after rounding x to 3 s.f. first.",
+      "answer": "With 2.346: 100 × 0.046 = 4.6. With 2.35: 100 × 0.05 = 5.0. Rounding early changed the answer by about 9%, because subtracting nearly equal numbers magnifies the rounding error."
+     }
     },
     {
      "id": "dr",
@@ -12884,7 +15120,17 @@
        "slug": "jun2026",
        "q": "8"
       }
-     ]
+     ],
+     "why": [
+      "Convention: 'detailed reasoning' (DR) means the mark is for the method, not just the answer.",
+      "Reason: a calculator can solve many equations directly, so a bare answer shows nothing about the candidate's mathematics.",
+      "Mark-scheme evidence: Paper 1 June 2018 Q1(i) says 'if no intermediate step is seen, M0 A0'; Paper 1 June 2019 Q3(a)(ii) gives calculator roots without factorisation only a special-case B1."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Under 'detailed reasoning', which would score full marks for solving 2x² − 3x − 5 = 0: (a) 'x = 2.5 or x = −1', or (b) '(2x − 5)(x + 1) = 0, so x = 2.5 or x = −1'? Check the factorisation.",
+      "answer": "(b): it shows the method. (a) is exactly what a calculator gives, so it shows no reasoning. Check: (2x − 5)(x + 1) = 2x² + 2x − 5x − 5 = 2x² − 3x − 5 ✓."
+     }
     },
     {
      "id": "show-that",
@@ -13118,7 +15364,18 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: in 'show that' the answer is printed, so the marks are for a complete, correct argument that reaches it.",
+      "Reason: an argument that skips steps could hide an error, and working backwards from the answer proves nothing.",
+      "So every step must be visible and the result reached exactly, often with a closing statement.",
+      "Mark-scheme evidence: Paper 1 June 2023 Q1(a) gives A0 if the line before the given answer is not shown; the June 2024 Paper 2 examiners' report says working that reached the given answer with sign errors did not earn full marks."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Show that the roots of x² − 6x + 7 = 0 are 3 ± √2. Which line must appear between the formula and the answer?",
+      "answer": "x = (6 ± √(36 − 28))/2 = (6 ± √8)/2. The needed line is √8 = 2√2, giving (6 ± 2√2)/2 = 3 ± √2."
+     }
     },
     {
      "id": "hence",
@@ -13277,7 +15534,17 @@
        "slug": "jun2026",
        "q": "5(b)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: 'Hence' means the method must use the result just found; 'hence or otherwise' allows any valid method.",
+      "Reason: the question is testing a particular chain of reasoning, and the earlier part is the intended first link.",
+      "Mark-scheme evidence: the June 2022 Paper 1 examiners' report says candidates who ignored 'Hence' and solved from the raw table values scored nothing; the June 2025 Paper 2 report notes the 'Hence' link to (2x + 1) was often missing."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "(a) Show that (x − 1) is a factor of f(x) = x³ − 7x + 6. (b) Hence solve f(x) = 0.",
+      "answer": "(a) f(1) = 1 − 7 + 6 = 0. (b) Using the factor: f(x) = (x − 1)(x² + x − 6) = (x − 1)(x − 2)(x + 3), so x = 1, 2, −3."
+     }
     },
     {
      "id": "command-words",
@@ -13591,7 +15858,17 @@
        "slug": "jun2026",
        "q": "10(a)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: OCR's command words tell you how much working is expected.",
+      "'Find' or 'Calculate': working may be needed. 'Determine': the answer must be justified, so method must be shown. 'State' or 'Write down': the answer can be given without working.",
+      "Mark-scheme evidence: Paper 1 Nov 2020 Q2(b) says 'Determine: answer must follow from correct working seen'; Paper 1 June 2019 Q7(c) was changed from 'Find' to 'Determine' by erratum, so working had to be shown."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "'Determine whether the line y = 2x + 1 meets the curve y = x² + 4.' What must the answer contain?",
+      "answer": "A justified method: x² + 4 = 2x + 1 gives x² − 2x + 3 = 0, discriminant 4 − 12 = −8 < 0, so no real roots and the line does not meet the curve. A bare 'no' would not be enough."
+     }
     },
     {
      "id": "sketch-plot",
@@ -13706,7 +15983,17 @@
        "slug": "jun2026",
        "q": "3(b)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: a sketch shows the correct shape and labels the key features (intercepts, turning points, asymptotes); a plot marks calculated points accurately; a drawing is accurate, using a ruler.",
+      "Reason: a sketch is for showing understanding of the shape and where it meets the axes, not for reading off values.",
+      "Examiners' evidence: the June 2018 Paper 1 report criticises sketches with tails veering away from the axes or branches in the wrong quadrants."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "What key features must a sketch of y = (x − 2)(x + 1)(x − 3) show? Find them.",
+      "answer": "Positive cubic shape (bottom-left to top-right), x-intercepts at −1, 2 and 3, and the y-intercept (0 − 2)(0 + 1)(0 − 3) = 6."
+     }
     },
     {
      "id": "in-context",
@@ -14140,7 +16427,17 @@
        "slug": "jun2026",
        "q": "12(d)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: 'in context' means using the situation's words: say what the variable measures and give units.",
+      "Reason: a statement such as 'the gradient is 45' could describe anything; the mark is for showing what it means here.",
+      "Mark-scheme evidence: Paper 1 June 2018 Q11(i) requires the binomial condition 'in context' and lists a condition stated without context as the error; Paper 1 June 2022 Q8(a) says 'first mark must be in context'."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "For C = 45d + 30 (C in £, d in days), a student writes 'the gradient is 45 and the intercept is 30'. Rewrite this in context.",
+      "answer": "'Each extra day of hire costs £45, and there is a fixed charge of £30.'"
+     }
     },
     {
      "id": "notation",
@@ -14255,7 +16552,17 @@
        "slug": "jun2026",
        "q": "11(b)(i)"
       }
-     ]
+     ],
+     "why": [
+      "Convention: write results in mathematical notation, for example P(X ≤ 4) = 0.630 where X ~ B(10, 0.4), and 2.1 × 10⁻³.",
+      "Reason: calculator syntax (binomcdf(…), 2.1E−3) is not mathematics and does not say which probability was found; the notation shows the examiner the correct tail.",
+      "Mark-scheme evidence: in hypothesis tests using P(X = 36) instead of P(X ≤ 36) loses marks (Paper 1 June 2018 Q12), so the probability must be identified; Paper 1 June 2026 Q5(b) requires 'lim h → 0' to be written."
+     ],
+     "beyond_as": null,
+     "reasoning_check": {
+      "question": "Rewrite 'binomcdf(20, 0.3, 7) = 0.772' and '3.2E−4' in proper notation, and check the probability.",
+      "answer": "P(X ≤ 7) = 0.772, where X ~ B(20, 0.3). 3.2 × 10⁻⁴."
+     }
     }
    ]
   }
@@ -14705,6 +17012,22 @@
     "N1: no resultant force ⇔ constant velocity; N2: F = ma; N3: equal and opposite; W = mg",
     "light: same tension; inextensible: same acceleration; smooth: no friction; particle: no size/rotation"
    ]
+  }
+ ],
+ "fixes": [
+  {
+   "card": "trig-period-k",
+   "field": "back",
+   "before": "Period 360°/k (tan kx: 180°/k). a sin x has amplitude |a|, range −a to a.",
+   "after": "Period 360°/k (tan kx: 180°/k). a sin x has amplitude |a|, range −|a| to |a|.",
+   "reason": "For negative a, '−a to a' runs from a positive number down to a negative one; the range is −|a| to |a| (e.g. −3 sin x ranges from −3 to 3)."
+  },
+  {
+   "card": "log-def",
+   "field": "back",
+   "before": "y = aˣ ⇔ x = logₐ y  (a > 0, y > 0)",
+   "after": "y = aˣ ⇔ x = logₐ y  (a > 0, a ≠ 1, y > 0)",
+   "reason": "Base 1 must be excluded: 1ˣ = 1 for every x, so log₁ y is not defined."
   }
  ]
 }

@@ -1,3 +1,5 @@
+# WARNING: rebuilding data/memorise.json from scratch wipes the why/beyond_as/reasoning_check enrichment and two fixes.
+# After any rebuild, re-run tools/builds/memorise-enrich/apply.py.
 import json, glob, re, os, sys, collections
 sys.path.insert(0, os.path.dirname(__file__))
 from cards import SECTIONS
