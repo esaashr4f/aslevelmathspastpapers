@@ -172,6 +172,8 @@ main{min-width:0;padding-block:30px 90px;padding-left:max(64px,env(safe-area-ins
 section.sheet{background:transparent;border:0;border-top:1.5px solid var(--ink);border-radius:0;box-shadow:none;padding:14px 0 4px}
 section.sheet>h2:first-child,section.sheet>h3:first-child,section.sheet>.stack>h3:first-child{font:650 1.18rem/1.25 var(--f-display);font-stretch:108%}
 section.sheet.tight{padding:12px 0 4px}
+main:not([data-g="prac"]) article.sheet{background:transparent;border:0;border-top:1.5px solid var(--ink);border-radius:0;box-shadow:none;padding:16px 0 8px}
+.rail .li .r{align-self:center}
 /* collapsible records: a ruled row until opened, then a sheet */
 details.sheet{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 4px}
 details.sheet:first-of-type{border-top:1px solid var(--line)}
@@ -1330,7 +1332,7 @@ function mapSvg(model, W) {
   let y = 22; const pos = {}; let out = '';
   const jit = (i, s = 1) => (((i * 9301 + 49297) % 233280) / 233280 - 0.5) * s;
   model.bands.forEach((b, bi) => {
-    out += `<text class="maplayer-n" x="${PADX}" y="${y + 15}">${String(bi + (model.bands[0].id === 'found' ? 0 : 1)).padStart(2, '0')}</text><text class="maplayer" x="${PADX + 26}" y="${y + 16}">${esc(b.title)}</text><text class="maplayer-s" x="${PADX + 26}" y="${y + 33}">${esc(b.sub)}</text>`;
+    out += `<text class="maplayer-n" x="${PADX}" y="${y + 15}">${String(bi + (model.bands[0].id === 'found' ? 0 : 1)).padStart(2, '0')}</text><text class="maplayer" x="${PADX + 26}" y="${y + 16}">${esc(b.title)}</text><text class="maplayer-s" x="${PADX + 26}" y="${y + 33}">${esc(W < 560 ? b.sub.split(':')[0] : b.sub)}</text>`;
     out += `<path class="maprule" d="M${PADX} ${y + 42} Q ${W / 2} ${y + 42 + jit(bi, 2)} ${W - PADX} ${y + 41.5}" fill="none"/>`;
     const top = y; y += 56;
     b.nodes.forEach((n, i) => {
@@ -2329,7 +2331,7 @@ function lessonListPage(key, pid, label, emptyWhat, file) {
     const d = await opt(key); const P0 = PG[pid];
     if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState(P0.title, emptyWhat, file)}${P0.preview ? P0.preview() : ''}</div>`; return; }
     const list = findList(d); const idOf = (o, i) => String(o && o.id != null ? o.id : i);
-    const intro = Array.isArray(d) ? {} : Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== list && !['schema', 'verification', 'meta', 'sources'].includes(k)));
+    const intro = Array.isArray(d) ? {} : Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== list && !['schema', 'verification', 'meta', 'sources', 'title', 'qualification', 'written_for', 'generated_from', 'spec', 'version', 'built', 'generated', 'files', 'checks'].includes(k)));
     const sel = item != null ? list.findIndex((o, i) => idOf(o, i) === item) : -1;
     if (list.some(o => o.practice && o.practice.some && o.practice.some(isRef))) await need('parts');
     const rail = `<nav class="rail sheet tight" aria-label="${esc(P0.title)}"><a class="li" href="#${pid}" style="--c:var(--learn)"${sel < 0 ? ' aria-current="true"' : ''}><span class="m">Overview</span></a>${list.map((o, i) => `<a class="li" href="#${pid}-${esc(idOf(o, i))}" style="--c:${GROUPS[P0.grp].c}"${i === sel ? ' aria-current="true"' : ''}><span class="r" style="min-width:1.4em">${i + 1}</span><span class="m">${fmt(titleOf(o) || label + ' ' + (i + 1))}</span></a>`).join('')}</nav>`;

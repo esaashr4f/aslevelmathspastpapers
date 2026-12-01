@@ -1,6 +1,9 @@
 # AS Maths app (OCR H230)
 
-A single page (`index.html`) plus data files (`data/*.json`) and the exam PDFs (`pdf/`), published as a private claude.ai artifact. Vanilla JS; pdf.js 3.11.174 from cdnjs renders the question and mark-scheme cut-outs.
+A single page (`index.html`) plus data files (`data/*.json`), the simulations (`sims/sims.js`, loaded on demand) and the exam PDFs (`pdf/`), published as a private claude.ai artifact. Vanilla JS; pdf.js 3.11.174 from cdnjs renders the question and mark-scheme cut-outs.
+
+## Design
+A maths exam desk, materials by role: squared 5 mm paper with a red margin rule; white exam sheets for questions; the examiner's red pen for mark schemes; exercise-book pages (STIX Two Text, mark column) for working; index cards for drills; plain hairline tables for numbers; ⚠ margin notes; the Map as a pencil drawing. Fonts: Archivo (display), IBM Plex Sans (body), JetBrains Mono, STIX Two Text. Dark theme = warm graphite with paper grain and lamp light. Section colours: Learn blue, Exam technique red, Practise amber, Reference teal. Tokens and material classes are at the top of `index.html`; screenshots in `docs/screens/`.
 
 ## Rebuild
 
@@ -25,7 +28,7 @@ The test visits every page at 1440 px and iPhone size in light and dark (horizon
 
 ## Publish
 
-Publish `index.html` with `data/*.json` (not `_report.json`) as files, and the PDFs under `pdf/` (several publishes if over 64 MB in one go). Old-spec PDFs are not published; old-spec items link to their source URLs.
+Publish `index.html` with `data/*.json` (not `_report.json`) and `sims/sims.js` as files, and the PDFs under `pdf/` (several publishes if over 64 MB in one go). Old-spec PDFs are not published; old-spec items link to their source URLs.
 
 ## Storage
 

@@ -1,44 +1,34 @@
-# Resume note: AS Maths app (paused for Esa's break, until 07:30)
+# Resume note: AS Maths app
 
-## Done (all saved on disk)
-- `tools/merge.py` builds `app/data/*.json` from the source data. Run: `python3 tools/merge.py`.
-  - Reports live/WAITING per source.
-  - Joins references to parts (0 unresolved, 0 region fallbacks).
-  - Old spec: only `on_spec = true` parts go into `oldspec.json` (1,378, from pure, applied and S2).
-- `tools/check_app.py` validates the data and the page contract. Last run: 0 errors, 0 warnings.
-- `tools/test_app.js` runs Playwright on every page at 1440 px and iPhone size, light and dark, plus the flows. Last run: 584 passed, 0 failed.
-  - Serve with `cd app && python3 -m http.server 8765`.
-  - Run with `NODE_PATH=$(npm root -g) node tools/test_app.js [--quick] [--shots DIR]`.
-- `app/index.html` (~212 KB, vanilla JS + pdf.js 3.11.174) is the single source for the page.
-  - The scratchpad pieces it was assembled from are stale; edit `index.html` directly.
-  - It holds every page in docs/app-spec.md, plus the cut-out viewer (bottom/footer trim, tap to zoom), search palette, phone shell, mocks, diagnostic and progress.
-- `app/README.md` covers rebuild, check, test and publish.
-- `app/pdf/`: local copies of 50 PDFs, git-ignored.
+## State (all on disk, all checks green)
+- `python3 tools/merge.py` → `app/data/*.json`; `python3 tools/check_app.py`: 0 errors, 0 warnings.
+- `NODE_PATH=$(npm root -g) node tools/test_app.js` (serve `app/` on :8765): **596 passed, 0 failed** (desktop + phone, light + dark, all flows). `tools/builds/sims/test.js`: no errors with the app's tokens.
+- Final screenshots (deviceScaleFactor 1): `docs/screens/` (plan, Map, Map node, question + red-pen mark scheme, question guide book page, strategy, a simulation; phone plan/question/Map/Learn; light and dark).
 
-## Live vs waiting data
-- Live: guide, statements, memorise, calculator, gaps, lds, nearmiss, diagnostic, templates, knowledge-working (113/113), marks-method, extra-lessons, techniques, practice, oldspec (pure, applied, S2).
-- Waiting: `data/map.json`, `data/skills.json`, `data/question-walkthroughs.json`. Re-run merge.py when they appear.
+## Design pass (done; Esa: "make the design much better")
+Identity: a maths exam desk, materials by role. CSS tokens + material classes are at the top of `app/index.html`.
+- Ground: 5 mm squared exercise paper; red margin rule just left of the content (`.page::before`). Dark = warm graphite `#211E1A` with paper grain and a lamp-light gradient, cream text; materials keep their identity (cut-outs stay white paper, index cards become warm card stock).
+- Type: Archivo expanded (display), IBM Plex Sans (body), JetBrains Mono (marks/data), STIX Two Text (written maths, working, mark-scheme pen). Tabular numbers throughout.
+- Page header = top of an exam paper (`pageStrip()` in the router injects `.pstrip`: H230 block, section colour, page code "L03 of 10", total box).
+- Materials: `.sheet` exam paper (with a second sheet under it) only for documents; `section.sheet` and non-practice `article.sheet` render loose-leaf (ruled top, no box); lists become ledgers; `.book` exercise-book page (double red margin, 8 mm rules, STIX, examiner's mark column with ticks on the right); `.redpen` mark-scheme panel; `.pen` red cross / `.tick` green tick; `.icard` index cards (try-it-first, flashcards ruled); `.stats` hairline figures; `.warnbox` = ⚠ margin note; `stmt()` centres short results as a textbook display.
+- Section colours: Learn blue ink, Exam red pen, Practise amber highlighter, Reference teal: nav, strip, tab bar, rails, pressed controls (`--gc`).
+- Study plan = planner: Up next (highlighter), stage list with only the current stage raised, numbers + marks share in a sticky aside.
+- Hand-drawn SVG icons (`IC`), no emoji icons. Focus rings, 44 px phone targets, reduced motion kept.
 
-## Half-done / provisional (exact places in app/index.html)
-- **Map without `map.json`:** `mapModel()` falls back to plan-stage bands. The `map.json` adapter (field names `deps`, `requires`, `prerequisites` and similar, or an `edges` list) is untested against the real file. `knowNode()` renders knowledge-working items, not map nodes.
-- **Skills and walkthroughs:** these use `genericListPage()` / `auto()`. Each needs a dedicated renderer once its shape is known.
-  - Walkthroughs: merge.py links each part to its walkthrough by `pid` or `id` (`walk_by_part`). Check this against the real file.
-- **Study plan order:** `build_plan()` in merge.py uses topic layers. Switch it to the Map's topological order when `map.json` lands.
+## Weak spots fixed
+- Phone cut-outs: rendered oversampled, blank side margins cropped, one scale for all segments; on phones never below 0.95 px/pt (the sheet scrolls sideways; swipe ignores it). `drawCut()`/`trimCanvas()`.
+- LDS Structure and Facts: dedicated plain tables (`ldsStructure()`, `ldsFacts()`).
+- `md()` renders Markdown tables.
 
-## Known bugs / weak spots
-- Cut-outs are small on phones (tap to zoom exists).
-- The footer trim heuristic in `trimCanvas()` only drops small blocks within 80 pt of the page bottom.
-- The `lds` structure and facts sections use the generic `auto()` tables: correct but plain.
+## Data-driven renderers (robust to partial files)
+- **Map** (`mapParts()`, `mapModel()`, `mapSvg()`, `mapEntryPage()`): reads foundations / nodes / ideas / why_like_that / order (objects or ids). With nodes: area bands in Map order, pencil edges between neighbouring bands; without: foundations row + knowledge-item layers. Node page: try-it-first card, derivation with "why?" links per step (why-tree), truth.beyond_as, exam (what_to_write, mark_lines, accepted/refused, DR, templates, techniques), evidence, builds on / used by. Foundation, idea and why pages share it. Live now: 20 foundations + 130 nodes (pure), `partial: true`.
+- **Plan order**: merge.py now orders knowledge tasks within each stage by the Map's `order` (via node `knowledge`), `sources.map.plan_order = true`. `sources.<key>.partial` is passed through.
+- **Skills** (`skillList()`, `skillPage()`): areas, numbering (`n` or list order), completeness badge (`coverage`/`completeness` {marks_total, marks_covered, uncovered}; "draft" while `partial`), prerequisites/leads to, knowledge, working, example, parts, templates, combines_with. Live now as the 326-statement outline.
+- **Walkthroughs** (`walkPid()`, `PG['exam-walk'].render`): accepts pid / part / part_id / id / (paper, slug|session, q); skills in order (linked to skills.json), recognise, mark-by-mark book, traps. merge.py links parts by the record `id` (or index) → "Walkthrough for this part" button. Still WAITING (`data/question-walkthroughs.json` absent).
+- **Simulations**: `sims/sims.js` is lazy-loaded (`loadSims()`); new page Learn › Simulations (list + guide + mount); a sim is mounted inside Map nodes/knowledge items (`SIM_GUIDES.knowledge`), template pages (`.templates`) and technique/extra lessons (templates of their practice parts). Sims read the app tokens (aliases `--paper/--surface/--rule/--accent/--amber/--teal/--font-*` are also defined).
+- **Exam strategy**: Paper 1 vs Paper 2 comparison (`paperCompare()`, parsed from docs/findings.md) at the top; that section is not repeated below.
 
-## Next 5 steps
-1. **TOP PRIORITY (Esa): make the design MUCH better.** It is currently too plain, with too many white boxes. Follow the Design section of docs/app-spec.md:
-   - stronger squared-paper ground with a margin rule;
-   - more distinct materials by role: question sheets, red-pen mark schemes, exercise-book working, index cards, red-cross and green-tick boxes, plain stats;
-   - section colours used more boldly;
-   - the Map drawn as a hand-drawn diagram (pencil edges, card nodes);
-   - fewer identical `.sheet` boxes, and a richer warm-graphite dark theme.
-   CSS tokens and material classes are at the top of `app/index.html`.
-2. When `data/map.json` exists: re-run merge.py, write a dedicated Map node renderer and the why-tree links, and switch the plan order to the Map's order.
-3. When `data/skills.json` exists: write a dedicated Skills page (prerequisites, completeness badge) and link skills from past-question notes.
-4. When `data/question-walkthroughs.json` exists: write a dedicated walkthrough renderer, verify the `walk_by_part` linking in merge.py, and test the "Walkthrough for this part" button.
-5. Re-run `check_app.py` and the full `test_app.js`, look at screenshots in both themes and both widths, then hand to the lead for publishing. Publishing means `index.html` plus `data/*.json` except `_report.json`, plus PDFs under `pdf/` in several publishes. Ask the lead about the `app/sims/` folder, which this work did not create.
+## Next
+1. When `data/question-walkthroughs.json` lands: `python3 tools/merge.py`, check `sources.walk.linked` = 531, open `#exam-walk` and a part's "Walkthrough for this part".
+2. When map.json is complete (ideas, why_like_that, stats/mechanics nodes) and skills.json final: re-run merge.py; the pages pick them up with no code change. Check the Map density on phone once ~230 nodes exist.
+3. Publish: `index.html` + `data/*.json` (not `_report.json`) + `sims/sims.js` + PDFs under `pdf/` (several publishes).
