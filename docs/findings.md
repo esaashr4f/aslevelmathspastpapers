@@ -66,3 +66,10 @@
 - Marks vs spec share: kinematics 2.0×, integration 1.9×, hypothesis testing 1.7×, trig 1.6×; forces 0.54×, sampling 0.27×, units 0.
 - Trends (2018–21 → 2022–25): exponentials/logs 5.3% → 8.0%, proof 3.0% → 0.8%, algebra 19.7% → 16.5%, forces 5.8% → 7.3%.
 - Overdue outcomes (examined ≥30% of sessions, not for ≥3): 1.01c counter-example (last jun2022), 1.02o y=k/x and k/x² (nov2020), 1.07c tangents/normals (jun2023), 2.02d (jun2023). Never examined: 3.01b, 3.03g.
+
+## Textbook (Student Book 1) vs the exams
+- Knowledge: 98 full / 14 partial / 1 absent (command words never explained). Statements: 55 safe / 18 risky / 2 absent.
+- Missing from the book but examined: Venn diagrams and "given that" conditional probability (deferred to Book 2), tree diagrams without replacement (GCSE pages only), categorical data/why no histogram, sector area in degrees, trig inequalities from a graph, radar diagrams, discrete uniform distribution, LDS cohort reasoning.
+- Risky book wording: hypothesis conclusion that doesn't name the proportion; "assumed data at the centre of each class"; "histograms are for continuous data"; proof WE 1.10 doesn't say the bracket is an integer; WE 1.6 never says "so the statement is false"; "units to the left" for a translation; no "point mass" for a particle.
+- No mathematical errors found; 5 misleading items (α used for the H0 proportion; inconsistent cluster-sampling definition; "has changed" conclusion after a one-tailed test; p565 advice not to name the proportion; LDS guide says England only).
+- Practice: book is easier (exams put 24% of marks on long difficulty-3 parts); word-answer questions 9% of book items vs 24% of exam parts; statistics 15% vs 24.5%; hypothesis tests 1.5% vs 4.6% of marks; no LDS practice in chapters (46 exam parts); DR 5.6% vs 11.3%; mechanics over-practised; proof over-supplied. All cited real exam questions are old-spec (2007–2013).
