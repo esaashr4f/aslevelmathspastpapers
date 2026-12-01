@@ -142,7 +142,7 @@ P.append(dict(q='7(b)',
   ('x = (408.189… − 60)/30 = 11.6', 'A1', 'S-TRIG-014', 'awrt 11.6.')],
  ans='x = 8.39 and x = 11.6',
  dl=['x = −0.394 from the principal value (outside 0 ≤ x ≤ 12).', 'x = 8.4: give 3 s.f.', 'Exact-looking 42/5 and 58/5 are wrong.', 'Expanding cos(30x + 60) as cos 30x + cos 60.'],
- chk='y(8.39) = 5 + 3cos(311.8°) = 5 + 3(0.667) = 7 ✓; both x are within 0 to 12 and on the rising part beyond the minimum, matching the graph ✓.'))
+ chk='y(8.39) = 5 + 3cos(311.8°) = 5 + 3(0.667) = 7 ✓; the two x-values sit either side of the maximum at x = 10, matching the graph ✓.'))
 P.append(dict(q='8(a)',
  rec='"Find, in terms of p, the coordinates of the midpoint of AB": average the coordinates.',
  plan=['((4 + 6)/2, (8 + p)/2).'],
