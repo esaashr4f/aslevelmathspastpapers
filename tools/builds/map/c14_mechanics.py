@@ -50,13 +50,13 @@ N("N-KIN-max-speed", "Maximum velocity where a = 0; total distance by splitting"
   ("v = 6t − t² for 0 ≤ t ≤ 8. Find the maximum velocity and the total distance travelled.",
    "a = 6 − 2t = 0 at t = 3; v(3) = 9.",
    "v = 0 at t = 6: the particle turns round.",
-   "∫₀⁶ v dt = 36; ∫₆⁸ v dt = −32/3.",
-   "Maximum velocity 9 m s⁻¹; distance 36 + 32/3 = 140/3 ≈ 46.7 m."),
+   "∫₀⁶ v dt = 36; ∫₆⁸ v dt = −44/3.",
+   "Maximum velocity 9 m s⁻¹; distance 36 + 44/3 = 152/3 ≈ 50.7 m."),
   [("Maximum of v where its derivative a is 0.", "N-DIFF-stationary"),
    ("a = dv/dt.", "N-KIN-calculus"),
    ("Negative velocity gives a negative integral; split at the root.", "N-INT-below-axis")],
   tpl=["kinematics-total-distance", "kinematics-calculus"], kw=r"maximum|greatest|distance|total|a\s*=\s*0",
-  chk="t=sp.symbols('t'); v=6*t-t**2; assert v.subs(t,3)==9 and sp.integrate(v,(t,0,6))==36 and sp.integrate(v,(t,6,8))==-sp.Rational(32,3)")
+  chk="t=sp.symbols('t'); v=6*t-t**2; assert v.subs(t,3)==9 and sp.integrate(v,(t,0,6))==36 and sp.integrate(v,(t,6,8))==-sp.Rational(44,3)")
 
 N("N-KIN-graphs", "Gradients and areas of motion graphs", K, ["R-kin-graphs", "T-kin-graph"], ["3.02b", "3.02c"],
   "On a displacement–time graph, gradient = velocity. On a velocity–time graph, gradient = acceleration and the (signed) area between the graph and the t-axis = displacement.",
@@ -117,12 +117,12 @@ N("N-KIN-vertical", "Vertical motion under gravity", K, ["F-suvat", "T-suvat-pro
    "Up positive: u = 9.8, a = −9.8, s = −2.",
    "−2 = 9.8t − 4.9t².",
    "4.9t² − 9.8t − 2 = 0: use the formula.",
-   "t ≈ 2.18 s (the negative root is rejected)."),
+   "t ≈ 2.19 s (the negative root, about −0.19, is rejected)."),
   [("Constant g, no air resistance: a modelling assumption.", "F-MODEL"),
    ("s = ut + ½at² with signed values.", "N-KIN-suvat-s"),
    ("Solve the quadratic and reject negative time.", "N-QUAD-formula")],
   tpl=["suvat-constant-acceleration", "string-breaks-then-suvat"], kw=r"vertical|projected|dropped|ground|upward|height|gravity",
-  chk="t=sp.symbols('t'); r=[x for x in sp.solve(4.9*t**2-9.8*t-2,t) if x>0]; assert abs(r[0]-2.183)<0.001")
+  chk="t=sp.symbols('t'); r=[x for x in sp.solve(4.9*t**2-9.8*t-2,t) if x>0]; assert abs(r[0]-2.187)<0.001")
 
 N("N-KIN-two-bodies", "Two moving bodies: meeting and overtaking", K, ["T-suvat-problems", "T-simultaneous"], ["3.02d", "3.02f"],
   "Write each body's displacement from a common origin as a function of the same time variable (allowing for different start times). They meet when the displacements are equal; solve that equation.",
@@ -276,9 +276,10 @@ N("N-MOD-particle", "The particle model", M, ["M-particle", "M-model-critique"],
    "It spins; it has size, so air resistance depends on its shape.",
    "Also its size matters when it hits something.",
    "Spin (and the forces it causes) and air resistance due to its size; also its dimensions when it collides or rolls."),
-  [("This is a stated modelling convention.", "F-MODEL")],
+  [("This is a stated modelling convention.", "F-MODEL"),
+   ("With all mass at one point, every force acts through that point, so N2 applies to the whole body as one equation: no turning effects.", "F-NEWTON")],
   tpl=["mechanics-model-assumptions"], kw=r"particle",
-  chk="assert True")
+  chk="pass  # no numbers in this node")
 
 N("N-MOD-strings-surfaces", "Light, inextensible, smooth: what each assumption does", M, ["M-string-pulley", "M-smooth-rough", "M-air-resistance"], ["3.03j", "3.03k"],
   "Light string: its mass is ignored, so the tension is the same along it. Inextensible: it does not stretch, so connected particles share acceleration. Smooth pulley/surface: no friction. No air resistance, constant g: only weight acts in free fall.",

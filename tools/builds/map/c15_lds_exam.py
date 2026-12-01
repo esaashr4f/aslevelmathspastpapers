@@ -1,0 +1,106 @@
+from lib import N
+
+L = "Large Data Set"
+X = "Exam conventions"
+
+N("N-LDS-structure", "What the Large Data Set contains", L, ["L-lds-structure"], ["2.02a", "2.01b"],
+  "OCR's Large Data Set gives census counts for each local authority (LA) in England and Wales, for 2001 and 2011: method of travel to work (people in employment aged 16–74) and age structure. Numbers are counts; to compare LAs of different sizes, use proportions of the correct total.",
+  ("LA A has 12 000 people who cycle to work out of 80 000 in employment; LA B has 9000 out of 45 000. Which has the greater proportion of cyclists?",
+   "Counts are not comparable when totals differ.",
+   "Proportions: 12 000/80 000 and 9000/45 000.",
+   "0.15 and 0.20.",
+   "LA B (20% against 15%), even though A has more cyclists."),
+  [("Counts and proportions are different defined summaries.", "F-DATA"),
+   ("A proportion is a fraction of the relevant total.", "N-NUM-fractions"),
+   ("The LDS is a fixed set of census data: a population-level record for each LA, from which extracts (samples) are selected.", "N-SAMP-terms")],
+  tpl=["lds-table-claims", "lds-age-cohort-projection", "scatter-correlation"],
+  chk="assert sp.Rational(12000,80000)==sp.Rational(3,20) and sp.Rational(9000,45000)==sp.Rational(1,5)")
+
+N("N-LDS-reasoning", "Reasoning with Large Data Set extracts", L, ["L-lds-reasoning", "V-context"], ["2.02a", "2.01b", "2.02j"],
+  "Answer LDS questions by naming the LA or category, quoting at least one figure or comparison, choosing number or proportion to fit the question, and explaining with context (students in university towns, retirees in coastal LAs, metro systems in cities). Age cohorts move exactly 10 years between 2001 and 2011. Conclusions are tentative ('suggests').",
+  ("In 2001 an LA had 5200 people aged 20–29; in 2011 it had 3100 aged 30–39. What might explain the difference?",
+   "The 2011 30–39 group is the same cohort as 2001's 20–29, ten years older.",
+   "The cohort fell by 2100.",
+   "Who leaves an area in their twenties?",
+   "A fall of 2100 in the same cohort suggests net migration out (e.g. students leaving a university town after graduating), plus a few deaths."),
+  [("Know what the data set records.", "N-LDS-structure"),
+   ("Ten years later every person is ten years older, so cohorts shift by exactly one 10-year band.", "F-ARITHMETIC"),
+   ("Data give association, not proven cause: conclusions are tentative.", "N-DATA-causation"),
+   ("Compare like with like in context.", "N-DATA-compare")],
+  tpl=["lds-table-claims", "lds-age-cohort-projection", "scatter-correlation"],
+  chk="assert 5200-3100==2100")
+
+N("N-EXAM-exact-accuracy", "Exact answers and accuracy", X, ["V-exact", "V-accuracy"], ["1.02b"],
+  "'Exact' means keep surds, fractions, π, e and ln (e.g. 3√5, ln 5, 32/3), never a rounded decimal. Otherwise give answers to 3 significant figures (angles to 1 d.p. also accepted), keeping unrounded values in intermediate working. Answers in context get units.",
+  ("Solve x² − 4x − 1 = 0 'giving your answers in exact form', and then to 3 s.f.",
+   "Use the formula or completing the square.",
+   "x = 2 ± √5.",
+   "√5 ≈ 2.2360679…",
+   "Exact: 2 + √5, 2 − √5. To 3 s.f.: 4.24, −0.236."),
+  [("Exact forms are the true values; decimals are approximations.", "F-EXAM"),
+   ("Simplify surds fully.", "N-SURD-simplify"),
+   ("The roots.", "N-QUAD-formula")],
+  tpl=None,
+  chk="assert abs(float(2+sp.sqrt(5))-4.236)<0.001 and abs(float(2-sp.sqrt(5))+0.236)<0.001")
+
+N("N-EXAM-show-that", "'Show that' and given answers", X, ["V-show-that", "V-determine"], ["1.01a"],
+  "When the answer is given, every step leading to it must be written; the marks are for the working. End with the given result exactly as printed (or a clear statement that it has been shown). A later part may use a given answer even if you could not show it.",
+  ("Show that the stationary point of y = x² − 6x + 11 has y-coordinate 2.",
+   "Differentiate and set dy/dx = 0.",
+   "2x − 6 = 0, x = 3.",
+   "Substitute: y = 9 − 18 + 11.",
+   "dy/dx = 2x − 6 = 0 ⇒ x = 3; y = 9 − 18 + 11 = 2, as required."),
+  [("A proof is a complete chain ending in the claim.", "N-PROOF-deduction"),
+   ("Command words fix how much working is needed.", "F-EXAM"),
+   ("Here the method uses stationary points.", "N-DIFF-stationary")],
+  tpl=None,
+  chk="assert 9-18+11==2")
+
+N("N-EXAM-hence", "'Hence' and 'hence or otherwise'", X, ["V-hence"], ["1.01a"],
+  "'Hence' means use the previous part's result, and show the link in the first line; a different method usually scores little. 'Hence or otherwise' allows any valid method, but the previous result is usually the quickest.",
+  ("(a) Show that x³ − 7x + 6 = (x − 1)(x² + x − 6). (b) Hence solve x³ − 7x + 6 = 0.",
+   "Use (a): the cubic is already partly factorised.",
+   "(x − 1)(x − 2)(x + 3) = 0.",
+   "Zero-product rule.",
+   "x = 1, 2, −3, starting from '(x − 1)(x² + x − 6) = 0 by (a)'."),
+  [("The command word dictates the method.", "F-EXAM"),
+   ("Use the factorisation from the division.", "N-POLY-division"),
+   ("Then the zero-product rule.", "N-NUM-zero-product")],
+  tpl=None,
+  chk="x=sp.symbols('x'); assert set(sp.solve(x**3-7*x+6,x))=={1,2,-3}")
+
+N("N-EXAM-detailed-reasoning", "'Show detailed reasoning' (DR)", X, ["V-detailed-reasoning", "C-equation-solver"], ["1.01a", "1.02f"],
+  "Under DR, the full analytical method must be written: factorisation or formula with values, log laws line by line, integrals with limits substituted, impossible roots rejected with a reason. Calculator-only answers (equation solver, numerical integration) get no credit; the calculator may be used only to check.",
+  ("In this question you must show detailed reasoning. Solve 3x² − 5x − 1 = 0.",
+   "Write the formula with the values substituted.",
+   "x = (5 ± √(25 + 12))/6.",
+   "Simplify.",
+   "x = (5 ± √37)/6 (≈ 1.85, −0.180)."),
+  [("DR is an exam convention about what must be shown.", "F-EXAM"),
+   ("The quadratic formula, written out.", "N-QUAD-formula")],
+  tpl=None,
+  chk="x=sp.symbols('x'); assert set(sp.solve(3*x**2-5*x-1,x))=={(5+sp.sqrt(37))/6,(5-sp.sqrt(37))/6}")
+
+N("N-EXAM-command-words", "Command words: state, find, determine, show", X, ["V-determine", "V-logic"], ["1.01a"],
+  "'Write down' / 'state': no working needed. 'Find' / 'calculate': show a method. 'Determine': justify fully (values and reasons). 'Show that' / 'prove': every step. 'Sketch': shape and key features labelled, not to scale.",
+  ("A question says 'Determine the number of real roots of x² + 3x + 5 = 0.' What must be written?",
+   "Answering '0' alone is not enough.",
+   "Compute and show the discriminant.",
+   "Δ = 9 − 20 = −11 < 0.",
+   "Δ = 3² − 4 × 1 × 5 = −11 < 0, so there are no real roots."),
+  [("Command words are conventions for the working required.", "F-EXAM"),
+   ("The justification here is the discriminant.", "N-QUAD-discriminant")],
+  tpl=None,
+  chk="assert 9-20==-11")
+
+N("N-EXAM-context", "Answering in context", X, ["V-context"], ["2.05b", "2.02a"],
+  "When a question has a context, the final answer must refer to it: units, what the number means, and (in statistics) the population and property in tentative language.",
+  ("A model gives t = 4.62 for when a car's value halves. Write the answer in context.",
+   "What is t?",
+   "Years since purchase.",
+   "Say what happens then.",
+   "The car's value is half its original value about 4.62 years after it was bought."),
+  [("Context answers are an exam convention.", "F-EXAM"),
+   ("Statistics conclusions are about the population.", "N-HT-conclusion")],
+  tpl=None,
+  chk="assert abs(float(sp.log(2)/0.15)-4.62)<0.005")

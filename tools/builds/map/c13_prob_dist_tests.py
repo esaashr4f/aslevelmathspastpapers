@@ -80,7 +80,7 @@ N("N-DIST-binomial-conditions", "When is a binomial model appropriate?", D, ["S-
   [("Each binomial probability is computed assuming independence and constant p.", "N-PROB-independence"),
    ("A model's assumptions can be criticised against the situation.", "F-MODEL")],
   tpl=["binomial-model-validity", "binomial-probability"],
-  chk="assert True")
+  chk="pass  # no numbers in this node")
 
 N("N-DIST-binomial-formula", "Binomial probabilities: P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ", D, ["F-binomial-dist", "T-binomial-calc"], ["2.04b", "2.04c"],
   "If X ~ B(n, p) then P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ for r = 0, 1, …, n.",

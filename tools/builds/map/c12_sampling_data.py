@@ -12,7 +12,7 @@ N("N-SAMP-terms", "Population, sample, census, sampling frame", S, ["S-sampling-
    "A census would destroy every bulb, so a sample is used. Population: all the bulbs produced (in the period of interest)."),
   [("The terms are definitions.", "F-DATA"),
    ("Different samples give different statistics because they contain different items.", "F-DATA")],
-  tpl=["sampling-methods"], chk="assert True and 1==1")
+  tpl=["sampling-methods"], chk="pass  # no numbers in this node")
 
 N("N-SAMP-random", "Simple random sampling", S, ["S-sampling-methods", "T-sampling-select"], ["2.01c"],
   "In a simple random sample of size n, every possible group of n members of the population is equally likely to be chosen. Method: number the sampling frame 1 to N and choose n different numbers with a random number generator (ignoring repeats).",
@@ -37,7 +37,7 @@ N("N-SAMP-methods", "Other sampling methods and their critique", S, ["S-sampling
    ("Random methods give every member a known chance, which protects against bias.", "N-SAMP-random"),
    ("Stratified sizes are proportional: n_group = n × (group size)/N.", "F-ARITHMETIC")],
   tpl=["sampling-methods", "binomial-model-validity"],
-  chk="assert 30==30")
+  chk="pass  # no numbers in this node")
 
 N("N-SAMP-inference", "Informal inference: samples vary", S, ["S-sampling-terms", "S-sampling-methods", "L-lds-reasoning"], ["2.01b", "2.01d"],
   "A sample statistic estimates the population value, but different samples give different results. Larger random samples vary less, so conclusions from them are more reliable; conclusions from a biased sample can be wrong however large it is.",
@@ -149,7 +149,7 @@ N("N-DATA-diagrams", "Box plots, cumulative frequency and other diagrams", D, ["
    ("Histograms represent continuous data by area.", "N-DATA-histogram"),
    ("Box plots display quartiles.", "N-DATA-median-quartiles")],
   tpl=["histogram", "lds-table-claims", "summary-statistics"], kw=r"diagram|box|chart|cumulative|plot|suitable|appropriate",
-  chk="assert True")
+  chk="pass  # no numbers in this node")
 
 N("N-DATA-compare", "Comparing distributions in context", D, ["T-data-diagrams", "V-context", "R-stats-measures"], ["2.02a", "2.02f"],
   "A full comparison names one measure of location and one of spread, compares them numerically, and says what each means in the context (e.g. 'on average Group A scored higher; Group B's scores were more consistent').",
@@ -186,4 +186,4 @@ N("N-DATA-causation", "Correlation does not imply causation", D, ["S-correlation
   [("Correlation is a symmetric measure of association between two variables; it contains no information about mechanism.", "N-DATA-correlation"),
    ("'A and B occur together' does not give 'A ⇒ B'.", "F-LOGIC")],
   tpl=["scatter-correlation", "lds-age-cohort-projection"], kw=r"caus|because|reason|explain",
-  chk="assert True")
+  chk="pass  # no numbers in this node")
