@@ -1,0 +1,398 @@
+@fpset CAL
+S Set up differentiation from first principles: write the gradient of the chord (f(x + h) − f(x))/h (or (f(a + h) − f(a))/h at a point) in correct notation.
+K F-first-principles T-first-principles
+P binfull
+C 1.07b 1.07g
+W M1/B1: (f(x + h) − f(x))/h written with f(x + h) substituted
+Q Set up first principles for f(x) = 3x². [1]
+L (3(x + h)² − 3x²)/h || M1 || chord gradient
+A (3(x + h)² − 3x²)/h
+V simplify((3*(x+h)**2-3*x**2)/h - (6*x+3*h))==0
+
+@fpexp CAL
+S Expand f(x + h), cancel the f(x) terms, and divide every remaining term by h.
+K T-first-principles T-expand-factorise
+P fpset binfull
+C 1.07g
+W M1: expand f(x + h)
+W A1: f(x + h) − f(x) correct (every term has a factor h)
+W A1: quotient after dividing by h
+Q Continue for f(x) = 3x². [2]
+L 3x² + 6xh + 3h² − 3x² = 6xh + 3h² || A1 || cancel
+L ÷ h: 6x + 3h || A1 || divide
+A 6x + 3h
+V simplify(expand(3*(x+h)**2-3*x**2)/h-(6*x+3*h))==0
+
+@fplim CAL
+S Take the limit as h → 0 with correct notation (lim_{h→0}, f'(x) =) to get the derivative, saying the terms in h tend to 0.
+K F-first-principles
+P fpexp
+C 1.07b 1.07g
+W M1: lim h → 0 written
+W A1/E1: derivative, with terms in h → 0
+Q Finish for f(x) = 3x². [2]
+L f'(x) = lim_{h→0} (6x + 3h) || M1 || limit notation
+L = 6x || A1 || 3h → 0
+A f'(x) = 6x
+V limit(6*x+3*h,h,0)==6*x
+
+@rew CAL
+S Rewrite k/xⁿ and k√x as powers (kx⁻ⁿ, kx^(1/2)) before differentiating or integrating.
+K R-indices T-simplify-fractions
+P idx
+C 1.02a 1.07i 1.08b
+W B1/M1: each term written as a power of x
+Q Rewrite 4/x² − 6√x. [1]
+L 4x⁻² − 6x^(1/2) || B1 || index form
+A 4x⁻² − 6x^(1/2)
+V simplify(4/X**2-6*sqrt(X)-(4*X**-2-6*X**Rational(1,2)))==0
+
+@dpow CAL
+S Differentiate kxⁿ (positive integer n) and sums: multiply by the power, reduce the power by 1; constants go to 0.
+K R-power-rule-diff T-differentiate
+C 1.07i 1.07a
+W B1/M1: each term nxⁿ⁻¹ with its coefficient
+W A1: fully correct derivative
+Q Differentiate 6x³ − 5x + 2. [2]
+L 18x² || B1 || 3 × 6
+L − 5 (constant 2 gives 0) || B1 || remaining terms
+A 18x² − 5
+V diff(6*x**3-5*x+2,x)==18*x**2-5
+
+@dneg CAL
+S Differentiate negative and fractional powers (5/x³ = 5x⁻³ → −15x⁻⁴; 4√x → 2x^(−1/2)).
+K R-power-rule-diff R-indices T-differentiate
+P rew dpow
+C 1.07i
+W M1: term of the form kx^(n−1) with the power reduced by 1
+W A1: correct coefficient and sign
+Q Differentiate 3x − 5/x³ and 4√x. [3]
+L 3 || B1 || linear term
+L −5x⁻³ → kx⁻⁴ form || M1 || power reduced by 1
+L +15x⁻⁴; and 4x^(1/2) → 2x^(−1/2) || A1 || coefficient × power, sign kept
+A 3 + 15x⁻⁴; 2/√x
+V diff(3*X-5/X**3,X)==3+15/X**4 and simplify(diff(4*sqrt(X),X)-2/sqrt(X))==0
+
+@d2 CAL
+S Find the second derivative by differentiating again, and read it as the rate of change of the gradient.
+K R-power-rule-diff
+P dpow dneg
+C 1.07d 1.07e
+W M1: differentiate f'(x)
+W A1: value at the point if asked
+Q f'(x) = 18x² − 5. Find f''(2). [2]
+L f''(x) = 36x || M1 || differentiate again
+L f''(2) = 72 || A1 || substitute
+A 72
+V diff(18*x**2-5,x).subs(x,2)==72
+
+@grad CAL
+S Find the gradient or rate of change at a point by substituting into the derivative (with units/sign in context), or find x where the gradient takes a value.
+K R-power-rule-diff T-differentiate
+P dpow dneg
+C 1.07a 1.07b 1.07m
+W M1: substitute the x-value into the derivative
+W A1: value (rate in context)
+Q n = 12500 + 5000/t. Rate of change of n at t = 5. [2]
+L dn/dt = −5000t⁻² || M1 || differentiate
+L at t = 5: −200 || A1 || substitute
+A −200 per unit time
+V diff(12500+5000/t,t).subs(t,5)==-200
+
+@gradk CAL
+S Use a given gradient value at a point to form and solve an equation for an unknown coefficient.
+K R-power-rule-diff
+P grad
+C 1.07m
+W M1: f'(a) = given value
+W A1: coefficient
+Q f(x) = 2x³ − kx² + 4x; f'(2) = 16. Find k. [2]
+L 24 − 4k + 4 = 16 || M1 || substitute
+L k = 3 || A1 || solve
+A k = 3
+V solve(diff(2*x**3-k*x**2+4*x,x).subs(x,2)-16,k)==[3]
+
+@tan CAL
+S Find the equation of the tangent at a point: gradient from the derivative, y-coordinate from the curve, then y − y₁ = m(x − x₁).
+K R-tangent-normal R-line-equations
+P grad lineq
+C 1.07m
+W M1: gradient at the point
+W M1: line through the point with that gradient
+W A1: equation in the requested form
+Q Tangent to y = x³ − 2x at x = 1. [3]
+L dy/dx = 3x² − 2 = 1 at x = 1; y = −1 || M1 || gradient and point
+L y + 1 = 1(x − 1) || M1 || line
+L y = x − 2 || A1 || equation
+A y = x − 2
+V diff(x**3-2*x,x).subs(x,1)==1 and (x**3-2*x).subs(x,1)==-1
+
+@norm CAL
+S Find the equation of the normal at a point: gradient −1/f'(a) through the point, often in integer form ax + by + c = 0.
+K R-tangent-normal R-parallel-perp R-line-equations
+P grad perp lineq
+C 1.07m
+W M1: f'(a) and the normal gradient −1/f'(a)
+W M1: line through the point
+W A1: integer form
+Q Normal to y = 4√x − 3x + 1 at x = 4. [3]
+L dy/dx = 2/√x − 3 = −2; normal gradient 1/2; y = −3 || M1 || ingredients
+L y + 3 = ½(x − 4) || M1 || line
+L x − 2y − 10 = 0 || A1 || integer form
+A x − 2y − 10 = 0
+V diff(4*sqrt(X)-3*X+1,X).subs(X,4)==-2 and (4*sqrt(X)-3*X+1).subs(X,4)==-3
+
+@stat CAL
+S Find stationary points: set dy/dx = 0, solve, substitute each x back into y, and give paired coordinates.
+K R-stationary T-stationary-points
+P dpow qfac
+C 1.07n
+W M1: dy/dx = 0
+W A1: x-values
+W A1: paired coordinates
+Q Stationary points of y = x³ − 6x² + 9x. [3]
+L 3x² − 12x + 9 = 0 || M1 || set to 0
+L x = 1, 3 || A1 || solve
+L (1, 4), (3, 0) || A1 || paired
+A (1, 4) and (3, 0)
+V solve(diff(x**3-6*x**2+9*x,x),x)==[1,3] and [(x**3-6*x**2+9*x).subs(x,v) for v in (1,3)]==[4,0]
+
+@statk CAL
+S Use 'stationary at x = a' to form dy/dx = 0 at a and find an unknown, explaining why dy/dx = 0 there.
+K R-stationary
+P dpow
+C 1.07n
+W E1: dy/dx = 0 at x = a because the point is stationary
+W M1: substitute x = a
+W A1: unknown
+Q y = 2x³ + 3x² − kx + 4 is stationary at x = 2. Find k. [3]
+L dy/dx = 6x² + 6x − k = 0 at x = 2 (stationary) || E1 || reason
+L 24 + 12 − k = 0 || M1 || substitute
+L k = 36 || A1 || solve
+A k = 36
+V solve(diff(2*x**3+3*x**2-k*x+4,x).subs(x,2),k)==[36]
+
+@class2 CAL
+S Classify a stationary point with the second derivative: d²y/dx² > 0 minimum, < 0 maximum, stating the sign and conclusion.
+K R-stationary T-stationary-points
+P d2 stat
+C 1.07n 1.07e
+W M1: d²y/dx² found and evaluated at the point
+W A1: sign stated and conclusion
+Q Classify the stationary points of y = x³ − 6x² + 9x. [2]
+L d²y/dx² = 6x − 12: at x = 1, −6 < 0 maximum || M1 || substitute
+L at x = 3, 6 > 0 minimum || A1 || conclusion
+A max (1, 4), min (3, 0)
+V diff(x**3-6*x**2+9*x,x,2).subs(x,1)<0 and diff(x**3-6*x**2+9*x,x,2).subs(x,3)>0
+
+@classo CAL
+S Classify a stationary point without a value: e.g. d²y/dx² = 3x² + 2 > 0 for all x, so it must be a minimum.
+K R-stationary
+P class2
+C 1.07n
+W B1: argument valid for every x, then conclusion
+Q d²y/dx² = 3x² + 2. Nature of the stationary point? [1]
+L 3x² + 2 ≥ 2 > 0 for all x, so a minimum || B1 || always positive
+A minimum
+V minimum(3*x**2+2,x)==2
+
+@incdec CAL
+S Find where a function is increasing (f'(x) > 0, or ≥ 0) or decreasing (f'(x) < 0) by solving the derivative inequality.
+K R-increasing T-solve-inequality
+P dpow linineq
+C 1.07o
+W M1: f'(x) > 0 (or < 0) written with their derivative; with negative powers multiply through by x² (always positive), never by x
+W A1: correct set of x
+Q Where is y = x² + 3x increasing? [2]
+L 2x + 3 > 0 || M1 || f' > 0
+L x > −3/2 || A1 || solve
+A x > −3/2
+V solve_univariate_inequality(2*x+3>0,x,relational=False)==Interval.open(Rational(-3,2),oo)
+
+@gradfn CAL
+S Sketch or interpret the gradient function from a curve: f' = 0 below each turning point, positive where f increases; read features of f' and f''.
+K R-power-rule-diff R-stationary T-sketch-curve
+P dpow stat
+C 1.07c
+W B1: f' crosses the x-axis directly below each stationary point
+W B1: sign of f' matches increasing/decreasing
+W B1: correct type of graph (e.g. straight line for a quadratic f)
+Q f(x) = x² − 4x. Describe y = f'(x). [2]
+L f'(x) = 2x − 4: a straight line of gradient 2 || B1 || type
+L crosses the x-axis at x = 2, below the minimum of f || B1 || zero at turning point
+A line y = 2x − 4
+V diff(x**2-4*x,x)==2*x-4
+
+@optbuild CAL
+S Build an expression for the quantity to optimise from a context: use the constraint (volume, area) to eliminate one variable, showing the given result.
+K T-optimisation V-show-that
+P rew
+C 1.07n
+W M1: constraint rearranged for one variable
+W A1: substituted into the quantity to give the printed expression
+Q Open box, square base x, height h, volume 4. Show A = x² + 16/x. [2]
+L x²h = 4, h = 4/x² || M1 || constraint
+L A = x² + 4xh = x² + 16/x || A1 || substitute (AG)
+A A = x² + 16/x
+V simplify(x**2+4*x*(4/x**2)-(x**2+16/x))==0
+
+@optsolve CAL
+S Optimise: differentiate the model, set the derivative to 0, solve, and give the maximum or minimum value with units.
+K T-optimisation R-stationary
+P stat optbuild
+C 1.07n
+W M1: derivative
+W M1: set to 0 and solve
+W A1: x value
+W A1: optimum value with units
+Q Minimise A = x² + 16/x. [4]
+L dA/dx = 2x − 16/x² || M1 || differentiate
+L 2x − 16/x² = 0 || M1 || set to 0
+L x = 2 || A1 || solve
+L A = 12 || A1 || value
+A minimum A = 12 at x = 2
+V solve(diff(X**2+16/X,X),X)==[2] and (X**2+16/X).subs(X,2)==12
+
+@optdomain CAL
+S State and justify the domain of a model's variable (a length or volume must be positive, so 300 − x² > 0 gives x < √300).
+K M-model-critique V-context
+P optbuild
+C 1.07n
+W M1: reason from the context
+W A1: bound
+Q V = kx(300 − x²). Upper bound for x? [2]
+L V > 0 needs 300 − x² > 0 || M1 || reason
+L x < √300 ≈ 17.3 || A1 || bound
+A x < 17.3
+V abs(sqrt(300)-17.32).evalf()<0.01
+
+@ipow CAL
+S Integrate kxⁿ (n a positive integer) and sums: raise the power by 1 and divide by the new power.
+K R-power-rule-int T-integrate
+C 1.08b
+W M1: at least one power increased by 1
+W A1: all terms correct
+Q Integrate x³ − 6x. [2]
+L x⁴/4 (power raised by 1) || M1 || at least one term
+L x⁴/4 − 3x² + c || A1 || all terms and + c
+A x⁴/4 − 3x² + c
+V integrate(x**3-6*x,x)==x**4/4-3*x**2
+
+@ineg CAL
+S Integrate negative and fractional powers (2x⁻³ → −x⁻², 4x^(−1/2) → 8x^(1/2)), n ≠ −1.
+K R-power-rule-int R-indices T-integrate
+P rew ipow
+C 1.08b
+W M1: power increased by 1 on a non-positive-integer power
+W A1: coefficient divided by the new power
+Q Integrate 4/x² − 3√x. [2]
+L 4x⁻² → −4x⁻¹ || M1 || power −1
+L −3x^(1/2) → −2x^(3/2) || A1 || divide by 3/2
+A −4/x − 2x^(3/2) + c
+V simplify(integrate(4/X**2-3*sqrt(X),X)-(-4/X-2*X**Rational(3,2)))==0
+
+@plusc CAL
+S Include + c in every indefinite integral.
+K T-integrate
+P ipow
+C 1.08b
+W B1: + c in the final answer
+Q ∫ 6x² dx. [1]
+L 2x³ + c || B1 || constant of integration
+A 2x³ + c
+V integrate(6*x**2,x)==2*x**3
+
+@findc CAL
+S Find the curve from its gradient function and a point: integrate, substitute the point to find c, write y = ... .
+K T-integrate R-power-rule-int
+P ipow plusc
+C 1.08b 1.08a
+W M1: substitute the point
+W A1: c and the full equation including 'y ='
+Q dy/dx = x² − 3x through (6, 20). Find y. [2]
+L 20 = 72 − 54 + c || M1 || substitute
+L y = x³/3 − 3x²/2 + 2 || A1 || c = 2
+A y = x³/3 − 3x²/2 + 2
+V (integrate(x**2-3*x,x)+2).subs(x,6)==20
+
+@int2 CAL
+S Integrate twice using two conditions (e.g. dy/dx = 0 at a turning point, then a point on the curve) to find both constants.
+K T-integrate R-stationary
+P findc statk
+C 1.08b
+W M1: first integration and condition for the first constant
+W M1: second integration
+W A1: second constant and the curve
+Q d²y/dx² = 6x, dy/dx = 0 at x = 1, curve through (0, 2). Find y. [3]
+L dy/dx = 3x² + k, k = −3 || M1 || first condition
+L y = x³ − 3x + c || M1 || integrate again
+L c = 2: y = x³ − 3x + 2 || A1 || second condition
+A y = x³ − 3x + 2
+V diff(x**3-3*x+2,x,2)==6*x and diff(x**3-3*x+2,x).subs(x,1)==0
+
+@defint CAL
+S Evaluate a definite integral [F(x)] from a to b = F(b) − F(a) (the fundamental theorem of calculus), with exact values.
+K R-definite-area R-power-rule-int
+P ipow ineg
+C 1.08a 1.08d
+W M1: substitute both limits into the integral, upper minus lower
+W A1: value
+Q ∫₁⁴ 3√x dx. [2]
+L [2x^(3/2)] from 1 to 4 = 16 − 2 || M1 || limits
+L = 14 || A1 || value
+A 14
+V integrate(3*sqrt(x),(x,1,4))==14
+
+@defk CAL
+S Solve for an unknown limit or coefficient given the value of a definite integral (equate and solve).
+K R-definite-area
+P defint
+C 1.08d
+W M1: integral in terms of the unknown
+W M1: equate to the given value
+W A1: unknown (reject invalid roots)
+Q ∫₀⁵ (ax² − 2x + 4) dx = 45. Find a. [3]
+L [ax³/3 − x² + 4x]₀⁵ = 125a/3 − 5 || M1 || integrate with limits
+L 125a/3 − 5 = 45 || M1 || equate
+L a = 1.2 || A1 || solve
+A a = 1.2
+V solve(integrate(a*x**2-2*x+4,(x,0,5))-45,a)==[Rational(6,5)]
+
+@limroots CAL
+S Find the limits of an area from the roots of the curve (factorise to find where it crosses the x-axis).
+K T-area T-expand-factorise
+P fcf qfac
+C 1.08e
+W B1: roots used as limits
+Q Limits for the area between y = x² − 4x and the x-axis. [1]
+L x(x − 4) = 0: from 0 to 4 || B1 || roots
+A 0 and 4
+V solve(x**2-4*x,x)==[0,4]
+
+@areasplit CAL
+S Find the total area when the curve goes below the x-axis: integrate each part separately between roots and add the absolute values.
+K T-area R-definite-area
+P defint limroots
+C 1.08e
+W M1: separate integrals between consecutive roots
+W A1: each part
+W A1: sum of absolute values
+Q Total area between y = x³ − 4x and the x-axis. [3]
+L separate ∫₋₂⁰ and ∫₀² || M1 || split at the root 0
+L ∫₋₂⁰ = 4, ∫₀² = −4 || A1 || parts
+L total 4 + 4 = 8 || A1 || absolute values
+A 8
+V integrate(x**3-4*x,(x,-2,0))==4 and integrate(x**3-4*x,(x,0,2))==-4
+
+@areacomb CAL
+S Combine an integral area with triangles or trapezia (e.g. region under a line and a curve) by adding or subtracting areas.
+K T-area R-definite-area
+P defint triarea
+C 1.08e
+W B1: area of the straight-edged part
+W A1: combined total
+Q Region = ∫₁⁴ (1 + x) dx plus a triangle of base 1 and height 2. [2]
+L ∫₁⁴ (1 + x) dx = 10.5 || B1 || integral
+L total 10.5 + 1 = 11.5 || A1 || add triangle
+A 11.5
+V integrate(1+x,(x,1,4))+Rational(1,2)*1*2==Rational(23,2)

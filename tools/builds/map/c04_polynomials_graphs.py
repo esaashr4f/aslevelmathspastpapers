@@ -14,6 +14,7 @@ N("N-POLY-division", "Dividing a polynomial by (x − a)", P, ["T-poly-division"
   [("Each division step removes the highest power: subtract a multiple of (x − a) to cancel the leading term.", "N-ALG-expand"),
    ("The degree drops by one each step, so the process stops with a constant remainder r.", "F-ARITHMETIC"),
    ("Matching coefficients gives the same q: two polynomials equal for all x have equal coefficients.", "F-EQUALITY")],
+  beyond=["⚠ The general fact 'the remainder on dividing by (x − a) is f(a)' (the remainder theorem) is used here only as a step towards the factor theorem; the remainder theorem itself is not in the H230 specification and is not examined as such."],
   tpl=["cubic-factor-theorem", "polynomial-in-disguise", "integral-condition-find-unknown", "two-bodies-meet-overtake"],
   chk="x=sp.symbols('x'); q,r=sp.div(x**3-7*x+6,x-1,x); assert q==x**2+x-6 and r==0")
 

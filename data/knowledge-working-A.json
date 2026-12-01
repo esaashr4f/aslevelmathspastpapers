@@ -304,7 +304,7 @@
     "what_examiners_expect": [
      "An explicit rewrite line before calculus: 4/x² = 4x⁻² earns its own B1 [P1 specimen 5(b)(i)]; √x = x^(1/2) its own M1 [P1 jun2018 4(b)].",
      "Under detailed reasoning, an intermediate index step must be visible, e.g. 3³ × 3^(1/2) or (√3)⁷, before 27√3 — with no intermediate step it is M0 A0 [P1 jun2018 1(i)].",
-     "A fully correct first step when simplifying, e.g. x/x⁴ or x³/x⁶ for (√x/x²)² [P1 jun2026 1(a)].",
+     "A fully correct first step when simplifying, e.g. x²·x/x⁶, (√x/x²)² or x³/x⁶ for (x√x/x³)² [P1 jun2026 1(a)].",
      "In a DR surd/index simplification, factorise numerator and denominator as a visible step; term-by-term division earns nothing [P1 jun2024 9].",
      "In exponential equations, write both sides as powers of the same base and equate the indices: 3z − 10 = 4 [P1 jun2025 1(c)]."
     ],
@@ -370,9 +370,9 @@
       }
      },
      {
-      "line": "(√x/x²)² = x/x⁴",
+      "line": "(x√x/x³)² = x²·x/x⁶ = x³/x⁶",
       "mark": "M1",
-      "why": "fully correct first step",
+      "why": "fully correct first step (square the top and the bottom); (√x/x²)² is also accepted as the first step",
       "evidence": {
        "paper": 1,
        "slug": "jun2026",
@@ -443,13 +443,13 @@
     "accepted_alternatives": [
      "(√3)⁷ or √2187 as the intermediate step instead of 3³ × 3^(1/2) [P1 jun2018 1(i)].",
      "Unsimplified derivatives, e.g. −3 × −5x⁻⁴, and isw of a later wrong simplification [P1 jun2019 1(a)]; −10/x³ in any equivalent form [P1 nov2020 1(a)].",
-     "x³/x⁶ as the first step instead of x/x⁴ [P1 jun2026 1(a)].",
+     "Any one of x²·x/x⁶, (√x/x²)² or x³/x⁶ as the first step; (x^(−3/2))² is also allowed [P1 jun2026 1(a)].",
      "3z − 10 = log₂16 as the M1 step, and 4.67 for 14/3 [P1 jun2025 1(c)].",
      "Rewriting 2^(3x+2) as 4(2^(3x)) earns a special-case B1 if the transformation description fails [P2 jun2023 5(a)]."
     ],
     "refused": [
      "Bare 27√3 (or 46.76…) with no intermediate step under DR scores M0 A0 [P1 jun2018 1(i)].",
-     "Just x^(−3/2) as a first step does not earn the M1 [P1 jun2026 1(a)].",
+     "Only rewriting the root as a power, (x^(3/2)/x³)², or writing just x^(−3/2) (the bracket and its square dropped), does not earn the M1 [P1 jun2026 1(a)].",
      "Term-by-term division of the numerator by the denominator (invalid) gained nothing [P1 jun2024 9] (examiners' report).",
      "In 2018 a final answer still containing ∫ or dx lost the last B1 [P1 jun2018 4(b)]."
     ],
@@ -489,7 +489,7 @@
    "traps": [
     "Integrating 4/x² as 4/(3x³) — raising the power in the denominator instead of first writing 4x⁻² [P1 specimen 5(b)(i)].",
     "Negative-index sign slips: −15x⁻⁴ or 15x⁻² from −5x⁻³ [P1 jun2019 1(a)] (examiners' report).",
-    "Squaring only the top or only the bottom of (√x/x²)² [P1 jun2026 1(a)].",
+    "Squaring only the top or only the bottom of (x√x/x³)² [P1 jun2026 1(a)].",
     "Missing the common factor a^(5/2) and dividing term by term [P1 jun2024 9] — the report says very few scored more than 1–2 marks.",
     "Taking logs too early instead of writing 2^(3x+2) = 4 × 2^(3x) [P2 jun2023 5(b)] (examiners' report: the key step was 'very rare').",
     "Substituting into n instead of dn/dt after differentiating 5000/t = 5000t⁻¹ [P1 nov2021 2].",
@@ -852,9 +852,19 @@
     ],
     "mark_lines": [
      {
-      "line": "80k² − 256k = 64 × … ⇒ 5k² − 16k − 12 = 0",
+      "line": "(3 − 4x)(64 + 64kx + (80/3)k²x² + …): coefficient of x² = 3 × (80/3)k² − 4 × 64k = 80k² − 256k",
       "mark": "M1",
-      "why": "forms the 3-term quadratic from their coefficients and solves (M1dep*)",
+      "why": "uses two terms from the expansion in (a) to find the coefficient of x² (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "80k² − 256k = 192 ⇒ 5k² − 16k − 12 = 0",
+      "mark": "M1",
+      "why": "sets the coefficient of x² equal to the constant term 3 × 64 = 192, forming a 3-term quadratic in k (M1dep*)",
       "evidence": {
        "paper": 2,
        "slug": "jun2023",
@@ -1006,7 +1016,7 @@
    ],
    "working": {
     "what_examiners_expect": [
-     "Write b² − 4ac as a separate expression with the correct a, b, c substituted, then the condition (> 0, = 0, < 0). If b² − 4ac is only seen inside the quadratic formula, the discriminant mark is NOT given [P2 jun2023 1], [P2 jun2024 3(a)].",
+     "Write b² − 4ac as a separate expression with the correct a, b, c substituted, then the condition (> 0, = 0, < 0). Whether b² − 4ac may sit inside the quadratic formula depends on the scheme: it was NOT given there in [P2 jun2023 1] and [P2 jun2024 3(a)], but [P2 jun2025 4(c)] allowed it. The safe habit is to always write the discriminant on its own line.",
      "Rearrange to ax² + bx + c = 0 first, collecting all x terms: kx² + (2k − 3)x + 2k + 1 = 0 is a B1 on its own [P2 jun2024 3(a)].",
      "With a parameter in c, use the whole constant: for 2x² − x − 3 = k, c = −3 − k [P1 specimen 7(c)].",
      "Find both critical values of k and then select the correct region from the sign of the quadratic in k [P2 jun2023 1].",
@@ -1197,7 +1207,7 @@
      "A diagram of the circle with the line touching it, or 'only one intersection point' [P1 jun2022 7(b)]."
     ],
     "refused": [
-     "Discriminant seen only inside the quadratic formula: B1 not given [P2 jun2023 1]; M0 [P2 jun2024 3(a)].",
+     "Discriminant seen only inside the quadratic formula: B1 not given [P2 jun2023 1]; M0 [P2 jun2024 3(a)]. (Not a general rule: [P2 jun2025 4(c)] allowed it.)",
      "Strict inequality −1/2 < m < 2 when 'real solutions' (Δ ≥ 0) is required [P1 jun2022 7(a)].",
      "Saying 'the line meets the circle' without tangency/one point [P1 jun2022 7(b)].",
      "Not rejecting the invalid root: both ±2√2 given, or 'log cannot be negative' as the reason (the reason is x > 0 for log₂x) [P2 jun2019 8(b)].",
@@ -1471,7 +1481,7 @@
    ],
    "reasoning_checks": [
     {
-     "question": "Without expanding, explain why y = 3(x + 1)² + 4 never meets the x-axis, and find the least value of 1/y.",
+     "question": "Without expanding, explain why y = 3(x + 1)² + 4 never meets the x-axis. Then find the greatest value of 1/y, and explain why 1/y has no least value.",
      "answer": "3(x + 1)² ≥ 0 so y ≥ 4 > 0. 1/y is largest when y is smallest; y can be arbitrarily large, so 1/y can be made as close to 0 as you like but has no least value (it is always > 0); its greatest value is 1/4 at x = −1."
     },
     {
@@ -1523,10 +1533,10 @@
    "statement": "For a polynomial f(x) and constants a, b (a ≠ 0 in the second form): (x − a) is a factor of f(x) ⇔ f(a) = 0; (ax − b) is a factor of f(x) ⇔ f(b/a) = 0. More generally (remainder theorem) the remainder when f(x) is divided by (x − a) is f(a).",
    "beyond_as": [
     "⚠ The theorem tells you about linear factors with a real root. A cubic with real coefficients always has at least one real root, but a quartic like x⁴ + 1 has no real linear factors at all yet does factorise into real quadratics: (x² + √2x + 1)(x² − √2x + 1).",
-    "⚠ The remainder theorem is examined in the full A level, not as a separate AS requirement; at AS you use f(a) = 0 ⇔ factor.",
+    "⚠ The remainder theorem (the remainder on dividing f(x) by (x − a) is f(a)) is true and is used in the derivation above, but the OCR AS specification (1.02j) lists only the factor theorem. Exam questions ask you to use f(a) = 0 ⇔ (x − a) is a factor, not to find remainders.",
     "⚠ The rational-root test (try divisors of the constant / divisors of the leading coefficient) finds rational roots only. Irrational roots like (1 ± √5)/2 are never found by testing small numbers."
    ],
-   "history": "The idea that a root a gives a factor (x − a) appears in Descartes' La Géométrie (1637). It underlies the Fundamental Theorem of Algebra (proved convincingly by Gauss, 1799, and later Argand, 1814): every polynomial of degree n has exactly n complex roots counted with multiplicity, so it splits into n linear factors over the complex numbers.",
+   "history": "The idea that a root a gives a factor (x − a) appears in Descartes' La Géométrie (1637). It underlies the Fundamental Theorem of Algebra (Gauss gave a proof in 1799, with a gap that was filled later; Argand, 1806/1814, gave the first essentially complete proof): every polynomial of degree n has exactly n complex roots counted with multiplicity, so it splits into n linear factors over the complex numbers.",
    "uses": [
     "Show a given linear expression is a factor {cubic-factor-theorem}: [P1 specimen 6(a)], [P2 jun2025 4(b)].",
     "Find an unknown coefficient from a known factor {cubic-factor-theorem}: [P2 nov2021 1], [P1 jun2022 2(a)], [P2 nov2020 4(a)].",
@@ -3191,8 +3201,8 @@
      "answer": "Radius gradient = (3 − (−1))/(5 − 2) = 4/3. Tangent ⟂ radius, so gradient −3/4."
     },
     {
-     "question": "Show that the triangle with vertices (0, 0), (4, 2), (1, 4) has a right angle, and say where.",
-     "answer": "Gradients: O→(4, 2) is 1/2; (4, 2)→(1, 4) is 2/(−3) = −2/3; O→(1, 4) is 4. Products: (1/2)(4) = 2, (1/2)(−2/3) = −1/3, (4)(−2/3) = −8/3. None is −1, so NO right angle. Check by Pythagoras: sides² 20, 13, 17; 13 + 17 = 30 ≠ 20, etc. The claim is false."
+     "question": "Decide whether the triangle with vertices (0, 0), (4, 2), (1, 4) has a right angle. If it does, say where.",
+     "answer": "Gradients: O→(4, 2) is 1/2; (4, 2)→(1, 4) is 2/(−3) = −2/3; O→(1, 4) is 4. Products: (1/2)(4) = 2, (1/2)(−2/3) = −1/3, (4)(−2/3) = −8/3. None is −1, so NO right angle. Check by Pythagoras: sides² 20, 13, 17; 13 + 17 = 30 ≠ 20, etc. So the triangle has no right angle."
     }
    ],
    "questions": 10
@@ -4254,7 +4264,7 @@
     "refused": [
      "'49 = 49' with no intermediate step: A0 [P2 jun2025 3(a)].",
      "Wrong answer with no working scores 0 [P2 nov2020 1(a)].",
-     "sin DAB used in the cosine rule; omitting the 2; using 45.6° (BD = 11.1, contradicts the diagram) [P2 jun2024 2(b)] (examiners' report)."
+     "sin DAB used in the cosine rule, or omitting the 2: M0 [P2 jun2024 2(b)] (examiners' report). Using 45.6° gives BD = 11.1, which contradicts the diagram: the M1 is still allowed but the A1 is lost [P2 jun2024 2(b)]."
     ],
     "dr": null
    },
@@ -4852,7 +4862,7 @@
      "x = −0.394 (principal value giving a negative x); x = 8.4 (insufficient accuracy); 'cos 30x + cos 60' [P2 jun2024 7(b)] (examiners' report).",
      "Roots found but not turned into inequality intervals [P2 jun2019 6(b)] (examiners' report)."
     ],
-    "dr": "[P2 jun2019 6(b)] is DR: the quadratic must be solved by hand (calculator roots penalised) and the intervals related to the graph."
+    "dr": "[P2 jun2019 6(b)] is DR: write the quadratic in sin θ explicitly and show how its roots give θ; bare roots from a calculator were penalised, though using the calculator's quadratic solver was accepted once the quadratic was written and its roots substituted back (examiners' report, Exemplar 3). Then relate the intervals to the graph."
    },
    "worked_example": {
     "question": "The height h m of a point on a wheel above the ground, t seconds after the start, is modelled by h = 12 − 10 cos(15t)°. (a) State the greatest and least heights. (b) Find the time for one revolution. (c) Find the first two times at which h = 17. [6 marks]",
@@ -5136,7 +5146,7 @@
      "Extra intersection points [P1 jun2019 7(c)].",
      "Jumping to y = 4 under DR without the index step [P1 jun2025 6(b)]."
     ],
-    "dr": "Converting between log and index form must be shown under DR: [P1 jun2025 6(b)] ('intermediate step required else M1 M0 A0'), [P1 jun2025 6(a)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)]."
+    "dr": "Converting between log and index form must be shown under DR: [P1 jun2025 6(b)] ('An intermediate step must be seen (between first M1 and solution) otherwise M1M0A0'), [P1 jun2025 6(a)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)]."
    },
    "worked_example": {
     "question": "In this question you must show detailed reasoning. (a) Solve log_x 27 = 3/2. (b) Solve log₂(x − 1) = −2. [5 marks]",
@@ -5169,7 +5179,7 @@
     "Splitting log₂(x − 3/2) into log₂x − log₂(3/2) (invalid) [P2 jun2022 6(b)] (examiners' report).",
     "e^t = 900 from 100e^t = 9000 (wrong division) [P1 jun2022 6(a)(ii)].",
     "x = 2 for 2 log₂ x = 0 [P2 jun2022 6(a)].",
-    "Rounding 0.7675 to 0.767 or 0.77 [P1 jun2023 4(a)].",
+    "Giving 0.77 (only 2 s.f.), or truncating 0.7675… to 0.767 instead of rounding to 0.768. The scheme accepted any answer in [0.767, 0.768], and the examiners' report says few lost marks for this, but 0.767 is not correctly rounded [P1 jun2023 4(a)].",
     "Not simplifying e^(3 ln 2) to 8 [P2 jun2024 5(b)].",
     "Saying 'log cannot be negative' as the reason for rejecting a root — it is the ARGUMENT that must be positive [P2 jun2019 8(b)]."
    ],
@@ -5238,7 +5248,7 @@
    "working": {
     "what_examiners_expect": [
      "Each law used is its own visible step: 2 log₂ x = log₂ x² (B1), then combine (M1), then remove logs (M1) [P2 jun2019 8(a)], [P2 jun2022 6(c)].",
-     "Under DR, show how every term is handled, including constants like log₃ 2 — 'must show handling of log₃2 terms else max 2/4' [P1 jun2025 6(a)].",
+     "Under DR, show how every term is handled, including constants like log₃ 2 — candidates who do not show ‘handling’ of the terms in log₃2 can score max. 2/4 [P1 jun2025 6(a)].",
      "Remove logs explicitly: x/5 = 2 from ln(x/5) = ln 2 [P1 jun2024 1]; x²/(kx − 1) = 2³ [P2 jun2019 8(a)].",
      "For a single log answer: ln(3/10), not a decimal [P2 nov2020 4(c)(ii)].",
      "Linearisation: log y = log p + x log q written, then m = log q, c = log p identified [P2 specimen 5(a)]; 'just log P = log(kaᵗ)' earns nothing [P1 jun2022 6(b)(i)].",
@@ -5481,11 +5491,11 @@
    "traps": [
     "ln(5x²) = 2 ln(5x) — the power applies only to x [P1 jun2024 1] (examiners' report).",
     "ln a − ln b = ln a / ln b [P1 jun2024 1], [P1 jun2025 6(a)].",
-    "log(kx − 1) + 3 written as log(kx + 2); 3² used instead of 2³ [P2 jun2019 8(a)] (examiners' report).",
+    "Subtracting inside the log: log₂(x² − (kx − 1)) = log₂(x² − kx + 1) instead of log₂(x²/(kx − 1)); 3² used instead of 2³ [P2 jun2019 8(a)] (examiners' report).",
     "Not converting 2 log₂ x to log₂ x² before combining, and splitting the log of a difference [P2 jun2022 6(c)].",
     "Combining to log 4x or log₃(32x) [P1 jun2025 6(a)] (examiners' report).",
-    "log(kaᵗ) = log k × log aᵗ [P1 jun2022 6(b)(i)].",
-    "Giving x = 0 although x > 0 is stated [P1 jun2024 1] (examiners' report)."
+    "log(kaᵗ) = t log(ka) [P1 jun2022 6(b)(i)] (examiners' report); log(kaᵗ) = log k × log aᵗ is the same kind of error (this item's own example).",
+    "Giving x = 0 although x > 0 is stated [P1 jun2024 1] (examiners' report: not penalised on that occasion, but always exclude values outside the stated range)."
    ],
    "reasoning_checks": [
     {
@@ -5681,7 +5691,7 @@
      "Not stating a = 2 explicitly [P2 jun2024 5(a)]."
     ],
     "refused": [
-     "Saying only 'it increases' [P2 specimen 3(a)] (no proportionality: both marks lost).",
+     "Saying only that m increases [P2 specimen 3(a)]. The scheme does not rule on this; this item's judgement is that such an answer shows neither the gradient 2 × 150e^(2t) (M1) nor the rate of change 2m in context (E1), so it matches neither mark.",
      "The perpendicular gradient as the final answer; answer only: SC B1 [P1 jun2023 4(b)].",
      "(1/3) ln 8 left as the final answer when ln a is required [P2 jun2024 5(a)] (examiners' report).",
      "Final A1 in [P1 jun2019 7(b)] has no follow-through."
@@ -5720,7 +5730,7 @@
     "Using y = 1 at x = 2 instead of y = e on y = e^(x/2) [P1 jun2019 7(b)].",
     "Using the normal gradient for a tangent [P1 jun2019 7(b)], [P1 jun2023 4(b)].",
     "Substituting the RATE as a temperature (85 = 25 + ae^(−k)) [P2 jun2018 6(iii)] (examiners' report).",
-    "Taking logs of each term of 3e^(3x) − 21 = 3 separately [P2 jun2024 5(a)] (examiners' report)."
+    "Taking logs of the curve equation term by term instead of differentiating (e.g. ln y = ln e^(3x) − ln 21x − ln 8) [P2 jun2024 5(a)] (examiners' report)."
    ],
    "reasoning_checks": [
     {
@@ -6150,7 +6160,7 @@
     "Taking the gradient as q instead of log q, or the intercept as p without 10^ [P2 specimen 5(b)].",
     "Forgetting to raise 10 to the power [P1 jun2022 6(b)(iii)].",
     "Using table values not on the line of best fit, ignoring 'Hence' [P1 jun2022 6(b)(iii)] (examiners' report).",
-    "log(kaᵗ) = log k × log aᵗ or t log(ka) [P1 jun2022 6(b)(i)] (examiners' report).",
+    "log P = t log(ka) [P1 jun2022 6(b)(i)] (examiners' report). A similar error, this item's own example rather than one the report names: log(kaᵗ) = log k × log aᵗ.",
     "Plotting log y against log x for an exponential model (needs log y against x)."
    ],
    "reasoning_checks": [
@@ -6220,7 +6230,7 @@
     "what_examiners_expect": [
      "The vector first (B1), then Pythagoras on it (M1), then exact value (A1) [P1 jun2024 2(b)]; similarly AM = OM − OA then |AM| [P2 specimen 4(b)].",
      "Exact surds when asked: √20, not 4.47 [P1 jun2026 4(b)(i)].",
-     "For |v| = c with unknowns, square both sides: (1 − 4)² + (2 − k)² = 13 [P2 jun2019 5(b)]; |OQ|² = 20, not |OQ| = √20 left with roots [P1 jun2026 4(b)(iii)].",
+     "For |v| = c with unknowns, square both sides: (1 − 4)² + (2 − k)² = 13 [P2 jun2019 5(b)]; (−2 + 3k)² + (4 − k)² = 20 [P1 jun2026 4(b)(iii)]. The 2026 scheme also accepts √(…) = √20 with roots on both sides, but squaring gives the quadratic directly; what it refuses is an equation still containing i and j.",
      "Direction as an angle with the positive x-axis: tan⁻¹(3/2) = 56.3° [P1 jun2024 2(c)]; −45° or 315°, or an unambiguous description [P1 jun2023 2(b)].",
      "Both solutions when two are asked, correctly paired [P1 nov2021 4(b)]."
     ],
@@ -7551,7 +7561,7 @@
      "A genuine completing-the-square attempt — 'no marks until an attempt to complete the square' [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)].",
      "Each of a, the bracket and the constant earns its own B1 [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)].",
      "For circles, complete the square in both x and y (M1), then centre and radius as separate A marks, radius exact [P2 nov2021 7(a)].",
-     "When the radius is given, set the right-hand side equal to r², not r: 13 − k = 25 [P2 jun2022 4].",
+     "When the radius is given, set the right-hand side equal to r², not r: 13 − k = 25 [P2 jun2022 4]. (13 − k = 5 still earned the M1 there, but not the A1.)",
      "In DR circle geometry, the completed form (x − 3)² + (y − 2)² = 1 is the first M1; centre and radius must be found with no wrong working [P1 jun2023 8]."
     ],
     "mark_lines": [
@@ -7628,7 +7638,7 @@
      {
       "line": "13 − k = 25 ⇒ k = −12",
       "mark": "M1",
-      "why": "M1dep* equate to r² = 25, A1 k = −12 (cao)",
+      "why": "M1dep* equation for k (13 − k = 25; 13 − k = 5 also earned the M1), A1 k = −12 (cao)",
       "evidence": {
        "paper": 2,
        "slug": "jun2022",
@@ -7676,7 +7686,7 @@
     "refused": [
      "No credit for a result not obtained by an attempt to complete the square (e.g. guessed form) [P2 jun2018 4(i)].",
      "(2x − 3)² + 2 is not in the stated form a(x + b)² + c [P2 jun2018 4(i)] (examiners' report).",
-     "Centre/radius obtained with wrong working (nfww) [P1 jun2023 8]; k from 13 − k = 5 [P2 jun2022 4]."
+     "Centre/radius obtained with wrong working (nfww) [P1 jun2023 8]; k = 8 from 13 − k = 5 loses the A1 (the M1 is still earned) [P2 jun2022 4]."
     ],
     "dr": "Completing the square is not itself marked as DR, but it is the opening M1 in the DR circle geometry question [P1 jun2023 8], where the completed equation, centre and radius must all be visible."
    },
@@ -8223,7 +8233,7 @@
     "Wrong bracket type in interval notation; ignoring the positivity of a length; missing the factor 2 [P2 jun2025 5].",
     "Reading f(x) < 0 instead of f(x) < 1/2 from a graph [P1 nov2021 3(a)].",
     "x < −1.5 for 'increasing' [P1 jun2018 4(a)(ii)] (examiners' report).",
-    "Forgetting the x < 0 region for 8x − 1/x² [P1 jun2024 5(c)]."
+    "Multiplying 8x − 1/x² ≥ 0 through by x, whose sign is unknown, instead of by x² (always positive). There is no solution with x < 0 (there both 8x and −1/x² are negative); the answer is x ≥ 1/2 [P1 jun2024 5(c)]. (This item's own warning; the examiners' report names no error here.)"
    ],
    "reasoning_checks": [
     {
@@ -8298,7 +8308,7 @@
     ],
     "mark_lines": [
      {
-      "line": "6x³ − 37x² + 57x − 20 = (2x − 1)(3x² + … − 20)",
+      "line": "6x³ − 37x² + 57x − 20 = (2x − 1)(3x² + kx + 20)",
       "mark": "M1",
       "why": "quadratic factor with correct x² coefficient and constant",
       "evidence": {
@@ -8430,7 +8440,7 @@
      "Graphical or turning-point arguments for 'only one real root' without the factor/discriminant scored nothing [P2 jun2025 4(c)] (examiners' report).",
      "Extra angles in the trig 'hence solve' lose the A1 [P1 specimen 6(b)]."
     ],
-    "dr": "Most cubic-factorising parts are DR. The quadratic factor must be derived, not read from a calculator: [P1 jun2019 3(a)(ii)] (SC B1 for bare answers), [P2 nov2020 4(b)], [P1 jun2022 2(b)] ('method must be seen'), [P2 jun2024 11(b)] ('factorisation must be shown'), [P1 specimen 6(b)] (the connection x = sin t must be shown)."
+    "dr": "Most cubic-factorising parts are DR. The quadratic factor must be derived, not read from a calculator: [P1 jun2019 3(a)(ii)] (SC B1 for bare answers), [P2 nov2020 4(b)], [P1 jun2022 2(b)] ('method must be seen'), [P2 jun2024 11(b)] (the M1* is for factorising the cubic using the given linear factor to obtain a three-term quadratic factor), [P1 specimen 6(b)] (the connection x = sin t must be shown)."
    },
    "worked_example": {
     "question": "In this question you must show detailed reasoning. Given that (x − 1) is a factor of f(x) = 3x³ + 5x² − 4x − 4, solve f(x) = 0. [4 marks]",
@@ -9519,7 +9529,7 @@
     ],
     "refused": [
      "Only one angle when both are asked [P2 jun2018 1(i)].",
-     "Acute 45.6° as the answer for an obtuse angle, or using it to get BD = 11.1 [P2 jun2024 2(a)], [P2 jun2024 2(b)].",
+     "Acute 45.6° as the answer for an obtuse angle [P2 jun2024 2(a)]. Using 45.6° to get BD = 11.1 scores M1 A0: the cosine-rule M1 is allowed even with an acute angle, only the A1 is lost [P2 jun2024 2(b)].",
      "Wrong answer with no working scores 0 [P2 nov2020 1(a)]."
     ],
     "dr": "Only [P1 jun2023 8] in this set is DR: the geometric right-angled triangle, sin α = 1/√10 and the doubling must be shown."
@@ -9640,7 +9650,7 @@
     "what_examiners_expect": [
      "Isolate first and write the log line: 75e^(−t/5) = 20 (M1) then −t/5 = ln(20/75) (M1) [P2 jun2018 6(iv)].",
      "Logs of both sides with both sides correct (separate A1s for LHS and RHS), then a linear equation with x out of the index (A1) [P1 nov2020 6(c)].",
-     "Hidden quadratic: the substitution and the quadratic written (M1), the impossible root rejected with a statement (B1) [P1 jun2019 7(c)], [P2 jun2025 8(b)].",
+     "Hidden quadratic: the substitution and the quadratic written (M1), the impossible root rejected (B1) [P1 jun2019 7(c)], [P2 jun2025 8(b)]. Both of these schemes accepted a cross, but write a reason anyway, since other schemes refuse a bare cross.",
      "In 'Hence' questions, relate the new variable correctly: e^(−t) (not eᵗ) equals the roots [P2 nov2020 4(c)(i)].",
      "Interpret: t = 2.995 ⇒ week 3 [P2 specimen 3(c)]; n > 19.99 ⇒ 22 years (adding the first 2 years) [P1 jun2026 7(b)]; 6.6 minutes with units [P2 jun2018 6(iv)].",
      "Exact/decimal as required: exact for 'exact' [P1 nov2020 6(c)], decimal t = 4.50 in context [P1 jun2022 6(a)(ii)], m log₂ n form [P2 jun2023 5(b)]."
@@ -9825,7 +9835,7 @@
      "3z − 10 = log₂ 16; z = 4.67 [P1 jun2025 1(c)].",
      "= instead of >, or n ± 2 forms [P1 jun2026 7(b)].",
      "Decimals throughout [P1 jun2019 7(c)]; answer in [0.767, 0.768] [P1 jun2023 4(a)].",
-     "Crossing out the rejected root is acceptable for B1 in [P2 jun2025 8(b)] (but see refused)."
+     "Crossing out the rejected root is acceptable for B1 in [P2 jun2025 8(b)]; a cross (just \"X\") was accepted in [P1 jun2019 7(c)] (but see refused)."
     ],
     "refused": [
      "Decimal answer only when exact is required [P1 nov2020 6(c)].",
@@ -9833,7 +9843,7 @@
      "Trial and improvement under DR scores 0 [P1 jun2026 7(b)].",
      "Missing units: final A1 lost [P2 jun2018 6(iv)].",
      "Answer only: SC B1 [P1 jun2023 4(a)].",
-     "Rejecting the impossible root just by crossing out is NOT enough in some schemes — in [P1 jun2019 7(c)] the B1 is for the rejection 'stated'; always write 'eˣ > 0 so no solution'."
+     "Rejecting an impossible root just by crossing it out is NOT enough in some schemes: for sin θ = −3 in [P1 jun2019 3(b)] the scheme says just \"X\" or \"Error\" is not enough. By contrast [P1 jun2019 7(c)] accepted just \"X\" for e^(x/2) = −1, and [P2 jun2025 8(b)] accepted crossing out. Always write a reason, e.g. e^(x/2) > 0, so e^(x/2) = −1 has no solution."
     ],
     "dr": "DR exponential/log equations: [P1 nov2020 6(c)] (logs of both sides and linear equation shown), [P2 nov2020 4(c)(i)], [P1 jun2024 1], [P1 jun2025 1(c)], [P1 jun2025 6(a)], [P1 jun2025 6(b)], [P2 jun2025 8(b)], [P1 jun2026 7(b)] ('using logarithms': trial and improvement scores 0)."
    },
@@ -10844,17 +10854,17 @@
    ],
    "history": "Deductive proof is the hallmark of Greek mathematics: Euclid's Elements (c. 300 BC) derives hundreds of results from a few axioms. Euler's observation that n² + n + 41 is prime for n = 0 to 39 (1772) is a classic warning against generalising from examples.",
    "uses": [
-    "Divisibility and remainders {proof-deduction-algebraic}: [P2 specimen 6(b)], [P1 jun2018 5].",
+    "Divisibility and remainders {proof-deduction-algebraic}: [P2 specimen 6(b)], [P1 jun2018 5] (the examiners' report classes this one as proof by exhaustion over the cases N = 3k + 1, 3k + 2: a deduction inside each case; see T-proof-exhaustion).",
     "Perfect squares of even numbers {proof-deduction-algebraic}: [P1 nov2021 8(b)].",
     "Inequalities via a square ≥ 0 {proof-deduction-algebraic}: [P1 jun2023 7(a)(ii)].",
     "Geometric results with vectors {vectors-geometry-proof}: [P1 jun2018 7(b)]."
    ],
    "working": {
     "what_examiners_expect": [
-     "Algebraic expressions for the general case (M1): n, n + 1, n + 2 [P2 specimen 6(b)]; 2k − 1, 2k + 1 [P1 nov2021 8(b)]; N = 3k + 1 or 3k + 2 [P1 jun2018 5].",
-     "The simplified form (A1): 3n² + 6n + 5 [P2 specimen 6(b)]; (2k)² [P1 nov2021 8(b)].",
+     "Algebraic expressions for the general case (M1): n, n + 1, n + 2 [P2 specimen 6(b)]; n(n + 2) + 1 for consecutive odd numbers n and n + 2 (or 2k − 1, 2k + 1 in the alternative method) [P1 nov2021 8(b)]; N = 3k + 1 or 3k + 2 [P1 jun2018 5] (an exhaustion by cases).",
+     "The simplified form (A1): 3n² + 6n + 5 [P2 specimen 6(b)]; (n + 1)², or (2k)² in the alternative method [P1 nov2021 8(b)].",
      "The structure written: 3(n² + 2n + 1) + 2 and 'remainder 2, so not divisible by 3' (E1) [P2 specimen 6(b)].",
-     "A reason for the key property: 'the base 2k is even' [P1 nov2021 8(b)]; '(a − b)² ≥ 0' must be stated [P1 jun2023 7(a)(ii)].",
+     "A reason for the key property: n is odd, so n + 1 is even (M1) [P1 nov2021 8(b)]; '(a − b)² ≥ 0' must be stated [P1 jun2023 7(a)(ii)].",
      "A final conclusion that answers the claim (E1) [P1 jun2018 5], [P1 jun2018 7(b)]."
     ],
     "mark_lines": [
@@ -10889,9 +10899,9 @@
       }
      },
      {
-      "line": "m = 2k − 1, n = 2k + 1",
+      "line": "Let the consecutive odd numbers be n and n + 2: mn + 1 = n(n + 2) + 1",
       "mark": "M1",
-      "why": "consecutive odd numbers in algebra",
+      "why": "the product of two consecutive odd numbers, plus 1, in algebra (main scheme method)",
       "evidence": {
        "paper": 1,
        "slug": "nov2021",
@@ -10899,9 +10909,9 @@
       }
      },
      {
-      "line": "mn + 1 = 4k² − 1 + 1 = 4k²",
+      "line": "= n² + 2n + 1 = (n + 1)²",
       "mark": "A1",
-      "why": "expansion",
+      "why": "written as a perfect square",
       "evidence": {
        "paper": 1,
        "slug": "nov2021",
@@ -10909,9 +10919,9 @@
       }
      },
      {
-      "line": "= (2k)²",
+      "line": "n is odd, so n + 1 is even",
       "mark": "M1",
-      "why": "perfect square",
+      "why": "the reason the base is even",
       "evidence": {
        "paper": 1,
        "slug": "nov2021",
@@ -10919,9 +10929,9 @@
       }
      },
      {
-      "line": "2k is even, so mn + 1 is the square of an even number",
+      "line": "so mn + 1 is (even number)²",
       "mark": "A1",
-      "why": "conclusion",
+      "why": "conclusion (Alternative Method 1, m = 2k − 1 and n = 2k + 1, is marked M1 M1 A1 A1: see accepted alternatives)",
       "evidence": {
        "paper": 1,
        "slug": "nov2021",
@@ -10991,7 +11001,7 @@
     ],
     "accepted_alternatives": [
      "ft their expressions for the A1 [P2 specimen 6(b)].",
-     "2n − 1 and 2n + 1; condone omitting 'k is a positive integer' [P1 nov2021 8(b)]; n and n + 2 with an argument that n + 1 is even.",
+     "Alternative Method 1: m = 2k − 1, n = 2k + 1 (M1), (2k − 1)(2k + 1) + 1 (M1) = 4k² = (2k)² (A1), which is (even number)² (A1); 2n − 1 and 2n + 1 allowed; omitting 'where k is a positive integer' condoned. Alternative Method 2 uses 2k + 1 and 2k + 3 [P1 nov2021 8(b)].",
      "Rearranging the inequality to a² + b² − 2ab ≥ 0 and justifying via (a − b)² ≥ 0 [P1 jun2023 7(a)(ii)].",
      "N = 3k + 1 and 3k − 1 [P1 jun2018 5]."
     ],
@@ -11079,7 +11089,7 @@
     "Step 2 — check the cases cover everything: by the division algorithm (premise 2), 2k and 2k + 1 cover all integers; 3k, 3k + 1, 3k + 2 cover all integers. If the claim is about 'N not divisible by 3', only 3k + 1 and 3k + 2 are needed [P1 jun2018 5].",
     "Step 3 — in each case, rewrite into the form m(integer) + r and identify r. Justify that the bracket is an integer.",
     "Step 4 — conclude across all cases: 'in every case …, so …'.",
-    "Why every case matters: missing one case leaves a gap where the claim might fail. Most lost marks come from treating only one form [P1 jun2018 5] (examiners' report).",
+    "Why every case matters: missing one case leaves a gap where the claim might fail. In [P1 jun2018 5] many candidates treated only one form of N and lost marks for it (examiners' report).",
     "Exhaustion can also mean checking every member of a finite set (e.g. all primes between 20 and 40)."
    ],
    "statement": "To prove a statement about all integers by exhaustion: split the integers into cases by remainder (e.g. 2k, 2k + 1 or 3k, 3k + 1, 3k + 2) which together cover every integer; in each case write the expression as m × (integer) + r; deduce the property in each case; then conclude it holds in all cases.",
@@ -11225,7 +11235,7 @@
     "answer": "n³ − n = 3 × (integer) in each of the three cases, so it is always divisible by 3."
    },
    "traps": [
-    "Only one form of N considered [P1 jun2018 5] (examiners' report: 'most considered only one form').",
+    "Only one form of N considered [P1 jun2018 5] (examiners' report: 'many of these omitted to consider either N = 3k + 2 or N = 3k – 1 as well').",
     "Not stating k is an integer; starting from N² = 3p + 1 [P1 jun2018 5].",
     "Asserting 4r² + 4r + 2 is not divisible by 4 without reason [P1 jun2019 5(b)].",
     "Cases that do not cover all integers (e.g. 4k and 4k + 1 only)."

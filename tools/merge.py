@@ -274,7 +274,9 @@ LAYERS = [
 ]
 
 
-def build_plan(parts, knowledge, templates, gaps):
+def build_plan(parts, knowledge, templates, gaps, map_rank=None):
+    """map_rank: knowledge id -> position in the Map's topological order (when data/map.json has nodes and an order)."""
+    map_rank = map_rank or {}
     sec_layer = {s: L[0] for L in LAYERS for s in L[3]}
     part_by = {p['id']: p for p in parts}
     stages = []
@@ -302,7 +304,7 @@ def build_plan(parts, knowledge, templates, gaps):
             tasks.append({'id': 'gcse-diag', 't': 'Take the 40-minute diagnostic test (it reorders this plan)', 'go': 'prac-diag', 'kind': 'test'})
         else:
             ks = [it for it in knowledge if k_stage[it['id']] == lid]
-            ks.sort(key=lambda x: -x.get('marks', 0))
+            ks.sort(key=lambda x: (map_rank.get(x['id'], 1e9), -x.get('marks', 0)))
             for it in ks:
                 tasks.append({'id': 'k-' + it['id'], 't': it['name'], 'go': 'learn-map-' + it['id'], 'kind': 'learn', 'marks': it.get('marks', 0)})
             ts = [t for t in templates if t_stage[t['id']] == lid]
@@ -399,6 +401,8 @@ def main():
             continue
         refs.annotate(d, src)
         loaded[key] = d
+        if isinstance(d, dict) and d.get('partial'):
+            sources[key]['partial'] = True
         sizes[dst] = write(dst, d)
 
     # template instances -> part ids, part -> template annotation is from templates-assign
@@ -447,14 +451,27 @@ def main():
     walk_by_part = {}
     if 'walk' in loaded:
         w = loaded['walk']
-        lst = w if isinstance(w, list) else next((v for v in w.values() if isinstance(v, list)), [])
+        lst = w if isinstance(w, list) else next((w[k] for k in ('walkthroughs', 'items', 'parts') if isinstance(w.get(k), list)), None) or next((v for v in w.values() if isinstance(v, list)), [])
         for i, rec in enumerate(lst):
-            if isinstance(rec, dict):
-                pid = rec.get('pid') or (rec.get('part') or {}).get('pid') if isinstance(rec.get('part'), dict) else rec.get('pid')
-                if not pid and isinstance(rec.get('id'), str) and rec['id'] in part_by:
-                    pid = rec['id']
-                if pid:
-                    walk_by_part[pid] = i
+            if not isinstance(rec, dict):
+                continue
+            pid = None
+            part = rec.get('part')
+            if isinstance(rec.get('pid'), str):
+                pid = rec['pid']
+            elif isinstance(part, dict) and isinstance(part.get('pid'), str):
+                pid = part['pid']
+            elif isinstance(part, str) and part in part_by:
+                pid = part
+            elif isinstance(rec.get('part_id'), str):
+                pid = rec['part_id']
+            elif isinstance(rec.get('id'), str) and rec['id'] in part_by:
+                pid = rec['id']
+            elif rec.get('paper') and (rec.get('slug') or rec.get('session')) and rec.get('q'):
+                pid = 'p%s-%s-%s' % (re.sub(r'\D', '', str(rec['paper'])), rec.get('slug') or rec.get('session'), rec['q'])
+            if pid in part_by:
+                walk_by_part[pid] = str(rec['id']) if rec.get('id') is not None else str(i)
+        sources['walk']['linked'] = len(walk_by_part)
     for p in parts:
         if p['id'] in nm_by_part:
             p['nm'] = nm_by_part[p['id']]
@@ -489,7 +506,18 @@ def main():
 
     # plan
     gaps = loaded.get('gaps', [])
-    plan = build_plan(parts, kitems, tpls, gaps if isinstance(gaps, list) else gaps.get('items', []))
+    map_rank = {}
+    mp = loaded.get('map') if isinstance(loaded.get('map'), dict) else {}
+    if mp.get('nodes') and mp.get('order'):
+        pos = {str(nid.get('id') if isinstance(nid, dict) else nid): i for i, nid in enumerate(mp['order'])}
+        for n in mp['nodes']:
+            for k in (n.get('k') or n.get('knowledge') or []):
+                r = pos.get(str(n.get('id')))
+                if r is not None and r < map_rank.get(k, 1e9):
+                    map_rank[k] = r
+    plan = build_plan(parts, kitems, tpls, gaps if isinstance(gaps, list) else gaps.get('items', []), map_rank)
+    if map_rank:
+        sources['map']['plan_order'] = True
 
     gb = load(P('grade-boundaries', 'h230.json'), {})
     patterns = load(P('analysis', 'patterns.json'), {})

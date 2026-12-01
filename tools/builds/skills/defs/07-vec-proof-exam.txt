@@ -1,0 +1,289 @@
+@vnot VEC
+S Add, subtract and scale vectors in i, j or column form, and write a general position vector with a parameter (OQ = OP + k(3i − j)).
+K T-vectors
+C 1.10a 1.10d
+W B1: each component correct
+Q 2(6i − 3j) − 3(−i + 2j). [2]
+L 12i − 6j + 3i − 6j || B1 || scale each
+L 15i − 12j || B1 || add components
+A 15i − 12j
+V (2*Matrix([6,-3])-3*Matrix([-1,2]))==Matrix([15,-12])
+
+@vab VEC
+S Find the vector between two points: AB = b − a (end minus start).
+K R-vector-geometry
+P vnot
+C 1.10e 1.10d
+W B1/M1: b − a
+Q A(1, 6), B(−2, 8). Find AB. [1]
+L AB = (−2 − 1)i + (8 − 6)j = −3i + 2j || B1 || end minus start
+A −3i + 2j
+V Matrix([-2,8])-Matrix([1,6])==Matrix([-3,2])
+
+@vmag VEC
+S Find the magnitude of a vector exactly: |xi + yj| = √(x² + y²).
+K R-vector-magnitude
+P vab surd
+C 1.10c 1.10f
+W M1: Pythagoras on the components
+W A1: exact magnitude
+Q |−3i + 2j|. [2]
+L √(9 + 4) || M1 || Pythagoras
+L √13 || A1 || exact
+A √13
+V sqrt(9+4)==sqrt(13)
+
+@vdir VEC
+S Find the direction of a vector as an angle with the positive x-axis (tan⁻¹(y/x), adjusted for the quadrant).
+K R-vector-magnitude
+P vmag
+C 1.10c
+W M1: tan⁻¹ of the right ratio
+W A1: angle with direction made clear
+Q Angle between 2i + 3j and the positive x-axis. [2]
+L tan⁻¹(3/2) || M1 || ratio
+L 56.3° || A1 || angle
+A 56.3°
+V abs(atan(Rational(3,2))*180/pi-56.31).evalf()<0.01
+
+@vmid VEC
+S Find the position vector of a midpoint ½(a + b) or of a point dividing a line in a ratio (a + t(b − a)).
+K R-vector-geometry
+P vab
+C 1.10e
+W M1: a + fraction of AB
+W A1: simplified position vector
+Q P divides OB with OP = ¾ OB, OB = 4i + 8j; and midpoint of a = i + 2j, b = 3i + 6j. [2]
+L OP = 3i + 6j || M1 || ¾ of OB
+L midpoint ½(a + b) = 2i + 4j || A1 || average
+A 3i + 6j; 2i + 4j
+V Rational(3,4)*Matrix([4,8])==Matrix([3,6]) and (Matrix([1,2])+Matrix([3,6]))/2==Matrix([2,4])
+
+@vpar VEC
+S Show vectors are parallel (one is a scalar multiple of the other) and deduce collinearity and the ratio of lengths, or use parallel sides.
+K R-vector-geometry
+P vab
+C 1.10d 1.10g
+W M1: both vectors found
+W A1: one is k × the other, with a shared point ⇒ collinear (stated)
+Q AB = 2i − j, BC = 4i − 2j. Are A, B, C collinear? Ratio? [2]
+L BC = 2AB, parallel with B in common || M1 || multiple
+L collinear, AB : BC = 1 : 2 || A1 || conclusion
+A collinear, 1 : 2
+V Matrix([4,-2])==2*Matrix([2,-1])
+
+@vpgram VEC
+S Express vectors in a parallelogram or other shape in terms of given vectors (opposite sides equal: OB = a + c, AD = BC).
+K R-vector-geometry
+P vab
+C 1.10d 1.10g
+W M1: route through the shape written as a sum of known vectors
+W A1: simplified expression
+Q Parallelogram OABC with OA = a, OC = c. Find OB and AC. [2]
+L OB = a + c || M1 || route O→A→B
+L AC = c − a || A1 || end minus start
+A a + c; c − a
+V verbal
+
+@vproof VEC
+S Prove a geometric fact with vectors: express the relevant vectors, show one is a multiple of another (or equal), then state the geometric conclusion.
+K R-vector-geometry T-proof-deduction
+P vpgram vpar vmid
+C 1.10g 1.01a
+W A1: key vector relation (e.g. OP = ½OB)
+W A1: geometric meaning (P is the midpoint of OB)
+W E1: final conclusion stated
+Q Show the diagonals of parallelogram OABC bisect each other. [3]
+L midpoint of AC: OP = ½(a + c) || A1 || vector to midpoint
+L OB = a + c, so OP = ½OB: P is the midpoint of OB || A1 || same point
+L both diagonals pass through P and are halved: they bisect each other || E1 || conclusion
+A proved
+V verbal
+
+@vmagk VEC
+S Find an unknown scalar from a given magnitude: write |v|² in terms of k, set equal to the squared length, solve the quadratic, and interpret each value.
+K R-vector-magnitude T-solve-quadratic
+P vmag qfac
+C 1.10c
+W B1: |v|² in terms of k
+W M1: set equal to the given length squared
+W M1: rearrange to a quadratic
+W A1: both values
+Q |(−2 + 3k)i + (4 − k)j| = √20. Find k. [4]
+L |v|² = (−2 + 3k)² + (4 − k)² || B1 || squared magnitude
+L (−2 + 3k)² + (4 − k)² = 20 || M1 || equate to 20
+L 10k² − 20k = 0 || M1 || rearrange
+L k = 0 or 2 || A1 || solve
+A k = 0, 2
+V solve((-2+3*k)**2+(4-k)**2-20,k)==[0,2]
+
+@vperp VEC
+S Find a vector perpendicular to a given one (rotate (a, b) to (−b, a) or (b, −a)) and scale it to a required length.
+K R-parallel-perp R-vector-geometry
+P vab vmag
+C 1.10a 1.10g
+W B1: each correct perpendicular vector
+Q Vectors perpendicular to 4i + 2j with half its length. [2]
+L ½(−2i + 4j) = −i + 2j || B1 || rotate and halve
+L ½(2i − 4j) = i − 2j || B1 || the other direction
+A −i + 2j or i − 2j
+V Matrix([4,2]).dot(Matrix([-1,2]))==0
+
+@vcos VEC
+S Find the angle between two position vectors with the cosine rule on the triangle of their lengths (exact cosine if asked).
+K R-vector-magnitude R-cosine-rule
+P vmag cosang
+C 1.10g 1.05b
+W M1: three side lengths, cosine rule
+W A1: angle / exact cosine
+Q OA = 2i + 4j, OB = 4i − 3j. Exact cos AOB. [2]
+L |OA| = √20, |OB| = 5, |AB| = √53 || M1 || lengths and cosine rule
+L cos AOB = (20 + 25 − 53)/(2·√20·5) = −2√5/25 || A1 || exact
+A −2√5/25
+V simplify((20+25-53)/(2*sqrt(20)*5)+2*sqrt(5)/25)==0
+
+@vaxis VEC
+S Make a vector parallel to an axis by setting the other component to zero.
+K T-vectors
+P vnot
+C 1.10a
+W M1: x-component = 0 (parallel to the y-axis)
+Q r(6i − 3j) + s(−i + 2j) parallel to the y-axis. Relation? [1]
+L 6r − s = 0 || M1 || i-component zero
+A s = 6r
+V (6*r - 6*r)==0
+
+@vunit VEC learn-last
+S Find a unit vector in the direction of v: v/|v|.
+K R-vector-magnitude
+P vmag
+C 1.10e
+W B1: divide each component by the magnitude
+Q Unit vector along 3i − 4j. [1]
+L (3i − 4j)/5 || B1 || |v| = 5
+A 0.6i − 0.8j
+V (Matrix([3,-4])/5).norm()==1
+
+@prep PROOF
+S Represent integers algebraically: even 2k, odd 2k + 1, consecutive n, n + 1, multiples of 3 as 3k, 3k + 1, 3k + 2.
+K T-proof-deduction T-proof-exhaustion
+C 1.01a
+W M1/B1: valid general expressions with k an integer
+Q Two consecutive odd numbers. [1]
+L 2k − 1 and 2k + 1, k an integer || B1 || general form
+A 2k − 1, 2k + 1
+V expand((2*k-1)*(2*k+1)+1)==4*k**2
+
+@pmanip PROOF
+S Manipulate the algebra in a proof into the required form (3(...) + 1, (n + 1)², 4(...) + 2) by expanding and factorising.
+K T-proof-deduction T-expand-factorise
+P prep exp
+C 1.01a
+W M1: expand
+W A1: rewrite in the required form
+Q Show (2k + 1)² + 1 has the form 4m + 2. [2]
+L 4k² + 4k + 2 || M1 || expand
+L = 4(k² + k) + 2 || A1 || factor 4
+A 4(k² + k) + 2
+V expand((2*k+1)**2+1)==expand(4*(k**2+k)+2)
+
+@pconc PROOF
+S Write the concluding statement of a proof, linking the form reached to the claim (k² + k is an integer, so it leaves remainder 2, so not a multiple of 4).
+K T-proof-deduction V-logic
+P pmanip
+C 1.01a
+W E1/A1: conclusion stating why the form proves the claim
+Q Finish: n² + 1 = 4(k² + k) + 2. [1]
+L k² + k is an integer, so n² + 1 leaves remainder 2 on division by 4: never a multiple of 4 || E1 || conclusion
+A not a multiple of 4
+V all(((2*j+1)**2+1)%4==2 for j in range(50))
+
+@pexh PROOF
+S Prove by exhaustion: split into all cases (odd/even, 3k, 3k + 1, 3k + 2) and prove each case.
+K T-proof-exhaustion
+P prep pmanip
+C 1.01a
+W B1/M1: every case listed and each one handled (missing one form, e.g. N = 3k + 2, loses marks)
+Q Prove n² + 1 is never a multiple of 4: the even case. [1]
+L n = 2k: 4k² + 1 leaves remainder 1, not a multiple of 4 || B1 || case
+A remainder 1
+V all(((2*j)**2+1)%4==1 for j in range(50))
+
+@pcex PROOF
+S Disprove a statement with one counter-example: show the hypothesis holds and the conclusion fails, with the working, and say the statement is false.
+K T-counter-example
+C 1.01c
+W M1/B1: valid counter-example with the calculation shown
+W E1/A1: conclusion that the statement is false
+Q Disprove: 2ᵖ ≥ p² for every positive integer p. [1]
+L p = 3: 2³ = 8 < 9 = 3², so the statement is false || B1 || counter-example
+A p = 3
+V 2**3 < 3**2
+
+@plogic PROOF
+S Choose the correct connective between statements P and Q: ⇒ (P implies Q only), ⇐, or ⇔ (both ways).
+K V-logic
+C 1.01b
+W B1: connective, checked both directions
+Q P: x² = 9, Q: x = 3. Connective? [1]
+L x = 3 ⇒ x² = 9, but x² = 9 does not force x = 3 (x = −3): Q ⇒ P, i.e. P ⇐ Q || B1 || test both directions
+A P ⇐ Q
+V solve(x**2-9,x)==[-3,3]
+
+@psq PROOF
+S Prove an inequality by forming a difference and writing it as a square (or multiple of a square), which is ≥ 0.
+K T-proof-deduction T-simplify-fractions
+P pmanip algfrac
+C 1.01a
+W M1: form the difference of the two sides
+W M1: common denominator
+W A1: reach k(a − b)² and state ≥ 0
+Q Prove (a² + b²)/2 ≥ ((a + b)/2)². [3]
+L (a² + b²)/2 − (a + b)²/4 || M1 || difference
+L = (2a² + 2b² − a² − 2ab − b²)/4 || M1 || denominator 4
+L = (a − b)²/4 ≥ 0 || A1 || square
+A proved
+V simplify((a**2+b**2)/2-((a+b)/2)**2-(a-b)**2/4)==0
+
+@pvocab PROOF
+S Use number vocabulary precisely (integer, rational, irrational, prime, real) and choose numbers of the right kind for a proof.
+K V-logic T-counter-example
+C 1.01c
+W M1: numbers chosen that satisfy the hypothesis (e.g. both irrational)
+Q Choose two irrational numbers whose sum is rational. [1]
+L √2 and −√2 (both irrational); sum 0 is rational || M1 || correct kinds
+A √2, −√2
+V (sqrt(2)+(-sqrt(2))).is_rational and not sqrt(2).is_rational
+
+@reject EXAM
+S Reject a root that the context or condition rules out (a > 5, length > 0, t > 0, positive gradient) and say why.
+K V-detailed-reasoning V-context
+P qfac
+C 1.02f
+W B1: invalid root named and the reason written
+Q a² − 9a + 15 = 0 and a > 5. Which root? [1]
+L a = (9 − √21)/2 ≈ 2.21 is rejected since a > 5; a = (9 + √21)/2 || B1 || reason
+A a = (9 + √21)/2
+V set(solve(a**2-9*a+15,a))=={(9-sqrt(21))/2,(9+sqrt(21))/2}
+
+@verify EXAM
+S Verify a given fact by substitution, showing the substituted expression and the result.
+K V-show-that
+C 1.02j
+W B1: substitution shown and the result stated
+Q Verify y = 0 when x = 4 on y = x² − 3x − 4. [1]
+L 16 − 12 − 4 = 0 ✓ || B1 || shown
+A verified
+V (x**2-3*x-4).subs(x,4)==0
+
+@modcrit EXAM
+S Criticise or refine a pure-maths model in context: its valid range, whether it fits a known value (t = 0), what a constant adds, and over- or under-estimates.
+K M-model-critique V-context
+C 1.03c 1.06i
+W B1/M1: specific reason linked to the context (value at t = 0, range of validity)
+W B1/A1: comparison or suggestion stated with numbers
+Q A model gives V = 1925 at t = 0 but the real start was 1900. Comment. [2]
+L model value at t = 0 is 1925 || B1 || evaluate
+L close to 1900 (1.3% too high), so it broadly supports the model || B1 || compare
+A broadly supports
+V abs(Rational(1925-1900,1900)*100-Float('1.32'))<0.01

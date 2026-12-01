@@ -1,0 +1,537 @@
+@units MECH
+S Use SI units and convert (km → m, minutes ↔ seconds) before and after calculating; give answers with units.
+K R-units-si
+C 3.01a
+W A1: answer converted to the unit asked
+Q 701 s in minutes. [1]
+L 701 ÷ 60 = 11.7 minutes || A1 || convert
+A 11.7 minutes
+V abs(Rational(701,60)-Float('11.68'))<0.01
+
+@dunits MECH learn-last
+S Use derived quantities and units: velocity m s⁻¹, acceleration m s⁻², force N = kg m s⁻², weight N.
+K R-units-si
+P units
+C 3.01b
+W B1: unit built from base units
+Q Show 1 N = 1 kg m s⁻². [1]
+L F = ma: kg × m s⁻² || B1 || units of F = ma
+A kg m s⁻²
+V verbal
+
+@kinlang MECH
+S Use kinematics language exactly: displacement vs distance, velocity vs speed, deceleration as a positive magnitude, 'at rest' means v = 0.
+K R-kin-graphs
+C 3.02a
+W B1: quantity stated with the right word, sign and units
+Q a = −11 m s⁻². Deceleration? [1]
+L deceleration 11 m s⁻² (positive) || B1 || magnitude
+A 11 m s⁻²
+V abs(-11)==11
+
+@suvat MECH
+S Choose the suvat equation that links the three known quantities and the one wanted, and solve it.
+K F-suvat T-suvat-problems
+P signs
+C 3.02d
+W M1: correct suvat equation with the values
+W A1: answer with units
+Q u = 15, a = −0.3, v = 0. Time? [1]
+L v = u + at: 0 = 15 − 0.3t, t = 50 s || B1 || choose equation
+A 50 s
+V solve(15-Rational(3,10)*t,t)==[50]
+
+@suvatq MECH
+S Solve a suvat equation that is quadratic in t (s = ut + ½at²) and choose the positive (relevant) root.
+K F-suvat T-solve-quadratic
+P suvat qform
+C 3.02d
+W M1: s = ut + ½at² set up
+W A1: three-term quadratic
+W A1: positive root
+Q −2 = 3.5t − 4.9t². Find t. [2]
+L 4.9t² − 3.5t − 2 = 0 || M1 || rearrange to = 0
+L t = 1.09 s (positive root) || A1 || reject the negative root
+A 1.09 s
+V abs(max(solve(Rational(49,10)*t**2-Rational(7,2)*t-2,t))-1.0899).evalf()<0.001
+
+@signs MECH
+S Choose a positive direction and give u, a, s the right signs (vertical motion: a = −g if up is positive), including after a string breaks.
+K F-suvat R-weight
+P units
+C 3.02d 3.03f
+W M1: signs consistent with the chosen direction
+W A1: correct equation
+Q Ball thrown up at 3.5 m s⁻¹ from 2 m above the ground. s, u, a to the ground (up positive)? [2]
+L s = −2, u = 3.5, a = −9.8 || M1 || signs
+L −2 = 3.5t − 4.9t² || A1 || equation
+A −2 = 3.5t − 4.9t²
+V Rational(1,2)*(-Rational(98,10))==-Rational(49,10)
+
+@derivesuvat MECH learn-last
+S Derive the suvat equations from the velocity–time graph (gradient a, area s) or by integrating constant acceleration.
+K F-suvat R-kin-graphs
+P vtarea
+C 3.02d
+W M1: area of the trapezium = ½(u + v)t; with v = u + at gives s = ut + ½at²
+Q Derive s = ut + ½at² from v = u + at. [1]
+L s = ∫₀ᵗ (u + aτ) dτ = ut + ½at² || M1 || integrate
+A s = ut + ½at²
+V integrate(u+a*x,(x,0,t))==u*t+a*t**2/2
+
+@vtsketch MECH
+S Sketch a velocity–time graph for a multi-stage journey with key values labelled.
+K R-kin-graphs T-kin-graph
+C 3.02b
+W B1: correct shape (straight segments for constant acceleration)
+W B1: key values labelled
+Q Shape for: accelerate to 10, constant, then decelerate to rest. [1]
+L rising line, horizontal line, falling line to v = 0 || B1 || shape
+A trapezium
+V verbal
+
+@vtgrad MECH
+S Find acceleration as the gradient of a velocity–time graph.
+K R-kin-graphs
+C 3.02c
+W M1: gradient (change in v ÷ change in t)
+W A1: value with sign
+Q v falls from 4 to 0 between t = 5 and t = 8. Acceleration? [2]
+L (0 − 4)/(8 − 5) || M1 || gradient
+L −4/3 m s⁻² || A1 || value
+A −4/3 m s⁻²
+V Rational(0-4,8-5)==Rational(-4,3)
+
+@vtarea MECH
+S Find displacement as the area under a velocity–time graph (areas below the axis negative; distance adds magnitudes).
+K R-kin-graphs
+P vtgrad
+C 3.02c
+W M1: areas of trapezia/triangles
+W A1: displacement or distance
+Q v rises 0 → 6 over 25 s. Distance? [1]
+L ½ × 25 × 6 = 75 m || M1 || triangle
+A 75 m
+V Rational(1,2)*25*6==75
+
+@vttime MECH
+S Find an unknown time on a velocity–time graph from a given total distance or total time (area equation).
+K R-kin-graphs T-kin-graph
+P vtarea
+C 3.02c
+W M1: area (or time) equation in T
+W A1: T
+Q 0 → 15 m s⁻¹ in 30 s, constant for T s, 15 → 0 in 50 s; total 1950 m. T? [2]
+L ½(30)(15) + 15T + ½(50)(15) = 1950 || M1 || area
+L T = 90 || A1 || solve
+A 90 s
+V solve(Rational(1,2)*30*15+15*T+Rational(1,2)*50*15-1950,T)==[90]
+
+@avgspeed MECH
+S Find average speed = total distance ÷ total time.
+K R-kin-graphs
+P vtarea
+C 3.02a
+W M1: total distance ÷ total time
+W A1: value
+Q 940 m in 150 s. [2]
+L 940 ÷ 150 || M1 || divide
+L 6.27 m s⁻¹ || A1 || value
+A 6.27 m s⁻¹
+V abs(Rational(940,150)-Float('6.267'))<0.001
+
+@twobody MECH
+S Model two bodies with their own displacement expressions (allow for a later start) and equate positions to find when they meet or are level.
+K T-suvat-problems F-suvat
+P suvat suvatq
+C 3.02d
+W M1: displacement of each body (time shift for the later one)
+W M1: equate
+W A1: times
+Q Car s = 2t², motorcycle s = 16(t − 1.5). When level? [3]
+L 2t² = 16(t − 1.5) || M1 || equate
+L t² − 8t + 12 = 0 || M1 || quadratic
+L t = 2, 6 || A1 || both
+A 2 s and 6 s
+V solve(2*t**2-16*(t-Rational(3,2)),t)==[2,6]
+
+@maxsep MECH
+S Find the maximum separation between two bodies (separation is a quadratic in t: complete the square or use the midpoint of the meeting times).
+K R-completed-square R-stationary
+P twobody vtx
+C 3.02d
+W B1: time of maximum
+W M1: separation at that time
+W A1: value
+Q Separation 16(t − 1.5) − 2t² for 2 < t < 6. Maximum? [3]
+L at t = 4 (midway between 2 and 6) || B1 || symmetry
+L 16(2.5) − 32 || M1 || evaluate
+L 8 m || A1 || value
+A 8 m
+V (16*(t-Rational(3,2))-2*t**2).subs(t,4)==8
+
+@vcalc MECH
+S Differentiate with respect to time: v = ds/dt, a = dv/dt, then substitute the time.
+K R-kinematics-calculus R-power-rule-diff
+P dpow
+C 3.02f
+W M1: differentiate
+W A1: value at the time
+Q s = 9t² − 1.5t³. Velocity at t = 5. [2]
+L v = 18t − 4.5t² || M1 || ds/dt
+L v(5) = −22.5 m s⁻¹ || A1 || substitute
+A −22.5 m s⁻¹
+V diff(9*t**2-Rational(3,2)*t**3,t).subs(t,5)==Rational(-45,2)
+
+@vint MECH
+S Integrate with respect to time: v = ∫a dt, s = ∫v dt, finding the constant from a given condition, or a definite integral for displacement.
+K R-kinematics-calculus R-power-rule-int
+P ipow findc
+C 3.02f
+W M1: integrate
+W M1: constant from the condition
+W A1: expression
+Q a = 4t − 9 and v = 2 at t = 1. Find v. [3]
+L v = 2t² − 9t + c || M1 || integrate
+L 2 = 2 − 9 + c, c = 9 || M1 || condition
+L v = 2t² − 9t + 9 || A1 || expression
+A v = 2t² − 9t + 9
+V diff(2*t**2-9*t+9,t)==4*t-9 and (2*t**2-9*t+9).subs(t,1)==2
+
+@rest MECH
+S Find when a particle is at rest by solving v = 0, rejecting negative times.
+K R-kinematics-calculus T-solve-quadratic
+P vcalc qfac
+C 3.02f 3.02a
+W M1: v = 0 solved
+W A1: valid time(s)
+Q v = 2t² − 9t + 9. When at rest? [2]
+L (2t − 3)(t − 3) = 0 || M1 || solve
+L t = 1.5 s and 3 s || A1 || times
+A 1.5 s, 3 s
+V solve(2*t**2-9*t+9,t)==[Rational(3,2),3]
+
+@maxv MECH
+S Find a maximum or minimum velocity (a = dv/dt = 0) or greatest displacement (v = 0) and its value.
+K R-kinematics-calculus R-stationary
+P vcalc stat
+C 3.02f 1.07n
+W M1: set the derivative to 0
+W A1: time
+W A1: maximum/minimum value
+Q s = 9t² − 1.5t³. Greatest displacement. [3]
+L v = 18t − 4.5t² = 0 || M1 || v = 0
+L t = 4 (t = 0 is the start) || A1 || time
+L s = 144 − 96 = 48 m || A1 || value
+A 48 m
+V (9*t**2-Rational(3,2)*t**3).subs(t,4)==48
+
+@totdist MECH
+S Find the total distance when the particle changes direction: integrate separately on each side of the time it is at rest and add magnitudes.
+K R-kinematics-calculus R-definite-area
+P vint rest areasplit
+C 3.02f 3.02a
+W M1: separate integrals split at v = 0
+W A1: each value
+W A1: total distance
+Q v = 2t² − 9t + 9 from t = 0 to 3. [3]
+L split at t = 1.5 (v = 0): ∫₀^1.5 and ∫_1.5^3 || M1 || separate integrals
+L 45/8 and −9/8 || A1 || each part
+L total 45/8 + 9/8 = 6.75 m || A1 || magnitudes
+A 6.75 m
+V integrate(2*t**2-9*t+9,(t,0,Rational(3,2)))==Rational(45,8) and integrate(2*t**2-9*t+9,(t,Rational(3,2),3))==Rational(-9,8)
+
+@coeffs MECH
+S Find the unknown coefficients of v(t) or x(t) from conditions (initial value at t = 0, a value at a time, zero acceleration at a time) by forming simultaneous equations.
+K R-kinematics-calculus T-simultaneous
+P vcalc sim2
+C 3.02f
+W B1: value at t = 0 gives the constant
+W M1: each further condition as an equation
+W A1: coefficients
+Q v = pt² + qt + 18, v(5) = 9, a(5) = 0. Find p, q. [3]
+L 25p + 5q + 18 = 9 || M1 || v(5)
+L 10p + q = 0 || M1 || a(5)
+L p = 9/25, q = −18/5 || A1 || solve
+A p = 9/25, q = −18/5
+V solve([25*p+5*q+9,10*p+q],[p,q])=={p:Rational(9,25),q:Rational(-18,5)}
+
+@kininterp MECH
+S Interpret a kinematics result in context (s = 0 means back at the start; relative positions; whether it reaches a point).
+K V-context R-kin-graphs
+P kinlang
+C 3.02a
+W E1: meaning stated in context
+Q s = 9t² − 1.5t³ at t = 6? [2]
+L s = 324 − 324 = 0 || M1 || substitute
+L back at O: the boomerang returns to the thrower || E1 || interpret
+A returns to O
+V (9*t**2-Rational(3,2)*t**3).subs(t,6)==0
+
+@weight MECH
+S Use weight W = mg acting down, and the normal reaction R = mg for a body at rest on a horizontal surface with no other vertical forces.
+K R-weight R-newton-laws
+C 3.03f 3.03i
+W B1: R = mg (or W = mg) value
+Q Normal reaction on a 2 kg body at rest on the floor. [1]
+L R = 2 × 9.8 = 19.6 N || B1 || equilibrium vertically
+A 19.6 N
+V 2*g==Rational(196,10)
+
+@fdiag MECH
+S Draw a force diagram with every force on one body, correctly directed and labelled (weight, tension, normal reaction, friction).
+K T-force-diagram
+P weight
+C 3.03a
+W B1: all forces present, directions correct, labelled
+Q A crate with a car inside is lifted by a cable. Forces on the crate? [1]
+L cable tension up; weight of the crate down; normal reaction from the car pushing down on the crate floor || B1 || all forces
+A tension up, weight down, reaction down
+V verbal
+
+@n2l MECH
+S Apply Newton's second law F = ma to one body: resultant force in the direction of acceleration = mass × acceleration.
+K R-newton-laws T-n2l
+P fdiag
+C 3.03c
+W M1: resultant force = ma with the right number of terms
+W A1: answer
+Q T − 4.5 = 0.6 × 3.5. Find T. [2]
+L T − 4.5 = 2.1 || M1 || N2L
+L T = 6.6 N || A1 || solve
+A 6.6 N
+V solve(T-Rational(45,10)-Rational(6,10)*Rational(35,10),T)==[Rational(33,5)]
+
+@n2lsys MECH
+S Apply N2L to the whole system of connected bodies (internal forces cancel) to find the acceleration or a driving force.
+K T-n2l T-connected-particles
+P n2l
+C 3.03c
+W M1: whole-system equation with the right number of terms
+W A1: value
+Q Cable tension 9500 N lifts total mass 885 kg. Acceleration? [2]
+L 9500 − 885g = 885a || M1 || whole system
+L a = 0.934 m s⁻² || A1 || solve
+A 0.934 m s⁻²
+V abs((9500-885*g)/885-Float('0.934'))<0.001
+
+@n2lpart MECH
+S Apply N2L to one part of a connected system to find a tension or reaction between parts.
+K T-n2l T-connected-particles
+P n2lsys
+C 3.03c
+W M1: N2L for one part only
+W A1: correct equation
+W A1: force
+Q Truck B (1000 kg) pulled with a = 0.5, resistance 950 N. Coupling tension? [2]
+L T − 950 = 1000 × 0.5 || M1 || N2L for B
+L T = 1450 N || A1 || solve
+A 1450 N
+V 950+1000*Rational(1,2)==1450
+
+@pulley MECH
+S Write N2L for each particle connected over a pulley, with the same tension and the same magnitude of acceleration, each in its own direction of motion.
+K T-connected-particles M-string-pulley T-n2l
+P n2l
+C 3.03c
+W M1: an equation for each particle (three terms)
+W A1: both correct
+Q 5 kg and 3 kg over a smooth pulley. Equations. [2]
+L 5g − T = 5a || M1 || heavier falls
+L T − 3g = 3a || A1 || lighter rises
+A 5g − T = 5a, T − 3g = 3a
+V solve([5*g-T-5*a,T-3*g-3*a],[a,T])=={a:Rational(49,20),T:Rational(147,4)}
+
+@solveaT MECH
+S Solve the connected-particle equations simultaneously for the acceleration and tension.
+K T-connected-particles T-simultaneous
+P pulley sim2
+C 3.03c
+W M1: eliminate a (or T)
+W A1: value
+Q Solve 5g − T = 5a, T − 3g = 3a. [2]
+L add: 2g = 8a, a = 2.45 || M1 || eliminate T
+L T = 3g + 3a = 36.75 N || A1 || substitute
+A a = 2.45 m s⁻², T = 36.75 N
+V 3*g+3*Rational(49,20)==Rational(147,4)
+
+@pulleyforce MECH
+S Find the force exerted by the string on a pulley: the two tensions combined (2T when both strings are vertical).
+K M-string-pulley
+P solveaT
+C 3.03c
+W B1: force = 2T
+W A1: value
+Q T = 67.2 N on both vertical sides. Force on the pulley. [2]
+L 2T || B1 || both strings pull down
+L 134 N || A1 || value
+A 134 N
+V abs(2*Float('67.2')-134.4)<1e-9
+
+@breaks MECH
+S Analyse motion after a string breaks or a particle hits the floor: the speed at that moment becomes u, and the new acceleration comes from the new forces (often g).
+K T-connected-particles T-suvat-problems
+P solveaT suvat
+C 3.03c 3.02d
+W M1: speed at the break from the first stage
+W M1: new acceleration for the next stage
+W A1: distance/time
+Q P rises 2.5 m with a = 2.45 then the string goes slack. Extra height? [2]
+L v² = 2 × 2.45 × 2.5 = 12.25 || M1 || speed at slack
+L 0 = 12.25 − 2g h, h = 0.625 m || A1 || free under gravity
+A 0.625 m
+V solve(Rational(49,4)-2*g*h,h)==[Rational(5,8)]
+
+@phases MECH
+S Combine the stages of a multi-phase motion (total distance or total time from each phase).
+K T-suvat-problems
+P breaks
+C 3.02d
+W A1: total with each phase included
+Q Stage 1 lasts 0.802 s, stage 2 lasts 0.589 s. Total time. [1]
+L 1.39 s || A1 || add
+A 1.39 s
+V abs(Float('0.802')+Float('0.589')-1.391)<1e-9
+
+@equil MECH
+S Resolve forces in two perpendicular directions for a particle in equilibrium and solve the equations.
+K T-equilibrium
+P fdiag sim2
+C 3.03n 3.03k
+W M1: resolve both ways
+W A1: equations
+W A1: values
+Q At rest: F₁ = 3F₂ + 30 and 2F₁ + F₂ = 88. [2]
+L 2(3F₂ + 30) + F₂ = 88 || M1 || substitute
+L F₂ = 4, F₁ = 42 || A1 || solve
+A F₁ = 42, F₂ = 4
+V solve([a-3*b-30,2*a+b-88],[a,b])=={a:42,b:4}
+
+@equilvec MECH
+S Find a missing force for equilibrium with i, j components: the vector sum of all forces is zero.
+K T-equilibrium
+P vnot
+C 3.03n 1.10g
+W M1: F₁ + F₂ + F₃ = 0
+W A1: components
+Q Forces (7, −6) and (2, 5). Third force for equilibrium? [1]
+L −(9, −1) = (−9, 1) || A1 || sum zero
+A (−9, 1)
+V -(Matrix([7,-6])+Matrix([2,5]))==Matrix([-9,1])
+
+@fmavec MECH
+S Use F = ma with vectors: resultant force vector = m × acceleration vector; magnitude by Pythagoras if needed.
+K R-newton-laws T-n2l T-vectors
+P vnot n2l
+C 3.03d 1.10g
+W M1: F = ma in vector form
+W A1: vector / value
+Q Resultant (6, 4) N on 2.5 kg. Acceleration? [2]
+L (6, 4) = 2.5a || M1 || F = ma
+L a = (2.4, 1.6) m s⁻² || A1 || divide
+A (2.4, 1.6)
+V Matrix([6,4])/Rational(5,2)==Matrix([Rational(12,5),Rational(8,5)])
+
+@dirmotion MECH
+S Deduce the direction of motion from the resultant force (e.g. zero j-component and positive i-component: keeps moving east).
+K R-newton-laws
+P fmavec
+C 3.03d
+W E1: direction from the sign of each resultant component
+Q Resultant 400i + 0j N on a ship moving east. Direction? [1]
+L positive i-resultant, so it keeps accelerating east || E1 || sign
+A east
+V 350+250-200==400
+
+@n1l MECH
+S Use Newton's first law: zero resultant force in a direction means no change of velocity in that direction.
+K R-newton-laws
+C 3.03b
+W E1: zero resultant ⇒ constant velocity (no motion starts) in that direction
+Q j-forces sum to 0 on a ship moving east. North–south motion? [1]
+L none: zero resultant in j, so its j-velocity (0) stays 0 || E1 || first law
+A none
+V 300-300==0
+
+@n3l MECH
+S Use Newton's third law: the force of A on B equals the force of B on A in size and is opposite in direction (crate pushes down on the car floor).
+K R-newton-laws
+C 3.03h
+W B1: paired forces equal and opposite on different bodies
+Q The floor pushes up on a crate with 8910 N. Force of the crate on the floor? [1]
+L 8910 N downwards || B1 || third law
+A 8910 N down
+V verbal
+
+@friction MECH
+S Find the friction force on a body at rest from equilibrium (friction balances the other forces along the surface, directed against the tendency to move).
+K T-equilibrium M-smooth-rough
+P equil smooth
+C 3.03r 3.03k
+W B1: friction value with justification
+Q Tensions 3g and 2g on either side of B at rest. Friction? [1]
+L F = 3g − 2g = g towards the smaller tension || B1 || balance
+A g N
+V 3*g-2*g==g
+
+@smooth MECH
+S Use the smooth/rough model: smooth surfaces give no friction; rough surfaces give friction opposing (the tendency to) motion.
+K M-smooth-rough
+C 3.03j
+W B1: friction included/omitted correctly
+Q A block on a rough table tends to move towards P. Friction direction? [1]
+L away from P (opposing the tendency to move) || B1 || direction
+A away from P
+V verbal
+
+@particle MECH
+S Explain the particle model (mass at a point, size ignored) and its effects, e.g. a real block has length so reaches the pulley sooner.
+K M-particle M-model-critique
+C 3.03a
+W B1: modelling factor in context
+Q Why might a block reach the pulley when the model says it stops short? [1]
+L the block has size; the particle model ignores its length || B1 || dimension
+A size ignored
+V verbal
+
+@string MECH
+S Explain the effects of the light inextensible string and smooth pulley assumptions (same tension throughout, equal accelerations).
+K M-string-pulley
+C 3.03c
+W B1: consequence stated
+Q If the pulley is not smooth, effect on the tension? [1]
+L the tension is different on the two sides of the pulley || B1 || consequence
+A tensions differ
+V verbal
+
+@airres MECH
+S Name air resistance (or other ignored forces) as a reason motion differs from the model.
+K M-air-resistance M-model-critique
+C 3.03f
+W B1: factor that would reduce the distance
+Q Why does Q travel less far than predicted? [1]
+L air resistance acts against its motion || B1 || factor
+A air resistance
+V verbal
+
+@improve MECH
+S Suggest an improvement to a mechanics model (include air resistance, friction at the pulley, mass of the string, size of the bodies).
+K M-model-critique
+P airres string
+C 3.03j
+W B1: valid improvement
+Q One improvement to a pulley model. [1]
+L include friction at the pulley || B1 || refinement
+A model pulley friction
+V verbal
+
+@gvaries MECH learn-last
+S Know that g is about 9.8 m s⁻² near the Earth's surface but varies slightly with place and height, so answers using g = 9.8 are approximations.
+K M-air-resistance
+P weight
+C 3.03g
+W B1: statement and its effect on accuracy
+Q Why give answers to 2 or 3 s.f. when g = 9.8 is used? [1]
+L g is only known to 2–3 s.f. and varies with location || B1 || accuracy
+A as stated
+V verbal

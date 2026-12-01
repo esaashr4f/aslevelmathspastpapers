@@ -1,15 +1,16 @@
 # Resume note: atomic skill list (data/skills.json)
 
-Status at pause: DESIGN STAGE. data/skills.json holds a draft outline only ("partial": true): 326 skill statements across all 15 areas, ids provisional (S-AREA-nnn in outline order). No other fields filled. analysis/skills-coverage.json is a placeholder (mapping not started).
+Status: DONE. data/skills.json is complete (no "partial" flag); ids are FROZEN.
 
-Done
-- Read all inputs (plan, profile, writing standard, old-spec rule, the Map; knowledge.json, knowledge-working-*, templates, templates-assign, knowmap, spec/outcomes).
-- Read every marking point of all 531 parts (dumps grouped by template section: tools/builds/skills/by-{pure,statistics,mechanics}.txt; regenerate with `python3 tools/builds/skills/make_dumps.py` from repo root).
-- Note: the analysis files contain 1415 marking points (rows) worth 1425 marks (some rows are B2/M2/A3), not 1425 rows.
-- Outline: tools/builds/skills/outline.txt (AREA|statement), designed from those marking points.
+## What exists
+- data/skills.json: 301 skills in 14 areas (ALG 54, MECH 44, CAL 30, TRIG 30, STATS 29, COORD 23, EXPLOG 23, PROB 17, VEC 13, HT 10, BIN 9, PROOF 8, LDS 8, EXAM 3). Each skill has: id (S-AREA-nnn), n (learning order), key, area, statement, knowledge ids, prereqs (ids), combines_with (ids that share parts), templates, working (mark: action), example (question, lines with marks, answer, sympy check), parts (paper, q, marking-point indices, marks), marks_weight, group (examined | learn-last), spec.
+- analysis/skills-coverage.json: 1415/1415 marking points and 1425/1425 marks covered, uncovered = []; 104/104 spec outcomes have at least one skill; by_skill weights, unlock weights, learn-last list, and the full per-point mapping (paper -> q -> each marking point -> skill ids). The walkthroughs (data/question-walkthroughs.json) should be built from this mapping.
+- tools/builds/skills/ids-frozen.txt: id -> key. Never renumber or delete; the Map links to these ids. A new skill gets a new id appended by hand (next number in its area).
 
-Next steps
-1. Turn outline into a Python definition (tools/builds/skills/skills_def.py): per skill key, area, statement (sharpen to specific actions), knowledge ids, prereq keys, spec codes, group, working (from knowledge-working mark_lines), example with lines/marks + a sympy check. Trim/merge toward ~280-300.
-2. Write tools/builds/skills/mapping.py: for every part (p{n}-{slug} q) a list of skill keys, one entry per marking point ("a+b" when two skills earn it).
-3. Build script: validate (ids unique, refs exist, acyclic), compute parts/marks_weight (marks per point = digit in code, split across skills)/templates (from templates-assign of used parts)/combines_with (co-occurrence), learning order n = Kahn topological sort with max-marks_weight priority, learn-last (group-2 items + any zero-weight skill) at the end; write data/skills.json and analysis/skills-coverage.json; check every spec/outcomes.json code has ≥1 skill.
-4. Iterate until uncovered = [].
+## How to rebuild (from repo root)
+- `python3 tools/builds/skills/build.py` validates and writes both JSON files. It fails if: duplicate ids/keys, unknown knowledge/spec/prereq refs, a prerequisite cycle, an examined skill depending on a learn-last one, any marking point unmapped or with the wrong token count, any spec outcome without a skill, any example check false, or a defined key missing from ids-frozen.txt.
+- Sources: tools/builds/skills/defs/*.txt (skill definitions; format at top of 01-alg.txt), tools/builds/skills/mapping.txt (one token per marking point; `a+b` = earned jointly, marks split equally), defs_parse.py (parser + sympy checks), mapcheck.py (quick token-count check), make_dumps.py (regenerates the marking-point dumps by template).
+- Learning order: Kahn topological sort; among available skills the one with the largest unlock weight (own marks_weight + marks of every skill depending on it) first; learn-last skills after all examined ones.
+- learn-last (9): bearing 1.05b, decay 1.06i, vunit 1.10e, sysquota 2.01d, cumfreq 2.02a, dunits 3.01b, derivesuvat 3.02d, gvaries 3.03g, plus clean 2.02j (in spec, zero marks in the papers).
+- Examples: 269 checked by sympy; 32 are verbal (no number to check) and are labelled so in the JSON.
+- After the audit of knowledge-working-A (analysis/audit-A-fixes.json) the working lines for idx, disc, hidback, nosol, incdec and pexh were aligned with the corrected claims; no skill uses the flagged claims.

@@ -1,0 +1,93 @@
+from lib import N
+
+V = "Vectors"
+
+N("N-VEC-operations", "Adding vectors and multiplying by scalars", V, ["T-vectors"], ["1.10a", "1.10d"],
+  "Vectors add component by component (nose to tail on a diagram); k(xi + yj) = kxi + kyj. Subtraction a − b = a + (−b) reverses b. A vector equation is two equations, one per component.",
+  ("Given a = 3i − 2j and b = −i + 4j, find 2a − 3b, and find p, q with pa + qb = 5i + 0j.",
+   "2a = 6i − 4j, 3b = −3i + 12j.",
+   "Subtract component by component.",
+   "For p, q: i: 3p − q = 5, j: −2p + 4q = 0.",
+   "2a − 3b = 9i − 16j. p = 2, q = 1."),
+  [("Addition and scaling act on components.", "F-VECTOR"),
+   ("Equal vectors have equal components, giving one equation per component.", "F-VECTOR"),
+   ("Solve the two simultaneous equations.", "N-ALG-simultaneous-linear")],
+  tpl=["vectors-coordinates", "vector-forces-equilibrium-n2l"], kw=r"[ij]|vector|column",
+  chk="import sympy; p,q=sp.symbols('p q'); assert sp.solve([3*p-q-5,-2*p+4*q],[p,q])=={p:2,q:1}; assert (2*3-3*(-1),2*(-2)-3*4)==(9,-16)")
+
+N("N-VEC-magnitude", "Magnitude of a vector", V, ["R-vector-magnitude"], ["1.10c"],
+  "|xi + yj| = √(x² + y²).",
+  ("Find the magnitude of −5i + 12j and a unit vector in its direction.",
+   "Pythagoras on the components.",
+   "√(25 + 144) = 13.",
+   "Divide the vector by 13.",
+   "13; unit vector (−5i + 12j)/13."),
+  [("The components are the legs of a right-angled triangle whose hypotenuse is the vector.", "F-VECTOR"),
+   ("Pythagoras.", "F-EUCLID"),
+   ("Scaling by 1/|v| keeps the direction and gives length 1.", "F-VECTOR")],
+  tpl=["vectors-coordinates", "vector-forces-equilibrium-n2l"], kw=r"magnitude|\||length|speed|unit",
+  chk="assert sp.sqrt(25+144)==13")
+
+N("N-VEC-direction", "Direction of a vector and converting to components", V, ["R-vector-magnitude"], ["1.10c"],
+  "The direction of xi + yj is the angle θ from the positive x-axis with tan θ = y/x, choosing the quadrant from the signs of x and y. A vector of magnitude r at angle θ is r cos θ i + r sin θ j.",
+  ("Find the angle that −3i + 4j makes with the positive x-direction; and write a force of 10 N at 30° to i in components.",
+   "tan⁻¹(4/3) ≈ 53.1° is the angle with the NEGATIVE x-axis, since x < 0, y > 0.",
+   "So θ = 180° − 53.1°.",
+   "10 cos 30° i + 10 sin 30° j.",
+   "θ ≈ 126.9°. Force = 5√3 i + 5 j ≈ 8.66i + 5j N."),
+  [("A vector of length r at angle θ ends at r × (cos θ, sin θ).", "F-UNITCIRCLE"),
+   ("tan θ = y/x is the gradient.", "N-TRIG-tan"),
+   ("tan⁻¹ only returns angles between −90° and 90°; use the signs of the components to pick the quadrant.", "N-TRIG-symmetry")],
+  tpl=["vectors-coordinates", "vector-forces-equilibrium-n2l"], kw=r"angle|direction|bearing|°",
+  chk="assert abs(180-float(sp.deg(sp.atan(sp.Rational(4,3))))-126.87)<0.01 and 10*sp.cos(sp.pi/6)==5*sp.sqrt(3)")
+
+N("N-VEC-position", "Position vectors and AB = b − a", V, ["R-vector-geometry", "T-vectors"], ["1.10e"],
+  "The position vector of A is a = OA. The vector from A to B is AB = b − a.",
+  ("A has position vector 2i + 5j and B has 7i − 1j. Find AB and the position vector of the midpoint M.",
+   "AB = b − a.",
+   "(7 − 2)i + (−1 − 5)j.",
+   "m = a + ½AB.",
+   "AB = 5i − 6j; m = 4.5i + 2j."),
+  [("Going from A to B can be done via O: AB = AO + OB = −a + b.", "F-VECTOR"),
+   ("Halfway is half the displacement.", "N-COORD-midpoint")],
+  tpl=["vectors-coordinates", "vectors-geometry-proof"], kw=r"position|→|AB|OA|O[A-Z]",
+  chk="assert (7-2,-1-5)==(5,-6) and (2+2.5,5-3)==(4.5,2)")
+
+N("N-VEC-distance", "Distance between two points from position vectors", V, ["R-vector-magnitude", "R-vector-geometry"], ["1.10f"],
+  "The distance between A and B is |b − a|.",
+  ("Find the distance between points with position vectors 3i − 2j and −1i + 1j.",
+   "b − a = −4i + 3j.",
+   "Magnitude.",
+   "√(16 + 9).",
+   "5."),
+  [("AB = b − a.", "N-VEC-position"),
+   ("Its length is its magnitude.", "N-VEC-magnitude")],
+  tpl=["vectors-coordinates"], kw=r"distance|\|",
+  chk="assert sp.sqrt(16+9)==5")
+
+N("N-VEC-parallel-collinear", "Parallel vectors and collinear points", V, ["R-vector-geometry", "T-vectors"], ["1.10d", "1.10g"],
+  "u and v (non-zero) are parallel exactly when u = kv for some scalar k. Points A, B, C are collinear when AB is parallel to BC (or AC) AND the two vectors share a point (B).",
+  ("Show that A(1, 2), B(4, 6), C(10, 14) are collinear, and find AB : BC.",
+   "AB = 3i + 4j; BC = 6i + 8j.",
+   "BC = 2 AB.",
+   "Parallel with a common point B.",
+   "BC = 2AB so they are parallel, and both pass through B: collinear. AB : BC = 1 : 2."),
+  [("Scaling a vector keeps or reverses its direction.", "F-VECTOR"),
+   ("Vectors from position vectors.", "N-VEC-position"),
+   ("Two parallel lines through a common point are the same line.", "F-EUCLID")],
+  tpl=["vectors-coordinates", "vectors-geometry-proof"], kw=r"parallel|collinear|straight line|ratio",
+  chk="assert (6,8)==tuple(2*v for v in (3,4))")
+
+N("N-VEC-geometry", "Proving geometric facts with vectors", V, ["R-vector-geometry", "T-vectors", "T-proof-deduction"], ["1.10g", "1.10e"],
+  "Name the basic vectors (e.g. OA = a, OB = b), express every route as a combination of them, and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
+  ("OACB is a parallelogram with OA = a, OB = b. M is the midpoint of AC. Express OM, and show the diagonals bisect each other.",
+   "OC = a + b. AC = b.",
+   "OM = a + ½b.",
+   "The midpoint of OC is ½(a + b); the midpoint of AB is a + ½(b − a) = ½(a + b).",
+   "OM = a + ½b. Both diagonals have midpoint ½(a + b): they bisect each other."),
+  [("Routes add nose to tail.", "N-VEC-operations"),
+   ("Midpoints are halfway along a displacement.", "N-VEC-position"),
+   ("Non-parallel a and b give unique coefficients, so equal combinations mean equal coefficients.", "F-VECTOR"),
+   ("Each step of the argument is a deduction.", "N-PROOF-deduction")],
+  tpl=["vectors-geometry-proof", "vectors-coordinates"],
+  chk="a,b=sp.symbols('a b'); assert sp.expand(a+sp.Rational(1,2)*(b-a)-(a+b)/2)==0")
