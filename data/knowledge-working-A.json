@@ -6995,6 +6995,515 @@
    "questions": 31
   },
   {
+   "id": "T-simplify-fractions",
+   "name": "Simplifying algebraic fractions",
+   "premises": [
+    {
+     "statement": "A/B = (AC)/(BC) for any C ≠ 0: multiplying or dividing top and bottom by the same non-zero quantity does not change the value.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A/C + B/C = (A + B)/C; to add fractions with different denominators, first rewrite them over a common denominator.",
+     "kind": "established result"
+    },
+    {
+     "statement": "(A + B)/C = A/C + B/C (a sum over a single denominator may be split term by term), but C/(A + B) ≠ C/A + C/B.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Only FACTORS (things multiplied) can be cancelled between numerator and denominator, never individual terms of a sum.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Index form: 1/xⁿ = x⁻ⁿ, √x = x^(1/2).",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "(x² − 9)/(x² + x − 6): factorise: (x − 3)(x + 3)/((x + 3)(x − 2)). The common FACTOR (x + 3) cancels: (x − 3)/(x − 2). Check at x = 4: (16 − 9)/(16 + 4 − 6) = 7/14 = 0.5 and (4 − 3)/(4 − 2) = 0.5 ✓. A wrong cancellation: (x + 6)/(x + 2) 'cancel the x' → 6/2 = 3; at x = 4 the true value is 10/6 ≈ 1.67, not 3. Splitting a numerator is fine: (2x − 3√x)/x² = 2x/x² − 3x^(1/2)/x² = 2x⁻¹ − 3x^(−3/2).",
+   "derivation": [
+    "Cancelling: if numerator = FC and denominator = GC with C ≠ 0, then FC/(GC) = F/G (premise 1, dividing top and bottom by C). So the method is: factorise top and bottom fully, then cancel common factors. How you'd think: cancelling IS dividing top and bottom by the same thing, which only works for a factor of the whole top and whole bottom.",
+    "Adding: a/b + c/d = ad/(bd) + cb/(bd) = (ad + bc)/(bd). With algebra: 2/(x + 1) − 1/(x − 1) = [2(x − 1) − (x + 1)]/[(x + 1)(x − 1)] = (x − 3)/(x² − 1).",
+    "Splitting a single-denominator sum (premise 3) turns a fraction into powers of x ready for calculus: (4 − x²)/x² = 4x⁻² − 1 [P1 specimen 5(b)(i)].",
+    "Clearing denominators in equations: multiply EVERY term of both sides by the denominator: 2 sin x (sin x / cos x) = cos x + 5 ⇒ 2 sin²x = cos²x + 5 cos x [P2 jun2018 7(i)].",
+    "In identities: combine over a common denominator, simplify the numerator using an identity, factorise, then cancel [P1 jun2025 4(a)].",
+    "Restrictions: a cancelled factor must be non-zero, so (x² − 9)/(x² + x − 6) = (x − 3)/(x − 2) only for x ≠ −3 (and x ≠ 2)."
+   ],
+   "statement": "To simplify an algebraic fraction, factorise numerator and denominator completely and cancel common factors (valid where those factors are non-zero). To add or subtract fractions, rewrite over a common denominator: a/b ± c/d = (ad ± bc)/(bd). A fraction whose numerator is a sum may be split term by term; a fraction whose denominator is a sum may not.",
+   "beyond_as": [
+    "⚠ Cancelling changes the domain: (x² − 9)/(x + 3) and x − 3 agree everywhere except x = −3, where the first is undefined (a 'hole' in the graph).",
+    "⚠ Partial fractions (splitting (x − 3)/(x² − 1) into A/(x − 1) + B/(x + 1)) and algebraic division of fractions are A-level Year 2."
+   ],
+   "history": null,
+   "uses": [
+    "Rewrite a fraction as powers before calculus {integrate-powers} {differentiate-powers}: [P1 specimen 5(b)(i)], [P1 jun2019 1(a)], [P1 jun2019 1(c)], [P1 nov2020 1(a)], [P1 nov2020 1(b)], [P1 nov2021 2].",
+    "Clear denominators in trig equations {trig-identity-quadratic}: [P2 jun2018 7(i)], [P2 jun2019 6(a)], [P2 nov2021 5(a)].",
+    "Combine fractions in identity proofs {trig-identity-proof}: [P1 jun2023 1(a)], [P1 jun2025 4(a)].",
+    "Combine over a common denominator in an inequality proof {proof-deduction-algebraic}: [P1 jun2023 7(a)(ii)].",
+    "Factorise and cancel surd/index fractions {indices-surds}: [P1 jun2024 9].",
+    "Rearrange a modelling formula with a surd denominator {optimisation-context}: [P2 nov2020 7(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The rewrite to powers as a separate line: 4/x² = 4x⁻² (B1) [P1 specimen 5(b)(i)].",
+     "The step clearing the cos x denominator shown before the given quadratic [P2 jun2018 7(i)], [P2 nov2021 5(a)].",
+     "Common denominator written (M1) and the numerator simplified (M1) in identities [P1 jun2025 4(a)], [P1 jun2023 1(a)].",
+     "Factorise top and bottom as visible steps before cancelling (M1) [P1 jun2024 9].",
+     "Over denominator 4 in the inequality proof (dM1) [P1 jun2023 7(a)(ii)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "4/x² = 4x⁻²",
+      "mark": "B1",
+      "why": "rewrite before integrating",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "5(b)(i)"
+      }
+     },
+     {
+      "line": "2 sin x (sin x/cos x) = cos x + 5 ⇒ 2 sin²x = cos²x + 5 cos x",
+      "mark": "M1",
+      "why": "tan replaced; multiply through by cos x",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(i)"
+      }
+     },
+     {
+      "line": "2 cos x (sin²x/cos²x) = 3(1 + cos x) ⇒ 2 sin²x = 3 cos x(1 + cos x)",
+      "mark": "M1",
+      "why": "tan² replaced and denominator cleared",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "cos θ/(1 − sin θ) − 1/cos θ = [cos²θ − (1 − sin θ)]/[(1 − sin θ) cos θ]",
+      "mark": "M1",
+      "why": "common denominator (M1*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "= sin θ(1 − sin θ)/[(1 − sin θ) cos θ] = tan θ",
+      "mark": "A1",
+      "why": "factorise and cancel the common factor",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "cos x + sin²x/cos x = (cos²x + sin²x)/cos x",
+      "mark": "M1",
+      "why": "common denominator (dM1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "(a² + b²)/2 − (a + b)²/4 = (2a² + 2b² − a² − 2ab − b²)/4",
+      "mark": "M1",
+      "why": "over denominator 4 (dM1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "a^(5/2)(a − 1)/[a(a^(1/2) − 1)]",
+      "mark": "M1",
+      "why": "factorise numerator and denominator",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "9"
+      }
+     },
+     {
+      "line": "5/x³ = 5x⁻³ ⇒ f′(x) = 3 + 15x⁻⁴",
+      "mark": "M1",
+      "why": "kx⁻⁴ form after rewriting",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "y = V/x² from the surface area, then multiply by (√2 − 1)/(√2 − 1)",
+      "mark": "M1",
+      "why": "rationalise the denominator 1 + √2",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "7(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Multiplying by cos θ or (1 + sin θ) instead of a common denominator [P1 jun2025 4(a)].",
+     "Route via (1 − cos²x)/cos x [P1 jun2023 1(a)].",
+     "Unsimplified derivatives/integrals with isw [P1 jun2019 1(a)], [P1 nov2020 1(b)]."
+    ],
+    "refused": [
+     "Cancelling terms rather than factors, or term-by-term division by a sum [P1 jun2024 9] (examiners' report).",
+     "Combining fractions without a common denominator [P1 jun2025 4(a)] (examiners' report).",
+     "Integrating 4/x² as 4/(3x³) [P1 specimen 5(b)(i)]."
+    ],
+    "dr": "[P2 jun2019 6(a)] and [P1 jun2024 9] (marked DR in the scheme) require every step of clearing/combining fractions to be shown."
+   },
+   "worked_example": {
+    "question": "(a) Simplify (x² − 9)/(x² + x − 6). (b) Write 2/(x + 1) − 1/(x − 1) as a single fraction in its simplest form. [5 marks]",
+    "lines": [
+     {
+      "text": "(x − 3)(x + 3)/((x + 3)(x − 2))",
+      "mark": "M1",
+      "why": "Factorise top (difference of two squares) and bottom."
+     },
+     {
+      "text": "= (x − 3)/(x − 2), for x ≠ −3",
+      "mark": "A1",
+      "why": "Cancel the common factor (x + 3)."
+     },
+     {
+      "text": "= [2(x − 1) − (x + 1)]/[(x + 1)(x − 1)]",
+      "mark": "M1",
+      "why": "Common denominator (x + 1)(x − 1)."
+     },
+     {
+      "text": "= (2x − 2 − x − 1)/(x² − 1)",
+      "mark": "M1",
+      "why": "Expand, minding the minus sign before (x + 1)."
+     },
+     {
+      "text": "= (x − 3)/(x² − 1)",
+      "mark": "A1",
+      "why": "Python 'together' confirms."
+     }
+    ],
+    "answer": "(a) (x − 3)/(x − 2) (b) (x − 3)/(x² − 1)"
+   },
+   "traps": [
+    "Cancelling individual terms [P1 jun2024 9].",
+    "Raising the power in the denominator when integrating 4/x² [P1 specimen 5(b)(i)].",
+    "Errors clearing the denominator (e.g. cos 2x) [P2 jun2018 7(i)] (examiners' report).",
+    "Forgetting to distribute a minus over the whole second numerator.",
+    "Combining fractions with different denominators by adding tops and bottoms [P1 jun2025 4(a)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Is (x² + 4)/(x + 2) = x + 2? Test x = 0 and explain.",
+     "answer": "No: at x = 0 the left side is 2 and the right is 2 — equal by coincidence; at x = 1: 5/3 vs 3. x² + 4 does not have (x + 2) as a factor (x² + 4 ≠ (x + 2)²)."
+    },
+    {
+     "question": "Write (3x² − 2√x + 5)/x in the form ax^p + bx^q + cx^r.",
+     "answer": "3x − 2x^(−1/2) + 5x⁻¹ (each term divided by x)."
+    },
+    {
+     "question": "Why is it valid to cancel (1 − sin θ) in the identity proof, and for which θ does the identity fail?",
+     "answer": "Cancelling divides by (1 − sin θ), valid when it is non-zero. When sin θ = 1 (θ = 90°), cos θ = 0 and the original expression is undefined, so the identity holds wherever both sides are defined."
+    }
+   ],
+   "questions": 14
+  },
+  {
+   "id": "T-solve-quadratic",
+   "name": "Solving quadratics (including disguised quadratics)",
+   "premises": [
+    {
+     "statement": "A quadratic equation in u is au² + bu + c = 0 (a ≠ 0). It can be solved by factorising (zero-product property), completing the square, or the formula u = (−b ± √(b² − 4ac))/(2a).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A 'quadratic in disguise' is an equation that becomes quadratic after substituting u for some expression: u = x³ in x⁶ + 7x³ − 8, u = √x in 3x + 1 = 4√x, u = eˣ in e^(2x) − 4eˣ + 3, u = sin x in 2sin²x + 5 sin x − 3.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Range restrictions on the substituted expression: √x ≥ 0, eˣ > 0, −1 ≤ sin x ≤ 1, x^(3/2) ≥ 0 for real x ≥ 0, (x + 2)² ≥ 0. Values of u outside the range give no solutions.",
+     "kind": "established result"
+    },
+    {
+     "statement": "'Detailed reasoning' (DR) means the analytical method must be written; calculator solutions of the quadratic are not credited. Without DR, solving by calculator (BC) is usually accepted.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "8x⁶ + 7x³ − 1 = 0 looks like a sixth-degree equation. But x⁶ = (x³)², so with u = x³: 8u² + 7u − 1 = 0, (8u − 1)(u + 1) = 0, u = 1/8 or −1. Then x³ = 1/8 ⇒ x = 1/2, and x³ = −1 ⇒ x = −1 (negative numbers DO have real cube roots) [P1 jun2023 6(a)]. Check: 8(1/64) + 7(1/8) − 1 = 1/8 + 7/8 − 1 = 0 ✓. Compare x³ − 7x^(3/2) − 8 = 0: u = x^(3/2): (u − 8)(u + 1) = 0; u = −1 is impossible since x^(3/2) ≥ 0, so only x^(3/2) = 8, x = 8^(2/3) = 4 [P1 nov2020 6(b)].",
+   "derivation": [
+    "Recognise the structure: look for two terms whose powers are in ratio 2 : 1 (x⁶ and x³; x and √x; e^(2y) and e^y; (x + 2)⁴ and (x + 2)²) plus a constant.",
+    "Substitute u for the 'half-power' expression and write the quadratic in u explicitly. How you'd think: once the variable is renamed, it is an ordinary quadratic you already know how to solve.",
+    "Solve for u by factorising or the formula (written out if DR).",
+    "Check each u against the range of the substituted expression (premise 3) and reject impossible values with a stated reason.",
+    "Convert back to the original variable: u = x³ ⇒ x = ∛u; u = √x ⇒ x = u²; u = eˣ ⇒ x = ln u; u = (x + 2)² ⇒ x = −2 ± √u.",
+    "Alternative for √x equations: square both sides — but squaring can introduce extraneous roots, so check in the original equation.",
+    "In context (time, length), reject roots that are negative or violate the situation, and say why."
+   ],
+   "statement": "To solve a quadratic (or disguised quadratic) equation: identify u so that the equation is au² + bu + c = 0; solve for u; reject values of u impossible for the substituted expression or the context; convert each remaining u back to the original variable, giving all solutions.",
+   "beyond_as": [
+    "⚠ Complex roots of the quadratic in u (Δ < 0) are excluded at AS — such factors give 'no real solutions'.",
+    "⚠ Real cube roots exist for negative numbers (∛(−8) = −2), but even roots do not (√(−4) is not real). Some calculators/languages return complex values for (−8)^(1/3); the real cube root is −2.",
+    "⚠ Degree 4 and 6 equations are only solvable this way when they have this special structure; general quartics need other methods."
+   ],
+   "history": null,
+   "uses": [
+    "Disguised quadratics in powers {polynomial-in-disguise}: [P1 nov2020 6(b)], [P2 jun2022 2], [P1 jun2023 6(a)], [P1 jun2024 7(b)], [P1 jun2025 1(b)], [P2 jun2025 8(b)], [P1 jun2019 7(c)].",
+    "Equation with a square root {indices-surds}: [P1 jun2025 1(a)].",
+    "Quadratics in a trig function {trig-identity-quadratic} {trig-multiple-angle}: [P2 specimen 2], [P1 jun2022 4(b)], [P2 jun2018 7(ii)], [P2 nov2021 5(b)], [P2 jun2019 6(b)].",
+    "Quadratics in mechanics (times, meeting) {suvat-constant-acceleration} {two-bodies-meet-overtake} {kinematics-calculus} {kinematics-total-distance} {string-breaks-then-suvat}: [P2 jun2022 10], [P2 nov2020 11(a)], [P2 specimen 11(c)], [P2 nov2021 11(a)], [P2 nov2021 12], [P2 jun2022 11(b)], [P2 jun2023 10(b)], [P2 jun2019 11(c)], [P2 jun2024 11(b)], [P2 jun2018 9].",
+    "Quadratics from areas and integrals {integral-condition-find-unknown}: [P2 jun2018 8], [P2 jun2019 7], [P2 jun2023 8].",
+    "Intersections and tangency {simultaneous-line-curve} {line-meets-curve-discriminant} {curve-from-gradient}: [P1 nov2020 7], [P1 nov2021 9], [P1 jun2024 6], [P1 jun2026 8].",
+    "Other contexts: [P1 jun2019 2], [P1 jun2019 4(a)], [P2 jun2019 5(b)], [P1 nov2021 4(b)], [P2 jun2022 6(c)], [P2 jun2023 4(b)], [P1 jun2024 11(a)(i)], [P2 jun2024 8(c)], [P1 jun2026 4(b)(iii)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The substitution or the quadratic in the new variable written (M1): (x^(3/2) + 1)(x^(3/2) − 8) [P1 nov2020 6(b)]; 3(√x)² − 4√x + 1 = 0 [P2 jun2022 2]; quadratic in y³ [P1 jun2025 1(b)].",
+     "The solving step visible under DR (factorisation or formula) — answers only score 0 [P1 jun2025 1(b)], [P1 jun2024 7(b)].",
+     "Intermediate values for u (A1) then the final values of x (A1) — stopping at u loses marks [P1 jun2023 6(a)], [P1 jun2025 1(b)], [P1 nov2020 6(b)].",
+     "Explicit rejection of impossible values (B1/A1): x^(3/2) = −1 [P1 nov2020 6(b)]; (x + 2)² = −2 [P1 jun2024 7(b)]; e^y = −13/3 [P2 jun2025 8(b)].",
+     "Both ± roots when squaring is undone: x = ±6 [P1 jun2025 1(a)].",
+     "In mechanics, the positive root chosen; BC allowed when not DR [P2 jun2022 10], [P2 jun2023 10(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "(x^(3/2) + 1)(x^(3/2) − 8) = 0",
+      "mark": "M1",
+      "why": "factorise or substitute y = x^(3/2)",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "x^(3/2) = −1 has no solution",
+      "mark": "B1",
+      "why": "rejection (inadequate reason condoned)",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "x^(3/2) = 8 ⇒ x = 4",
+      "mark": "A1",
+      "why": "A1 x^(3/2) = 8, A1 x = 4",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "3(√x)² − 4√x + 1 = 0",
+      "mark": "M1",
+      "why": "M1* quadratic in √x; A1 equation",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "2"
+      }
+     },
+     {
+      "line": "(3√x − 1)(√x − 1) = 0 ⇒ √x = 1/3 or 1 ⇒ x = 1/9 or 1",
+      "mark": "M1",
+      "why": "M1dep* solve; A1 both x",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "2"
+      }
+     },
+     {
+      "line": "(8x³ − 1)(x³ + 1) = 0 ⇒ x³ = 1/8 or −1",
+      "mark": "M1",
+      "why": "quadratic in x³",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "x = 1/2, x = −1",
+      "mark": "A1",
+      "why": "A1 each",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "((x + 2)² − 8)((x + 2)² + 2) = 0 ⇒ (x + 2)² = 8 or −2",
+      "mark": "M1",
+      "why": "M1 quadratic in (x + 2)², A1 values",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "(x + 2)² = −2 has no real roots; x = −2 ± 2√2",
+      "mark": "A1",
+      "why": "A1 rejection, A1 roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "x² − 11 = 25 ⇒ x = ±6",
+      "mark": "M1",
+      "why": "M1 square both sides, A1 both roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "Let u = y³: u² + 7u − 8 = 0 ⇒ (u + 8)(u − 1) = 0",
+      "mark": "M1",
+      "why": "M1 substitution, B1 factorise",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "y³ = −8 or 1 ⇒ y = −2 or 1",
+      "mark": "A1",
+      "why": "A1 y³ values, A1 y values",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "(3e^y + 13)(e^y − 3) = 0; e^y = 3 only",
+      "mark": "B1",
+      "why": "B1 factorise, B1 reject −13/3",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "−2 = 3.5t − 4.9t² ⇒ t = 1.09 s",
+      "mark": "A1",
+      "why": "after M1 suvat; positive root (BC)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "10"
+      }
+     },
+     {
+      "line": "2t² = 16(t − 1.5) ⇒ t² − 8t + 12 = 0 ⇒ t = 2, 6",
+      "mark": "M1",
+      "why": "M1dep* three-term quadratic, M1 solve, A1",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "11(a)"
+      }
+     },
+     {
+      "line": "y² + 2y − 15 = 0 ⇒ y = −5 or 3",
+      "mark": "A1",
+      "why": "A1 quadratic, A1 roots; then pair the points",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Squaring both sides: 9x² − 10x + 1 = 0 [P2 jun2022 2].",
+     "Inadequate reason for rejecting −1 condoned [P1 nov2020 6(b)].",
+     "0.828, −4.83 for −2 ± 2√2 [P1 jun2024 7(b)]; SC B1 B1 if only the first-quadratic working is omitted.",
+     "Formula with both roots shown [P2 jun2025 8(b)]; condone omission of '= 0' [P1 jun2025 1(b)].",
+     "BC solving in non-DR mechanics parts [P2 jun2022 10], [P2 jun2023 10(b)]; splitting the motion into stages [P2 jun2022 10]."
+    ],
+    "refused": [
+     "Answers only under DR: 0 [P1 jun2025 1(b)], [P1 jun2024 7(b)]; answers only without DR: SC B1 each, max 2/3 [P1 jun2023 6(a)].",
+     "y = 8 alone (not converted to x) for the A1 [P1 nov2020 6(b)].",
+     "Only x = 6 when ±6 [P1 jun2025 1(a)].",
+     "t = 0 accepted as a meeting time from ignoring the 1.5 s delay [P2 nov2020 11(a)] (examiners' report).",
+     "Equating the left-hand sides of two equations instead of substituting [P1 nov2020 7] (examiners' report)."
+    ],
+    "dr": "Disguised quadratics are usually DR: [P1 nov2020 6(b)], [P2 jun2022 2], [P1 jun2024 7(b)], [P1 jun2025 1(a)], [P1 jun2025 1(b)], [P2 jun2025 8(b)] — the substitution, the factorisation or formula, the rejected values and the back-substitution must all be written. Calculator-solved quadratics lost the marks in [P2 jun2025 8(b)] and [P2 jun2022 2] (examiners' reports)."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Solve 2x − 7√x + 3 = 0. [4 marks]",
+    "lines": [
+     {
+      "text": "Let u = √x (u ≥ 0). Then x = u², so 2u² − 7u + 3 = 0",
+      "mark": "M1",
+      "why": "Quadratic in √x, written explicitly."
+     },
+     {
+      "text": "(2u − 1)(u − 3) = 0",
+      "mark": "M1",
+      "why": "Factorise: product 6, sum −7: −1 and −6."
+     },
+     {
+      "text": "u = 1/2 or u = 3 (both ≥ 0, so both valid)",
+      "mark": "A1",
+      "why": "Check the range of √x."
+     },
+     {
+      "text": "x = u² = 1/4 or x = 9",
+      "mark": "A1",
+      "why": "Convert back (Python: both give 0 in the original)."
+     }
+    ],
+    "answer": "x = 1/4 or x = 9"
+   },
+   "traps": [
+    "Stopping at √x = 1/3 instead of x = 1/9; square-rooting instead of squaring [P2 jun2022 2].",
+    "(3x + 1)² = 9x² + 1 [P2 jun2022 2] (examiners' report).",
+    "Treating values of x³ as x, or believing negatives have no cube root [P1 jun2023 6(a)], [P1 jun2025 1(b)].",
+    "Not rejecting x^(3/2) = −1 or (x + 2)² = −2 [P1 nov2020 6(b)], [P1 jun2024 7(b)].",
+    "Omitting −6 [P1 jun2025 1(a)].",
+    "Using s = +2 with u = +3.5 upwards (inconsistent signs) [P2 jun2022 10].",
+    "Points not clearly paired [P1 nov2020 7]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Solve e^(2x) − 5eˣ + 6 = 0 and explain why both roots are valid here, unlike e^(2x) − eˣ − 6 = 0.",
+     "answer": "u = eˣ: u² − 5u + 6 = (u − 2)(u − 3) = 0, u = 2 or 3, both positive: x = ln 2, ln 3. For u² − u − 6 = (u − 3)(u + 2), u = −2 is impossible (eˣ > 0), leaving only x = ln 3."
+    },
+    {
+     "question": "Why does squaring 3x + 1 = 4√x risk an extra root, and why does it not happen here?",
+     "answer": "Squaring also solves 3x + 1 = −4√x. Both x = 1 and x = 1/9 satisfy the original (4 = 4 and 4/3 = 4/3), so neither is extraneous."
+    },
+    {
+     "question": "How many real solutions does x⁴ − 3x² − 4 = 0 have? Explain.",
+     "answer": "(x² − 4)(x² + 1) = 0. x² = 4 gives x = ±2; x² = −1 has no real solutions. Two real solutions."
+    }
+   ],
+   "questions": 39
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -7220,6 +7729,517 @@
     }
    ],
    "questions": 11
+  },
+  {
+   "id": "T-simultaneous",
+   "name": "Simultaneous equations",
+   "premises": [
+    {
+     "statement": "A solution of a system of simultaneous equations is a set of values (e.g. a pair (x, y)) that satisfies every equation at once. Geometrically, solutions are intersection points of the graphs.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Substitution: if one equation gives y = (expression in x), replacing y by that expression in the other equation keeps exactly the same solutions.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Elimination: adding or subtracting multiples of equations produces an equation also true for every common solution, and (if the operation is reversible) loses none.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A linear and a quadratic equation give, after substitution, a quadratic in one variable, so at most two solutions.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Linear: 3x + 2y = 7 and 5x − 3y = 37. Multiply the first by 3 and the second by 2: 9x + 6y = 21, 10x − 6y = 74. Add: 19x = 95, x = 5; then y = (7 − 15)/2 = −4. Check in the second: 25 + 12 = 37 ✓. Linear–quadratic: y = 2x − 1 and x² + xy = 10. Substitute: x² + x(2x − 1) = 10 ⇒ 3x² − x − 10 = 0 ⇒ (3x + 5)(x − 2) = 0, x = 2 or −5/3, and y from the LINEAR equation: (2, 3) and (−5/3, −13/3) (Python). The line crosses the curve at two points.",
+   "derivation": [
+    "Two linear equations: eliminate one variable by matching coefficients and adding/subtracting, or make one variable the subject and substitute. Each method reduces two unknowns to one.",
+    "Linear + quadratic: substitution is the only general method. Make x or y the subject of the LINEAR equation (choose the one avoiding fractions), substitute into the quadratic, expand, and collect to a three-term quadratic.",
+    "Solve the quadratic, then substitute each root back into the LINEAR equation for the other coordinate (substituting into the quadratic can introduce extra, wrongly paired values).",
+    "Pair the coordinates clearly: (14, −5) and (−2, 3), not 'x = 14, −2, y = −5, 3' [P1 nov2020 7].",
+    "Why setting left-hand sides equal is wrong: 3xy + x² + 14 = 0 and x + 2y = 4 do not have equal left sides; they have different right sides. Only expressions equal to the SAME thing can be equated [P1 nov2020 7] (examiners' report).",
+    "Counting solutions: the discriminant of the substituted quadratic gives the number of intersections; Δ = 0 means the line is a tangent [P2 jun2018 5].",
+    "In applications the equations come from conditions: e.g. a minimum at x = 2 (dy/dx = 0) and an area (integral) give two linear equations in a and b [P2 jun2024 6]."
+   ],
+   "statement": "To solve two equations in x and y: if both are linear, eliminate a variable (by scaling and adding) or substitute; if one is linear and one quadratic, rearrange the linear one for x or y, substitute into the quadratic to get a quadratic in one variable, solve, and substitute each root into the linear equation; present solutions as pairs. The number of real solutions equals the number of real roots of the substituted quadratic (0, 1 or 2).",
+   "beyond_as": [
+    "⚠ Two quadratics (e.g. two circles) can meet in up to 4 points; AS deals with one linear and one quadratic.",
+    "⚠ Linear systems in many variables are solved with matrices (Further Maths). A 2 × 2 linear system has no unique solution when the lines are parallel (no solution) or the same (infinitely many)."
+   ],
+   "history": "The Chinese text The Nine Chapters on the Mathematical Art (c. 200 BC – 100 AD) solves systems of linear equations by elimination on a counting board, essentially Gaussian elimination, nearly 2000 years before Gauss.",
+   "uses": [
+    "Line meets curve, points of intersection {simultaneous-line-curve}: [P1 nov2020 7].",
+    "Tangency via elimination and discriminant {line-meets-curve-discriminant}: [P2 jun2018 5].",
+    "Eliminate to get a disguised quadratic {polynomial-in-disguise}: [P2 jun2025 8(a)].",
+    "Find constants from two conditions {integral-condition-find-unknown} {kinematics-calculus}: [P2 jun2022 8(b)], [P2 jun2024 6], [P2 jun2019 10(a)], [P2 jun2018 11(iii)].",
+    "Curve meets line after integration {curve-from-gradient}: [P1 jun2024 6], [P1 jun2026 8].",
+    "Resolving forces in two directions {vector-forces-equilibrium-n2l}: [P2 nov2021 9]; pulley systems {connected-particles-pulley}: [P2 jun2025 11(a)].",
+    "Coordinate/circle problems {coord-geometry-lines} {circle-tangent-geometry} {triangle-trig-rules}: [P2 nov2021 3(a)], [P2 nov2020 6], [P2 nov2021 7(b)], [P1 jun2019 6(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Substitute the linear into the curve to get one variable (M1), then a correct three-term quadratic (A1) [P1 nov2020 7], [P2 jun2018 5].",
+     "Solve (A1), then substitute back for the other coordinate (M1) and give correctly paired points (A1 cao) [P1 nov2020 7].",
+     "Coordinates written as coordinates when points are asked [P1 jun2026 8], [P1 jun2024 6].",
+     "Under DR, the quadratic solved by hand [P1 jun2026 8], [P2 jun2018 5]; otherwise BC allowed for solving linear simultaneous equations [P2 jun2024 6], [P2 nov2021 9], [P2 jun2019 10(a)].",
+     "In a show-that elimination, the substitution step visible [P2 jun2025 8(a)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "x = 4 − 2y ⇒ 3(4 − 2y)y + (4 − 2y)² + 14 = 0",
+      "mark": "M1",
+      "why": "substitute linear into curve",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     },
+     {
+      "line": "y² + 2y − 15 = 0",
+      "mark": "A1",
+      "why": "correct three-term quadratic",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     },
+     {
+      "line": "y = −5 or 3",
+      "mark": "A1",
+      "why": "roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     },
+     {
+      "line": "x = 4 − 2y: x = 14 or −2",
+      "mark": "M1",
+      "why": "substitute back into the linear equation",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     },
+     {
+      "line": "(14, −5) and (−2, 3)",
+      "mark": "A1",
+      "why": "correctly paired (cao)",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "7"
+      }
+     },
+     {
+      "line": "x = k − 5y into x² − 4y = 10 ⇒ 25y² − (4 + 10k)y + k² − 10 = 0",
+      "mark": "M1",
+      "why": "M1* eliminate; A1 quadratic",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(4 + 10k)² − 100(k² − 10) = 0 ⇒ k = −127/10",
+      "mark": "M1",
+      "why": "M1dep* discriminant = 0; A1 substitution; A1 k",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "5"
+      }
+     },
+     {
+      "line": "12a + b = −160 and 2a + b = −40 ⇒ a = −12, b = −16",
+      "mark": "A1",
+      "why": "simultaneous equations from the conditions (BC allowed)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "6"
+      }
+     },
+     {
+      "line": "3F₂ + 30 = F₁ and 2F₁ + F₂ = 88 ⇒ F₁ = 42, F₂ = 4",
+      "mark": "A1",
+      "why": "A1 equations, A1 values (BC)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "9"
+      }
+     },
+     {
+      "line": "25p + 5q + 18 = 9 and 10p + q = 0 ⇒ p = 9/25, q = −18/5",
+      "mark": "A1",
+      "why": "two conditions solved (BC)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "10(a)"
+      }
+     },
+     {
+      "line": "x² + 3x − 2 = 4x + 4 ⇒ x² − x − 6 = 0 ⇒ (−2, −4), (3, 16)",
+      "mark": "M1",
+      "why": "M1** equate, B1ft solve, A1 x, A1 coordinates (DR)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "8"
+      }
+     },
+     {
+      "line": "−x² + 3 = 2x ⇒ x² + 2x − 3 = 0 ⇒ (1, 2), (−3, −6)",
+      "mark": "M1",
+      "why": "rearrange, solve, A1 points",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "6"
+      }
+     },
+     {
+      "line": "eˣ = (from one equation) substituted into the other ⇒ 3e^(2y) + 4e^y − 39 = 0",
+      "mark": "B1",
+      "why": "AG www",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Either substitution direction (for x or for y) [P1 nov2020 7], [P2 jun2018 5].",
+     "'x = 14, y = −5' style pairing [P1 nov2020 7].",
+     "Gradient-matching instead of the discriminant for tangency [P2 jun2018 5].",
+     "BC solving of linear simultaneous equations [P2 jun2024 6], [P2 nov2021 9], [P2 jun2019 10(a)].",
+     "SC B1 B1 for correct solutions without working in the second half [P1 jun2024 6]."
+    ],
+    "refused": [
+     "Points not clearly paired: final A1 lost [P1 nov2020 7].",
+     "Equating the left-hand sides of the two equations [P1 nov2020 7] (examiners' report).",
+     "Using b² − 4ac > 0 instead of = 0 for a tangent [P2 jun2018 5]."
+    ],
+    "dr": "[P2 jun2018 5] and [P1 jun2026 8] are DR: the substitution, the resulting quadratic and its solution (or discriminant) must be written."
+   },
+   "worked_example": {
+    "question": "Find the coordinates of the points where the line y = 2x − 1 meets the curve x² + xy = 10. [5 marks]",
+    "lines": [
+     {
+      "text": "x² + x(2x − 1) = 10",
+      "mark": "M1",
+      "why": "Substitute the linear equation into the curve."
+     },
+     {
+      "text": "3x² − x − 10 = 0",
+      "mark": "A1",
+      "why": "Three-term quadratic."
+     },
+     {
+      "text": "(3x + 5)(x − 2) = 0 ⇒ x = 2 or x = −5/3",
+      "mark": "A1",
+      "why": "Factorise: product −30, sum −1: −6 and 5."
+     },
+     {
+      "text": "y = 2x − 1: y = 3 or y = −13/3",
+      "mark": "M1",
+      "why": "Back-substitute into the LINEAR equation."
+     },
+     {
+      "text": "(2, 3) and (−5/3, −13/3)",
+      "mark": "A1",
+      "why": "Paired coordinates (Python check)."
+     }
+    ],
+    "answer": "(2, 3) and (−5/3, −13/3)"
+   },
+   "traps": [
+    "Equating left-hand sides [P1 nov2020 7].",
+    "Unpaired or mismatched coordinates [P1 nov2020 7].",
+    "Sign errors when eliminating; stopping at the b² − 4ac stage [P2 jun2018 5] (examiners' report).",
+    "Leaving + c out before using the points [P1 jun2024 6].",
+    "Not using −48 (below the axis) for the area condition [P2 jun2024 6]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "The line y = x + k meets y = x² at exactly one point. Find k and explain using the substituted quadratic.",
+     "answer": "x² − x − k = 0 needs Δ = 1 + 4k = 0, so k = −1/4; the point is x = 1/2, y = 1/4."
+    },
+    {
+     "question": "Why should you substitute back into the linear equation rather than the quadratic one?",
+     "answer": "The linear equation gives exactly one y for each x, correctly paired. The quadratic may give two y-values for one x (e.g. a circle), producing points that are not on the line."
+    },
+    {
+     "question": "Solve 2x + 3y = 9 and 2xy + y² = 4.",
+     "answer": "2x = 9 − 3y ⇒ y(9 − 3y) + y² = 4 ⇒ 2y² − 9y + 4 = 0 ⇒ y = 1/2 or 4; x = 15/4 or −3/2. Points (15/4, 1/2), (−3/2, 4)."
+    }
+   ],
+   "questions": 15
+  },
+  {
+   "id": "T-solve-inequality",
+   "name": "Solving linear and quadratic inequalities",
+   "premises": [
+    {
+     "statement": "Adding/subtracting keeps an inequality; multiplying/dividing by a positive number keeps it; by a negative number reverses it.",
+     "kind": "established result"
+    },
+    {
+     "statement": "For f(x) = a(x − α)(x − β) with a > 0 and α < β: f(x) < 0 exactly for α < x < β, and f(x) > 0 exactly for x < α or x > β.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Set notation: {x : condition}; union ∪ joins separate pieces ('or'); intersection ∩ is overlap ('and'). Interval notation: (a, b) excludes both ends, [a, b] includes both, (2, 5/2] excludes 2 and includes 5/2, (−∞, −3) for x < −3.",
+     "kind": "convention"
+    },
+    {
+     "statement": "A function is increasing where its derivative is positive (≥ 0 accepted in schemes) and decreasing where it is negative.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Reading an inequality from a graph: f(x) < c is the set of x where the curve is below the horizontal line y = c.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "Solve (x − 2)(x + 3) > 0. Critical values x = 2, x = −3 (where the expression is 0). Test one x in each region: x = −4: (−6)(−1) = 6 > 0 ✓; x = 0: (−2)(3) = −6 ✗; x = 5: (3)(8) = 24 > 0 ✓. So x < −3 or x > 2; in set notation {x : x < −3} ∪ {x : x > 2} [P2 jun2022 1]. For a length problem: 3(x − 2)(2x + 1) ≤ 9 ⇒ 2x² − 3x − 5 ≤ 0 ⇒ (2x − 5)(x + 1) ≤ 0 ⇒ −1 ≤ x ≤ 5/2, but the side x − 2 must be positive, so x > 2: the answer is (2, 5/2] [P2 jun2025 5].",
+   "derivation": [
+    "Linear: isolate x using premise 1, reversing when dividing by a negative.",
+    "Quadratic: (1) rearrange to f(x) > 0 (or <, ≤, ≥) with 0 on one side; (2) find critical values by factorising (or formula); (3) sketch y = f(x) or use a sign table; (4) read off the region; (5) write it with correct notation. How you'd think: the critical values are where the sign CAN change; between them it cannot (a continuous function changes sign only through 0).",
+    "Two-piece answers need 'or' / ∪; a single interval between roots can be written α < x < β. Writing x > −3 and x < 2 is the inside region, which is a different set from x < −3 or x > 2.",
+    "Strict vs non-strict: < excludes the critical values; ≤ includes them. In context, check whether the end points are allowed.",
+    "Combining with context or other conditions: intersect the solution sets (lengths positive, k ≠ 0, x > 0) [P2 jun2025 5].",
+    "Increasing/decreasing: solve f′(x) > 0: for y = x² + 3x, 2x + 3 > 0 ⇒ x > −3/2 [P1 jun2018 4(a)(ii)].",
+    "From a graph: draw y = c and read the x-ranges where the curve is below/above it [P1 nov2021 3(a)]."
+   ],
+   "statement": "To solve a quadratic inequality, rearrange to f(x) compared with 0, find the critical values (roots of f), determine the sign of f in each region (sketch or sign table), and state the solution: for a > 0, f(x) < 0 between the roots, f(x) > 0 outside them. Write two separate ranges with 'or' or as a union of sets {x : x < α} ∪ {x : x > β}; a single range as {x : α < x < β} or (α, β).",
+   "beyond_as": [
+    "⚠ Inequalities with x in a denominator, or cubic inequalities, need sign tables over more regions; multiplying by an expression of unknown sign is invalid.",
+    "⚠ Different OCR schemes have been stricter or looser about notation: one accepted round brackets and interval notation for a set-notation answer (P1 Nov 2020 Q6(a), discussed under R-inequality-rules), others required exactly {x : …} ∪ {x : …} with curly brackets [P2 jun2022 1], [P2 jun2024 3(b)]. Use exactly the notation the question names."
+   ],
+   "history": null,
+   "uses": [
+    "Quadratic inequality with set/interval notation {quadratic-inequality}: [P2 jun2022 1], [P2 jun2024 3(b)], [P2 jun2025 5], [P1 nov2020 6(a)], [P1 jun2018 2(ii)], [P1 specimen 7(b)].",
+    "Inequality read from a graph {graphical-solution-roots}: [P1 nov2021 3(a)].",
+    "Discriminant conditions giving inequalities in k or m {discriminant-roots} {line-meets-curve-discriminant}: [P1 specimen 7(c)], [P2 jun2023 1], [P1 jun2022 7(a)].",
+    "Increasing functions {stationary-points-nature}: [P1 jun2018 4(a)(ii)], [P1 jun2024 5(c)].",
+    "Trig inequalities and regions {trig-identity-quadratic} {inequality-region}: [P2 jun2019 6(b)], [P1 jun2022 3(c)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Critical values found and written (B1) — BC allowed when not DR [P2 jun2022 1], [P2 jun2024 3(b)].",
+     "Final answer in the notation the question asks: set notation {x : x < −3} ∪ {x : x > 2} [P2 jun2022 1]; {k : k < −4.5} ∪ {k : k > 0.5} [P2 jun2024 3(b)]; interval notation (2, 5/2] [P2 jun2025 5].",
+     "Under DR, factorisation shown (B1) [P2 jun2025 5].",
+     "Context constraints applied (x > 2 for a positive length) [P2 jun2025 5].",
+     "For 'increasing', the inequality f′(x) > 0 written (M1) [P1 jun2018 4(a)(ii)], [P1 jun2024 5(c)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Critical values x = 2, −3",
+      "mark": "B1",
+      "why": "from the factors",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "1"
+      }
+     },
+     {
+      "line": "{x : x < −3} ∪ {x : x > 2}",
+      "mark": "B1",
+      "why": "ft their values; curly brackets and this notation only",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "1"
+      }
+     },
+     {
+      "line": "(2k − 1)(2k + 9) > 0: critical values 0.5, −4.5",
+      "mark": "B1",
+      "why": "BC allowed",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "{k : k < −4.5} ∪ {k : k > 0.5}",
+      "mark": "B1",
+      "why": "set notation required (ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "3(x − 2)(2x + 1) ≤ 9",
+      "mark": "M1",
+      "why": "volume inequality (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "2x² − 3x − 5 ≤ 0",
+      "mark": "M1",
+      "why": "three-term quadratic (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(2x − 5)(x + 1) ≤ 0: roots 5/2, −1",
+      "mark": "B1",
+      "why": "factorise (DR)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "λ ≤ x ≤ 5/2 (λ = −1, 0 or 2)",
+      "mark": "A1",
+      "why": "region",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "(2, 5/2]",
+      "mark": "A1",
+      "why": "interval notation using x > 2 (cao)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "5"
+      }
+     },
+     {
+      "line": "f(x) < 1/2: x < 1 and 2 < x < 3, i.e. {x : x < 1} ∪ {x : 2 < x < 3}",
+      "mark": "B1",
+      "why": "B1 each range, B1ft set notation",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "2x + 3 > 0 ⇒ x > −3/2",
+      "mark": "M1",
+      "why": "M1 derivative > 0, A1ft",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "4(a)(ii)"
+      }
+     },
+     {
+      "line": "8x − 1/x² ≥ 0 ⇒ x ≥ 1/2",
+      "mark": "M1",
+      "why": "M1 set ≥ 0, A1ft",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "5(c)"
+      }
+     },
+     {
+      "line": "(x − 2)(x + 3) > 0 ⇒ x < −3, x > 2",
+      "mark": "A1",
+      "why": "any notation for this A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Any notation for the ranges in the graph question; 0.4 < x < 1 for the first range; ≤ costs only one mark [P1 nov2021 3(a)].",
+     "x ≥ −3/2; finding the minimum then the region [P1 jun2018 4(a)(ii)]; strict inequality [P1 jun2024 5(c)].",
+     "'and', 'or', comma; ( ) for { }; interval notation with union — in [P1 nov2020 6(a)].",
+     "Strict or mixed inequalities for the first A1 [P2 jun2025 5]."
+    ],
+    "refused": [
+     "No set notation, sloppy forms like {x : x < −3 ∪ x > 2}, or ∩ [P2 jun2022 1].",
+     "{k > 0.5} ∪ {k < −4.5} (no 'k :'), {k : k > 0.5 or k < −4.5}, interval notation, ∩ [P2 jun2024 3(b)] (examiners' report).",
+     "Set notation instead of interval notation; −1 ≤ x ≤ 5/2 without the length condition [P2 jun2025 5].",
+     "−3 < x > 2 [P1 nov2020 6(a)]."
+    ],
+    "dr": "[P2 jun2025 5] and [P1 nov2020 6(a)] are DR: factorisation of the quadratic must be shown; calculator roots lose the DR mark."
+   },
+   "worked_example": {
+    "question": "Find the set of values of x for which both 3 − 2x < 5x + 17 and x² − 4x − 12 ≤ 0. Give your answer in set notation and in interval notation. [5 marks]",
+    "lines": [
+     {
+      "text": "3 − 2x < 5x + 17 ⇒ −14 < 7x ⇒ x > −2",
+      "mark": "B1",
+      "why": "Linear: collect x on the side where its coefficient is positive."
+     },
+     {
+      "text": "x² − 4x − 12 = (x − 6)(x + 2) ≤ 0",
+      "mark": "M1",
+      "why": "Factorise; critical values −2, 6."
+     },
+     {
+      "text": "−2 ≤ x ≤ 6",
+      "mark": "A1",
+      "why": "U-shape: on or below the axis between the roots."
+     },
+     {
+      "text": "Both: x > −2 and −2 ≤ x ≤ 6 ⇒ −2 < x ≤ 6",
+      "mark": "M1",
+      "why": "Intersection; −2 excluded by the strict inequality."
+     },
+     {
+      "text": "{x : −2 < x ≤ 6}; interval (−2, 6]",
+      "mark": "A1",
+      "why": "Both notations as requested."
+     }
+    ],
+    "answer": "{x : −2 < x ≤ 6} = (−2, 6]"
+   },
+   "traps": [
+    "Giving the inside region for '> 0' [P2 jun2022 1].",
+    "∩ instead of ∪; sloppy set notation [P2 jun2022 1], [P2 jun2024 3(b)].",
+    "Wrong bracket type in interval notation; ignoring the positivity of a length; missing the factor 2 [P2 jun2025 5].",
+    "Reading f(x) < 0 instead of f(x) < 1/2 from a graph [P1 nov2021 3(a)].",
+    "x < −1.5 for 'increasing' [P1 jun2018 4(a)(ii)] (examiners' report).",
+    "Forgetting the x < 0 region for 8x − 1/x² [P1 jun2024 5(c)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain why the solution of x² < 4 is not 'x < ±2'.",
+     "answer": "'x < ±2' mixes two statements; x² − 4 = (x − 2)(x + 2) < 0 holds exactly for −2 < x < 2 (one interval)."
+    },
+    {
+     "question": "For which x is y = x³ − 3x decreasing?",
+     "answer": "dy/dx = 3x² − 3 = 3(x − 1)(x + 1) < 0 between the roots: −1 < x < 1."
+    },
+    {
+     "question": "Translate {x : x ≤ 1} ∪ {x : x > 4} into interval notation and into words, and say whether 1 and 4 are included.",
+     "answer": "(−∞, 1] ∪ (4, ∞): x at most 1, or x greater than 4. 1 is included, 4 is not."
+    }
+   ],
+   "questions": 14
   },
   {
    "id": "T-poly-division",

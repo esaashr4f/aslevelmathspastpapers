@@ -9,7 +9,7 @@
 /* Layout: a maths exam desk. Squared 5 mm exercise paper as the ground, white question sheets,
    the examiner's red pen for mark schemes, exercise-book pages for working, index cards for drills. */
 :root{
-  --ground:#EEF2F2; --grid:rgba(60,96,120,.10); --grid-strong:rgba(60,96,120,.18); --margin-rule:rgba(196,54,43,.28);
+  --ground:#EEF2F2; --grid:rgba(60,96,120,.13); --grid-strong:rgba(60,96,120,.18); --margin-rule:rgba(196,54,43,.28);
   --sheet:#FFFFFF; --sheet-edge:#D5DDE0; --sheet-shadow:0 1px 2px rgba(20,40,55,.08),0 4px 14px rgba(20,40,55,.05);
   --ink:#18222A; --ink-2:#3B4A55; --muted:#62717C; --faint:#8A97A0; --line:#D3DBDF; --line-soft:#E3E9EB;
   --book:#FBFCF8; --book-rule:rgba(70,120,170,.16); --book-margin:#D9584C;
@@ -150,11 +150,10 @@ main{min-width:0;padding-block:28px 80px;padding-left:max(28px,env(safe-area-ins
 .warnbox{background:var(--warn-tint);border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink)}
 .warnbox b{color:var(--warn)}
 .wsign{color:var(--warn);font-weight:700}
-.icard{background-color:var(--card);border:1px solid var(--sheet-edge);border-radius:4px;box-shadow:var(--sheet-shadow);position:relative;
-  background-image:linear-gradient(var(--card-top),var(--card-top)),repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--card-rule) 27px,var(--card-rule) 28px);
-  background-size:100% 2px,100% 100%;background-position:0 44px,0 46px;background-repeat:no-repeat,repeat;padding:12px 18px 18px;min-width:0}
-.icard .term{font:400 1.12rem/20px var(--f-display);min-height:30px;display:flex;align-items:center}
-.icard .body{padding-top:16px;font:400 1.05rem/28px var(--f-write);white-space:pre-line}
+.icard{background-color:var(--card);border:1px solid var(--sheet-edge);border-radius:4px;box-shadow:var(--sheet-shadow);position:relative;padding:14px 18px 18px;min-width:0}
+.icard .term{font:400 1.12rem/1.35 var(--f-display);padding-bottom:10px;border-bottom:2px solid var(--card-top);text-wrap:balance}
+.icard .body{margin-top:2px;padding-top:6px;font:400 1.05rem/28px var(--f-write);white-space:pre-line;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--card-rule) 27px,var(--card-rule) 28px);background-position:0 6px}
 .stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:10px 18px 10px 0;margin-right:18px;border-right:1px solid var(--line-soft);min-width:0}
 .stat:last-child{border-right:0}
@@ -247,6 +246,16 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0
 .cut .cap{position:absolute;right:6px;top:6px;font:600 .68rem/1 var(--f-body);color:#62717c;background:rgba(255,255,255,.9);border:1px solid #dfe5e8;border-radius:8px;padding:3px 6px}
 :root[data-theme="dark"] .cut canvas{filter:brightness(.9) sepia(.08)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cut canvas{filter:brightness(.9) sepia(.08)}}
+.cut[data-file]{cursor:zoom-in}
+.pane .cut[data-file],.zoom .cut[data-file]{cursor:default}
+dialog.zoom{border:0;padding:0;margin:auto;width:min(1200px,calc(100vw - 24px));height:min(92vh,1000px);max-width:100vw;max-height:100vh;background:var(--ground);color:var(--ink);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.zoom[open]{display:flex;flex-direction:column}
+dialog.zoom::backdrop{background:var(--overlay)}
+.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bar)}
+.zbody{overflow:auto;flex:1;padding:12px;-webkit-overflow-scrolling:touch}
+.zbody .cut{max-width:none;width:max-content}
+.zbody .cut canvas{max-width:none}
+@media (max-width:899px){dialog.zoom{width:100vw;height:100%;max-height:100%;border-radius:0;padding-top:env(safe-area-inset-top,0px)}}
 .cut-err{padding:14px;font-size:.86rem;color:#62717c;background:#fff}
 .msbox{display:flex;flex-direction:column;gap:10px}
 .revealbar{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1.5px dashed var(--pen-edge);border-radius:4px;padding:10px 14px;color:var(--pen);background:transparent;width:100%;min-height:44px;text-align:left}
@@ -319,7 +328,8 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0
 .pk.law,.pk.empirical{background:var(--tick-tint);color:var(--tick)}
 ol.chain{counter-reset:c;list-style:none;padding:0}
 ol.chain>li{counter-increment:c;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line-soft)}
-ol.chain>li::before{content:counter(c);font:400 1.05rem/1.4 var(--f-display);color:var(--learn)}
+ol.chain>li::before{content:counter(c);font:400 1.05rem/1.4 var(--f-display);color:var(--gc,var(--learn))}
+main[data-g="exam"]{--gc:var(--exam)} main[data-g="prac"]{--gc:var(--prac)} main[data-g="ref"]{--gc:var(--ref)} main[data-g="learn"]{--gc:var(--learn)}
 .statement{font:400 1.12rem/1.6 var(--f-write);border-left:3px solid var(--learn);padding:4px 0 4px 14px}
 .copybtn{margin-left:auto}
 
@@ -439,6 +449,7 @@ dialog.pal::backdrop{background:var(--overlay)}
   </div>
   <div class="palres" id="palres" role="listbox" aria-label="Results"></div>
 </dialog>
+<dialog class="zoom" id="zoom" aria-label="Enlarged cut-out"><div class="zbar"><span class="small">Scroll or pinch to read</span><button class="btn sm" type="button" id="zclose">Close</button></div><div class="zbody" id="zbody"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -553,16 +564,16 @@ function waitState(title, what, file) {
 }
 
 /* ================= generic renderer (for data whose shape varies) ================= */
-const NAME_KEYS = ['title', 'name', 'term', 'label', 'statement', 'can_do', 'skill', 'heading', 'question', 'rule', 'id'];
-const BAD_KEYS = new Set(['traps', 'refused', 'what_fails', 'lost', 'common_errors', 'mistakes', 'pitfalls', 'wrong', 'errors', 'where_marks_are_lost', 'misconceptions', 'avoid']);
-const GOOD_KEYS = new Set(['habits', 'what_scores', 'good_practice', 'accepted_alternatives', 'accepted', 'scores', 'do', 'leniencies', 'allowed']);
+const NAME_KEYS = ['title', 'name', 'term', 'label', 'statement', 'can_do', 'skill', 'heading', 'question', 'rule', 'code', 'word', 'id'];
+const BAD_KEYS = new Set(['traps', 'refused', 'what_fails', 'lost', 'common_errors', 'mistakes', 'pitfalls', 'wrong', 'errors', 'where_marks_are_lost', 'misconceptions', 'avoid', 'how_lost', 'not', 'does_not_score']);
+const GOOD_KEYS = new Set(['habits', 'what_scores', 'good_practice', 'accepted_alternatives', 'accepted', 'scores', 'do', 'leniencies', 'allowed', 'right', 'so_do_this']);
 const isRef = o => o && typeof o === 'object' && !Array.isArray(o) && ('pid' in o || ('slug' in o && 'q' in o && 'paper' in o));
-const isLine = o => o && typeof o === 'object' && !Array.isArray(o) && ('line' in o || 'text' in o) && ('mark' in o || 'why' in o);
+const isLine = o => o && typeof o === 'object' && !Array.isArray(o) && ('line' in o || 'text' in o || 'write' in o) && ('mark' in o || 'why' in o);
 const scalar = v => v == null || ['string', 'number', 'boolean'].includes(typeof v);
 function titleOf(o) { for (const k of NAME_KEYS) if (typeof o[k] === 'string' && o[k]) return o[k]; return ''; }
 function bookLines(lines, q, ans) {
   return `<div class="book">${q ? `<div class="bq">${fmt(q)}</div>` : ''}${lines.map(l => {
-    const t = l.line ?? l.text ?? l.t ?? ''; const mk = l.mark || l.m || '';
+    const t = l.line ?? l.text ?? l.write ?? l.t ?? ''; const mk = l.mark || l.m || '';
     return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
   }).join('')}${ans ? `<div class="ans">${fmt(ans)}</div>` : ''}</div>`;
 }
@@ -594,6 +605,10 @@ function auto(v, key = '', depth = 0) {
     }).join('')}</div>`;
   }
   if (isRef(v)) return qrefs([v]);
+  if (Array.isArray(v.lines) && v.lines.length && v.lines.every(l => isLine(l) || typeof l === 'string') && (v.question || v.answer)) {
+    const rest = Object.fromEntries(Object.entries(v).filter(([k]) => !['lines', 'question', 'answer'].includes(k)));
+    return `<div class="stack">${bookLines(v.lines.map(l => typeof l === 'string' ? { text: l } : l), v.question, v.answer)}${Object.keys(rest).length ? auto(rest, key, depth + 1) : ''}</div>`;
+  }
   const parts = [];
   for (const [k, x] of Object.entries(v)) {
     if (x == null || x === '' || (Array.isArray(x) && !x.length) || k === 'pid') continue;
@@ -632,11 +647,34 @@ function pageSize(file, page) {
   for (const p of (D.core ? D.core.papers : [])) for (const k of ['qp', 'ms']) if (p[k] === file && p.sizes && p.sizes[k] && p.sizes[k][page]) return p.sizes[k][page];
   return [595.3, 841.9];
 }
+/** Crop blank paper off the bottom of a rendered region (regions often run to the page footer). */
+function trimCanvas(canvas, scale, dpr) {
+  try {
+    const ctx = canvas.getContext('2d'); const w = canvas.width, h = canvas.height; const k = scale * dpr;
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const dark = y => { const row = y * w * 4; for (let x = 0; x < w; x += 2) { const i = row + x * 4; if (data[i] < 215 || data[i + 1] < 215 || data[i + 2] < 215) return true; } return false; };
+    let end = h; // drop small isolated blocks at the bottom (page footers such as 'Turn over'), then blank paper
+    for (let pass = 0; pass < 3; pass++) {
+      let last = -1; for (let y = end - 1; y >= 0; y--) if (dark(y)) { last = y; break; }
+      if (last < 0) return canvas;
+      let top = last, gap = 0;
+      for (let y = last; y >= 0; y--) { if (dark(y)) { top = y; gap = 0; } else if (++gap > 12 * k) break; }
+      let blankAbove = 0; for (let y = top - 1; y >= 0 && !dark(y); y--) blankAbove++;
+      if ((last - top) < 22 * k && blankAbove > 90 * k && top > 40 * k) { end = top - blankAbove + 1; continue; }
+      end = last + 1; break;
+    }
+    const keep = Math.min(h, end + Math.round(12 * k));
+    if (keep > h - 8 * k) return canvas;
+    const c2 = document.createElement('canvas'); c2.width = w; c2.height = keep; c2.getContext('2d').drawImage(canvas, 0, 0);
+    c2.style.width = canvas.style.width; c2.setAttribute('role', 'img'); c2.setAttribute('aria-label', canvas.getAttribute('aria-label'));
+    return c2;
+  } catch (e) { return canvas; }
+}
 /** HTML placeholder for a region; hydrated when it scrolls into view. */
 function cutout(file, segs, opts = {}) {
   if (!file || !segs || !segs.length) return `<div class="cut"><div class="cut-err">No cut-out for this part.</div></div>`;
-  const pads = segs.map(s => { const [w] = pageSize(file, s[0]); const x0 = s[3] ?? 0, x1 = s[4] ?? w; return `<div class="ph" style="aspect-ratio:${(x1 - x0).toFixed(1)} / ${Math.max(18, s[2] - s[1] + 8).toFixed(1)};max-width:${Math.round((x1 - x0) * 1.6)}px">Loading cut-out…</div>`; }).join('');
-  return `<div class="cut${opts.ms ? ' ms' : ''}" data-file="${esc(file)}" data-segs='${esc(JSON.stringify(segs))}'>${pads}${opts.cap ? `<span class="cap">${esc(opts.cap)}</span>` : ''}</div>`;
+  const pads = segs.map(s => { const [w] = pageSize(file, s[0]); const x0 = s[3] ?? 22, x1 = s[4] ?? w - 22; return `<div class="ph" style="aspect-ratio:${(x1 - x0).toFixed(1)} / ${Math.max(18, s[2] - s[1] + 8).toFixed(1)};max-width:${Math.round((x1 - x0) * 1.35)}px">Loading cut-out…</div>`; }).join('');
+  return `<div class="cut${opts.ms ? ' ms' : ''}" data-file="${esc(file)}" data-segs='${esc(JSON.stringify(segs))}'>${pads}</div>`;
 }
 const cutIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { cutIO.unobserve(e.target); drawCut(e.target); } }); }, { rootMargin: '600px 0px' }) : null;
 function hydrate(root) { $$('.cut[data-file]:not([data-done])', root).forEach(el => { el.dataset.done = '1'; if (cutIO) cutIO.observe(el); else drawCut(el); }); }
@@ -649,10 +687,10 @@ async function drawCut(el) {
       const [pg, y0r, y1r, x0r, x1r] = segs[i];
       const page = await doc.getPage(pg);
       const vp1 = page.getViewport({ scale: 1 });
-      const x0 = Math.max(0, x0r ?? 0), x1 = Math.min(vp1.width, x1r ?? vp1.width);
+      const x0 = Math.max(0, x0r ?? 22), x1 = Math.min(vp1.width, x1r ?? vp1.width - 22);
       const y0 = Math.max(0, y0r - 4), y1 = Math.min(vp1.height, y1r + 4);
       const cw = Math.max(200, (el.clientWidth || 600));
-      const scale = Math.min(cw / (x1 - x0), 1.6);
+      const scale = el.dataset.zoom ? Math.max(+el.dataset.zoom, cw / (x1 - x0)) : Math.min(cw / (x1 - x0), 1.35);
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const s = scale * dpr;
       const canvas = document.createElement('canvas');
@@ -661,7 +699,8 @@ async function drawCut(el) {
       canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Cut-out from the exam paper');
       const vp = page.getViewport({ scale: s, offsetX: -x0 * s, offsetY: -y0 * s });
       await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-      if (phs[i]) phs[i].replaceWith(canvas); else el.appendChild(canvas);
+      const out = trimCanvas(canvas, scale, dpr);
+      if (phs[i]) phs[i].replaceWith(out); else el.appendChild(out);
     }
   } catch (e) {
     el.innerHTML = `<div class="cut-err">The PDF <code>${esc(file)}</code> could not be opened here (${esc(e.message || e)}). The notes below still apply; the whole paper is under Reference › Full papers.</div>`;
@@ -727,6 +766,7 @@ function parseHash() {
 }
 async function route() {
   if ($('#pal').open) closePalette();
+  if ($('#zoom') && $('#zoom').open) $('#zoom').close();
   const r = parseHash(); const p = PG[r.page];
   const samePage = cur.page === r.page;
   const prevItem = cur.item;
@@ -740,7 +780,7 @@ async function route() {
   $('#mtitle').textContent = p.hub ? g.t : p.title;
   const back = $('#back'); back.hidden = p.id === 'plan' || !!p.hub; $('#backlabel').textContent = p.hub ? '' : (g.t === 'Exam technique' ? 'Technique' : g.t === 'Reference' ? 'Library' : g.t);
   document.title = (p.id === 'plan' ? 'Study plan' : p.title) + ' · AS Maths';
-  const main = $('#main');
+  const main = $('#main'); main.dataset.g = p.grp;
   if (!(samePage && p.keep)) main.innerHTML = `<div class="page"><div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div>`;
   try {
     await p.render(r.item, main, { samePage, prevItem, tok, isCurrent: () => tok === routeToken });
@@ -852,6 +892,16 @@ document.addEventListener('click', e => {
   if (e.target.closest('#pal a.palit')) closePalette();
 });
 ACT.search = () => openPalette();
+document.addEventListener('click', e => {
+  const c = e.target.closest('.cut[data-file]');
+  if (!c || c.closest('.pane') || c.closest('#zoom') || e.target.closest('a,button')) return;
+  const z = $('#zoom'); const b = $('#zbody');
+  b.innerHTML = `<div class="cut${c.classList.contains('ms') ? ' ms' : ''}" data-zoom="${isPhone() ? 1.5 : 1.8}" data-file="${esc(c.dataset.file)}" data-segs='${esc(c.dataset.segs)}'><div class="ph" style="width:600px;height:300px">Loading…</div></div>`;
+  try { z.showModal(); } catch (er) { z.setAttribute('open', ''); }
+  drawCut(b.firstElementChild);
+});
+$('#zclose').addEventListener('click', () => $('#zoom').close());
+$('#zoom').addEventListener('click', e => { if (e.target === $('#zoom')) $('#zoom').close(); });
 ACT.theme = () => { const t = store.get('theme', 'system'); setTheme(t === 'system' ? 'light' : t === 'light' ? 'dark' : 'system'); };
 ACT.copy = el => copyText(el.dataset.text || '');
 $('#topsearch').addEventListener('click', openPalette);
@@ -1451,7 +1501,7 @@ page('prac-past', 'prac', 'Past questions', 'Every question with the mark scheme
       <div class="row"><a class="btn" href="#q-${pid0}-${pp.questions[qi - 1] || ''}" aria-label="Previous question"${qi <= 0 ? ' hidden' : ''}>←</a><a class="btn" href="#q-${pid0}-${pp.questions[qi + 1] || ''}" aria-label="Next question"${qi >= pp.questions.length - 1 ? ' hidden' : ''}>→</a><button class="btn" type="button" data-act="revealall">Show all mark schemes</button></div></div>
     ${cutout(pp.qp, pp.qregions[qn].segs, { cap: 'Question paper' })}
     ${qparts.map(p => partBody(p, pp, revealed.has(p.id))).join('')}
-    <p class="small muted">Swipe left or right (or press ← →) to move between questions. <a href="#ref-papers-${pid0}">Open the whole paper</a>.</p></article>`;
+    <p class="small muted">Tap a cut-out to enlarge it. Swipe left or right (or press ← →) to move between questions. <a href="#ref-papers-${pid0}">Open the whole paper</a>.</p></article>`;
   main.innerHTML = `<div class="page wide"><div class="navonly-desk">${paperPicker(pid0, 'q')}</div><div class="pq">${left}${view}</div></div>`;
   onSwipe($('#qview'), d => { const n = pp.questions[qi + d]; if (n) location.hash = `q-${pid0}-${n}`; });
   if (target) setTimeout(() => { const a = document.getElementById('it-' + target); if (a) a.scrollIntoView({ block: 'start' }); }, 0);
@@ -1607,10 +1657,14 @@ page('prac-progress', 'prac', 'My progress', 'Weakest templates, types and topic
   Object.entries(pq).forEach(([pid, g]) => { const p = IX.parts[pid]; if (p) got[pid] = [g, p.marks]; });
   mocks.forEach(m => Object.entries(m.got || {}).forEach(([pid, g]) => { const p = IX.parts[pid]; if (p) got[pid] = [g, p.marks]; }));
   const agg = key => { const a = {}; Object.entries(got).forEach(([pid, [g, mx]]) => { const p = IX.parts[pid]; const ks = [].concat(key(p) || []); ks.forEach(k => { a[k] = a[k] || [0, 0, 0]; a[k][0] += g; a[k][1] += mx; a[k][2]++; }); }); return Object.entries(a).filter(([, v]) => v[1] >= 2).map(([k, v]) => ({ k, g: v[0], m: v[1], n: v[2], r: v[0] / v[1] })).sort((x, y) => x.r - y.r || y.m - x.m); };
-  const T = agg(p => p.tpl), Ty = agg(p => p.type), Sp = agg(p => p.spec[0] && p.spec[0].slice(0, 4)), K = agg(p => p.know ? p.know.needs.slice(0, 2) : []);
+  const T = agg(p => p.tpl);
+  const pr = live('practice') ? await opt('practice') : null; const prs = store.get('practice', {});
+  if (pr) { const tm = {}; findList(pr).forEach(q => { if (prs[q.id] != null && q.template) { tm[q.template] = tm[q.template] || [0, 0, 0]; tm[q.template][0] += prs[q.id]; tm[q.template][1] += q.marks; tm[q.template][2]++; } });
+    Object.entries(tm).forEach(([k, v]) => { const r = T.find(x => x.k === k); if (r) { r.g += v[0]; r.m += v[1]; r.n += v[2]; r.r = r.g / r.m; } else if (v[1] >= 2) T.push({ k, g: v[0], m: v[1], n: v[2], r: v[0] / v[1] }); }); T.sort((x, y) => x.r - y.r || y.m - x.m); }
+  const Ty = agg(p => p.type), Sp = agg(p => p.spec[0] && p.spec[0].slice(0, 4)), K = agg(p => p.know ? p.know.needs.slice(0, 2) : []);
   const tot = Object.values(got).reduce((a, [g, m]) => [a[0] + g, a[1] + m], [0, 0]);
   const tbl = (rows, label, link) => rows.length ? `<div class="sheet tight">${rows.slice(0, 8).map(r => `<a class="marksrow" href="#${link(r.k)}"><span>${esc(label(r.k))}</span><span class="bar" style="--c:${r.r < .5 ? 'var(--pen)' : r.r < .75 ? 'var(--prac)' : 'var(--tick)'}"><i style="width:${Math.round(100 * r.r)}%"></i></span><span>${r.g}/${r.m}</span></a>`).join('')}</div>` : '<p class="empty">Mark some parts first.</p>';
-  main.innerHTML = `<div class="page"><header class="phead"><h1>My progress</h1><p class="lede">Built from your self-marked past-question parts and mocks on this device. Old-specification practice is never counted.</p></header>
+  main.innerHTML = `<div class="page"><header class="phead"><h1>My progress</h1><p class="lede">Built from your self-marked past-question parts, mocks and practice-set questions on this device. Old-specification practice is never counted.</p></header>
     <div class="stats"><div class="stat"><b>${Object.keys(got).length}</b><span>parts marked</span></div><div class="stat"><b>${pct(tot[0], tot[1])}%</b><span>of those marks earned</span></div><div class="stat"><b>${mocks.length}</b><span>mocks</span></div><div class="stat"><b>${(store.get('plan', [])).length}</b><span>plan tasks ticked</span></div></div>
     ${!Object.keys(got).length ? `<div class="wait-state"><div><h3>No marks yet</h3><p>Reveal a mark scheme in Past questions and save what you scored, or take a mock. This page then ranks your weakest templates, question types and topics.</p><p><a class="btn pri" href="#prac-past">Past questions</a> <a class="btn" href="#prac-mock">Mock exam</a></p></div></div>` : `
     <section class="stack"><h2>Next steps</h2><ol>${T.slice(0, 3).map(r => `<li>Relearn <a href="#exam-templates-${esc(r.k)}">${esc((IX.tpl[r.k] || { name: r.k }).name)}</a> (${r.g}/${r.m}), then redo its instances.</li>`).join('')}${K.slice(0, 2).map(r => `<li>Go back to <a href="#learn-map-${esc(r.k)}">${esc((IX.know[r.k] || { name: r.k }).name)}</a> in the Map.</li>`).join('')}${Ty[0] ? `<li>Read the question guide for <a href="#exam-guide-${esc(Ty[0].k)}">${esc(TYPE_LABEL[Ty[0].k] || Ty[0].k)}</a>.</li>` : ''}</ol></section>
@@ -1693,6 +1747,126 @@ page('ref-bounds', 'ref', 'Grade boundaries', 'Every session, both papers and ov
     <section class="sheet stack"><h3>Overall A boundary, out of 150</h3>${chart}<p class="small muted">The A boundary rose sharply in 2025 and 2026: aim well above the older values.</p></section>
     <section class="stack"><div class="tw"><table class="t"><thead><tr><th>Session</th><th>Component</th>${B.grades.map(g => `<th class="num">${g}</th>`).join('')}</tr></thead><tbody>${ss.map(s => ['p1', 'p2', 'overall'].map((k, j) => `<tr${j === 2 ? ' style="font-weight:600"' : ''}><td>${j === 0 ? esc(SESS(s)) : ''}</td><td>${k === 'overall' ? 'Overall /150' : 'Paper ' + k[1] + ' /75'}</td>${B.sessions[s][k].map(v => `<td class="num">${v}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table></div></section></div>`;
 });
+
+</script>
+<script>
+'use strict';
+/* ================= lessons (extra lessons, techniques, generic lesson-shaped data) ================= */
+function markLines(arr) { // ["[M1] text", "[no mark] text"] -> book lines
+  return (arr || []).map(s => { const m = /^\[([^\]]+)\]\s*(.*)$/s.exec(String(s)); return m ? { text: m[2], mark: /no mark/i.test(m[1]) ? '' : m[1] } : { text: String(s) }; });
+}
+const LESSON_SKIP = new Set(['id', 'title', 'name', 'pid']);
+function lessonHtml(o) {
+  const h = []; const done = new Set(LESSON_SKIP);
+  const take = k => { done.add(k); return o[k]; };
+  const sec = (t, body, c) => body ? `<section class="stack" style="gap:8px"><h3${c ? ` style="color:${c}"` : ''}>${t}</h3>${body}</section>` : '';
+  if (o.why || o.why_it_matters) h.push(`<p class="lede prose">${fmt(take('why') || take('why_it_matters'))}</p>`);
+  if (o.concrete_case) h.push(sec('A concrete case first', bookLines([{ text: take('concrete_case') }])));
+  if (o.words) h.push(sec('Words used', `<dl class="kv">${take('words').map(w => `<dt><b>${fmt(w.term)}</b></dt><dd>${fmt(w.meaning || w.definition)}</dd>`).join('')}</dl>`));
+  if (o.premises) h.push(sec('Premises', take('premises').map(p => `<div class="premise"><span class="pk ${esc((p.kind || '').split(' ')[0])}">${esc(p.kind || '')}</span><span>${fmt(p.statement || p)}</span></div>`).join(''), 'var(--learn)'));
+  if (o.explain) h.push(sec('Explanation', `<div class="prose stack" style="gap:8px">${[].concat(take('explain')).map(x => `<p>${fmt(x)}</p>`).join('')}</div>`));
+  if (o.derivations) h.push(sec('Derivations', take('derivations').map(d => `<div class="stack" style="gap:4px"><p class="statement">${fmt(d.result || d.title || '')}</p>${d.steps ? `<ol class="chain">${d.steps.map(s => `<li><span>${fmt(s)}</span></li>`).join('')}</ol>` : ''}</div>`).join(''), 'var(--learn)'));
+  if (o.beyond_as) h.push(`<div class="warnbox stack" style="gap:6px"><b>Beyond AS</b><ul>${[].concat(take('beyond_as')).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>`);
+  if (o.method) h.push(sec('Method', `<ol class="chain">${take('method').map(m => typeof m === 'string' ? `<li><span>${fmt(m)}</span></li>` : `<li><span><b>${fmt(m.do || m.step || '')}</b>${m.why ? `<br><span class="small muted">${fmt(m.why)}</span>` : ''}</span></li>`).join('')}</ol>`));
+  if (o.diagram) h.push(sec('The diagram', `<div class="sheet tight small">${fmt(take('diagram'))}</div>`));
+  if (o.exam_technique) h.push(sec('In the exam', `<ul>${[].concat(take('exam_technique')).map(s => `<li>${fmt(s)}</li>`).join('')}</ul>`, 'var(--exam)'));
+  if (o.worked) h.push(sec('Worked examples', [].concat(take('worked')).map(w => bookLines(w.lines ? w.lines.map(l => typeof l === 'string' ? markLines([l])[0] : l) : [], w.question, w.answer)).join('')));
+  if (o.calculator) h.push(sec('Calculator', `<p>${fmt(take('calculator'))}</p>`));
+  if (o.traps) h.push(sec('Traps', take('traps').map(t => typeof t === 'string' ? `<div class="pen">${fmt(t)}</div>` : `<div class="grid2"><div class="pen">${fmt(t.wrong)}</div><div class="tick">${fmt(t.right)}${t.evidence ? `<div class="small muted" style="margin-top:4px">${typeof t.evidence === 'object' ? qrefs([].concat(t.evidence)) : fmt(t.evidence)}</div>` : ''}</div></div>`).join('')));
+  if (o.reasoning_checks) h.push(sec('Reasoning checks', take('reasoning_checks').map(c => `<details class="sheet tight"><summary>${fmt(c.question)}</summary>${bookLines([{ text: c.answer }])}</details>`).join(''), 'var(--prac)'));
+  if (o.practice) h.push(sec('Practice', take('practice').map((p, i) => `<article class="sheet tight stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b>${i + 1}.</b><span class="small muted">${p.marks ? p.marks + ' marks' : ''}${p.level ? ' · ' + esc(p.level) : ''}</span></div><p>${fmt(p.question)}</p><details><summary class="small" style="color:var(--pen)"><span class="disc">›</span> Answer and solution</summary><p class="small" style="margin-top:6px"><b>Answer:</b> ${fmt(p.answer)}</p>${p.solution ? bookLines(markLines([].concat(p.solution))) : ''}</details></article>`).join(''), 'var(--prac)'));
+  if (o.real_questions) h.push(sec('Real questions', qrefs(take('real_questions'))));
+  const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !done.has(k)));
+  if (Object.keys(rest).length) h.push(auto(rest, '', 1));
+  return `<div class="stack lg">${h.join('')}</div>`;
+}
+function lessonListPage(key, pid, label, emptyWhat, file) {
+  return async (item, main) => {
+    const d = await opt(key); const P0 = PG[pid];
+    if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState(P0.title, emptyWhat, file)}${P0.preview ? P0.preview() : ''}</div>`; return; }
+    const list = findList(d); const idOf = (o, i) => String(o && o.id != null ? o.id : i);
+    const intro = Array.isArray(d) ? {} : Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== list && !['schema', 'verification', 'meta', 'sources'].includes(k)));
+    const sel = item != null ? list.findIndex((o, i) => idOf(o, i) === item) : -1;
+    const rail = `<nav class="rail sheet tight" aria-label="${esc(P0.title)}"><a class="li" href="#${pid}" style="--c:var(--learn)"${sel < 0 ? ' aria-current="true"' : ''}><span class="m">Overview</span></a>${list.map((o, i) => `<a class="li" href="#${pid}-${esc(idOf(o, i))}" style="--c:${GROUPS[P0.grp].c}"${i === sel ? ' aria-current="true"' : ''}><span class="r" style="min-width:1.4em">${i + 1}</span><span class="m">${fmt(titleOf(o) || label + ' ' + (i + 1))}</span></a>`).join('')}</nav>`;
+    let body;
+    if (sel >= 0) { const o = list[sel]; body = `<article class="stack lg"><header class="phead"><span class="gl" style="--c:${GROUPS[P0.grp].c}">${esc(label)} ${sel + 1} of ${list.length}</span><h1 style="font-size:1.6rem">${fmt(titleOf(o) || label)}</h1></header>${lessonHtml(o)}<div class="row">${sel > 0 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel - 1], sel - 1))}">← ${fmt(titleOf(list[sel - 1]) || 'Previous')}</a>` : ''}${sel < list.length - 1 ? `<a class="btn" href="#${pid}-${esc(idOf(list[sel + 1], sel + 1))}">${fmt(titleOf(list[sel + 1]) || 'Next')} →</a>` : ''}</div></article>`; }
+    else body = `<div class="stack lg">${Object.keys(intro).length ? `<div class="sheet">${auto(intro)}</div>` : ''}<div class="sheet tight"><div class="list">${list.map((o, i) => `<a class="li" href="#${pid}-${esc(idOf(o, i))}"><span class="r" style="min-width:1.4em">${i + 1}</span><span class="m"><b>${fmt(titleOf(o) || label + ' ' + (i + 1))}</b>${o.why ? `<span class="s">${fmt(String(o.why).slice(0, 200))}</span>` : ''}</span><span class="r">›</span></a>`).join('')}</div></div></div>`;
+    main.innerHTML = `<div class="page wide"><header class="phead"><h1>${esc(P0.title)}</h1></header><div class="split">${rail}<div style="min-width:0">${body}</div></div></div>`;
+  };
+}
+PG['learn-extra'].render = lessonListPage('extra', 'learn-extra', 'Lesson', 'Lessons on examined topics that most resources skip or rush, such as Venn diagrams and tree diagrams.', 'data/extra-lessons.json');
+PG['learn-tech'].render = lessonListPage('techniques', 'learn-tech', 'Technique', 'Sixteen lessons, one for each way the exam joins two topics in a single question: the evidence, how to spot it, the method, a worked example and every real question, easiest first.', 'data/techniques.json');
+PG['learn-extra'].count = () => live('extra') ? '' : '';
+
+/* ================= marks method (two pages) ================= */
+const MM_META = new Set(['title', 'about', 'how_to_use', 'sources', 'ref_format', 'counts', 'schema']);
+const MM_TITLES = { glossary: '0. Glossary of marking words', how_marking_works: '1. How marking works', setting_out_working: '2. Setting out working', mark_types: '3. Every mark type', universal_routine: '4. The routine for every part', show_that: '5. “Show that”: given answers', explain: '6. Explain, interpret, comment', proof: '7. Proof', incomplete: '8. Incomplete solutions', misconceptions: '9. Misconceptions', end_of_part_check: '10. The end-of-part check', beyond_AS_flags: 'Beyond AS', top_rules: 'The top rules' };
+function mmSections(d) {
+  if (Array.isArray(d)) return d.map((o, i) => [String(o.id != null ? o.id : i), o, titleOf(o) || `Section ${i}`]);
+  if (Array.isArray(d.sections)) return d.sections.map((o, i) => [String(o.id != null ? o.id : i), o, titleOf(o) || `Section ${i}`]);
+  return Object.entries(d).filter(([k]) => !MM_META.has(k)).map(([k, v]) => [k, v, MM_TITLES[k] || human(k)]);
+}
+function mmGlossary(list) {
+  const groups = [...new Set(list.map(g => g.group || ''))];
+  return groups.map(g => `<div class="stack" style="gap:6px"><h4>${esc(human(g || 'Terms'))}</h4><dl class="kv">${list.filter(x => (x.group || '') === g).map(x => `<dt><b>${fmt(x.term)}</b></dt><dd>${fmt(x.definition || x.meaning)}</dd>`).join('')}</dl></div>`).join('');
+}
+function mmRender(k, v) {
+  if (k === 'glossary' && Array.isArray(v)) return mmGlossary(v);
+  if (k === 'top_rules' && Array.isArray(v)) return `<ol class="chain">${v.map(r => `<li><span>${typeof r === 'string' ? fmt(r) : auto(r, '', 2)}</span></li>`).join('')}</ol>`;
+  return mmAuto(v);
+}
+function mmAuto(v) { // auto(), with example "loses"/"full" pairs drawn as exercise-book pages
+  if (v && typeof v === 'object' && !Array.isArray(v) && v.loses && v.full) {
+    const side = (o, cls, t) => `<div class="stack" style="gap:6px"><span class="small" style="color:var(--${cls})"><b>${t}</b> ${esc(o.score || '')}</span>${bookLines((o.lines || []).map(l => ({ text: l.write ?? l.line ?? l.text, mark: l.mark, why: l.why })))}</div>`;
+    return `<div class="stack">${v.question ? `<p class="small"><b>${fmt(v.question)}</b></p>` : ''}<div class="grid2">${side(v.loses, 'pen', 'Loses marks')}${side(v.full, 'tick', 'Full marks')}</div>${v.why ? `<p class="small muted">${fmt(v.why)}</p>` : ''}</div>`;
+  }
+  if (Array.isArray(v)) return v.every(x => x && typeof x === 'object' && !Array.isArray(x) && !isRef(x) && !isLine(x)) && v.some(x => Object.values(x).some(y => y && typeof y === 'object')) ? `<div class="stack">${v.map(x => `<div class="sheet tight stack">${titleOf(x) ? `<h4>${fmt(titleOf(x))}</h4>` : ''}${mmAuto(Object.fromEntries(Object.entries(x).filter(([kk]) => x[kk] !== titleOf(x))))}</div>`).join('')}</div>` : auto(v, '', 1);
+  if (v && typeof v === 'object') return `<div class="stack">${Object.entries(v).map(([kk, x]) => { if (x == null || x === '' || kk === 'pid') return ''; const b = (x && typeof x === 'object') ? mmAuto(x) : auto(x, kk, 2); return b ? `<div class="stack" style="gap:6px"><h4>${esc(human(kk))}</h4>${/beyond|⚠/.test(kk) ? `<div class="warnbox">${b}</div>` : BAD_KEYS.has(kk) && !/class="pen"/.test(b) ? `<div class="pen">${b}</div>` : b}</div>` : ''; }).join('')}</div>`;
+  return auto(v, '', 1);
+}
+function marksMethod(range, intro) {
+  return async (item, main) => {
+    const d = await opt('marks'); const P0 = PG[cur.page];
+    if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState(P0.title, intro, 'data/marks-method.json')}</div>`; return; }
+    const all = mmSections(d);
+    const main11 = all.filter(([k]) => !['top_rules', 'beyond_AS_flags'].includes(k));
+    let secs = main11.slice(range[0], range[1] + 1);
+    if (range[0] === 0 && all.find(([k]) => k === 'top_rules')) secs = [all.find(([k]) => k === 'top_rules'), ...secs];
+    if (range[0] > 0 && all.find(([k]) => k === 'beyond_AS_flags')) secs = [...secs, all.find(([k]) => k === 'beyond_AS_flags')];
+    const sel = secs.find(([k]) => k === item);
+    const rail = `<nav class="rail sheet tight" aria-label="Sections">${secs.map(([k, , t]) => `<a class="li" href="#${P0.id}-${esc(k)}" style="--c:var(--exam)"${(sel ? sel[0] : secs[0][0]) === k ? ' aria-current="true"' : ''}><span class="m">${esc(t)}</span></a>`).join('')}${range[0] === 0 ? `<a class="li" href="#exam-writing"><span class="m muted">Continue: show that, proofs… →</span></a>` : `<a class="li" href="#exam-marks"><span class="m muted">← How marks work</span></a>`}</nav>`;
+    const [k, v, t] = sel || secs[0];
+    const head = range[0] === 0 && !sel ? `<div class="sheet stack"><h2>${fmt(d.title || '')}</h2><p>${fmt(d.about || '')}</p>${d.how_to_use ? `<ul class="small">${d.how_to_use.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</div>` : '';
+    main.innerHTML = `<div class="page wide"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header><div class="split">${rail}<div class="stack lg" style="min-width:0">${head}<section class="sheet stack" id="it-${esc(k)}"><h2>${esc(t)}</h2>${mmRender(k, v)}</section>
+      <div class="row">${(() => { const i = secs.findIndex(s => s[0] === k); return `${i > 0 ? `<a class="btn" href="#${P0.id}-${esc(secs[i - 1][0])}">← ${esc(secs[i - 1][2])}</a>` : ''}${i < secs.length - 1 ? `<a class="btn" href="#${P0.id}-${esc(secs[i + 1][0])}">${esc(secs[i + 1][2])} →</a>` : ''}`; })()}</div></div></div></div>`;
+  };
+}
+PG['exam-marks'].render = marksMethod([0, 4], 'How OCR awards M, A, B and E marks, dependent marks, follow-through and “isw”, and how to set out working so every method mark is visible.');
+PG['exam-writing'].render = marksMethod([5, 10], 'How to write “show that” answers, proofs, explanations and interpretations; incomplete solutions; misconceptions; the end-of-part check.');
+
+/* ================= practice set ================= */
+const PR_TARGET = { 'scarce-template': 'Rare templates', 'binomial-ht': 'Binomial tests', lds: 'Large Data Set', 'explain-interpret': 'Explain and interpret', 'show-dr-proof': 'Show that, DR, proof' };
+PG['prac-set'].render = async (item, main) => {
+  const d = await opt('practice'); const P0 = PG['prac-set'];
+  if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1></header>${waitState(P0.title, 'Original questions with full mark schemes, graded from routine to exam standard.', 'data/practice.json')}</div>`; return; }
+  const Q = findList(d); const f = store.get('prf', { paper: 'all', level: 'all', target: 'all' }); const got = store.get('practice', {});
+  const one = Q.find(q => q.id === item);
+  const list = one ? [one] : Q.filter(q => (f.paper === 'all' || q.paper === f.paper) && (f.level === 'all' || q.level === f.level) && (f.target === 'all' || q.target === f.target)).sort((a, b) => (a.level === 'graded' ? 0 : 1) - (b.level === 'graded' ? 0 : 1) || a.difficulty - b.difficulty);
+  const meta = d.meta || {};
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-act="prf" data-k="${k}" data-v="${v}" aria-pressed="${f[k] === v}">${t}</button>`).join('')}</div>`;
+  main.innerHTML = `<div class="page"><header class="phead"><h1>Practice set</h1><p class="lede">${Q.length} original questions in the OCR style, each with a full mark scheme and a worked solution. Graded questions build one step at a time; exam questions match the real papers. ${fmt(meta.description ? '' : '')}</p><p class="small muted">${fmt(meta.description || '')}</p></header>
+    ${one ? `<a class="small" href="#prac-set">← All practice questions</a>` : `<div class="stack" style="gap:8px"><div class="row">${seg('paper', [['all', 'Both papers'], ['P1', 'Paper 1'], ['P2', 'Paper 2']])}${seg('level', [['all', 'All levels'], ['graded', 'Graded'], ['exam', 'Exam style']])}</div><div class="row">${seg('target', [['all', 'All aims'], ...Object.entries(PR_TARGET).filter(([k]) => Q.some(q => q.target === k))])}</div><p class="small muted">${list.length} questions · ${Object.keys(got).length} self-marked</p></div>`}
+    ${list.map(q => `<article class="sheet stack" id="it-${esc(q.id)}"><div class="row" style="justify-content:space-between"><span class="row"><b class="mono">${esc(q.id)}</b><span class="chip">${esc(q.paper)}</span><span class="chip">${q.level === 'graded' ? 'graded' : 'exam style'}</span>${dots(q.difficulty)}${q.template && IX.tpl[q.template] ? `<a class="small" href="#exam-templates-${esc(q.template)}">${esc(IX.tpl[q.template].name)}</a>` : ''}</span><span class="small mono">${q.marks} marks</span></div>
+      ${q.stem ? `<p>${fmt(q.stem)}</p>` : ''}${(q.parts || []).map(p => `<div class="row" style="align-items:baseline;flex-wrap:nowrap;gap:10px"><b class="mono">${esc(p.label)}</b><span style="flex:1;min-width:0">${fmt(p.text)}</span><span class="small mono muted">[${p.marks}]</span></div>`).join('')}
+      <details><summary class="revealbar"><span>Show the mark scheme and worked solution</span><span aria-hidden="true">›</span></summary><div class="stack" style="margin-top:10px">
+        <div class="tw"><table class="t"><thead><tr><th>Part</th><th>Mark</th><th>For</th><th>Guidance</th></tr></thead><tbody>${(q.scheme || []).map(s => `<tr><td class="mono">${esc(s.part || '')}</td><td><span class="mk">${esc(s.code)}</span></td><td>${fmt(s.point)}</td><td class="small muted">${fmt(s.guidance || '')}</td></tr>`).join('')}</tbody></table></div>
+        ${Object.entries(q.worked || {}).map(([lab, lines]) => bookLines(markLines(lines), (q.parts || []).length > 1 ? lab : '', q.answers && q.answers[lab] ? 'Answer: ' + q.answers[lab] : '')).join('')}
+        ${q.why ? `<p class="small muted">${fmt(q.why)}</p>` : ''}
+        <div class="selfmark"><span>I scored</span>${stepper('pr-' + q.id, got[q.id] ?? 0, q.marks)}<button class="btn sm" type="button" data-act="prsave" data-id="${esc(q.id)}">Save</button>${got[q.id] != null ? `<span class="small muted">saved ${got[q.id]}/${q.marks}</span>` : ''}</div></div></details></article>`).join('') || '<p class="empty">No questions match these filters.</p>'}</div>`;
+};
+PG['prac-set'].count = () => '';
+ACT.prf = el => { const f = store.get('prf', { paper: 'all', level: 'all', target: 'all' }); f[el.dataset.k] = el.dataset.v; store.set('prf', f); if (location.hash !== '#prac-set') location.hash = 'prac-set'; else route(); };
+ACT.prsave = el => { const o = $('#' + CSS.escape('pr-' + el.dataset.id)); const s = store.get('practice', {}); s[el.dataset.id] = +o.dataset.v; store.set('practice', s); toast('Saved'); };
 
 /* ================= boot ================= */
 (async function boot() {
