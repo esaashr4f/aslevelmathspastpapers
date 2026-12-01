@@ -2682,6 +2682,522 @@
    "questions": 12
   },
   {
+   "id": "R-line-equations",
+   "name": "Equations of a straight line",
+   "premises": [
+    {
+     "statement": "The gradient of the line through (x₁, y₁) and (x₂, y₂), x₁ ≠ x₂, is m = (y₂ − y₁)/(x₂ − x₁): change in y per unit change in x ('rise over run').",
+     "kind": "definition"
+    },
+    {
+     "statement": "A straight line has the same gradient between any two of its points (similar triangles: the rise/run triangles along a line are similar, so their ratios are equal).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Midpoint of (x₁, y₁), (x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2); distance between them is √((x₂ − x₁)² + (y₂ − y₁)²) by Pythagoras.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Standard forms: y = mx + c (c the y-intercept); y − y₁ = m(x − x₁); ax + by + c = 0. 'Integer form' means a, b, c integers.",
+     "kind": "convention"
+    },
+    {
+     "statement": "A point lies on a line if and only if its coordinates satisfy the line's equation.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "Points (−1, 4) and (3, −2). Gradient = (−2 − 4)/(3 − (−1)) = −6/4 = −3/2: going 1 right means going 1.5 down. Line: y − 4 = −3/2(x + 1). Multiply by 2: 2y − 8 = −3x − 3, so 3x + 2y − 5 = 0. Check the other point: 3(3) + 2(−2) − 5 = 9 − 4 − 5 = 0 ✓. y-intercept: x = 0 gives y = 5/2. Midpoint (1, 1); length √(16 + 36) = √52 = 2√13.",
+   "derivation": [
+    "Point-gradient form: let (x, y) be ANY point on the line other than (x₁, y₁). By premise 2, the gradient between (x₁, y₁) and (x, y) equals m: (y − y₁)/(x − x₁) = m. Multiply out: y − y₁ = m(x − x₁). It also holds at (x₁, y₁) itself (0 = 0). So this equation is satisfied exactly by points on the line.",
+    "y = mx + c: put (x₁, y₁) = (0, c), the y-intercept: y − c = m(x − 0).",
+    "ax + by + c = 0: rearranging either form; gradient m = −a/b (b ≠ 0), found by making y the subject. Every line, including vertical ones x = k (b = 0), has this form — which is why it is the 'general' form.",
+    "Vertical lines: gradient undefined (division by 0), equation x = k. Horizontal lines: gradient 0, equation y = k. E.g. the normal at a minimum point (where the tangent is horizontal) is vertical: x = 2 [P2 jun2019 2(c)].",
+    "Intersection of two lines: solve their equations simultaneously (both must be satisfied).",
+    "Collinear points: C lies on line AB exactly when C satisfies AB's equation, or equivalently gradient AC = gradient AB [P1 nov2020 2(a)].",
+    "How you'd think in a problem: every line question reduces to 'find a gradient and one point', then use y − y₁ = m(x − x₁)."
+   ],
+   "statement": "The line through (x₁, y₁) with gradient m is y − y₁ = m(x − x₁); with gradient m and y-intercept c, y = mx + c. The general form ax + by + c = 0 has gradient −a/b (b ≠ 0) and includes vertical lines x = k. The gradient through (x₁, y₁), (x₂, y₂) is (y₂ − y₁)/(x₂ − x₁).",
+   "beyond_as": [
+    "⚠ 'Gradient' is undefined for vertical lines, so any argument that divides by Δx fails there; x = k must be handled separately.",
+    "⚠ In 3D (A-level Year 2 / Further Maths) a single equation ax + by + cz = d is a PLANE, not a line; lines need vector or parametric form."
+   ],
+   "history": "Describing lines by equations is due to Descartes and Fermat (1630s), who independently founded coordinate (analytic) geometry. The word 'slope' for m is common in the USA; 'gradient' is the UK term.",
+   "uses": [
+    "Linear model from two data points {coord-geometry-lines}: [P2 nov2021 3(a)].",
+    "Line through two points or a point and a gradient, often in integer form {coord-geometry-lines}: [P2 jun2023 6(d)], [P2 jun2025 1], [P2 jun2024 8(b)], [P2 jun2024 8(c)].",
+    "Tangents and normals to curves {tangent-normal-curve}: [P2 nov2020 3], [P2 nov2021 8(a)], [P2 jun2023 7(a)], [P2 jun2024 5(b)], [P1 jun2019 7(b)], [P2 jun2019 2(c)], [P2 specimen 8].",
+    "Tangents to circles and lines through centres {circle-tangent-geometry}: [P1 specimen 2(b)], [P1 jun2018 8], [P2 nov2020 6], [P2 nov2021 7(b)].",
+    "Collinearity and right angles in coordinate problems {vectors-coordinates}: [P1 nov2020 2(a)], [P1 nov2020 2(b)], [P2 jun2019 5(c)].",
+    "A line drawn on a graph to solve an equation {graphical-solution-roots}: [P1 jun2022 3(a)], [P1 jun2026 2(b)].",
+    "Line through two stationary points {stationary-points-nature}: [P1 jun2025 8]; tangent from an area problem {integral-condition-find-unknown}: [P2 jun2022 8(b)]; tangency via discriminant {line-meets-curve-discriminant}: [P1 nov2021 9]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Gradient written as Δy/Δx with the coordinates substituted — Δx/Δy was a common error [P2 jun2024 8(b)], [P2 jun2023 6(d)].",
+     "Then y − y₁ = m(x − x₁) with the point substituted (M1) [P2 jun2025 1], [P2 jun2023 7(a)].",
+     "When a form is requested (ax + by + c = 0 with integers, px + qy = r), the A1 needs exactly that form: y = 2x + 1 loses it [P2 jun2025 1], [P2 jun2023 6(d)], [P2 jun2023 7(a)], [P2 nov2020 3].",
+     "Linear model: two equations (or a gradient) from the data, then solve (BC possible) [P2 nov2021 3(a)].",
+     "Coordinates where a line meets an axis must be given as coordinates if asked [P1 jun2025 8]."
+    ],
+    "mark_lines": [
+     {
+      "line": "m = (2825 − 2375)/(12 − 6) = 75",
+      "mark": "M1",
+      "why": "sets up equations or gradient from data (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "2375 = 75(6) + c ⇒ c = 1925",
+      "mark": "M1",
+      "why": "solves for the linear model (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "V = 75t + 1925",
+      "mark": "A1",
+      "why": "cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "Line through B(5, 0) and M(3, 4): y − 0 = −2(x − 5)",
+      "mark": "M1",
+      "why": "through B and their midpoint of AC",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(d)"
+      }
+     },
+     {
+      "line": "2x + y = 10",
+      "mark": "A1",
+      "why": "in the requested form px + qy = r",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(d)"
+      }
+     },
+     {
+      "line": "Gradient AB = (p − 8)/2",
+      "mark": "B1",
+      "why": "Δy/Δx, unsimplified allowed, isw",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "3x + 6y − 5 = 0 ⇒ y = −x/2 + 5/6, gradient −1/2",
+      "mark": "M1",
+      "why": "rearrange for the gradient (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "1"
+      }
+     },
+     {
+      "line": "y − 3 = 2(x − 1)",
+      "mark": "M1",
+      "why": "perpendicular gradient through (1, 3) (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "1"
+      }
+     },
+     {
+      "line": "2x − y + 1 = 0",
+      "mark": "A1",
+      "why": "integer form ax + by + c = 0 (www)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "1"
+      }
+     },
+     {
+      "line": "y = −x/2 + 5/2; y = 1 ⇒ p = 3",
+      "mark": "M1",
+      "why": "line AB with y = 1 substituted (M1), A1 p = 3",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "y − (−3) = (1/2)(x − 4) ⇒ x − 2y − 10 = 0",
+      "mark": "M1",
+      "why": "line through (4, their y) (M1), A1 integer form = 0",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "3"
+      }
+     },
+     {
+      "line": "Line AB: y = (4/5)x − 11",
+      "mark": "B1",
+      "why": "line from two points",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "x = 2",
+      "mark": "B1",
+      "why": "normal at a minimum is vertical (ft their x)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "2(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "y = mx + c with c found from the point instead of y − y₁ = m(x − x₁) [P2 jun2025 1], [P2 jun2023 6(d)], [P2 jun2023 7(a)].",
+     "Any integer multiple, e.g. −6x + 3y − 3 = 0 [P2 jun2025 1]; k(x − 2y − 10) = 0 [P2 nov2020 3].",
+     "A clear correct diagram for collinearity, or correct answer with unclear working (Find) [P1 nov2020 2(a)].",
+     "BC (calculator) to solve the simultaneous equations for the model [P2 nov2021 3(a)].",
+     "(−1.125, 0) for (−9/8, 0) [P1 jun2025 8]; decimals for e/2 in a tangent [P1 jun2019 7(b)]."
+    ],
+    "refused": [
+     "y = 2x + 1 when ax + by + c = 0 is required [P2 jun2025 1]; answer not in the form … = 0 [P2 nov2020 3].",
+     "A correct line reached by wrong working (A1 www) [P2 jun2025 1].",
+     "Using t = 1 for one year when t is in months [P2 nov2021 3(a)].",
+     "Rearranging x² − 3x + 1 = x² − 4x + 3 without reaching y = mx + c [P1 jun2022 3(a)]."
+    ],
+    "dr": "In DR tangent/normal questions every step must be shown: derivative, gradient value, perpendicular gradient, y-coordinate, line equation [P2 nov2020 3]; for circle tangents, 'no working for the intersection gives M0' [P2 nov2020 6]; [P1 jun2018 8] 'no marks if no working'."
+   },
+   "worked_example": {
+    "question": "The points A(−1, 4) and B(3, −2) are given. (a) Find the equation of the line AB in the form ax + by + c = 0, where a, b, c are integers. (b) The line AB meets the y-axis at C. Find the coordinates of C. [5 marks]",
+    "lines": [
+     {
+      "text": "m = (−2 − 4)/(3 − (−1)) = −6/4 = −3/2",
+      "mark": "B1",
+      "why": "Δy/Δx with both coordinates in the same order."
+     },
+     {
+      "text": "y − 4 = −3/2 (x + 1)",
+      "mark": "M1",
+      "why": "Point-gradient form through A."
+     },
+     {
+      "text": "2y − 8 = −3x − 3 ⇒ 3x + 2y − 5 = 0",
+      "mark": "A1",
+      "why": "Integer form; check B: 9 − 4 − 5 = 0 ✓ (Python)."
+     },
+     {
+      "text": "x = 0: 2y − 5 = 0",
+      "mark": "M1",
+      "why": "C is on the y-axis, so x = 0."
+     },
+     {
+      "text": "C = (0, 5/2)",
+      "mark": "A1",
+      "why": "Coordinates as asked."
+     }
+    ],
+    "answer": "(a) 3x + 2y − 5 = 0 (b) C(0, 2.5)"
+   },
+   "traps": [
+    "Gradient as Δx/Δy [P2 jun2024 8(b)], [P2 jun2023 6(d)] (examiners' reports).",
+    "Using the tangent gradient for the normal (M1dep needs an attempted normal gradient) [P2 jun2023 7(a)].",
+    "Leaving y = mx + c when integer form is asked [P2 jun2025 1], [P2 jun2023 6(d)].",
+    "Using line AC instead of BM for the line of symmetry [P2 jun2023 6(d)].",
+    "Unit/time-scale slip in a linear model (months vs years) [P2 nov2021 3(a)].",
+    "Using the y-coordinate of D as the height of triangle OBD when the base is on the y-axis [P2 nov2021 7(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Show that the points (1, 1), (4, 7) and (−2, −5) are collinear in two different ways.",
+     "answer": "Gradients: (7 − 1)/(4 − 1) = 2 and (−5 − 1)/(−2 − 1) = 2, equal and sharing the point (1, 1). Or: line through (1, 1) with gradient 2 is y = 2x − 1, and −5 = 2(−2) − 1 ✓."
+    },
+    {
+     "question": "Why can 2x + 3y = 6 and 4x + 6y = 12 not be solved simultaneously for a unique point, but 2x + 3y = 6 and 4x + 6y = 13 has no solution at all?",
+     "answer": "The second equation in the first pair is 2 × the first: the same line, infinitely many common points. In the second pair the left sides are proportional but 13 ≠ 12: parallel distinct lines (same gradient −2/3, different intercepts), no intersection."
+    },
+    {
+     "question": "A line has equation ax + by + c = 0. Explain why its gradient is −a/b and what happens when b = 0.",
+     "answer": "by = −ax − c ⇒ y = (−a/b)x − c/b, so gradient −a/b. If b = 0 the equation is ax + c = 0, i.e. x = −c/a: a vertical line with undefined gradient."
+    }
+   ],
+   "questions": 24
+  },
+  {
+   "id": "R-parallel-perp",
+   "name": "Parallel and perpendicular gradients",
+   "premises": [
+    {
+     "statement": "Gradient m of a non-vertical line = (change in y)/(change in x) between any two of its points.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Two lines are parallel if they have the same direction (never meet, or coincide).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Rotating a vector (p, q) by 90° anticlockwise about the origin gives (−q, p). (Check with (1, 0) → (0, 1).)",
+     "kind": "established result"
+    },
+    {
+     "statement": "Pythagoras: angle ABC is a right angle ⇔ AB² + BC² = AC² (converse of Pythagoras included).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A tangent to a circle is perpendicular to the radius at the point of contact; the normal to a curve is perpendicular to the tangent.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Line through (0, 0) and (2, 1): gradient 1/2. Rotate the direction (2, 1) by 90°: (−1, 2), gradient 2/(−1) = −2. Product: (1/2) × (−2) = −1. Check with Pythagoras: the triangle with vertices O, A(2, 1), B(−1, 2) has OA² = 5, OB² = 5, AB² = 9 + 1 = 10 = OA² + OB², so angle AOB = 90° ✓. Parallel: y = 3x + 1 and y = 3x − 4 both rise 3 for every 1 across, so they never meet: 3x + 1 = 3x − 4 has no solution.",
+   "derivation": [
+    "Parallel ⇔ equal gradients: the gradient measures direction (the angle θ with the x-axis, m = tan θ). Same direction ⇔ same θ (in 0° to 180°) ⇔ same m. Algebraically, y = mx + c₁ and y = mx + c₂ give mx + c₁ = mx + c₂ ⇒ c₁ = c₂, so distinct parallel lines never meet.",
+    "Perpendicular ⇔ m₁m₂ = −1: a line of gradient m has direction vector (1, m). Rotating by 90° (premise 3) gives (−m, 1), whose gradient is 1/(−m) = −1/m. So the perpendicular gradient is the negative reciprocal: m₂ = −1/m₁, i.e. m₁m₂ = −1.",
+    "Check by Pythagoras: directions (1, m₁) and (1, m₂) from the origin are perpendicular ⇔ |(1, m₁)|² + |(1, m₂)|² = |(1, m₁) − (1, m₂)|² ⇔ 2 + m₁² + m₂² = (m₁ − m₂)² = m₁² − 2m₁m₂ + m₂² ⇔ 2 = −2m₁m₂ ⇔ m₁m₂ = −1. Two independent derivations agree.",
+    "Exceptions: horizontal (m = 0) and vertical (undefined m) lines are perpendicular but m₁m₂ = −1 cannot be written. Handle them directly.",
+    "How you'd think in problems: 'tangent to a circle' → radius ⟂ tangent; 'normal' → perpendicular to the tangent; 'perpendicular bisector' → perpendicular gradient through the midpoint; 'right angle at B' → gradients of BA and BC multiply to −1 (or Pythagoras)."
+   ],
+   "statement": "Non-vertical lines with gradients m₁ and m₂ are parallel ⇔ m₁ = m₂, and perpendicular ⇔ m₁m₂ = −1 (m₂ = −1/m₁). A horizontal line (m = 0) is perpendicular to every vertical line.",
+   "beyond_as": [
+    "⚠ m₁m₂ = −1 is a special case of the scalar (dot) product test a·b = 0 for perpendicular vectors (A-level / Further Maths), which also works in 3D and for vertical lines.",
+    "⚠ The test needs both gradients defined. A vertical and a horizontal line are perpendicular although 0 × (undefined) is meaningless."
+   ],
+   "history": null,
+   "uses": [
+    "Tangent to a circle via the radius gradient {circle-tangent-geometry}: [P1 specimen 2(b)], [P1 jun2018 8], [P2 nov2020 6].",
+    "Normal parallel to a given line {tangent-normal-curve}: [P2 specimen 8].",
+    "Right angles and trapezia in coordinate/vector problems {vectors-coordinates}: [P1 nov2020 2(b)], [P2 jun2019 5(c)], [P1 jun2023 2(c)].",
+    "Show an angle is not 90° {coord-geometry-lines}: [P2 jun2023 6(b)].",
+    "Perpendicular bisector and perpendicular through a point {coord-geometry-lines}: [P2 jun2024 8(c)], [P2 jun2025 1]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write the original gradient, then the perpendicular gradient as its negative reciprocal on a separate line: radius 4/3 (M1) → tangent −3/4 (M1) [P1 specimen 2(b)]; −1/3 (B1) → 3 (B1ft) [P2 nov2020 6].",
+     "From ax + by + c = 0, rearrange to get the gradient first (M1*) [P2 jun2025 1].",
+     "For 'Determine', the value must follow from working that shows the perpendicular condition or Pythagoras [P1 nov2020 2(b)].",
+     "For 'not 90°', compute and state the comparison and conclusion: gradient product −1/8 × 7/4 ≠ −1 or 130 ≠ 180 [P2 jun2023 6(b)].",
+     "Perpendicular bisector: perpendicular gradient through the midpoint (M1*), substitute the given point (M1dep*) [P2 jun2024 8(c)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Gradient CB = 4/3",
+      "mark": "M1",
+      "why": "gradient of radius",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "Tangent gradient −3/4",
+      "mark": "M1",
+      "why": "negative reciprocal (ft)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "y − 8 = −3/4(x − 9) (3x + 4y = 59)",
+      "mark": "A1",
+      "why": "any equivalent form",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "Gradient of 2x + 3y = 0 is −2/3, so tangent gradient 3/2",
+      "mark": "M1",
+      "why": "normal parallel to the line; tangent perpendicular to it (A1ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "8"
+      }
+     },
+     {
+      "line": "Gradient of tangent −1/3",
+      "mark": "B1",
+      "why": "from 3y + x = 7",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "6"
+      }
+     },
+     {
+      "line": "Perpendicular gradient 3; y + 2 = 3(x − 3)",
+      "mark": "M1",
+      "why": "B1ft for 3, M1* for line through the centre",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "6"
+      }
+     },
+     {
+      "line": "Gradient AB = −1/2, so BD has gradient 2: y = 2x, y = 1 ⇒ q = 0.5",
+      "mark": "M1",
+      "why": "perpendicular gradients form an equation in q; A1 q = 0.5 from correct working",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "Gradients AB, BC: −1/8 × 7/4 = −7/32 ≠ −1, so angle ABC is not 90°",
+      "mark": "A1",
+      "why": "after M1 for gradients (or AC²); conclusion stated",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "Perpendicular gradient 2/(8 − p)",
+      "mark": "B1",
+      "why": "negative reciprocal of (p − 8)/2 (B1ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "8(c)"
+      }
+     },
+     {
+      "line": "PR = ±(2, −1): R = (4, 3) or (0, 5) as position vectors",
+      "mark": "B1",
+      "why": "B1 each; (2, −1) ⟂ OP = (2, 4) and half its length",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(c)"
+      }
+     },
+     {
+      "line": "AD ∥ BC (equal gradients) ⇒ k = 5/4",
+      "mark": "M1",
+      "why": "consistent parallel condition for a pair of sides; A1 one correct k",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "5(c)"
+      }
+     },
+     {
+      "line": "Normal at (2, 1) to y = x/2: gradient −2, y = −2x + 5",
+      "mark": "M1",
+      "why": "normal gradient through the point (A1 line, A1 centre (0, 5))",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "8"
+      }
+     },
+     {
+      "line": "y − 3 = 2(x − 1)",
+      "mark": "M1",
+      "why": "negative reciprocal of −1/2 (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "1"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Pythagoras DA² = AB² + BD² instead of gradients [P1 nov2020 2(b)].",
+     "Cosine rule giving cos ABC = −5/13 or Pythagoras 130 ≠ 180 [P2 jun2023 6(b)].",
+     "Equating two gradient expressions; a 4-term cubic in p; BC to solve [P2 jun2024 8(c)].",
+     "Parallel vectors instead of gradients for the trapezium; any of k = 5/4, −1/2, 16/3 [P2 jun2019 5(c)].",
+     "Substituting the line into the circle and using discriminant = 0 to find r² [P2 nov2020 6].",
+     "Using tangent gradients throughout [P2 specimen 8]; a sign slip in the line gradient condoned for M1 [P2 specimen 8]."
+    ],
+    "refused": [
+     "Correct q with little or no working under 'Determine' [P1 nov2020 2(b)].",
+     "No conclusion 'so ABC is not a right angle' [P2 jun2023 6(b)].",
+     "Coordinates instead of position vectors: max B1 [P1 jun2023 2(c)].",
+     "Stopping at p = 10 instead of x = 14 (final A1 cao) [P2 jun2024 8(c)]."
+    ],
+    "dr": "[P2 nov2020 6] and [P1 jun2018 8] are DR: the perpendicular gradient, the line through the centre/point and the intersection must all be shown ('no working for intersection gives M0')."
+   },
+   "worked_example": {
+    "question": "A is (1, 2) and B is (5, 10). Find the equation of the perpendicular bisector of AB in the form ax + by + c = 0 and the x-coordinate of the point where it meets the x-axis. [5 marks]",
+    "lines": [
+     {
+      "text": "Midpoint M = ((1 + 5)/2, (2 + 10)/2) = (3, 6)",
+      "mark": "B1",
+      "why": "A bisector passes through the midpoint."
+     },
+     {
+      "text": "Gradient AB = (10 − 2)/(5 − 1) = 2, so perpendicular gradient −1/2",
+      "mark": "M1",
+      "why": "m₁m₂ = −1."
+     },
+     {
+      "text": "y − 6 = −1/2 (x − 3)",
+      "mark": "M1",
+      "why": "Line through M with the perpendicular gradient."
+     },
+     {
+      "text": "2y − 12 = −x + 3 ⇒ x + 2y − 15 = 0",
+      "mark": "A1",
+      "why": "Integer form (Python check)."
+     },
+     {
+      "text": "y = 0: x = 15",
+      "mark": "A1",
+      "why": "Meets the x-axis at (15, 0)."
+     }
+    ],
+    "answer": "x + 2y − 15 = 0; meets the x-axis at x = 15"
+   },
+   "traps": [
+    "Using 1/m or −m instead of −1/m [P1 nov2020 2(b)] (report: 'wrong condition for perpendicular lines'); gradient 1/2 instead of 2 [P2 jun2025 1].",
+    "Changing the sign of both numerator and denominator of the reciprocal, so the sign does not actually change [P2 jun2024 8(c)] (examiners' report).",
+    "Using AB itself instead of its perpendicular [P2 jun2024 8(c)].",
+    "Giving only one of the two possible positions R [P1 jun2023 2(c)].",
+    "Choosing sides for 'parallel' that are not opposite sides of the quadrilateral [P2 jun2019 5(c)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain why lines of gradient 2 and −2 are NOT perpendicular, and what angle each makes with the x-axis.",
+     "answer": "2 × (−2) = −4 ≠ −1. They make angles tan⁻¹2 ≈ 63.4° and 180° − 63.4° = 116.6° with the positive x-axis, so the angle between them is 53.1°, not 90°."
+    },
+    {
+     "question": "The tangent to a circle with centre (2, −1) at the point (5, 3) is needed. Find its gradient and explain each step.",
+     "answer": "Radius gradient = (3 − (−1))/(5 − 2) = 4/3. Tangent ⟂ radius, so gradient −3/4."
+    },
+    {
+     "question": "Show that the triangle with vertices (0, 0), (4, 2), (1, 4) has a right angle, and say where.",
+     "answer": "Gradients: O→(4, 2) is 1/2; (4, 2)→(1, 4) is 2/(−3) = −2/3; O→(1, 4) is 4. Products: (1/2)(4) = 2, (1/2)(−2/3) = −1/3, (4)(−2/3) = −8/3. None is −1, so NO right angle. Check by Pythagoras: sides² 20, 13, 17; 13 + 17 = 30 ≠ 20, etc. The claim is false."
+    }
+   ],
+   "questions": 10
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
