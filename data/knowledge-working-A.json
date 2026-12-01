@@ -802,6 +802,464 @@
     }
    ],
    "questions": 15
+  },
+  {
+   "id": "R-quadratic-formula",
+   "name": "Quadratic formula",
+   "premises": [
+    {
+     "statement": "A quadratic equation is ax² + bx + c = 0 with a, b, c real constants and a ≠ 0. A root (solution) is a value of x that makes it true.",
+     "kind": "definition"
+    },
+    {
+     "statement": "If p² = q with q ≥ 0, then p = √q or p = −√q (written p = ±√q). If q < 0 there is no real p.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Completing the square: x² + Bx = (x + B/2)² − (B/2)², checked by expanding (x + B/2)² = x² + Bx + B²/4.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Exact answers keep surds and fractions (e.g. (3 + √7)/2) rather than decimals.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Solve x² − 6x + 4 = 0. Complete the square: x² − 6x = (x − 3)² − 9, so (x − 3)² − 9 + 4 = 0, (x − 3)² = 5, x − 3 = ±√5, x = 3 ± √5 ≈ 5.236 or 0.764. Formula with a = 1, b = −6, c = 4: x = (6 ± √(36 − 16))/2 = (6 ± √20)/2 = (6 ± 2√5)/2 = 3 ± √5. Same answer, because the formula IS completing the square done once in general. Check: 5.236² − 6(5.236) + 4 = 27.416 − 31.416 + 4 = 0. ✓",
+   "derivation": [
+    "Start: ax² + bx + c = 0, a ≠ 0. Divide by a (allowed because a ≠ 0): x² + (b/a)x + c/a = 0. How you'd think: completing the square is easiest when the x² coefficient is 1.",
+    "Complete the square on x² + (b/a)x using premise 3 with B = b/a: (x + b/(2a))² − b²/(4a²) + c/a = 0.",
+    "Move constants across: (x + b/(2a))² = b²/(4a²) − c/a = (b² − 4ac)/(4a²), putting both over the common denominator 4a².",
+    "Square root (premise 2), valid only if b² − 4ac ≥ 0: x + b/(2a) = ±√(b² − 4ac)/(2|a|). Since ± already covers both signs, ±1/(2|a|) = ±1/(2a), so x + b/(2a) = ±√(b² − 4ac)/(2a).",
+    "Subtract b/(2a): x = (−b ± √(b² − 4ac))/(2a).",
+    "Where b² − 4ac comes from: it is the only part under a root, so its sign decides everything (see R-discriminant). Sum of roots = −b/a and product = c/a follow by adding/multiplying the two formula values."
+   ],
+   "statement": "If ax² + bx + c = 0 with a ≠ 0 and b² − 4ac ≥ 0, then x = (−b + √(b² − 4ac))/(2a) or x = (−b − √(b² − 4ac))/(2a). If b² − 4ac < 0 there are no real roots.",
+   "beyond_as": [
+    "⚠ When b² − 4ac < 0 the roots exist as complex numbers (A-level Further Maths): x = (−b ± i√(4ac − b²))/(2a). At AS you say 'no real roots' — the spec says quadratics with complex roots are excluded.",
+    "⚠ The formula needs a ≠ 0. If the coefficient of x² contains a parameter (kx² + …), the case k = 0 makes it a linear equation and must be considered separately.",
+    "⚠ There is a cubic formula (Cardano, 1545) and a quartic formula, but Abel and Galois (1820s) proved no general formula using roots exists for degree 5 and above. So for higher-degree polynomials you factorise (factor theorem) or use numerical methods."
+   ],
+   "history": "Babylonian tablets (around 1800 BC) solve problems equivalent to x² + bx = c by a geometric 'completing the square' recipe. Al-Khwarizmi's al-jabr (around 820) gave systematic geometric proofs for each case (negative numbers were not accepted, so the cases were separate). The single symbolic formula with ± is a product of 16th–17th century algebraic notation (Viète, Descartes).",
+   "uses": [
+    "Finding exact roots when a quadratic does not factorise: k = (8 + 2√31)/5 after forming 5k² − 16k − 12 = 0 {binomial-expansion}: [P2 jun2023 4(b)].",
+    "Exact root of a quadratic factor of a cubic in an area problem: a = (9 + √21)/2 {integral-condition-find-unknown}: [P2 jun2025 7(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Form a three-term quadratic = 0 clearly before solving (it is the M1 in [P2 jun2023 4(b)], and the solving M1 in [P2 jun2025 7(b)] depends on both earlier M marks).",
+     "Calculator solving (BC) is allowed for the final value in these 'Determine' questions, but the exact form must be given and the root chosen with a reason: positive k only [P2 jun2023 4(b)]; a > 5 justified [P2 jun2025 7(b)].",
+     "If the paper says 'detailed reasoning', write the formula with your numbers substituted: x = (−(−16) ± √((−16)² − 4(5)(−12)))/(2 × 5) — a calculator root alone would score 0 under DR (see the DR rule in T-solve-quadratic)."
+    ],
+    "mark_lines": [
+     {
+      "line": "80k² − 256k = 64 × … ⇒ 5k² − 16k − 12 = 0",
+      "mark": "M1",
+      "why": "forms the 3-term quadratic from their coefficients and solves (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "k = (8 + 2√31)/5 (positive root only)",
+      "mark": "A1",
+      "why": "exact positive root; the negative root must not be offered as an answer",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "a³ − 9a² + 15a = 0 ⇒ a(a² − 9a + 15) = 0",
+      "mark": "M1",
+      "why": "solving the cubic (BC allowed; dependent on previous M marks)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "a = (9 ± √21)/2; a > 5 so a = (9 + √21)/2",
+      "mark": "A1",
+      "why": "exact root with justification of the choice",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "7(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "BC (by calculator) solving of the quadratic for the final value [P2 jun2023 4(b)].",
+     "Inexact solutions still earn the solving M1 [P2 jun2025 7(b)]."
+    ],
+    "refused": [
+     "Leaving both roots when the context demands one: the A1 needs the positive root only [P2 jun2023 4(b)] and justification a > 5 [P2 jun2025 7(b)].",
+     "A decimal in place of the exact form when 'exact' is asked loses the final A1 [P2 jun2025 7(b)]."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Solve 2x² − 6x + 1 = 0, giving your answers in exact simplified form. [3 marks]",
+    "lines": [
+     {
+      "text": "a = 2, b = −6, c = 1",
+      "mark": "",
+      "why": "Identify coefficients, keeping the sign of b."
+     },
+     {
+      "text": "x = (6 ± √((−6)² − 4 × 2 × 1))/(2 × 2) = (6 ± √28)/4",
+      "mark": "M1",
+      "why": "Correct substitution into the formula, written out (DR)."
+     },
+     {
+      "text": "√28 = 2√7, so x = (6 ± 2√7)/4",
+      "mark": "A1",
+      "why": "Simplify the surd: 28 = 4 × 7."
+     },
+     {
+      "text": "x = (3 + √7)/2 or x = (3 − √7)/2",
+      "mark": "A1",
+      "why": "Cancel the common factor 2 (Python: 2.823 and 0.177)."
+     }
+    ],
+    "answer": "x = (3 ± √7)/2"
+   },
+   "traps": [
+    "Forgetting to rearrange to '= 0' first: the formula is about ax² + bx + c = 0, so c is the whole constant on that side.",
+    "Sign of b: with b = −6, −b = +6 and b² = +36 (calculators given −6² return −36).",
+    "Dividing only the surd by 2a: x = −b ± √(b² − 4ac)/2a is wrong; the whole numerator is over 2a.",
+    "Not choosing the root the context needs: only positive k [P2 jun2023 4(b)], only a > 5 [P2 jun2025 7(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Use the formula to show that the two roots of ax² + bx + c = 0 add to −b/a. Then check it on 2x² − 6x + 1 = 0.",
+     "answer": "(−b + √Δ)/(2a) + (−b − √Δ)/(2a) = −2b/(2a) = −b/a. For 2x² − 6x + 1: −(−6)/2 = 3, and (3 + √7)/2 + (3 − √7)/2 = 3. ✓"
+    },
+    {
+     "question": "Explain why the formula can never give exactly one root unless b² − 4ac = 0, and what the single root is then.",
+     "answer": "The two roots differ by 2√(b² − 4ac)/(2a) = √Δ/a, which is zero only if Δ = 0. Then x = −b/(2a), the x-coordinate of the vertex."
+    },
+    {
+     "question": "A student solves kx² + 4x − 1 = 0 by the formula and writes x = (−4 ± √(16 + 4k))/(2k) 'for all k'. What case has been missed and what is the root then?",
+     "answer": "k = 0: the formula divides by zero; the equation is linear, 4x − 1 = 0, x = 1/4."
+    }
+   ],
+   "questions": 2
+  },
+  {
+   "id": "R-discriminant",
+   "name": "Discriminant conditions",
+   "premises": [
+    {
+     "statement": "For ax² + bx + c = 0 with a ≠ 0, the roots are x = (−b ± √(b² − 4ac))/(2a) (the quadratic formula, derived by completing the square).",
+     "kind": "established result"
+    },
+    {
+     "statement": "The discriminant is Δ = b² − 4ac (also written D). It is the expression under the square root in the formula.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Real square roots: √q is a real number only when q ≥ 0; √0 = 0; and √q > 0 when q > 0.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The real roots of f(x) = 0 are the x-coordinates where the graph y = f(x) meets the x-axis. More generally, solutions of f(x) = g(x) are x-coordinates of the intersections of y = f(x) and y = g(x).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A line is a tangent to a curve (at AS, a quadratic curve or circle) where it meets it at exactly one point, i.e. the equation for the intersections has a repeated root.",
+     "kind": "definition"
+    },
+    {
+     "statement": "'Real roots' (Δ ≥ 0) includes the repeated case; 'two distinct real roots' means Δ > 0; 'no real roots' means Δ < 0. These words are read literally.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Three quadratics with the same a and b: x² − 4x + 3 = 0 has Δ = 16 − 12 = 4 > 0: roots (4 ± 2)/2 = 3 and 1 — the parabola crosses the axis twice. x² − 4x + 4 = 0 has Δ = 16 − 16 = 0: root (4 ± 0)/2 = 2 only — the parabola (x − 2)² just touches the axis at (2, 0). x² − 4x + 5 = 0 has Δ = 16 − 20 = −4 < 0: √(−4) is not real, so no real roots — the parabola (x − 2)² + 1 sits entirely above the axis, its lowest point is (2, 1). Raising c by 1 each time lifts the curve by 1, and Δ falls by 4 each time.",
+   "derivation": [
+    "From the formula, the two roots are (−b + √Δ)/(2a) and (−b − √Δ)/(2a). They differ only in the sign in front of √Δ.",
+    "If Δ > 0, √Δ is a positive real number, so the two values are real and different: two distinct real roots.",
+    "If Δ = 0, √Δ = 0 and both values equal −b/(2a): one repeated root. Graphically the vertex is on the x-axis (the x-axis is a tangent).",
+    "If Δ < 0, √Δ is not a real number: no real roots. Graphically the whole parabola is above the axis (a > 0) or below it (a < 0).",
+    "Link to completing the square: ax² + bx + c = a[(x + b/(2a))² − Δ/(4a²)]. For a > 0 the minimum value of the quadratic is −Δ/(4a): negative (crosses), zero (touches) or positive (misses) exactly as Δ is >0, =0, <0. Two derivations, same condition — that is why both routes are accepted in the schemes [P1 jun2018 2(i)], [P1 specimen 7(c)].",
+    "Line meets curve: substituting the line into the curve gives one quadratic whose roots are the x- (or y-) coordinates of intersections. Its discriminant decides 2 / 1 (tangent) / 0 intersection points. How you'd think: 'number of intersections' always translates into 'number of roots of one equation'.",
+    "Unknown in the coefficients: if a, b or c contain k, Δ is an expression in k, and 'no real roots' becomes an inequality in k (often itself quadratic, solved by sketching — see T-solve-inequality)."
+   ],
+   "statement": "For ax² + bx + c = 0 with real a ≠ 0, b, c and Δ = b² − 4ac: Δ > 0 ⇔ two distinct real roots; Δ = 0 ⇔ one repeated real root x = −b/(2a); Δ < 0 ⇔ no real roots. 'Real roots' (at least one) ⇔ Δ ≥ 0. For a line and a curve whose intersection equation is this quadratic, these are 2 intersection points, a tangent, and no intersection.",
+   "beyond_as": [
+    "⚠ 'No real roots' does not mean 'no roots': when Δ < 0 there are two complex roots (A-level Further Maths). The AS exam always says 'real'.",
+    "⚠ The conditions require a ≠ 0. If a = k, the value k = 0 must be checked separately: e.g. kx² + 3x + k = 0 with k = 0 is 3x = 0, which HAS a root, so k = 0 must not be included in a 'no real roots' set. In [P2 jun2023 1] the answer k < −3/2 or k > 3/2 already excludes 0.",
+    "⚠ 'Tangent ⇔ repeated root' is true for lines meeting quadratic curves and circles. For a cubic a line can be a tangent at one point and cross the curve elsewhere, so 'meets once' and 'tangent' are no longer the same thing.",
+    "⚠ The discriminant condition with a ≠ 0 is for real coefficients. With complex coefficients 'positive' has no meaning."
+   ],
+   "history": "The term 'discriminant' was introduced by J. J. Sylvester in 1851, as part of his and Cayley's invariant theory, for the expression that 'discriminates' between equal and unequal roots; the condition itself is as old as the quadratic formula.",
+   "uses": [
+    "Find a parameter so a quadratic has repeated roots / no real roots / real roots {discriminant-roots}: [P1 jun2018 2(i)], [P1 specimen 7(c)], [P2 jun2023 1], [P2 jun2024 3(a)].",
+    "Line tangent to a curve or circle: substitute, then Δ = 0 {line-meets-curve-discriminant}: [P1 nov2021 9], [P2 jun2018 5], [P1 jun2022 7(a)], [P1 jun2022 7(b)].",
+    "Show a quadratic factor of a cubic has no real roots, so there are no further solutions {cubic-factor-theorem} {polynomial-in-disguise}: [P2 jun2025 4(c)], [P1 specimen 6(b)].",
+    "Interpret the completed-square form p(x + q)² + r = 0 {complete-the-square}: [P2 jun2018 4(iii)].",
+    "Exactly one root of a disguised quadratic (in log₂x) {discriminant-roots}: [P2 jun2019 8(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write b² − 4ac as a separate expression with the correct a, b, c substituted, then the condition (> 0, = 0, < 0). If b² − 4ac is only seen inside the quadratic formula, the discriminant mark is NOT given [P2 jun2023 1], [P2 jun2024 3(a)].",
+     "Rearrange to ax² + bx + c = 0 first, collecting all x terms: kx² + (2k − 3)x + 2k + 1 = 0 is a B1 on its own [P2 jun2024 3(a)].",
+     "With a parameter in c, use the whole constant: for 2x² − x − 3 = k, c = −3 − k [P1 specimen 7(c)].",
+     "Find both critical values of k and then select the correct region from the sign of the quadratic in k [P2 jun2023 1].",
+     "In a show-that, every inequality step correct, including reversing when multiplying by −1 [P2 jun2024 3(a)].",
+     "For tangency questions, set Δ = 0, solve, and explicitly reject any value excluded by the question (e.g. negative gradient) [P1 nov2021 9].",
+     "When interpreting, say 'the line is a tangent' or 'meets at exactly one point' [P1 jun2022 7(b)].",
+     "For 'only one real root' of a cubic: negative discriminant of the quadratic factor AND a statement that the only root is from the linear factor [P2 jun2025 4(c)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "3² − 4 × 1 × k = 0",
+      "mark": "M1",
+      "why": "discriminant = 0 for repeated roots",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "2(i)"
+      }
+     },
+     {
+      "line": "k = 9/4",
+      "mark": "A1",
+      "why": "correct value (2.25 allowed)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "2(i)"
+      }
+     },
+     {
+      "line": "2x² − x − (3 + k) = 0: (−1)² − 4(2)(−3 − k) < 0",
+      "mark": "M1",
+      "why": "Δ < 0 with c = −3 − k",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "25 + 8k < 0 ⇒ k < −25/8",
+      "mark": "A1",
+      "why": "A1 for 25 + 8k < 0, A1 for the final set",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "Δ = 3² − 4(k)(k) = 9 − 4k²",
+      "mark": "B1",
+      "why": "correct discriminant, stated separately",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "1"
+      }
+     },
+     {
+      "line": "9 − 4k² < 0 ⇒ critical values k = ±3/2",
+      "mark": "M1",
+      "why": "two critical values from their discriminant",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "1"
+      }
+     },
+     {
+      "line": "k < −3/2 or k > 3/2",
+      "mark": "A1",
+      "why": "correct outside region",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "1"
+      }
+     },
+     {
+      "line": "kx² + (2k − 3)x + (2k + 1) = 0",
+      "mark": "B1",
+      "why": "rearranged to standard form",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "(2k − 3)² − 4k(2k + 1)",
+      "mark": "M1",
+      "why": "b² − 4ac with a = k, b = 2k − 3, c = 2k + 1 (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "(2k − 3)² − 4k(2k + 1) < 0",
+      "mark": "M1",
+      "why": "set < 0 (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "−4k² − 16k + 9 < 0 ⇒ 4k² + 16k − 9 > 0",
+      "mark": "A1",
+      "why": "AG with every inequality step correct",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "y = mx + 2; x² − x + 6 = mx + 2 ⇒ x² − (m + 1)x + 4 = 0",
+      "mark": "M1",
+      "why": "line through (0, 2) (M1), equated with curve (M1), quadratic (A1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "9"
+      }
+     },
+     {
+      "line": "(m + 1)² − 16 = 0",
+      "mark": "M1",
+      "why": "discriminant = 0 for tangency",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "9"
+      }
+     },
+     {
+      "line": "m = 3 or −5; reject m = −5 (gradient must be positive)",
+      "mark": "B1",
+      "why": "explicit rejection",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "9"
+      }
+     },
+     {
+      "line": "y = 3x + 2",
+      "mark": "A1",
+      "why": "final line",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "9"
+      }
+     },
+     {
+      "line": "m = 2: repeated root x = 1 (Δ = 0), so y = 2x is a tangent to the circle",
+      "mark": "A1",
+      "why": "M1 substitute m = 2; A1 repeated root; A1 tangent",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "x² − 2x + 3: Δ = 4 − 12 = −8 < 0, so only real root is x = −1/2",
+      "mark": "A1",
+      "why": "negative discriminant and conclusion about the single root",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "4(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Completing the square instead of the discriminant: (x + 1.5)² − 2.25 + k = 0 [P1 jun2018 2(i)].",
+     "Finding the minimum point (1/4, −25/8) and requiring k below it [P1 specimen 7(c)].",
+     "Set notation {k : k < −3/2} ∪ {k : k > 3/2} [P2 jun2023 1].",
+     "Calculus route for tangency: gradient 2x − 1 equals gradient of line through (0, 2), giving x² = 4 and rejecting x = −2 [P1 nov2021 9]; or matching gradient −1/5 with dy/dx = x/2 [P2 jun2018 5].",
+     "Eliminating y instead of x before using the discriminant [P2 jun2018 5].",
+     "Solving the quadratic factor by formula or BC to show it has no real roots [P2 jun2025 4(c)]; another method such as calculus for 'no further solutions' [P1 specimen 6(b)].",
+     "A diagram of the circle with the line touching it, or 'only one intersection point' [P1 jun2022 7(b)]."
+    ],
+    "refused": [
+     "Discriminant seen only inside the quadratic formula: B1 not given [P2 jun2023 1]; M0 [P2 jun2024 3(a)].",
+     "Strict inequality −1/2 < m < 2 when 'real solutions' (Δ ≥ 0) is required [P1 jun2022 7(a)].",
+     "Saying 'the line meets the circle' without tangency/one point [P1 jun2022 7(b)].",
+     "Not rejecting the invalid root: both ±2√2 given, or 'log cannot be negative' as the reason (the reason is x > 0 for log₂x) [P2 jun2019 8(b)].",
+     "Multiplying by −1 without reversing the inequality loses the AG A1 [P2 jun2024 3(a)]."
+    ],
+    "dr": "Tangency and interval questions are often DR: [P2 jun2018 5] (substitute, quadratic, Δ = 0 written, solve), [P1 nov2021 9] ('full working needed'), [P1 jun2022 7(a)] (discriminant and critical values shown). In [P1 specimen 6(b)] the E1 is specifically for 'explicitly use discriminant < 0 so no further solutions'."
+   },
+   "worked_example": {
+    "question": "The equation kx² + 4x + (k − 3) = 0, where k is a non-zero constant, has two distinct real roots. Find the set of possible values of k. [4 marks]",
+    "lines": [
+     {
+      "text": "a = k, b = 4, c = k − 3",
+      "mark": "",
+      "why": "Read coefficients from the standard form."
+     },
+     {
+      "text": "Δ = 4² − 4k(k − 3) = 16 − 4k² + 12k",
+      "mark": "B1",
+      "why": "Discriminant written separately (not inside the formula)."
+     },
+     {
+      "text": "Two distinct real roots: 16 − 4k² + 12k > 0 ⇒ k² − 3k − 4 < 0",
+      "mark": "M1",
+      "why": "Δ > 0; dividing by −4 reverses the inequality."
+     },
+     {
+      "text": "(k − 4)(k + 1) < 0: critical values k = −1, k = 4",
+      "mark": "M1",
+      "why": "Critical values from the quadratic in k."
+     },
+     {
+      "text": "−1 < k < 4 and k ≠ 0, i.e. {k : −1 < k < 0} ∪ {k : 0 < k < 4}",
+      "mark": "A1",
+      "why": "The quadratic in k is negative between its roots (U-shaped). k = 0 excluded because the equation would not be quadratic (Python: solution −1 < k < 4)."
+     }
+    ],
+    "answer": "−1 < k < 4, k ≠ 0"
+   },
+   "traps": [
+    "Using −3 instead of −3 − k as c when the equation has '= k' on the right [P1 specimen 7(c)].",
+    "Using b² + 4ac, or 9 − 4k > 0 for repeated roots [P1 jun2018 2(i)] (examiners' report).",
+    "Only a positive critical value, writing 'k > ±3/2', or using 'and' for a two-piece region [P2 jun2023 1] (examiners' report).",
+    "Not collecting the 3x into b before using the discriminant, or applying it to the unrearranged equation [P2 jun2024 3(a)].",
+    "Treating (0, 2) as a point on the curve when it is only on the line [P1 nov2021 9].",
+    "Strict vs non-strict: 'real' needs ≥; 'no real' needs strict < [P1 jun2022 7(a)], [P1 specimen 7(c)].",
+    "Stopping at k when x was asked, and not rejecting x = −2√2 with the reason x > 0 [P2 jun2019 8(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without the formula, explain using the graph why ax² + bx + c = 0 with a > 0 and c < 0 must have two distinct real roots. Confirm using Δ.",
+     "answer": "At x = 0 the curve is at c < 0 (below the axis), and a U-shaped parabola goes to +∞ on both sides, so it crosses the axis once on each side. Δ = b² − 4ac: since ac < 0, −4ac > 0, so Δ > b² ≥ 0."
+    },
+    {
+     "question": "The line y = mx + 1 is a tangent to y = x² + 2. Find the possible m and the points of contact, and explain why there are two answers.",
+     "answer": "x² − mx + 1 = 0; Δ = m² − 4 = 0 ⇒ m = ±2. m = 2: x = 1, point (1, 3). m = −2: x = −1, point (−1, 3). Two tangents can be drawn from (0, 1), a point below the curve, by symmetry about the y-axis."
+    },
+    {
+     "question": "A student says: 'kx² + 6x + k = 0 has no real roots when 36 − 4k² < 0, so −3 < k < 3.' Find the error.",
+     "answer": "36 − 4k² < 0 ⇔ k² > 9 ⇔ k < −3 or k > 3. The student gave the region where Δ > 0 (the inside region)."
+    }
+   ],
+   "questions": 12
   }
  ]
 }
