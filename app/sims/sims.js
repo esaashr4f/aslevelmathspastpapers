@@ -162,8 +162,8 @@
   var TOKENS = {
     ink: ['--ink'], muted: ['--ink-2', '--muted', '--ink-soft'], paper: ['--paper'], surface: ['--surface', '--sheet'],
     grid: ['--grid'], rule: ['--rule', '--line'], accent: ['--accent', '--blue', '--learn'], pen: ['--pen', '--red'],
-    tick: ['--tick', '--green'], amber: ['--amber', '--practise'], teal: ['--teal', '--reference'],
-    mono: ['--font-mono'], body: ['--font-body'], serif: ['--font-serif']
+    tick: ['--tick', '--green'], amber: ['--amber', '--prac', '--practise'], teal: ['--teal', '--ref', '--reference'],
+    mono: ['--font-mono', '--f-mono'], body: ['--font-body', '--f-body'], serif: ['--font-serif', '--f-write']
   };
   var FONTS = { mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', body: 'system-ui, -apple-system, "Segoe UI", sans-serif', serif: 'Georgia, "Times New Roman", serif' };
   var LIGHT = { ink: '#1b1f24', muted: '#59616c', paper: '#f3f5f8', surface: '#ffffff', grid: 'rgba(56,92,150,0.13)', rule: 'rgba(30,40,60,0.18)', accent: '#1F56C9', pen: '#C8312B', tick: '#2E7D46', amber: '#A86A0C', teal: '#2B7A70' };
@@ -200,55 +200,57 @@
      3. CSS (scoped under .sim, every colour from the app's tokens)
      ===================================================================== */
   var CSS = [
-    '.sim{container:sim/inline-size;display:grid;gap:14px;min-width:0;color:var(--ink,#1b1f24);font:15px/1.5 var(--font-body,system-ui,-apple-system,"Segoe UI",sans-serif)}',
+    /* private aliases: accept the demo token names and the app's (--sheet, --line, --learn, --prac, --f-*) */
+    '.sim{--s-ink:var(--ink,#1b1f24);--s-ink2:var(--ink-2,var(--muted,#59616c));--s-surface:var(--surface,var(--sheet,#fff));--s-rule:var(--rule,var(--line,rgba(120,120,120,.3)));--s-grid:var(--grid,rgba(56,92,150,.13));--s-accent:var(--accent,var(--learn,#1F56C9));--s-pen:var(--pen,#C8312B);--s-tick:var(--tick,#2E7D46);--s-amber:var(--amber,var(--prac,#A86A0C));--s-mono:var(--font-mono,var(--f-mono,ui-monospace,monospace));--s-body:var(--font-body,var(--f-body,system-ui,-apple-system,"Segoe UI",sans-serif));--s-serif:var(--font-serif,var(--f-write,Georgia,serif))}',
+    '.sim{container:sim/inline-size;display:grid;gap:14px;min-width:0;color:var(--s-ink);font:15px/1.5 var(--s-body)}',
     '.sim *,.sim *::before,.sim *::after{box-sizing:border-box}',
     '.sim-stage{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}',
-    '.sim-plot{min-width:0;border:1px solid var(--rule,rgba(120,120,120,.3));border-radius:6px;overflow:hidden;background:var(--surface,#fff)}',
+    '.sim-plot{min-width:0;border:1px solid var(--s-rule);border-radius:6px;overflow:hidden;background:var(--s-surface)}',
     '.sim-plot canvas{display:block;width:100%}',
     '.sim-panel{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);min-width:0}',
     '.sim-controls{display:grid;gap:10px 18px;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}',
     '.sim-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;min-width:0}',
-    '.sim-ctl label{font-size:13.5px;color:var(--ink-2,#59616c);min-width:0}',
-    '.sim-ctl output{font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink,#1b1f24);text-align:right;white-space:nowrap}',
-    '.sim-ctl input[type=range]{grid-column:1/-1;width:100%;margin:0;height:30px;accent-color:var(--accent,#1F56C9);touch-action:manipulation;background:transparent}',
+    '.sim-ctl label{font-size:13.5px;color:var(--s-ink2);min-width:0}',
+    '.sim-ctl output{font-family:var(--s-mono);font-variant-numeric:tabular-nums;font-size:14px;color:var(--s-ink);text-align:right;white-space:nowrap}',
+    '.sim-ctl input[type=range]{grid-column:1/-1;width:100%;margin:0;height:30px;accent-color:var(--s-accent);touch-action:manipulation;background:transparent}',
     '.sim-sel label{grid-column:1/-1}',
-    '.sim-ctl select,.sim-nums input{grid-column:1/-1;width:100%;min-height:40px;font:inherit;font-size:16px;color:var(--ink,#1b1f24);background:var(--surface,#fff);border:1px solid var(--rule,rgba(120,120,120,.35));border-radius:6px;padding:4px 8px}',
+    '.sim-ctl select,.sim-nums input{grid-column:1/-1;width:100%;min-height:40px;font:inherit;font-size:16px;color:var(--s-ink);background:var(--s-surface);border:1px solid var(--s-rule);border-radius:6px;padding:4px 8px}',
     '.sim-check{display:flex;align-items:center;gap:8px;font-size:14px;min-height:32px}',
-    '.sim-check input{width:20px;height:20px;accent-color:var(--accent,#1F56C9);margin:0}',
+    '.sim-check input{width:20px;height:20px;accent-color:var(--s-accent);margin:0}',
     '.sim-btns{display:flex;flex-wrap:wrap;gap:8px}',
-    '.sim-btn{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--rule,rgba(120,120,120,.35));border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1b1f24);cursor:pointer;touch-action:manipulation}',
-    '.sim-btn:hover{border-color:var(--accent,#1F56C9)}',
+    '.sim-btn{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--s-rule);border-radius:6px;background:var(--s-surface);color:var(--s-ink);cursor:pointer;touch-action:manipulation}',
+    '.sim-btn:hover{border-color:var(--s-accent)}',
     '.sim-btn[disabled]{opacity:.5;cursor:default}',
-    '.sim input:focus-visible,.sim select:focus-visible,.sim button:focus-visible{outline:2px solid var(--accent,#1F56C9);outline-offset:2px}',
-    '.sim-group{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding:10px 0 0;border-top:1px solid var(--rule,rgba(120,120,120,.3));min-width:0}',
-    '.sim-group>h4{margin:0;font-size:13.5px;font-weight:600;color:var(--ink,#1b1f24)}',
+    '.sim input:focus-visible,.sim select:focus-visible,.sim button:focus-visible{outline:2px solid var(--s-accent);outline-offset:2px}',
+    '.sim-group{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding:10px 0 0;border-top:1px solid var(--s-rule);min-width:0}',
+    '.sim-group>h4{margin:0;font-size:13.5px;font-weight:600;color:var(--s-ink)}',
     '.sim-out{min-width:0;display:grid;gap:12px;align-content:start}',
-    '.sim-kv{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--rule,rgba(120,120,120,.3))}',
-    '.sim-kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px solid var(--rule,rgba(120,120,120,.3))}',
-    '.sim-kv dt{color:var(--ink-2,#59616c);font-size:14px;min-width:0}',
-    '.sim-kv dd{margin:0;font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;overflow-wrap:anywhere;min-width:0}',
-    '.sim-work{position:relative;margin:0;padding:0 10px 0 34px;background-color:var(--surface,#fff);background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--grid,rgba(56,92,150,.13)) 27px 28px);border:1px solid var(--rule,rgba(120,120,120,.3));border-radius:4px;font-family:var(--font-serif,Georgia,serif);font-size:15.5px;line-height:28px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}',
-    '.sim-work::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1.5px;background:var(--pen,#C8312B);opacity:.55}',
+    '.sim-kv{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--s-rule)}',
+    '.sim-kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px solid var(--s-rule)}',
+    '.sim-kv dt{color:var(--s-ink2);font-size:14px;min-width:0}',
+    '.sim-kv dd{margin:0;font-family:var(--s-mono);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;overflow-wrap:anywhere;min-width:0}',
+    '.sim-work{position:relative;margin:0;padding:0 10px 0 34px;background-color:var(--s-surface);background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--s-grid) 27px 28px);border:1px solid var(--s-rule);border-radius:4px;font-family:var(--s-serif);font-size:15.5px;line-height:28px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}',
+    '.sim-work::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1.5px;background:var(--s-pen);opacity:.55}',
     '.sim-work p{margin:0}',
-    '.sim-work .h{font-family:var(--font-body,system-ui,sans-serif);font-weight:600;font-size:13.5px}',
-    '.sim-work .why{color:var(--ink-2,#59616c);font-size:13.5px}',
+    '.sim-work .h{font-family:var(--s-body);font-weight:600;font-size:13.5px}',
+    '.sim-work .why{color:var(--s-ink2);font-size:13.5px}',
     '.sim-verdict{margin:0;padding:6px 10px;border-radius:4px;font-weight:600;font-size:14.5px}',
-    '.sim-verdict.ok{background:color-mix(in srgb,var(--tick,#2E7D46) 15%,transparent);color:var(--tick,#2E7D46)}',
-    '.sim-verdict.no{background:color-mix(in srgb,var(--pen,#C8312B) 13%,transparent);color:var(--pen,#C8312B)}',
-    '.sim-verdict.mid{background:color-mix(in srgb,var(--amber,#A86A0C) 15%,transparent);color:var(--amber,#A86A0C)}',
-    '.sim-note{margin:0;font-size:13.5px;color:var(--ink-2,#59616c)}',
+    '.sim-verdict.ok{background:color-mix(in srgb,var(--s-tick) 15%,transparent);color:var(--s-tick)}',
+    '.sim-verdict.no{background:color-mix(in srgb,var(--s-pen) 13%,transparent);color:var(--s-pen)}',
+    '.sim-verdict.mid{background:color-mix(in srgb,var(--s-amber) 15%,transparent);color:var(--s-amber)}',
+    '.sim-note{margin:0;font-size:13.5px;color:var(--s-ink2)}',
     '.sim-warn{margin:0;font-size:13.5px;padding-left:1.4em;text-indent:-1.4em}',
-    '.sim-warn::before{content:"\\26A0\\FE0E";color:var(--amber,#A86A0C);display:inline-block;width:1.4em;text-indent:0}',
+    '.sim-warn::before{content:"\\26A0\\FE0E";color:var(--s-amber);display:inline-block;width:1.4em;text-indent:0}',
     '.sim-tablewrap{overflow-x:auto;max-width:100%;max-height:300px;overflow-y:auto}',
-    '.sim-table{border-collapse:collapse;width:100%;font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:13px}',
-    '.sim-table th{font-family:var(--font-body,system-ui,sans-serif);font-weight:600;color:var(--ink-2,#59616c);text-align:right;padding:3px 8px;border-bottom:1px solid var(--rule,rgba(120,120,120,.35));white-space:nowrap;position:sticky;top:0;background:var(--surface,#fff)}',
-    '.sim-table td{text-align:right;padding:3px 8px;border-bottom:1px solid var(--rule,rgba(120,120,120,.2));white-space:nowrap}',
-    '.sim-table tr.hi td{background:color-mix(in srgb,var(--accent,#1F56C9) 10%,transparent)}',
+    '.sim-table{border-collapse:collapse;width:100%;font-family:var(--s-mono);font-variant-numeric:tabular-nums;font-size:13px}',
+    '.sim-table th{font-family:var(--s-body);font-weight:600;color:var(--s-ink2);text-align:right;padding:3px 8px;border-bottom:1px solid var(--s-rule);white-space:nowrap;position:sticky;top:0;background:var(--s-surface)}',
+    '.sim-table td{text-align:right;padding:3px 8px;border-bottom:1px solid var(--s-rule);white-space:nowrap}',
+    '.sim-table tr.hi td{background:color-mix(in srgb,var(--s-accent) 10%,transparent)}',
     '.sim-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px}',
-    '.sim-nums label{display:grid;gap:2px;font-size:13px;color:var(--ink-2,#59616c)}',
-    '.sim-nums input{font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums}',
+    '.sim-nums label{display:grid;gap:2px;font-size:13px;color:var(--s-ink2)}',
+    '.sim-nums input{font-family:var(--s-mono);font-variant-numeric:tabular-nums}',
     '.sim-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-    '.sim-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-2,#59616c);margin:0}',
+    '.sim-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--s-ink2);margin:0}',
     '.sim-key span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}',
     '@container sim (min-width:700px){',
     ' .sim-stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}',
@@ -453,6 +455,7 @@
       var y = i * ys, pyy = this.Y(y);
       if (i === 0 && !o.noX && Math.abs(pyy - oy) < 2) continue;
       if (pyy < b.t + 6 || pyy > b.b - 6) continue;
+      if (!left && o.ylabel && !o.noY && pyy < b.t + 22) continue; /* would sit under the axis name */
       this.halo(yf(y), left ? ox - 5 : ox + 5, pyy);
     }
     c.font = 'italic 13px ' + T.serif; c.fillStyle = T.ink;
@@ -610,9 +613,9 @@
     sq: { name: 'x²', f: function (x) { return x * x; }, keys: [[0, 0], [1, 1], [-1, 1]], wrap: function (u) { return u === 'x' ? 'x²' : '(' + u + ')²'; } },
     cube: { name: 'x³', f: function (x) { return x * x * x; }, keys: [[0, 0], [1, 1], [-1, -1]], wrap: function (u) { return u === 'x' ? 'x³' : '(' + u + ')³'; } },
     recip: { name: '1/x', f: function (x) { return 1 / x; }, keys: [[1, 1], [-1, -1]], vasym: 0, hasym: 0, wrap: function (u) { return u === 'x' ? '1/x' : '1/(' + u + ')'; } },
-    sin: { name: 'sin x (x in degrees)', deg: true, f: function (x) { return Math.sin(x * DEG); }, keys: [[0, 0], [90, 1], [270, -1]], wrap: function (u) { return 'sin ' + (u === 'x' ? 'x' : '(' + u + ')'); } },
+    sin: { name: 'sin x (x in degrees)', deg: true, f: function (x) { return Math.sin(x * DEG); }, keys: [[0, 0], [90, 1], [270, -1]], fnName: true, wrap: function (u) { return u === 'x' ? 'sin x' : 'sin(' + u + ')'; } },
     exp: { name: 'eˣ', f: Math.exp, keys: [[0, 1], [1, Math.E]], hasym: 0, wrap: function (u) { return u === 'x' ? 'eˣ' : 'e^(' + u + ')'; } },
-    ln: { name: 'ln x', f: function (x) { return x > 0 ? Math.log(x) : NaN; }, keys: [[1, 0], [Math.E, 1]], vasym: 0, wrap: function (u) { return 'ln ' + (u === 'x' ? 'x' : '(' + u + ')'); } }
+    ln: { name: 'ln x', f: function (x) { return x > 0 ? Math.log(x) : NaN; }, keys: [[1, 0], [Math.E, 1]], vasym: 0, fnName: true, wrap: function (u) { return u === 'x' ? 'ln x' : 'ln(' + u + ')'; } }
   };
   function mountTransformations(el, opts) {
     var S = new Shell(el, 'transformations', 'Graph transformations');
@@ -660,6 +663,7 @@
       var inner = b === 1 ? xc : (b === -1 ? MINUS : num(b, 2)) + (c === 0 ? 'x' : '(' + xc + ')');
       var core = B.wrap(inner), pre = a === 1 ? '' : a === -1 ? MINUS : num(a, 2);
       if (st.base === 'recip') core = (a === 1 ? '1' : a === -1 ? MINUS + '1' : num(a, 2)) + core.slice(1), pre = '';
+      if (B.fnName && pre && pre !== MINUS) pre += ' ';
       return 'y = ' + pre + core + (d === 0 ? '' : plusTerm(d, 2));
     }
     function update() {
@@ -771,7 +775,7 @@
   function mountCircleLine(el, opts) {
     var S = new Shell(el, 'circle-line', 'Circle and line: substitute, then the discriminant');
     var st = merge({ a: 2, b: 1, r: 3, m: 1, k: 0 }, opts);
-    var p = S.plot({ aspect: 0.7, minH: 300, label: 'Circle and straight line' });
+    var p = S.plot({ aspect: 0.7, minH: 300, maxH: 600, label: 'Circle and straight line' });
     function solve() {
       var a = st.a, b = st.b, r = st.r, m = st.m, k = st.k;
       var A = 1 + m * m, B = 2 * m * (k - b) - 2 * a, Cc = a * a + (k - b) * (k - b) - r * r;
@@ -1317,7 +1321,7 @@
         var al = sol.alpha;
         lines.push('Principal value: ' + uv + ' = ' + fn + '⁻¹(' + num(k, 2) + ') = ' + num(al, 2) + '°' + why('the calculator gives one value only'));
         if (fn === 'sin') lines.push('Symmetry of sin about 90°: ' + uv + ' = 180° ' + MINUS + ' ' + pn(al, 2) + '° = ' + num(180 - al, 2) + '°');
-        if (fn === 'cos') lines.push('Symmetry of cos about 0°: ' + uv + ' = ' + MINUS + pn(al, 2) + ' = ' + num(-al, 2) + '° (or 360° ' + MINUS + ' ' + num(al, 2) + '°)');
+        if (fn === 'cos') lines.push('Symmetry of cos about 0°: ' + uv + ' = ' + num(-al, 2) + '°' + why('(same as 360° ' + MINUS + ' ' + num(al, 2) + '° = ' + num(360 - al, 2) + '°)'));
         lines.push('Add or subtract ' + (fn === 'tan' ? '180°' : '360°') + ' (the period) until you leave the interval.');
         lines.push(uv + ' = ' + (sol.us.length ? sol.us.map(function (x) { return num(x, 2); }).join(', ') : 'none in the interval'));
         if (m > 1) lines.push('θ = u/' + m + ' = ' + (sol.us.length ? sol.us.map(function (x) { return num(x / m, 2); }).join(', ') : 'none'));
@@ -1452,7 +1456,7 @@
   function mountVectors(el, opts) {
     var S = new Shell(el, 'vectors', 'Vectors: sum, difference, magnitude, direction and parallel test');
     var st = merge({ ax: 3, ay: 1, bx: 1, by: 3, show: 'sum' }, opts);
-    var p = S.plot({ aspect: 0.75, minH: 330, maxH: 520, label: 'Vectors a and b drawn from the origin' });
+    var p = S.plot({ aspect: 0.75, minH: 330, maxH: 600, label: 'Vectors a and b drawn from the origin' });
     p.o.draw = function (P) {
       P.view(-10, 10, -10, 10, true);
       P.axes({ xstep: 2, ystep: 2, xgrid: 1, ygrid: 1, xlabel: 'x', ylabel: 'y' });
@@ -1507,7 +1511,7 @@
         var lam = ratio(ax * bx + ay * by, ax * ax + ay * ay);
         par = 'b = ' + lam + ' a, so a and b are parallel. They share the point O, so O, A and B are collinear.'; cls = 'ok';
       } else { par = 'No single λ makes b = λa (x needs λ = ' + (ax ? ratio(bx, ax) : 'any') + ', y needs λ = ' + (ay ? ratio(by, ay) : 'any') + '). Not parallel.'; cls = 'no'; }
-      html += work([head('Parallel test: is b = λa?'), 'aₓbᵧ ' + MINUS + ' aᵧbₓ = ' + pn(ax, 0) + '×' + pn(by, 0) + ' ' + MINUS + ' ' + pn(ay, 0) + '×' + pn(bx, 0) + ' = ' + num(det, 0) + why('0 exactly when the components are in the same ratio')]);
+      html += work([head('Parallel test: is b = λa?'), 'aₓbᵧ ' + MINUS + ' aᵧbₓ = ' + pn(ax, 0) + '×' + pn(by, 0) + ' ' + MINUS + ' ' + pn(ay, 0) + '×' + pn(bx, 0) + ' = ' + num(det, 0) + why('(zero exactly when the components are in the same ratio)')]);
       html += verdict(cls, par);
       S.out.innerHTML = html;
       S.say(par);
@@ -1880,15 +1884,19 @@
     buildEvents(); buildInputs();
     C.insertAdjacentHTML('beforeend', key([['event E', T.accent], ['outside the given event (removed)', T.muted]]));
     function pr(n, N) { return N ? ratio(n, N) + (n % N && N / gcd(n, N) !== 1 ? ' = ' + num(n / N, 4) : '') : 'undefined'; }
+    /* "n/N = simplified = decimal", skipping a step that repeats the one before */
+    function chain(n, N) { var raw = n + '/' + N, s = ratio(n, N); return raw + (s === raw ? '' : ' = ' + s) + (n % N && N / gcd(n, N) !== 1 ? ' = ' + num(n / N, 4) : ''); }
+    /* bracket a compound label before joining it with ∩ */
+    function br(l) { return /^\(.*\)′$/.test(l) || !/[∪,]|exactly|least/.test(l) ? l : '(' + l + ')'; }
     function update() {
       var E = EVENTS[st.sets], N = total(), ev = E[st.ev], html = '';
       var nE = nOf(ev[1]);
-      var lines = [head('n(ξ) = ' + N), 'P(' + ev[0] + ') = n(' + ev[0] + ')/n(ξ) = ' + nE + '/' + N + (N ? ' = ' + pr(nE, N) : '')];
+      var lines = [head('n(ξ) = ' + N), 'P(' + ev[0] + ') = n(' + ev[0] + ')/n(ξ) = ' + (N ? chain(nE, N) : nE + '/' + N)];
       if (st.given >= 0) {
         var gv = E[st.given], nG = nOf(gv[1]), nEG = nOf(function (r) { return ev[1](r) && gv[1](r); });
         lines.push(head('Given ' + gv[0] + ': only the ' + nG + ' outcomes in ' + gv[0] + ' are left'));
-        lines.push('P(' + ev[0] + ' | ' + gv[0] + ') = n(' + ev[0] + ' ∩ ' + gv[0] + ')/n(' + gv[0] + ') = ' + nEG + '/' + nG + (nG ? ' = ' + pr(nEG, nG) : ' (undefined: the given event is empty)'));
-        if (nG && N) lines.push('= P(' + ev[0] + ' ∩ ' + gv[0] + ')/P(' + gv[0] + ') = (' + nEG + '/' + N + ')/(' + nG + '/' + N + ')' + why('the n(ξ) cancels'));
+        lines.push('P(' + ev[0] + ' | ' + gv[0] + ') = n(' + br(ev[0]) + ' ∩ ' + br(gv[0]) + ')/n(' + gv[0] + ') = ' + (nG ? chain(nEG, nG) : nEG + '/' + nG + ' (undefined: the given event is empty)'));
+        if (nG && N) lines.push('= P(' + br(ev[0]) + ' ∩ ' + br(gv[0]) + ')/P(' + gv[0] + ') = (' + nEG + '/' + N + ')/(' + nG + '/' + N + ')' + why('the n(ξ) cancels'));
       }
       html += work(lines);
       var pairs = st.sets === 2 ? [[0, 1]] : [[0, 1], [0, 2], [1, 2]], nm = VENN[st.sets].names, rows = [];
