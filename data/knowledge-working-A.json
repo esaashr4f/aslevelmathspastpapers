@@ -4655,6 +4655,855 @@
    "questions": 13
   },
   {
+   "id": "R-trig-graphs",
+   "name": "Trig graphs and symmetries",
+   "premises": [
+    {
+     "statement": "cos θ and sin θ are the x- and y-coordinates of the point at angle θ (anticlockwise from the positive x-axis) on the unit circle; tan θ = sin θ / cos θ.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Angles differing by 360° give the same point on the circle; negative angles are measured clockwise.",
+     "kind": "convention"
+    },
+    {
+     "statement": "A function f is periodic with period p if f(θ + p) = f(θ) for all θ, and p is the smallest such positive number.",
+     "kind": "definition"
+    },
+    {
+     "statement": "A calculator's inverse functions return principal values: sin⁻¹ and tan⁻¹ in [−90°, 90°], cos⁻¹ in [0°, 180°].",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Table for sin θ: 0° → 0, 30° → 0.5, 90° → 1, 150° → 0.5, 180° → 0, 210° → −0.5, 270° → −1, 330° → −0.5, 360° → 0. The value 0.5 occurs at 30° and 150°, symmetric about 90° (the peak). cos θ: 0° → 1, 60° → 0.5, 180° → −1, 300° → 0.5: symmetric about 180°, so cos θ = 0.5 at 60° and 360° − 60° = 300°. tan θ: 45° → 1, 225° → 1 (repeats every 180°); near 90° tan grows without bound (89° → 57.3, 89.9° → 573), so x = 90° is an asymptote.",
+   "derivation": [
+    "Period 360° for sin and cos: θ + 360° is the same point (premise 2).",
+    "Range: the point is on the unit circle, so −1 ≤ cos θ ≤ 1 and −1 ≤ sin θ ≤ 1, with all values attained.",
+    "sin symmetry: the points at θ and 180° − θ are mirror images in the y-axis, same y: sin(180° − θ) = sin θ. Points at θ and −θ are mirror images in the x-axis: sin(−θ) = −sin θ (odd), cos(−θ) = cos θ (even). Points θ and 360° − θ: cos(360° − θ) = cos θ.",
+    "tan period 180°: θ + 180° is the diametrically opposite point, (−cos θ, −sin θ), so the ratio is unchanged.",
+    "tan asymptotes: at θ = 90° + 180°n, cos θ = 0 and sin θ = ±1, so sin/cos is undefined and its size grows without bound nearby.",
+    "cos is sin shifted: cos θ = sin(θ + 90°), so the cosine graph is the sine graph translated 90° left.",
+    "Consequence for solving: sin θ = k (|k| < 1) has two solutions per 360°: α = sin⁻¹k and 180° − α. cos θ = k has α = cos⁻¹k and 360° − α. tan θ = k has α and α + 180°. Then add or subtract 360° (180° for tan) to reach the required interval.",
+    "Models y = A + B cos(kx + c)°: since cos ranges over [−1, 1], y ranges over [A − |B|, A + |B|]; maximum where the cosine is 1 (if B > 0), i.e. kx + c = 0°, 360°, …; period 360°/k."
+   ],
+   "statement": "y = sin θ and y = cos θ have period 360° and range [−1, 1]; y = tan θ has period 180°, range all reals and vertical asymptotes θ = 90° + 180°n. Symmetries: sin(180° − θ) = sin θ, cos(360° − θ) = cos θ, sin(−θ) = −sin θ, cos(−θ) = cos θ, tan(θ + 180°) = tan θ. For y = A + B cos(kθ + c) (B > 0): maximum A + B, minimum A − B, period 360°/k.",
+   "beyond_as": [
+    "⚠ In radian measure (A-level Year 2) the period of sin is 2π and of tan is π. A question in degrees answered in radian mode gives wrong values [P2 jun2023 3(c)] (A0 if radians used).",
+    "⚠ The 'second solution' rules (180° − α for sin, 360° − α for cos) are consequences of the unit-circle symmetries, not separate facts; for general k there are also all the solutions ±360°n.",
+    "⚠ sin, cos and tan are not one-to-one, so their 'inverses' sin⁻¹ etc. are only inverses on a restricted domain (principal values)."
+   ],
+   "history": "The word 'sine' comes from Arabic jayb, a transliteration of the Sanskrit jyā (half-chord), mistranslated into Latin as sinus ('bay, fold') by Gerard of Cremona (12th century). Treating sin and cos as periodic functions of any angle, rather than ratios in a triangle, became standard with Euler (Introductio, 1748).",
+   "uses": [
+    "Height/temperature models y = A + B cos(kt)°: greatest, least, period, times {trig-model-context}: [P2 jun2023 3(a)(i)], [P2 jun2023 3(a)(ii)], [P2 jun2023 3(b)], [P2 jun2023 3(c)], [P2 jun2024 7(a)(i)], [P2 jun2024 7(a)(ii)], [P2 jun2024 7(b)].",
+    "Second solutions from symmetry in equations {trig-equation-basic} {trig-multiple-angle}: [P1 jun2018 3(i)], [P1 jun2018 3(ii)], [P2 jun2018 7(ii)], [P2 nov2021 5(b)], [P1 jun2022 4(a)], [P1 jun2023 1(b)], [P1 jun2025 4(b)], [P1 nov2020 3(a)].",
+    "Range of sin and cos to reject impossible values (sin t = −3) {polynomial-in-disguise} {trig-identity-quadratic}: [P1 specimen 6(b)], [P1 jun2019 3(b)], [P2 specimen 2].",
+    "Trig inequality read from a graph {trig-identity-quadratic}: [P2 jun2019 6(b)].",
+    "Obtuse angle from sin⁻¹ in triangles {triangle-trig-rules}: [P2 jun2018 1(i)], [P2 jun2024 2(a)]; sign of cos for an obtuse angle [P1 jun2024 3]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Greatest/least values from the range of cos: 15 − 14cos(kt): greatest 29 (cos = −1), least 1 (cos = 1) [P2 jun2023 3(a)(i)], [P2 jun2023 3(a)(ii)].",
+     "For where a maximum occurs under 'Determine': set cos(30x + 60) = 1 (M1) and 30x + 60 = 360 (M1) — a bare x = 10 scores M0 A0 [P2 jun2024 7(a)(ii)].",
+     "Period condition written: 150k = 360 [P2 jun2023 3(b)].",
+     "Principal value first, then the symmetric value: 48.19° then 360° ± 48.19° [P2 jun2024 7(b)].",
+     "For trig inequalities: critical angles from the quadratic, then intervals read from the graph, all of them [P2 jun2019 6(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "Greatest height = 15 + 14 = 29 m",
+      "mark": "B1",
+      "why": "cos(kt) = −1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(a)(i)"
+      }
+     },
+     {
+      "line": "Least height = 15 − 14 = 1 m",
+      "mark": "B1",
+      "why": "cos(kt) = 1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(a)(ii)"
+      }
+     },
+     {
+      "line": "150k = 360 (cos 150k = 1, next time)",
+      "mark": "M1",
+      "why": "must use t = 150",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "k = 2.4",
+      "mark": "A1",
+      "why": "correct",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "15 − 14cos(2.4t) = 20 ⇒ cos(2.4t) = −5/14",
+      "mark": "M1",
+      "why": "M1* equation",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "2.4t = 110.92° or 249.08° ⇒ t = 46.2 or 103.8",
+      "mark": "M1",
+      "why": "M1dep* at least one correct t",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "103.78 − 46.22 = 57.6 s",
+      "mark": "M1",
+      "why": "M1 subtract, A1 57.6 to 1 d.p.",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "y max = 5 + 3 = 8",
+      "mark": "B1",
+      "why": "cos = 1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(a)(i)"
+      }
+     },
+     {
+      "line": "cos(30x + 60) = 1 ⇒ 30x + 60 = 360 ⇒ x = 10",
+      "mark": "M1",
+      "why": "M1*, M1dep*, A1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "cos(30x + 60) = 2/3; principal value 48.19°",
+      "mark": "M1",
+      "why": "M1 rearrange, A1 principal value",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "30x + 60 = 360 − 48.19 or 360 + 48.19 ⇒ x = 8.39, 11.6",
+      "mark": "M1",
+      "why": "cosine symmetry; A1 each",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "(2 sin θ − 1)(3 sin θ + 2) > 0 …; critical angles 30°, 150°, 221.8°, 318.2°",
+      "mark": "B1",
+      "why": "after M1 for solving the quadratic; B1 critical values, B1 angles",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "0° < θ < 30°, 150° < θ < 222°, 318° < θ < 360°",
+      "mark": "A1",
+      "why": "B1 one interval, A1 all three",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "6(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "t = 75 with h = 29 (half period at the top) [P2 jun2023 3(b)]; k = 2.4 with no working scores M1 A1 there (Calculate).",
+     "Inequalities in place of equations; working with 2.4t values [P2 jun2023 3(c)].",
+     "≤ condoned; use of x for θ condoned [P2 jun2019 6(b)].",
+     "awrt 8.39 and 11.6; sign errors in rearranging for M1 [P2 jun2024 7(b)]."
+    ],
+    "refused": [
+     "Radian working: A0 [P2 jun2023 3(c)].",
+     "x = 10 without justification under 'Determine' [P2 jun2024 7(a)(ii)].",
+     "x = −0.394 (principal value giving a negative x); x = 8.4 (insufficient accuracy); 'cos 30x + cos 60' [P2 jun2024 7(b)] (examiners' report).",
+     "Roots found but not turned into inequality intervals [P2 jun2019 6(b)] (examiners' report)."
+    ],
+    "dr": "[P2 jun2019 6(b)] is DR: the quadratic must be solved by hand (calculator roots penalised) and the intervals related to the graph."
+   },
+   "worked_example": {
+    "question": "The height h m of a point on a wheel above the ground, t seconds after the start, is modelled by h = 12 − 10 cos(15t)°. (a) State the greatest and least heights. (b) Find the time for one revolution. (c) Find the first two times at which h = 17. [6 marks]",
+    "lines": [
+     {
+      "text": "Greatest h = 12 + 10 = 22 m (cos = −1); least h = 12 − 10 = 2 m (cos = 1)",
+      "mark": "B1 B1",
+      "why": "−1 ≤ cos ≤ 1."
+     },
+     {
+      "text": "Period: 15t = 360 ⇒ t = 24 s",
+      "mark": "B1",
+      "why": "One full cycle of the cosine."
+     },
+     {
+      "text": "12 − 10 cos(15t) = 17 ⇒ cos(15t) = −0.5",
+      "mark": "M1",
+      "why": "Rearrange."
+     },
+     {
+      "text": "15t = 120° or 360° − 120° = 240°",
+      "mark": "M1",
+      "why": "Principal value and cosine symmetry."
+     },
+     {
+      "text": "t = 8 s and t = 16 s",
+      "mark": "A1",
+      "why": "Divide by 15 (Python check: h(8) = h(16) = 17)."
+     }
+    ],
+    "answer": "(a) 22 m, 2 m (b) 24 s (c) t = 8 s, 16 s"
+   },
+   "traps": [
+    "Giving 15 m (the centre value) as the greatest height, or 0 m as the least [P2 jun2023 3(a)(i)], [P2 jun2023 3(a)(ii)] (examiners' reports).",
+    "cos(150k) = 1 ⇒ 150k = 0, or treating cos(150k) as 150 cos k [P2 jun2023 3(b)].",
+    "30x + 60 = 0 giving x = −2 [P2 jun2024 7(a)(ii)].",
+    "Missing the 360° + 48.19° solution [P2 jun2024 7(b)].",
+    "Finding the second tan solution by sine or cosine symmetry instead of +180° [P1 jun2022 4(a)] (examiners' report).",
+    "Wrong quadrants for sin θ = −2/3 in an inequality [P2 jun2019 6(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without a calculator, find all θ in [0°, 360°) with cos θ = cos 50°, and all with sin θ = sin 50°. Explain using the unit circle.",
+     "answer": "cos: same x-coordinate → θ = 50°, 310° (reflection in the x-axis). sin: same y-coordinate → θ = 50°, 130° (reflection in the y-axis)."
+    },
+    {
+     "question": "y = 3 sin(2x)°: give its period, range and the x-values in [0°, 360°] where y = 3.",
+     "answer": "Period 360°/2 = 180°; range [−3, 3]. y = 3 when sin 2x = 1: 2x = 90°, 450° ⇒ x = 45°, 225°."
+    },
+    {
+     "question": "Explain why tan θ = 1000 has a solution just below 90° but tan θ = 1000 has no solution between 90° and 180°.",
+     "answer": "tan θ → +∞ as θ → 90° from below, so it passes 1000 at about 89.94°. Between 90° and 180°, sin > 0 and cos < 0, so tan θ < 0 there. The next solution is 89.94° + 180° = 269.94°."
+    }
+   ],
+   "questions": 22
+  },
+  {
+   "id": "R-log-definition",
+   "name": "Definition of a logarithm",
+   "premises": [
+    {
+     "statement": "For a base a > 0, a ≠ 1, the function x ↦ aˣ is defined for all real x, takes every positive value exactly once, and never takes zero or negative values.",
+     "kind": "established result"
+    },
+    {
+     "statement": "logₐ y (for y > 0) is DEFINED as the unique number x with aˣ = y. So y = aˣ ⇔ x = logₐ y: a logarithm is an exponent.",
+     "kind": "definition"
+    },
+    {
+     "statement": "e ≈ 2.71828 is the base for which the gradient of eˣ equals eˣ; ln y means logₑ y. log on its own (in OCR log-linear questions) usually means log₁₀.",
+     "kind": "convention"
+    },
+    {
+     "statement": "Applying a function and then its inverse returns the input: a^(logₐ y) = y for y > 0 and logₐ(aˣ) = x for all x; in particular e^(ln y) = y and ln(eˣ) = x.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "2³ = 8, so log₂ 8 = 3 ('the power of 2 that gives 8'). 10⁻² = 0.01, so log₁₀ 0.01 = −2. 9^(1/2) = 3, so log₉ 3 = 1/2. log₂ 1 = 0 because 2⁰ = 1; log₂ 2 = 1 because 2¹ = 2. log₂ 0 and log₂(−4) do not exist: no power of 2 is 0 or negative. ln 90 ≈ 4.4998 because e^4.4998 ≈ 90. To solve e^(3x) = 10: 3x is the power of e that gives 10, so 3x = ln 10, x = 0.768 [P1 jun2023 4(a)].",
+   "derivation": [
+    "Why logarithms exist: by premise 1, for each y > 0 there is exactly one x with aˣ = y. Naming that x gives the function logₐ. It is the inverse of x ↦ aˣ.",
+    "Domain and range: since aˣ is always positive, logₐ y is only defined for y > 0; since aˣ takes every positive value, logₐ y can be any real number.",
+    "Special values from the definition: a⁰ = 1 ⇒ logₐ 1 = 0; a¹ = a ⇒ logₐ a = 1; ln 1 = 0, ln e = 1.",
+    "Converting between forms is the whole skill: 'log₂(x − 3/2) = −3' means x − 3/2 = 2⁻³ = 1/8 [P2 jun2022 6(b)]; 'log_y(1/8) = −3/2' means y^(−3/2) = 1/8 [P1 jun2025 6(b)].",
+    "Graph: y = logₐ x is the reflection of y = aˣ in y = x (true of any inverse function), so it passes through (1, 0), has the y-axis as an asymptote, and (for a > 1) increases slowly.",
+    "Logic: ln y < 0 ⇒ y < 1 (and in fact ⇔ for y > 0); but 'y < 1 ⇒ ln y < 0' fails for y ≤ 0 where ln y is undefined. So the correct connective between 'ln y < 0' and 'y < 1' is ⇒ [P2 jun2018 3(iii)]."
+   ],
+   "statement": "For a > 0, a ≠ 1 and y > 0: x = logₐ y ⇔ aˣ = y. In particular logₐ 1 = 0, logₐ a = 1, a^(logₐ y) = y, logₐ(aˣ) = x; ln y = logₑ y, so ln y = x ⇔ y = eˣ, ln 1 = 0, ln e = 1.",
+   "beyond_as": [
+    "⚠ Logarithms of negative numbers and zero do not exist as real numbers. In complex analysis ln(−1) = iπ (+2πik), but that is far beyond AS; at AS any value making the argument of a log ≤ 0 must be rejected [P2 jun2019 8(b)].",
+    "⚠ Change of base (logₐ y = ln y / ln a) is excluded from the AS spec, but answers like x = ln 3 / ln(9/2) arise naturally from taking logs of both sides of an equation like 9ˣ = 3 × 2ˣ, and are accepted (see R-log-laws).",
+    "⚠ For base a with 0 < a < 1, logₐ is a decreasing function, which reverses inequalities when you 'take logs'. AS uses bases > 1 (2, 3, 10, e)."
+   ],
+   "history": "John Napier published logarithms in 1614 (Mirifici Logarithmorum Canonis Descriptio) to turn multiplication into addition for astronomers; Henry Briggs then created base-10 tables (1617, 1624). Logarithms were invented before exponents were written as powers — the definition 'logₐ y is the exponent' came later with Euler (1748), who also introduced e as the natural base.",
+   "uses": [
+    "Solve an exponential equation by taking ln {exponential-equation}: [P1 jun2023 4(a)], [P2 jun2023 5(b)]; in a model {exponential-model-context}: [P1 jun2022 6(a)(ii)], [P2 specimen 3(c)], [P2 jun2018 6(iv)].",
+    "Remove a log by converting to index form {log-laws-equation}: [P2 jun2022 6(a)], [P2 jun2022 6(b)], [P2 jun2022 6(c)], [P1 jun2025 6(a)], [P1 jun2025 6(b)], [P2 jun2019 8(a)].",
+    "Reject values outside the domain of log {discriminant-roots}: [P2 jun2019 8(b)].",
+    "Exact answers as ln a: x = ln 2, c = −24 ln 2 {tangent-normal-curve}: [P2 jun2024 5(a)], [P2 jun2024 5(b)].",
+    "Read parameters from log graphs: q = 10^gradient {log-linearise-model}: [P2 specimen 5(b)], [P2 specimen 5(c)], [P1 jun2022 6(b)(iii)].",
+    "Hidden quadratics in eˣ, then x = ln(…) {polynomial-in-disguise}: [P1 jun2019 7(c)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)].",
+    "Logical connectives with ln {logic-connectives}: [P2 jun2018 3(iii)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Isolate the exponential or log first, then convert: 75e^(−t/5) = 20 before taking logs [P2 jun2018 6(iv)]; log₂(x − 3/2) = −3 before x − 3/2 = 2⁻³ [P2 jun2022 6(b)].",
+     "The converted line must be visible: 3x = ln 10 (M1) [P1 jun2023 4(a)]; y^(−3/2) = 1/8 (M1) then y^(3/2) = 8 (M1) [P1 jun2025 6(b)].",
+     "Give the form asked: decimal when the context needs a value (t = 4.50, not just ln 90) [P1 jun2022 6(a)(ii)]; exact when asked (c = −24 ln 2) [P2 jun2024 5(b)]; m log₂ n form [P2 jun2023 5(b)].",
+     "State and reject impossible roots: e^(x/2) = −1 has no solutions [P1 jun2019 7(c)]; e^y = −13/3 rejected [P2 jun2025 8(b)]; x = −2√2 rejected because log₂x needs x > 0 [P2 jun2019 8(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "e^(3x) = 10 ⇒ 3x = ln 10",
+      "mark": "M1",
+      "why": "take logs",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "x = (ln 10)/3 = 0.768",
+      "mark": "A1",
+      "why": "exact or 3 s.f.",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "100eᵗ = 9000 ⇒ eᵗ = 90 ⇒ t = ln 90",
+      "mark": "M1",
+      "why": "isolate and take ln",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "6(a)(ii)"
+      }
+     },
+     {
+      "line": "t = 4.50",
+      "mark": "A1",
+      "why": "decimal required in context",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "6(a)(ii)"
+      }
+     },
+     {
+      "line": "log₂(x − 3/2) = −3",
+      "mark": "M1",
+      "why": "set = 0 and isolate the log",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "x − 3/2 = 2⁻³ ⇒ x = 13/8",
+      "mark": "M1",
+      "why": "M1 remove logs, A1 1.625",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "x = 1",
+      "mark": "B1",
+      "why": "2 log₂ x = 0 ⇒ log₂ x = 0 ⇒ x = 2⁰",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "y^(−3/2) = 1/8",
+      "mark": "M1",
+      "why": "convert from log form",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "y^(3/2) = 8 ⇒ y = 8^(2/3) = 4",
+      "mark": "M1",
+      "why": "M1 manipulate, A1 y = 4",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "150e^(2t) = 60000 ⇒ 2t = ln 400 ⇒ t = 2.995, week 3",
+      "mark": "M1",
+      "why": "M1 equation and order, A1 ln 400 = 2t, A1 week 3",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "75e^(−t/5) = 20 ⇒ −t/5 = ln(20/75) ⇒ t = 6.6 min",
+      "mark": "M1",
+      "why": "M1 subtract 25, M1 logs, A1 with units",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iv)"
+      }
+     },
+     {
+      "line": "e^(x/2) = 1/3 ⇒ x = 2 ln(1/3) = −ln 9",
+      "mark": "A1",
+      "why": "after B1 rejecting e^(x/2) = −1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "y = e^(3 ln 2) − 21 ln 2 − 8 = 8 − 21 ln 2 − 8",
+      "mark": "B1",
+      "why": "exact y-coordinate (e^(3 ln 2) = 2³)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "y = 3x − 24 ln 2",
+      "mark": "A1",
+      "why": "exact c (after M1 tangent)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "e^(3x) = 8 ⇒ 3x = ln 8 ⇒ x = ln 2",
+      "mark": "M1",
+      "why": "M1dep* take ln; A1 ln 2",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "P ⇒ Q",
+      "mark": "B1",
+      "why": "ln y < 0 implies y < 1, not conversely",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "3(iii)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "ln 60000 − ln 150 = 2t [P2 specimen 3(c)].",
+     "13/8 or 1.625, condone 1.63 [P2 jun2022 6(b)]; (1, 0) for x = 1 [P2 jun2022 6(a)].",
+     "Decimals −2.20 for −ln 9 [P1 jun2019 7(c)].",
+     "Non-exact working for the tangent M1 [P2 jun2024 5(b)]."
+    ],
+    "refused": [
+     "ln 90 left exact when a time value is needed [P1 jun2022 6(a)(ii)].",
+     "Decimal c when exact is asked [P2 jun2024 5(b)] (examiners' report).",
+     "Extra intersection points [P1 jun2019 7(c)].",
+     "Jumping to y = 4 under DR without the index step [P1 jun2025 6(b)]."
+    ],
+    "dr": "Converting between log and index form must be shown under DR: [P1 jun2025 6(b)] ('intermediate step required else M1 M0 A0'), [P1 jun2025 6(a)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)]."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. (a) Solve log_x 27 = 3/2. (b) Solve log₂(x − 1) = −2. [5 marks]",
+    "lines": [
+     {
+      "text": "log_x 27 = 3/2 ⇔ x^(3/2) = 27",
+      "mark": "M1",
+      "why": "Definition: the log is the power."
+     },
+     {
+      "text": "x = 27^(2/3) = (∛27)² = 9",
+      "mark": "M1 A1",
+      "why": "Raise both sides to 2/3 (x > 0 as a base). Python: 27^(2/3) = 9."
+     },
+     {
+      "text": "log₂(x − 1) = −2 ⇔ x − 1 = 2⁻² = 1/4",
+      "mark": "M1",
+      "why": "Convert to index form."
+     },
+     {
+      "text": "x = 5/4 (x − 1 = 1/4 > 0, so valid)",
+      "mark": "A1",
+      "why": "Check the argument of the log is positive."
+     }
+    ],
+    "answer": "(a) x = 9 (b) x = 5/4"
+   },
+   "traps": [
+    "2⁻³ taken as −8 or −6 [P2 jun2022 6(b)].",
+    "Splitting log₂(x − 3/2) into log₂x − log₂(3/2) (invalid) [P2 jun2022 6(b)] (examiners' report).",
+    "e^t = 900 from 100e^t = 9000 (wrong division) [P1 jun2022 6(a)(ii)].",
+    "x = 2 for 2 log₂ x = 0 [P2 jun2022 6(a)].",
+    "Rounding 0.7675 to 0.767 or 0.77 [P1 jun2023 4(a)].",
+    "Not simplifying e^(3 ln 2) to 8 [P2 jun2024 5(b)].",
+    "Saying 'log cannot be negative' as the reason for rejecting a root — it is the ARGUMENT that must be positive [P2 jun2019 8(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without a calculator, find log₄ 32 and explain using the definition.",
+     "answer": "4ˣ = 32 ⇒ 2^(2x) = 2⁵ ⇒ x = 5/2."
+    },
+    {
+     "question": "Explain why log₃ x = k has a solution for every real number k (including k = −1), while 3ˣ = −1 has no solution.",
+     "answer": "log₃ x = k ⇔ x = 3ᵏ, which exists (and is positive) for every real k, e.g. x = 1/3 for k = −1. 3ˣ is always positive, so 3ˣ = −1 has no solution."
+    },
+    {
+     "question": "Is 'ln y > 0 ⇔ y > 1' correct? Explain carefully for all real y.",
+     "answer": "For y > 0 it is correct (ln is increasing and ln 1 = 0). For y ≤ 0, ln y is undefined so 'ln y > 0' is false, and 'y > 1' is false too. So the equivalence holds wherever both statements are meaningful."
+    }
+   ],
+   "questions": 21
+  },
+  {
+   "id": "R-log-laws",
+   "name": "Laws of logarithms",
+   "premises": [
+    {
+     "statement": "logₐ y = x ⇔ aˣ = y (a > 0, a ≠ 1, y > 0): a logarithm is an exponent.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Laws of indices: aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ᵏ = aᵐᵏ.",
+     "kind": "established result"
+    },
+    {
+     "statement": "a^(logₐ y) = y and logₐ(aˣ) = x (log and power are inverse operations).",
+     "kind": "established result"
+    },
+    {
+     "statement": "If logₐ P = logₐ Q then P = Q, because logₐ is one-to-one (each output comes from only one input).",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "log₂ 8 = 3 and log₂ 4 = 2. log₂(8 × 4) = log₂ 32 = 5 = 3 + 2 ✓. log₂(8/4) = log₂ 2 = 1 = 3 − 2 ✓. log₂(8²) = log₂ 64 = 6 = 2 × 3 ✓. Now a wrong 'law': log₂(8 + 4) = log₂ 12 ≈ 3.585, but log₂ 8 + log₂ 4 = 5 ✗. And log₂ 8 / log₂ 4 = 1.5, but log₂(8/4) = 1 ✗. Logs turn PRODUCTS into sums; nothing simple happens to sums or to quotients of logs.",
+   "derivation": [
+    "Product law: let m = logₐ x and n = logₐ y, so x = aᵐ, y = aⁿ (premise 1). Then xy = aᵐaⁿ = aᵐ⁺ⁿ (premise 2), so logₐ(xy) = m + n = logₐ x + logₐ y. How you'd think of it: logs are exponents, and exponents add when powers multiply — the log law IS the index law read backwards.",
+    "Quotient law: x/y = aᵐ/aⁿ = aᵐ⁻ⁿ, so logₐ(x/y) = logₐ x − logₐ y.",
+    "Power law: xᵏ = (aᵐ)ᵏ = aᵐᵏ, so logₐ(xᵏ) = km = k logₐ x. Valid for any real k, including k = −1 (logₐ(1/x) = −logₐ x) and k = 1/2.",
+    "Special cases: logₐ 1 = 0 and logₐ a = 1 (from a⁰ = 1, a¹ = a). A constant can be written as a log: 3 = log₂ 8, 2 = log₃ 9 — useful for combining into one log.",
+    "Solving log equations: (1) use the laws to collect into a single log on each side (or log = number); (2) remove logs using premise 4 or the definition; (3) solve the algebra; (4) reject any solution making an original log's argument ≤ 0.",
+    "Linearising models: y = pqˣ ⇒ log y = log p + x log q (product law then power law), a straight line in x with gradient log q and intercept log p [P2 specimen 5(a)].",
+    "Exponential equations with different bases: take logs of both sides, use the power law to bring x down, then the equation is linear in x [P1 nov2020 6(c)]."
+   ],
+   "statement": "For a > 0, a ≠ 1, x > 0, y > 0 and any real k: logₐ(xy) = logₐ x + logₐ y; logₐ(x/y) = logₐ x − logₐ y; logₐ(xᵏ) = k logₐ x; logₐ 1 = 0; logₐ a = 1. There are no laws for logₐ(x + y), logₐ(x − y), (logₐ x)(logₐ y) or logₐ x / logₐ y.",
+   "beyond_as": [
+    "⚠ The laws need x, y > 0. log(x²) = 2 log x is only true for x > 0: for x = −3, log(9) exists but 2 log(−3) does not. Writing ln(x²) = 2 ln|x| is the fully correct form.",
+    "⚠ Change of base logₐ x = log_b x / log_b a is excluded from AS [spec 1.06f], although expressions like ln 3 / ln(9/2) appear as answers [P1 nov2020 6(c)].",
+    "⚠ Combining logs can widen the domain: ln(x) + ln(x − 3) needs x > 3, but ln(x(x − 3)) is defined for x < 0 too. That is why solutions must be checked in the ORIGINAL equation."
+   ],
+   "history": "Napier's logarithms (1614) were designed precisely so that multiplying numbers became adding their logs; slide rules (Oughtred, c. 1622) mechanised this by adding lengths on log scales, and were the standard engineering calculator until the 1970s.",
+   "uses": [
+    "Solve log equations by combining logs {log-laws-equation}: [P1 jun2024 1], [P1 jun2025 6(a)], [P2 jun2022 6(c)], [P2 jun2019 8(a)].",
+    "Express a sum of logs as one log {log-laws-equation}: [P2 nov2020 4(c)(ii)]; a log value [P2 jun2022 6(a)].",
+    "Linearise y = pqˣ or y = axⁿ {log-linearise-model}: [P2 specimen 5(a)], [P1 jun2022 6(b)(i)], [P1 nov2021 7(b)].",
+    "Take logs of an exponential equation {exponential-equation} {exponential-model-context}: [P1 nov2020 6(c)], [P1 jun2026 7(b)].",
+    "Exact log answers in calculus {tangent-normal-curve}: [P2 jun2024 5(a)], [P2 jun2024 5(b)].",
+    "Area of a sail modelled after log intersections {pure-model-criticise}: [P2 jun2022 6(d)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Each law used is its own visible step: 2 log₂ x = log₂ x² (B1), then combine (M1), then remove logs (M1) [P2 jun2019 8(a)], [P2 jun2022 6(c)].",
+     "Under DR, show how every term is handled, including constants like log₃ 2 — 'must show handling of log₃2 terms else max 2/4' [P1 jun2025 6(a)].",
+     "Remove logs explicitly: x/5 = 2 from ln(x/5) = ln 2 [P1 jun2024 1]; x²/(kx − 1) = 2³ [P2 jun2019 8(a)].",
+     "For a single log answer: ln(3/10), not a decimal [P2 nov2020 4(c)(ii)].",
+     "Linearisation: log y = log p + x log q written, then m = log q, c = log p identified [P2 specimen 5(a)]; 'just log P = log(kaᵗ)' earns nothing [P1 jun2022 6(b)(i)].",
+     "For x in an index with two bases: take logs, separate, collect x, factorise, exact answer [P1 nov2020 6(c)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "ln(x³/(5x²)) = ln 2",
+      "mark": "M1",
+      "why": "log laws to combine (or ln x = ln 10)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "1"
+      }
+     },
+     {
+      "line": "x/5 = 2",
+      "mark": "A1",
+      "why": "remove logs",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "1"
+      }
+     },
+     {
+      "line": "x = 10",
+      "mark": "A1",
+      "why": "final (DR: answer alone scores 0)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "1"
+      }
+     },
+     {
+      "line": "log₃(x + 32) + log₃ 2 = log₃(2(x + 32))",
+      "mark": "M1",
+      "why": "product law",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "log₃(2(x + 32)/(2x)) = log₃((x + 32)/x) = 2",
+      "mark": "M1",
+      "why": "quotient law",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "(x + 32)/x = 3² = 9 ⇒ x = 4",
+      "mark": "M1",
+      "why": "M1 remove logs, A1 x = 4 (dep all M)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "6(a)"
+      }
+     },
+     {
+      "line": "2 log₂ x = log₂ x²",
+      "mark": "B1",
+      "why": "power law",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "8(a)"
+      }
+     },
+     {
+      "line": "log₂(x²/(kx − 1)) = 3",
+      "mark": "M1",
+      "why": "combine (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "8(a)"
+      }
+     },
+     {
+      "line": "x²/(kx − 1) = 2³ ⇒ x² − 8kx + 8 = 0",
+      "mark": "M1",
+      "why": "M1dep* remove logs; A1 AG with a further line",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "8(a)"
+      }
+     },
+     {
+      "line": "log₂(x²/(x − 3/2)) = 3 ⇒ x² = 8(x − 3/2) ⇒ x² − 8x + 12 = 0",
+      "mark": "M1",
+      "why": "M1 combine, M1 remove logs to a three-term quadratic",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "(x − 2)(x − 6) = 0, C has x = 2",
+      "mark": "A1",
+      "why": "AG; both roots seen if BC, x = 2 chosen",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "ln 2 + ln(3/5) − ln 4 = ln(2 × 3/5 ÷ 4) = ln(3/10)",
+      "mark": "M1",
+      "why": "M1dep* combine; A1 ln(3/10) cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(c)(ii)"
+      }
+     },
+     {
+      "line": "log y = log p + x log q",
+      "mark": "B1",
+      "why": "product and power laws",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "m = log q, c = log p",
+      "mark": "B1",
+      "why": "identify gradient and intercept",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "log₁₀ P = log₁₀ k + t log₁₀ a",
+      "mark": "M1",
+      "why": "M1 at least two terms, A1 all",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "6(b)(i)"
+      }
+     },
+     {
+      "line": "log Q = log a + n log P, so n is the gradient of log Q against log P",
+      "mark": "M1",
+      "why": "M1 compare with Y = mX + c; A1 axes identified",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "ln(3^(2x)) = ln(3 × 2ˣ) ⇒ 2x ln 3 = ln 3 + x ln 2",
+      "mark": "M1",
+      "why": "M1 logs, A1 LHS, A1 RHS",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "x(2 ln 3 − ln 2) = ln 3 ⇒ x = ln 3 / ln(9/2)",
+      "mark": "A1",
+      "why": "A1 linear in x, A1 exact answer",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "n ln 1.015 > ln 1.3466 ⇒ n > 19.99",
+      "mark": "M1",
+      "why": "M1dep* take logs; A1 n > 19.99; A1 22 years",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "7(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Separating fully to ln x = ln 10 [P1 jun2024 1].",
+     "Writing 3 = log₂ 8 and combining [P2 jun2019 8(a)], [P2 jun2022 6(c)].",
+     "−ln(10/3) for ln(3/10) [P2 nov2020 4(c)(ii)].",
+     "Any exact equivalent: 1/(2 − log₃ 2), log₄.₅ 3, or rewriting as 4.5ˣ = 3 [P1 nov2020 6(c)].",
+     "= or n ± 2 forms in the investment inequality [P1 jun2026 7(b)].",
+     "Drawing a line of best fit when explaining how to find n [P1 nov2021 7(b)]."
+    ],
+    "refused": [
+     "Answer only under DR: 0 [P1 jun2024 1]; x = 4 from incorrect working not credited [P1 jun2025 6(a)] (examiners' report).",
+     "Decimal answer only when exact required [P1 nov2020 6(c)], [P2 nov2020 4(c)(ii)].",
+     "log P = log(kaᵗ) alone [P1 jun2022 6(b)(i)].",
+     "Trial and improvement under DR scores 0 [P1 jun2026 7(b)]."
+    ],
+    "dr": "DR log equations need every law visible: [P1 jun2024 1] (answer without working scores 0), [P1 jun2025 6(a)] (handling of the log₃2 terms must be shown, else max 2/4), [P1 nov2020 6(c)] (logs of both sides, linear equation, exact answer), [P2 nov2020 4(c)(ii)], [P1 jun2026 7(b)] (logarithms, not trial and improvement)."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Solve log₂(x + 2) + log₂(x − 2) = 5. [4 marks]",
+    "lines": [
+     {
+      "text": "log₂((x + 2)(x − 2)) = 5",
+      "mark": "M1",
+      "why": "Product law (valid where both logs exist: x > 2)."
+     },
+     {
+      "text": "(x + 2)(x − 2) = 2⁵ = 32",
+      "mark": "M1",
+      "why": "Remove logs by the definition."
+     },
+     {
+      "text": "x² − 4 = 32 ⇒ x² = 36 ⇒ x = 6 or x = −6",
+      "mark": "A1",
+      "why": "Difference of two squares."
+     },
+     {
+      "text": "x = −6 rejected: log₂(−6 + 2) is undefined. So x = 6",
+      "mark": "A1",
+      "why": "Check in the original: log₂ 8 + log₂ 4 = 3 + 2 = 5 ✓."
+     }
+    ],
+    "answer": "x = 6"
+   },
+   "traps": [
+    "ln(5x²) = 2 ln(5x) — the power applies only to x [P1 jun2024 1] (examiners' report).",
+    "ln a − ln b = ln a / ln b [P1 jun2024 1], [P1 jun2025 6(a)].",
+    "log(kx − 1) + 3 written as log(kx + 2); 3² used instead of 2³ [P2 jun2019 8(a)] (examiners' report).",
+    "Not converting 2 log₂ x to log₂ x² before combining, and splitting the log of a difference [P2 jun2022 6(c)].",
+    "Combining to log 4x or log₃(32x) [P1 jun2025 6(a)] (examiners' report).",
+    "log(kaᵗ) = log k × log aᵗ [P1 jun2022 6(b)(i)].",
+    "Giving x = 0 although x > 0 is stated [P1 jun2024 1] (examiners' report)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Prove logₐ(1/x) = −logₐ x in two ways.",
+     "answer": "(1) Power law with k = −1. (2) logₐ x + logₐ(1/x) = logₐ(x × 1/x) = logₐ 1 = 0."
+    },
+    {
+     "question": "A student writes ln(x + 3) = ln x + ln 3 and solves ln(x + 3) = ln(4x) to get x = 1. Is the answer right? Is the method right?",
+     "answer": "The answer is right: x + 3 = 4x gives x = 1 (logs removed correctly). But ln(x + 3) = ln x + ln 3 is false in general (x = 1: ln 4 ≈ 1.386 vs ln 3 ≈ 1.099), so any working that used it would be invalid."
+    },
+    {
+     "question": "Explain why taking log₁₀ of y = 5 × 2ˣ gives a straight line when log y is plotted against x, and give its gradient and intercept.",
+     "answer": "log y = log 5 + x log 2: Y = mx + c with Y = log y, m = log 2 ≈ 0.301, c = log 5 ≈ 0.699."
+    }
+   ],
+   "questions": 14
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -5588,6 +6437,377 @@
     }
    ],
    "questions": 7
+  },
+  {
+   "id": "T-trig-equations",
+   "name": "Solving trig equations",
+   "premises": [
+    {
+     "statement": "sin, cos, tan symmetries: sin θ = k ⇒ θ = α or 180° − α (α = sin⁻¹k); cos θ = k ⇒ θ = α or 360° − α (α = cos⁻¹k); tan θ = k ⇒ θ = α or α + 180° (α = tan⁻¹k); all ± multiples of 360°.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Identities sin²θ + cos²θ ≡ 1 and tan θ ≡ sin θ / cos θ.",
+     "kind": "established result"
+    },
+    {
+     "statement": "−1 ≤ sin θ ≤ 1 and −1 ≤ cos θ ≤ 1, so equations like sin θ = −3 have no solutions.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A product is zero iff a factor is zero (so factorise rather than divide by an expression that might be zero).",
+     "kind": "established result"
+    },
+    {
+     "statement": "The interval given in the question (e.g. 0° ≤ x < 360°) defines which solutions count; answers outside it are usually ignored, extra answers inside it are penalised.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "tan 3p = √3 for 0° ≤ p < 90°. Let u = 3p; then 0° ≤ u < 270°. tan u = √3 ⇒ u = 60° and 60° + 180° = 240° (next would be 420°, outside). So p = 20° or 80° [P1 jun2018 3(ii)]. If you had divided the range by 3 or not extended it, you would find only p = 20°. Check: tan 240° = tan 60° = √3 ✓.",
+   "derivation": [
+    "Step 1 — reduce to one trig function of one angle using identities: tan → sin/cos; sin² ↔ 1 − cos² [P1 jun2022 4(b)], [P2 specimen 2].",
+    "Step 2 — if it is a quadratic in sin x (or cos x, tan x), factorise or use the formula; then you have equations sin x = k.",
+    "Step 3 — reject impossible k (outside [−1, 1] for sin/cos) with a stated reason [P1 jun2022 4(b)], [P1 jun2019 3(b)].",
+    "Step 4 — for a multiple or shifted angle (3x, 2θ, 30x + 60), transform the interval first: if 0° ≤ x ≤ 90° then 0° ≤ 3x ≤ 270°. Why: you are solving for the new variable u = 3x, and every solution u in that interval gives one x.",
+    "Step 5 — find the principal value α, then all solutions of the basic equation in the transformed interval using the symmetries (premise 1), adding/subtracting 360° (or 180° for tan).",
+    "Step 6 — undo the transformation (divide by 3, subtract 60 then divide by 30 — in the correct order [P2 jun2018 7(ii)], [P2 nov2021 5(b)]).",
+    "Step 7 — check the list: all solutions in the original interval, no extras; right accuracy (1 d.p. if asked).",
+    "Why not divide by sin x? sin x might be zero, and those x are genuine solutions that division throws away [P2 specimen 2], [P1 nov2020 3(a)]."
+   ],
+   "statement": "To solve a trig equation on an interval: reduce to f(u) = k with one function f of one angle u = ax + b; transform the interval for u; find the principal value and all symmetric/periodic solutions for u in that interval; convert back to x; discard impossible values and values outside the interval.",
+   "beyond_as": [
+    "⚠ The general solution (A-level/Further) is written θ = α + 360°n or 180° − α + 360°n for sin, etc., for any integer n; AS always gives an interval.",
+    "⚠ Squaring both sides of a trig equation (e.g. sin x = cos x + 1 → …) can introduce extra solutions; each must be checked in the original.",
+    "⚠ In radians the same method holds with 2π for 360°; mixing the two modes is a classic source of wrong answers."
+   ],
+   "history": null,
+   "uses": [
+    "Basic equations including squared ones {trig-equation-basic}: [P1 jun2018 3(i)], [P1 jun2022 4(a)], [P1 jun2023 1(b)], [P1 nov2020 3(a)].",
+    "Multiple angles {trig-multiple-angle}: [P1 jun2018 3(ii)], [P2 jun2018 7(ii)], [P2 nov2021 5(b)], [P1 jun2025 4(b)].",
+    "Quadratics in a trig function after an identity {trig-identity-quadratic}: [P2 specimen 2], [P1 jun2022 4(b)], [P2 jun2019 6(b)].",
+    "Cubics in sin t {polynomial-in-disguise}: [P1 specimen 6(b)], [P1 jun2019 3(b)].",
+    "Modelling contexts {trig-model-context}: [P2 jun2023 3(b)], [P2 jun2023 3(c)], [P2 jun2024 7(a)(ii)], [P2 jun2024 7(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The value of the trig function and the principal angle written: 'tan x = 3/2, x = tan⁻¹(3/2) = 56.3°' (M1) then the second angle (A1) [P1 jun2022 4(a)].",
+     "For multiple angles, the solutions for the compound angle written first: 3p = 60°, 240° (B1) [P1 jun2018 3(ii)]; 3x = 45° or 225° (A1) [P1 jun2025 4(b)]; 2θ = 70.5°, 289.5° [P2 jun2018 7(ii)].",
+     "Correct order of operations when undoing (M1) [P2 jun2018 7(ii)], [P2 nov2021 5(b)].",
+     "Quadratic solved with working (not calculator) under DR; impossible root rejected with reason (B1) [P1 jun2022 4(b)], [P1 jun2019 3(b)].",
+     "No extra values in range — the final A1 is lost otherwise [P2 jun2018 7(ii)], [P2 nov2021 5(b)], [P1 jun2022 4(a)], [P1 jun2025 4(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "sin t = 0.5 or −0.5",
+      "mark": "B1",
+      "why": "both roots of sin²t = 0.25",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(i)"
+      }
+     },
+     {
+      "line": "t = 30°, 150°, 210°, 330°",
+      "mark": "B1",
+      "why": "B1 30, 150; B1 210, 330",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(i)"
+      }
+     },
+     {
+      "line": "3p = 60°, 240°",
+      "mark": "B1",
+      "why": "compound angle solutions",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(ii)"
+      }
+     },
+     {
+      "line": "p = 20°, 80°",
+      "mark": "B1",
+      "why": "B1 20 seen; B1 both, no others",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "3(ii)"
+      }
+     },
+     {
+      "line": "3cos²2θ + 5cos 2θ − 2 = 0 ⇒ cos 2θ = 1/3 (or −2)",
+      "mark": "M1",
+      "why": "M1 solve quadratic, A1 values",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(ii)"
+      }
+     },
+     {
+      "line": "2θ = 70.5°, 289.5° ⇒ θ = 35.3°, 144.7°",
+      "mark": "M1",
+      "why": "M1 order, A1 one, A1 both only",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "7(ii)"
+      }
+     },
+     {
+      "line": "sin t = 1 or 1/2 (sin t = −3 has no solution)",
+      "mark": "M1",
+      "why": "M1 root from (a); B1 stated rejection",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "t = 30°, 90°, 150°",
+      "mark": "A1",
+      "why": "A3 for all three (A2 with extras)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "cos 3θ = −1 or 2/5",
+      "mark": "A1",
+      "why": "after M1 solving the quadratic",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "3θ = 180° ⇒ θ = 60°; 3θ = 66.42°, 293.58° ⇒ θ = 22.1°, 97.9°",
+      "mark": "M1",
+      "why": "M1 order; A1 each of 60, 22.1, 97.9",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "tan x = 3/2 ⇒ x = 56.3°",
+      "mark": "M1",
+      "why": "M1 inverse tan, A1 56.3",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "x = 56.3° + 180° = 236°",
+      "mark": "A1",
+      "why": "second solution, no extras",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "tan 3x = 1 ⇒ 3x = 45° or 225° ⇒ x = 15° or 75°",
+      "mark": "A1",
+      "why": "after B1 tan 3x = 1, M1 tan⁻¹1; A1 3x values; A1 x values no extras",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "2(1 − sin²x) = 5 sin x − 1; (2 sin x − 1)(sin x + 3) = 0",
+      "mark": "M1",
+      "why": "identity M1, solve M1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "sin x = −3 has no solution; x = 30°, 150°",
+      "mark": "B1",
+      "why": "B1 rejection; A1 30, 150 no extras",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "cos(30x + 60) = 2/3; 30x + 60 = 311.81, 408.19 ⇒ x = 8.39, 11.6",
+      "mark": "M1",
+      "why": "symmetry of cosine; A1 each",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "cos(2.4t) = −5/14 ⇒ t = 46.2, 103.8 ⇒ 57.6 s",
+      "mark": "M1",
+      "why": "two times then subtract",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "cos(30x + 60) = 1 ⇒ 30x + 60 = 360",
+      "mark": "M1",
+      "why": "M1*, M1dep* (justification required)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "cos(150k) = 1 ⇒ 150k = 360",
+      "mark": "M1",
+      "why": "first return to lowest point",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "tan²x = 1/2 ⇒ x = 35.3°, 145°",
+      "mark": "M1",
+      "why": "M1 single function and solve; A1 both",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "cos²θ = 1/4 ⇒ 60°, 120°; sin θ = 0 ⇒ 0°, 180°",
+      "mark": "B1",
+      "why": "B1 for the sin θ = 0 solutions",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "sin x(2 sin x − 1) = 0 ⇒ 0°, 180°, 30°, 150°",
+      "mark": "A1",
+      "why": "A1 per factor's pair",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "2"
+      }
+     },
+     {
+      "line": "Intervals 0° < θ < 30°, 150° < θ < 222°, 318° < θ < 360°",
+      "mark": "A1",
+      "why": "all three intervals cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "6(b)"
+      }
+     },
+     {
+      "line": "x = sin t: sin t = 1/2 ⇒ t = 30°, 150°; 2x² + 3x + 5 has Δ < 0",
+      "mark": "E1",
+      "why": "interpret sin t = 1/2 (E1), no further solutions (E1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "6(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Correct answers with no working for sin²t = 0.25 score B1 B1 B1 (not DR) [P1 jun2018 3(i)].",
+     "Omitting the degree sign [P1 jun2022 4(a)].",
+     "Condone cos x = 1/3 written instead of cos 2θ [P2 jun2018 7(ii)].",
+     "Extra 240°/300° not penalised on the A1s in [P1 nov2020 3(a)]; 360° allowed with sin θ = 0.",
+     "Ignoring solutions outside range [P1 jun2019 3(b)], [P1 jun2023 1(b)] (isw)."
+    ],
+    "refused": [
+     "Extra solutions inside the range [P2 jun2018 7(ii)], [P2 nov2021 5(b)], [P1 jun2022 4(a)], [P1 jun2023 1(b)], [P1 jun2025 4(b)].",
+     "Bare answers under DR: SC B0 B1 B0 [P1 jun2018 3(ii)]; SC B2/B1 [P1 jun2022 4(a)].",
+     "A cross or 'error' as the rejection of sin t = −3 [P1 jun2019 3(b)].",
+     "Radian answers in a degree question [P2 jun2023 3(c)]."
+    ],
+    "dr": "Many trig equations are DR: [P1 jun2018 3(ii)], [P1 jun2022 4(a)], [P1 jun2022 4(b)], [P1 jun2019 3(b)], [P2 nov2021 5(b)], [P2 specimen 2], [P1 nov2020 3(a)], [P2 jun2019 6(b)], [P1 specimen 6(b)]. Required: the reduction to one function, the quadratic solved by hand, the principal value and how each further angle is obtained."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Solve 2cos(2x − 30°) = 1 for 0° ≤ x ≤ 360°. [5 marks]",
+    "lines": [
+     {
+      "text": "cos(2x − 30°) = 1/2",
+      "mark": "B1",
+      "why": "Isolate the cosine."
+     },
+     {
+      "text": "Let u = 2x − 30°. Since 0° ≤ x ≤ 360°, −30° ≤ u ≤ 690°",
+      "mark": "M1",
+      "why": "Transform the interval: multiply by 2, subtract 30."
+     },
+     {
+      "text": "cos⁻¹(1/2) = 60°: u = 60°, 300°, 420°, 660°",
+      "mark": "M1",
+      "why": "Principal value, 360° − 60°, then +360° on each while ≤ 690° (−60° is below −30°, so excluded)."
+     },
+     {
+      "text": "2x = 90°, 330°, 450°, 690°",
+      "mark": "A1",
+      "why": "Add 30° first (undo in reverse order)."
+     },
+     {
+      "text": "x = 45°, 165°, 225°, 345°",
+      "mark": "A1",
+      "why": "All four, no extras (Python check)."
+     }
+    ],
+    "answer": "x = 45°, 165°, 225°, 345°"
+   },
+   "traps": [
+    "Not extending the interval for 3θ, missing 97.9° [P2 nov2021 5(b)]; missing 225° for 3x [P1 jun2025 4(b)]; missing the second 2θ [P2 jun2018 7(ii)].",
+    "Leaving 70.5° without halving, or the value 144.8° from early rounding [P2 jun2018 7(ii)] (examiners' report).",
+    "Dividing by 3 before using arccos [P2 nov2021 5(b)].",
+    "tan⁻¹(2/3) instead of tan⁻¹(3/2); second tan solution found by sine or cosine symmetry [P1 jun2022 4(a)] (examiners' report).",
+    "Dividing by sin x or sin²θ, losing 0° and 180° [P2 specimen 2], [P1 nov2020 3(a)].",
+    "Only one value for 3x when the range allows two [P1 jun2025 4(b)] (examiners' report).",
+    "cos(150k) = 1 ⇒ 150k = 0 [P2 jun2023 3(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "How many solutions does sin(4x) = 0.3 have for 0° ≤ x < 360°? Explain without solving.",
+     "answer": "u = 4x runs over [0°, 1440°), four full periods. sin u = 0.3 has two solutions per period, so 8 solutions."
+    },
+    {
+     "question": "Solve sin x = cos x for 0° ≤ x < 360°, explaining why dividing by cos x is safe here.",
+     "answer": "If cos x = 0 then sin x = ±1 ≠ 0, so no solution has cos x = 0; dividing is safe. tan x = 1 ⇒ x = 45°, 225°."
+    },
+    {
+     "question": "A student solves 2sin²x = sin x by dividing by sin x to get sin x = 1/2, x = 30°, 150° (for 0° ≤ x ≤ 180°). What is missing and why?",
+     "answer": "sin x(2 sin x − 1) = 0 also gives sin x = 0: x = 0°, 180°. Dividing by sin x assumed sin x ≠ 0."
+    }
+   ],
+   "questions": 17
   },
   {
    "id": "T-triangle-solving",
