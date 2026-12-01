@@ -6170,6 +6170,581 @@
    "questions": 7
   },
   {
+   "id": "R-vector-magnitude",
+   "name": "Magnitude and direction of a vector",
+   "premises": [
+    {
+     "statement": "A vector in two dimensions is a quantity with size and direction, written xi + yj or as a column (x, y)ᵀ, where i and j are unit vectors in the positive x and y directions. A scalar has size only.",
+     "kind": "definition"
+    },
+    {
+     "statement": "The magnitude (modulus) |v| of v = xi + yj is its length.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Spec convention: the direction of a vector is the angle it makes with the positive x-axis, measured anticlockwise, in [0°, 360°).",
+     "kind": "convention"
+    },
+    {
+     "statement": "Pythagoras' theorem; tan θ = opposite/adjacent in a right-angled triangle.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A unit vector has magnitude 1; v/|v| is the unit vector in the direction of v.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "v = −5i + 12j: 5 left and 12 up. Length √(25 + 144) = √169 = 13. The direction: tan⁻¹(12/5) = 67.4° is the angle with the NEGATIVE x-axis (a sketch shows v points into the second quadrant), so the angle from the positive x-axis is 180° − 67.4° = 112.6°. Unit vector: (−5i + 12j)/13 = −0.385i + 0.923j, whose length is √(25 + 144)/13 = 1 ✓. A calculator's tan⁻¹(12/(−5)) gives −67.4°, which is wrong for this vector — the quadrant must come from the sketch.",
+   "derivation": [
+    "Magnitude: the components x and y are perpendicular (i ⟂ j), so the vector is the hypotenuse of a right-angled triangle with legs |x| and |y|: |v| = √(x² + y²) (premise 4).",
+    "Distance between points: the displacement AB = b − a has components (x₂ − x₁, y₂ − y₁), so |AB| = √((x₂ − x₁)² + (y₂ − y₁)²) — the distance formula is a magnitude.",
+    "Direction: the acute angle α with the x-axis satisfies tan α = |y|/|x|. Then use the quadrant: Q1: θ = α; Q2 (x < 0, y > 0): θ = 180° − α; Q3: θ = 180° + α; Q4: θ = 360° − α (or −α).",
+    "Magnitude–direction to components: a vector of magnitude r at angle θ is (r cos θ)i + (r sin θ)j (definition of cos and sin on a circle of radius r).",
+    "Unknowns in magnitudes: |v| = c means x² + y² = c² — square to remove the root, giving a quadratic, usually with two solutions [P2 jun2019 5(b)], [P1 jun2026 4(b)(iii)].",
+    "Magnitude scales: |kv| = |k||v|, since both components scale by k."
+   ],
+   "statement": "For v = xi + yj: |v| = √(x² + y²). Its direction θ (angle anticlockwise from the positive x-axis, 0° ≤ θ < 360°) satisfies tan θ = y/x, with the quadrant fixed by the signs of x and y. Conversely a vector of magnitude r and direction θ is r cos θ i + r sin θ j. |AB| = |b − a| is the distance between A and B. The unit vector in the direction of v is v/|v|.",
+   "beyond_as": [
+    "⚠ In 3D (A-level Year 2), |xi + yj + zk| = √(x² + y² + z²); direction needs two angles (or direction cosines).",
+    "⚠ The spec convention measures direction from the positive x-axis anticlockwise; bearings (from north, clockwise) are a different convention and accepted only if labelled as a bearing [P1 jun2023 2(b)]."
+   ],
+   "history": "The vector concept emerged in the 19th century from Hamilton's quaternions (1843) and Grassmann's work; the i, j notation and the 'vector analysis' used today were standardised by Gibbs and Heaviside in the 1880s for physics.",
+   "uses": [
+    "Magnitude of a displacement, exact {vectors-coordinates}: [P2 specimen 4(b)], [P1 jun2024 2(b)], [P1 jun2026 4(b)(i)].",
+    "Unknown from a magnitude condition {vectors-coordinates}: [P2 jun2019 5(b)], [P1 nov2021 4(b)], [P1 jun2026 4(b)(iii)].",
+    "Direction as an angle with the positive x-axis {vectors-coordinates}: [P1 jun2024 2(c)], [P1 jun2023 2(b)].",
+    "Lengths for the cosine rule {vectors-coordinates}: [P2 jun2022 7(a)].",
+    "Magnitude of a force/acceleration with F = ma {vector-forces-equilibrium-n2l}: [P2 jun2018 9]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The vector first (B1), then Pythagoras on it (M1), then exact value (A1) [P1 jun2024 2(b)]; similarly AM = OM − OA then |AM| [P2 specimen 4(b)].",
+     "Exact surds when asked: √20, not 4.47 [P1 jun2026 4(b)(i)].",
+     "For |v| = c with unknowns, square both sides: (1 − 4)² + (2 − k)² = 13 [P2 jun2019 5(b)]; |OQ|² = 20, not |OQ| = √20 left with roots [P1 jun2026 4(b)(iii)].",
+     "Direction as an angle with the positive x-axis: tan⁻¹(3/2) = 56.3° [P1 jun2024 2(c)]; −45° or 315°, or an unambiguous description [P1 jun2023 2(b)].",
+     "Both solutions when two are asked, correctly paired [P1 nov2021 4(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "AB = OB − OA = −3i + 2j",
+      "mark": "B1",
+      "why": "correct vector (3i − 2j condoned)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "|AB| = √((−3)² + 2²)",
+      "mark": "M1",
+      "why": "Pythagoras on their AB",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "= √13",
+      "mark": "A1",
+      "why": "exact (isw decimal)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "tan⁻¹(3/2) = 56.3°",
+      "mark": "M1",
+      "why": "M1 tan⁻¹(3/2), A1 56.3°",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(c)"
+      }
+     },
+     {
+      "line": "OM = (4, 4); AM = (6, 3); |AM| = 3√5",
+      "mark": "M1",
+      "why": "B1 OM, M1 AM, A1 3√5",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "(1 − 4)² + (2 − k)² = 13",
+      "mark": "M1",
+      "why": "magnitude condition squared",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "k = 0 or k = 4",
+      "mark": "A1",
+      "why": "A1 each",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "6r − s = 0 and (6r − s)² + (−3r + 2s)² = 9 ⇒ 81r² = 9",
+      "mark": "M1",
+      "why": "M1 x-component zero, M1 |a|² = 9, A1 81r² = 9",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "r = 1/3, s = 2 or r = −1/3, s = −2",
+      "mark": "A1",
+      "why": "A1 r = ±1/3, A1 correctly paired",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "Q(4, 2); |PQ| = 2√2; direction −45° (315°)",
+      "mark": "B1",
+      "why": "B1 each",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "radius = √((−2)² + 4²) = √20",
+      "mark": "B1",
+      "why": "exact",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(b)(i)"
+      }
+     },
+     {
+      "line": "|OQ|² = (−2 + 3k)² + (4 − k)² = 20 ⇒ 10k² − 20k = 0 ⇒ k = 0, 2",
+      "mark": "M1",
+      "why": "B1ft |OQ|², M1* = 20, M1dep* rearrange, A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(b)(iii)"
+      }
+     },
+     {
+      "line": "|AB| = √53, |OA| = √20, |OB| = 5",
+      "mark": "B1",
+      "why": "lengths for the cosine rule (A1 for √53, B1 for the other two)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "F = 2a = 6(2T − 5)i + 8j; 36(2T − 5)² + 64 = 100 ⇒ 36(2T − 5)² = 36",
+      "mark": "M1",
+      "why": "F = ma with Pythagoras (M1*), A1 equation; then solve: T = 2 or 3",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "9"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "6.71 for 3√5 [P2 specimen 4(b)].",
+     "0.983 rad [P1 jun2024 2(c)].",
+     "Arrow on a diagram or column vector with direction; 135° if called a bearing [P1 jun2023 2(b)].",
+     "Consistent use of square roots [P2 jun2019 5(b)]; |a| equation in r and s for M1 [P1 nov2021 4(b)].",
+     "t throughout instead of T [P2 jun2018 9]."
+    ],
+    "refused": [
+     "Decimal 4.47 where exact is required [P1 jun2026 4(b)(i)].",
+     "Equations with i and j still present [P1 jun2026 4(b)(iii)].",
+     "Direction with no reference (just 45°); 135° without saying 'bearing' [P1 jun2023 2(b)].",
+     "33.7° (angle with the y-axis) for the angle with the x-axis [P1 jun2024 2(c)] (examiners' report).",
+     "Calculator angle methods to reach an exact cosine [P2 jun2022 7(a)] (examiners' report)."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "v = −5i + 12j. (a) Find |v|. (b) Find the direction of v as an angle with the positive x-axis. (c) Find the unit vector in the direction of v. (d) Find the values of k for which |ki + 4j| = 5. [7 marks]",
+    "lines": [
+     {
+      "text": "|v| = √((−5)² + 12²) = √169 = 13",
+      "mark": "M1 A1",
+      "why": "Pythagoras on the components."
+     },
+     {
+      "text": "Sketch: v points into quadrant 2; α = tan⁻¹(12/5) = 67.4° with the negative x-axis",
+      "mark": "M1",
+      "why": "Acute angle from the sketch."
+     },
+     {
+      "text": "θ = 180° − 67.4° = 112.6°",
+      "mark": "A1",
+      "why": "Quadrant 2 rule (Python atan2: 112.62°)."
+     },
+     {
+      "text": "v/|v| = (−5/13)i + (12/13)j",
+      "mark": "B1",
+      "why": "Divide by the magnitude."
+     },
+     {
+      "text": "k² + 16 = 25 ⇒ k² = 9 ⇒ k = ±3",
+      "mark": "M1 A1",
+      "why": "Square the magnitude condition; two solutions."
+     }
+    ],
+    "answer": "|v| = 13; direction 112.6°; unit vector (−5i + 12j)/13; k = ±3"
+   },
+   "traps": [
+    "Finding |OA| or |OB| instead of |AB| [P1 jun2024 2(b)], or |OP| instead of |PQ| [P1 jun2023 2(b)].",
+    "Assuming AD = a + d instead of d − a; wrong expansion [P2 jun2019 5(b)] (examiners' report).",
+    "Taking the calculator's tan⁻¹ without checking the quadrant; giving the complementary angle 33.7° [P1 jun2024 2(c)].",
+    "Only the positive pair, or mismatched r and s [P1 nov2021 4(b)].",
+    "Setting a magnitude equal to √20 without squaring [P1 jun2026 4(b)(iii)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A vector has magnitude 10 and direction 210°. Find its components and check them with Pythagoras.",
+     "answer": "10 cos 210° = −8.66, 10 sin 210° = −5: v = −8.66i − 5j. √(75 + 25) = 10 ✓, in quadrant 3 ✓."
+    },
+    {
+     "question": "Explain why |a + b| ≤ |a| + |b|, with equality only when a and b point the same way. Test with a = 3i, b = 4j.",
+     "answer": "a, b and a + b form a triangle, and any side is at most the sum of the other two, equal only if the triangle is flat with a and b in the same direction. |3i + 4j| = 5 < 3 + 4 = 7."
+    },
+    {
+     "question": "Why does 'the angle of 3i − 4j' have two common answers, −53.1° and 306.9°, and which does the spec prefer?",
+     "answer": "They are the same direction (differ by 360°). The spec uses [0°, 360°), so 306.9°; schemes often accept the negative form [P1 jun2023 2(b)]."
+    }
+   ],
+   "questions": 10
+  },
+  {
+   "id": "R-vector-geometry",
+   "name": "Vector geometry",
+   "premises": [
+    {
+     "statement": "The position vector of a point A is a = OA, the displacement from the origin O to A.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Vector addition is 'nose to tail': going from A to B then B to C is the same displacement as A to C: AB + BC = AC.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Two vectors are equal if they have the same magnitude and direction (wherever they are drawn).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Non-zero vectors u and v are parallel iff u = kv for some scalar k ≠ 0.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Vector notation by hand: underline a vector (a̲) or write an arrow over two letters (AB→); scalars are not underlined. Examiners penalise unclear notation.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "A = (1, 2), B = (5, 4). AB = b − a = (5 − 1, 4 − 2) = (4, 2): to get from A to B you go 4 right and 2 up. Check: AO + OB = −a + b. Midpoint M: start at A and go half of AB: m = a + ½(b − a) = ½(a + b) = (3, 3). C = (9, 6): AC = (8, 4) = 2AB. Parallel AND sharing the point A, so A, B, C are collinear with AB : BC = 1 : 1. If instead C were (10, 7), AC = (9, 5), not a multiple of (4, 2): not collinear.",
+   "derivation": [
+    "AB = b − a: by premise 2, AB = AO + OB = −a + b. How you'd think: 'go back to the origin, then out to B'.",
+    "Point dividing AB: the point P with AP = λAB has p = a + λ(b − a) = (1 − λ)a + λb. λ = ½ gives the midpoint ½(a + b).",
+    "Parallel: u = kv means same (k > 0) or opposite (k < 0) direction, with |u| = |k||v|.",
+    "Collinear: A, B, C are collinear iff AB and BC (or AC) are parallel AND share a point (B, or A). Parallel alone is not enough: parallel vectors may lie on different parallel lines [P1 jun2023 2(a)(i)]. And AB + BC = AC is always true for ANY three points, so it proves nothing [P1 jun2025 7(b)].",
+    "Ratios: if BC = 2AB (with B common), then the lengths are in ratio AB : BC = 1 : 2 [P1 jun2023 2(a)(ii)].",
+    "Proofs with vectors: express everything in terms of two basic non-parallel vectors (e.g. a and c for a parallelogram OABC: OB = a + c). Then compare expressions. Diagonals of a parallelogram: midpoint of AC is ½(a + c) and of OB is ½(a + c): the same point, so the diagonals bisect each other [P1 jun2018 7(b)].",
+    "Why two non-parallel vectors suffice: any vector in the plane is a combination αa + βc in exactly one way, so equating coefficients is valid."
+   ],
+   "statement": "For points A, B with position vectors a, b: AB = b − a; the point dividing AB with AP = λAB has position vector (1 − λ)a + λb (midpoint ½(a + b)); u ∥ v ⇔ u = kv; A, B, C collinear ⇔ AB = k BC (a common point and a scalar multiple). If a and c are non-parallel and αa + βc = γa + δc then α = γ and β = δ.",
+   "beyond_as": [
+    "⚠ In 3D, two lines can be non-parallel and still not meet (skew lines) — another reason collinearity/intersection arguments need a common point. A-level Year 2 / Further Maths.",
+    "⚠ The scalar product a·b (A-level Year 2/Further) handles angles and perpendicularity directly; at AS angles come from magnitudes and the cosine rule [P2 jun2022 7(a)]."
+   ],
+   "history": "Vector methods for geometry were promoted by Grassmann (Ausdehnungslehre, 1844) and later Gibbs; they let Euclid's theorems be proved by algebra in a few lines, as with the parallelogram diagonals.",
+   "uses": [
+    "Find a position vector from a displacement {vectors-coordinates}: [P2 specimen 4(a)], [P1 jun2026 4(a)], [P1 jun2026 4(b)(ii)].",
+    "Midpoints, magnitudes and points on lines {vectors-coordinates}: [P2 specimen 4(b)], [P1 jun2024 2(b)], [P2 jun2019 5(b)], [P2 jun2019 5(c)], [P1 jun2023 2(b)], [P1 jun2023 2(c)], [P1 jun2024 2(a)].",
+    "Collinearity and ratio {vectors-coordinates}: [P1 jun2023 2(a)(i)], [P1 jun2023 2(a)(ii)].",
+    "Geometric proofs with vectors {vectors-geometry-proof}: [P1 jun2018 7(a)(i)], [P1 jun2018 7(a)(ii)], [P1 jun2018 7(b)], [P1 jun2025 7(a)], [P1 jun2025 7(b)].",
+    "Angle via lengths and the cosine rule {vectors-coordinates}: [P2 jun2022 7(a)].",
+    "Interpret a parameter value {vectors-coordinates}: [P1 jun2026 4(b)(iv)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write each displacement by subtraction of position vectors (M1): AB = b − a, AQ = q − a [P1 jun2023 2(a)(i)], [P1 jun2025 7(b)].",
+     "For collinearity: show one vector is a scalar multiple of the other AND conclude about the common point [P1 jun2023 2(a)(i)], [P1 jun2025 7(b)].",
+     "For a vector proof: the route (OP = a + AP), the intermediate expression (¾(a + ⅓c)) and the given answer [P1 jun2025 7(a)].",
+     "General conclusion stated in words: 'so the diagonals bisect each other' (E1) [P1 jun2018 7(b)].",
+     "Position vectors, not coordinates, when 'position vector' is asked [P1 jun2024 2(a)], [P1 jun2023 2(c)].",
+     "Ratio as a ratio of lengths (1 : 2), in the order asked [P1 jun2023 2(a)(ii)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "BC = (4, −2)",
+      "mark": "B1",
+      "why": "c − b",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "d − a = BC ⇒ OD = (2, −1)",
+      "mark": "M1",
+      "why": "M1 soi, A1",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "AC = c − a",
+      "mark": "B1",
+      "why": "displacement",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(a)(i)"
+      }
+     },
+     {
+      "line": "OP = a + ½(c − a) = ½(a + c)",
+      "mark": "M1",
+      "why": "M1 route, A1 simplified",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(a)(ii)"
+      }
+     },
+     {
+      "line": "OB = a + c",
+      "mark": "M1",
+      "why": "diagonal in terms of a and c",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "OP = ½OB, so P is the midpoint of OB as well as of AC",
+      "mark": "A1",
+      "why": "A1* and A1dep*",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "Hence the diagonals bisect each other",
+      "mark": "E1",
+      "why": "general conclusion",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "AB = (…), BC = (…), BC = 2AB",
+      "mark": "M1",
+      "why": "vectors by subtraction",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(a)(i)"
+      }
+     },
+     {
+      "line": "BC = 2AB, parallel with common point B, so B lies on AC",
+      "mark": "A1",
+      "why": "multiple and conclusion",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(a)(i)"
+      }
+     },
+     {
+      "line": "AB : BC = 1 : 2",
+      "mark": "B1",
+      "why": "ratio of lengths",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(a)(ii)"
+      }
+     },
+     {
+      "line": "OP = a + AP = a + ⅓c",
+      "mark": "M1",
+      "why": "M1 route, A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "OQ = ¾OP = ¾(a + ⅓c) = ¾a + ¼c",
+      "mark": "M1",
+      "why": "M1, A1 with intermediate step (DR)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "AQ = OQ − OA = −¼a + ¼c = ¼(c − a) = ¼AC",
+      "mark": "M1",
+      "why": "M1 AQ, A1 ¼AC",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "AQ is parallel to AC with common point A, so Q lies on AC",
+      "mark": "A1",
+      "why": "conclusion",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "OC = OA + 4AM = 10i + 13j",
+      "mark": "M1",
+      "why": "B1 AM, M1, A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "OQ = −2i + 4j + k(3i − j)",
+      "mark": "B1",
+      "why": "isw",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(b)(ii)"
+      }
+     },
+     {
+      "line": "k = 0: Q is at P",
+      "mark": "B1",
+      "why": "interpretation",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(b)(iv)"
+      }
+     },
+     {
+      "line": "Midpoint of AB: 0.5i + 4j",
+      "mark": "B1",
+      "why": "position vector",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "c + ½(a − c) [P1 jun2018 7(a)(ii)]; correct answer without working M1 A1 there.",
+     "Line equation y = 3x + 15 with B substituted; equal gradients with a convincing common-point argument [P1 jun2023 2(a)(i)].",
+     "Equivalent ratio 2 : 4 [P1 jun2023 2(a)(ii)].",
+     "Form αa + (1 − α)c to show Q on AC [P1 jun2025 7(b)].",
+     "OB or AB in place of AM as the first vector [P1 jun2026 4(a)]."
+    ],
+    "refused": [
+     "PB = ½(a + c) without justification scores 0 [P1 jun2018 7(b)].",
+     "AB + BC = AC as a 'proof' of collinearity [P1 jun2023 2(a)(i)], [P1 jun2025 7(b)] (examiners' reports).",
+     "Coordinates instead of a position vector [P1 jun2024 2(a)]; max B1 [P1 jun2023 2(c)].",
+     "'Q at origin' or 'k cannot be 0' [P1 jun2026 4(b)(iv)].",
+     "Answer only for OC: SC B1 [P1 jun2026 4(a)]."
+    ],
+    "dr": "[P1 jun2025 7(a)] and [P1 jun2025 7(b)] are DR: the intermediate vector expression (¾(a + ⅓c)) and the scalar-multiple statement AQ = ¼AC must be seen before the conclusion."
+   },
+   "worked_example": {
+    "question": "OAB is a triangle with OA = a and OB = b. M is the midpoint of OA and N is the midpoint of OB. Use vectors to prove that MN is parallel to AB and half its length. [4 marks]",
+    "lines": [
+     {
+      "text": "OM = ½a, ON = ½b",
+      "mark": "B1",
+      "why": "Midpoints of OA and OB."
+     },
+     {
+      "text": "MN = ON − OM = ½b − ½a = ½(b − a)",
+      "mark": "M1",
+      "why": "Displacement = end − start."
+     },
+     {
+      "text": "AB = b − a, so MN = ½AB",
+      "mark": "A1",
+      "why": "A scalar multiple."
+     },
+     {
+      "text": "Hence MN is parallel to AB and |MN| = ½|AB|",
+      "mark": "E1",
+      "why": "Conclusion stated in words (k = ½ > 0: same direction)."
+     }
+    ],
+    "answer": "MN = ½AB, so MN ∥ AB and MN = ½AB in length."
+   },
+   "traps": [
+    "Using b − c instead of c − b (wrong direction) [P2 specimen 4(a)].",
+    "Sign errors like c + ½(c − a) [P1 jun2018 7(a)(ii)].",
+    "Working with magnitudes, assuming the midpoint, or confusing 'bisect' with 'perpendicular' [P1 jun2018 7(b)] (examiners' report).",
+    "Gradient arguments without the shared point [P1 jun2023 2(a)(i)].",
+    "Ratio of vectors, or the ratio reversed [P1 jun2023 2(a)(ii)].",
+    "Working backwards from the given fractions [P1 jun2025 7(a)].",
+    "Using 2AM instead of 4AM from A [P1 jun2026 4(a)].",
+    "Poor vector notation throughout [P1 jun2018 7(a)(i)] (examiners' report)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Explain why showing AB ∥ CD does not prove A, B, C, D are on one line, but showing AB ∥ BC does prove A, B, C are on one line.",
+     "answer": "Parallel vectors can lie on different parallel lines. AB and BC share the point B, so the lines through B in those (equal) directions are the same line."
+    },
+    {
+     "question": "P divides AB in the ratio 1 : 3 (AP : PB). Find p in terms of a and b and check with a = (0, 0), b = (8, 4).",
+     "answer": "AP = ¼AB, so p = a + ¼(b − a) = ¾a + ¼b. Check: (2, 1), which is a quarter of the way from (0, 0) to (8, 4) ✓."
+    },
+    {
+     "question": "OABC is a parallelogram with OA = a, OC = c. If αa + βc = 2a − 3c, find α and β and explain why this step is valid.",
+     "answer": "α = 2, β = −3, because a and c are not parallel, so each vector has a unique expression as a combination of them."
+    }
+   ],
+   "questions": 19
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
@@ -7743,6 +8318,556 @@
    "questions": 10
   },
   {
+   "id": "T-exp-equations",
+   "name": "Solving exponential and log equations",
+   "premises": [
+    {
+     "statement": "aˣ = b ⇔ x = logₐ b (a > 0, a ≠ 1, b > 0); eˣ = b ⇔ x = ln b.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Log laws: log(PQ) = log P + log Q, log(P/Q) = log P − log Q, log(Pᵏ) = k log P.",
+     "kind": "established result"
+    },
+    {
+     "statement": "If P = Q (both positive) then log P = log Q — taking logs of both sides is allowed because log is a function. The converse (log P = log Q ⇒ P = Q) holds because log is one-to-one.",
+     "kind": "established result"
+    },
+    {
+     "statement": "eˣ > 0 and aˣ > 0 for all real x; the argument of a log must be positive.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Index laws, in particular a^(2x) = (aˣ)², a^(x + k) = aᵏ × aˣ.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "2ˣ = 16: both sides are powers of 2, so x = 4. 2ˣ = 20: not a nice power, so x = log₂ 20 = ln 20 / ln 2 ≈ 4.32 — the log just names the exponent. 9ˣ = 3 × 2ˣ: different bases, so take ln: 2x ln 3 = ln 3 + x ln 2, which is LINEAR in x: x = ln 3/(2 ln 3 − ln 2) = ln 3/ln(9/2) ≈ 0.730 [P1 nov2020 6(c)]. 3e^x = 1 − 2e^(x/2): NOT solvable by taking logs of each term — it is a quadratic in u = e^(x/2): 3u² + 2u − 1 = 0, u = 1/3 (u = −1 impossible) [P1 jun2019 7(c)].",
+   "derivation": [
+    "Type 1 — one exponential term: isolate it (subtract, divide), then apply the definition: 150e^(2t) = 60000 ⇒ e^(2t) = 400 ⇒ 2t = ln 400 [P2 specimen 3(c)]. How you'd think: get 'base^(stuff) = number' first; only then take logs.",
+    "Type 2 — same base both sides: write both as powers of one base and equate exponents (premise 3 via one-to-one): 2^(3z − 10) = 2⁴ ⇒ 3z − 10 = 4 [P1 jun2025 1(c)].",
+    "Type 3 — different bases, products only: take logs of both sides, use the power law to bring x down, collect x terms, factorise: x(2 ln 3 − ln 2) = ln 3 [P1 nov2020 6(c)].",
+    "Type 4 — sums of exponentials: you CANNOT take logs term by term (log(A + B) ≠ log A + log B). Look for a hidden quadratic: e^(2x) = (eˣ)², eˣ = (e^(x/2))², 2^(3x + 2) = 4 × 2^(3x). Substitute u, solve, reject u ≤ 0, then take logs [P1 jun2019 7(c)], [P2 jun2023 5(b)], [P2 jun2025 8(b)], [P2 nov2020 4(c)(i)].",
+    "Type 5 — log equations: combine into single logs (laws), then convert to index form (definition), solve, and reject values that make an original log's argument ≤ 0 [P1 jun2024 1], [P1 jun2025 6(a)], [P1 jun2025 6(b)].",
+    "Inequalities: for base > 1, log is increasing, so 1.015ⁿ > 1.3466 ⇔ n ln 1.015 > ln 1.3466 (ln 1.015 > 0, so dividing keeps the sign) [P1 jun2026 7(b)].",
+    "Finally answer the question asked: a week number, a time with units, a year count, exact form [P2 specimen 3(c)], [P2 jun2018 6(iv)], [P1 jun2026 7(b)]."
+   ],
+   "statement": "To solve an exponential equation: isolate the exponential(s); if one base can be used, equate indices; if the terms are a product of powers, take logs of both sides and solve the resulting linear equation; if the terms form a sum, substitute u = aˣ (or eˣ) to get a polynomial, solve, reject u ≤ 0, then x = logₐ u. To solve a log equation: combine logs, convert to index form, solve, and reject any root making an original log argument non-positive.",
+   "beyond_as": [
+    "⚠ Taking logs of an inequality preserves its direction only for bases > 1. With logs to a base between 0 and 1 (or dividing by a negative log like ln 0.9), the direction reverses — a common error in decay problems.",
+    "⚠ Equations mixing x and eˣ (e.g. eˣ = 3x) cannot be solved algebraically; they need numerical methods (A-level Year 2) or the Lambert W function.",
+    "⚠ Change of base is not on the AS spec; leave answers like ln 3 / ln(9/2) as they are, which is accepted [P1 nov2020 6(c)]."
+   ],
+   "history": "Before calculators, exponential equations like 1.015ⁿ = 1.3466 were solved exactly this way with printed log tables — which is why compound-interest and population questions were classic applications of Briggs' logarithms from the 1620s onwards.",
+   "uses": [
+    "Exponential models: find when a quantity reaches a value {exponential-model-context}: [P2 specimen 3(c)], [P2 jun2018 6(iv)], [P1 jun2022 6(a)(ii)], [P1 jun2026 7(b)].",
+    "Pure exponential equations {exponential-equation}: [P1 nov2020 6(c)], [P1 jun2023 4(a)], [P2 jun2023 5(b)], [P1 jun2025 1(c)].",
+    "Hidden quadratics/cubics in eˣ {polynomial-in-disguise}: [P1 jun2019 7(c)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)].",
+    "Log equations {log-laws-equation}: [P2 jun2022 6(b)], [P1 jun2024 1], [P1 jun2025 6(a)], [P1 jun2025 6(b)].",
+    "Calculus with exponentials, x = ln a {tangent-normal-curve}: [P2 jun2024 5(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Isolate first and write the log line: 75e^(−t/5) = 20 (M1) then −t/5 = ln(20/75) (M1) [P2 jun2018 6(iv)].",
+     "Logs of both sides with both sides correct (separate A1s for LHS and RHS), then a linear equation with x out of the index (A1) [P1 nov2020 6(c)].",
+     "Hidden quadratic: the substitution and the quadratic written (M1), the impossible root rejected with a statement (B1) [P1 jun2019 7(c)], [P2 jun2025 8(b)].",
+     "In 'Hence' questions, relate the new variable correctly: e^(−t) (not eᵗ) equals the roots [P2 nov2020 4(c)(i)].",
+     "Interpret: t = 2.995 ⇒ week 3 [P2 specimen 3(c)]; n > 19.99 ⇒ 22 years (adding the first 2 years) [P1 jun2026 7(b)]; 6.6 minutes with units [P2 jun2018 6(iv)].",
+     "Exact/decimal as required: exact for 'exact' [P1 nov2020 6(c)], decimal t = 4.50 in context [P1 jun2022 6(a)(ii)], m log₂ n form [P2 jun2023 5(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "150e^(2t) = 60000 ⇒ e^(2t) = 400",
+      "mark": "M1",
+      "why": "correct equation and order of operations",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "2t = ln 400",
+      "mark": "A1",
+      "why": "logs taken correctly",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "t = 2.995, so week 3",
+      "mark": "A1",
+      "why": "interpreted in context",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(c)"
+      }
+     },
+     {
+      "line": "25 + 75e^(−t/5) = 45 ⇒ 75e^(−t/5) = 20",
+      "mark": "M1",
+      "why": "set T = 45 and subtract 25",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iv)"
+      }
+     },
+     {
+      "line": "t = −5 ln(4/15) = 6.6 minutes",
+      "mark": "M1",
+      "why": "M1 logs, A1 6.6 min with units (cao)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iv)"
+      }
+     },
+     {
+      "line": "2x ln 3 = ln 3 + x ln 2",
+      "mark": "M1",
+      "why": "M1 logs of both sides; A1 LHS; A1 RHS",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "x(2 ln 3 − ln 2) = ln 3 ⇒ x = ln 3/ln(9/2)",
+      "mark": "A1",
+      "why": "A1 linear in x; A1 exact answer",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "6(c)"
+      }
+     },
+     {
+      "line": "u = e^(x/2): 3u² + 2u − 1 = 0",
+      "mark": "M1",
+      "why": "form the quadratic (after M1 equating)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "e^(x/2) = −1 has no solutions",
+      "mark": "B1",
+      "why": "stated rejection",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "e^(−t) = 1/2, 5/3, 4 ⇒ t = ln 2, ln(3/5), −ln 4",
+      "mark": "M1",
+      "why": "M1* relate e^(−t) to the roots; A1 all three",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "4(c)(i)"
+      }
+     },
+     {
+      "line": "2^(3x + 2) − 2^(3x) = 36 ⇒ 3 × 2^(3x) = 36 ⇒ 2^(3x) = 12",
+      "mark": "M1",
+      "why": "B1 equation, M1 simplify and take logs",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "x = (1/3) log₂ 12",
+      "mark": "A1",
+      "why": "required form m log₂ n",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "5(b)"
+      }
+     },
+     {
+      "line": "3z − 10 = 4 ⇒ z = 14/3",
+      "mark": "M1",
+      "why": "M1 equate indices; A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(c)"
+      }
+     },
+     {
+      "line": "350 × 1.03² × 1.015ⁿ > 500",
+      "mark": "M1",
+      "why": "M1* model inequality",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "n ln 1.015 > ln 1.3466 ⇒ n > 19.99 ⇒ 22 years",
+      "mark": "M1",
+      "why": "M1dep* logs; A1 n > 19.99; A1 22 years",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "e^(3x) = 10 ⇒ 3x = ln 10 ⇒ x = 0.768",
+      "mark": "M1",
+      "why": "M1 logs, A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "e^y = 3 only (e^y ≠ −13/3) ⇒ y = ln 3 ⇒ P(ln 7, ln 3)",
+      "mark": "B1",
+      "why": "B1 factorise, B1 reject, M1 M1 A1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "ln 60000 − ln 150 = 2t [P2 specimen 3(c)].",
+     "1/(2 − log₃ 2), log₄.₅ 3, or 4.5ˣ = 3 [P1 nov2020 6(c)].",
+     "Any equivalent forms, 3 s.f. or better, for the three t values [P2 nov2020 4(c)(i)].",
+     "4y_A − y_A = 36 ⇒ y_A = 12; log₂(12^(1/3)) [P2 jun2023 5(b)].",
+     "3z − 10 = log₂ 16; z = 4.67 [P1 jun2025 1(c)].",
+     "= instead of >, or n ± 2 forms [P1 jun2026 7(b)].",
+     "Decimals throughout [P1 jun2019 7(c)]; answer in [0.767, 0.768] [P1 jun2023 4(a)].",
+     "Crossing out the rejected root is acceptable for B1 in [P2 jun2025 8(b)] (but see refused)."
+    ],
+    "refused": [
+     "Decimal answer only when exact is required [P1 nov2020 6(c)].",
+     "Extra intersection points: final A0; calculator answer with no working: SC B2 [P1 jun2019 7(c)].",
+     "Trial and improvement under DR scores 0 [P1 jun2026 7(b)].",
+     "Missing units: final A1 lost [P2 jun2018 6(iv)].",
+     "Answer only: SC B1 [P1 jun2023 4(a)].",
+     "Rejecting the impossible root just by crossing out is NOT enough in some schemes — in [P1 jun2019 7(c)] the B1 is for the rejection 'stated'; always write 'eˣ > 0 so no solution'."
+    ],
+    "dr": "DR exponential/log equations: [P1 nov2020 6(c)] (logs of both sides and linear equation shown), [P2 nov2020 4(c)(i)], [P1 jun2024 1], [P1 jun2025 1(c)], [P1 jun2025 6(a)], [P1 jun2025 6(b)], [P2 jun2025 8(b)], [P1 jun2026 7(b)] ('using logarithms': trial and improvement scores 0)."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Find the exact solution of 3^(x + 1) = 2^(2x). [4 marks]",
+    "lines": [
+     {
+      "text": "ln(3^(x + 1)) = ln(2^(2x))",
+      "mark": "M1",
+      "why": "Take logs of both sides (both sides are products/powers, not sums)."
+     },
+     {
+      "text": "(x + 1) ln 3 = 2x ln 2",
+      "mark": "A1",
+      "why": "Power law on each side."
+     },
+     {
+      "text": "x ln 3 + ln 3 = 2x ln 2 ⇒ x(2 ln 2 − ln 3) = ln 3",
+      "mark": "A1",
+      "why": "Collect x terms; x is now out of the index."
+     },
+     {
+      "text": "x = ln 3 / (2 ln 2 − ln 3) = ln 3 / ln(4/3)",
+      "mark": "A1",
+      "why": "Exact; Python: 3.819, and both sides equal 199.15 there."
+     }
+    ],
+    "answer": "x = ln 3 / ln(4/3)"
+   },
+   "traps": [
+    "Taking logs of a sum term by term [P1 jun2019 7(c)] (examiners' report).",
+    "ln(3 × 2ˣ) written as ln 3 × ln 2ˣ [P1 nov2020 6(c)].",
+    "Setting eᵗ instead of e^(−t) equal to the roots [P2 nov2020 4(c)(i)].",
+    "Rounding t = 2.995 up to 3 and calling it week 4 [P2 specimen 3(c)].",
+    "Forgetting the first 2 years in a two-stage investment [P1 jun2026 7(b)].",
+    "Setting T = 55 instead of 45, or no units [P2 jun2018 6(iv)] (examiners' report).",
+    "Taking logs before writing 2^(3x + 2) = 4 × 2^(3x) [P2 jun2023 5(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Solve 5^(2x) − 6 × 5ˣ + 5 = 0 and explain why taking logs immediately would fail.",
+     "answer": "The left side is a sum, and log of a sum has no law. With u = 5ˣ: u² − 6u + 5 = 0, u = 1 or 5, so x = 0 or x = 1."
+    },
+    {
+     "question": "Solve 0.9ⁿ < 0.5 by taking logs, and explain why the inequality sign flips at one step.",
+     "answer": "n ln 0.9 < ln 0.5. ln 0.9 < 0, so dividing by it reverses: n > ln 0.5/ln 0.9 = 6.58, so n ≥ 7."
+    },
+    {
+     "question": "Why does eˣ = −2 have no solution, while e^(−x) = 2 does?",
+     "answer": "eˣ > 0 for all x, so it can never be −2. e^(−x) = 2 ⇒ −x = ln 2 ⇒ x = −ln 2: the exponent may be negative; the VALUE of the exponential cannot."
+    }
+   ],
+   "questions": 16
+  },
+  {
+   "id": "T-exp-modelling",
+   "name": "Exponential models",
+   "premises": [
+    {
+     "statement": "A quantity grows (or decays) exponentially when it is multiplied by the same factor in every equal time interval; in continuous form y = Ae^(kt) (k > 0 growth, k < 0 decay), in discrete form y = A × rⁿ.",
+     "kind": "definition"
+    },
+    {
+     "statement": "d/dt(Ae^(kt)) = kAe^(kt) = ky: the rate of change is proportional to the amount.",
+     "kind": "established result"
+    },
+    {
+     "statement": "e⁰ = 1, and e^(−kt) → 0 as t → ∞ for k > 0.",
+     "kind": "established result"
+    },
+    {
+     "statement": "A model is a simplified mathematical description of reality; its parameters are fitted from data, and its predictions are only as good as its assumptions.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Water cooling: T = 25 + 75e^(−t/5) (°C, minutes). At t = 0, e⁰ = 1, T = 100: the boiling start [P2 jun2018 6(i)]. As t grows, e^(−t/5) → 0, T → 25: room temperature [P2 jun2018 6(ii)]. At t = 5, T = 25 + 75e⁻¹ = 52.6. The rate dT/dt = −15e^(−t/5): −15 °C/min at the start, slowing as the water nears room temperature — the excess temperature T − 25 decays exponentially. Investment: £350 at 3% for 2 years then 1.5%: 350 × 1.03² × 1.015¹³ = £450.61 after 15 years [P1 jun2026 7(a)].",
+   "derivation": [
+    "Reading a model y = A + Be^(−kt): put t = 0 to get the initial value A + B; let t → ∞ to get the long-term value A. So in T = 25 + ae^(−kt) with T(0) = 100: 100 = 25 + a, a = 75 [P2 jun2018 6(i)].",
+    "Finding k from a rate: differentiate, substitute the time where the rate is known, solve: dT/dt = −ake^(−kt), at t = 0: −75k = −15, k = 1/5 [P2 jun2018 6(iii)].",
+    "Finding k from a second data point: substitute and take logs: if y = 12e^(−kt) and y = 6 at t = 4, then e^(−4k) = 1/2, k = (ln 2)/4.",
+    "Predicting: substitute t (P = 100e⁴ = 5460) [P1 jun2022 6(a)(i)]; or solve for t with logs (t = ln 90) [P1 jun2022 6(a)(ii)].",
+    "Discrete compound growth: each year multiplies by (1 + r); different rates in different periods multiply: 350 × 1.03² × 1.015^(n − 2) [P1 jun2026 7(a)].",
+    "Interpreting and adapting: the constant multiplying the exponential sets the starting gap; a lower starting temperature means a smaller a [P2 jun2018 6(v)]. Why the exponential model is reasonable: when the rate of change is proportional to the amount (more members → more recruiting; hotter water → faster cooling), the exponential is the consequence.",
+    "Limitations: exponential growth is unbounded, real systems are not (populations saturate); parameters may change over time; the model may only fit the range of data used."
+   ],
+   "statement": "For y = A + Be^(kt): initial value (t = 0) is A + B; for k < 0 the long-term value is A; the rate of change is dy/dt = kBe^(kt) = k(y − A), proportional to the distance from A. Parameters are found from initial values, a known rate (differentiate), or a second data point (take logs). Discrete growth by r% per period: value = initial × (1 + r/100)ⁿ.",
+   "beyond_as": [
+    "⚠ Newton's law of cooling (rate ∝ temperature difference) is an empirical approximation; with large temperature differences or evaporation it is inaccurate. The exponential model inherits these limitations.",
+    "⚠ Logistic growth dy/dt = ky(1 − y/K) (Verhulst, 1838) is the standard refinement of exponential population growth; it is beyond AS but explains why 'exponential' models fail in the long term.",
+    "⚠ Continuous compounding Ae^(rt) and annual compounding A(1 + r)ᵗ differ: e^0.03 = 1.03045 versus 1.03 per year. Use the form the question gives."
+   ],
+   "history": "Malthus (1798) argued that populations grow geometrically (exponentially) while food grows arithmetically; Verhulst (1838) introduced the logistic model to correct the unbounded growth. Newton described exponential cooling in 1701 (Scala graduum caloris).",
+   "uses": [
+    "Interpret constants (initial value, long-term value) {exponential-model-context}: [P2 specimen 3(b)], [P2 jun2018 6(i)], [P2 jun2018 6(ii)].",
+    "Find a parameter from a rate {exponential-model-context}: [P2 jun2018 6(iii)].",
+    "Predict a value or solve for a time {exponential-model-context}: [P1 jun2022 6(a)(i)], [P1 jun2022 6(a)(ii)], [P2 specimen 3(c)], [P2 jun2018 6(iv)].",
+    "Discrete compound growth and solving with logs {exponential-model-context}: [P1 jun2026 7(a)], [P1 jun2026 7(b)].",
+    "Adapt the model to a new situation {exponential-model-context}: [P2 jun2018 6(v)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Interpretation in context: '150 is the initial number of members' [P2 specimen 3(b)]; '25 is room temperature, the value T approaches' [P2 jun2018 6(ii)].",
+     "Use the WHOLE model at t = 0: 100 = 25 + a, so a = 75 (a = 100 is wrong) [P2 jun2018 6(i)].",
+     "For a given rate, differentiate first (B1) and substitute t = 0 (M1) [P2 jun2018 6(iii)].",
+     "For multi-stage growth, both stages visible: 350 × 1.03² (M1) × 1.015¹³ (M1); answer only scores SC B1 [P1 jun2026 7(a)].",
+     "Times: required accuracy and units; interpret into whole weeks/years [P2 specimen 3(c)], [P2 jun2018 6(iv)], [P1 jun2026 7(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "150 is the initial membership (t = 0)",
+      "mark": "B1",
+      "why": "meaning in context",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(b)"
+      }
+     },
+     {
+      "line": "a = 75",
+      "mark": "B1",
+      "why": "100 = 25 + a",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(i)"
+      }
+     },
+     {
+      "line": "25: the temperature T approaches in the long term (room temperature)",
+      "mark": "B1",
+      "why": "contextual",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "dT/dt = −ake^(−kt)",
+      "mark": "B1",
+      "why": "derivative of the model",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iii)"
+      }
+     },
+     {
+      "line": "t = 0: 75k = 15 ⇒ k = 1/5",
+      "mark": "M1",
+      "why": "M1 substitute t = 0 and equate to ±15, A1ft",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iii)"
+      }
+     },
+     {
+      "line": "75e^(−t/5) = 20 ⇒ t = 6.6 minutes",
+      "mark": "M1",
+      "why": "M1 M1 A1 (units required)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iv)"
+      }
+     },
+     {
+      "line": "Decrease a",
+      "mark": "B1",
+      "why": "smaller initial excess temperature",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(v)"
+      }
+     },
+     {
+      "line": "P = 100e⁴ = 5460",
+      "mark": "B1",
+      "why": "3 s.f.",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "6(a)(i)"
+      }
+     },
+     {
+      "line": "eᵗ = 90 ⇒ t = ln 90 = 4.50",
+      "mark": "M1",
+      "why": "M1 ln 90, A1 4.50",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2022",
+       "q": "6(a)(ii)"
+      }
+     },
+     {
+      "line": "350 × 1.03² × 1.015¹³ = £450.61",
+      "mark": "M1",
+      "why": "M1 first stage, M1 second stage, A1 awrt £451",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "350 × 1.03² × 1.015ⁿ > 500 ⇒ n > 19.99 ⇒ 22 years",
+      "mark": "M1",
+      "why": "M1* inequality, M1dep* logs, A1, A1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "e^(2t) = 400 ⇒ t = 2.995 ⇒ week 3",
+      "mark": "A1",
+      "why": "after M1, A1 ln 400 = 2t",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "'room temperature', 'minimum', 'lowest' for 25 [P2 jun2018 6(ii)].",
+     "Ignoring extra comments on k or 25 when suggesting 'decrease a' [P2 jun2018 6(v)].",
+     "4.5, isw, units ignored for t [P1 jun2022 6(a)(ii)].",
+     "= or n ± 2 forms in the inequality [P1 jun2026 7(b)]."
+    ],
+    "refused": [
+     "'initial' for the 25 [P2 jun2018 6(ii)].",
+     "ln 90 left exact when a time is needed [P1 jun2022 6(a)(ii)].",
+     "Answer only for the investment: SC B1, and no isw [P1 jun2026 7(a)].",
+     "Trial and improvement under DR [P1 jun2026 7(b)]."
+    ],
+    "dr": "[P1 jun2026 7(b)] says 'using logarithms' and is DR: the inequality and the log step must be written; trial and improvement scores 0."
+   },
+   "worked_example": {
+    "question": "The concentration C mg/l of a drug t hours after an injection is modelled by C = 12e^(−kt). After 4 hours the concentration has halved. (a) Show that k = (ln 2)/4. (b) Find the time at which C = 1.5. (c) Find the rate of change of C at t = 0 and interpret its sign. [7 marks]",
+    "lines": [
+     {
+      "text": "6 = 12e^(−4k) ⇒ e^(−4k) = 1/2",
+      "mark": "M1",
+      "why": "Use the second data point."
+     },
+     {
+      "text": "−4k = ln(1/2) = −ln 2 ⇒ k = (ln 2)/4",
+      "mark": "A1",
+      "why": "Take ln; AG reached with a visible step."
+     },
+     {
+      "text": "12e^(−kt) = 1.5 ⇒ e^(−kt) = 1/8 ⇒ kt = ln 8",
+      "mark": "M1",
+      "why": "Isolate, take ln."
+     },
+     {
+      "text": "t = ln 8/((ln 2)/4) = 4 × 3 ln 2/ln 2 = 12 hours",
+      "mark": "A1",
+      "why": "ln 8 = 3 ln 2: three halvings (Python: 12.0)."
+     },
+     {
+      "text": "dC/dt = −12k e^(−kt); at t = 0: −12k = −3 ln 2 ≈ −2.08 mg/l per hour",
+      "mark": "M1 A1",
+      "why": "Differentiate e^(−kt)."
+     },
+     {
+      "text": "Negative: the concentration is decreasing",
+      "mark": "B1",
+      "why": "Interpretation in context."
+     }
+    ],
+    "answer": "(b) 12 hours (c) −2.08 mg/l per hour (decreasing)"
+   },
+   "traps": [
+    "a = 100 (ignoring the +25 in the model) [P2 jun2018 6(i)] (examiners' report).",
+    "Substituting a rate as if it were a temperature [P2 jun2018 6(iii)].",
+    "1.015¹⁵ instead of 13 more years; simple interest [P1 jun2026 7(a)].",
+    "Forgetting the first 2 years when finding the year [P1 jun2026 7(b)].",
+    "No units on a time [P2 jun2018 6(iv)].",
+    "Leaving t = 2.995 uninterpreted [P2 specimen 3(c)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A population is modelled by P = 2000e^(0.03t). Give two reasons why this model must fail eventually, and one feature of a better model.",
+     "answer": "It predicts unbounded growth (P → ∞), but space and food are limited; the growth rate may change (disease, migration). A better model levels off at a carrying capacity (logistic)."
+    },
+    {
+     "question": "Two models for the same data: y = 50 × 1.2ᵗ and y = 50e^(0.2t). Which grows faster and by how much per unit time?",
+     "answer": "Factor per unit time: 1.2 versus e^0.2 = 1.2214. The second grows faster, by about 1.8% more per unit time."
+    },
+    {
+     "question": "In T = 20 + 60e^(−0.1t), what happens to the rate of cooling as time passes, and why is that physically sensible?",
+     "answer": "dT/dt = −6e^(−0.1t) = −0.1(T − 20): it shrinks as T approaches 20. Physically, heat loss depends on the temperature difference with the room, which gets smaller."
+    }
+   ],
+   "questions": 11
+  },
+  {
    "id": "T-log-graph",
    "name": "Using log graphs to find parameters",
    "premises": [
@@ -7922,6 +9047,272 @@
     }
    ],
    "questions": 4
+  },
+  {
+   "id": "T-vectors",
+   "name": "Vector techniques",
+   "premises": [
+    {
+     "statement": "Vectors add and are multiplied by scalars component by component: (a, b) + (c, d) = (a + c, b + d); k(a, b) = (ka, kb).",
+     "kind": "definition"
+    },
+    {
+     "statement": "AB = b − a; |xi + yj| = √(x² + y²); direction from tan θ = y/x with the quadrant from a sketch.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Two vectors are equal iff their corresponding components are equal (since i and j are perpendicular, a vector has only one component form).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Newton's second law in vector form: resultant force F = ma, with F and a vectors and m a scalar.",
+     "kind": "established result"
+    },
+    {
+     "statement": "'Parallel to the y-axis' means the i-component is 0; 'parallel to v' means a scalar multiple of v.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "A(2, 1), B(5, 5). AB = (3, 4), |AB| = 5, direction tan⁻¹(4/3) = 53.1° with the positive x-axis, unit vector (0.6, 0.8). The point C with AC = 3AB: OC = OA + 3AB = (2, 1) + (9, 12) = (11, 13). A force problem: a 4 kg particle with acceleration −2i + 3j under forces F and 3i + 2j: F + 3i + 2j = 4(−2i + 3j) = −8i + 12j, so F = −11i + 10j N [P2 jun2022 9]. Each component equation is solved separately.",
+   "derivation": [
+    "Component technique: any vector equation is two scalar equations (premise 3). E.g. r(6, −3) + s(−1, 2) parallel to the y-axis gives the i-equation 6r − s = 0 [P1 nov2021 4(b)].",
+    "Magnitude technique: a condition |v| = c becomes x² + y² = c² (square to avoid roots), giving a quadratic in the unknown — expect two answers [P1 nov2021 4(b)], [P1 jun2026 4(b)(iii)].",
+    "Route technique for geometry: write the unknown vector as a sum along known edges (OP = OA + AP), then simplify [P1 jun2025 7(a)].",
+    "Scalar multiple technique: to show parallel/collinear, compute both vectors and exhibit k [P1 jun2023 2(a)(i)], [P1 jun2025 7(b)].",
+    "Perpendicular in 2D: (x, y) rotated by 90° is (−y, x), so a vector perpendicular to OP = (2, 4) is (4, −2) or (−4, 2); scaled to half length: ±(2, −1) [P1 jun2023 2(c)].",
+    "Forces: add all force vectors for the resultant, then F = ma, then a = F/m component-wise: resultant (6, 4) on 2.5 kg gives a = (2.4, 1.6) [P2 jun2024 9(b)]."
+   ],
+   "statement": "Vector problems at AS reduce to: (1) displacement = end − start; (2) equate components to turn one vector equation into two scalar equations; (3) |v|² = x² + y² for magnitude conditions; (4) scalar multiples for parallel/collinear; (5) F = ma component-wise for forces.",
+   "beyond_as": [
+    "⚠ In 3D, equating components gives three equations, and the cross product and scalar product enter (A-level Year 2, Further Maths).",
+    "⚠ The 2D perpendicular trick (x, y) → (−y, x) has no single analogue in 3D: infinitely many directions are perpendicular to a given vector."
+   ],
+   "history": null,
+   "uses": [
+    "Combine vectors {vectors-coordinates}: [P1 nov2021 4(a)].",
+    "Conditions on components and magnitudes {vectors-coordinates}: [P1 nov2021 4(b)], [P1 jun2026 4(b)(iii)].",
+    "Displacements, midpoints, magnitude and direction {vectors-coordinates}: [P2 specimen 4(a)], [P2 specimen 4(b)], [P1 jun2023 2(b)], [P1 jun2024 2(c)], [P1 jun2026 4(a)].",
+    "Collinearity and perpendicular positions {vectors-coordinates}: [P1 jun2023 2(a)(i)], [P1 jun2023 2(c)].",
+    "Vector proofs {vectors-geometry-proof}: [P1 jun2018 7(a)(ii)], [P1 jun2018 7(b)], [P1 jun2025 7(a)], [P1 jun2025 7(b)].",
+    "Forces and acceleration as vectors {vector-forces-equilibrium-n2l}: [P2 jun2022 9], [P2 jun2024 9(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Each component computed: 2(6, −3) − 3(−1, 2) = (15, −12), B1 each [P1 nov2021 4(a)].",
+     "Component equation and magnitude equation written separately (two M1s) [P1 nov2021 4(b)].",
+     "F = ma written as a vector equation with all forces: F + (3i + 2j) = 4(−2i + 3j) (M1) [P2 jun2022 9]; resultant (6, 4) with m = 2.5 (M1) [P2 jun2024 9(b)].",
+     "Answer in the form asked: column vector for acceleration [P2 jun2024 9(b)], position vectors not coordinates [P1 jun2023 2(c)].",
+     "Use the 'Hence' result: |OQ|² from (b)(ii) set equal to r² from (b)(i) [P1 jun2026 4(b)(iii)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "2(6, −3) − 3(−1, 2) = (12 + 3, −6 − 6) = (15, −12)",
+      "mark": "B1",
+      "why": "B1 for 15, B1 for −12",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "6r − s = 0",
+      "mark": "M1",
+      "why": "x-component zero",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "(−3r + 2s)² = 9 with s = 6r ⇒ 81r² = 9",
+      "mark": "M1",
+      "why": "magnitude 3 used; A1 81r² = 9",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2021",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "F + (3i + 2j) = 4(−2i + 3j)",
+      "mark": "M1",
+      "why": "Newton's second law with the resultant",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "9"
+      }
+     },
+     {
+      "line": "F = −11i + 10j",
+      "mark": "A1",
+      "why": "cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "9"
+      }
+     },
+     {
+      "line": "(6, 4) = 2.5a",
+      "mark": "M1",
+      "why": "F = ma with resultant (6, 4)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "9(b)"
+      }
+     },
+     {
+      "line": "a = (2.4, 1.6) m s⁻²",
+      "mark": "A1",
+      "why": "column vector (isw magnitude)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "9(b)"
+      }
+     },
+     {
+      "line": "R = (4, 3) or (0, 5)",
+      "mark": "B1",
+      "why": "B1 each position vector",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "2(c)"
+      }
+     },
+     {
+      "line": "AM = (2, 4); OC = OA + 4AM",
+      "mark": "B1",
+      "why": "B1 AM, M1 OC, A1 (10, 13)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "(−2 + 3k)² + (4 − k)² = 20",
+      "mark": "M1",
+      "why": "M1* equate |OQ|² to 20",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "4(b)(iii)"
+      }
+     },
+     {
+      "line": "BC = (4, −2); OD = OA + BC = (2, −1)",
+      "mark": "M1",
+      "why": "B1, M1, A1",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "4(a)"
+      }
+     },
+     {
+      "line": "OP = a + ⅓c; OQ = ¾OP",
+      "mark": "M1",
+      "why": "routes through the figure",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "OB = a + c = 2OP",
+      "mark": "M1",
+      "why": "diagonal expressed (M1), A1, A1, E1",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "tan⁻¹(3/2) = 56.3°",
+      "mark": "M1",
+      "why": "direction from components (M1, A1)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "2(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "i, j notation instead of columns [P1 nov2021 4(a)]; column vectors for F [P2 jun2022 9].",
+     "r = 1/3 alone for the 4th mark [P1 nov2021 4(b)].",
+     "isw if a magnitude is found after the vector [P2 jun2022 9], [P2 jun2024 9(b)].",
+     "Q implied by a correct magnitude or direction [P1 jun2023 2(b)]."
+    ],
+    "refused": [
+     "Coordinates instead of position vectors: max B1 [P1 jun2023 2(c)].",
+     "Equations with i and j left in [P1 jun2026 4(b)(iii)].",
+     "Only the positive pair, or wrong pairing [P1 nov2021 4(b)].",
+     "Answer only: SC B1 [P1 jun2026 4(a)]."
+    ],
+    "dr": "[P1 jun2025 7(a)] and [P1 jun2025 7(b)] are DR vector proofs: the route, intermediate expression and scalar-multiple statement must be shown."
+   },
+   "worked_example": {
+    "question": "A is (2, 1) and B is (5, 5). (a) Find AB, its magnitude and its direction. (b) C lies on line AB with AC = 3AB. Find the position vector of C. (c) A 2 kg particle moves under the single force 6i + 8j N. Find its acceleration and the magnitude of the acceleration. [7 marks]",
+    "lines": [
+     {
+      "text": "AB = b − a = (3, 4)",
+      "mark": "B1",
+      "why": "End minus start."
+     },
+     {
+      "text": "|AB| = √(9 + 16) = 5; direction tan⁻¹(4/3) = 53.1°",
+      "mark": "M1 A1",
+      "why": "Quadrant 1, so this is the angle with the positive x-axis."
+     },
+     {
+      "text": "OC = OA + 3AB = (2, 1) + (9, 12) = (11, 13)",
+      "mark": "M1 A1",
+      "why": "Route from O via A."
+     },
+     {
+      "text": "a = F/m = (6i + 8j)/2 = 3i + 4j m s⁻²",
+      "mark": "M1",
+      "why": "F = ma component-wise."
+     },
+     {
+      "text": "|a| = 5 m s⁻²",
+      "mark": "A1",
+      "why": "√(9 + 16)."
+     }
+    ],
+    "answer": "AB = (3, 4), |AB| = 5, 53.1°; OC = 11i + 13j; a = 3i + 4j, |a| = 5 m s⁻²"
+   },
+   "traps": [
+    "Claiming AB + BC = AC proves collinearity — it is true for any three points [P1 jun2023 2(a)(i)] (examiners' report); using b − c instead of c − b for BC (wrong direction) [P2 specimen 4(a)].",
+    "Pairing r and s wrongly [P1 nov2021 4(b)].",
+    "Leaving out one of the forces when forming the resultant [P2 jun2022 9].",
+    "2AM instead of 4AM [P1 jun2026 4(a)].",
+    "Not squaring when using a magnitude condition [P1 jun2026 4(b)(iii)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Find all vectors of magnitude 10 parallel to 3i − 4j, and explain why there are exactly two.",
+     "answer": "Parallel means k(3i − 4j) with |k| × 5 = 10, so k = ±2: 6i − 8j and −6i + 8j. Two because k can be positive (same direction) or negative (opposite)."
+    },
+    {
+     "question": "Forces 2i + 5j, −4i + j and F act on a particle in equilibrium. Find F and explain the principle.",
+     "answer": "Equilibrium means the resultant is 0 (a = 0 in F = ma). F = −(2i + 5j) − (−4i + j) = 2i − 6j."
+    },
+    {
+     "question": "Why can a single vector equation determine two unknown scalars?",
+     "answer": "It is equivalent to two scalar equations (i- and j-components), because i and j are independent directions."
+    }
+   ],
+   "questions": 16
   }
  ]
 }

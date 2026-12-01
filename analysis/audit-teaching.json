@@ -1,0 +1,169 @@
+{
+ "files": [
+  {
+   "file": "data/knowledge-working-B.json",
+   "checked": "All 34 items: every concrete_case, every derivation (all steps read for logical validity, all final results), every worked_example (100%) and every reasoning_check answer recomputed (Python for non-trivial arithmetic: chord/sum limits, suvat stages, connected particles, variable-acceleration integrals, optimisation tables, g-variation estimate). Mark-scheme claims: all 236 evidence-cited mark_lines cross-checked automatically against analysis/p*.json codes (only 1 code mismatch); 24 claims checked directly against text/*-ms.txt / -er.txt / specimen qpms (P2 specimen 7, nov2021 P2 4 and 9, jun2026 P1 5(b), jun2019 P2 9, jun2024 P2 9(a) MS+ER, jun2025 P2 11(d),(e) MS+ER, jun2023 P2 11(c),(d)+appendix, jun2022 P2 1, jun2018 P2 8 and 11, jun2022 P2 8(a) ER, jun2024 P1 5(c), jun2018 P1 4(a)(ii), jun2024 P2 ER Q6).",
+   "issues": [
+    {
+     "where": "items[33] M-air-resistance .derivation[3] (Step 4)",
+     "problem": "Wrong number: says the change in g is 'about 3 × 10⁻⁶ of g per metre'.",
+     "evidence": "g ∝ 1/r² gives a fractional change of 2/R per metre = 2/(6.4 × 10⁶) ≈ 3.1 × 10⁻⁷ per metre. The item's own reasoning_check gets 3 × 10⁻⁶ for 10 m, which is the correct figure for 10 m, so Step 4 is 10 times too big. Checked in Python.",
+     "fix": "'about 3 × 10⁻⁷ of g per metre (about 3 × 10⁻⁶ over 10 m)'.",
+     "severity": "error"
+    },
+    {
+     "where": "items[25] T-equilibrium .working.mark_lines[0] (and items[10] R-newton-laws .reasoning_checks[1].answer)",
+     "problem": "The scoring line is written in the form the scheme refuses. 'F = (−9, 1) N' is given B1 here, but P2 June 2019 Q9 is B2 for the column vector or −9i + j. Writing (−9, 1) as a row or coordinate pair only gets the special case 'SC B1'. The same item's refused[1] says this, so the item contradicts itself. The R-newton-laws reasoning answer uses the same row form.",
+     "evidence": "text/p2-jun2019-ms.txt lines 397-401: 'F = (−9 over 1)  B2 … B1 for one correct value … Allow −9i + j … SC B1 for (−9,1) or (−9 1)'.",
+     "fix": "Write the line as F = −9i + j N (or as a column vector), with mark B2 (B1 for one component). Use the same form in the R-newton-laws answer.",
+     "severity": "risky"
+    },
+    {
+     "where": "items[7] R-increasing .statement",
+     "problem": "Unsupported convention claim: '(≥ 0 by the OCR convention)'. It also contradicts marks-method.json beyond_AS_flags[4], which says OCR treats increasing as f′(x) > 0 in most schemes.",
+     "evidence": "Only two parts test this. P1 June 2018 4(a)(ii) prints x > −3/2 and allows ≥. P1 June 2024 5(c) prints x ≥ 1/2 and allows strict. Neither is an 'OCR convention'. Spec 1.07o only says to 'use the sign of dy/dx'.",
+     "fix": "Say that the schemes accept either > or ≥ for 'increasing' (cite both parts), and add a ⚠ on the strict definition (y = x³ is increasing although f′(0) = 0).",
+     "severity": "minor"
+    },
+    {
+     "where": "items[6] R-stationary .derivation[0] (Step 1)",
+     "problem": "Logical gap. 'The gradient changes continuously … so it passes through 0' only shows that f′ = 0 somewhere between the two sample points. It does not show f′ = 0 at the maximum itself. The derivation also assumes, without saying so, that f′ is continuous.",
+     "evidence": "The valid argument: if f′(a) > 0, then f(x) > f(a) just to the right of a, so a is not a maximum. If f′(a) < 0, the same happens just to the left. So f′(a) = 0. The derivation as written is the intermediate value theorem applied to the wrong point.",
+     "fix": "Replace it with the one-sided argument above, labelled as using the definition of the derivative.",
+     "severity": "minor"
+    },
+    {
+     "where": "items[19] T-optimisation .reasoning_checks[1].answer",
+     "problem": "Hand-waving: 'neither increases Q … nor, symmetrically, decreases it to first order' is asserted, not argued. The learner profile forbids this kind of step.",
+     "evidence": "Only the second sentence (dQ/dx > 0 would let Q increase to the right; dQ/dx < 0 would let it increase to the left) is a valid argument, and it covers only one sign.",
+     "fix": "State both signs: if dQ/dx > 0, moving right increases Q; if dQ/dx < 0, moving left increases Q. Either contradicts the maximum, so dQ/dx = 0.",
+     "severity": "minor"
+    },
+    {
+     "where": "items[4] R-power-rule-diff .worked_example.lines[2]",
+     "problem": "An A1 is attached to a check ('(−6)(−2) = +12 and 5 × ½ = 5/2 checked'), not to a written line of working, so the line-by-line mark labels do not match how schemes award marks.",
+     "evidence": "writing-standard.md item 4: each written line is labelled with the mark it earns. Comparable scheme (nov2020 P1 1(a)) awards M1 for the ±k/x³ form and A1 for all terms correct.",
+     "fix": "Label the derivative line M1 A1 (all terms correct) and mark the check line '—'.",
+     "severity": "minor"
+    }
+   ]
+  },
+  {
+   "file": "data/knowledge-working-C.json",
+   "checked": "All 33 items: every concrete_case, derivation, worked_example (100%) and reasoning_check read. Every binomial value recomputed in Python: B(9,0.4), B(80,0.15), B(40,0.25), B(30,0.25) two-tailed critical region, B(50,0.4), B(20,0.35), B(25,0.4) list, B(5,0.2)→B(4,·)). Also every statistics computation (grouped mean, sd and median; coded data; outlier fences; Σx² routes; σx/sx) and the LDS percentages against data/lds-guide.json. Mark-scheme claims: all 225 evidence-cited mark_lines matched analysis/p*.json codes (0 mismatches); 20 claims checked directly in text (jun2025 P1 9(b), jun2019 P1 7(c) + erratum, jun2018 P1 5, jun2018 P2 6(ii) MS+ER, jun2026 P1 11(b)(i), P2 jun2024 11(b) MS+ER, P1/P2 jun2024 5(b) ERs, P2 jun2019 6(b) MS+ER, 'Accept/Reject H' wording in 7 P1 schemes, jun2018 P1 12, jun2019 P1 11(a),(b), jun2022 P1 11(a)(i) ER, jun2023 P1 10(c) ER, spec 2.04a, formula booklet).",
+   "issues": [
+    {
+     "where": "items[17] V-detailed-reasoning .working.accepted_alternatives[2]",
+     "problem": "Wrong claim about marking. It says equation-solver use 'is mentioned as acceptable' in the P2 June 2019 6(b) examiners' report.",
+     "evidence": "text/p2-jun2019-er.txt lines 363-367: 'Because this is a detailed reasoning question we expected to see how the quadratic was solved and penalised those who just produced the two roots from their calculator.' The scheme (M1 'Attempt to solve 3-term quadratic', DR) does not allow solver roots either.",
+     "fix": "Delete the entry, or move it to 'refused' with this quotation.",
+     "severity": "error"
+    },
+    {
+     "where": "items[4] R-outliers .reasoning_checks[2]",
+     "problem": "Impossible scenario. A person with average height AND average arm span is at the mean point (x̄, ȳ). A least-squares line of best fit passes through that point, and any sensible trend line runs close to it. So the point cannot be 'far below the line'. The reasoning check is self-contradictory.",
+     "evidence": "The regression line of y on x passes through (x̄, ȳ). A bivariate outlier needs one value ordinary and the other unusual for that value, e.g. average height with an unusually short arm span.",
+     "fix": "Use 'a person of average height whose arm span is unusually short for that height (but still within the range of arm spans)'.",
+     "severity": "error"
+    },
+    {
+     "where": "items[2] R-prob-rules .working.refused[0]",
+     "problem": "The reason given for refusing (1/5)³ is wrong. It says (1/5)³ 'ignores which match scores and the factor 3'. In fact (1/5)³ is the probability of a different event: exactly one goal in EACH match. The ER says exactly this. 'Ignoring the factor 3' describes a different error (the product without ×3, which still earns M1).",
+     "evidence": "text/p1-jun2022-er.txt Q11(a)(i), checked in the PDF: '(1/5)³, which is P(exactly 1 goal will be scored in each of the 3 matches) rather than P(a total of exactly 1 goal…)'. The scheme gives (1/5)³ = 0.008 M0 A0, and allows the M1 without '× 3'.",
+     "fix": "'(1/5)³ is the probability of one goal in every match (total 3), not a total of 1 goal: M0 A0 (June 2022 P1 11(a)(i)).'",
+     "severity": "risky"
+    },
+    {
+     "where": "items[8] T-hypothesis-test .working.accepted_alternatives[3]",
+     "problem": "Misquotes a scheme. It says 'Accept H₀' was allowed in June 2018. The June 2018 scheme allows 'Accept H₁' (in a reject-H₀ conclusion), not 'Accept H₀'.",
+     "evidence": "text/p1-jun2018-ms.txt line 424: 'Reject H0 (Allow Accept H1)'. 'Accept H0' is allowed or condoned in June 2019 (437), June 2022 (434), June 2023 (648), June 2025 (813) and June 2026 (739).",
+     "fix": "'Accept H₀ allowed/condoned in June 2019, 2022, 2023, 2025, 2026 (not recommended); June 2018 allowed Accept H₁.'",
+     "severity": "minor"
+    },
+    {
+     "where": "items[13] V-exact .working.refused[0]",
+     "problem": "Ambiguous reference and an invented quotation. 'June 2024 5(b)' does not give the paper. The decimals-for-exact-c comment is in the P2 report, while the next entries in the same list cite P1 June 2024 Q3 with no paper either. The quoted words 'many gave decimals despite the request for an exact constant' do not appear in the report.",
+     "evidence": "text/p2-jun2024-er.txt line 381: 'often responded with a decimal, ignoring the request for an exact c'. P1 June 2024 5(b) is about the second derivative.",
+     "fix": "Cite 'P2 June 2024 5(b)' and quote the real words (or paraphrase without quotation marks). Add paper numbers to the other entries.",
+     "severity": "minor"
+    },
+    {
+     "where": "items[11] T-stats-calc .reasoning_checks[1]",
+     "problem": "False premise: it says the interpolated median 'happens to equal the mean'. The median is 130 + 50/18 = 132.78 g and the mean is 132.8 g. They agree only after rounding to 4 s.f.",
+     "evidence": "Python: 130 + (5/18) × 10 = 132.777…; 6640/50 = 132.8.",
+     "fix": "'…is very close to the mean (132.78 vs 132.8)…'.",
+     "severity": "minor"
+    },
+    {
+     "where": "items[14] V-accuracy .reasoning_checks[2].question",
+     "problem": "Muddled set-up: 'a test at 2.5% (two-tailed, compare with 0.025)'. A two-tailed test that compares a tail with 0.025 is a 5% test, so a reader cannot tell which level is meant.",
+     "evidence": "Same item family (T-hypothesis-test) correctly uses α/2 per tail.",
+     "fix": "'…in a two-tailed test at the 5% level (compare the tail with 0.025)…'.",
+     "severity": "minor"
+    }
+   ]
+  },
+  {
+   "file": "data/extra-lessons.json",
+   "checked": "All 7 lessons: every concrete_case, derivation and worked example (100%), plus all 41 practice answers. Every figure recomputed in Python with exact fractions (Venn and three-set regions, without-replacement products, Bayes, binomial 'at least one', sector/segment/chord, every trig inequality interval, radar areas and proportions, discrete-distribution pairs and triples, histogram scales). 16 marking claims checked against text: jun2023 P1 9(b) MS+ER, nov2021 P1 10(b)(i),(ii), jun2019 P1 12 MS+ER, jun2024 P1 10(c) ER, jun2022 P1 11(a)(i) MS + ER (PDF page image), jun2018 P1 10(ii) ER, nov2020 P1 11(b) ER, jun2025 P1 11 ER, nov2020 P2 1(b) MS + ER s.f. remark, nov2021 P1 3(a), jun2019 P2 6(b) MS+ER, specimen P1 9, spec 2.03 and 2.04a.",
+   "issues": [
+    {
+     "where": "lessons[1] (tree) .traps[1].evidence",
+     "problem": "Invented quotation, and the cited partial solution is not the one in the report. The evidence quotes the examiners' report as saying 'missing the factor 3 for orders'. The report's example of the common part-correct answer is (1/5) × (4/5)², not the trap's (3/25)² × 1/5.",
+     "evidence": "PDF p1-jun2022-er page 18: 'One partially correct solution that was also common was 1/5 × (4/5)², which ignores the three possible orders.' The scheme allows M1 without '× 3', so (3/25)² × 1/5 would score M1 A0.",
+     "fix": "Paraphrase without quotation marks ('the report notes answers that ignore the three possible orders'), or quote the real sentence. Note that the scheme still gives M1 for the product without ×3.",
+     "severity": "risky"
+    },
+    {
+     "where": "lessons[0] (venn) .beyond_as[4]",
+     "problem": "Wrong claim about the specification. It says 'OCR's AS specification puts conditional probability in context (Venn diagrams, two-way tables, \"given that\" wording)'. AS spec 2.03 does not mention conditional probability at all. It lists mutually exclusive and independent events (2.03a) and tree, sample-space and Venn diagrams (2.03b). 'Given that' questions do appear on AS papers (e.g. nov2021 P1 10(b)(ii)), but only as reading from a table.",
+     "evidence": "text/spec.txt lines 1373-1386.",
+     "fix": "'The AS specification does not name conditional probability; AS papers still ask \"given that\" questions answered by restricting to the given group (nov2021 P1 10(b)(ii)). The formula is Year 2 content.'",
+     "severity": "minor"
+    },
+    {
+     "where": "lessons[0] (venn) .traps[6].evidence",
+     "problem": "A paraphrase is presented as a quotation: 'errors after simplifying 20/45 to 4/9'.",
+     "evidence": "The report actually says 'Some candidates simplified 20/45 to 4/9 before multiplying and although this is valid, it occasionally led to errors in the subtraction from numerator and denominator…' (text/p1-jun2023-er.txt Q9(b)). The meaning matches, but the words are not the report's.",
+     "fix": "Remove the quotation marks or quote the real sentence.",
+     "severity": "minor"
+    },
+    {
+     "where": "lessons[3] (sector) .derivations[0].steps[0] and .explain",
+     "problem": "The proportionality premise is only half justified. 'Equal angles give equal arcs; so k equal angles give k equal arcs' proves proportionality for rational multiples of an angle, not for every angle. There is no ⚠ on this, although the learner profile asks for one wherever AS simplifies.",
+     "evidence": "learner-profile.md: 'Mark with ⚠ anything that is a simplification'. The step needs arc length to increase with the angle (or to be continuous in it) to extend from rational multiples to all angles.",
+     "fix": "Add: 'arc length also increases with the angle, which extends the result from rational multiples to every angle (⚠ the full argument is a limit, like the one for πr²)'.",
+     "severity": "minor"
+    }
+   ]
+  },
+  {
+   "file": "data/marks-method.json",
+   "checked": "Recomputed from analysis/p*.json: the mark-type shares and counts (19 papers, 531 parts, 1,425 marks; M 503 / A 501 / B 393 / E 28; parts containing 320/316/286/22; DR 60; Determine 93). All match. Checked cso = 0 in the scheme texts. Checked every number in all 12 show-that worked examples, the worked illustration (2 + √7), the command-word examples (stationary points, sd with divisor n versus n − 1, factor-theorem cubic), and all 66 misconception tests (Python for B(100,0.3), B(20,0.25), fair-die variance, log equations, sine-rule ambiguous case, integrals). Read every misconception's reasoning chain for validity. 26 marking claims checked directly against text: general instructions on accuracy, g and replaced work (P2 June 2022 and specimen 2 s.f. / no g penalty; P1 June 2022 and P2 June 2023 3 s.f. / 9.8), P2 June 2025 3(a) '49 = 49 … A0', P2 June 2022 6(c) and 7(a) MS+ER, nov2020 P2 Q4 ER, P1 June 2023 2(b) MS+ER, P1 June 2022 ER on 8(b) and 11(a), P1 June 2018 5, P1 June 2019 7(c), P1 June 2024 12(d), P1 June 2019 11(a), P1 June 2025 7(a), P1 June 2026 1(b), P2 specimen and the show-that real-case session counts.",
+   "issues": [
+    {
+     "where": "beyond_AS_flags[4]",
+     "problem": "Unsupported claim that 'OCR treats \"increasing\" as f′(x) > 0 in most schemes'. It also contradicts knowledge-working-B.json R-increasing ('≥ 0 by the OCR convention') and this file's own misconception 'increasing-derivative' ('OCR accepts ≥ 0 in places').",
+     "evidence": "Only two parts test this, and they go opposite ways. P1 June 2018 4(a)(ii) prints x > −3/2 and allows ≥. P1 June 2024 5(c) prints x ≥ 1/2 and allows strict.",
+     "fix": "'The two schemes that test this accept both > and ≥.' Keep the ⚠ about y = x³.",
+     "severity": "minor"
+    },
+    {
+     "where": "show_that.worked_examples[7]",
+     "problem": "Missing condition with no ⚠. 'kx² + 4x + k = 0 has two distinct real roots' also needs k ≠ 0, otherwise the equation is linear. The derived k² < 4 is necessary but not sufficient (k = 0 satisfies k² < 4 but gives one root). The learner profile asks for this kind of truth flag.",
+     "evidence": "k = 0 gives 4x = 0, one root. Checked.",
+     "fix": "Add a line: '⚠ the equation is quadratic only if k ≠ 0, so the full condition is −2 < k < 2, k ≠ 0; the show-that asks only for the necessary condition k² < 4.'",
+     "severity": "minor"
+    },
+    {
+     "where": "top_rules[2] vs show_that.core_rule.evidence",
+     "problem": "Inconsistent counts for the same evidence: '25 real parts in 10 sessions' in one place and '25 parts in 14 sessions' in the other. top_rules also says these parts 'lost this mark', but they are parts where the trap applies.",
+     "evidence": "show_that.real_cases has 25 parts covering 10 session slugs and 14 paper-sessions (computed).",
+     "fix": "Use one definition ('25 parts across 14 papers in 10 exam series') and say 'where this mark is at stake'.",
+     "severity": "minor"
+    }
+   ]
+  }
+ ],
+ "summary": "Independent audit of data/marks-method.json, data/extra-lessons.json, data/knowledge-working-B.json and data/knowledge-working-C.json. data/knowledge-working-A.json has 24 of 46 items (incomplete), so it was not audited. Coverage: 100% of worked examples, concrete cases, derivations and reasoning checks in B and C were read and their numbers recomputed; 100% of extra-lessons examples and practice answers; all marks-method worked examples and misconception tests. 461 evidence-cited mark_lines in B and C match the mark codes in analysis/p*.json (1 mismatch, which is a real problem: jun2019 P2 Q9). About 86 marking claims were checked by hand against the original scheme, report and specification text, including one PDF page image. Arithmetic is very clean: no wrong final answer was found in any worked example or practice answer. The faults are in reasoning and in marking claims. Errors (3): a factor-of-10 slip in the variation of g per metre (B); an impossible bivariate-outlier scenario (C); a claim that the P2 June 2019 6(b) report accepted equation-solver roots, when it penalised them (C). Risky (3): a scoring line written in the special-case (row-vector) form that jun2019 P2 Q9 refuses (B); the wrong reason given for refusing (1/5)³ (C); an invented quotation and the wrong example attributed to the jun2022 P1 11(a)(i) report (extra-lessons). The rest are minor: quotation marks on paraphrases, missing paper numbers, an unsupported 'OCR convention' for increasing functions (contradicted across files), small logical gaps in two derivations, and missing ⚠ flags (sector proportionality; k ≠ 0)."
+}
