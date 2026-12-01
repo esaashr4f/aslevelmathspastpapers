@@ -10319,6 +10319,225 @@
    "questions": 4
   },
   {
+   "id": "T-binomial-coefficient",
+   "name": "Using binomial coefficients",
+   "premises": [
+    {
+     "statement": "(a + b)ⁿ = Σ (r = 0 to n) ⁿCr aⁿ⁻ʳbʳ for positive integer n (formulae booklet).",
+     "kind": "established result"
+    },
+    {
+     "statement": "ⁿCr = n!/(r!(n − r)!) = n(n − 1)…(n − r + 1)/r!; ⁿC₀ = ⁿCₙ = 1; ⁿCr = ⁿCₙ₋ᵣ.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The coefficient of xᵏ in a product P(x)Q(x) is the sum of (coefficient of xⁱ in P) × (coefficient of xʲ in Q) over all i + j = k.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Calculators have an ⁿCr function; questions without DR allow its use, but the structure ⁿCr × powers must still be shown for method marks.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "Coefficients of (x + y)⁷ are ⁷C₀ … ⁷C₇ = 1, 7, 21, 35, 35, 21, 7, 1. If the x²y⁵ and x³y⁴ terms are equal: 21x²y⁵ = 35x³y⁴. Divide by x²y⁴ (non-zero): 21y = 35x, so x/y = 21/35 = 3/5 [P1 specimen 10(b)]. Exact arithmetic: 1002⁴ = 1000⁴ × 1.002⁴, and with x = 0.002 in (1 + x)⁴ = 1 + 4x + 6x² + 4x³ + x⁴: 1 + 0.008 + 0.000024 + 0.000000032 + 0.000000000016 = 1.008024032016, so 1002⁴ = 1 008 024 032 016 exactly [P1 nov2020 4(b)] (Python: 1008024032016 ✓).",
+   "derivation": [
+    "Finding an unknown from a coefficient: write the general term for the power you need, set its coefficient equal to the given value, solve.",
+    "Products of expansions: list only the pairs of terms whose powers add to the target (premise 3). For the x coefficient of (1 + ax)²(2 − 5x)⁵: (1)(−400x) + (2ax)(32) ⇒ 64a − 400 [P2 jun2019 4(b)]. How you'd think: every x-term of the product arises from exactly one x⁰ × x¹ or x¹ × x⁰ pairing.",
+    "For x² in (3 − 4x)(64 + 64kx + (80/3)k²x² + …): 3 × (80/3)k² + (−4) × 64k = 80k² − 256k [P2 jun2023 4(b)].",
+    "Numerical approximation/exact values: choose a and b so that a known expansion applies, e.g. 1.002 = 1 + 0.002; each later term is much smaller, so a few terms give high accuracy, and all terms give the exact value [P1 nov2020 4(b)].",
+    "Unknown n: ⁿC₂ = n(n − 1)/2 is a quadratic in n; reject non-positive-integer roots.",
+    "Equal coefficients: ⁿCr = ⁿCs with r ≠ s means r + s = n (symmetry)."
+   ],
+   "statement": "Coefficients in (a + bx)ⁿ are ⁿCr aⁿ⁻ʳ bʳ for xʳ. In a product of expansions, the coefficient of xᵏ is the sum of products of coefficients whose powers add to k. Conditions on coefficients give equations for unknown constants (in a, b) or for n (via ⁿCr = n(n − 1)…/r!).",
+   "beyond_as": [
+    "⚠ When n is not a positive integer the expansion of (1 + x)ⁿ is infinite and valid only for |x| < 1 (A-level Year 2); 'first few terms' then give approximations, not exact values.",
+    "⚠ Large ⁿCr values overflow ordinary calculators (e.g. ¹⁰⁰C₅₀ ≈ 1.01 × 10²⁹), which is why statisticians use logarithms or approximations for big n."
+   ],
+   "history": "Using binomial expansions for arithmetic (as in 1002⁴) is how 17th-century mathematicians, including Newton and Briggs, computed roots and logarithm tables: expand (1 + small)ⁿ and keep enough terms.",
+   "uses": [
+    "Ratio from equal terms {binomial-expansion}: [P1 specimen 10(b)].",
+    "Coefficient of a product to find a constant {binomial-expansion}: [P2 jun2019 4(b)], [P2 jun2023 4(b)].",
+    "Exact arithmetic using an expansion {binomial-expansion}: [P1 nov2020 4(b)].",
+    "Single coefficients and terms {binomial-expansion}: [P1 jun2022 1], [P1 jun2024 4(a)], [P1 jun2025 5(a)], [P1 jun2025 5(b)(i)], [P1 jun2025 5(b)(ii)].",
+    "Expansions feeding later parts {binomial-expansion} {first-principles}: [P1 specimen 10(a)], [P2 jun2019 4(a)], [P1 nov2020 4(a)], [P2 jun2023 4(a)], [P1 jun2026 5(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Equate the two terms written out (M1): 21x²y⁵ = 35x³y⁴ [P1 specimen 10(b)].",
+     "Both contributing products shown (M1*), then the equation (M1dep*) [P2 jun2019 4(b)], [P2 jun2023 4(b)].",
+     "Use the given expansion as instructed: substitute x = 0.002 into (1 + x)⁴; (1000 + 2)⁴ scores nothing [P1 nov2020 4(b)].",
+     "Exact final answers (surd k; full integer for 1002⁴) and the root required by the question (positive k) [P2 jun2023 4(b)], [P1 nov2020 4(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "21x²y⁵ = 35x³y⁴",
+      "mark": "M1",
+      "why": "equate their two terms",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "10(b)"
+      }
+     },
+     {
+      "line": "x/y = 21/35 = 3/5",
+      "mark": "A1",
+      "why": "3/5 or 0.6",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "10(b)"
+      }
+     },
+     {
+      "line": "(1 + 2ax + a²x²)(32 − 400x + …): x terms −400x + 64ax",
+      "mark": "M1",
+      "why": "expand (1 + ax)² and multiply (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "64a − 400 = 48 ⇒ a = 7",
+      "mark": "M1",
+      "why": "M1dep* solve; A1 a = 7 only",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "1002⁴ = 1000⁴(1 + 0.002)⁴; x = 0.002",
+      "mark": "M1",
+      "why": "substitute into the expansion",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "1 + 0.008 + 0.000024 + 0.000000032 + 0.000000000016",
+      "mark": "A1",
+      "why": "all term values correct",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "= 1.008024032016",
+      "mark": "A1",
+      "why": "sum",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "1002⁴ = 1 008 024 032 016",
+      "mark": "A1",
+      "why": "scaled, exact (cao)",
+      "evidence": {
+       "paper": 1,
+       "slug": "nov2020",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "x² coefficient: 3 × (80/3)k² − 4 × 64k = 80k² − 256k",
+      "mark": "M1",
+      "why": "two terms from (a) (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "80k² − 256k = 3 × 64 ⇒ 5k² − 16k − 12 = 0 ⇒ k = (8 + 2√31)/5",
+      "mark": "M1",
+      "why": "M1dep* form and solve; A1 positive root only",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "0.6 for 3/5 [P1 specimen 10(b)].",
+     "1.008024032016 × 10¹² [P1 nov2020 4(b)].",
+     "BC solving of the quadratic in k [P2 jun2023 4(b)].",
+     "2a − 400 = 48 type equation earns the second M1 only [P2 jun2019 4(b)]."
+    ],
+    "refused": [
+     "(1000 + 2)⁴ or (1001 + 1)⁴ (unless complete exact solution); no or inadequate working scores 0 [P1 nov2020 4(b)].",
+     "Including the negative root of k, or a decimal [P2 jun2023 4(b)].",
+     "Only one contributing term [P2 jun2019 4(b)] (examiners' report)."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "In the expansion of (1 + 2x)ⁿ, where n is a positive integer, the coefficient of x² is 180. (a) Find n. (b) Find the coefficient of x³. [5 marks]",
+    "lines": [
+     {
+      "text": "x² term: ⁿC₂ (2x)² = [n(n − 1)/2] × 4x² = 2n(n − 1)x²",
+      "mark": "M1",
+      "why": "General term with the 2 squared."
+     },
+     {
+      "text": "2n(n − 1) = 180 ⇒ n² − n − 90 = 0 ⇒ (n − 10)(n + 9) = 0",
+      "mark": "M1",
+      "why": "Quadratic in n."
+     },
+     {
+      "text": "n = 10 (n = −9 rejected: n must be a positive integer)",
+      "mark": "A1",
+      "why": "Reason for rejecting."
+     },
+     {
+      "text": "x³ coefficient: ¹⁰C₃ × 2³ = 120 × 8",
+      "mark": "M1",
+      "why": "General term with r = 3."
+     },
+     {
+      "text": "= 960",
+      "mark": "A1",
+      "why": "Python: comb(10, 3) × 8 = 960."
+     }
+    ],
+    "answer": "n = 10; coefficient of x³ is 960"
+   },
+   "traps": [
+    "Missing the cross term 2ax × 32 or −4x × 64kx [P2 jun2019 4(b)], [P2 jun2023 4(b)].",
+    "Using a instead of 2a from (1 + ax)², or k instead of k² from (a) [P2 jun2019 4(b)], [P2 jun2023 4(b)].",
+    "Setting the x² coefficient equal to k or 0 instead of 3 × the constant term [P2 jun2023 4(b)] (examiners' report).",
+    "Using (1 + 1001)⁴ instead of 1 + 0.002 [P1 nov2020 4(b)] (examiners' report).",
+    "Not dividing by the common factor x²y⁴ correctly when equating terms [P1 specimen 10(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Use (1 + x)⁵ to find 1.01⁵ to 6 decimal places, and say how many terms you needed and why.",
+     "answer": "1 + 5(0.01) + 10(0.0001) + 10(0.000001) + … = 1 + 0.05 + 0.001 + 0.00001 = 1.05101 (next term 5 × 10⁻⁸). Four terms suffice for 6 d.p.: 1.051010; each later term is about 100 times smaller."
+    },
+    {
+     "question": "In (2 + x)⁶ the coefficients of x² and x³ are in what ratio? Explain without computing each separately in full.",
+     "answer": "⁶C₂2⁴ : ⁶C₃2³ = 15 × 16 : 20 × 8 = 240 : 160 = 3 : 2."
+    },
+    {
+     "question": "Find the term independent of x in (x + 2/x)⁶.",
+     "answer": "General term ⁶Cr x^(6 − r)(2/x)ʳ = ⁶Cr 2ʳ x^(6 − 2r). Independent when r = 3: 20 × 8 = 160."
+    }
+   ],
+   "questions": 14
+  },
+  {
    "id": "T-vectors",
    "name": "Vector techniques",
    "premises": [
