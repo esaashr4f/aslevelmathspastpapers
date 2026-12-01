@@ -73,6 +73,10 @@
     if (s[1] === 1) return String(s[0]);
     return (s[0] === 1 ? '' : s[0]) + '√' + s[1];
   }
+  function fix(x, dp) { return x.toFixed(dp).replace('-', MINUS); }
+  var SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUBD = '₀₁₂₃₄₅₆₇₈₉';
+  function supNum(n) { return String(n).split('').map(function (c) { return SUPD[+c]; }).join(''); }
+  function subNum(n) { return String(n).split('').map(function (c) { return SUBD[+c]; }).join(''); }
   function nice(raw) {
     var p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
@@ -432,7 +436,7 @@
     c.globalAlpha = 1; c.fillStyle = T.muted; c.font = '11px ' + T.mono;
     var xf = o.xfmt || function (x) { return num(x, decimalsOf(xs)); };
     var yf = o.yfmt || function (y) { return num(y, decimalsOf(ys)); };
-    var below = oy < b.b - 16;
+    var below = o.xBelow || oy < b.b - 16;
     c.textAlign = 'center'; c.textBaseline = below ? 'top' : 'bottom';
     var lastR = -1e9;
     if (!o.noX && !o.noXLabels) for (i = Math.ceil(v.x0 / xs - 1e-9); i * xs <= v.x1 + 1e-9; i++) {
@@ -612,7 +616,7 @@
   };
   function mountTransformations(el, opts) {
     var S = new Shell(el, 'transformations', 'Graph transformations');
-    var st = merge({ base: 'sq', a: 1, b: 1, c: 0, d: 0 }, opts);
+    var st = merge({ base: 'sq', a: 2, b: 1, c: -1, d: -3 }, opts);
     var p = S.plot({ aspect: 0.66, label: 'Original graph y = f(x), faint, and its image, bold' });
     p.o.draw = function (P) {
       var B = BASES[st.base];
@@ -740,8 +744,8 @@
         'Δ = b² ' + MINUS + ' 4ac = ' + pn(b) + '² ' + MINUS + ' 4 × ' + pn(a) + ' × ' + pn(c) + ' = ' + fracDec(D),
         'x = (' + MINUS + 'b ± √Δ)/(2a): ' + R.text,
         head('Completed square'),
-        'y = ' + num(a, 4) + '[x² + ' + pn(b / a) + 'x] + ' + pn(c) + why('take a out of the x-terms'),
-        'y = ' + num(a, 4) + '[(x + ' + pn(pp) + ')² ' + MINUS + ' ' + pn(pp) + '²] + ' + pn(c) + why('(x + p)² = x² + 2px + p², so p = b/(2a) = ' + ppS),
+        'y = ' + num(a, 4) + '[x²' + (b === 0 ? '' : plusTerm(b / a) + 'x') + ']' + (c === 0 ? '' : plusTerm(c)) + why('take a out of the x-terms'),
+        'y = ' + num(a, 4) + '[(x' + (pp === 0 ? '' : ' ' + (pp > 0 ? '+ ' : MINUS + ' ') + frac(Math.abs(pp))) + ')² ' + MINUS + ' ' + frac(pp * pp) + ']' + (c === 0 ? '' : plusTerm(c)) + why('(x + p)² = x² + 2px + p², so p = b/(2a) = ' + ppS),
         'y = ' + (a === 1 ? '' : a === -1 ? MINUS : num(a, 4)) + (pp === 0 ? 'x²' : '(x ' + (pp > 0 ? '+ ' : MINUS + ' ') + frac(Math.abs(pp)) + ')²') + (q === 0 ? '' : ' ' + (q > 0 ? '+ ' : MINUS + ' ') + frac(Math.abs(q)))
       ];
       var html = work(lines) + verdict(cls, words);
@@ -767,7 +771,7 @@
   function mountCircleLine(el, opts) {
     var S = new Shell(el, 'circle-line', 'Circle and line: substitute, then the discriminant');
     var st = merge({ a: 2, b: 1, r: 3, m: 1, k: 0 }, opts);
-    var p = S.plot({ aspect: 0.7, label: 'Circle and straight line' });
+    var p = S.plot({ aspect: 0.7, minH: 300, label: 'Circle and straight line' });
     function solve() {
       var a = st.a, b = st.b, r = st.r, m = st.m, k = st.k;
       var A = 1 + m * m, B = 2 * m * (k - b) - 2 * a, Cc = a * a + (k - b) * (k - b) - r * r;
@@ -818,8 +822,8 @@
       var words = R.n === 2 ? 'Δ > 0: the line cuts the circle at two points' : R.n === 1 ? 'Δ = 0: the line is a tangent (one point of contact)' : 'Δ < 0: the line misses the circle';
       var d = Math.abs(m * a - b + k) / Math.sqrt(1 + m * m);
       var lines = [
-        head('Substitute y = ' + num(m, 2) + 'x' + plusTerm(k, 4) + ' into (x ' + MINUS + ' ' + pn(a, 2) + ')² + (y ' + MINUS + ' ' + pn(b, 2) + ')² = ' + num(r * r, 4)),
-        '(x ' + MINUS + ' ' + pn(a, 2) + ')² + (' + num(m, 2) + 'x' + plusTerm(k - b, 4) + ')² = ' + num(r * r, 4),
+        head('Substitute y = ' + polyStr([k, m]) + ' into (x ' + MINUS + ' ' + pn(a, 2) + ')² + (y ' + MINUS + ' ' + pn(b, 2) + ')² = ' + num(r * r, 4)),
+        '(x ' + MINUS + ' ' + pn(a, 2) + ')² + (' + polyStr([k - b, m]) + ')² = ' + num(r * r, 4),
         '(1 + m²)x² + (2m(k ' + MINUS + ' b) ' + MINUS + ' 2a)x + (a² + (k ' + MINUS + ' b)² ' + MINUS + ' r²) = 0' + why('expand both brackets and collect'),
         polyStr([R.C, R.B, R.A]) + ' = 0' + why('A = ' + num(R.A, 4) + ', B = ' + num(R.B, 4) + ', C = ' + num(R.C, 4)),
         'Δ = B² ' + MINUS + ' 4AC = ' + num(R.B * R.B, 4) + ' ' + MINUS + ' ' + pn(4 * R.A * R.C, 4) + ' = ' + num(R.D, 4)
@@ -827,7 +831,7 @@
       R.xs.forEach(function (x) { lines.push('x = ' + num(x, 4) + ', y = ' + num(m * x + k, 4)); });
       var html = work(lines) + verdict(R.n === 2 ? 'ok' : R.n === 1 ? 'mid' : 'no', words);
       html += kv([
-        ['Distance from centre to line', '|ma ' + MINUS + ' b + k|/√(1 + m²) = ' + num(d, 4)],
+        ['d = |ma ' + MINUS + ' b + k|/√(1 + m²)', num(d, 4)],
         ['Radius r', num(r, 4)],
         ['Comparison', Math.abs(d - r) < 1e-9 ? 'd = r (tangent)' : d < r ? 'd < r (cuts)' : 'd > r (misses)'],
         ['Tangent values of k', num(b - m * a - r * Math.sqrt(1 + m * m), 4) + ' and ' + num(b - m * a + r * Math.sqrt(1 + m * m), 4)]
@@ -949,8 +953,8 @@
       P.fn(function (x) { return pEval(K.c, x); }, { color: T.ink, width: 2.5 });
       P.vline(st.a, { color: T.amber, width: 1.5, dash: [5, 4] });
       P.vline(st.b, { color: T.amber, width: 1.5, dash: [5, 4] });
-      P.label('a', st.a, P.v.y1, { px: false, dy: 16, dx: -4, align: 'right', color: T.amber, serif: true, size: 14 });
-      P.label('b', st.b, P.v.y1, { dy: 16, dx: 4, color: T.amber, serif: true, size: 14 });
+      P.label('a', st.a, P.v.y0, { dy: -2, dx: -4, align: 'right', color: T.amber, serif: true, size: 14 });
+      P.label('b', st.b, P.v.y0, { dy: -2, dx: 4, color: T.amber, serif: true, size: 14 });
     };
     var C = S.controls, aS, bS;
     select(C, 'Curve y = f(x)', Object.keys(CURVES5).map(function (k) { return [k, CURVES5[k].name]; }), st.curve, function (v) {
@@ -1142,7 +1146,7 @@
       var Ah = Math.exp(fit.c), kh = fit.m;
       P.fn(st.mode === 'exp' ? function (x) { return Ah * Math.exp(kh * x); } : function (x) { return x > 0 ? Ah * Math.pow(x, kh) : NaN; }, { color: T.accent, width: 2.5 });
       data.forEach(function (d) { P.dot(d.x, d.y, { color: T.pen, r: 4.5 }); });
-      P.label(st.mode === 'exp' ? 'y = Aeᵏˣ' : 'y = Axⁿ', 0, 0, { px: true, dx: P.v.box.r - 6, dy: P.v.box.t + 16, align: 'right', serif: true, size: 14, color: T.ink });
+      P.label(st.mode === 'exp' ? 'y = Aeᵏˣ' : 'y = Axⁿ', 0, 0, { px: true, dx: P.X(0) + 24, dy: P.v.box.t + 16, serif: true, size: 14, color: T.ink });
     };
     p2.o.draw = function (P) {
       var X0 = Math.min(0, data[0].X), X1 = data[data.length - 1].X, Ys = data.map(function (d) { return d.Y; });
@@ -1152,7 +1156,7 @@
       P.fn(function (X) { return fit.c + fit.m * X; }, { color: T.accent, width: 2.5 });
       data.forEach(function (d) { P.dot(d.X, d.Y, { color: T.pen, r: 4.5 }); });
       P.dot(0, fit.c, { color: T.tick, r: 6 });
-      P.label('intercept ' + num(fit.c, 3), 0, fit.c, { dx: 9, dy: fit.m >= 0 ? -6 : 18, base: fit.m >= 0 ? 'bottom' : 'top', color: T.tick, keepIn: true });
+      P.label('intercept ' + num(fit.c, 3), 0, fit.c, { dx: 10, dy: fit.m >= 0 ? 8 : -8, base: fit.m >= 0 ? 'top' : 'bottom', color: T.tick, keepIn: true });
     };
     var C = S.controls, kS;
     select(C, 'Model', [['exp', 'y = A e^(kx): plot ln y against x'], ['pow', 'y = A xⁿ: plot ln y against ln x']], st.mode, function (v) {
@@ -1181,13 +1185,14 @@
         'So ln y against ln x is a straight line: gradient n, intercept ln A.'
       ]);
       html += kv([
-        ['Gradient of best-fit line', num(fit.m, 4) + '  (true ' + (e ? 'k' : 'n') + ' = ' + num(tv, 2) + ')'],
-        ['Intercept = ln A', num(fit.c, 4) + '  (true ln A = ' + num(Math.log(st.A), 4) + ')'],
-        ['A = e^intercept', num(Ah, 4) + '  (true A = ' + num(st.A, 2) + ')'],
-        ['Fitted model', e ? 'y = ' + num(Ah, 3) + 'e^(' + num(fit.m, 3) + 'x)' : 'y = ' + num(Ah, 3) + 'x^' + num(fit.m, 3)]
+        ['Gradient of best-fit line = ' + (e ? 'k' : 'n'), num(fit.m, 4)],
+        ['Intercept = ln A', num(fit.c, 4)],
+        ['A = e^intercept', num(Ah, 4)],
+        ['Fitted model', e ? 'y = ' + num(Ah, 3) + 'e^(' + num(fit.m, 3) + 'x)' : 'y = ' + num(Ah, 3) + 'x^' + num(fit.m, 3)],
+        ['True values used to make the data', (e ? 'k' : 'n') + ' = ' + num(tv, 2) + ', A = ' + num(st.A, 2) + ', ln A = ' + num(Math.log(st.A), 4)]
       ]);
       html += table(e ? ['x', 'y', 'ln y'] : ['x', 'ln x', 'y', 'ln y'], data.map(function (d) {
-        return e ? [num(d.x, 0), sig(d.y, 6), num(d.Y, 5)] : [num(d.x, 0), num(d.X, 5), sig(d.y, 6), num(d.Y, 5)];
+        return e ? [num(d.x, 0), fix(d.y, 4), fix(d.Y, 5)] : [num(d.x, 0), fix(d.X, 5), fix(d.y, 4), fix(d.Y, 5)];
       }));
       html += note('Line of best fit here = least squares on (' + (e ? 'x' : 'ln x') + ', ln y). In the exam you usually read two points off a given line instead; gradient = rise/run, then A = e^(intercept).');
       html += warn('Noise is multiplicative here (a percentage error), which is what makes ln y scatter evenly about a line. With additive noise the log plot would fan out at small y.');
@@ -1311,7 +1316,7 @@
       else {
         var al = sol.alpha;
         lines.push('Principal value: ' + uv + ' = ' + fn + '⁻¹(' + num(k, 2) + ') = ' + num(al, 2) + '°' + why('the calculator gives one value only'));
-        if (fn === 'sin') lines.push('Symmetry of sin about 90°: ' + uv + ' = 180° ' + MINUS + ' ' + pn(al, 2) + ' = ' + num(180 - al, 2) + '°');
+        if (fn === 'sin') lines.push('Symmetry of sin about 90°: ' + uv + ' = 180° ' + MINUS + ' ' + pn(al, 2) + '° = ' + num(180 - al, 2) + '°');
         if (fn === 'cos') lines.push('Symmetry of cos about 0°: ' + uv + ' = ' + MINUS + pn(al, 2) + ' = ' + num(-al, 2) + '° (or 360° ' + MINUS + ' ' + num(al, 2) + '°)');
         lines.push('Add or subtract ' + (fn === 'tan' ? '180°' : '360°') + ' (the period) until you leave the interval.');
         lines.push(uv + ' = ' + (sol.us.length ? sol.us.map(function (x) { return num(x, 2); }).join(', ') : 'none in the interval'));
@@ -1357,9 +1362,9 @@
     var p = S.plot({ aspect: 0.55, minH: 240, maxH: 420, label: 'Bar chart of the binomial distribution' });
     p.o.draw = function (P) {
       var pmf = binomPmf(st.n, st.p), mx = Math.max.apply(null, pmf), T2 = binomTest(pmf, st.level, st.tail);
-      P.view(-0.7, st.n + 0.7, -mx * 0.02, mx * 1.15, false, P.box(PAD + 34, PAD, P.w - PAD, P.h - PAD - 6));
+      P.view(-0.7, st.n + 0.7, 0, mx * 1.15, false, P.box(PAD + 34, PAD, P.w - PAD, P.h - PAD - 18));
       var xs = Math.max(1, nice(st.n * 34 / (P.w - 60)));
-      P.axes({ xstep: xs, ypx: 40, xlabel: 'x', ylabel: 'P(X = x)', yfmt: function (y) { return num(y, 3); }, xfmt: function (x) { return num(x, 0); } });
+      P.axes({ xstep: xs, ypx: 40, xBelow: true, xlabel: 'x', ylabel: 'P(X = x)', yfmt: function (y) { return num(y, 3); }, xfmt: function (x) { return num(x, 0); } });
       var bw = Math.max(1, (P.X(1) - P.X(0)) * 0.78), c = P.ctx;
       for (var r = 0; r <= st.n; r++) {
         var inCR = st.mode === 'test' && (r <= T2.lowC || r >= T2.upC), col, al;
@@ -1389,7 +1394,7 @@
         html += work([
           head('X ~ B(' + n + ', ' + num(pp, 2) + ')'),
           'P(X = r) = ⁿCᵣ pʳ (1 ' + MINUS + ' p)ⁿ⁻ʳ' + why('choose which r of the n trials succeed, times the probability of one such sequence'),
-          'P(X = ' + x + ') = ' + binomC(n, x) + ' × ' + num(pp, 2) + '^' + x + ' × ' + num(1 - pp, 2) + '^' + (n - x) + ' = ' + P4(pmf[x])
+          'P(X = ' + x + ') = ' + supNum(n) + 'C' + subNum(x) + ' × ' + num(pp, 2) + supNum(x) + ' × ' + num(1 - pp, 2) + supNum(n - x) + ' = ' + binomC(n, x) + ' × ' + num(pp, 2) + supNum(x) + ' × ' + num(1 - pp, 2) + supNum(n - x) + ' = ' + P4(pmf[x])
         ]);
         html += kv([
           ['P(X = ' + x + ')', P4(pmf[x])],
@@ -1447,7 +1452,7 @@
   function mountVectors(el, opts) {
     var S = new Shell(el, 'vectors', 'Vectors: sum, difference, magnitude, direction and parallel test');
     var st = merge({ ax: 3, ay: 1, bx: 1, by: 3, show: 'sum' }, opts);
-    var p = S.plot({ aspect: 0.75, minH: 280, maxH: 520, label: 'Vectors a and b drawn from the origin' });
+    var p = S.plot({ aspect: 0.75, minH: 330, maxH: 520, label: 'Vectors a and b drawn from the origin' });
     p.o.draw = function (P) {
       P.view(-10, 10, -10, 10, true);
       P.axes({ xstep: 2, ystep: 2, xgrid: 1, ygrid: 1, xlabel: 'x', ylabel: 'y' });
@@ -1482,7 +1487,7 @@
     C.insertAdjacentHTML('beforeend', note('Drag the arrow heads (they snap to whole numbers) or use the sliders.'));
     function mag(x, y) { var n2 = x * x + y * y; return '√(' + pn(x, 0) + '² + ' + pn(y, 0) + '²) = √' + n2 + (surd(n2)[0] > 1 || surd(n2)[1] === 1 ? ' = ' + surdStr(n2) : '') + (surd(n2)[1] !== 1 ? ' ≈ ' + num(Math.sqrt(n2), 3) : ''); }
     function dir(x, y) { if (!x && !y) return 'none (zero vector)'; var a = Math.atan2(y, x) / DEG; if (a < 0) a += 360; return num(a, 1) + '°'; }
-    function ij(x, y) { return (x ? num(x, 0) + 'i' : '') + (y ? (x ? (y > 0 ? ' + ' : ' ' + MINUS + ' ') + (Math.abs(y) === 1 ? '' : num(Math.abs(y), 0)) : (y === -1 ? MINUS : y === 1 ? '' : num(y, 0))) + 'j' : '') || '0'; }
+    function ij(x, y) { return (x ? (x === 1 ? '' : x === -1 ? MINUS : num(x, 0)) + 'i' : '') + (y ? (x ? (y > 0 ? ' + ' : ' ' + MINUS + ' ') + (Math.abs(y) === 1 ? '' : num(Math.abs(y), 0)) : (y === -1 ? MINUS : y === 1 ? '' : num(y, 0))) + 'j' : '') || '0'; }
     function update() {
       var ax = st.ax, ay = st.ay, bx = st.bx, by = st.by;
       var html = kv([
@@ -1535,7 +1540,7 @@
       L.forEach(function (s) { vs.push(s.u, s.v); });
       var v0 = Math.min.apply(null, vs), v1 = Math.max.apply(null, vs), pad = Math.max(1, (v1 - v0) * 0.12);
       P.view(-T1 * 0.04, T1 * 1.06, v0 - pad, v1 + pad);
-      P.axes({ xlabel: 't (s)', ylabel: 'v (m s⁻¹)', xpx: 44 });
+      P.axes({ xlabel: 't (s)', ylabel: 'v (m s⁻¹)', xpx: 64 });
       L.forEach(function (s) {
         var pieces = [[s.t0, s.u, s.t1, s.v]];
         if (s.u * s.v < 0) { var tc = s.t0 - s.u / s.a; pieces = [[s.t0, s.u, tc, 0], [tc, 0, s.t1, s.v]]; }
@@ -1621,7 +1626,7 @@
         var pad = (hi - lo) * 0.1, top = PAD + i * (ph + gap);
         P.view(-st.T * 0.03, st.T * 1.04, lo - pad, hi + pad, false, P.box(PAD, top, P.w - PAD, top + ph));
         c.save(); c.strokeStyle = T.rule; c.lineWidth = 1; c.strokeRect(PAD + 0.5, top + 0.5, P.w - 2 * PAD - 1, ph - 1); c.restore();
-        P.axes({ xstep: st.T > 6 ? 1 : 0.5, xlabel: 't (s)', ylabel: row[1], ypx: 30, xpx: 40, xfmt: function (x) { return num(x, 1); } });
+        P.axes({ xlabel: 't (s)', ylabel: row[1], ypx: 30, xpx: 52 });
         R.forEach(function (t) { P.vline(t, { color: T.pen, width: 1, dash: [4, 4], alpha: 0.8 }); });
         P.fn(function (t) { return pEval(row[0], t); }, { color: row[2], width: 2.5, from: 0, to: st.T });
         if (i === 0) R.forEach(function (t) { P.dot(t, pEval(sc, t), { color: T.pen, r: 5 }); });
@@ -1655,7 +1660,7 @@
       if (R.length) html += verdict('mid', 'v changes sign ' + R.length + ' time' + (R.length > 1 ? 's' : '') + ': split the motion at the rest points, or the backwards parts cancel the forwards parts.');
       var v = pEval(vc, t), a = pEval(ac, t);
       html += kv([
-        ['At t = ' + num(t, 2) + ' s: s', num(pEval(sc, t), 4) + ' m'], ['v', num(v, 4) + ' m s⁻¹ ' + (Math.abs(v) < 1e-9 ? '(at rest)' : v > 0 ? '(moving in + direction)' : '(moving in ' + MINUS + ' direction)')],
+        ['Cursor t', num(t, 2) + ' s'], ['s', num(pEval(sc, t), 4) + ' m'], ['v', num(v, 4) + ' m s⁻¹ ' + (Math.abs(v) < 1e-9 ? '(at rest)' : v > 0 ? '(moving in + direction)' : '(moving in ' + MINUS + ' direction)')],
         ['a', num(a, 4) + ' m s⁻²'], ['Speed is', Math.abs(v) < 1e-9 || Math.abs(a) < 1e-9 ? 'momentarily not changing' : v * a > 0 ? 'increasing (v and a same sign)' : 'decreasing (v and a opposite signs)']
       ]);
       html += warn('∫ v dt from 0 to T gives displacement, not distance. Distance is ∫|v| dt, which is why you split at each time v = 0.');
@@ -1727,7 +1732,7 @@
       P.axes({ xlabel: 't (s)', ylabel: 'height (m)', xpx: 44 });
       if (!R.eq) {
         P.vline(R.t1, { color: T.amber, width: 1.25, dash: [5, 4] });
-        P.label(R.ev === 'break' ? 'string breaks' : 'hits floor', R.t1, P.v.y0, { dx: 4, dy: -4, color: T.amber, size: 11, keepIn: true });
+        P.label(R.ev === 'break' ? 'string breaks' : 'hits floor', R.t1, P.v.y1, { dx: -4, dy: 4, align: 'right', base: 'top', color: T.amber, size: 11, keepIn: true });
         P.dot(R.t1 + R.tMax, R.yMax, { color: T.tick, r: 5.5 });
       }
       P.fn(function (t) { return t < 0 ? NaN : R.state(t).yL; }, { color: T.accent, width: 2.5 });
@@ -1769,7 +1774,7 @@
           lN + ' (' + num(R.m, 1) + ' kg, moves up): T ' + MINUS + ' ' + num(R.m, 1) + 'g = ' + num(R.m, 1) + 'a',
           'Add: (' + num(R.M, 1) + ' ' + MINUS + ' ' + num(R.m, 1) + ')g = (' + num(R.M, 1) + ' + ' + num(R.m, 1) + ')a' + why('T cancels: same string, same tension'),
           'a = ' + num(R.M - R.m, 1) + ' × 9.8/' + num(R.M + R.m, 1) + ' = ' + num(R.a, 4) + ' m s⁻²',
-          'T = ' + num(R.m, 1) + '(g + a) = ' + num(R.T, 4) + ' N',
+          'T = ' + num(R.m, 1) + '(g + a) = ' + num(R.m, 1) + '(9.8 + ' + num(R.a, 4) + ') = ' + num(R.T, 4) + ' N' + why('from the equation for ' + lN),
           head(R.ev === 'break' ? 'The string breaks at t = ' + num(R.t1, 2) + ' s' : hN + ' hits the floor at t = √(2h/a) = ' + num(R.t1, 4) + ' s (before the break time)'),
           'speed then: v = at = ' + num(R.a, 4) + ' × ' + num(R.t1, 4) + ' = ' + num(R.V, 4) + ' m s⁻¹',
           lN + ' is then at height ' + num(st.h, 2) + ' + ½ × ' + num(R.a, 4) + ' × ' + num(R.t1, 4) + '² = ' + num(R.yL1, 4) + ' m',
@@ -1845,7 +1850,7 @@
       c.restore();
       V.circles.forEach(function (q, i) {
         var ang = st.sets === 3 && i === 2 ? -Math.PI / 2 : i === 0 ? Math.PI * 0.75 : Math.PI * 0.25;
-        P.label(V.names[i], q[0] + 1.08 * Math.cos(ang), q[1] + 1.08 * Math.sin(ang), { align: 'center', base: 'middle', serif: true, size: 17, bold: true, color: T.ink });
+        P.label(V.names[i], q[0] + 1.17 * Math.cos(ang), q[1] + 1.17 * Math.sin(ang), { align: 'center', base: 'middle', serif: true, size: 17, bold: true, color: T.ink });
       });
       P.label('ξ', R[0] + 0.12, R[3] - 0.08, { base: 'top', serif: true, size: 16, color: T.ink });
       var cnt = counts();
