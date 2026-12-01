@@ -123,7 +123,7 @@ N("N-PROOF-integer-forms", "Writing even, odd and consecutive integers", P, ["T-
    ("Sums and products of integers are integers, so expressions like n + 1 or 2n² + 2n are integers — say so in the conclusion.", "F-ARITHMETIC")],
   beyond=["⚠ Writing two different odd numbers as 2n + 1 and 2n + 1 proves only the case where they are equal; use 2m + 1 and 2n + 1."],
   tpl=["proof-deduction-algebraic"],
-  chk="n=sp.symbols('n'); assert sp.factor(n+(n+1)+(n+2))==3*(n+1)")
+  chk="n=sp.symbols('n'); assert sp.expand(n+(n+1)+(n+2)-3*(n+1))==0")
 
 N("N-PROOF-deduction", "Proof by deduction", P, ["T-proof-deduction", "V-show-that", "V-logic"], ["1.01a"],
   "A proof by deduction starts from what is given, makes a chain of steps each justified by a definition, an earlier result or algebra, and ends with exactly the statement to be proved, followed by a conclusion sentence.",
