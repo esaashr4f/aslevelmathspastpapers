@@ -16,7 +16,7 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 1. Question walkthroughs for all 531 parts (data/question-walkthroughs.json) + checker agent.
 2. Audit of skills, Map and walkthroughs; fixes.
 3. merge.py → app/data; app final design + test (Playwright desktop/phone, light/dark).
-4. Publish the artifact: page + data files + PDFs (several publishes; old-spec PDFs not published).
+4. DONE: published at https://claude.ai/artifact/Hff17MJXLZPapMV71bAuYn (v2: page+data+sims+35 PDFs in v1, 15 PDFs in v2). Republish index.html with same path to update.
 5. Report to Esa what changed and what is where.
 
 ## State at pause (all agents stopped cleanly)
