@@ -1,0 +1,192 @@
+{
+ "checks": [
+  {
+   "area": "Downloads (past-papers/MANIFEST.json, tools/download.py)",
+   "status": "issues",
+   "checked": "All 90 non-old-spec files in MANIFEST exist with matching byte sizes; 0 recorded failures; no unlisted files on disk. Ran pdftotext -l 1 on every H230 QP/MS/AB/ER/erratum/MA/SAM PDF and confirmed component code (H230/01 vs /02), session/date and document type match the file name (e.g. p2-jun2025 = Friday 23 May 2025 H230/02; nov2021 MS = 'Autumn 2021'; ERs say 'Summer/Autumn YYYY series'). Fetched OCR's live H230/H240 assessment page and compared its H230 document list (Images/ IDs) with download.py: every QP, answer book, MS, ER and erratum OCR lists for H230 (June 2018, June 2019, Nov 2020, Nov 2021, June 2022-2025, SAMs) is present. Grade-boundary PDFs: page 1 session matches the slug for all 9. Resources: formulae booklet is the H230 booklet; LDS xlsx is OCR 308727 (the only H230/H240 LDS).",
+   "issues": [
+    {
+     "what": "June 2026 Paper 2 (H230/02) QP/MS/answer book and both June 2026 examiners' reports are absent. OCR's assessment page has no June 2026 H230 documents at all yet, so this is availability, not a download bug; the June 2026 grade boundaries (already in grade-boundaries/) cover both papers.",
+     "where": "past-papers/ocr-a-h230/paper-2-pure-mechanics/",
+     "fix": "Re-check OCR's assessment page later and add the IDs to download.py S['jun2026']; keep README's 'not available yet' note."
+    },
+    {
+     "what": "No November 2021 examiners' reports. Confirmed not published: OCR's page lists none for the 667xxx set.",
+     "where": "README Sessions table",
+     "fix": "None needed (README already says none published)."
+    },
+    {
+     "what": "June 2026 Paper 1 QP/MS/AB are third-party Canva re-exports (exampaperspractice.co.uk), not OCR originals. The cover, code and date check out, but maths typesetting is damaged in places: fractions and superscripts are displaced or overlapping (e.g. MS 6(a) 'A = x^2 + 16/x' and 6(b)(i) render as broken fragments; text runs together, e.g. 'Mark Scheme forJune 2026', 'thePrinted Answer Booklet').",
+     "where": "past-papers/ocr-a-h230/paper-1-pure-statistics/p1-jun2026-*.pdf",
+     "fix": "Replace with OCR's originals when they are published; until then show a warning in the app that this paper's formulae may be garbled."
+    },
+    {
+     "what": "The PMT model answers p2-jun2019-ma, p2-nov2020-ma (and largely p2-jun2018-ma, p1-jun2019-ma) are scanned handwriting with no text layer: text/p2-jun2019-ma.txt is 416 bytes and text/p2-nov2020-ma.txt 442 bytes. Anything that relies on their text gets nothing.",
+     "where": "past-papers/ocr-a-h230/model-answers-pmt/, text/*-ma.txt",
+     "fix": "Treat them as image-only (OCR them if their text is needed); do not use them as a text source."
+    },
+    {
+     "what": "resources/exam-hints-for-students.pdf is OCR's A Level (H240) version ('A LEVEL MATHEMATICS A H240'), not an AS/H230 document. Most advice carries over, but it can mention content outside AS.",
+     "where": "resources/exam-hints-for-students.pdf (download.py RES)",
+     "fix": "Label it as the H240 version in README/app, or drop it."
+    },
+    {
+     "what": "The formulae booklet comes from a PMT mirror rather than ocr.org.uk. The content is the correct 'AS Level Mathematics A (H230) Formulae Booklet' (3 pages).",
+     "where": "download.py RES['formulae-booklet-h230.pdf']",
+     "fix": "Optional: point to OCR's own copy."
+    },
+    {
+     "what": "download.py skips any existing file over 1000 bytes and records only its size, with no checksum. A re-run will never pick up a revised OCR file (OCR re-issues some files, e.g. spec v3.1 dated August 2026). It also checks the magic bytes only for PDFs, not for .xlsx/.docx.",
+     "where": "tools/download.py get()",
+     "fix": "Store sha256 in MANIFEST and add a --refresh option. Check the ZIP magic bytes (PK) for .xlsx/.docx."
+    }
+   ]
+  },
+  {
+   "area": "Specification outcomes (spec/outcomes.json vs spec PDF section 2f)",
+   "status": "issues",
+   "checked": "Re-extracted section 2f (spec v3.1, Aug 2026, PDF pages 20-43) with my own column-position parser and compared every one of the 104 outcomes field by field (code, topic, statement, guidance). Rendered PDF pages 20, 22, 24, 25 and 27 to images to settle ambiguous cases (1.01b symbols, 1.02 Functions row, 1.05 layout). Codes are all correct. 63 of 104 outcomes have at least one text, guidance or attachment error: 45 have the statement/guidance boundary in the wrong place, and 38 have topic words in the guidance. About 60 have a truncated or wrong topic.",
+   "issues": [
+    {
+     "what": "Statement text is cut short: the second line of the statement was moved into 'guidance' (because the fixed indent>=100 rule does not fit pages where the statement column sits at 76-98). Examples: 1.02c ends '...including one' (missing 'linear and one quadratic equation.'); 2.05a ends '...developed through a' (missing the whole list of terms 'null hypothesis ... p-value'); 3.03n is missing 'using vectors, including connected particles and smooth pulleys.'",
+     "where": "spec/outcomes.json: 1.02c, 1.02d, 1.04a, 1.05f, 1.05o, 1.06h, 1.06i, 1.07m, 1.07n, 1.10c, 1.10d, 2.02f, 2.02g, 2.03a, 2.04a, 2.05a, 2.05b, 2.05c, 3.02a, 3.02f, 3.03c, 3.03n",
+     "fix": "Rewrite tools/spec_parse.py to split columns by x-position (pdftotext -bbox-layout) per row rather than a fixed indent of 100, or hand-correct spec/outcomes.json against the PDF"
+    },
+    {
+     "what": "Guidance merged into the statement, leaving 'guidance' empty (on pages where the guidance column is indented >=100). Examples: 1.03b text includes 'i.e. For parallel lines m1 = m2 ...'; 2.02c text includes '[Calculation of equations of regression lines is excluded.]'; 3.03d text includes the whole column-vector example.",
+     "where": "spec/outcomes.json: 1.03a, 1.03b, 1.03c, 1.06e, 1.07b, 1.07d, 1.07e, 1.07o, 1.08b, 1.08e, 2.01c, 2.01d, 2.02a, 2.02b, 2.02c, 2.02j, 2.03b, 2.04c, 3.01a, 3.01b, 3.03a, 3.03b, 3.03d",
+     "fix": "Rewrite tools/spec_parse.py to split columns by x-position (pdftotext -bbox-layout) per row rather than a fixed indent of 100, or hand-correct spec/outcomes.json against the PDF"
+    },
+    {
+     "what": "Words from the 'Subject Content' (topic) column leak into the guidance, e.g. 1.06a guidance begins 'exponential Know and use the function e x and its graph. function Examples...'; 1.08a 'theorem of i.e. ... calculus the result'; 1.05b 'Sine and cosine Questions may include ... rules'; 1.05a guidance is just 'all arguments'; 1.07i 'standard functions'; 1.10g 'using vectors'; 2.02h 'cleaning data'; 3.02b 'representation'.",
+     "where": "spec/outcomes.json: 1.02c, 1.02d, 1.02w, 1.04a, 1.05a, 1.05b, 1.05f, 1.05j, 1.05o, 1.06a, 1.06c, 1.06g, 1.06h, 1.06i, 1.07g, 1.07i, 1.07m, 1.07n, 1.08a, 1.08d, 1.10c, 1.10d, 1.10e, 1.10g, 2.02f, 2.02g, 2.02h, 2.03a, 2.04a, 2.05a, 2.05b, 2.05c, 3.02a, 3.02b, 3.02d, 3.02f, 3.03c, 3.03n",
+     "fix": "Rewrite tools/spec_parse.py to split columns by x-position (pdftotext -bbox-layout) per row rather than a fixed indent of 100, or hand-correct spec/outcomes.json against the PDF"
+    },
+    {
+     "what": "Topic names are cut to their first printed line (e.g. 'Simultaneous', 'Quadratic', 'Graph', 'Binomial', 'Properties of the', 'Equations', 'Fundamental', 'Magnitude and', 'The language of', 'Constant', 'Non uniform'). Correct names: 1.02c: Simultaneous equations; 1.02d-f: Quadratic functions; 1.02w: Graph transformations; 1.04a-b: Binomial expansion; 1.05a: sin, cos and tan for all arguments; 1.05f: Graphs of the basic trigonometric functions / Exact values of trigonometric functions; 1.05o: Trigonometric equations; 1.06a: Properties of the exponential function; 1.06c-e: Properties of the logarithm; 1.06g: Equations involving exponentials; 1.06h: Reduction to linear form; 1.06i: Modelling using exponential functions; 1.07g: Differentiation from first principles; 1.07i: Differentiation of standard functions; 1.07m-o: Tangents, normals, stationary points, increasing and decreasing functions; 1.08a: Fundamental theorem of calculus; 1.08d-e: Definite integrals and areas; 1.10c: Magnitude and direction of vectors; 1.10d: Basic operations on vectors; 1.10e-f: Distance between points; 1.10g: Problem solving using vectors; 2.02f: Measures of average and spread; 2.02g: Calculations of mean and standard deviation; 2.02h-j: Outliers and cleaning data; 2.03a: Mutually exclusive and independent events; 2.04a-c: Discrete probability distributions; 2.05a: The language of hypothesis testing; 2.05b-c: Hypothesis test for the proportion in a binomial distribution; 3.02a: Language of kinematics; 3.02b-c: Graphical representation; 3.02d: Constant acceleration; 3.02f: Non uniform acceleration; 3.03c-d: Newton's second law; 3.03n: Newton's third law (continued)",
+     "where": "spec/outcomes.json topic field (about 60 outcomes)",
+     "fix": "Join every line of the topic column within the row."
+    },
+    {
+     "what": "Wrong topic: 1.05b and 1.05c are tagged 'sin, cos and tan for' but the PDF puts them under 'Sine and cosine rules'. 1.05j is tagged 'Graphs of' but should be 'Trigonometric identities'. 1.06d/1.06e 'Properties of the' cannot be told apart from 1.06a (exponential); they belong to 'Properties of the logarithm'.",
+     "where": "spec/outcomes.json 1.05b, 1.05c, 1.05j, 1.06d, 1.06e",
+     "fix": "Correct the topic fields."
+    },
+    {
+     "what": "1.05j statement is garbled: 'Trigonometric sin i j) Understand and be able to use tan i / and sin 2 i + cos 2 i / 1.' It should read 'Understand and be able to use tan θ ≡ sin θ / cos θ and sin²θ + cos²θ ≡ 1.' The '/ 1' really means '≡ 1'.",
+     "where": "spec/outcomes.json 1.05j",
+     "fix": "Hand-correct."
+    },
+    {
+     "what": "The uncoded 'Functions' row (DfE MB8: 'AS learners should understand and be able to apply functions and function notation in an informal sense in the context of the factor theorem (1.02j), transformations of graphs (1.02w), differentiation (section 1.07) and the fundamental theorem of calculus (1.08a)') is appended to 1.02r's guidance, which is about proportional relationships.",
+     "where": "spec/outcomes.json 1.02r guidance",
+     "fix": "Remove it from 1.02r. Store it as a separate uncoded note on section 1.02, or attach it to 1.02j/1.02w."
+    },
+    {
+     "what": "1.05f: the second half of its statement ('periodicities.') went to guidance, and the 'Exact values of trigonometric functions' guidance is mixed with topic words ('the basic ... trigonometric functions Exact values of Includes knowing...'). The PDF has no separate code for exact values; they belong in 1.05f's guidance.",
+     "where": "spec/outcomes.json 1.05f",
+     "fix": "Hand-correct."
+    },
+    {
+     "what": "A stray control character (\\x07, from a tab in the PDF) starts 1.02i's text and 1.02w's text (1.02w also has a leading space).",
+     "where": "spec/outcomes.json 1.02i, 1.02w",
+     "fix": "Strip non-printing characters."
+    },
+    {
+     "what": "Maths symbols are corrupted throughout (Symbol/MT Extra font glyphs that pdftotext maps wrongly): '≡,⇒,⇔' comes out as '/, &, +' (1.01b); θ as 'i'; ° as 'c'; ≤ as '#'; ⇒ as '&' or '+'; brackets as '^ ... h'; ∫ as 'y'; ≠ as '!'; f′/f″ as 'f l'/'f m'; →0 as '\"0'; binomial/column vectors as 'JK..NO/KK..OO/L P'. Fractions and powers are flattened, which changes meaning: 1.05c 'in the form 2 ab sin C' should be ½ab sin C; 1.02o 'y = x and y = 2 ... x' should be y = a/x and y = a/x²; 1.02f 'x 3 - 5x 3 + 4 = 0' should be x^(2/3) - 5x^(1/3) + 4 = 0; 3.02d 's = ut + 2 at 2' should be s = ut + ½at²; 1.10f loses its square root. About 30 outcomes are affected: 1.01b, 1.02a, 1.02d, 1.02e, 1.02f, 1.02g, 1.02h, 1.02j, 1.02n, 1.02o, 1.04a, 1.05c, 1.05f, 1.05j, 1.05o, 1.06c, 1.06f, 1.07b, 1.07d, 1.07g, 1.08a, 1.08b, 1.10a, 1.10c, 1.10f, 2.02g, 2.04c, 2.05a, 3.02d, 3.02f, 3.03d, 3.03g.",
+     "where": "spec/outcomes.json text and guidance",
+     "fix": "Hand-transcribe the formulas, or extract with a tool that maps these fonts (e.g. pdfminer with ToUnicode fixes). At minimum, do not show these strings to students as written."
+    },
+    {
+     "what": "No problems with outcome codes: all 104 codes in section 2f (1.01a ... 3.03r, including the gaps where letters are A-level only) are present, none are extra and the order is right. The 17 section titles are correct.",
+     "where": "spec/outcomes.json",
+     "fix": "none"
+    }
+   ]
+  },
+  {
+   "area": "Grade boundaries (grade-boundaries/h230.json)",
+   "status": "ok",
+   "checked": "For each of the 9 gb-*.pdf files (jun2018, jun2019, nov2020, nov2021, jun2022-jun2026), confirmed the session on page 1, located the 'AS GCE Mathematics A' block and compared the H230 01 and 02 raw rows (max 75) and the Overall row (max 150), grades A-E, with h230.json. All 135 numbers match.",
+   "issues": [
+    {
+     "what": "Note, not an error: June 2026 boundaries are included although there is no June 2026 Paper 2 in the repo.",
+     "where": "grade-boundaries/h230.json jun2026",
+     "fix": "none"
+    }
+   ]
+  },
+  {
+   "area": "Large Data Set",
+   "status": "issues",
+   "checked": "Opened resources/large-data-set-h230-h240.xlsx and checked every sheet: Information sheet; Method of Travel by LA 2011; Method of travel by LA 2001; Age structure by LA 2011; Age Structure by LA 2001; plus an empty 'Sheet1'. Each data sheet has 348 Local Authorities (326 England + 22 Wales; E06 56, E07 201, E08 36, E09 33, W06 22) in 10 regions (South East 67, East of England 47, East Midlands 40, North West 39, South West 37, London 33, West Midlands 30, Wales 22, Yorkshire and The Humber 21, North East 12). The category columns sum exactly to the total column in all four sheets. Read text/lds-notes.txt against the .docx. Checked all 50 parts flagged lds:true (10 Paper 1 papers) against the QP text: every one is an LDS-context question (census 2001/2011 travel or age data by LA). No part in an LDS question is left unflagged, no non-LDS Paper 1 part mentions LAs or census data, and no Paper 2 part is flagged.",
+   "issues": [
+    {
+     "what": "Things students must know that the app should state explicitly: (1) The LDS is 2001 and 2011 Census data for England and Wales only (not the UK, although some QPs say 'UK'), by Local Authority, with two topics: method of travel to work and age structure. (2) Geography code prefixes: E06 unitary, E07 non-metropolitan district, E08 metropolitan borough, E09 London borough, W06 Welsh unitary. (3) Method of travel means the mode used for the longest part, by distance, of the usual journey; it covers only people in employment. (4) The Taxi column sits in a different position in the 2001 and 2011 travel sheets. (5) The 2011 travel sheet has an extra 'Not in employment' column P, which is not part of the total. (6) Isles of Scilly has '-' rather than 0 for Underground/metro in 2001, the only non-numeric cell. (7) The 2001 data were merged into the 2009 unitary authorities (County Durham, Northumberland, Cheshire E/W, Shropshire, Bedford, Central Beds, Cornwall, Wiltshire), so all four sheets use the same 348 areas, and the 2001 mean/median ages are blank (the headers exist but the cells are empty). (8) Age cut-off for invalid ages: 110 in 2001, 115 in 2011, so the '90 and over' class differs. (9) Age bands are unequal widths (0-4, 5-7, 8-9, 10-14, 15, 16-17, 18-19, 20-24, 25-29, 30-44, 45-59, 60-64, 65-74, 75-84, 85-89, 90+), which matters for histograms. (10) Totals: about 26.5M employed in 2011 and 23.6M in 2001; population 56.1M (2011) and 52.0M (2001).",
+     "where": "resources/large-data-set-h230-h240.xlsx",
+     "fix": "Put these points on an LDS fact page in the app."
+    },
+    {
+     "what": "The workbook has an empty trailing sheet 'Sheet1', and 'Age structure by LA 2011' has one extra empty row (350 rows against 349 elsewhere). Harmless, but a naive loader may count them.",
+     "where": "resources/large-data-set-h230-h240.xlsx",
+     "fix": "Ignore empty rows and sheets when loading."
+    }
+   ]
+  },
+  {
+   "area": "Cut-outs (analysis/regions.json)",
+   "status": "issues",
+   "checked": "random.seed(11); random.sample(25) over all 531 analysed parts, in sorted-file then part order. Rendered the QP and MS crops at 75 dpi with pdftoppm, stacking multi-page segments, and looked at all 50 images. Also ran tools/region_coverage.py: exact QP 523/531, MS 513/531.",
+   "issues": [
+    {
+     "what": "Crop includes the wrong part. p1-jun2022 MS 3(c): the second segment (page 8, y 84-210) is the whole of 4(a). The MS labeller missed the '4 (a)' row, so unit '4' starts at 4(b), and 4(a) falls back to unit '4' and shows only 4(b)'s scheme. Unit '1' is also missing from the p1-jun2022 MS entirely, so Q1 has no MS crop.",
+     "where": "analysis/regions.json p1-jun2022 ms",
+     "fix": "Fix the row detection in tools/regions.py for that MS layout, or add a manual override."
+    },
+    {
+     "what": "Crop runs into the next question. p1-jun2026 QP Q8: the second segment (page 7, y 52-98) contains 'Section B Statistics' and the stem of Q9 (the spinner). Q9's 9(a) is not detected (region_coverage shows qp missing 9(a)~).",
+     "where": "analysis/regions.json p1-jun2026 qp '8' (and '9(a)')",
+     "fix": "Stop a unit at a 'Section B' heading and detect 9(a) in this Canva-exported PDF."
+    },
+    {
+     "what": "Crop cuts off the first line. p1-jun2019 MS 4(b) starts at y=455.8, below its first answer line ('Sketch (drawn in this part) of \"+ve\" cubic with two'), so the crop starts mid-sentence.",
+     "where": "analysis/regions.json p1-jun2019 ms '4(b)'",
+     "fix": "Use the top of the table-row border (or the y of the first word in the row) as y0, not the line with the label."
+    },
+    {
+     "what": "Minor overreach: p2-jun2018 QP 6(ii) includes the next part's stem ('When the heat is switched off, the initial rate of decrease ... 15 °C per minute', which belongs to 6(iii)). p1-jun2018 QP Q8 includes the 'Section B: Statistics' heading. Several MS crops run to the bottom of the page and show the next row's top border or large blank areas (p2-specimen 7, p1-jun2019 7(b), p1-nov2021 5(d)).",
+     "where": "analysis/regions.json",
+     "fix": "Trim trailing stems and headings and trailing whitespace."
+    },
+    {
+     "what": "Design caveat: a part crop does not include its question stem (e.g. p2-nov2020 2(a) shows only 'Sketch the curves on a single diagram.'), so a crop alone is not self-contained.",
+     "where": "app usage of regions.json",
+     "fix": "Show the question's stem (unit 'N' up to the first part) above every part crop."
+    },
+    {
+     "what": "Error rate in the sample: 3 of 50 crops (6%) are clearly wrong, covering 3 of 25 parts (12%). Another 2 of 50 have minor extra content. The other 45 crops showed exactly the right part.",
+     "where": "sample seed 11",
+     "fix": "see above"
+    }
+   ]
+  },
+  {
+   "area": "Statistics (analysis/stats.json)",
+   "status": "ok",
+   "checked": "Recomputed from analysis/p[12]-*.json with my own code (not tools/stats.py): parts 531 and marks 1425 (each of the 19 papers sums to 75 and total_marks = 75); mark share by type (all 13 values, e.g. calculate 38.6, solve 16.8); difficulty split per paper (P1 2:47.5/1:32.3/3:20.3; P2 2:44.4/1:27.9/3:27.7); section shares by first spec code (1.02 17.3, 3.02 10.1, 1.07 9.9 ...); flag shares dr 16.8, hence 23.4, exact 8.7, scaffolded 34.7, lds 4.6; mark codes M 35.3/A 35.2/B 27.6/E 2.0; AO1 58.9/AO2 20.4/AO3 20.8; boundary A range [89, 109]. Every value matches stats.json. The marks in each part's marking points always add up to the part's marks (0 of 531 mismatches).",
+   "issues": [
+    {
+     "what": "The 'dr' flag follows the QP's 'detailed reasoning' instruction. p1-jun2024 Q9 (5 marks) has no DR instruction in the QP (checked on the rendered page) but is headed 'DR' in the MS, so it is dr:false. Likewise jun2024 7(a), jun2025 7(a)/(b) and nov2020 11(a) are dr:true but their command_word lacks '(DR)'. The effect on flag_dr is 0.4 percentage points at most.",
+     "where": "analysis/p1-jun2024.json 9; p1-jun2024 7(a), p1-jun2025 7(a), 7(b), p1-nov2020 11(a) command_word",
+     "fix": "Decide a rule (QP or MS) and note the jun2024 Q9 QP/MS inconsistency in the part."
+    },
+    {
+     "what": "Interpretation caveat: the pooled shares include the specimen papers and June 2026 Paper 1 but no June 2026 Paper 2 (10 P1 papers against 9 P2), so the all-paper shares lean slightly towards Paper 1 content. spec_coverage cannot count the uncoded MB8 'Functions' requirement.",
+     "where": "analysis/stats.json",
+     "fix": "Report per-paper figures alongside the pooled ones, or weight by paper."
+    }
+   ]
+  }
+ ],
+ "summary": "Downloads are correct and complete for every series OCR has published (June 2018, June 2019, Nov 2020, Nov 2021, June 2022-2025, SAMs). The missing items (June 2026 Paper 2, June 2026 and Nov 2021 examiners' reports) are not on OCR's site. The June 2026 Paper 1 is a third-party Canva copy with damaged maths typesetting. Grade boundaries: all 135 values match the OCR PDFs. Stats: every headline number recomputes exactly. LDS flags: all 50 are correct. The serious problem is spec/outcomes.json: the codes are right, but the fixed-indent parser cuts statements short or merges guidance into them in 45 outcomes, leaks topic-column words into guidance in 38, truncates or misassigns topics in about 60, attaches the uncoded MB8 'Functions' row to 1.02r, garbles 1.05j, and corrupts maths symbols in about 30 outcomes (e.g. 1.05c '2 ab sin C' for ½ab sin C). Cut-outs: 3 of 50 sampled crops (3 of 25 parts) are wrong: p1-jun2022 MS 3(c) contains 4(a), p1-jun2026 QP 8 contains the Q9 stem, and p1-jun2019 MS 4(b) loses its first line."
+}

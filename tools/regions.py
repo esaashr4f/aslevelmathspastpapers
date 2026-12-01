@@ -113,7 +113,14 @@ def qp_labels(pages):
                 m[2] = m[2] or c[2]; m[3] = m[3] or c[3]
             else:
                 merged.append(c)
+        for l in p['lines']:  # "Section B" headings end the previous unit
+            if top <= l['y'] <= bot and re.fullmatch(r'Section [AB]\b.{0,30}', l['text'].strip()) and l['x'] > p['w'] * 0.3:
+                merged.append([l['y'] - 3, 'SECTION', None, None])
+        merged.sort(key=lambda c: c[0])
         for y, q, part, sub in merged:
+            if q == 'SECTION':
+                if cur is not None: out.append({'label': None, 'page': pi + 1, 'y': y})
+                continue
             if q is not None: FOUND.add(q)
             if q is None and cur is None: continue
             if cur is not None:
@@ -147,7 +154,7 @@ def ms_labels(pages):
     for pi in table:
         p = pages[pi]
         top, bot = body_band(p, 'ms')
-        if header(p): top = header(p)['y1'] - 1  # labels can sit right under the header row
+        if header(p): top = header(p)['y'] + (header(p)['y1'] - header(p)['y']) * 0.5 + 1  # header boxes are tall; labels sit right under
         near = [w[0] for l in p['lines'] for w in l['words'] if re.fullmatch(r'\d{1,2}\*?', w[4])
                 and abs(w[0] - (header(p)['x'] if header(p) else qcol)) < 30 and l['y'] > top]
         pq = (Counter(round(v) for v in near).most_common(1)[0][0] - 3) if near else qcol
@@ -186,7 +193,7 @@ def ms_labels(pages):
             if new == cur:
                 continue
             if nxt_ok(cur, new) or (cur and new[0] == cur[0] and new[1] == cur[1] and new[2] is None and cur[2]):
-                out.append({'label': new, 'page': pi + 1, 'y': y - 3}); cur = new
+                out.append({'label': new, 'page': pi + 1, 'y': y - 8}); cur = new  # rows can start a few points above the label
     return out
 
 
@@ -196,6 +203,7 @@ def build_units(pages, labels, kind):
     bands = [body_band(p, kind) for p in pages]
     leaf = []
     for i, lab in enumerate(labels):
+        if lab['label'] is None: continue  # a section heading: only ends the previous unit
         end = labels[i + 1] if i + 1 < len(labels) else None
         segs, pg, y0 = [], lab['page'], lab['y']
         last_pg = end['page'] if end else min(lab['page'] + 1, len(pages))
