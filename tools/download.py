@@ -56,7 +56,7 @@ THIRD = {'paper-1-pure-statistics/p1-jun2026-qp.pdf': EPP + 'Question-paper_-Jun
          'paper-1-pure-statistics/p1-jun2026-ms.pdf': EPP + 'Mark-scheme_-June-2026-H230_01.pdf.pdf',
          'paper-1-pure-statistics/p1-jun2026-ab.pdf': EPP + 'Printed-answer-booklet_-June-2026-H230_01.pdf.pdf'}
 
-OLD = ['c1-ocr', 'c2-ocr', 'm1-ocr', 's1-ocr', 'c1-solomon', 'c2-solomon', 'c1-delphis', 'c2-delphis', 'm1-delphis', 's1-delphis']
+OLD = ['c1-ocr', 'c2-ocr', 'm1-ocr', 's1-ocr', 's2-ocr', 'c1-solomon', 'c2-solomon', 'c1-delphis', 'c2-delphis', 'm1-delphis', 's1-delphis']
 
 manifest, failures = [], []
 
