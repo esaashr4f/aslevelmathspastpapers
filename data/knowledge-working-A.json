@@ -247,6 +247,561 @@
     }
    ],
    "questions": 15
+  },
+  {
+   "id": "R-indices",
+   "name": "Laws of indices",
+   "premises": [
+    {
+     "statement": "For a positive integer n, aⁿ means n copies of a multiplied together: a³ = a × a × a. a is the base, n the index (power, exponent).",
+     "kind": "definition"
+    },
+    {
+     "statement": "Multiplication of real numbers is associative and commutative, so a product of many factors can be regrouped and reordered freely.",
+     "kind": "established result"
+    },
+    {
+     "statement": "a⁰, a⁻ⁿ and a^(p/q) have NO meaning from the 'n copies' definition. They are defined so that the law aᵐ × aⁿ = aᵐ⁺ⁿ keeps working: a⁰ = 1, a⁻ⁿ = 1/aⁿ, a^(1/q) = the positive q-th root of a, a^(p/q) = (a^(1/q))ᵖ. These are choices, forced by wanting the laws to survive.",
+     "kind": "definition"
+    },
+    {
+     "statement": "√a means the non-negative square root of a (for a ≥ 0); ⁿ√a means the real n-th root (the positive one when a > 0).",
+     "kind": "convention"
+    },
+    {
+     "statement": "At AS the base a is taken to be positive whenever the index is not an integer, so that every power is a well-defined positive real number.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "2³ × 2⁴ = (2×2×2) × (2×2×2×2) = seven 2s = 2⁷ = 128, and 8 × 16 = 128. ✓  2⁵ ÷ 2³ = (2×2×2×2×2)/(2×2×2) = 2² = 4, and 32/8 = 4. ✓  (2³)² = 2³ × 2³ = 2⁶ = 64 = 8². ✓  Now push the pattern down: 2³ = 8, 2² = 4, 2¹ = 2; each step divides by 2, so 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4. And if 9^(1/2) × 9^(1/2) is to equal 9¹ = 9, then 9^(1/2) must be a number whose square is 9, i.e. 3. So 8^(2/3) = (∛8)² = 2² = 4 and 27^(−2/3) = 1/(∛27)² = 1/9 (both checked in Python).",
+   "derivation": [
+    "Law 1, aᵐ × aⁿ = aᵐ⁺ⁿ (m, n positive integers): aᵐ is m factors of a, aⁿ is n factors; by premise 2 the product is just m + n factors of a. Nothing else is used — so this law is a counting fact.",
+    "Law 2, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (m > n, a ≠ 0): the n factors in the bottom cancel n of the m factors on top, leaving m − n.",
+    "Law 3, (aᵐ)ⁿ = aᵐⁿ: n copies of (m factors of a) is mn factors of a.",
+    "Extending to zero: we WANT Law 2 to hold when m = n. Then aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰. But aⁿ ÷ aⁿ = 1. So the only consistent definition is a⁰ = 1 (a ≠ 0). How you'd think of it: you are not discovering a⁰, you are choosing it so the rule keeps working.",
+    "Extending to negatives: we want aⁿ × a⁻ⁿ = a⁰ = 1, so a⁻ⁿ must be 1/aⁿ. Check: 2⁻³ = 1/8, and 2⁵ × 2⁻³ = 32/8 = 4 = 2². ✓",
+    "Extending to fractions: we want (a^(1/q))^q = a^(q/q) = a (Law 3). So a^(1/q) must be a number whose q-th power is a: the q-th root. Then a^(p/q) = (a^(1/q))ᵖ by Law 3, which also equals (aᵖ)^(1/q), i.e. you may root first or power first. Rooting first keeps numbers small: 8^(2/3) = (∛8)² = 4.",
+    "Consequence used constantly in calculus: 5/x³ = 5x⁻³, √x = x^(1/2), 1/√x = x^(−1/2), x√x = x^(3/2), ∛(x²) = x^(2/3). Writing every term as (number) × x^(power) is what makes the power rules for differentiation and integration usable.",
+    "Products and quotients with the same index: (ab)ⁿ = aⁿbⁿ and (a/b)ⁿ = aⁿ/bⁿ, again by regrouping factors (premise 2). Note (a + b)ⁿ ≠ aⁿ + bⁿ: the laws are about products, never sums."
+   ],
+   "statement": "For a > 0, b > 0 and any rational m, n: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; (ab)ⁿ = aⁿbⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ; a^(1/n) = ⁿ√a; a^(p/q) = (ᵠ√a)ᵖ = ᵠ√(aᵖ). (Here a, b are the bases, m, n, p, q are numbers in the index, q a positive integer.)",
+   "beyond_as": [
+    "⚠ For a negative base and a fractional index, the laws break. (−8)^(1/3) = −2 as a real cube root, but (−8)^(2/6) 'should' be the same index and ((−8)²)^(1/6) = 64^(1/6) = 2. Different answers for the 'same' power. This is why the spec and exam use a > 0 whenever the index is not an integer. (Python even returns a complex number for (−8)**(1/3).)",
+    "⚠ 0⁰ is left undefined in analysis (it is set to 1 by convention in combinatorics and in the binomial theorem). 0⁻¹ is undefined.",
+    "⚠ Irrational indices such as 2^√2 are not covered by the p/q definition. They are defined as limits (or as e^(√2 ln 2)), which is how the exponential function aˣ is defined for all real x at A level — the laws still hold, but the justification is different.",
+    "⚠ √(x²) = |x|, not x. At AS, x is usually positive in these questions so the distinction never bites, but it is not true for negative x."
+   ],
+   "history": "Integer powers are ancient, but writing them as raised numbers is due to René Descartes (La Géométrie, 1637). Nicole Oresme (14th century) already experimented with fractional powers. John Wallis (Arithmetica Infinitorum, 1656) and Isaac Newton (letter to Oldenburg, 1676) made negative and fractional indices standard, explicitly on the grounds that the laws should keep working — exactly the 'extend by consistency' argument above.",
+   "uses": [
+    "Rewrite terms like 5/x³ or 4√x as kxⁿ before differentiating {differentiate-powers} or integrating {integrate-powers}: [P1 jun2019 1(a)], [P1 nov2020 1(a)], [P1 jun2018 4(b)], [P1 specimen 5(b)(i)].",
+    "Simplify or express in a required form {indices-surds}: [P1 jun2018 1(i)], [P1 jun2024 9], [P1 jun2026 1(a)].",
+    "Spot a hidden quadratic: x³ = (x^(3/2))², e^(2x) = (eˣ)², 3^(2x) = (3ˣ)² {polynomial-in-disguise}: [P1 nov2020 6(b)], [P2 jun2022 2], [P1 jun2023 6(a)].",
+    "Match bases in exponential equations: 16 = 2⁴, 2^(3x+2) = 4 × 2^(3x) {exponential-equation}: [P1 jun2025 1(c)], [P2 jun2023 5(b)].",
+    "Recognise a stretch: 2^(3x+2) = 4·2^(3x) is a vertical stretch by 4 {graph-transformations}: [P2 jun2023 5(a)].",
+    "Inside tangent/normal, area, optimisation and stationary point questions whenever √x or 1/x appears {tangent-normal-curve} {area-under-curve} {stationary-points-nature} {optimisation-context}: [P2 nov2020 3], [P2 nov2021 8(a)], [P1 jun2024 5(a)], [P1 jun2026 6(b)(i)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "An explicit rewrite line before calculus: 4/x² = 4x⁻² earns its own B1 [P1 specimen 5(b)(i)]; √x = x^(1/2) its own M1 [P1 jun2018 4(b)].",
+     "Under detailed reasoning, an intermediate index step must be visible, e.g. 3³ × 3^(1/2) or (√3)⁷, before 27√3 — with no intermediate step it is M0 A0 [P1 jun2018 1(i)].",
+     "A fully correct first step when simplifying, e.g. x/x⁴ or x³/x⁶ for (√x/x²)² [P1 jun2026 1(a)].",
+     "In a DR surd/index simplification, factorise numerator and denominator as a visible step; term-by-term division earns nothing [P1 jun2024 9].",
+     "In exponential equations, write both sides as powers of the same base and equate the indices: 3z − 10 = 4 [P1 jun2025 1(c)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "4/x² = 4x⁻²",
+      "mark": "B1",
+      "why": "rewriting as a power of x (may be implied by correct integration)",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "5(b)(i)"
+      }
+     },
+     {
+      "line": "∫(4x⁻² − 1)dx — attempt giving kx⁻¹",
+      "mark": "M1",
+      "why": "integrating a negative power correctly in form",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "5(b)(i)"
+      }
+     },
+     {
+      "line": "= −4x⁻¹ − x + c",
+      "mark": "A1",
+      "why": "fully correct with + c",
+      "evidence": {
+       "paper": 1,
+       "slug": "specimen",
+       "q": "5(b)(i)"
+      }
+     },
+     {
+      "line": "3^(7/2) = 3³ × 3^(1/2)",
+      "mark": "M1",
+      "why": "the intermediate step required by detailed reasoning",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "= 27√3",
+      "mark": "A1",
+      "why": "correct form a√b",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "1(i)"
+      }
+     },
+     {
+      "line": "f(x) = 3x − 5x⁻³ ⇒ f′(x) = 3 + 15x⁻⁴",
+      "mark": "M1",
+      "why": "a term of the form kx⁻⁴ (then A1 for +15x⁻⁴; B1 for the 3)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "(√x/x²)² = x/x⁴",
+      "mark": "M1",
+      "why": "fully correct first step",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "= x⁻³",
+      "mark": "A1",
+      "why": "single power of x",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "2^(3z − 10) = 2⁴ ⇒ 3z − 10 = 4",
+      "mark": "M1",
+      "why": "equating indices after writing 16 as 2⁴",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(c)"
+      }
+     },
+     {
+      "line": "z = 14/3",
+      "mark": "A1",
+      "why": "correct (4.67 allowed)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "1(c)"
+      }
+     },
+     {
+      "line": "(a^(7/2) − a^(5/2))/(a^(3/2) − a) = a^(5/2)(a − 1)/[a(a^(1/2) − 1)]",
+      "mark": "M1",
+      "why": "factorising numerator and denominator",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "9"
+      }
+     },
+     {
+      "line": "× (a^(1/2) + 1)/(a^(1/2) + 1), or a − 1 = (a^(1/2) − 1)(a^(1/2) + 1)",
+      "mark": "M1",
+      "why": "rationalising, or difference of two squares",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "9"
+      }
+     },
+     {
+      "line": "= a^(3/2)(a^(1/2) + 1) = a² + √(a³)",
+      "mark": "A1",
+      "why": "final form (after A1 A1 for the correct intermediate factors)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2024",
+       "q": "9"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "(√3)⁷ or √2187 as the intermediate step instead of 3³ × 3^(1/2) [P1 jun2018 1(i)].",
+     "Unsimplified derivatives, e.g. −3 × −5x⁻⁴, and isw of a later wrong simplification [P1 jun2019 1(a)]; −10/x³ in any equivalent form [P1 nov2020 1(a)].",
+     "x³/x⁶ as the first step instead of x/x⁴ [P1 jun2026 1(a)].",
+     "3z − 10 = log₂16 as the M1 step, and 4.67 for 14/3 [P1 jun2025 1(c)].",
+     "Rewriting 2^(3x+2) as 4(2^(3x)) earns a special-case B1 if the transformation description fails [P2 jun2023 5(a)]."
+    ],
+    "refused": [
+     "Bare 27√3 (or 46.76…) with no intermediate step under DR scores M0 A0 [P1 jun2018 1(i)].",
+     "Just x^(−3/2) as a first step does not earn the M1 [P1 jun2026 1(a)].",
+     "Term-by-term division of the numerator by the denominator (invalid) gained nothing [P1 jun2024 9] (examiners' report).",
+     "In 2018 a final answer still containing ∫ or dx lost the last B1 [P1 jun2018 4(b)]."
+    ],
+    "dr": "Under DR the index manipulation itself must be shown: [P1 jun2018 1(i)] (intermediate step or M0 A0), [P1 jun2024 9] (marked as DR in the scheme even though the paper does not print it — factorising steps required), [P1 jun2025 1(c)] (the equation 3z − 10 = 4 must appear). In [P2 jun2018 8] the answer a = 27 with no working scores 0/9."
+   },
+   "worked_example": {
+    "question": "y = (2x − 3√x)/x². (a) Write y in the form ax^p + bx^q. (b) Hence find dy/dx and its exact value when x = 4. [5 marks]",
+    "lines": [
+     {
+      "text": "y = 2x/x² − 3x^(1/2)/x²",
+      "mark": "",
+      "why": "Split the fraction: dividing a SUM by x² divides each term (this is allowed; dividing by a sum is not)."
+     },
+     {
+      "text": "y = 2x⁻¹ − 3x^(−3/2)",
+      "mark": "B1",
+      "why": "x¹ ÷ x² = x⁻¹ and x^(1/2) ÷ x² = x^(1/2 − 2) = x^(−3/2): Law 2."
+     },
+     {
+      "text": "dy/dx = −2x⁻² + (9/2)x^(−5/2)",
+      "mark": "M1 A1",
+      "why": "M1 for a term of the right form kx⁻² or kx^(−5/2); A1 for both correct. (−3) × (−3/2) = +9/2."
+     },
+     {
+      "text": "x = 4: −2/16 + (9/2)/32",
+      "mark": "M1",
+      "why": "Substitute into the derivative, using 4^(5/2) = (√4)⁵ = 32."
+     },
+     {
+      "text": "= −1/8 + 9/64 = 1/64",
+      "mark": "A1",
+      "why": "Exact value (Python check: 1/64)."
+     }
+    ],
+    "answer": "y = 2x⁻¹ − 3x^(−3/2); dy/dx = −2x⁻² + (9/2)x^(−5/2); at x = 4, dy/dx = 1/64"
+   },
+   "traps": [
+    "Integrating 4/x² as 4/(3x³) — raising the power in the denominator instead of first writing 4x⁻² [P1 specimen 5(b)(i)].",
+    "Negative-index sign slips: −15x⁻⁴ or 15x⁻² from −5x⁻³ [P1 jun2019 1(a)] (examiners' report).",
+    "Squaring only the top or only the bottom of (√x/x²)² [P1 jun2026 1(a)].",
+    "Missing the common factor a^(5/2) and dividing term by term [P1 jun2024 9] — the report says very few scored more than 1–2 marks.",
+    "Taking logs too early instead of writing 2^(3x+2) = 4 × 2^(3x) [P2 jun2023 5(b)] (examiners' report: the key step was 'very rare').",
+    "Substituting into n instead of dn/dt after differentiating 5000/t = 5000t⁻¹ [P1 nov2021 2].",
+    "Believing (a + b)ⁿ = aⁿ + bⁿ or √(a + b) = √a + √b — the laws are for products only."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Using only the requirement that aᵐ × aⁿ = aᵐ⁺ⁿ must keep working, decide what 16^(3/4) has to be, and explain each step.",
+     "answer": "16^(1/4) × 16^(1/4) × 16^(1/4) × 16^(1/4) = 16¹, so 16^(1/4) is the positive number whose 4th power is 16: 2. Then 16^(3/4) = 16^(1/4) × 16^(1/4) × 16^(1/4) = 2³ = 8."
+    },
+    {
+     "question": "A student writes (x + 1)^(−1) = x⁻¹ + 1. Test it with x = 1 and explain which law was wrongly assumed.",
+     "answer": "LHS = 2⁻¹ = 1/2; RHS = 1 + 1 = 2. The laws of indices apply to products (ab)ⁿ = aⁿbⁿ, never to sums."
+    },
+    {
+     "question": "Solve x^(2/3) − 5x^(1/3) + 4 = 0 by spotting the index structure.",
+     "answer": "x^(2/3) = (x^(1/3))². Let u = x^(1/3): u² − 5u + 4 = 0, (u − 1)(u − 4) = 0, u = 1 or 4, so x = 1 or x = 64."
+    },
+    {
+     "question": "Why can 2^(3x+2) be described as a vertical stretch of y = 2^(3x), not just a translation?",
+     "answer": "2^(3x+2) = 2^(3x) × 2² = 4 × 2^(3x), so every y-value is multiplied by 4: a stretch parallel to the y-axis, scale factor 4. (It is also a translation by −2/3 in x, since 3x + 2 = 3(x + 2/3) — both descriptions are true; the question asked for the stretch.)"
+    }
+   ],
+   "questions": 35
+  },
+  {
+   "id": "R-surds",
+   "name": "Surd rules",
+   "premises": [
+    {
+     "statement": "For a ≥ 0, √a is the non-negative number whose square is a. A surd is a root that is irrational, e.g. √2, √5, ∛7; √9 = 3 is a root but not a surd.",
+     "kind": "definition"
+    },
+    {
+     "statement": "√a = a^(1/2), so the laws of indices apply: (ab)^(1/2) = a^(1/2)b^(1/2).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Difference of two squares: (p + q)(p − q) = p² − q² for any numbers p, q (expand: p² − pq + pq − q²).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Multiplying the top and bottom of a fraction by the same non-zero number does not change its value.",
+     "kind": "established result"
+    },
+    {
+     "statement": "'Rationalising the denominator' means rewriting a fraction so the denominator has no surd. 'Simplest surd form' means the number under the root has no square factor > 1 (√12 → 2√3).",
+     "kind": "convention"
+    },
+    {
+     "statement": "The conjugate of p + q√r is p − q√r.",
+     "kind": "definition"
+    }
+   ],
+   "concrete_case": "√4 × √9 = 2 × 3 = 6 and √36 = 6, so √4√9 = √(4×9). ✓  √50 = √(25 × 2) = 5√2 (since 25 is a square factor). √50 + √18 = 5√2 + 3√2 = 8√2 (like adding 5 apples and 3 apples, because √2 is a common factor). Now a denominator: 1/(1 − √2). Multiply top and bottom by the conjugate 1 + √2. Bottom: (1 − √2)(1 + √2) = 1 − 2 = −1 by the difference of two squares, so the surd has gone. Top: 1 + √2. Result −1 − √2 ≈ −2.414, and 1/(1 − 1.41421) ≈ −2.414. ✓ (Python checks.)",
+   "derivation": [
+    "√(ab) = √a√b (a, b ≥ 0): both sides are non-negative, and (√a√b)² = (√a)²(√b)² = ab. A non-negative number whose square is ab is √(ab) by premise 1. So they are equal.",
+    "√(a/b) = √a/√b (a ≥ 0, b > 0): same argument, (√a/√b)² = a/b.",
+    "Simplifying: find the largest square factor. √72 = √(36 × 2) = √36√2 = 6√2. How you'd think: list squares 4, 9, 16, 25, 36, 49 … and test which divide the number.",
+    "Why √a + √b ≠ √(a + b): try a = b = 1: √1 + √1 = 2 but √2 ≈ 1.414. The product rule comes from (xy)² = x²y²; there is no corresponding rule for sums because (x + y)² = x² + 2xy + y² has an extra 2xy.",
+    "Rationalising k/√a: multiply by √a/√a. Denominator becomes a, a whole number.",
+    "Rationalising k/(p + q√r): we need something which, multiplied by p + q√r, kills the surd. The difference of two squares does it: (p + q√r)(p − q√r) = p² − q²r, which is rational. So multiply top and bottom by the conjugate p − q√r. How you'd think of it: '(something)(something) with the surd squared and the cross terms cancelling' — that is exactly a difference of two squares.",
+    "Why bother? (i) Exam answers are required in the form a + b√c, which is unique: if a + b√c = d + e√c with a, b, d, e rational and √c irrational, then a = d and b = e (otherwise √c = (a − d)/(e − b) would be rational). (ii) Before calculators, dividing by 1.414… was hard; multiplying was easy."
+   ],
+   "statement": "For a, b ≥ 0: √(ab) = √a√b; for a ≥ 0, b > 0: √(a/b) = √a/√b. In general √(a + b) ≠ √a + √b. To rationalise k/(p + q√r), multiply numerator and denominator by p − q√r, giving k(p − q√r)/(p² − q²r). Here p, q, r, k are rational, r > 0 not a perfect square.",
+   "beyond_as": [
+    "⚠ √(ab) = √a√b fails when a and b are both negative (for complex roots): √(−1)√(−1) = i × i = −1, but √((−1)(−1)) = √1 = 1. At AS the numbers under roots are non-negative so the rule is safe.",
+    "⚠ The uniqueness of a + b√c needs a, b rational. With irrational a, b (e.g. 1 + 1·√2 = (1 + √2) + 0·√2) the coefficients are not unique.",
+    "⚠ Squaring both sides of an equation with surds can create a false solution (an extraneous root): squaring is not reversible because (−3)² = 3². Any root found after squaring must be checked in the original [P2 jun2023 2]."
+   ],
+   "history": "The discovery that √2 is not a ratio of whole numbers is attributed to the Pythagorean school (5th century BC; the story of Hippasus is legend). It forced Greek mathematicians (Eudoxus, recorded in Euclid's Elements Book X) to develop a theory of 'incommensurable' magnitudes. The word 'surd' comes via Latin surdus ('deaf, mute'), a translation of an Arabic term for numbers that cannot be 'expressed' as ratios.",
+   "uses": [
+    "Rationalise a denominator in a form a + b√c, usually under DR {indices-surds}: [P1 jun2018 1(ii)], [P2 jun2019 1], [P2 jun2023 2], [P2 jun2025 2], [P1 jun2026 1(b)].",
+    "Simplify surds produced by Pythagoras/distance or cosine rule calculations {coord-geometry-lines} {vectors-coordinates}: [P2 jun2023 6(a)], [P2 jun2022 7(a)].",
+    "Exact radius of a circle √41/2 {circle-centre-radius}: [P2 nov2021 7(a)].",
+    "Exact trig values: sin = √(1 − cos²) giving √5/3 or 11√5/25 {triangle-trig-rules}: [P2 jun2025 3(b)], [P2 jun2022 7(b)].",
+    "Surd roots of quadratics: x = −2 ± 2√2 {polynomial-in-disguise}: [P1 jun2024 7(b)]; and of discriminant work {discriminant-roots}: [P2 jun2019 8(b)].",
+    "Rationalising a constant inside a modelling derivation {optimisation-context}: [P2 nov2020 7(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "The line showing multiplication by the conjugate over itself, e.g. × (1 + √2)/(1 + √2), must be seen under DR; if it is not seen it is M0 A0 [P1 jun2018 1(ii)].",
+     "The simplified denominator (e.g. 9 − 5 = 4) is a separate A1 [P2 jun2019 1].",
+     "Simplify √45 to 3√5 as a visible step (B1) and factorise out x before rationalising [P2 jun2023 2].",
+     "In a show-that, the expanded numerator must be seen before the given answer [P1 jun2026 1(b)].",
+     "The final answer in exactly the requested form a + b√c (cao): 6(3 + √5) is not the form 18 + 6√5 [P2 jun2019 1]."
+    ],
+    "mark_lines": [
+     {
+      "line": "√2/(1 − √2) × (1 + √2)/(1 + √2)",
+      "mark": "M1",
+      "why": "multiply top and bottom by the conjugate (must be seen under DR)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "= (√2 + 2)/(1 − 2)",
+      "mark": "A1",
+      "why": "correct numerator or denominator",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "= −2 − √2",
+      "mark": "A1",
+      "why": "correct form c + d√e (isw)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2018",
+       "q": "1(ii)"
+      }
+     },
+     {
+      "line": "x = 24/(3 − √5) × (3 + √5)/(3 + √5)",
+      "mark": "M1",
+      "why": "multiply by the conjugate",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "1"
+      }
+     },
+     {
+      "line": "= 24(3 + √5)/4",
+      "mark": "A1",
+      "why": "denominator simplified to 4",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "1"
+      }
+     },
+     {
+      "line": "x = 18 + 6√5",
+      "mark": "A1",
+      "why": "cao in the required form",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "1"
+      }
+     },
+     {
+      "line": "x√5 − x√45 − 2x = −32 ⇒ x(√5 − 3√5 − 2) = −32",
+      "mark": "M1",
+      "why": "rearrange and factorise out x (M1*), with B1 for √45 = 3√5",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "2"
+      }
+     },
+     {
+      "line": "x = 16/(√5 + 1) × (√5 − 1)/(√5 − 1)",
+      "mark": "M1",
+      "why": "rationalise (dependent on the first M1)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "2"
+      }
+     },
+     {
+      "line": "x = 4√5 − 4",
+      "mark": "A1",
+      "why": "cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2023",
+       "q": "2"
+      }
+     },
+     {
+      "line": "BC = 12/(3 − √3)",
+      "mark": "B1",
+      "why": "area = length × width set up",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "2"
+      }
+     },
+     {
+      "line": "× (3 + √3)/(3 + √3) = 12(3 + √3)/6 = 6 + 2√3",
+      "mark": "M1",
+      "why": "rationalise",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "2"
+      }
+     },
+     {
+      "line": "Perimeter = 2(3 − √3) + 2(6 + 2√3)",
+      "mark": "M1",
+      "why": "perimeter with their rationalised BC (not awarded if BC never rationalised)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "2"
+      }
+     },
+     {
+      "line": "= 18 + 2√3",
+      "mark": "A1",
+      "why": "final answer",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "2"
+      }
+     },
+     {
+      "line": "(√20 − 2)/(√5 + 1) × (√5 − 1)/(√5 − 1)",
+      "mark": "B1",
+      "why": "correct conjugate (B1*)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "= (10 − 2√5 − 2√5 + 2)/(5 − 1) = (12 − 4√5)/4",
+      "mark": "M1",
+      "why": "multiplied out with an intermediate step (sign errors condoned for this M)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "1(b)"
+      }
+     },
+     {
+      "line": "= 3 − √5",
+      "mark": "A1",
+      "why": "given answer reached with no wrong working (www)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2026",
+       "q": "1(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "−(2 + √2), or stating c = −2, d = −1, e = 2 [P1 jun2018 1(ii)].",
+     "Setting x = a + b√5, multiplying out and equating rational and irrational parts to get simultaneous equations [P2 jun2019 1].",
+     "Multiplying through by √5 using √45 × √5 = 15; or squaring to 16x² + 128x − 1024 = 0 and keeping only 4√5 − 4 [P2 jun2023 2].",
+     "Slant height written √(2x²) for x√2 [P2 nov2020 7(a)].",
+     "Distances left squared (AB² = BC² = 65) when showing two lengths are equal [P2 jun2023 6(a)]."
+    ],
+    "refused": [
+     "Answer (decimal or exact) with no rationalising step under DR scores 0 [P2 jun2019 1], [P2 jun2025 2], [P2 jun2023 2].",
+     "6(3 + √5) left unexpanded loses the final A1 because it is not in the form a + b√5 [P2 jun2019 1].",
+     "Keeping the extraneous root from the squaring method [P2 jun2023 2].",
+     "±√5/3 for sin of an angle in a triangle is M1 A0 [P2 jun2025 3(b)]."
+    ],
+    "dr": "Almost every main surd question is DR. Required: the conjugate multiplication written out, the simplified denominator, and the final form. Evidence: 'if the rationalising step is not seen, M0 A0' [P1 jun2018 1(ii)]; calculator answers scored nothing [P2 jun2019 1]; 'some correct working must be seen' [P2 jun2023 2]; perimeter M1 not given if BC never rationalised [P2 jun2025 2]; intermediate step before AG [P1 jun2026 1(b)]."
+   },
+   "worked_example": {
+    "question": "In this question you must show detailed reasoning. Express (5 + √3)/(2 − √3) in the form a + b√3, where a and b are integers. [3 marks]",
+    "lines": [
+     {
+      "text": "(5 + √3)/(2 − √3) × (2 + √3)/(2 + √3)",
+      "mark": "M1",
+      "why": "Multiply top and bottom by the conjugate of the denominator."
+     },
+     {
+      "text": "= (10 + 5√3 + 2√3 + 3)/(4 − 3)",
+      "mark": "A1",
+      "why": "Numerator expanded (√3 × √3 = 3) and denominator 2² − (√3)² = 1 shown."
+     },
+     {
+      "text": "= 13 + 7√3",
+      "mark": "A1",
+      "why": "a = 13, b = 7 (Python: 26.124…, matching (5 + 1.732…)/(2 − 1.732…))."
+     }
+    ],
+    "answer": "13 + 7√3"
+   },
+   "traps": [
+    "Sign slip in the denominator: (1 − √2)(1 + √2) = 1 − 2 = −1, not +1 [P1 jun2018 1(ii)].",
+    "Not factorising out x before dividing, so the equation is never in the form x = k/(surd expression) [P2 jun2023 2] (examiners' report).",
+    "Stopping at BC when the perimeter was asked, or using 12² for the area [P2 jun2025 2] (examiners' report).",
+    "Giving ±√5/3 for a sine in a triangle — sine of an angle between 0° and 180° is positive [P2 jun2025 3(b)].",
+    "Writing √a + √b = √(a + b): e.g. √20 − 2 'simplified' to √18.",
+    "Jumping from the original fraction straight to the given answer in a show-that [P1 jun2026 1(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Prove that a + b√2 = c + d√2, with a, b, c, d integers and b ≠ d, is impossible, and say why this means the form 'a + b√2' gives a unique answer.",
+     "answer": "Rearranging, √2 = (a − c)/(d − b), a ratio of integers, contradicting the irrationality of √2. So b = d, and then a = c. Hence each number has only one representation a + b√2 with rational a, b."
+    },
+    {
+     "question": "Why does multiplying 1/(3 + √7) by (3 + √7)/(3 + √7) fail to rationalise it, but (3 − √7)/(3 − √7) works?",
+     "answer": "(3 + √7)² = 9 + 6√7 + 7 = 16 + 6√7 still contains √7 (the cross terms add). (3 + √7)(3 − √7) = 9 − 7 = 2: the cross terms cancel, which is the difference of two squares."
+    },
+    {
+     "question": "Solve √x = x − 2 by squaring, and explain why one of the two answers must be rejected.",
+     "answer": "x = x² − 4x + 4 ⇒ x² − 5x + 4 = 0 ⇒ x = 1 or 4. Check: x = 4 gives 2 = 2 ✓; x = 1 gives 1 = −1 ✗. Squaring also solved −√x = x − 2, so x = 1 is extraneous."
+    },
+    {
+     "question": "Without a calculator, decide which is bigger: 3√5 or 2√11.",
+     "answer": "Square both (both positive, so squaring preserves order): 45 versus 44. So 3√5 is bigger."
+    }
+   ],
+   "questions": 15
   }
  ]
 }
