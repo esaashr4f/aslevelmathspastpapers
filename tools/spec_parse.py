@@ -17,7 +17,13 @@ for l in lines:
     m = re.match(r'\s+([123]\.\d{2}) ([A-Z][^\t]*?)\s*$', l)
     if m and not re.match(r'\s+[123]\.\d{2}[a-z]', l):
         sections[m.group(1)] = m.group(2).strip(); cur = None; continue
-    m = re.match(r'(\s+)([123]\.\d{2}[a-z])\s+(.*)$', l)
+    m = re.match(r'(\s+)([123]\.\d{2}[a-z])(?:\s+(.*))?$', l)
+    if m and not (m.group(3) or '').strip():
+        # code printed alone on its line: the statement "b) ..." follows on the next line
+        cur = {'code': m.group(2), 'section': m.group(2)[:4], 'topic': topic, 'text': '', 'guidance': ''}
+        outcomes.append(cur); continue
+    if cur is not None and not cur['text'] and re.match(r'\s+[a-z]\)\s', l):
+        cur['text'] = re.sub(r'\s{3,}M[A-Z]\d+\s*$', '', re.sub(r'^\s+[a-z]\)\s*', '', l)).strip(); continue
     if m:
         rest = m.group(3)
         mm = re.match(r'(.*?)\s{2,}([a-z]\))\s*(.*)$', rest) or re.match(r'()([a-z]\))\s*(.*)$', rest)

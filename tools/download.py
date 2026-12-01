@@ -38,6 +38,7 @@ RES = {  # resources/
  'exploring-our-question-papers.pdf': OCR + '513716-exploring-our-question-papers-as-and-a-level-mathematics-a.pdf',
  'command-words-poster.pdf': OCR + '533968-a-level-maths-command-words-poster.pdf',
  'exam-hints-for-students.pdf': OCR + '596258-exam-hints-for-students.pdf',
+ 'notes-on-the-large-data-set.docx': OCR + '471937-notes-on-the-large-data-set.docx',
 }
 SPEC = {'ocr-h230-specification.pdf': OCR + '308720-specification-accredited-as-level-gce-mathematics-a-h230.pdf'}
 
