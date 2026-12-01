@@ -1260,6 +1260,457 @@
     }
    ],
    "questions": 12
+  },
+  {
+   "id": "R-completed-square",
+   "name": "Completed square and vertex",
+   "premises": [
+    {
+     "statement": "Completed-square form of a quadratic: a(x + p)² + q, with a ≠ 0, p, q constants. Every quadratic ax² + bx + c can be written this way (see T-complete-square).",
+     "kind": "established result"
+    },
+    {
+     "statement": "A real square is never negative: (x + p)² ≥ 0 for all real x, with equality only when x = −p.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The turning point (vertex, stationary point) of a parabola is its lowest point if it opens upwards and its highest point if it opens downwards. The line of symmetry is the vertical line through it.",
+     "kind": "definition"
+    },
+    {
+     "statement": "'State' or 'write down' means the answer should follow with no (or minimal) further working, usually from a previous part.",
+     "kind": "convention"
+    }
+   ],
+   "concrete_case": "y = 5(x − 2)² − 17. Make a table: x = 0, 1, 2, 3, 4 give y = 3, −12, −17, −12, 3. The smallest value −17 happens at x = 2, and the values are symmetric about x = 2. Why: 5(x − 2)² is 0 at x = 2 and positive everywhere else, so y is −17 at x = 2 and bigger elsewhere. Minimum point (2, −17) [P2 jun2019 2(b)]. Note the sign: (x − 2)² is in the form (x + p)² with p = −2, so the vertex x-coordinate is −p = 2.",
+   "derivation": [
+    "Take y = a(x + p)² + q with a > 0. By premise 2, (x + p)² ≥ 0, and multiplying by a > 0 keeps the inequality: a(x + p)² ≥ 0. So y ≥ q, with equality exactly when x + p = 0, i.e. x = −p. Hence the minimum point is (−p, q).",
+    "If a < 0, multiplying (x + p)² ≥ 0 by a reverses it: a(x + p)² ≤ 0, so y ≤ q: maximum point (−p, q).",
+    "Symmetry: replacing x + p by −(x + p) leaves (x + p)² unchanged, so points at equal distances either side of x = −p have the same y. The line of symmetry is x = −p.",
+    "Number of roots, straight from the form (a > 0): solve a(x + p)² + q = 0 ⇒ (x + p)² = −q/a. If q < 0, −q/a > 0: two roots x = −p ± √(−q/a). If q = 0: one repeated root x = −p. If q > 0: (x + p)² would have to be negative — impossible, no real roots. How you'd think of it: the minimum value q is above, on, or below the x-axis.",
+    "Link to the discriminant: expanding a(x + p)² + q gives b = 2ap and c = ap² + q, so b² − 4ac = 4a²p² − 4a(ap² + q) = −4aq. For a > 0, Δ and q have opposite signs, which is the same three-way condition.",
+    "Link to transformations: y = a(x + p)² + q is y = x² stretched vertically by a, translated by the vector (−p, q). So the vertex (0, 0) of y = x² moves to (−p, q)."
+   ],
+   "statement": "For y = a(x + p)² + q (a ≠ 0): the turning point is (−p, q); it is a minimum if a > 0 and a maximum if a < 0; the line of symmetry is x = −p; the minimum (or maximum) value of y is q. For a > 0, a(x + p)² + q = 0 has two distinct real roots if q < 0, one repeated root if q = 0, and no real roots if q > 0 (reverse the conditions on q when a < 0).",
+   "beyond_as": [
+    "⚠ The minimum value q is the minimum over ALL real x. If x is restricted (e.g. a time t between two values, or x ≥ 0), the least value on that interval may be at an end point instead — always check the vertex lies inside the allowed range [P2 nov2020 11(c)].",
+    "⚠ The 'no real roots when q > 0' argument uses a > 0. For a < 0 it is q < 0 that gives no real roots (the curve's maximum is below the axis)."
+   ],
+   "history": null,
+   "uses": [
+    "Read off the turning point from the completed square ('state') {complete-the-square}: [P2 jun2019 2(b)], [P2 nov2020 5(a)].",
+    "Number of real roots from the sign of q {complete-the-square}: [P2 jun2018 4(ii)], [P2 jun2018 4(iii)].",
+    "Build a quadratic from its vertex and one point {complete-the-square}: [P2 jun2025 7(a)].",
+    "Translate a vertex form and use a point to find a {graph-transformations}: [P2 nov2020 5(b)].",
+    "Maximum separation of two moving bodies — a quadratic in t, maximum at the midpoint of its roots {two-bodies-meet-overtake}: [P2 nov2020 11(c)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "When the part says 'state', read the answer from the previous completed square — differentiating again was unnecessary (though accepted) [P2 jun2019 2(b)], and recalculating the discriminant wasted time [P2 jun2018 4(ii)].",
+     "The vertex coordinates follow through (ft) from your completed square: x = −q, y = r [P2 jun2019 2(b)].",
+     "For 'explain fully', all three cases of r (r < 0, r = 0, r > 0) are needed for the A1 [P2 jun2018 4(iii)].",
+     "To show a quadratic from a vertex and a root: write k(x − 3)² − 16, use the point to find k, expand to the given answer [P2 jun2025 7(a)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "No real roots (since 4(x − 3/2)² + 2 ≥ 2 > 0)",
+      "mark": "B1",
+      "why": "consistent with their completed square",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "4(ii)"
+      }
+     },
+     {
+      "line": "r < 0: two distinct real roots",
+      "mark": "M1",
+      "why": "one correct statement relating r to the number of roots",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "4(iii)"
+      }
+     },
+     {
+      "line": "r = 0: one repeated root; r > 0: no real roots",
+      "mark": "A1",
+      "why": "all three cases correct",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "4(iii)"
+      }
+     },
+     {
+      "line": "Minimum point (2, −17)",
+      "mark": "B1",
+      "why": "B1ft for x = 2, B1ft for y = −17",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "2(b)"
+      }
+     },
+     {
+      "line": "(−b, c) = (−3, 2) ⇒ b = 3, c = 2",
+      "mark": "B1",
+      "why": "B2 for both, B1 for one",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "f(x) = k(x − 3)² − 16",
+      "mark": "M1",
+      "why": "form from the minimum point (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "0 = k(1 − 3)² − 16 ⇒ k = 4",
+      "mark": "M1",
+      "why": "use (1, 0) to find k (M1dep*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "4(x − 3)² − 16 = 4x² − 24x + 36 − 16 = 4x² − 24x + 20",
+      "mark": "A1",
+      "why": "expansion shown to the given answer (AG)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "Separation 16(t − 1.5) − 2t² is maximum at t = 4",
+      "mark": "B1",
+      "why": "midpoint of their roots (B1ft)",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "11(c)"
+      }
+     },
+     {
+      "line": "16(4 − 1.5) − 2(4)² = 8 m",
+      "mark": "A1",
+      "why": "M1 evaluate at that t, A1 8 m",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "11(c)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Zero, none or 0 for 'no real roots' [P2 jun2018 4(ii)].",
+     "Differentiating to find the minimum point [P2 jun2019 2(b)], or differentiating the separation function [P2 nov2020 11(c)].",
+     "For the show-that: general quadratic with a derivative condition; verifying both (1, 0) and the stationary point (3, −16); or using symmetry to get roots 1 and 5 [P2 jun2025 7(a)].",
+     "Translating the point back by (−4, 0) and using the original curve [P2 nov2020 5(b)]."
+    ],
+    "refused": [
+     "Answers to 'state the number of roots' inconsistent with their own part (i) [P2 jun2018 4(ii)].",
+     "Omitting the r = 0 case loses the A1 [P2 jun2018 4(iii)].",
+     "Verifying only one of the two conditions (root or minimum) is insufficient for the AG [P2 jun2025 7(a)] (examiners' report: 'sufficient evidence was expected')."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "(a) Write −2x² + 12x − 13 in the form a(x + p)² + q. (b) State the coordinates of the turning point of y = −2x² + 12x − 13 and whether it is a maximum or minimum. (c) State, with a reason, the number of real roots of −2x² + 12x − 13 = 0. [6 marks]",
+    "lines": [
+     {
+      "text": "−2x² + 12x − 13 = −2(x² − 6x) − 13",
+      "mark": "B1",
+      "why": "Take out a = −2 from the x terms only."
+     },
+     {
+      "text": "= −2[(x − 3)² − 9] − 13 = −2(x − 3)² + 18 − 13",
+      "mark": "B1",
+      "why": "(x − 3)², and the −9 is multiplied by −2."
+     },
+     {
+      "text": "= −2(x − 3)² + 5",
+      "mark": "B1",
+      "why": "q = 5 (Python expands back to −2x² + 12x − 13)."
+     },
+     {
+      "text": "Turning point (3, 5)",
+      "mark": "B1",
+      "why": "(−p, q) with p = −3, q = 5."
+     },
+     {
+      "text": "Maximum, because a = −2 < 0",
+      "mark": "B1",
+      "why": "−2(x − 3)² ≤ 0, so y ≤ 5."
+     },
+     {
+      "text": "Two distinct real roots: the maximum value 5 is above the x-axis and the curve goes down to −∞ on both sides",
+      "mark": "B1",
+      "why": "Reasoned from the completed square (check: Δ = 144 − 104 = 40 > 0)."
+     }
+    ],
+    "answer": "−2(x − 3)² + 5; maximum (3, 5); two distinct real roots"
+   },
+   "traps": [
+    "Sign of p: (x + 3)² gives x = −3, so a stationary point at (−3, 2) means b = +3 [P2 nov2020 5(a)].",
+    "Taking k = 1 when building from a vertex: k(x − 3)² − 16 must be scaled to pass through the root [P2 jun2025 7(a)].",
+    "Mixing up the r > 0 and r < 0 cases [P2 jun2018 4(iii)] (examiners' report).",
+    "Evaluating only one body's position instead of the separation [P2 nov2020 11(c)].",
+    "Assuming a minimum when a < 0."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Without expanding, explain why y = 3(x + 1)² + 4 never meets the x-axis, and find the least value of 1/y.",
+     "answer": "3(x + 1)² ≥ 0 so y ≥ 4 > 0. 1/y is largest when y is smallest; y can be arbitrarily large, so 1/y can be made as close to 0 as you like but has no least value (it is always > 0); its greatest value is 1/4 at x = −1."
+    },
+    {
+     "question": "A parabola has vertex (2, −8) and passes through (0, 4). Find its equation in completed-square form and its roots.",
+     "answer": "y = k(x − 2)² − 8; 4 = 4k − 8 ⇒ k = 3. y = 3(x − 2)² − 8; roots: (x − 2)² = 8/3, x = 2 ± √(8/3) = 2 ± (2√6)/3."
+    },
+    {
+     "question": "Show that for a > 0, the vertex form a(x + p)² + q and the discriminant always agree on the number of roots.",
+     "answer": "Expanding, b = 2ap, c = ap² + q, so b² − 4ac = −4aq. With a > 0, Δ > 0 ⇔ q < 0, Δ = 0 ⇔ q = 0, Δ < 0 ⇔ q > 0 — the same three cases."
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "T-complete-square",
+   "name": "Completing the square",
+   "premises": [
+    {
+     "statement": "(x + d)² = x² + 2dx + d² for any number d (expand the brackets).",
+     "kind": "established result"
+    },
+    {
+     "statement": "Adding and subtracting the same number leaves an expression unchanged; taking out a common factor (a(…)) leaves it unchanged.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The target form is a(x + p)² + q (or a(x + b)² + c, p(x + q)² + r — the letters vary between papers; read the question's letters).",
+     "kind": "convention"
+    },
+    {
+     "statement": "A circle with centre (a, b) and radius r has equation (x − a)² + (y − b)² = r² (Pythagoras on the distance from the centre).",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "x² − 6x. Compare with (x + d)² = x² + 2dx + d²: matching 2d = −6 gives d = −3, and (x − 3)² = x² − 6x + 9. That has an extra +9, so x² − 6x = (x − 3)² − 9 [P1 jun2025 3(a)]. Check at x = 1: 1 − 6 = −5 and (1 − 3)² − 9 = 4 − 9 = −5. ✓  With a leading coefficient: 3x² + 24x + 5 = 3(x² + 8x) + 5 = 3[(x + 4)² − 16] + 5 = 3(x + 4)² − 48 + 5 = 3(x + 4)² − 43 [P2 jun2024 1(a)]. Check at x = 0: 3(16) − 43 = 5. ✓",
+   "derivation": [
+    "Goal: rewrite x² + Bx so that x appears only once, inside a square. How you'd think: (x + d)² produces x² + 2dx; to match x² + Bx we need 2d = B, so d = B/2 ('halve the coefficient of x').",
+    "(x + B/2)² = x² + Bx + B²/4 has an extra B²/4, so subtract it: x² + Bx = (x + B/2)² − (B/2)².",
+    "With a leading coefficient a ≠ 1: factor a out of the x² and x terms only: ax² + bx + c = a(x² + (b/a)x) + c. Complete the square inside: a[(x + b/(2a))² − (b/(2a))²] + c.",
+    "Multiply out the square bracket: a(x + b/(2a))² − b²/(4a) + c. So p = b/(2a) and q = c − b²/(4a). The most common error is forgetting to multiply the subtracted (b/(2a))² by a [P2 jun2024 1(a)], [P2 jun2019 2(a)].",
+    "Alternative by comparing coefficients: set ax² + bx + c ≡ a(x + p)² + q = ax² + 2apx + ap² + q and match: x² term gives a; x term gives 2ap = b; constant gives ap² + q = c. Accepted, one B1 for each [P2 jun2024 1(a)].",
+    "For circles: complete the square separately in x and in y: x² + y² − 6x + 9y + 19 = 0 → (x − 3)² − 9 + (y + 9/2)² − 81/4 + 19 = 0 → (x − 3)² + (y + 9/2)² = 41/4. Centre (3, −9/2), radius √41/2 [P2 nov2021 7(a)].",
+    "Why it is worth doing: once in the form a(x + p)² + q, the expression's minimum/maximum, vertex, symmetry line, number of roots, and the transformation from y = x² can all be read off (see R-completed-square)."
+   ],
+   "statement": "For a ≠ 0: ax² + bx + c ≡ a(x + b/(2a))² + c − b²/(4a). Method: (1) factor a from the x² and x terms; (2) halve the new x coefficient to get the number inside the bracket; (3) subtract its square inside the bracket; (4) multiply out the a and collect constants. For a circle x² + y² + Dx + Ey + F = 0: (x + D/2)² + (y + E/2)² = D²/4 + E²/4 − F, centre (−D/2, −E/2), radius √(D²/4 + E²/4 − F).",
+   "beyond_as": [
+    "⚠ For a circle equation, if D²/4 + E²/4 − F ≤ 0 the 'circle' is a single point (= 0) or has no real points (< 0). The exam always gives real circles, but in 'find k' questions you may need r² > 0 as a condition.",
+    "⚠ Completing the square generalises: in more variables it diagonalises quadratic forms, and in integration (A-level Year 2 and beyond) it turns ∫1/(x² + 2x + 5)dx into an arctan integral."
+   ],
+   "history": "Al-Khwarizmi (Baghdad, around 820) solved x² + 10x = 39 by literally completing a square: a square of side x with two 5-by-x rectangles needs a 5-by-5 corner square (25) added to become a full square of side x + 5, area 64, so x + 5 = 8 and x = 3. The algebraic method is that picture written in symbols.",
+   "uses": [
+    "Express a quadratic in the form a(x + b)² + c {complete-the-square}: [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)], [P1 jun2025 3(a)].",
+    "Find a circle's centre and radius, or an unknown from the radius {circle-centre-radius}: [P2 nov2021 7(a)], [P2 jun2022 4], [P1 jun2019 2], [P1 jun2025 3(b)].",
+    "First step of circle-and-tangent geometry {circle-tangent-geometry}: [P1 jun2023 8], [P1 jun2024 8].",
+    "Identify a translation between two quadratic graphs {graph-transformations}: [P2 jun2025 6(b)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "A genuine completing-the-square attempt — 'no marks until an attempt to complete the square' [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)].",
+     "Each of a, the bracket and the constant earns its own B1 [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)].",
+     "For circles, complete the square in both x and y (M1), then centre and radius as separate A marks, radius exact [P2 nov2021 7(a)].",
+     "When the radius is given, set the right-hand side equal to r², not r: 13 − k = 25 [P2 jun2022 4].",
+     "In DR circle geometry, the completed form (x − 3)² + (y − 2)² = 1 is the first M1; centre and radius must be found with no wrong working [P1 jun2023 8]."
+    ],
+    "mark_lines": [
+     {
+      "line": "4x² − 12x + 11 = 4(x − 3/2)² + 2",
+      "mark": "B1",
+      "why": "B1 a = 4, B1 (x − 3/2)², B1 c = 2",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "4(i)"
+      }
+     },
+     {
+      "line": "5x² − 20x + 3 = 5(x − 2)² − 17",
+      "mark": "B1",
+      "why": "B1 p = 5, B1 (x − 2)², B1 r = −17",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2019",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "3x² + 24x + 5 = 3(x + 4)² − 43",
+      "mark": "B1",
+      "why": "B1 a = 3 in form 3(x ± α)², B1 (x + 4)², B1 c = −43",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "1(a)"
+      }
+     },
+     {
+      "line": "(x − 3)² − 9",
+      "mark": "M1",
+      "why": "M1 for (x − 3)² ± k, A1 for −9",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2025",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "(x − 3)² + (y + 9/2)² = 41/4",
+      "mark": "M1",
+      "why": "completes the square for x and y",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "Centre (3, −4.5); r = √41/2",
+      "mark": "A1",
+      "why": "A1 centre, A1 exact radius",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2021",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "(x − 3)² + (y + 2)² = 9 + 4 − k",
+      "mark": "M1",
+      "why": "completing both squares (M1*)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "4"
+      }
+     },
+     {
+      "line": "13 − k = 25 ⇒ k = −12",
+      "mark": "M1",
+      "why": "M1dep* equate to r² = 25, A1 k = −12 (cao)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2022",
+       "q": "4"
+      }
+     },
+     {
+      "line": "(x − 2)² + (y + k/2)² = 4 + k²/4 − 12",
+      "mark": "M1",
+      "why": "complete the square (M1*), A1 correct constants",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "2"
+      }
+     },
+     {
+      "line": "k²/4 − 8 = 1 ⇒ k = ±6",
+      "mark": "M1",
+      "why": "M1dep* radius² = 1, A1 k = ±6",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "2"
+      }
+     },
+     {
+      "line": "x² − 6x + 8 = (x − 3)² − 1",
+      "mark": "M1",
+      "why": "M1 attempt, A1 correct; then B1 translation, A1 vector (3, −2)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "6(b)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Comparing coefficients: one B1 each for a, b, c [P2 jun2024 1(a)].",
+     "Writing '= 0' after the expression is ignored [P2 jun2024 1(a)].",
+     "Comparing with (x − 2)² + (y − b)² = 1 for the circle [P1 jun2019 2]; + or − instead of ± until the final answer [P1 jun2019 2].",
+     "Differentiating to find the minimum (3, −1) instead of completing the square [P2 jun2025 6(b)].",
+     "Tangent route via y = mx + 1 and discriminant = 0 instead of geometry [P1 jun2023 8]."
+    ],
+    "refused": [
+     "No credit for a result not obtained by an attempt to complete the square (e.g. guessed form) [P2 jun2018 4(i)].",
+     "(2x − 3)² + 2 is not in the stated form a(x + b)² + c [P2 jun2018 4(i)] (examiners' report).",
+     "Centre/radius obtained with wrong working (nfww) [P1 jun2023 8]; k from 13 − k = 5 [P2 jun2022 4]."
+    ],
+    "dr": "Completing the square is not itself marked as DR, but it is the opening M1 in the DR circle geometry question [P1 jun2023 8], where the completed equation, centre and radius must all be visible."
+   },
+   "worked_example": {
+    "question": "Express 2x² + 5x + 3 in the form a(x + b)² + c, and hence state the coordinates of the minimum point of y = 2x² + 5x + 3. [4 marks]",
+    "lines": [
+     {
+      "text": "2x² + 5x + 3 = 2(x² + (5/2)x) + 3",
+      "mark": "B1",
+      "why": "a = 2 taken out of the x² and x terms only."
+     },
+     {
+      "text": "= 2[(x + 5/4)² − 25/16] + 3",
+      "mark": "B1",
+      "why": "Half of 5/2 is 5/4; subtract (5/4)² = 25/16 inside the bracket."
+     },
+     {
+      "text": "= 2(x + 5/4)² − 25/8 + 3 = 2(x + 5/4)² − 1/8",
+      "mark": "B1",
+      "why": "Multiply the −25/16 by 2 before adding 3 (Python expands back to 2x² + 5x + 3)."
+     },
+     {
+      "text": "Minimum point (−5/4, −1/8)",
+      "mark": "B1",
+      "why": "Vertex (−b, c); minimum since a = 2 > 0."
+     }
+    ],
+    "answer": "2(x + 5/4)² − 1/8; minimum (−5/4, −1/8)"
+   },
+   "traps": [
+    "Not factoring out a before halving: 4x² − 12x completed as (2x − 3)² or with b = −6 [P2 jun2018 4(i)].",
+    "Forgetting to multiply the subtracted square by a: c = −16 + 5 = −11 instead of −43 [P2 jun2024 1(a)]; r = −1 instead of −17 [P2 jun2019 2(a)].",
+    "Dividing everything by a: −43/3 [P2 jun2024 1(a)] — that changes the expression unless you are solving '= 0'.",
+    "Circle: radius vs r² confusion, 13 − k = 5 [P2 jun2022 4]; sign error in centre (−3, −2) for (3, 2) [P1 jun2023 8].",
+    "Assuming the radius is 4 from 16 without completing the square [P1 jun2024 8] (examiners' report).",
+    "Translation vector y-component −1 instead of −2, forgetting the original vertex of x² + 1 is (0, 1) [P2 jun2025 6(b)]."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "Using only the completed square, find the range of values of k for which x² − 8x + k > 0 for all real x.",
+     "answer": "x² − 8x + k = (x − 4)² + k − 16 ≥ k − 16, with equality at x = 4. It is positive for all x exactly when k − 16 > 0, i.e. k > 16."
+    },
+    {
+     "question": "x² + y² + 4x − 2y + k = 0 is a circle. For which k? What is its radius when k = −20?",
+     "answer": "(x + 2)² + (y − 1)² = 5 − k. Need 5 − k > 0, i.e. k < 5. k = −20: r² = 25, r = 5."
+    },
+    {
+     "question": "Explain why completing the square on ax² + bx + c and solving a(x + p)² + q = 0 reproduces the quadratic formula.",
+     "answer": "p = b/(2a), q = c − b²/(4a). Then (x + b/(2a))² = (b² − 4ac)/(4a²), so x = −b/(2a) ± √(b² − 4ac)/(2a), which is the formula."
+    }
+   ],
+   "questions": 11
   }
  ]
 }
