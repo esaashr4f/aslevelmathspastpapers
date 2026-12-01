@@ -5504,6 +5504,448 @@
    "questions": 14
   },
   {
+   "id": "R-exp-derivative",
+   "name": "Gradient of e^(kx)",
+   "premises": [
+    {
+     "statement": "The derivative dy/dx (the gradient function) is the limit of (f(x + h) − f(x))/h as h → 0.",
+     "kind": "definition"
+    },
+    {
+     "statement": "e is the number (≈ 2.718281828) for which the gradient of y = eˣ at x = 0 equals 1, i.e. lim (eʰ − 1)/h = 1 as h → 0.",
+     "kind": "definition"
+    },
+    {
+     "statement": "Laws of indices: e^(a + b) = eᵃeᵇ.",
+     "kind": "established result"
+    },
+    {
+     "statement": "The gradient of a curve stretched horizontally by factor 1/k (replacing x by kx) is k times the original gradient at the corresponding point (y-values unchanged, x-distances shrunk by k).",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "Numerically: (e^(0.001) − 1)/0.001 = 1.0005, close to 1, so the gradient of eˣ at 0 is 1. At x = 2: (e^2.001 − e²)/0.001 = 7.3928 and e² = 7.3891 — the gradient equals the height. For e^(3x) at x = 2, gradient 3e⁶ ≈ 1210 [P1 jun2023 4(b)]: three times the height e⁶ ≈ 403.4. For 2ˣ at x = 0, (2^0.001 − 1)/0.001 ≈ 0.6934 ≈ ln 2: other bases give a constant multiple, and e is the base where that multiple is exactly 1.",
+   "derivation": [
+    "Gradient of eˣ from first principles: (e^(x + h) − eˣ)/h = eˣ(eʰ − 1)/h (premise 3). As h → 0, (eʰ − 1)/h → 1 (premise 2, the defining property of e). So d/dx eˣ = eˣ.",
+    "Gradient of e^(kx): (e^(k(x + h)) − e^(kx))/h = e^(kx) × (e^(kh) − 1)/h = e^(kx) × k × (e^(kh) − 1)/(kh). As h → 0, kh → 0 too, so the last factor → 1. Result: k e^(kx). How you'd think: replacing x by kx squeezes the graph horizontally by factor k, making every slope k times steeper (premise 4).",
+    "Consequence: if y = Ae^(kt) then dy/dt = kAe^(kt) = ky. The rate of change is proportional to the current amount. This is WHY exponential functions model population growth (births ∝ population) and radioactive decay (decays ∝ remaining nuclei): the proportional-rate assumption forces the exponential form.",
+    "Constants: d/dx(Ae^(kx) + c) = Ake^(kx); added constants vanish, multipliers stay [P2 jun2018 6(iii)].",
+    "Sign: k < 0 gives a negative gradient — decay — and the size of the gradient shrinks as y does."
+   ],
+   "statement": "For any constant k: d/dx (e^(kx)) = k e^(kx). Hence if y = Ae^(kx), dy/dx = ky: the rate of change is proportional to y, with constant of proportionality k.",
+   "beyond_as": [
+    "⚠ The proof above leans on the limit (eʰ − 1)/h → 1, which is taken as the definition of e. Rigorous definitions of e (as lim (1 + 1/n)ⁿ or as the series Σ1/n!) prove this limit; AS just uses the fact.",
+    "⚠ d/dx(aˣ) = aˣ ln a for other bases (A-level Year 2), consistent with aˣ = e^(x ln a). At AS only e^(kx) is differentiated.",
+    "⚠ The converse — 'rate proportional to amount implies exponential' — is the differential equation dy/dt = ky, whose solution y = Ae^(kt) is A-level Year 2 content. AS asks you to state and use the forward direction."
+   ],
+   "history": "The constant e first appeared in Jacob Bernoulli's study of continuous compound interest (1683): (1 + 1/n)ⁿ approaches about 2.718 as interest is compounded more often. Euler named it e and showed (1748) that eˣ equals its own derivative, making it the 'natural' exponential.",
+   "uses": [
+    "State/interpret that the rate of change is proportional to the amount {exponential-model-context}: [P2 specimen 3(a)].",
+    "Find a model constant from an initial rate {exponential-model-context}: [P2 jun2018 6(iii)].",
+    "Gradient and tangent to an exponential curve {tangent-normal-curve}: [P1 jun2019 7(a)], [P1 jun2019 7(b)], [P1 jun2023 4(b)], [P2 jun2024 5(a)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Write the derivative explicitly: dy/dx = 3e^(3x) (M1) before substituting [P1 jun2023 4(b)]; dy/dx = 3e^(3x) − 21 (B1) [P2 jun2024 5(a)].",
+     "For a model, differentiate, substitute t = 0, equate to the rate with the right sign [P2 jun2018 6(iii)].",
+     "'State what this implies' needs the proportionality in context: 'the rate of increase of membership is proportional to (twice) the membership' [P2 specimen 3(a)].",
+     "Answer forms: ln a exactly (x = ln 2, not ⅓ ln 8) [P2 jun2024 5(a)]; 3e⁶ or 1210 [P1 jun2023 4(b)].",
+     "For a show-that tangent, write the tangent equation and explicitly show (0, 0) satisfies it [P1 jun2019 7(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "dm/dt = 300e^(2t) = 2m",
+      "mark": "M1",
+      "why": "uses gradient of e^(kx) = ke^(kx)",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "The rate of increase of membership is proportional to the membership (twice it)",
+      "mark": "E1",
+      "why": "interpretation in context",
+      "evidence": {
+       "paper": 2,
+       "slug": "specimen",
+       "q": "3(a)"
+      }
+     },
+     {
+      "line": "dT/dt = −ake^(−kt) = −75ke^(−kt)",
+      "mark": "B1",
+      "why": "derivative of the model",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iii)"
+      }
+     },
+     {
+      "line": "t = 0: 75k = 15",
+      "mark": "M1",
+      "why": "substitute t = 0, equate to ±15",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iii)"
+      }
+     },
+     {
+      "line": "k = 1/5",
+      "mark": "A1",
+      "why": "ft 15/their a",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(iii)"
+      }
+     },
+     {
+      "line": "dy/dx = ke^(kx)",
+      "mark": "B1",
+      "why": "standard result",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(a)"
+      }
+     },
+     {
+      "line": "k = 1/2, x = 2: gradient = (1/2)e¹ = e/2",
+      "mark": "M1",
+      "why": "M1 substitute into (a), A1ft e/2",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "y − e = (e/2)(x − 2) ⇒ y = (e/2)x, which passes through (0, 0)",
+      "mark": "M1",
+      "why": "M1 tangent through (2, e), A1 shown through origin",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(b)"
+      }
+     },
+     {
+      "line": "dy/dx = 3e^(3x); at x = 2: 3e⁶",
+      "mark": "M1",
+      "why": "ke^(3x) form (or 3e^(3×2) seen)",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "= 1210 (3 s.f.)",
+      "mark": "A1",
+      "why": "3e⁶ or 1210",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2023",
+       "q": "4(b)"
+      }
+     },
+     {
+      "line": "3e^(3x) − 21 = 3 ⇒ e^(3x) = 8",
+      "mark": "M1",
+      "why": "B1 derivative; M1* set = 3 and rearrange",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "5(a)"
+      }
+     },
+     {
+      "line": "3x = ln 8 ⇒ x = ln 2",
+      "mark": "A1",
+      "why": "M1dep* take ln; A1 in the form ln a",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2024",
+       "q": "5(a)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "Decimals throughout (1.36 or 1.35 for e/2) [P1 jun2019 7(b)].",
+     "Verifying that (0, 0) satisfies the tangent [P1 jun2019 7(b)].",
+     "isw an inaccurate decimal after 3e⁶ [P1 jun2023 4(b)].",
+     "Not stating a = 2 explicitly [P2 jun2024 5(a)]."
+    ],
+    "refused": [
+     "Saying only 'it increases' [P2 specimen 3(a)] (no proportionality: both marks lost).",
+     "The perpendicular gradient as the final answer; answer only: SC B1 [P1 jun2023 4(b)].",
+     "(1/3) ln 8 left as the final answer when ln a is required [P2 jun2024 5(a)] (examiners' report).",
+     "Final A1 in [P1 jun2019 7(b)] has no follow-through."
+    ],
+    "dr": null
+   },
+   "worked_example": {
+    "question": "The curve C has equation y = 4e^(−0.5x). (a) Show that dy/dx = −0.5y. (b) Find the exact x-coordinate of the point on C where the gradient is −1. [5 marks]",
+    "lines": [
+     {
+      "text": "dy/dx = 4 × (−0.5)e^(−0.5x) = −2e^(−0.5x)",
+      "mark": "M1 A1",
+      "why": "d/dx e^(kx) = ke^(kx) with k = −0.5; the 4 is a multiplier."
+     },
+     {
+      "text": "= −0.5 × 4e^(−0.5x) = −0.5y",
+      "mark": "A1",
+      "why": "Rewrite in terms of y (rate proportional to y)."
+     },
+     {
+      "text": "−2e^(−0.5x) = −1 ⇒ e^(−0.5x) = 1/2",
+      "mark": "M1",
+      "why": "Set the gradient equal to −1 and isolate the exponential."
+     },
+     {
+      "text": "−0.5x = ln(1/2) = −ln 2 ⇒ x = 2 ln 2",
+      "mark": "A1",
+      "why": "Exact; Python: 1.386, and dy/dx there = −1.000."
+     }
+    ],
+    "answer": "x = 2 ln 2"
+   },
+   "traps": [
+    "Derivatives like kxe^(kx), xe^(kx), 3xe^(3x) or e^(3x) [P1 jun2019 7(a)], [P1 jun2023 4(b)], [P2 jun2024 5(a)] (examiners' reports).",
+    "Finding ln y instead of dy/dx [P1 jun2019 7(a)].",
+    "Using y = 1 at x = 2 instead of y = e on y = e^(x/2) [P1 jun2019 7(b)].",
+    "Using the normal gradient for a tangent [P1 jun2019 7(b)], [P1 jun2023 4(b)].",
+    "Substituting the RATE as a temperature (85 = 25 + ae^(−k)) [P2 jun2018 6(iii)] (examiners' report).",
+    "Taking logs of each term of 3e^(3x) − 21 = 3 separately [P2 jun2024 5(a)] (examiners' report)."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "A population P = 500e^(0.04t). Without differentiating twice, explain why the population's growth rate doubles when the population doubles.",
+     "answer": "dP/dt = 0.04P, which is proportional to P; doubling P doubles 0.04P."
+    },
+    {
+     "question": "Using only the facts d/dx eˣ = eˣ and the chain idea of horizontal stretches, find d/dx e^(x/3) and check it numerically at x = 0.",
+     "answer": "Horizontal stretch by factor 3 divides gradients by 3: (1/3)e^(x/3). At 0: 1/3. Numerically (e^(0.001/3) − 1)/0.001 ≈ 0.33339."
+    },
+    {
+     "question": "Why must k be negative for a model of a cooling drink T = 20 + 60e^(kt)?",
+     "answer": "dT/dt = 60ke^(kt) has the sign of k; the drink's temperature decreases, so dT/dt < 0, so k < 0. Also T must approach 20 as t grows, which needs e^(kt) → 0."
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "R-exp-graphs",
+   "name": "Exponential and log graphs",
+   "premises": [
+    {
+     "statement": "For a > 0, aˣ > 0 for every real x, and a⁰ = 1.",
+     "kind": "established result"
+    },
+    {
+     "statement": "For a > 1, aˣ is increasing; for 0 < a < 1 it is decreasing. As x → −∞, aˣ → 0 (a > 1), and as x → +∞, aˣ → ∞.",
+     "kind": "established result"
+    },
+    {
+     "statement": "ln x is the inverse function of eˣ; the graph of an inverse function is the reflection of the original graph in the line y = x.",
+     "kind": "established result"
+    },
+    {
+     "statement": "Graph transformations: y = A + Bf(x) is y = f(x) stretched vertically by B then translated up by A.",
+     "kind": "established result"
+    }
+   ],
+   "concrete_case": "y = 2ˣ: x = −3, −1, 0, 1, 3 give 0.125, 0.5, 1, 2, 8. Never zero, never negative; doubles for each step right; flattens towards the x-axis on the left. y = eˣ is the same shape through (0, 1) with gradient 1 there. Swap x and y: y = ln x passes through (1, 0), and ln x → −∞ as x → 0⁺ (the y-axis is an asymptote). A model: T = 25 + 75e^(−t/5): T(0) = 100, T(5) = 52.6, T(20) = 26.4 — it approaches 25 but never reaches it [P2 jun2018 6(ii)].",
+   "derivation": [
+    "y = aˣ (a > 1): always positive (premise 1), so the graph lies above the x-axis; passes through (0, 1); increasing; as x → −∞, aˣ → 0, so y = 0 is a horizontal asymptote.",
+    "y = a⁻ˣ = (1/a)ˣ is the reflection in the y-axis: decreasing, still through (0, 1), still asymptote y = 0.",
+    "y = ln x: reflection of y = eˣ in y = x (premise 3). So (0, 1) ↦ (1, 0), the asymptote y = 0 ↦ x = 0, and the domain is x > 0 (because eˣ only outputs positive numbers). ln x is increasing but very slowly: ln 1000 ≈ 6.9.",
+    "Models y = A + Be^(−kt) (k > 0): e^(−kt) → 0 as t → ∞, so y → A: the horizontal asymptote y = A is the long-term value (e.g. room temperature). At t = 0, y = A + B: the initial value. This is how to interpret constants in context [P2 jun2018 6(ii)].",
+    "Intersections: solving 3eˣ = 1 − 2e^(x/2) means finding x where the graphs meet; because e^(x/2) > 0, the root e^(x/2) = −1 of the hidden quadratic is impossible, leaving exactly one intersection [P1 jun2019 7(c)].",
+    "Sketching y = ln x with y = k/x: ln x increases through (1, 0) from −∞; k/x decreases from +∞ to 0 in the first quadrant, so they cross exactly once there; in the third quadrant ln x does not exist [P2 nov2020 2(a)]."
+   ],
+   "statement": "y = aˣ (a > 1) and y = eˣ: domain all real x, range y > 0, through (0, 1), increasing, horizontal asymptote y = 0. y = e^(−x): decreasing, same intercept and asymptote. y = ln x: domain x > 0, range all reals, through (1, 0), increasing, vertical asymptote x = 0; it is the reflection of y = eˣ in y = x. y = A + Be^(−kt) (k > 0) starts at A + B and tends to A.",
+   "beyond_as": [
+    "⚠ 'Exponential growth' in reality never continues forever: models y = Ae^(kt) predict unbounded values, while real populations level off (logistic models, A-level Further / university). Exam questions ask you to criticise this [spec 1.06i].",
+    "⚠ A horizontal asymptote describes behaviour as t → ∞ only; the model T = 25 + 75e^(−t/5) never actually reaches 25, but a measured temperature does (to within measurement error) — another modelling limitation."
+   ],
+   "history": "Napier's original logarithms were based on a geometric comparison of a point moving at constant speed with one slowing in proportion to its remaining distance — essentially the exponential decay curve. The graph of ln x as the area under 1/x was found by Grégoire de Saint-Vincent and Alphonse de Sarasa (1640s–1649).",
+   "uses": [
+    "Interpret constants in an exponential model (long-term value) {exponential-model-context}: [P2 jun2018 6(ii)].",
+    "Intersections of exponential curves via a hidden quadratic, rejecting negative exponentials {polynomial-in-disguise}: [P1 jun2019 7(c)], [P2 jun2025 8(b)].",
+    "Sketch y = ln x with another curve {curve-sketching}: [P2 nov2020 2(a)].",
+    "Logical connectives with ln {logic-connectives}: [P2 jun2018 3(iii)]."
+   ],
+   "working": {
+    "what_examiners_expect": [
+     "Interpretations must be in context: '25 is room temperature, the temperature the water approaches over time' — not 'the asymptote' alone [P2 jun2018 6(ii)].",
+     "When a quadratic in eˣ (or e^y) gives a negative root, state that it is impossible because eˣ > 0 (B1) [P1 jun2019 7(c)], [P2 jun2025 8(b)].",
+     "ln x sketch: in quadrants 1 and 4, y-axis asymptote, through (1, 0) [P2 nov2020 2(a)].",
+     "Exact coordinates as logs: (ln(1/9), 1/3) [P1 jun2019 7(c)]; P(ln 7, ln 3) [P2 jun2025 8(b)]."
+    ],
+    "mark_lines": [
+     {
+      "line": "25 is the room temperature: the value T approaches in the long term",
+      "mark": "B1",
+      "why": "contextual meaning of the asymptote",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "6(ii)"
+      }
+     },
+     {
+      "line": "3eˣ = 1 − 2e^(x/2) ⇒ 3u² + 2u − 1 = 0 with u = e^(x/2)",
+      "mark": "M1",
+      "why": "M1 equate, M1 quadratic",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "(3u − 1)(u + 1) = 0; e^(x/2) = −1 has no solutions",
+      "mark": "B1",
+      "why": "stated rejection",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "e^(x/2) = 1/3 ⇒ x = 2 ln(1/3) = −ln 9; point (ln(1/9), 1/3)",
+      "mark": "A1",
+      "why": "A1 u, A1 x, A1 point",
+      "evidence": {
+       "paper": 1,
+       "slug": "jun2019",
+       "q": "7(c)"
+      }
+     },
+     {
+      "line": "(3e^y + 13)(e^y − 3) = 0",
+      "mark": "B1",
+      "why": "factorise (or formula)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "e^y = 3 only, as e^y ≠ −13/3",
+      "mark": "B1",
+      "why": "other root rejected (crossing out accepted here)",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "y = ln 3; substitute to find x = ln 7: P(ln 7, ln 3)",
+      "mark": "M1",
+      "why": "M1 y, M1 substitute, A1 P cao",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2025",
+       "q": "8(b)"
+      }
+     },
+     {
+      "line": "y = ln x in quadrants 1 and 4 with the y-axis as asymptote",
+      "mark": "B1",
+      "why": "correct ln x",
+      "evidence": {
+       "paper": 2,
+       "slug": "nov2020",
+       "q": "2(a)"
+      }
+     },
+     {
+      "line": "P ⇒ Q",
+      "mark": "B1",
+      "why": "ln y < 0 ⇒ y < 1",
+      "evidence": {
+       "paper": 2,
+       "slug": "jun2018",
+       "q": "3(iii)"
+      }
+     }
+    ],
+    "accepted_alternatives": [
+     "'room temperature', 'minimum', 'lowest' [P2 jun2018 6(ii)].",
+     "Decimals throughout; one sign error in forming the quadratic for M1 [P1 jun2019 7(c)].",
+     "Quadratic formula with both roots shown [P2 jun2025 8(b)].",
+     "Slight drift from the asymptote at one end [P2 nov2020 2(a)]."
+    ],
+    "refused": [
+     "'initial' temperature for 25 [P2 jun2018 6(ii)].",
+     "Extra intersection points: final A0 [P1 jun2019 7(c)].",
+     "ln x crossing the y-axis, or curves meeting more than once [P2 nov2020 2(a)]."
+    ],
+    "dr": "[P2 jun2025 8(b)] is DR: the quadratic in e^y factorised or solved by formula with both roots shown, and the negative root rejected explicitly. Note the scheme there accepts crossing out the rejected root."
+   },
+   "worked_example": {
+    "question": "The curve C has equation y = 3 − 2e^(−x). (a) State the coordinates where C meets the y-axis and the equation of its horizontal asymptote. (b) Find the exact x-coordinate where C meets the x-axis. (c) Sketch C. [6 marks]",
+    "lines": [
+     {
+      "text": "x = 0: y = 3 − 2 = 1, so (0, 1)",
+      "mark": "B1",
+      "why": "e⁰ = 1."
+     },
+     {
+      "text": "As x → ∞, e^(−x) → 0, so y → 3: asymptote y = 3",
+      "mark": "B1",
+      "why": "Long-term value."
+     },
+     {
+      "text": "3 − 2e^(−x) = 0 ⇒ e^(−x) = 3/2",
+      "mark": "M1",
+      "why": "Isolate the exponential."
+     },
+     {
+      "text": "−x = ln(3/2) ⇒ x = −ln(3/2) = ln(2/3)",
+      "mark": "A1",
+      "why": "Exact; ≈ −0.405 (Python)."
+     },
+     {
+      "text": "Increasing curve, crossing the x-axis at ln(2/3), through (0, 1), approaching y = 3 from below; y → −∞ as x → −∞",
+      "mark": "B1 B1",
+      "why": "Shape (reflected and stretched e^(−x), shifted up 3) and labelled features."
+     }
+    ],
+    "answer": "(0, 1); y = 3; x = ln(2/3)"
+   },
+   "traps": [
+    "Geometric instead of contextual interpretation of a constant [P2 jun2018 6(ii)] (examiners' report).",
+    "Keeping e^(x/2) = −1 as a solution, or giving extra points [P1 jun2019 7(c)].",
+    "Poor ln x sketches: crossing the y-axis, wrong quadrant [P2 nov2020 2(a)] (examiners' report).",
+    "Rejection by crossing out: accepted in [P2 jun2025 8(b)] but NOT for sin x = −3 in other papers — always write a reason."
+   ],
+   "reasoning_checks": [
+    {
+     "question": "How many solutions does eˣ = 1 − x² have? Decide using the shapes of the two graphs and a few values, then locate them.",
+     "answer": "Both curves pass through (0, 1), so x = 0 is one solution. For x > 0, eˣ > 1 ≥ 1 − x², so no more. For x < 0: at x = −1, eˣ ≈ 0.37 > 0 = 1 − x²; at x = −0.5, eˣ ≈ 0.61 < 0.75. The sign change gives a second solution between −1 and −0.5 (≈ −0.715). For x < −1, 1 − x² < 0 < eˣ. So exactly two solutions."
+    },
+    {
+     "question": "Using reflection in y = x, explain why ln x < x − 1 for all x > 0 except x = 1.",
+     "answer": "eˣ ≥ 1 + x (the tangent at (0, 1) lies below the convex curve). Reflect in y = x: the tangent y = 1 + x reflects to y = x − 1, which lies above y = ln x, touching at (1, 0)."
+    },
+    {
+     "question": "A model y = 40 − 30e^(−0.2t). Give the initial value, the long-term value, and the time when y = 25.",
+     "answer": "Initial 10; long-term 40; 30e^(−0.2t) = 15 ⇒ e^(−0.2t) = 1/2 ⇒ t = 5 ln 2 ≈ 3.47."
+    }
+   ],
+   "questions": 5
+  },
+  {
    "id": "T-complete-square",
    "name": "Completing the square",
    "premises": [
