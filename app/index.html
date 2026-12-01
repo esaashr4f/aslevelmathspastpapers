@@ -1341,7 +1341,7 @@ function mapSvg(model, W) {
     }
   });
   let edges = '';
-  if (model.edges) model.edges.forEach(([a, b], i) => { const p = pos[a], q = pos[b]; if (!p || !q || p[3] === 'found' || q[2] - p[2] > 1) return; // pencil lines only between neighbouring bands; foundations are linked from each node page const x1 = p[0] + NW / 2, y1 = p[1] + NH, x2 = q[0] + NW / 2, y2 = q[1]; const far = Math.abs(y2 - y1) > 3 * NH; edges += `<path class="mapedge${far ? ' b' : ''}" d="M${x1} ${y1} C ${x1 + jit(i, 14)} ${(y1 + y2) / 2 + 8}, ${x2 + jit(i + 7, 14)} ${(y1 + y2) / 2 - 8}, ${x2} ${y2}"/>`; });
+  if (model.edges) model.edges.forEach(([a, b], i) => { const p = pos[a], q = pos[b]; if (!p || !q || p[3] === 'found' || q[2] - p[2] > 1) return; /* pencil lines only between neighbouring bands; foundations are linked from each node page */ const x1 = p[0] + NW / 2, y1 = p[1] + NH, x2 = q[0] + NW / 2, y2 = q[1]; const far = Math.abs(y2 - y1) > 3 * NH; edges += `<path class="mapedge${far ? ' b' : ''}" d="M${x1} ${y1} C ${x1 + jit(i, 14)} ${(y1 + y2) / 2 + 8}, ${x2 + jit(i + 7, 14)} ${(y1 + y2) / 2 - 8}, ${x2} ${y2}"/>`; });
   const defs = `<defs><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></defs>`;
   return `<svg width="${W}" height="${y}" viewBox="0 0 ${W} ${y}" role="img" aria-label="The Map: nodes in learning order">${defs}<g filter="url(#pencil)">${edges}</g>${out}</svg>`;
 }

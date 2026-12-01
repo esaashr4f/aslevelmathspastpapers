@@ -21,8 +21,9 @@ def N(id, title, area, k, spec, statement, tf, der, beyond=(), notes="",
                       what=list(what), extra_deps=list(extra_deps), chk=chk))
 
 
-def W(id, question, steps, deps):
-    WHY.append(dict(id=id, question=question, answer_steps=list(steps), depends_on=list(deps)))
+def W(id, question, steps, deps, chk=None):
+    """steps = [(text, because_id)]; chk = optional Python asserts for any numbers."""
+    WHY.append(dict(id=id, question=question, answer_steps=list(steps), depends_on=list(deps), chk=chk))
 
 
 def I(id, area, title, statement, consequences):
