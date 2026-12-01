@@ -34,3 +34,8 @@
 - Repeat errors across years: integrating velocity without splitting where direction changes (distance vs displacement: nov2020, jun2022, jun2023);
   new acceleration after a string breaks/slackens (2018, 2019, 2022, 2023, 2025); set/interval notation (2022–2025); exact answers ignored (2022, 2024, 2025).
 - Nov 2020 report is brief (lists of challenging vs well-done questions), so its verdicts are coarser.
+
+## Paper 2 knowledge tags (233 parts)
+- Most needed by marks: T-solve-quadratic 107, V-detailed-reasoning 101, V-show-that 91, R-power-rule-diff 87, R-power-rule-int 83, V-exact 83, then suvat/kinematics/N2L.
+- Reconcile at merge: P2 agent used V-determine ONLY for "describe fully" transformation parts; apply the same rule to P1 tags.
+- Possible new items: sector area in degrees, prism surface area/volume, average speed; trig models in context (period/range).
