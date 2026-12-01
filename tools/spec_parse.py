@@ -1,4 +1,5 @@
-"""Parse the H230 spec's detailed content (section 2f) into spec/outcomes.json.
+"""NOTE: spec/outcomes.json is now hand-corrected from the rendered PDF pages; this script only writes spec/outcomes.parsed.json for reference.
+Parse the H230 spec's detailed content (section 2f) into spec/outcomes.json.
 Each outcome: code (1.02d), section (1.02), section title, topic (subject-content column), text, guidance.
 Run: python3 -I tools/spec_parse.py"""
 import json, os, re, subprocess
@@ -46,6 +47,6 @@ for o in outcomes:
     o['section_title'] = sections.get(o['section'], '')
     o['text'] = re.sub(r'\s+', ' ', o['text']); o['guidance'] = re.sub(r'\s+', ' ', o['guidance'])
 json.dump({'qualification': 'OCR AS Level Mathematics A (H230)', 'sections': sections, 'outcomes': outcomes},
-          open(os.path.join(ROOT, 'spec/outcomes.json'), 'w'), indent=1, ensure_ascii=False)
+          open(os.path.join(ROOT, 'spec/outcomes.parsed.json'), 'w'), indent=1, ensure_ascii=False)
 print(len(sections), 'sections', len(outcomes), 'outcomes')
 for k, v in sections.items(): print(k, v, sum(o['section'] == k for o in outcomes))
