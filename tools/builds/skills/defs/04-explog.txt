@@ -275,10 +275,10 @@ C 1.06h
 W B1: prediction from the line or model
 W E1: reason it may be unreliable (outside the data range; model may not continue)
 Q log y = 2.5 − 0.2x. When is y < 20? [2]
-L log 20 = 1.301; 2.5 − 0.2x < 1.301, x > 6.0 so week 7 || B1 || predict
+L log 20 = 1.301; 2.5 − 0.2x < 1.301 gives x > 5.995, so week 6 || B1 || predict
 L extrapolation: the trend may not continue || E1 || caution
-A week 7
-V solve(Float('2.5')-Float('0.2')*x-log(20,10),x)[0]>6
+A week 6
+V 5.99 < float(solve(Rational(5,2)-Rational(1,5)*x-log(20,10),x)[0]) < 6
 
 @decay EXPLOG learn-last
 S Use exponential decay and half-life: N = N₀e^(−kt) with half-life ln 2 / k.
