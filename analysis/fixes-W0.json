@@ -1,0 +1,554 @@
+{
+ "about": "W0 fixes: errors found by walkthrough builders in the analysis data, each verified against the question paper, mark scheme and examiners' report (pages rendered as images where the maths mattered), then fixed at source and everywhere they had propagated (data/walkthroughs not touched; it was already correct). app/data/*.json was then regenerated with python3 tools/merge.py.",
+ "verified": [
+  {
+   "issue": "P2 nov2020 7(a)",
+   "source": "p2-nov2020-qp.pdf p.5 (rendered): 'k = √a + b and a and b are integers'; p2-nov2020-ms.pdf 7(a) A1 guidance 'a = 2, b = −1'; V = (√2 − 1)x(300 − x²).",
+   "verdict": "analysis had the form as a + b√2 and a = −1, b = 1: wrong."
+  },
+  {
+   "issue": "P2 jun2023 Q1 (examiners)",
+   "source": "p2-jun2023-qp Q1: kx² + 3x + k = 0 has no real roots; MS A1 k < −3/2 or k > 3/2 (oe set notation with ∪); ER p.5 (rendered): critical values ±2/3, ±3/4 seen, only positive c.v., final answers 'k > ±3/2' or '−3/2 < k < 3/2' wrong, A1 refused if 'and' used.",
+   "verdict": "Condition needed is Δ < 0, i.e. 9 − 4k² < 0, so k² > 9/4 (a k² > c case, not k² < c). Good-practice/fix text was wrong."
+  },
+  {
+   "issue": "P2 jun2024 Q6 (examiners)",
+   "source": "ER: 'used 48 rather than -48'; 'unnecessarily found the second derivative … substituted x = 2, set it to zero and obtained a value for a'. QP: shaded region below the x-axis, area 48; MS: integral from 0 to 2 = −48.",
+   "verdict": "Error was the sign of the area integral, not of the gradient."
+  },
+  {
+   "issue": "P2 jun2025 3(b) (examiners)",
+   "source": "ER p.7 (rendered): 'An answer of only √5/3 scored A0'; MS p.13 (rendered): √5/3 cao A1, '±√5/3 only is M1 A0'; QP: 'Hence find the exact value of sin CAB'.",
+   "verdict": "Reworded: a bare √5/3 with no working scored A0; √5/3 itself is the correct answer."
+  },
+  {
+   "issue": "P2 specimen 5(b)",
+   "source": "MS: 'q ≈ 0.63 … Accept q in [0.6, 0.7]'; 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'.",
+   "verdict": "Nothing claimed 320 was the only answer, but the analysis answer/marking points omitted the accepted ranges; ranges added."
+  }
+ ],
+ "changes": [
+  {
+   "file": "analysis/p2-nov2020.json",
+   "path": "parts[q=7(a)].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "QP p2 nov2020 Q7(a) reads 'k = √a + b'; MS A1: 'a = 2, b = −1'."
+  },
+  {
+   "file": "analysis/p2-nov2020.json",
+   "path": "parts[q=7(a)].answer",
+   "old": "given form; k = √2 − 1 (a = −1, b = 1)",
+   "new": "given form; k = √2 − 1 (a = 2, b = −1)",
+   "reason": "QP p2 nov2020 Q7(a) reads 'k = √a + b'; MS A1: 'a = 2, b = −1'."
+  },
+  {
+   "file": "analysis/p2-nov2020.json",
+   "path": "parts[q=7(a)].pitfalls[1]",
+   "old": "Not rationalising so k not in form a + b√2",
+   "new": "Not rationalising so k not in form √a + b",
+   "reason": "QP p2 nov2020 Q7(a) reads 'k = √a + b'; MS A1: 'a = 2, b = −1'."
+  },
+  {
+   "file": "analysis/p2-nov2020.json",
+   "path": "parts[q=7(a)].marking_points[5].point",
+   "old": "V = (√2 − 1)x(300 − x²)",
+   "new": "V = (√2 − 1)x(300 − x²), so a = 2, b = −1",
+   "reason": "QP p2 nov2020 Q7(a) reads 'k = √a + b'; MS A1: 'a = 2, b = −1'."
+  },
+  {
+   "file": "analysis/p2-specimen.json",
+   "path": "parts[q=5(b)].answer",
+   "old": "q ≈ 0.63, p ≈ 320",
+   "new": "q ≈ 0.63 (accept 0.6 to 0.7), p ≈ 320 (accept 300 to 400)",
+   "reason": "MS p2 specimen 5(b): 'q ≈ 0.63 … Accept q in [0.6, 0.7]'; 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'."
+  },
+  {
+   "file": "analysis/p2-specimen.json",
+   "path": "parts[q=5(b)].marking_points[1].point",
+   "old": "q ≈ 0.63",
+   "new": "q ≈ 0.63 (accept 0.6 to 0.7)",
+   "reason": "MS p2 specimen 5(b): 'q ≈ 0.63 … Accept q in [0.6, 0.7]'; 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'."
+  },
+  {
+   "file": "analysis/p2-specimen.json",
+   "path": "parts[q=5(b)].marking_points[2].point",
+   "old": "log p ≈ 2.5 so p ≈ 320",
+   "new": "log p ≈ 2.5 so p ≈ 320 (accept 300 to 400)",
+   "reason": "MS p2 specimen 5(b): 'q ≈ 0.63 … Accept q in [0.6, 0.7]'; 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'."
+  },
+  {
+   "file": "analysis/knowmap/p2-specimen.json",
+   "path": ".parts.5(b).detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "MS p2 specimen 5(b): 'q ≈ 0.63 … Accept q in [0.6, 0.7]'; 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2023.json",
+   "path": "parts.1.common_errors",
+   "old": [
+    "only a positive critical value",
+    "k > ±3/2",
+    "using 'and' wrongly in the final statement"
+   ],
+   "new": [
+    "critical values ±2/3 or ±3/4",
+    "only a positive critical value",
+    "k > ±3/2",
+    "the inside region −3/2 < k < 3/2",
+    "using 'and' to join the two regions in the final statement"
+   ],
+   "reason": "QP p2 jun2023 Q1: kx² + 3x + k = 0 has no real roots, so 9 − 4k² < 0, i.e. k² > 9/4: k < −3/2 or k > 3/2 (MS A1, oe set notation with ∪). ER lists '−3/2 < k < 3/2' among wrong final answers and refused A1 when 'and' joined the two regions."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2023.json",
+   "path": "parts.1.good_practice",
+   "old": [
+    "formed Δ < 0 and wrote -3/2 < k < 3/2"
+   ],
+   "new": [
+    "formed 9 − 4k² < 0, found both critical values ±3/2 and gave the outside region k < −3/2 or k > 3/2"
+   ],
+   "reason": "QP p2 jun2023 Q1: kx² + 3x + k = 0 has no real roots, so 9 − 4k² < 0, i.e. k² > 9/4: k < −3/2 or k > 3/2 (MS A1, oe set notation with ∪). ER lists '−3/2 < k < 3/2' among wrong final answers and refused A1 when 'and' joined the two regions."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2023.json",
+   "path": "parts.1.what_went_wrong",
+   "old": "Missed the negative critical value and wrote the inequality incorrectly.",
+   "new": "Wrong or only positive critical values, the inside region −3/2 < k < 3/2, or 'and' joining the two regions.",
+   "reason": "QP p2 jun2023 Q1: kx² + 3x + k = 0 has no real roots, so 9 − 4k² < 0, i.e. k² > 9/4: k < −3/2 or k > 3/2 (MS A1, oe set notation with ∪). ER lists '−3/2 < k < 3/2' among wrong final answers and refused A1 when 'and' joined the two regions."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2023.json",
+   "path": "parts.1.fix",
+   "old": "Solve k^2 < c fully to give -√c < k < √c and write it as one inequality.",
+   "new": "Δ < 0 gives 4k² > 9, so k² > 9/4: k < −3/2 or k > 3/2, joined by 'or' (∪), never 'and'.",
+   "reason": "QP p2 jun2023 Q1: kx² + 3x + k = 0 has no real roots, so 9 − 4k² < 0, i.e. k² > 9/4: k < −3/2 or k > 3/2 (MS A1, oe set notation with ∪). ER lists '−3/2 < k < 3/2' among wrong final answers and refused A1 when 'and' joined the two regions."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2024.json",
+   "path": "parts.6.summary",
+   "old": "Differentiation and integration were done well by those who saw the need, but many used 48 instead of -48, and some misused the second derivative.",
+   "new": "Differentiation and integration were done well by those who saw the need, but many set the area integral to 48 instead of −48, and some needlessly set the second derivative to zero.",
+   "reason": "ER p2 jun2024 Q6: 'A lot of candidates dropped 2 marks because they used 48 rather than -48'; 'Quite a few unnecessarily found the second derivative; some … substituted x = 2, set it to zero and obtained a value for a'. The region is below the x-axis, so ∫₀² y dx = −48 (MS M1dep*)."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2024.json",
+   "path": "parts.6.common_errors",
+   "old": [
+    "48 instead of -48",
+    "setting the second derivative to zero",
+    "not differentiating or not integrating"
+   ],
+   "new": [
+    "setting the integral from 0 to 2 equal to 48 instead of −48",
+    "finding the second derivative unnecessarily, then setting it to zero at x = 2 to find a",
+    "not differentiating or not integrating"
+   ],
+   "reason": "ER p2 jun2024 Q6: 'A lot of candidates dropped 2 marks because they used 48 rather than -48'; 'Quite a few unnecessarily found the second derivative; some … substituted x = 2, set it to zero and obtained a value for a'. The region is below the x-axis, so ∫₀² y dx = −48 (MS M1dep*)."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2024.json",
+   "path": "parts.6.good_practice",
+   "old": [
+    "used correct signed gradient condition and integrated"
+   ],
+   "new": [
+    "set dy/dx = 0 at x = 2 and set the integral from 0 to 2 equal to −48 because the region is below the x-axis"
+   ],
+   "reason": "ER p2 jun2024 Q6: 'A lot of candidates dropped 2 marks because they used 48 rather than -48'; 'Quite a few unnecessarily found the second derivative; some … substituted x = 2, set it to zero and obtained a value for a'. The region is below the x-axis, so ∫₀² y dx = −48 (MS M1dep*)."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2024.json",
+   "path": "parts.6.what_went_wrong",
+   "old": "Sign of the gradient wrong; some used an unnecessary second derivative condition.",
+   "new": "Used +48 for the integral of a region below the x-axis; some set d²y/dx² = 0 at x = 2, a condition not given.",
+   "reason": "ER p2 jun2024 Q6: 'A lot of candidates dropped 2 marks because they used 48 rather than -48'; 'Quite a few unnecessarily found the second derivative; some … substituted x = 2, set it to zero and obtained a value for a'. The region is below the x-axis, so ∫₀² y dx = −48 (MS M1dep*)."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2024.json",
+   "path": "parts.6.fix",
+   "old": "Use each condition exactly as given; only use d²y/dx² when required.",
+   "new": "Below the x-axis the integral is negative: set ∫₀² y dx = −48. For the minimum use dy/dx = 0 only.",
+   "reason": "ER p2 jun2024 Q6: 'A lot of candidates dropped 2 marks because they used 48 rather than -48'; 'Quite a few unnecessarily found the second derivative; some … substituted x = 2, set it to zero and obtained a value for a'. The region is below the x-axis, so ∫₀² y dx = −48 (MS M1dep*)."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2025.json",
+   "path": "parts.3(b).summary",
+   "old": "More challenging; exact methods succeeded, but √5/3 alone scored A0 and many used decimals gaining nothing.",
+   "new": "More challenging; exact methods succeeded, but √5/3 written down with no working scored A0 and many used calculator decimals, gaining nothing.",
+   "reason": "ER p2 jun2025 3(b): 'An answer of only √5/3 scored A0' — a bare answer with no working ('Hence' requires the method). MS: √5/3 is the cao answer (A1); '±√5/3 only is M1 A0'."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2025.json",
+   "path": "parts.3(b).common_errors",
+   "old": [
+    "decimal value from calculator",
+    "answer of only √5/3"
+   ],
+   "new": [
+    "decimal value from calculator",
+    "the value √5/3 written down with no working (A0)"
+   ],
+   "reason": "ER p2 jun2025 3(b): 'An answer of only √5/3 scored A0' — a bare answer with no working ('Hence' requires the method). MS: √5/3 is the cao answer (A1); '±√5/3 only is M1 A0'."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2025.json",
+   "path": "parts.3(b).what_went_wrong",
+   "old": "Decimal calculator answers given when an exact value was needed.",
+   "new": "Calculator decimals, or √5/3 stated with no working; the 'Hence' needs sin² + cos² = 1 shown.",
+   "reason": "ER p2 jun2025 3(b): 'An answer of only √5/3 scored A0' — a bare answer with no working ('Hence' requires the method). MS: √5/3 is the cao answer (A1); '±√5/3 only is M1 A0'."
+  },
+  {
+   "file": "analysis/examiners/p2-jun2025.json",
+   "path": "parts.3(b).fix",
+   "old": "Use the identity with exact values and simplify the surd fully.",
+   "new": "Show sin²CAB + (2/3)² = 1, then give the positive exact root √5/3 (±√5/3 is M1 A0).",
+   "reason": "ER p2 jun2025 3(b): 'An answer of only √5/3 scored A0' — a bare answer with no working ('Hence' requires the method). MS: √5/3 is the cao answer (A1); '±√5/3 only is M1 A0'."
+  },
+  {
+   "file": "data/knowledge-working-A.json",
+   "path": "items[id=R-log-linear].working.what_examiners_expect[2] (hand-maintained data file; no generator in repo)",
+   "old": "Gradient identified as log q (M1), intercept log p ≈ 2.5 so p ≈ 320 (B1) [P2 specimen 5(b)].",
+   "new": "Gradient identified as log q (M1), q ≈ 0.63 accepted from 0.6 to 0.7 (A1); intercept log p ≈ 2.5 so p ≈ 320, any p from 300 to 400 accepted (B1) [P2 specimen 5(b)].",
+   "reason": "MS p2 specimen 5(b): 'log p ≈ 2.5 so p ≈ 320 … Accept p in [300, 400]'."
+  },
+  {
+   "file": "tools/builds/marks-method/s8.py",
+   "path": "not-all-information-used.mechanism",
+   "old": "k² < c has a negative critical value too;",
+   "new": "k² > c and k² < c both have a negative critical value (k² > c gives the two-piece region k < −√c or k > √c);",
+   "reason": "QP p2 jun2023 Q1 needs Δ < 0 ⇒ 9 − 4k² < 0 ⇒ k² > 9/4 ⇒ k < −3/2 or k > 3/2 (ER: 'and' refused; −3/2 < k < 3/2 wrong). The old text said Q1 was a k² < c case."
+  },
+  {
+   "file": "tools/builds/marks-method/s8.py",
+   "path": "not-all-information-used.prevention[2]",
+   "old": "\"For k² < c write −√c < k < √c (both critical values).\",",
+   "new": "\"Use both critical values: k² > c gives k < −√c or k > √c (join with 'or', never 'and'); k² < c gives −√c < k < √c.\",",
+   "reason": "QP p2 jun2023 Q1 needs Δ < 0 ⇒ 9 − 4k² < 0 ⇒ k² > 9/4 ⇒ k < −3/2 or k > 3/2 (ER: 'and' refused; −3/2 < k < 3/2 wrong). The old text said Q1 was a k² < c case."
+  },
+  {
+   "file": "analysis/knowmap/p1-jun2026.json",
+   "path": "parts[1(a)] knowledge link detail",
+   "old": "(x^(1/2)/x²)² = x/x⁴ = x⁻³.",
+   "new": "(x^(3/2)/x³)² = (x^(−3/2))² = x⁻³.",
+   "reason": "Incidental source sync: analysis/audit-A-fixes.json had corrected this in data/knowledge-index.json only, so rebuilding the index with tools/knowledge_index.py would have reverted it. Not one of the W0 errors."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "proof.structures.5.parts.11.mark_by_mark.5.awarded_for",
+   "old": "V = (√2 − 1)x(300 − x²)",
+   "new": "V = (√2 − 1)x(300 − x²), so a = 2, b = −1",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "proof.structures.5.parts.11.task",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "proof.structures.5.parts.11.pitfalls.1",
+   "old": "Not rationalising so k not in form a + b√2",
+   "new": "Not rationalising so k not in form √a + b",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "proof.structures.5.parts.11.result",
+   "old": "given form; k = √2 − 1 (a = −1, b = 1)",
+   "new": "given form; k = √2 − 1 (a = 2, b = −1)",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "incomplete.groups.5.prevention.2",
+   "old": "For k² < c write −√c < k < √c (both critical values).",
+   "new": "Use both critical values: k² > c gives k < −√c or k > √c (join with 'or', never 'and'); k² < c gives −√c < k < √c.",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "incomplete.groups.5.failures.3.fix",
+   "old": "Solve k^2 < c fully to give -√c < k < √c and write it as one inequality.",
+   "new": "Δ < 0 gives 4k² > 9, so k² > 9/4: k < −3/2 or k > 3/2, joined by 'or' (∪), never 'and'.",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "incomplete.groups.5.failures.3.what_went_wrong",
+   "old": "Missed the negative critical value and wrote the inequality incorrectly.",
+   "new": "Wrong or only positive critical values, the inside region −3/2 < k < 3/2, or 'and' joining the two regions.",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "data/marks-method.json",
+   "path": "incomplete.groups.5.mechanism",
+   "old": "Each piece of information in a question is usually one equation or one boundary. Two unknowns need two equations; a region bounded by three curves needs three inequalities; k² < c has a negative critical value too; the x-term of a product of brackets comes from every pair of terms whose powers add to 1.",
+   "new": "Each piece of information in a question is usually one equation or one boundary. Two unknowns need two equations; a region bounded by three curves needs three inequalities; k² > c and k² < c both have a negative critical value (k² > c gives the two-piece region k < −√c or k > √c); the x-term of a product of brackets comes from every pair of terms whose powers add to 1.",
+   "reason": "Propagated from the analysis/examiners or tools/builds/marks-method/s8.py fix (patched in place: a full rebuild would revert earlier audit fixes applied directly to this file)."
+  },
+  {
+   "file": "tools/builds/skills/dump.txt",
+   "path": "marking-point dump line",
+   "old": "   C: Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "   C: Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/dump.txt",
+   "path": "marking-point dump line",
+   "old": "   5 A1: V = (√2 − 1)x(300 − x²)",
+   "new": "   5 A1: V = (√2 − 1)x(300 − x²), so a = 2, b = −1",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/dump.txt",
+   "path": "marking-point dump line",
+   "old": "   1 A1: q ≈ 0.63",
+   "new": "   1 A1: q ≈ 0.63 (accept 0.6 to 0.7)",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/dump.txt",
+   "path": "marking-point dump line",
+   "old": "   2 B1: log p ≈ 2.5 so p ≈ 320",
+   "new": "   2 B1: log p ≈ 2.5 so p ≈ 320 (accept 300 to 400)",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/by-pure.txt",
+   "path": "marking-point dump line",
+   "old": "   C: Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "   C: Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/by-pure.txt",
+   "path": "marking-point dump line",
+   "old": "   5 A1: V = (√2 − 1)x(300 − x²)",
+   "new": "   5 A1: V = (√2 − 1)x(300 − x²), so a = 2, b = −1",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/by-pure.txt",
+   "path": "marking-point dump line",
+   "old": "   1 A1: q ≈ 0.63",
+   "new": "   1 A1: q ≈ 0.63 (accept 0.6 to 0.7)",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "tools/builds/skills/by-pure.txt",
+   "path": "marking-point dump line",
+   "old": "   2 B1: log p ≈ 2.5 so p ≈ 320",
+   "new": "   2 B1: log p ≈ 2.5 so p ≈ 320 (accept 300 to 400)",
+   "reason": "Design dump of analysis marking points; patched in place (make_dumps.py output format has drifted from the checked-in file)."
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[6].parts[4].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[26].parts[1].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[30].parts[1].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[49].parts[7].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[62].parts[0].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[67].parts[1].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[88].parts[8].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/knowledge-index.json",
+   "path": "items[90].parts[15].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/knowledge_index.py"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[6].evidence[7].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[18].evidence[8].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[19].evidence[4].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[97].evidence[0].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[109].exam.what_to_write[7]",
+   "old": "Gradient identified as log q (M1), intercept log p ≈ 2.5 so p ≈ 320 (B1) [P2 specimen 5(b)].",
+   "new": "Gradient identified as log q (M1), q ≈ 0.63 accepted from 0.6 to 0.7 (A1); intercept log p ≈ 2.5 so p ≈ 320, any p from 300 to 400 accepted (B1) [P2 specimen 5(b)].",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[109].evidence[1].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[121].evidence[1].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[192].evidence[13].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "nodes[193].evidence[21].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[1].items[1].questions[4].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[1].items[21].questions[1].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[1].items[25].questions[1].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[2].items[1].questions[7].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[2].items[14].working.what_examiners_expect[2]",
+   "old": "Gradient identified as log q (M1), intercept log p ≈ 2.5 so p ≈ 320 (B1) [P2 specimen 5(b)].",
+   "new": "Gradient identified as log q (M1), q ≈ 0.63 accepted from 0.6 to 0.7 (A1); intercept log p ≈ 2.5 so p ≈ 320, any p from 300 to 400 accepted (B1) [P2 specimen 5(b)].",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[2].items[14].questions[0].detail",
+   "old": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320.",
+   "new": "log q = gradient ⇒ q ≈ 0.63; log p ≈ 2.5 ⇒ p ≈ 320 (scheme accepts p from 300 to 400).",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[2].items[19].questions[1].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[3].items[0].questions[8].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "data/map.json",
+   "path": "plain_list[3].items[2].questions[15].context",
+   "old": "Using surface area 600 cm², show V = kx(300 − x²) with k = a + b√2 and find integers a, b.",
+   "new": "Using surface area 600 cm², show V = kx(300 − x²) with k = √a + b and find integers a, b.",
+   "reason": "Regenerated: python3 tools/builds/map/build.py (verify.py: ALL CHECKS PASSED)"
+  },
+  {
+   "file": "analysis/skills-coverage.json",
+   "path": "mapping.p2-nov2020.7(a)[5].text",
+   "old": "V = (√2 − 1)x(300 − x²)",
+   "new": "V = (√2 − 1)x(300 − x²), so a = 2, b = −1",
+   "reason": "Regenerated: python3 tools/builds/skills/build.py (ids unchanged; data/skills.json byte-identical)"
+  },
+  {
+   "file": "analysis/skills-coverage.json",
+   "path": "mapping.p2-specimen.5(b)[1].text",
+   "old": "q ≈ 0.63",
+   "new": "q ≈ 0.63 (accept 0.6 to 0.7)",
+   "reason": "Regenerated: python3 tools/builds/skills/build.py (ids unchanged; data/skills.json byte-identical)"
+  },
+  {
+   "file": "analysis/skills-coverage.json",
+   "path": "mapping.p2-specimen.5(b)[2].text",
+   "old": "log p ≈ 2.5 so p ≈ 320",
+   "new": "log p ≈ 2.5 so p ≈ 320 (accept 300 to 400)",
+   "reason": "Regenerated: python3 tools/builds/skills/build.py (ids unchanged; data/skills.json byte-identical)"
+  }
+ ]
+}

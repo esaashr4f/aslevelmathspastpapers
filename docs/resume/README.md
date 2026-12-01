@@ -25,3 +25,8 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 - audit-A: items 0–18 of 46 done (0 errors, 2 risky, 5 minor); continue 19–45, then a fixer (includes jun2026 P1 1(a) probable misreading in analysis/p1-jun2026.json too).
 - skills: outline of 326 statements (tools/builds/skills/outline.txt); ids provisional; coverage counts 1415 marking-point rows worth 1425 marks.
 - map: 20 foundations only (F-ARITHMETIC … F-EXAM, capitals to avoid clashing with knowledge ids like F-sd); nodes/ideas/why/order/plain_list to do. Link to skills only after skill ids are final.
+
+## Rebuild warnings
+- data/marks-method.json: about 10 audit fixes + fixes-W0 were applied to the data file directly. Do NOT regenerate it from tools/builds/marks-method without first porting those fixes into the scripts (see analysis/audit-*-fixes.json, analysis/fixes-W0.json).
+- memorise: after tools/builds/memorise/build.py always re-run memorise-enrich/apply.py.
+- walkthroughs: data/walkthroughs/*.json → python3 tools/combine_walkthroughs.py → data/question-walkthroughs.json → tools/merge.py.
