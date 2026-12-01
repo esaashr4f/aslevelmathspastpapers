@@ -139,15 +139,16 @@ N("N-TRANS-reflect", "Reflections: y = −f(x) and y = f(−x)", T, ["R-transfor
   tpl=["graph-transformations"], kw=r"reflect|−f|f\(−",
   chk="assert 2**(-(-1))==2")
 
-N("N-TRANS-combined", "Combining and describing transformations", T, ["R-transformations", "V-determine"], ["1.02w"],
-  "Apply transformations one at a time, tracking a point. Inside changes (to x) act on x in reverse order; outside changes act on y in the usual order. Describe each fully: 'translation by vector (p, q)', 'stretch parallel to the x-axis, scale factor k', 'reflection in the y-axis'.",
-  ("The curve y = x² is transformed to y = 2(x + 1)² − 3. Describe the transformations in order and find the image of (1, 1).",
-   "Inside: x ↦ x + 1 is a translation 1 left.",
-   "Outside: ×2 is a y-stretch, then −3 a translation down. Order outside: stretch first, then translate.",
-   "(1, 1) → (0, 1) → (0, 2) → (0, −1).",
-   "Translation by (−1, 0), then stretch parallel to the y-axis scale factor 2, then translation by (0, −3). (1, 1) ↦ (0, −1)."),
-  [("Each single change has a known effect on a point.", "N-TRANS-translate"),
-   ("Stretches scale coordinates.", "N-TRANS-stretch"),
-   ("y = 2f(x+1) − 3 evaluates f(x+1) first, then ×2, then −3: the y-operations happen in that order, so the transformations must too.", "F-FUNCTION")],
+N("N-TRANS-combined", "Describing a single transformation fully", T, ["R-transformations", "V-determine"], ["1.02w"],
+  "H230 asks for one transformation at a time. Name it and give every detail: 'translation by vector (p, q)', 'stretch parallel to the x-axis (or y-axis), scale factor k', 'reflection in the x-axis (or y-axis)'. To find an image, apply that one change to the point or the equation.",
+  ("The curve y = x² is transformed to y = (x + 3)². Describe the single transformation fully and find the image of (1, 1).",
+   "x has been replaced by x + 3 inside the function. Which way does that move the graph?",
+   "The new graph at x = −3 does what the old one did at x = 0, so every point moves 3 to the left.",
+   "A full description names the type and gives the vector. (1, 1) ↦ (1 − 3, 1).",
+   "Translation by vector (−3, 0); (1, 1) ↦ (−2, 1)."),
+  [("A change inside the function, f(x + a), is a horizontal translation by −a.", "N-TRANS-translate"),
+   ("A multiplier, af(x) or f(ax), is a stretch with a direction and a scale factor.", "N-TRANS-stretch"),
+   ("A minus sign, −f(x) or f(−x), is a reflection in a named axis.", "N-TRANS-reflect")],
+  beyond=["⚠ Spec 1.02w: only single transformations are asked; combined ones are beyond what H230 asks. Composing several (e.g. y = x² → y = 2(x + 1)² − 3, where changes inside act on x in reverse order) is Year 2 content, and describing two transformations where one is asked scored B0 B0 [P2 jun2018 2(ii)]."],
   tpl=["graph-transformations", "pure-model-criticise"],
-  chk="x=sp.symbols('x'); assert (2*(x+1)**2-3).subs(x,0)==-1")
+  chk="x=sp.symbols('x'); assert ((x+3)**2).subs(x,-2)==1 and (x**2).subs(x,1)==1")

@@ -103,7 +103,7 @@ N("N-COORD-line-models", "Straight-line models", C, ["R-line-equations", "M-mode
   [("The gradient is the change in y per unit x.", "N-COORD-gradient"),
    ("The intercept is the value when x = 0.", "N-COORD-line-equation"),
    ("A model is a simplification whose assumptions can be criticised.", "F-MODEL")],
-  tpl=["coord-geometry-lines", "pure-model-criticise", "optimisation-context"], kw=r"model|context|cost|per",
+  tpl=["coord-geometry-lines", "pure-model-criticise", "optimisation-context"], kw=r"model|context|cost|\bper\b",
   chk="assert 1.5*20+4==34 and 1.5*400+4==604")
 
 N("N-CIRC-equation", "The equation of a circle", K, ["R-circle-equation"], ["1.03d"],

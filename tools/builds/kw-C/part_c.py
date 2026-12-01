@@ -399,15 +399,15 @@ ITEMS.append({
   ],
   "accepted_alternatives": [
    "Any complete analytical route (formula instead of factorising; dividing instead of comparing coefficients).",
-   "Using the calculator to evaluate inverse trig or logs at a point.",
-   "Equation-solver use is mentioned as acceptable in one examiners' report (P2 June 2019 6(b)) only when the substitution and roots are shown — not a safe habit."
+   "Using the calculator to evaluate inverse trig or logs at a point."
   ],
   "refused": [
    "Answers only (0 or SC).",
    "Calculator polynomial roots or numerical integration as the method.",
    "Trial and improvement.",
    "Crossing out an impossible root without a statement.",
-   "Graphical/calculator solutions for 'Determine' questions treated like DR (P1 June 2019 7(c), erratum changed 'Find' to 'Determine')."
+   "Graphical/calculator solutions for 'Determine' questions treated like DR (P1 June 2019 7(c), erratum changed 'Find' to 'Determine').",
+   "Roots of a quadratic taken straight from the calculator in a DR part (P2 June 2019 6(b): the examiners' report says 'we expected to see how the quadratic was solved and penalised those who just produced the two roots from their calculator')."
   ],
   "dr": "This item is the DR rule itself."
  },

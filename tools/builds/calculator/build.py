@@ -276,7 +276,7 @@ lessons.append({
  "id": "equation-app",
  "title": "Equation app: quadratic/cubic solver and simultaneous equations — as a check under DR",
  "when": {
-  "text": "Solving quadratics, disguised quadratics, cubics after the factor theorem, and simultaneous linear equations. Under 'In this question you must show detailed reasoning' a calculator-only answer scores 0: jun2024 P2 11(b) solving the cubic directly earned no method mark. The examiners' report for jun2019 P2 6(b) notes the solver may be used if the substitution and roots are shown — but the safe habit is to factorise / use the formula on paper and let the app confirm.",
+  "text": "Solving quadratics, disguised quadratics, cubics after the factor theorem, and simultaneous linear equations. Under 'In this question you must show detailed reasoning' a calculator-only answer scores 0: jun2024 P2 11(b) solving the cubic directly earned no method mark. The examiners' report for jun2019 P2 6(b) (DR) penalised candidates who 'just produced the two roots from their calculator': factorise / use the formula on paper and let the app confirm.",
   "refs": [R(2, "jun2022", "2"), R(1, "jun2024", "7(b)"), R(1, "jun2019", "3(a)(ii)"), R(2, "jun2024", "11(b)"), R(2, "jun2019", "6(b)"), R(1, "jun2026", "8"), R(1, "nov2020", "6(b)")]
  },
  "steps": [

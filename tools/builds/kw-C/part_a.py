@@ -296,7 +296,8 @@ ITEMS.append({
  "beyond_as": [
   "⚠ There are several conventions for quartiles of raw data (positions (n + 1)/4, n/4 rounded, the calculator's method). They can give slightly different values; mark schemes allow the standard ones.",
   "⚠ For grouped data the median and quartiles are estimated by linear interpolation, which assumes values are spread evenly within a class.",
-  "⚠ 'Average' in everyday speech usually means mean; in statistics it can be any measure of location."
+  "⚠ 'Average' in everyday speech usually means mean; in statistics it can be any measure of location.",
+  "⚠ Coding (y = ax + b) is not named in the H230 specification; useful for understanding, not examined as such."
  ],
  "history": "The arithmetic mean was used by astronomers (e.g. Tycho Brahe) to combine repeated measurements. Francis Galton popularised the median and quartiles in the 1870s–1880s for describing data such as heights.",
  "uses": [

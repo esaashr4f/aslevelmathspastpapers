@@ -81,6 +81,7 @@ N("N-IND-fractional", "Fractional indices are roots", A, ["R-indices", "R-surds"
    ("Negative fractional powers combine this with reciprocals.", "N-IND-negative")],
   beyond=["⚠ For negative a this breaks: (−8)^(1/3) = −2 looks fine, but (−8)^(2/6) would be ⁶√64 = 2 although 2/6 = 1/3. So rational powers are only defined for a > 0 at AS."],
   tpl=["indices-surds", "exponential-equation", "binomial-expansion", "polynomial-in-disguise"],
+  kw=r"\^|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻½]|√x|√\(a|power|index|indices",
   chk="assert sp.Integer(8)**sp.Rational(2,3)==4 and sp.Integer(27)**sp.Rational(-4,3)==sp.Rational(1,81)")
 
 N("N-IND-rewrite-powers", "Rewrite every term as a power of x before calculus", A, ["R-indices", "T-simplify-fractions"], ["1.02a", "1.07i", "1.08b"],

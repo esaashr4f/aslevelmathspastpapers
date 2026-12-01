@@ -85,7 +85,7 @@ N("N-DATA-variance", "Variance and standard deviation", D, ["F-sd", "R-stats-mea
   [("Variance is defined as the mean squared deviation from the mean.", "F-DATA"),
    ("Expand (x − x̄)² = x² − 2x̄x + x̄² and sum: Σx² − 2x̄Σx + nx̄².", "N-ALG-expand"),
    ("Σx = nx̄, so this is Σx² − nx̄², and dividing by n gives Σx²/n − x̄².", "N-DATA-mean")],
-  beyond=["⚠ Calculators and later courses often divide by n − 1 (the 'sample' standard deviation, sₙ₋₁) to estimate a population variance without bias. OCR AS accepts either unless told; the booklet gives the ÷ n form."],
+  beyond=["⚠ Calculators and later courses also show the n − 1 version (sx, sₙ₋₁). OCR AS uses ÷ n (σx): in P1 June 2022 8(b) only the ÷ n value 7.93 scored; 8.36 (÷ (n − 1)) did not."],
   hist=None, tpl=["summary-statistics", "proof-deduction-algebraic"], kw=r"standard deviation|variance|sd|σ|Σx²",
   chk="d=[2,4,4,4,5,5,7,9]; m=sp.Rational(sum(d),8); assert m==5 and sum((x-m)**2 for x in d)/8==4==sp.Rational(sum(x*x for x in d),8)-m**2")
 
@@ -99,6 +99,7 @@ N("N-DATA-coding", "Effect of adding and scaling on the mean and standard deviat
   [("Mean of ax + b: Σ(ax + b)/n = aΣx/n + b.", "N-DATA-mean"),
    ("Deviations: y − ȳ = a(x − x̄), so the variance is multiplied by a².", "N-DATA-variance"),
    ("√(a²) = |a|.", "N-NUM-square-nonneg")],
+  beyond=["⚠ Not named in the H230 specification; useful for understanding, not examined as such."],
   tpl=["summary-statistics", "lds-table-claims"], kw=r"cod|convert|each|add|multipl|units",
   chk="assert 1.8*20+32==68 and abs(1.8*4-7.2)<1e-12")
 

@@ -92,7 +92,8 @@ ITEMS.append({
  "statement": "Random methods (simple random, systematic with random start, stratified, cluster) reduce selection bias; non-random methods (opportunity, quota) are quicker but risk bias. Any critique must name the affected group in context.",
  "beyond_as": [
   "⚠ Even a random sample can be unrepresentative by chance; and non-response (people refusing) can bias any method.",
-  "⚠ Proportional stratified sampling needs stratum sizes; in practice rounding means sample sizes are approximately proportional."
+  "⚠ Proportional stratified sampling needs stratum sizes; in practice rounding means sample sizes are approximately proportional.",
+  "⚠ You won't be asked to carry out stratified sampling (spec 2.01d: candidates critique it but are not required to carry it out); knowing the proportional idea for a comment is fine."
  ],
  "history": "In 1936 the Literary Digest mailed 10 million ballots (drawn largely from telephone directories and car registrations) and, from about 2.4 million replies, predicted that Landon would beat Roosevelt; Roosevelt won by a landslide. A much smaller quota sample by George Gallup predicted correctly. Jerzy Neyman's 1934 paper set out the theory of stratified random sampling.",
  "uses": [
@@ -130,15 +131,14 @@ ITEMS.append({
   "dr": None
  },
  "worked_example": {
-  "question": "ORIGINAL. A college has 800 students: Year 1 200, Year 2 160, Year 3 160, Year 4 120, Year 5 160. (a) A stratified sample of 40 is to be taken by year. How many from each year? (b) Give one advantage of this over a simple random sample. (c) Instead, a student asks the first 40 people in the library at lunchtime. Give two distinct reasons why this may be biased.",
+  "question": "ORIGINAL. A college has 800 students: Year 1 200, Year 2 160, Year 3 160, Year 4 120, Year 5 160. A stratified sample of 40 is to be taken by year. (a) Give one advantage of this over a simple random sample. (b) Instead, a student asks the first 40 people in the library at lunchtime. Give two distinct reasons why this may be biased.",
   "lines": [
-   L("Sampling fraction 40/800 = 1/20", "—", "Proportional allocation."),
-   L("Year 1: 10, Year 2: 8, Year 3: 8, Year 4: 6, Year 5: 8 (total 40)", "B1", "Each stratum size × 1/20."),
-   L("It guarantees every year group is represented in proportion to its size", "E1", "Specific advantage referring to year groups."),
+   L("It guarantees every year group is represented in proportion to its size", "E1", "Specific advantage referring to year groups: this is the examinable answer."),
+   L("(Side illustration, not required at AS: you will only describe or critique stratified sampling. 'In proportion' means 40/800 = 1/20 of each year: 10, 8, 8, 6, 8.)", "—", "Shows what 'in proportion' means; spec 2.01d does not ask you to carry it out."),
    L("Only students who use the library are included; they may study more than others", "B1", "Place: a group systematically excluded, with why it matters."),
    L("Only students free at lunchtime on that day are included; e.g. those with lunchtime activities are missed", "B1", "Time: a second, different reason.")
   ],
-  "answer": "10, 8, 8, 6, 8; ensures proportional representation of years; library-only and lunchtime-only selection may bias the sample."
+  "answer": "Every year group is represented in proportion to its size; library-only and lunchtime-only selection may bias the sample."
  },
  "traps": [
   "Generic criticisms ('not random', 'too small').",
