@@ -349,6 +349,7 @@ main[data-g="exam"]{--gc:var(--exam)} main[data-g="prac"]{--gc:var(--prac)} main
 .papers{display:grid;grid-template-columns:minmax(0,var(--l,1fr)) 10px minmax(0,var(--r2,1fr));gap:0;height:calc(100vh - 190px);min-height:420px}
 .papers.er3{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr)}
 .pane{overflow:auto;min-width:0;background:var(--line-soft);border:1px solid var(--line);border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.pane>*{flex:none}
 .pane h4{position:sticky;top:-10px;background:var(--line-soft);padding:4px 2px;z-index:1}
 .divider{cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
 .divider::before{content:"";width:3px;height:42px;border-radius:2px;background:var(--line)}
@@ -648,7 +649,7 @@ function pageSize(file, page) {
   return [595.3, 841.9];
 }
 /** Crop blank paper off the bottom of a rendered region (regions often run to the page footer). */
-function trimCanvas(canvas, scale, dpr) {
+function trimCanvas(canvas, scale, dpr, y0 = 0, pageH = 1e9) {
   try {
     const ctx = canvas.getContext('2d'); const w = canvas.width, h = canvas.height; const k = scale * dpr;
     const data = ctx.getImageData(0, 0, w, h).data;
@@ -660,7 +661,7 @@ function trimCanvas(canvas, scale, dpr) {
       let top = last, gap = 0;
       for (let y = last; y >= 0; y--) { if (dark(y)) { top = y; gap = 0; } else if (++gap > 12 * k) break; }
       let blankAbove = 0; for (let y = top - 1; y >= 0 && !dark(y); y--) blankAbove++;
-      if ((last - top) < 22 * k && blankAbove > 90 * k && top > 40 * k) { end = top - blankAbove + 1; continue; }
+      if ((last - top) < 22 * k && blankAbove > 60 * k && top > 40 * k && y0 + top / k > pageH - 80) { end = top - blankAbove + 1; continue; }
       end = last + 1; break;
     }
     const keep = Math.min(h, end + Math.round(12 * k));
@@ -699,7 +700,7 @@ async function drawCut(el) {
       canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Cut-out from the exam paper');
       const vp = page.getViewport({ scale: s, offsetX: -x0 * s, offsetY: -y0 * s });
       await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-      const out = trimCanvas(canvas, scale, dpr);
+      const out = el.closest(".pane") ? canvas : trimCanvas(canvas, scale, dpr, y0, vp1.height);
       if (phs[i]) phs[i].replaceWith(out); else el.appendChild(out);
     }
   } catch (e) {
@@ -1868,6 +1869,11 @@ PG['prac-set'].count = () => '';
 ACT.prf = el => { const f = store.get('prf', { paper: 'all', level: 'all', target: 'all' }); f[el.dataset.k] = el.dataset.v; store.set('prf', f); if (location.hash !== '#prac-set') location.hash = 'prac-set'; else route(); };
 ACT.prsave = el => { const o = $('#' + CSS.escape('pr-' + el.dataset.id)); const s = store.get('practice', {}); s[el.dataset.id] = +o.dataset.v; store.set('practice', s); toast('Saved'); };
 
+const C_ = k => () => (D.core.counts[k] || '');
+Object.assign(PG['learn-cards'], { count: C_('cards') }); Object.assign(PG['learn-wording'], { count: C_('statements') });
+Object.assign(PG['learn-gaps'], { count: C_('gaps') }); Object.assign(PG['exam-nearmiss'], { count: C_('traps') });
+Object.assign(PG['prac-set'], { count: C_('practice') }); Object.assign(PG['prac-old'], { count: C_('oldspec') });
+Object.assign(PG['learn-extra'], { count: () => '7' });
 /* ================= boot ================= */
 (async function boot() {
   const t = store.get('theme', 'system'); if (t !== 'system') document.documentElement.setAttribute('data-theme', t);
