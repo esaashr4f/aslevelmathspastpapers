@@ -278,7 +278,7 @@ W('11(a)(ii)',
    L("= 2760/15625 = 552/3125 = 0.177", "A1", "A1 for 0.177 or 552/3125. A correct answer with no working gets M1 M0 A1.")],
   "552/3125 (≈ 0.177)",
   ["Forgetting to exclude the third match equalling the first two.", "Missing one of the five scores."],
-  "Alternative route: P(first two equal) = Σ P(a)² = 151/625 = 0.2416; P(all three equal) = Σ P(a)³ = 1013/15625 = 0.0648; difference 0.1768 ✓."),
+  "Alternative route: P(first two equal) = Σ P(a)² = 151/625 = 0.2416; P(all three equal) = Σ P(a)³ = 203/3125 = 0.06496; difference 0.2416 − 0.06496 = 0.17664 ✓."),
 
 W('11(b)',
   "'31 goals in 10 matches: does this cast doubt on the model?' Compare about 3 goals per match with the model's mean.",
