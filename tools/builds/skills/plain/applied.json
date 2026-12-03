@@ -8,7 +8,7 @@
   ],
   "example_why": [
    "Multiplying a vector by a number multiplies both components. So 2(6i − 3j) = 12i − 6j and −3(−i + 2j) = 3i − 6j.",
-   "Add the i parts (12 + 3 = 15) and the j parts (−6 − 6 = −12) separately. They point in different directions, so they cannot be combined."
+   "Add the i parts (12 + 3 = 15) and the j parts (−6 − 6 = −12) separately. i and j point in different directions, so an i part can never be added to a j part. 15i − 12j cannot be simplified further."
   ]
  },
  "S-VEC-002": {
@@ -84,7 +84,7 @@
   ],
   "example_why": [
    "Go from O to A (a), then A to B, which equals OC (c) because opposite sides of a parallelogram are equal: OB = a + c.",
-   "AC is end minus start: c − a."
+   "Go from A back to O, which is −a (against the arrow of a), then from O to C (+c). So AC = −a + c = c − a."
   ]
  },
  "S-VEC-008": {
@@ -243,7 +243,7 @@
   ]
  },
  "S-BIN-007": {
-  "plain": "Some questions tell you two terms are equal, or a term has a given value, and ask for an unknown. You write each term with the general term formula, set them equal, and solve.",
+  "plain": "Some questions tell you two terms are equal, or a term has a given value, and ask for an unknown. In (a + b)ⁿ the term with bʳ is ⁿCr aⁿ⁻ʳ bʳ; this is called the general term. You write each term this way, set them equal, and solve.",
   "why_works": "Each term is fixed by the binomial theorem, so the condition in the question becomes an ordinary equation in the unknown.",
   "when": "The question says two terms or coefficients are equal, or a coefficient equals a number, and asks for an unknown.",
   "working": [
@@ -251,7 +251,7 @@
    "Divide or rearrange to find the unknown."
   ],
   "example_why": [
-   "⁷C₅ = 21 and ⁷C₄ = 35, so the terms are 21x²y⁵ and 35x³y⁴.",
+   "The x²y⁵ term has y⁵, so r = 5 and its coefficient is ⁷C₅ = 21. The x³y⁴ term has r = 4, coefficient ⁷C₄ = 35. So the terms are 21x²y⁵ and 35x³y⁴.",
    "Divide both sides by 35x²y⁴: x = 21y/35, so x/y = 3/5."
   ]
  },
@@ -270,7 +270,7 @@
   ]
  },
  "S-BIN-009": {
-  "plain": "A binomial distribution B(n, p) counts successes in n trials, each with success probability p. If q = 1 − p is the failure probability, the terms of (q + p)ⁿ are exactly the probabilities of 0, 1, 2, …, n successes.",
+  "plain": "A binomial distribution B(n, p) counts successes in n trials, each with success probability p. Let q = 1 − p be the failure probability. Then the terms of (q + p)ⁿ are exactly the probabilities of 0, 1, 2, …, n successes.",
   "why_works": "The term ⁿCr qⁿ⁻ʳ pʳ in the expansion equals the binomial probability of r successes. All the terms add to (q + p)ⁿ = 1ⁿ = 1, as probabilities must.",
   "when": "The question links a binomial expansion with a probability model, or asks which bracket gives the probabilities of a binomial distribution.",
   "working": [
@@ -374,7 +374,7 @@
  },
  "S-PROB-006": {
   "plain": "Two events are independent when one happening does not change the probability of the other. For independent events you multiply probabilities to get the chance both happen. When an event can happen in several different ways, you add the probabilities of those ways.",
-  "why_works": "Multiplying is the definition of independence: P(A and B) = P(A) × P(B). Adding works because the different ways cannot happen at the same time, so their probabilities do not overlap.",
+  "why_works": "If A does not change B's chance, then B happens in the same fraction P(B) of the cases where A happens. So P(A and B) = P(A) × P(B), and this rule is taken as the formal definition of independence. Adding works because the different ways cannot happen at the same time, so their probabilities do not overlap.",
   "when": "The question has two or more independent values or trials and asks for the probability of a result that can happen in several ways.",
   "working": [
    "Write one way the event can happen as a product of probabilities.",
@@ -504,7 +504,7 @@
   "example_why": [
    "n = 7 trials, success probability 3/8, failure probability 5/8.",
    "r = 2 and r = 3 give the two expressions.",
-   "Both equal 590625/2097152 ≈ 0.282, so the two probabilities are equal."
+   "⁷C₂(3/8)²(5/8)⁵ = 21 × 9 × 3125/8⁷ = 590625/8⁷, and ⁷C₃(3/8)³(5/8)⁴ = 35 × 27 × 625/8⁷ = 590625/8⁷. The tops are the same, so the probabilities are equal: 590625/2097152 ≈ 0.282."
   ]
  },
  "S-PROB-017": {
@@ -531,7 +531,7 @@
  },
  "S-HT-002": {
   "plain": "The alternative hypothesis H₁ is what you are looking for evidence of. It says p is less than, greater than, or not equal to the old value, depending on the claim in the question.",
-  "why_works": "The direction of H₁ decides which extreme results count as evidence against H₀. It must come from the wording of the question before looking at the data, so the data cannot be used twice.",
+  "why_works": "The direction of H₁ decides which extreme results count as evidence against H₀. If you chose the direction after seeing the result, you would always pick the side the result is on. That makes chance results look significant, so H₁ must come from the claim in the question only.",
   "when": "Every hypothesis test needs H₁. The words 'decreased', 'less often' or 'fewer' give <, 'increased' or 'more' give >, and 'changed' or 'different' give ≠.",
   "working": [
    "Write H₁: p <, > or ≠ the old value, choosing the sign from the claim's wording."
@@ -633,14 +633,14 @@
   ]
  },
  "S-LDS-001": {
-  "plain": "The Large Data Set (LDS) is census data from 2001 and 2011 for the 348 Local Authorities (LAs, local council areas) of England and Wales. It covers two topics: how employed people travel to work, and the age structure of residents. A question may show only part of it, such as a selection of LAs.",
+  "plain": "The Large Data Set (LDS) is census data from 2001 and 2011 for the 348 Local Authorities (LAs, local council areas) of England and Wales. It covers two topics: how employed people travel to work, and the ages of residents. Each LA has a type: London borough, metropolitan district (part of a big city area), unitary authority (runs all its own services), or non-metropolitan district (a district inside a county). A question may show only part of the data.",
   "why_works": "Knowing how the data are organised tells you what a table can and cannot show. A table that leaves out some LAs may leave out the most extreme values.",
   "when": "A Paper 1 statistics question mentions the census, Local Authorities, travel to work, or age groups.",
   "working": [
    "Make a point about how the data set or the table is organised, and link it to the question."
   ],
   "example_why": [
-   "If London LAs are left out, the biggest changes may be in LAs not shown."
+   "London has many workers who could switch from driving to the underground or bus. Its LAs were never in the table, so falls there were never compared, and some may be bigger than any shown."
   ]
  },
  "S-LDS-002": {
@@ -686,8 +686,8 @@
    "Quote the data feature that matches the description."
   ],
   "example_why": [
-   "LA4 is the one that matches.",
-   "Its 'underground, metro, light rail, tram' figure rose sharply between 2001 and 2011, which a new tram would cause."
+   "LA4 matches the description.",
+   "Its figure rose from 65 to 2495, about 38 times as many. LA1 rose only about 1.6 times, and LA2 and LA3 stayed tiny. A new tram would cause exactly this kind of jump."
   ]
  },
  "S-LDS-006": {
@@ -842,7 +842,7 @@
   ]
  },
  "S-STATS-011": {
-  "plain": "If one frequency in a table is unknown but the mean is given, the mean formula becomes an equation for the unknown.",
+  "plain": "In a frequency table, x is each value and f is how many times it occurs. Σfx (Σ means 'add up') is the total of all the values, and Σf is how many values there are. If one frequency is unknown but the mean is given, the mean formula Σfx ÷ Σf becomes an equation for the unknown.",
   "why_works": "The mean is Σfx ÷ Σf. Writing both sums with the unknown and setting the fraction equal to the given mean gives one equation with one unknown.",
   "when": "The question gives a frequency table with a letter for a frequency and states the mean.",
   "working": [
@@ -851,9 +851,9 @@
    "Multiply both sides by the bottom and solve."
   ],
   "example_why": [
-   "The total of the values is 73 + 6a and the number of values is 23 + a.",
+   "The known scores add to 73 and there are 23 of them. The a sixes add 6a to the total and a to the count. So the mean is (73 + 6a)/(23 + a).",
    "This fraction must equal the given mean, 3.4.",
-   "73 + 6a = 78.2 + 3.4a, so 2.6a = 5.2 and a = 2."
+   "Multiply both sides by (23 + a): 73 + 6a = 78.2 + 3.4a, so 2.6a = 5.2 and a = 2."
   ]
  },
  "S-STATS-012": {
@@ -995,7 +995,7 @@
    "Name a plausible third factor that could affect both variables, or explain why a direct link makes sense."
   ],
   "example_why": [
-   "Age affects many things at once, so it could change both variables without either one causing the other."
+   "Hot sunny weather raises both ice-cream sales and sunburn cases. So the two rise together, even though neither causes the other."
   ]
  },
  "S-STATS-024": {
@@ -1067,8 +1067,8 @@
   ]
  },
  "S-MECH-001": {
-  "plain": "SI units are the standard units used in mechanics: metres (m), kilograms (kg) and seconds (s). You convert given values into them before calculating, and convert the answer into whatever unit the question asks for.",
-  "why_works": "Formulas such as F = ma and the suvat equations only give correct numbers when every quantity uses the same consistent units. Mixing minutes with seconds, or km with m, gives a wrong answer.",
+  "plain": "SI units (the International System of Units) are the standard units used in mechanics: metres (m), kilograms (kg) and seconds (s). You convert given values into them before calculating. You convert the answer into whatever unit the question asks for.",
+  "why_works": "The suvat equations are formulas linking displacement s, start speed u, end speed v, acceleration a and time t. These, and F = ma, only give correct numbers when every quantity uses the same consistent units. Mixing minutes with seconds, or km with m, gives a wrong answer.",
   "when": "Any value is given in km, minutes, hours, grams or tonnes, or the answer is asked for in a non-SI unit.",
   "working": [
    "Convert the answer into the unit the question asks for and write the unit."
@@ -1188,7 +1188,7 @@
  },
  "S-MECH-011": {
   "plain": "When a velocity–time graph has an unknown time T, the total distance (the total area) gives an equation in T.",
-  "why_works": "Each stage's area is its distance, so the stages' areas add to the total distance. Writing each area with T where needed gives one equation in one unknown.",
+  "why_works": "For a constant speed, distance = speed × time, which is the area of a rectangle of height v and width t. A stage where the speed changes steadily is a triangle or trapezium, and its area gives the distance at the average speed. So the stages' areas add to the total distance, and writing each area with T gives one equation in one unknown.",
   "when": "The question gives a multi-stage journey with a total distance or total time and asks for an unknown time or speed.",
   "working": [
    "Write the area of each stage, with T where needed, and set the total equal to the given distance.",
@@ -1376,7 +1376,7 @@
   ]
  },
  "S-MECH-025": {
-  "plain": "When bodies move together as one system, you can apply F = ma to the whole system. Forces between the parts, such as the tension in a coupling, cancel out because each pull on one part is matched by an equal pull back on the other.",
+  "plain": "When bodies move together as one system, you can apply Newton's second law, F = ma (resultant force = mass × acceleration), to the whole system. Forces between the parts, such as the tension in a coupling, cancel out. Each pull on one part is matched by an equal pull back on the other.",
   "why_works": "By Newton's third law, the internal forces come in equal and opposite pairs, so they add to zero. Only external forces remain, acting on the total mass.",
   "when": "Connected bodies move with the same acceleration in a line, and you need the acceleration or a driving force.",
   "working": [
@@ -1384,8 +1384,8 @@
    "Solve."
   ],
   "example_why": [
-   "The cable pulls up with 9500 N and the total weight 885g pulls down.",
-   "9500 − 8673 = 827, so a = 827 ÷ 885 = 0.934 m s⁻²."
+   "The cable pulls up with 9500 N. Weight = mass × g, with g = 9.8 m s⁻², so the total weight 885 × 9.8 = 8673 N pulls down.",
+   "Resultant force 9500 − 8673 = 827 N, so a = 827 ÷ 885 = 0.934 m s⁻²."
   ]
  },
  "S-MECH-026": {
@@ -1546,7 +1546,7 @@
    "Find the friction from the balance of forces along the surface, and state its direction against the tendency to move."
   ],
   "example_why": [
-   "The 3g pull is bigger than the 2g pull, so friction of 3g − 2g = g N acts towards the smaller tension."
+   "The strings pull B left with 3g N and right with 2g N. B stays still, so friction must make up the difference: 3g − 2g = g N, which is 9.8 N. It acts to the right, towards the smaller tension, against the way B tends to move."
   ]
  },
  "S-MECH-039": {

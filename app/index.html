@@ -892,7 +892,7 @@ function titleOf(o) { for (const k of NAME_KEYS) if (typeof o[k] === 'string' &&
 function bookLines(lines, q, ans) {
   return `<div class="book">${q ? `<div class="bq">${fmt(q)}</div>` : ''}${lines.map(l => {
     const t = l.line ?? l.text ?? l.write ?? l.t ?? ''; const mk = l.mark || l.m || '';
-    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym && String(l.sym).trim() !== String(t).trim() ? `<span class="sym"><span>${esc(l.symLabel || 'Mark scheme wording')}</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
+    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym && String(l.sym).trim() !== String(t).trim() ? `<span class="sym"><span data-nogl>${esc(l.symLabel || 'Mark scheme wording')}</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
   }).join('')}${ans ? `<div class="ans">${fmt(ans)}</div>` : ''}</div>`;
 }
 const COL_LABEL = { code: 'Mark', awarded_for: 'What it was given for', slug: 'Exam session', q: 'Question' };
@@ -2261,7 +2261,7 @@ function codeMeaning(c) {
   const kind = { M: 'method mark', A: 'accuracy mark', B: 'mark that stands on its own', E: 'explanation mark' }[m[2]];
   const n = +m[3]; let t = n === 1 ? `one ${kind}` : `${n} ${kind}s`; const f = m[4];
   const bits = [];
-  if (/f/i.test(f)) bits.push('it can follow through: it can be earned using your own earlier wrong value');
+  if (/f/i.test(f)) bits.push('it can follow through, which means it can be earned with your own earlier wrong value');
   if (m[1] || /dep/i.test(f)) bits.push('it is given only if the earlier starred (*) mark was given');
   else if (/\*/.test(f)) bits.push('later marks marked “dep*” depend on it');
   return t + (bits.length ? ': ' + bits.join('; ') : '');
