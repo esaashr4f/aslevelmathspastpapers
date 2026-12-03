@@ -48,7 +48,7 @@ W("WHY-prob-le-1", "Why can a probability never exceed 1?",
 
 W("WHY-fma-definition", "Is F = ma a law of nature or a definition?",
   [("Partly a definition: the newton is DEFINED as the force that gives 1 kg an acceleration of 1 m s⁻², and masses are compared by their accelerations under the same force.", "F-SI"),
-   ("Partly empirical: experiment shows that forces defined this way add as vectors, that one spring pulling twice as far gives twice the acceleration, and that the same rule works for every body.", "F-NEWTON"),
+   ("Partly empirical: experiment shows that forces defined this way add as vectors, that two identical springs stretched by the same amount and pulling together give twice the acceleration of one, and that the same rule works for every body.", "F-NEWTON"),
    ("The real content is that the resultant of ALL forces fixes the acceleration, and that forces come from identifiable sources (weight, tension, contact) — this is what makes problems solvable.", "N-FORCE-n2")],
   ["N-FORCE-n2"])
 

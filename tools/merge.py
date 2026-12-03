@@ -4,7 +4,8 @@
 Run from the repo root:  python3 tools/merge.py
 Re-running picks up any data file that has appeared since (knowledge-working-*.json,
 marks-method.json, extra-lessons.json, techniques.json, practice.json, oldspec-s2.json,
-map.json, skills.json, question-walkthroughs.json) with no code change. Missing files
+map.json, skills.json, question-walkthroughs.json, glossary.json,
+start-here.json) with no code change. Missing files
 are reported in core.json `sources` and the app shows a "being built" state for them.
 
 Old-spec rule (docs/old-spec-rule.md): only data/oldspec-*.json parts with on_spec = true
@@ -345,6 +346,8 @@ OPTIONAL = [  # (key, source glob/file, app file, label)
     ('map', 'data/map.json', 'map.json', 'The Map'),
     ('skills', 'data/skills.json', 'skills.json', 'Skills list'),
     ('walk', 'data/question-walkthroughs.json', 'walkthroughs.json', 'Question walkthroughs'),
+    ('glossary', 'data/glossary.json', 'glossary.json', 'Glossary'),
+    ('start', 'data/start-here.json', 'start-here.json', 'Start here'),
 ]
 PASS = [  # always-present sources passed through with refs annotated
     ('guide', 'data/guide.json', 'guide.json'),
@@ -403,7 +406,9 @@ def main():
         loaded[key] = d
         if isinstance(d, dict) and d.get('partial'):
             sources[key]['partial'] = True
-        sizes[dst] = write(dst, d)
+        if key == 'glossary':
+            sources[key]['count'] = len(d.get('terms', []) if isinstance(d, dict) else d)
+        sizes[dst] = write(dst, d, 'terms' if key == 'glossary' and isinstance(d, dict) else None)
 
     # template instances -> part ids, part -> template annotation is from templates-assign
     tpls = loaded.get('templates', {}).get('templates', [])
@@ -532,7 +537,9 @@ def main():
                    'traps': sum(len(c['traps']) for c in loaded.get('nearmiss', {}).get('chapters', [])),
                    'practice': len((loaded.get('practice') or {}).get('questions', [])) if isinstance(loaded.get('practice'), dict) else 0,
                    'extra': len((loaded.get('extra') or {}).get('lessons', [])) if isinstance(loaded.get('extra'), dict) else 0,
-                   'oldspec': len(old['items']) if old else 0},
+                   'oldspec': len(old['items']) if old else 0,
+                   'map_nodes': len(mp.get('nodes') or []),
+                   'glossary': sources['glossary'].get('count', 0)},
         'papers': papers,
         'sessions': [s for s in SESSION_ORDER if any(pp['slug'] == s for pp in papers)],
         'session_labels': {s: session_label(s) for s in SESSION_ORDER},

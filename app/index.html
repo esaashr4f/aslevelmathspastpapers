@@ -575,6 +575,82 @@ dialog.pal::backdrop{background:var(--overlay)}
 .hubit .chev{color:var(--faint)}
 @media (hover:hover){.hubit:hover{background:color-mix(in srgb,var(--sheet) 75%,transparent)}}
 
+/* ---------- plain words first; the formal symbols underneath ---------- */
+.bl .sym,.chain .sym{display:block;grid-column:1/2;font:400 .84rem/1.45 var(--f-write);color:var(--muted);padding:0 0 6px}
+.sym>span:first-child{font:700 .6rem/1 var(--f-display);font-stretch:110%;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+.chain .pstep{display:block}
+.plainst{font:400 1.12rem/1.55 var(--f-body);max-width:68ch}
+.formal{display:flex;flex-direction:column;gap:2px}
+.formal>.lbl,.plainbox h4{font:700 .64rem/1.3 var(--f-display);font-stretch:110%;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.symlist{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line);font-size:.92rem;margin:0;padding:0;list-style:none}
+.symlist li{padding:6px 0;border-bottom:1px solid var(--line-soft);margin:0}
+.symlist li b{font:500 1.02rem var(--f-write);margin-right:6px}
+.plainbox{display:grid;gap:12px;border-left:3px solid var(--learn);padding:4px 0 4px 16px;max-width:76ch}
+.plainbox p{line-height:1.55}
+.examplain{border-left:3px solid var(--exam);padding:2px 0 2px 14px;max-width:72ch}
+
+/* ---------- glossary terms: dotted underline; the pop-over is a small index card ---------- */
+.gt{display:inline;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;letter-spacing:inherit;line-height:inherit;vertical-align:baseline;border-radius:2px;
+  text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--learn) 75%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.gt:hover{background:var(--learn-tint)}}
+.gt[aria-expanded="true"]{background:var(--learn-tint);text-decoration-style:solid}
+.glpop{position:absolute;z-index:80;left:0;top:0;width:min(340px,calc(100vw - 32px));background-color:var(--card);border:1px solid var(--sheet-edge);border-radius:3px;
+  box-shadow:0 2px 4px rgba(0,0,0,.08),0 14px 34px -8px rgba(20,28,34,.32);padding:12px 16px 14px;color:var(--ink);text-align:left;font:400 .95rem/1.5 var(--f-body);animation:palin .14s var(--ease)}
+.glpop[hidden]{display:none}
+.glpop .term{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:650 1.04rem/1.3 var(--f-display);font-stretch:106%;padding:0 30px 8px 0;border-bottom:1.5px solid var(--card-top);box-shadow:0 3px 0 -1.5px var(--card-top)}
+.glpop .term small{font:600 .6rem/1 var(--f-display);font-stretch:110%;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glpop .gp-plain{margin-top:9px;overflow-wrap:anywhere}
+.glpop .gp-ex{margin-top:9px;font:400 1rem/1.45 var(--f-write);padding-left:10px;border-left:2px solid color-mix(in srgb,var(--book-margin) 70%,transparent);overflow-wrap:anywhere}
+.glpop .gp-ex b{display:block;font:700 .6rem/1.4 var(--f-display);font-stretch:110%;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glpop .gp-more{display:inline-block;margin-top:10px;font-weight:600;font-size:.88rem}
+.glpop .gp-x{position:absolute;top:4px;right:4px;width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:1.2rem;line-height:1;border-radius:3px}
+/* glossary page */
+.glctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.glctl input{max-width:360px}
+.glletters{display:flex;flex-wrap:wrap;gap:2px}
+.glletters a{font:700 .82rem/1 var(--f-mono);text-decoration:none;color:var(--ref);padding:7px 7px;border-radius:2px;min-width:28px;text-align:center}
+@media (hover:hover){.glletters a:hover{background:var(--ref-tint)}}
+.glsec{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;border-top:2px solid var(--ink);padding-top:6px}
+.glsec>h2{font:800 2rem/1 var(--f-display);font-stretch:118%;color:var(--ref);position:sticky;top:72px;align-self:start;padding-top:6px}
+.glent{padding:12px 0 14px;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px;scroll-margin-top:80px}
+.glent:last-child{border-bottom:0}
+.glent .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.glent h3{font:650 1.1rem/1.3 var(--f-display);font-stretch:106%}
+.glent .aka{font-size:.82rem;color:var(--muted)}
+.glent .aka code{font:500 .95rem var(--f-write);color:var(--ink-2)}
+.glent .ex{font:400 1.02rem/1.5 var(--f-write);padding-left:12px;border-left:2px solid color-mix(in srgb,var(--book-margin) 65%,transparent)}
+.glent.hit{background:linear-gradient(90deg,var(--ref-tint),transparent 80%);box-shadow:inset 3px 0 0 var(--ref);padding-left:12px}
+
+/* ---------- start here: the front cover of an exam paper ---------- */
+.cover{position:relative;background:var(--sheet);border:1px solid var(--sheet-edge);border-radius:2px;box-shadow:var(--sheet-shadow),3px 3px 0 -1px var(--sheet-under),3px 3px 0 0 var(--sheet-edge);padding:0;min-width:0}
+.cv-top{display:flex;align-items:stretch;font:600 .7rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:3px double var(--ink);min-width:0}
+.cv-top>span{display:flex;align-items:center;padding:10px 14px;white-space:nowrap}
+.cv-top .code{background:var(--ink);color:var(--sheet);font-weight:700;letter-spacing:.12em}
+.cv-top .fill{flex:1;min-width:0;padding:0}
+.cv-main{padding:34px 28px 18px;display:flex;flex-direction:column;gap:12px}
+.cv-k{font:700 .74rem/1 var(--f-display);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--pen)}
+.cv-main h1{font-size:clamp(2.4rem,1.8rem + 2.4vw,3.6rem);font-stretch:122%}
+.cv-main .lede{font-size:1.08rem;color:var(--ink-2);max-width:62ch}
+.cv-boxes{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin:8px 28px 0;border:1.5px solid var(--ink)}
+.cv-info{padding:14px 18px;border-right:1.5px solid var(--ink);min-width:0}
+.cv-info h4{color:var(--ink);margin-bottom:6px}
+.cv-info ol{padding-left:1.4rem}
+.cv-info li{padding:2px 0}
+.cv-tot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:12px 22px;min-width:120px;text-align:center}
+.cv-tot b{font:700 2.2rem/1 var(--f-display);font-stretch:110%}
+.cv-tot small{font:600 .62rem/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cv-tot+.cv-tot{border-top:1px solid var(--line)}
+.cv-side{display:flex;flex-direction:column}
+.cv-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px 16px;margin-top:22px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.cv-foot a{font:italic 600 1rem var(--f-write);text-decoration:none}
+.qrow{display:flex;align-items:center;gap:14px}
+.qno{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border:1.5px solid var(--ink);font:700 1.1rem/1 var(--f-display);flex:none}
+.startsec .prose p{font-size:1.04rem}
+.startsec{scroll-margin-top:70px}
+.startlink{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sheet);border:1px solid var(--sheet-edge);border-left:4px solid var(--pen);text-decoration:none;color:var(--ink);border-radius:2px}
+.startlink b{font:650 1.02rem/1.25 var(--f-display);font-stretch:106%;display:block}
+.startlink small{color:var(--muted)}
+
 /* ---------- responsive ---------- */
 @media (max-width:1240px){.planner{grid-template-columns:minmax(0,1fr) 280px;gap:28px}}
 @media (max-width:1180px){.split{grid-template-columns:230px minmax(0,1fr);gap:24px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -644,6 +720,17 @@ dialog.pal::backdrop{background:var(--overlay)}
   .cut{width:auto}
   .qhead h1{font-size:1.6rem}
   .grade{width:76px;height:76px;font-size:2.8rem}
+  .cv-main{padding:24px 16px 12px}
+  .cv-boxes{grid-template-columns:minmax(0,1fr);margin:6px 16px 0}
+  .cv-info{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .cv-side{flex-direction:row}
+  .cv-tot{flex:1;min-width:0}
+  .cv-tot+.cv-tot{border-top:0;border-left:1px solid var(--line)}
+  .cv-foot{padding:12px 16px 14px}
+  .cv-top .opt{display:none}
+  .glsec{grid-template-columns:minmax(0,1fr)}
+  .glsec>h2{position:static;font-size:1.6rem}
+  .glctl input{max-width:none}
 }
 @media (min-width:900px){.phoneonly{display:none!important}}
 </style>
@@ -703,7 +790,7 @@ async function copyText(text) {
 /* ================= data ================= */
 const D = {};
 const loading = {};
-const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs' };
+const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here' };
 function need(...names) {
   return Promise.all(names.map(n => {
     if (D[n] !== undefined) return D[n];
@@ -802,7 +889,7 @@ function titleOf(o) { for (const k of NAME_KEYS) if (typeof o[k] === 'string' &&
 function bookLines(lines, q, ans) {
   return `<div class="book">${q ? `<div class="bq">${fmt(q)}</div>` : ''}${lines.map(l => {
     const t = l.line ?? l.text ?? l.write ?? l.t ?? ''; const mk = l.mark || l.m || '';
-    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
+    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym ? `<span class="sym"><span>In symbols</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
   }).join('')}${ans ? `<div class="ans">${fmt(ans)}</div>` : ''}</div>`;
 }
 function auto(v, key = '', depth = 0) {
@@ -856,6 +943,124 @@ function findList(o) {
   for (const k of ['items', 'nodes', 'skills', 'lessons', 'techniques', 'sections', 'questions', 'walkthroughs', 'parts', 'chapters', 'combinations']) if (Array.isArray(o[k])) return o[k];
   const arr = Object.values(o).find(x => Array.isArray(x) && x.length && typeof x[0] === 'object'); return arr || [];
 }
+
+/* ================= glossary: terms underlined in the text, an index-card pop-over ================= */
+const GL_KIND = { word: 'Words', symbol: 'Symbols', 'mark-code': 'Mark codes', exam: 'Exam words', stats: 'Statistics', mechanics: 'Mechanics' };
+const GL_KIND1 = { word: 'word', symbol: 'symbol', 'mark-code': 'mark code', exam: 'exam word', stats: 'statistics', mechanics: 'mechanics' };
+/* never underline inside links, buttons, code, headings, labels, figures, page furniture or a closed fold */
+const GL_SKIP = 'a,button,code,kbd,pre,h1,h2,h3,h4,summary,label,select,option,textarea,input,svg,script,style,nav,thead,.pstrip,.chip,.kindtag,.qref,.gl,.seg,.rail,.because,.stats,.badge,.pk,.cut,.mapwrap,.glpop,.palres,.simmount,.simbox,.katex,[data-nogl],[hidden],details:not([open])>:not(summary)';
+let GL = null; let GL_SEEN = new Set(); let glP = null;
+const glTerms = d => arr(d && typeof d === 'object' && !Array.isArray(d) ? (d.terms || d.items) : d).filter(t => t && typeof t === 'object' && t.id != null && (t.term || t.id));
+function glBuild(d) {
+  const terms = glTerms(d); const byId = {}; const cs = new Map(); const ci = new Map(); const pats = [];
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const t of terms) {
+    byId[String(t.id)] = t;
+    if (t.auto === false) continue;
+    const strict = t.kind === 'symbol' || t.kind === 'mark-code';
+    for (const a0 of [t.term, ...arr(t.aliases)]) {
+      const a = String(a0 || '').trim(); if (a.length < 1 || (a.length < 2 && !strict)) continue;
+      const caseSens = strict || !/[a-z]/.test(a);
+      if (caseSens) { if (!cs.has(a)) cs.set(a, t); } else if (!ci.has(a.toLowerCase())) ci.set(a.toLowerCase(), t);
+      const w0 = /^[\p{L}\p{N}]/u.test(a), w1 = /[\p{L}\p{N}]$/u.test(a);
+      const plural = !caseSens && /\p{L}$/u.test(a) && t.kind !== 'symbol';
+      pats.push([a.length, (w0 ? '(?<![\\p{L}\\p{N}_])' : '') + reEsc(a).replace(/ +/g, '\\s+') + (plural ? '(?:e?s)?' : '') + (w1 ? '(?![\\p{L}\\p{N}_])' : '')]);
+    }
+  }
+  pats.sort((a, b) => b[0] - a[0]);
+  let re = null; try { re = pats.length ? new RegExp(pats.map(p => p[1]).join('|'), 'giu') : null; } catch (e) { console.warn('glossary pattern', e); }
+  return { src: d, terms, byId, cs, ci, re, auto: new Set([...cs.values(), ...ci.values()]).size };
+}
+function glFind(m) {
+  const x = m.replace(/\s+/g, ' ');
+  if (GL.cs.has(x)) return GL.cs.get(x);
+  const l = x.toLowerCase();
+  return GL.ci.get(l) || GL.ci.get(l.replace(/es$/, '')) || GL.ci.get(l.replace(/s$/, '')) || null;
+}
+/** glossary data, built once (rebuilt only if the loaded data object changes) */
+function glossReady() {
+  if (GL && D.glossary === GL.src) return Promise.resolve(GL);
+  if (D.glossary) { GL = glBuild(D.glossary); return Promise.resolve(GL); }
+  if (!D.core || !live('glossary')) return Promise.resolve(null);
+  if (!glP) glP = opt('glossary').then(d => { glP = null; GL = d ? glBuild(d) : null; return GL; });
+  return glP;
+}
+/** underline the first occurrence of each glossary term on the page (per route), skipping links, code, headings */
+function glossify(root) {
+  if (!GL || !GL.re || !root || GL_SEEN.size >= GL.auto) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeType === 1 ? (n.matches(GL_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP) : (n.nodeValue.length > 1 && /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const jobs = [];
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const s = n.nodeValue; GL.re.lastIndex = 0; let m; const hits = [];
+    while ((m = GL.re.exec(s))) {
+      if (!m[0]) { GL.re.lastIndex++; continue; }
+      const t = glFind(m[0]); if (!t || GL_SEEN.has(t)) continue;
+      GL_SEEN.add(t); hits.push([m.index, m[0], t]);
+    }
+    if (hits.length) jobs.push([n, hits]);
+    if (GL_SEEN.size >= GL.auto) break;
+  }
+  for (const [n, hits] of jobs) {
+    const s = n.nodeValue; const f = document.createDocumentFragment(); let at = 0;
+    for (const [i, txt, t] of hits) {
+      if (i > at) f.appendChild(document.createTextNode(s.slice(at, i)));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gt'; b.dataset.act = 'gloss'; b.dataset.gid = String(t.id);
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'glpop'); b.setAttribute('aria-haspopup', 'dialog');
+      b.textContent = txt; f.appendChild(b); at = i + txt.length;
+    }
+    if (at < s.length) f.appendChild(document.createTextNode(s.slice(at)));
+    n.parentNode.replaceChild(f, n);
+  }
+}
+let glOpenBtn = null; let glNoReopen = false;
+function glPop() {
+  let p = document.getElementById('glpop');
+  if (!p) { p = document.createElement('div'); p.id = 'glpop'; p.className = 'glpop'; p.setAttribute('role', 'dialog'); p.hidden = true; document.body.appendChild(p); }
+  return p;
+}
+function glClose(refocus) {
+  const p = document.getElementById('glpop'); if (!p || p.hidden) return;
+  p.hidden = true; const b = glOpenBtn; glOpenBtn = null;
+  if (b) { b.setAttribute('aria-expanded', 'false'); if (refocus && document.body.contains(b)) { glNoReopen = true; b.focus(); glNoReopen = false; } }
+}
+function glOpen(b) {
+  const t = GL && GL.byId[b.dataset.gid]; if (!t) return;
+  if (glOpenBtn === b) return;
+  glClose(false);
+  const p = glPop();
+  p.setAttribute('aria-label', 'Glossary: ' + (t.term || t.id));
+  p.innerHTML = `<div class="term"><span>${esc(t.term || t.id)}</span>${t.kind ? `<small>${esc(GL_KIND1[t.kind] || t.kind)}</small>` : ''}</div><button type="button" class="gp-x" data-act="glclose" aria-label="Close">×</button>
+    ${t.plain ? `<p class="gp-plain">${fmt(t.plain)}</p>` : ''}${t.example ? `<p class="gp-ex"><b>Example</b>${fmt(t.example)}</p>` : ''}
+    <a class="gp-more" href="#ref-glossary-${esc(t.id)}">More in the glossary →</a>`;
+  p.hidden = false; glOpenBtn = b; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect(); const vw = document.documentElement.clientWidth; const vh = window.innerHeight;
+  const w = p.offsetWidth, h = p.offsetHeight;
+  const left = Math.max(12, Math.min(r.left, vw - w - 12));
+  const below = r.bottom + 8 + h < vh - (isPhone() ? 70 : 8) || r.top - h - 8 < 60;
+  const top = below ? r.bottom + 8 : r.top - h - 8;
+  p.style.left = Math.round(left + window.scrollX) + 'px'; p.style.top = Math.round(top + window.scrollY) + 'px';
+}
+document.addEventListener('focusin', e => {
+  const b = e.target.closest && e.target.closest('.gt');
+  if (b && !glNoReopen && b.matches(':focus-visible')) glOpen(b);
+});
+document.addEventListener('keydown', e => {
+  const p = document.getElementById('glpop'); if (!p || p.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); glClose(true); return; }
+  if (e.key === 'Tab') {
+    const f = $$('a,button', p);
+    if (document.activeElement === glOpenBtn && !e.shiftKey) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (p.contains(document.activeElement)) {
+      const i = f.indexOf(document.activeElement);
+      if ((!e.shiftKey && i === f.length - 1) || (e.shiftKey && i === 0)) { e.preventDefault(); glClose(true); }
+    }
+  }
+}, true);
+document.addEventListener('click', e => { const p = document.getElementById('glpop'); if (p && !p.hidden && !p.contains(e.target) && !e.target.closest('.gt')) glClose(false); }, true);
+document.addEventListener('toggle', e => { if (e.target.open && GL) glossify(e.target); }, true);
+window.addEventListener('resize', () => glClose(false));
 
 /* ================= PDF cut-outs ================= */
 const WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -918,7 +1123,11 @@ function cutout(file, segs, opts = {}) {
   return `<div class="cut${opts.ms ? ' ms' : ''}" data-file="${esc(file)}" data-segs='${esc(JSON.stringify(segs))}'>${cap}${pads}</div>`;
 }
 const cutIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { cutIO.unobserve(e.target); drawCut(e.target); } }); }, { rootMargin: '600px 0px' }) : null;
-function hydrate(root) { $$('.cut[data-file]:not([data-done])', root).forEach(el => { el.dataset.done = '1'; if (cutIO) cutIO.observe(el); else drawCut(el); }); }
+function hydrate(root) {
+  $$('.cut[data-file]:not([data-done])', root).forEach(el => { el.dataset.done = '1'; if (cutIO) cutIO.observe(el); else drawCut(el); });
+  const tok = routeToken;
+  glossReady().then(g => { if (g && tok === routeToken && root && document.body.contains(root)) glossify(root); }).catch(e => console.warn(e));
+}
 async function drawCut(el) {
   const file = el.dataset.file; const segs = JSON.parse(el.dataset.segs);
   const phs = $$('.ph', el);
@@ -971,6 +1180,7 @@ const IC = {
   exam: '<path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.8 5.4l2.8 2.8M3.4 16.6c1.2-.5 2.4-.5 3.4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
   prac: '<path d="M10 4.9c3.5-.1 6.3 2.7 6.3 6.1.1 3.5-2.7 6.3-6.2 6.4-3.5 0-6.3-2.7-6.4-6.2 0-3.5 2.8-6.3 6.3-6.3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.8v3.4l2.4 1.6M7.9 2.6c1.4-.1 2.8-.1 4.2 0M15.2 5.2l1.2-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   ref: '<path d="M3.8 3.6c1-.1 2-.1 3 0 .2 4.3.2 8.6 0 12.9-1 .1-2 .1-3 0-.2-4.3-.2-8.6 0-12.9zM8.6 3.6c1-.1 2-.1 3 0 .1 4.3.1 8.6 0 12.9-1 .1-2 .1-3 0-.2-4.3-.2-8.6 0-12.9zM13.1 4.3l2.8-.8c1.1 4.1 2 8.2 2.6 12.4l-2.8.8c-.9-4.1-1.8-8.2-2.6-12.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  start: '<path d="M5 17.2V3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.2 3.6c2.4-1 4.2.9 6.4.2 1.4-.4 2.6-.9 3.8-.6-.3 2.2-.2 4.3.1 6.4-1.3-.3-2.5.2-3.9.6-2.2.7-4-1.1-6.4-.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   sim: '<path d="M3 16.6c4.6-.1 6.3-12.9 10.4-12.9 2 0 3 2.3 3.6 4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.6 3.2c-.1 4.5-.1 9 0 13.6 4.6.2 9.3.2 14.4.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="13.4" cy="3.8" r="1.6" fill="currentColor"/>',
 };
 const icon = (g, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true">${IC[g]}</svg>`;
@@ -985,7 +1195,7 @@ function buildSide() {
   const plan = PG.plan;
   let h = `<a class="brand" href="#plan"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="2" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><path d="M1 8.2h36M1 15.4h36M1 22.6h36M1 29.8h36M8.2 1v36M15.4 1v36M22.6 1v36M29.8 1v36" stroke="var(--grid)" stroke-width="1"/><path d="M6.2 1v36" stroke="var(--margin-rule)" stroke-width="1.4"/><path d="M9 29c3.6-.6 5.4-16 11.2-16 4.6 0 4.4 9 9.6 3.4" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round"/><path d="M22.4 29.4l2.2 2.4 5-6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>AS Maths</b><small>OCR H230 · AS LEVEL</small></span></a>
   <button class="side-search" type="button" data-act="search"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-  <div class="navgrp"><a class="navlink top" href="#plan" data-page="plan" style="--c:${GROUPS.plan.c}">${icon('plan', 18)} Study plan</a></div>`;
+  <div class="navgrp"><a class="navlink top" href="#start" data-page="start" style="--c:var(--pen)">${icon('start', 18)} Start here${live('start') ? '' : '<span class="wait">soon</span>'}</a><a class="navlink top" href="#plan" data-page="plan" style="--c:${GROUPS.plan.c}">${icon('plan', 18)} Study plan</a></div>`;
   for (const g of groups) {
     h += `<div class="navgrp" role="group" aria-label="${esc(GROUPS[g].t)}"><div class="navgrp-h" style="--c:${GROUPS[g].c}"><span class="dot"></span>${esc(GROUPS[g].t)}</div>`;
     for (const p of PAGES.filter(p => p.grp === g && !p.hidden)) {
@@ -1015,7 +1225,7 @@ function pageStrip(main, p) {
   const ps = PAGES.filter(x => x.grp === p.grp && !x.hub && !x.hidden);
   const n = ps.indexOf(p) + 1;
   let cnt = ''; try { cnt = p.count ? String(p.count() || '') : ''; } catch (e) { cnt = ''; }
-  const unit = UNIT[p.id];
+  const unit = p.id === 'learn-map' && D.core.counts.map_nodes ? 'nodes' : UNIT[p.id];
   const s = document.createElement('div'); s.className = 'pstrip'; s.style.setProperty('--c', g.c);
   s.innerHTML = `<span class="code">H230</span><span class="sec">${esc(p.grp === 'plan' ? 'Planner' : g.t)}</span>${n > 0 && p.grp !== 'plan' ? `<span class="pg">${GCODE[p.grp]}${String(n).padStart(2, '0')} of ${ps.length}</span>` : `<span class="pg">AS Level Mathematics A</span>`}<span class="fill"></span>${cnt && unit ? `<span class="tot"><b>${esc(cnt)}</b><small>${esc(unit)}</small></span>` : ''}`;
   top.prepend(s); void hd;
@@ -1035,6 +1245,7 @@ function parseHash() {
 async function route() {
   if ($('#pal').open) closePalette();
   if ($('#zoom') && $('#zoom').open) $('#zoom').close();
+  glClose(false); GL_SEEN = new Set();
   const r = parseHash(); const p = PG[r.page];
   const samePage = cur.page === r.page;
   const prevItem = cur.item;
@@ -1044,10 +1255,10 @@ async function route() {
   $$('#tabbar a').forEach(a => { if (a.dataset.tab === p.grp) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   if (p.grp !== 'plan' && !p.hub) store.set('tab-' + p.grp, location.hash.slice(1));
   const g = GROUPS[p.grp];
-  $('#crumb').innerHTML = p.id === 'plan' ? `<span class="here">Study plan</span>` : `<a href="#${p.grp}" style="color:${g.c}">${esc(g.t)}</a>${p.hub ? '' : `<span class="sep">›</span><span class="here">${esc(p.title)}</span>`}`;
+  $('#crumb').innerHTML = p.id === 'plan' || p.id === 'start' ? `<span class="here">${esc(p.title)}</span>` : `<a href="#${p.grp}" style="color:${g.c}">${esc(g.t)}</a>${p.hub ? '' : `<span class="sep">›</span><span class="here">${esc(p.title)}</span>`}`;
   $('#mtitle').textContent = p.hub ? g.t : p.title;
   const back = $('#back'); back.hidden = p.id === 'plan' || !!p.hub; $('#backlabel').textContent = p.hub ? '' : (g.t === 'Exam technique' ? 'Technique' : g.t === 'Reference' ? 'Library' : g.t);
-  document.title = (p.id === 'plan' ? 'Study plan' : p.title) + ' · AS Maths';
+  document.title = p.title + ' · AS Maths';
   const main = $('#main'); main.dataset.g = p.grp;
   if (!(samePage && p.keep)) main.innerHTML = `<div class="page"><div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div>`;
   try {
@@ -1091,11 +1302,13 @@ async function buildIndex() {
   for (const [key, pg, grp] of [['skills', 'learn-skills', 'Skills'], ['techniques', 'learn-tech', 'Techniques'], ['extra', 'learn-extra', 'Extra lessons'], ['map', 'learn-map', 'Map']]) {
     const d = await opt(key); if (!d) continue;
     const L = key === 'map' ? (M => [...M.F, ...M.N, ...M.I, ...M.W])(mapParts(d)) : key === 'skills' ? skillList(d) : findList(d);
-    L.forEach((o, i) => { if (o && typeof o === 'object') add(grp, key === 'map' ? mTitle(o) : (key === 'skills' && o.n != null ? o.n + '. ' : '') + (titleOf(o) || `Item ${i + 1}`), key === 'map' ? String(o.area || o.kind || '') : key === 'skills' ? areaName(o.area) : '', pg + '-' + (o.id != null ? o.id : i), key === 'map' ? arr(o.spec).join(' ') + ' ' + o.id : String(o.id || '')); });
+    L.forEach((o, i) => { if (o && typeof o === 'object') add(grp, key === 'map' ? pTitle(o) : (key === 'skills' && o.n != null ? o.n + '. ' : '') + (titleOf(o) || `Item ${i + 1}`), key === 'map' ? String(o.area || o.kind || '') : key === 'skills' ? areaName(o.area) : '', pg + '-' + (o.id != null ? o.id : i), key === 'map' ? arr(o.spec).join(' ') + ' ' + o.id + ' ' + mTitle(o) : String(o.id || '') + ' ' + ((PL(o) || {}).plain || '')); });
   }
+  const gl = await glossReady().catch(() => null);
+  if (gl) gl.terms.forEach(t => add('Glossary', String(t.term || t.id), String(t.plain || '').slice(0, 110), 'ref-glossary-' + t.id, arr(t.aliases).join(' ') + ' ' + (t.kind || '')));
   SIX = E; return E;
 }
-const GROUP_ORDER = ['Pages', 'Questions', 'Map and knowledge', 'Skills', 'Templates', 'Techniques', 'Question types', 'Wording drill', 'Flashcards', 'Near misses', 'Specification', 'Gap check', 'Large Data Set', 'Calculator', 'Extra lessons', 'Map'];
+const GROUP_ORDER = ['Pages', 'Glossary', 'Questions', 'Map and knowledge', 'Skills', 'Templates', 'Techniques', 'Question types', 'Wording drill', 'Flashcards', 'Near misses', 'Specification', 'Gap check', 'Large Data Set', 'Calculator', 'Extra lessons', 'Map'];
 function searchRank(E, q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
@@ -1163,6 +1376,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#pal a.palit')) closePalette();
 });
 ACT.search = () => openPalette();
+ACT.gloss = (el, e) => { e.preventDefault(); if (glOpenBtn === el) glClose(false); else glOpen(el); };
+ACT.glclose = () => glClose(true);
 document.addEventListener('click', e => {
   const c = e.target.closest('.cut[data-file]');
   if (!c || c.closest('.pane') || c.closest('#zoom') || e.target.closest('a,button')) return;
@@ -1210,6 +1425,7 @@ function onSwipe(el, fn) {
 <script>
 'use strict';
 /* ================= study plan ================= */
+const TASK_KIND = { learn: ['learn', 'Learn the maths: what it is and why it is true'], template: ['set-up', 'A question set-up that comes up again and again, with its marks'], read: ['read', 'Read about exam technique'], gap: ['check', 'Check you know a GCSE or rarely tested fact'], test: ['test', 'A short test of what you know'], mock: ['mock', 'A full past paper under exam timing'], drill: ['drill', 'Practise writing exact exam wording'] };
 const DIAG_STAGE = { Algebra: 'algebra', Proof: 'algebra', 'Coordinate geometry': 'coord', Trigonometry: 'trig', 'Exponentials and logarithms': 'explog', Differentiation: 'calculus', Integration: 'calculus', Vectors: 'vectors', Statistics: 'stats', Mechanics: 'mech', Wording: 'technique' };
 function diagByStage() {
   const d = store.get('diag', null); if (!d || !d.areas) return null;
@@ -1238,6 +1454,7 @@ page('plan', 'plan', 'Study plan', 'Stages in learning order with tickable tasks
   const provisional = !(D.core.sources.map && D.core.sources.map.plan_order);
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   main.innerHTML = `<div class="page wide">
+  <a class="startlink phoneonly" href="#start">${icon('start', 22)}<span style="flex:1;min-width:0"><b>Start here</b><small>New to AS Maths? Read this first: what the exam is and how to use this course.</small></span><span aria-hidden="true">›</span></a>
   <header class="phead"><h1>Study plan</h1><p class="lede">Learn the topics in the order they build on each other, the biggest mark-earners first within each stage. Exam technique and timed mocks come after the maths; the rarely examined items come last.</p>
   <p class="small muted">${esc(today)} · ${done.size} of ${totalTasks} tasks ticked${provisional ? ` · order follows the topic layers until the Map is complete (algebra first: ${core.stats.sections['1.02']}% of all marks are algebra and every other topic uses it)` : ''}</p>
   ${dg ? `<p class="small"><b>Reordered by your diagnostic test:</b> stages where you scored under 50% come first (after algebra). <a href="#prac-diag">See the result</a>.</p>` : ''}</header>
@@ -1247,7 +1464,7 @@ page('plan', 'plan', 'Study plan', 'Stages in learning order with tickable tasks
   <div class="stages">${stages.map((s, i) => {
     const n = s.tasks.filter(t => done.has(t.id)).length; const fin = n === s.tasks.length;
     return `<details class="stage${i === curIdx ? ' cur' : ''}${fin ? ' done' : ''}" id="it-${s.id}"${i === curIdx ? ' open' : ''}><summary><span class="num">${fin ? '✓' : i + 1}</span><span style="min-width:0"><span class="t"><span>${esc(s.title)}</span></span><span class="b">${esc(s.blurb)}${s.marks ? ` · ${s.marks} marks (${pct(s.marks, core.counts.marks)}%)` : ''}${dg && dg[s.id] != null ? ` · diagnostic ${dg[s.id]}%` : ''}</span></span><span class="prog"><span class="bar" style="--c:var(--tick)"><i style="width:${pct(n, s.tasks.length)}%"></i></span>${n}/${s.tasks.length}</span></summary>
-    <div class="tasks">${s.tasks.map(t => `<div class="task${done.has(t.id) ? ' done' : ''}"><input type="checkbox" id="pt-${esc(t.id)}" data-act="ptick" data-id="${esc(t.id)}"${done.has(t.id) ? ' checked' : ''} aria-label="Done: ${esc(t.t)}"><a href="#${esc(t.go)}">${esc(t.t)}${t.marks ? `<small>${t.marks} marks</small>` : ''}</a><span class="kindtag ${esc(t.kind)}">${esc(t.kind)}</span></div>`).join('')}</div></details>`;
+    <div class="tasks">${s.tasks.map(t => `<div class="task${done.has(t.id) ? ' done' : ''}"><input type="checkbox" id="pt-${esc(t.id)}" data-act="ptick" data-id="${esc(t.id)}"${done.has(t.id) ? ' checked' : ''} aria-label="Done: ${esc(t.t)}"><a href="#${esc(t.go)}">${esc(t.t)}${t.marks ? `<small>${t.marks} marks</small>` : ''}</a><span class="kindtag ${esc(t.kind)}" title="${esc(TASK_KIND[t.kind] ? TASK_KIND[t.kind][1] : '')}">${esc(TASK_KIND[t.kind] ? TASK_KIND[t.kind][0] : t.kind)}</span></div>`).join('')}</div></details>`;
   }).join('')}</div></section></div>
   <aside aria-label="Your numbers and where the marks are">
   <section aria-label="Your numbers"><h4 style="margin-bottom:8px">Your numbers</h4><div class="vstats">
@@ -1262,6 +1479,43 @@ page('plan', 'plan', 'Study plan', 'Stages in learning order with tickable tasks
   ${secs.map(([c, v]) => `<a class="marksrow" href="#ref-spec-${c}" title="${esc(c + ' ' + (core.spec_sections[c] || ''))}"><span><span class="mono muted">${esc(c)}</span> ${esc(core.spec_sections[c] || '')}</span><span class="bar" style="--c:${c[0] === '1' ? 'var(--learn)' : c[0] === '2' ? 'var(--prac)' : 'var(--ref)'}"><i style="width:${(100 * v / maxs).toFixed(1)}%"></i></span><span>${v}%</span></a>`).join('')}</section>
   </aside></div></div>`;
 });
+/* ================= start here: the front cover of the course ================= */
+const inl = s => fmt(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+/** the title of the page (or start section) a hash points to */
+function hashTitle(h, secs) {
+  const x = String(h || '').replace(/^#/, '');
+  const sec = (secs || []).find(s => 'start-' + s.id === x); if (sec) return sec.title;
+  const ids = PAGES.map(p => p.id).sort((a, b) => b.length - a.length);
+  const id = x.startsWith('q-') ? 'prac-past' : ids.find(i => x === i || x.startsWith(i + '-'));
+  return id ? PG[id].title : '';
+}
+function startExample(ex) {
+  if (!ex || typeof ex !== 'object') return '';
+  const lines = arr(ex.lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text ?? l.write ?? '', mark: l.mark, why: l.why });
+  return `<div class="stack" style="gap:6px"><h4>Worked example</h4>${bookLines(lines, ex.question, ex.answer ? 'Answer: ' + ex.answer : '')}</div>`;
+}
+page('start', 'plan', 'Start here', 'What AS Maths is, how the exam works and how to use this course', async (item, main) => {
+  const d = await opt('start');
+  store.set('seenStart', true);
+  const secs = d ? arr(d.sections).filter(s => s && typeof s === 'object') : [];
+  const words = secs.reduce((a, s) => a + arr(s.body).join(' ').split(/\s+/).length + (s.example ? 60 : 0), 0);
+  const mins = Math.max(5, Math.round(words / 180 / 5) * 5);
+  const first = secs[0] ? '#start-' + secs[0].id : '#plan';
+  const cover = `<section class="cover" aria-label="Front cover"><div class="cv-top"><span class="code">H230</span><span>AS Level Mathematics A</span><span class="fill"></span><span class="opt">Revision course</span></div>
+    <div class="cv-main"><span class="cv-k">Read this first</span><h1>Start here</h1><p class="lede">${d && (d.intro || d.lede) ? inl(d.intro || d.lede) : 'This page explains, from the very beginning, what AS Maths is, how the exam is marked and how to use this course. You only need GCSE maths to follow it.'}</p></div>
+    <div class="cv-boxes"><div class="cv-info"><h4>Contents</h4>${secs.length ? `<ol>${secs.map(s => `<li><a href="#start-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>` : '<p class="small muted">The sections of this page are being written.</p>'}</div>
+      <div class="cv-side"><div class="cv-tot"><b>${secs.length || '–'}</b><small>sections</small></div><div class="cv-tot"><b>${secs.length ? mins : '–'}</b><small>minutes to read</small></div></div></div>
+    <div class="cv-foot"><span>Read the sections in order. Tap any underlined word to see what it means.</span><a href="${esc(first)}">Turn over ›</a></div></section>`;
+  const body = secs.length ? secs.map((s, i) => {
+    const nx = s.next || (secs[i + 1] ? '#start-' + secs[i + 1].id : '#plan');
+    const nt = hashTitle(nx, secs) || 'Next';
+    return `<article class="sheet stack startsec" id="it-${esc(s.id)}"><div class="qrow"><span class="qno">${i + 1}</span><h2>${inl(s.title || '')}</h2></div>
+      <div class="prose stack" style="gap:10px">${arr(s.body).map(x => `<p>${inl(x)}</p>`).join('')}</div>${startExample(s.example)}
+      <div class="row"><a class="btn pri" href="${esc(String(nx).startsWith('#') ? nx : '#' + nx)}">Next: ${esc(nt)} →</a></div></article>`;
+  }).join('') : waitState('Start here', 'A step-by-step introduction for someone who has only done GCSE maths: what the AS exam is, how marks are awarded, what the words and symbols mean, and the order to work through this course.', 'data/start-here.json');
+  main.innerHTML = `<div class="page">${cover}${body}<div class="row"><a class="btn" href="#plan">Go to the study plan</a><a class="btn" href="#ref-glossary">Open the glossary</a></div></div>`;
+});
+
 ACT.ptick = el => {
   const s = new Set(store.get('plan', [])); if (el.checked) s.add(el.dataset.id); else s.delete(el.dataset.id); store.set('plan', [...s]);
   el.closest('.task').classList.toggle('done', el.checked);
@@ -1300,6 +1554,12 @@ function mapParts(map) {
 function mapIndex(M) { const ix = {}; [['foundation', M.F], ['node', M.N], ['idea', M.I], ['why', M.W]].forEach(([kind, l]) => l.forEach(o => { ix[String(o.id)] = { kind, o }; })); return ix; }
 const FNAME = { 'F-ARITHMETIC': 'The rules of arithmetic', 'F-ORDER': 'Order: < and >', 'F-COMPLETENESS': 'Completeness of the reals', 'F-EQUALITY': 'Equality and equations', 'F-LOGIC': 'Logic and proof', 'F-FUNCTION': 'What a function is', 'F-POWER': 'Powers for whole numbers', 'F-EUCLID': 'Flat-plane geometry', 'F-UNITCIRCLE': 'sin and cos on the unit circle', 'F-DERIVATIVE': 'The derivative as a limit', 'F-INTEGRAL': 'Integral and area', 'F-E': 'The number e', 'F-PROBABILITY': 'Probability rules', 'F-DATA': 'Populations and samples', 'F-SIGNIFICANCE': 'Significance testing', 'F-VECTOR': 'What a vector is', 'F-NEWTON': "Newton's laws", 'F-MODEL': 'Modelling conventions', 'F-SI': 'SI units', 'F-EXAM': 'OCR conventions' };
 const mTitle = o => o.title || o.name || FNAME[o.id] || o.question || o.statement && String(o.statement).slice(0, 60) || String(o.id);
+/** the plain-words layer of a Map entry (node.plain), when it has been written */
+const PL = o => (o && o.plain && typeof o.plain === 'object' && !Array.isArray(o.plain)) ? o.plain : null;
+const idLike = s => /^(?:[A-Z]{1,6}|IDEA|WHY)-[A-Za-z0-9-]+$/.test(String(s || '').trim());
+/** a readable name for an internal id, used only when nothing better exists */
+const humanId = id => { const x = String(id || ''); if (FNAME[x]) return FNAME[x]; const t = x.replace(/^(?:[A-Z]{1,6}|IDEA|WHY)-(?:[A-Z]{2,6}-)?/, '').replace(/[-_]+/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : x; };
+const pTitle = o => { const p = PL(o); const t = (p && p.title) || mTitle(o); return idLike(t) ? humanId(t) : t; };
 function depsOf(n) {
   const out = new Set();
   for (const k of DEP_KEYS) arr(n[k]).forEach(x => out.add(String(typeof x === 'object' && x ? x.id ?? x.node ?? '' : x)));
@@ -1309,13 +1569,13 @@ function depsOf(n) {
 function mapModel(map, kn) {
   // {bands:[{id,title,sub,nodes:[{id,name,cls,meta}]}], edges:[[a,b]]|null}
   const M = mapParts(map); const has = new Set(D.core.index.working);
-  const found = M.F.length ? [{ id: 'found', title: 'Foundations', sub: `${M.F.length} starting points: definitions, conventions, results taken as given`, nodes: M.F.map(f => ({ id: String(f.id), name: mTitle(f), cls: 'found', meta: FKIND[f.kind] || f.kind || '' })) }] : [];
+  const found = M.F.length ? [{ id: 'found', title: 'Foundations', sub: `${M.F.length} starting points: definitions, conventions, results taken as given`, nodes: M.F.map(f => ({ id: String(f.id), name: pTitle(f), cls: 'found', meta: FKIND[f.kind] || f.kind || '' })) }] : [];
   if (M.N.length) {
     const byId = Object.fromEntries(M.N.map(n => [String(n.id), n]));
     const rank = {}; M.order.forEach((id, i) => { rank[id] = i; });
     const nodes = M.N.slice().sort((a, b) => (rank[a.id] ?? 1e6) - (rank[b.id] ?? 1e6));
     const areas = [...new Set(nodes.map(n => n.area || 'Other'))];
-    const bands = areas.map(a => { const ns = nodes.filter(n => (n.area || 'Other') === a); return { id: 'a-' + a, title: human(a), sub: `${ns.length} nodes`, nodes: ns.map(n => ({ id: String(n.id), name: mTitle(n), cls: 'has', meta: n.marks ? n.marks + ' marks' : arr(n.spec).slice(0, 2).join(' ') })) }; });
+    const bands = areas.map(a => { const ns = nodes.filter(n => (n.area || 'Other') === a); return { id: 'a-' + a, title: human(a), sub: `${ns.length} nodes`, nodes: ns.map(n => ({ id: String(n.id), name: pTitle(n), cls: 'has', meta: n.marks ? n.marks + ' marks' : arr(n.spec).slice(0, 2).join(' ') })) }; });
     const edges = []; nodes.forEach(n => depsOf(n).forEach(d => { if (byId[d] || M.F.some(f => String(f.id) === d)) edges.push([d, String(n.id)]); }));
     return { bands: [...found, ...bands], edges, M };
   }
@@ -1381,7 +1641,7 @@ function trapsBlock(w) { return w && w.traps && w.traps.length ? `<div class="pe
 function beyondBlock(v) { const l = arr(v).filter(Boolean).map(s => String(s).replace(/^\s*⚠\uFE0F?\s*/, '')); return l.length ? `<div class="warnbox"><b>Beyond AS</b>${l.length === 1 ? `<p>${fmt(l[0])}</p>` : `<ul>${l.map(s => `<li>${fmt(s)}</li>`).join('')}</ul>`}</div>` : ''; }
 function plainItem(k, open) {
   const w = k.w;
-  return `<details class="sheet tight" id="it-${esc(k.id)}"${open ? ' open' : ''}><summary class="row" style="gap:10px"><span class="disc">›</span><b style="flex:1;min-width:0">${esc(k.name)}</b><span class="small muted mono">${k.marks} marks · ${k.n_parts} parts</span></summary>
+  return `<details class="sheet tight" id="it-${esc(k.id)}"${open ? ' open' : ''}><summary class="row" style="gap:10px"><span class="disc">›</span><b style="flex:1;min-width:0">${esc((PL(k) && PL(k).title) || k.name)}</b><span class="small muted mono">${k.marks} marks · ${k.n_parts} parts</span></summary>
   <div class="stack" style="margin-top:12px">
     ${stmt(k.text)}
     ${w ? `${workingBlock(w)}${workedBlock(w)}${trapsBlock(w)}` : `<p class="small muted">The exam working, worked example and traps for this item are still being written (${D.core.index.working.length} of ${D.core.counts.knowledge} done).</p>`}
@@ -1437,9 +1697,9 @@ function knowNode(k, kn) {
   <div class="row"><button class="btn" type="button" data-act="copy" data-text="${esc(copyPrompt(k))}">Copy for a Claude chat</button></div>`;
 }
 /** link to anything in the Map (foundation, node, idea, why, knowledge item) */
-function mapRef(id, ix, kn) {
+function mapRef(id, ix, kn, bt) {
   const e = ix[id]; const k = !e && kn.items.find(x => x.id === id);
-  const t = e ? mTitle(e.o) : k ? k.name : id;
+  const t = e ? pTitle(e.o) : k ? (PL(k) && PL(k).title) || k.name : bt && !idLike(bt) ? String(bt) : humanId(id);
   return `<a class="because" href="#learn-map-${esc(id)}" title="${esc(t)}">${esc(t.length > 40 ? t.slice(0, 38) + '…' : t)}</a>`;
 }
 function tryFirst(o) {
@@ -1451,7 +1711,7 @@ function tryFirst(o) {
 function derSteps(o) {
   return arr(o.derivation || o.der || o.answer_steps || o.steps).map(s => {
     if (Array.isArray(s)) return { t: s[0], b: arr(s[1]) };
-    if (s && typeof s === 'object') return { t: s.step ?? s.text ?? s.line ?? '', b: arr(s.because ?? s.by ?? s.rule) };
+    if (s && typeof s === 'object') return { t: s.step ?? s.text ?? s.line ?? '', b: arr(s.because ?? s.by ?? s.rule), bt: arr(s.because_title) };
     return { t: s, b: [] };
   });
 }
@@ -1466,20 +1726,32 @@ function mapEntryPage(id, map, kn) {
   const ev = arr(o.evidence || o.parts).filter(r => r && (typeof r === 'string' || r.pid));
   const tid = t => typeof t === 'object' && t ? t.id : t; const tnm = t => typeof t === 'object' && t ? t.name || t.id : (IX.tpl[t] || { name: t }).name;
   const evq = r => r && typeof r === 'object' ? ` [P${r.paper} ${r.slug} ${r.q}]` : r ? ' ' + r : '';
-  const lab = { foundation: 'Foundation', node: 'Node', idea: 'Organising idea', why: 'Why is it like that?' }[kind];
+  const lab = { foundation: 'Starting point', node: 'Result', idea: 'Big idea', why: 'Why is it like that?' }[kind];
+  const labTip = { foundation: 'A foundation: a definition, convention or fact everything else is built from', node: 'A result: something proved from earlier results', idea: 'An idea that explains several results at once', why: 'A rule that looks arbitrary, with the reason it has to be that way' }[kind];
   const fk = FKIND[o.kind] || '';
-  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip c" style="--c:var(--learn);--ct:var(--learn-tint)">${lab}</span>${o.kind ? `<span class="pk ${esc(fk)}">${esc(o.kind)}</span>` : ''}${o.area ? `<span class="chip">${esc(human(o.area))}</span>` : ''}${arr(o.spec).map(s => `<a class="chip" href="#ref-spec-${esc(s)}">${esc(s)}</a>`).join('')}<span class="copybtn">${mapToggle('map')}</span></div>
-    <h1>${fmt(mTitle(o))}</h1>${kind !== 'why' && o.statement && mTitle(o) !== o.statement ? stmt(o.statement) : ''}</header>
+  const P = PL(o); const formalT = mTitle(o); const title = pTitle(o);
+  const formalStmt = kind !== 'why' && o.statement && formalT !== o.statement ? o.statement : '';
+  const pex = P && P.example && typeof P.example === 'object' ? P.example : null;
+  const plainTop = P ? `${P.intro ? `<div class="prose stack" style="gap:8px">${arr(P.intro).map(x => `<p class="lede">${inl(x)}</p>`).join('')}</div>` : ''}
+    ${pex ? `<section class="stack" style="gap:6px" aria-label="Example"><h4>An example with numbers</h4>${bookLines(arr(pex.lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text ?? l.write ?? '', mark: l.mark, why: l.why ?? l.reason }), pex.question, pex.answer ? 'Answer: ' + pex.answer : '')}</section>` : ''}
+    ${P.statement || formalStmt ? `<section class="stack" style="gap:8px" aria-label="The rule">${P.statement ? `<div class="stack" style="gap:4px"><h4>${kind === 'why' ? 'The answer in plain words' : 'The rule in plain words'}</h4><p class="plainst">${inl(P.statement)}</p></div>` : ''}${formalStmt ? `<div class="formal"><span class="lbl">${P.statement ? 'The same rule in symbols' : 'The rule'}</span>${stmt(formalStmt)}</div>` : ''}</section>` : ''}
+    ${arr(P.symbols).length ? `<section class="stack" style="gap:6px" aria-label="Symbols on this page"><h4>Symbols on this page</h4><ul class="symlist">${arr(P.symbols).map(x => { const m = /^([^:]{1,40}):\s*(.*)$/s.exec(String(x)); return `<li>${m ? `<b>${fmt(m[1])}</b>${inl(m[2])}` : inl(x)}</li>`; }).join('')}</ul></section>` : ''}` : '';
+  const psteps = P ? arr(P.steps) : [];
+  const stepHtml = (s, i) => `<li><span>${psteps[i] ? `<span class="pstep">${inl(psteps[i])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}${s.b.map((b, j) => mapRef(String(b), ix, kn, (s.bt || [])[j])).join('')}</span></li>`;
+  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip c" style="--c:var(--learn);--ct:var(--learn-tint)" title="${esc(labTip)}">${lab}</span>${o.kind ? `<span class="pk ${esc(fk)}">${esc(o.kind)}</span>` : ''}${o.area ? `<span class="chip">${esc(human(o.area))}</span>` : ''}${arr(o.spec).map(s => `<a class="chip" href="#ref-spec-${esc(s)}" title="Specification point ${esc(s)}">${esc(s)}</a>`).join('')}<span class="copybtn">${mapToggle('map')}</span></div>
+    <h1>${fmt(title)}</h1>${P && title !== formalT && !idLike(formalT) && formalT !== o.statement ? `<p class="small muted">Also called: ${fmt(formalT)}</p>` : ''}${!P && formalStmt ? stmt(formalStmt) : ''}</header>
+    ${plainTop}
     ${tf ? `<section class="icard stack" aria-label="Try it first"><div class="term"><span class="gl" style="--c:var(--prac)">Try it first</span><br>${fmt(tf.q)}</div><div class="stack" style="gap:4px;margin-top:6px">${tf.hints.map((x, i) => `<details><summary class="small" style="color:var(--learn);font-weight:700"><span class="disc">›</span> Hint ${i + 1}</summary><p class="small" style="margin:6px 0 4px 18px">${fmt(x)}</p></details>`).join('')}${tf.a ? `<details><summary class="small" style="color:var(--pen);font-weight:700"><span class="disc">›</span> Answer</summary>${bookLines([{ text: tf.a }])}</details>` : ''}</div></section>` : ''}
     ${simBlock(kids.flatMap(k => simsFor('knowledge', k)).filter((x, i, a) => a.indexOf(x) === i))}
     <div class="layer3"><section style="--c:var(--learn)" aria-label="Truth"><div class="lay-h"><span class="k">1</span><h2>Truth</h2><span class="small muted">${kind === 'foundation' ? 'why this is a starting point' : 'each step names the rule that justifies it: follow “why?” back to a foundation'}</span></div><div class="stack lg">
       ${o.why_this_is_a_starting_point ? `<p class="prose">${fmt(o.why_this_is_a_starting_point)}</p>` : ''}
-      ${steps.length ? `<ol class="chain">${steps.map(s => `<li><span>${fmt(s.t)}${s.b.map(b => mapRef(String(b), ix, kn)).join('')}</span></li>`).join('')}</ol>` : ''}
+      ${steps.length ? `<ol class="chain">${steps.map(stepHtml).join('')}</ol>` : ''}
       ${kind === 'idea' && arr(o.consequences).length ? `<div class="stack" style="gap:6px"><h4>What follows from it</h4><div class="row">${arr(o.consequences).map(c => mapRef(String(c), ix, kn)).join(' ')}</div></div>` : ''}
       ${beyondBlock(o.beyond_as || o.beyond || tr.beyond_as)}${tr.notes ? `<p class="small muted">${fmt(tr.notes)}</p>` : ''}
       ${o.history || o.hist ? `<div class="stack" style="gap:6px"><h4>Where it came from</h4><p class="prose">${fmt(o.history || o.hist)}</p></div>` : ''}
       ${o.notes ? `<p class="small muted">${fmt(o.notes)}</p>` : ''}</div></section>
-    ${ex.what_to_write || ex.mark_lines || arr(ex.templates).length || arr(ex.techniques).length ? `<section style="--c:var(--exam)" aria-label="Exam"><div class="lay-h"><span class="k">2</span><h2>Exam</h2><span class="small muted">what to write, mark by mark</span></div><div class="stack lg">
+    ${(P && P.exam_plain) || arr(ex.what_to_write).length || arr(ex.mark_lines).length || arr(ex.templates).length || arr(ex.techniques).length || ex.note ? `<section style="--c:var(--exam)" aria-label="Exam"><div class="lay-h"><span class="k">2</span><h2>Exam</h2><span class="small muted">what to write, mark by mark</span></div><div class="stack lg">
+      ${P && P.exam_plain ? `<p class="examplain">${inl(P.exam_plain)}</p>` : ''}${ex.note && !arr(ex.what_to_write).length && !arr(ex.mark_lines).length ? `<p class="small muted">${fmt(ex.note)}</p>` : ''}
       ${arr(ex.what_to_write).length ? `<div class="stack" style="gap:6px"><h4>What to write</h4><ul>${arr(ex.what_to_write).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}
       ${arr(ex.mark_lines).length ? `<div class="stack" style="gap:6px"><h4>Mark by mark</h4>${bookLines(arr(ex.mark_lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text, mark: l.mark, why: (l.why || '') + evq(l.evidence) }))}</div>` : ''}
       ${arr(ex.accepted_alternatives).length ? `<div class="tick"><h4>Accepted alternatives</h4><ul>${arr(ex.accepted_alternatives).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}
@@ -1517,15 +1789,15 @@ page('learn-map', 'learn', 'The Map', 'Every result as a node: why it is true, w
     ${!nodesBuilt ? `<div class="warnbox" style="--warn:var(--learn)"><b>The derivation links are being built</b><p class="small">${M.F.length ? `${M.F.length} foundations are written (the first row). ` : ''}Until the nodes of <code>data/map.json</code> arrive, the diagram shows the ${kn.items.length} knowledge items in their dependency layers: each layer uses the ones above it. ${D.core.index.working.length} of ${kn.items.length} already have their premises, derivation and exam working.</p></div>` : M.partial ? `<div class="warnbox" style="--warn:var(--learn)"><b>The Map is still being written</b><p class="small">${M.N.length} nodes in ${new Set(M.N.map(n => n.area)).size} areas so far${M.I.length ? '' : '; the organising ideas and the “why is it like that?” proofs come next'}. Nodes not yet written are still in the <a href="#learn-map" data-act="mapview" data-v="list">Plain list</a> with their exam working and every question.</p></div>` : ''}
     <div class="mapkey" aria-hidden="true">${M.F.length ? '<span><i class="found"></i>foundation</span>' : ''}<span><i class="has"></i>${nodesBuilt ? 'node' : 'derivation written'}</span>${nodesBuilt ? '' : '<span><i></i>evidence only so far</span>'}<span>Pencil lines: “builds on”</span></div>
     <div class="mapwrap" id="mapwrap"></div>
-    ${M.I.length ? `<section class="stack"><div class="sechead"><h2>Organising ideas</h2><span class="n">${M.I.length}</span></div><div class="fcards">${M.I.map(i => `<a class="icard" href="#learn-map-${esc(i.id)}"><div class="term">${fmt(i.title || i.id)}</div><p>${fmt(String(i.statement || '').slice(0, 160))}</p><p class="small muted mono">${arr(i.consequences).length} results follow</p></a>`).join('')}</div></section>` : ''}
-    ${M.W.length ? `<section class="stack"><div class="sechead"><h2>Why is it like that?</h2><span class="n">${M.W.length} rules that look arbitrary, proved</span></div><div class="whylist">${M.W.map(w => `<details id="it-${esc(w.id)}"><summary>${fmt(w.question || w.id)}</summary><div class="stack" style="margin:8px 0 0 34px"><ol class="chain">${derSteps(w).map(s => `<li><span>${fmt(s.t)}</span></li>`).join('')}</ol><a class="small" href="#learn-map-${esc(w.id)}">Open with its why-tree</a></div></details>`).join('')}</div></section>` : ''}
-    ${M.F.length ? `<section class="stack"><div class="sechead"><h2>Foundations</h2><span class="n">where every “why?” ends</span></div><div class="fcards">${M.F.map(f => `<a class="icard" href="#learn-map-${esc(f.id)}"><div class="term"><span class="pk ${esc(FKIND[f.kind] || '')}">${esc(f.kind || '')}</span> <span class="mono small muted">${esc(f.id)}</span></div><p>${fmt(String(f.statement || '').split(/(?<=[.:;])\s/)[0].slice(0, 170))}</p></a>`).join('')}</div></section>` : ''}
+    ${M.I.length ? `<section class="stack"><div class="sechead"><h2>Organising ideas</h2><span class="n">${M.I.length}</span></div><div class="fcards">${M.I.map(i => `<a class="icard" href="#learn-map-${esc(i.id)}"><div class="term">${fmt(pTitle(i))}</div><p>${fmt(String((PL(i) && PL(i).intro) || i.statement || '').slice(0, 160))}</p><p class="small muted mono">${arr(i.consequences).length} results follow</p></a>`).join('')}</div></section>` : ''}
+    ${M.W.length ? `<section class="stack"><div class="sechead"><h2>Why is it like that?</h2><span class="n">${M.W.length} rules that look arbitrary, proved</span></div><div class="whylist">${M.W.map(w => { const P = PL(w); const ps = P ? arr(P.steps) : []; return `<details id="it-${esc(w.id)}"><summary>${fmt(P && P.title || w.question || humanId(w.id))}</summary><div class="stack" style="margin:8px 0 0 34px">${P && P.intro ? `<p class="prose">${inl(P.intro)}</p>` : ''}<ol class="chain">${derSteps(w).map((s, j) => `<li><span>${ps[j] ? `<span class="pstep">${inl(ps[j])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}</span></li>`).join('')}</ol><a class="small" href="#learn-map-${esc(w.id)}">Open with its why-tree</a></div></details>`; }).join('')}</div></section>` : ''}
+    ${M.F.length ? `<section class="stack"><div class="sechead"><h2>Foundations</h2><span class="n">where every “why?” ends</span></div><div class="fcards">${M.F.map(f => `<a class="icard" href="#learn-map-${esc(f.id)}"><div class="term">${fmt(pTitle(f))} <span class="pk ${esc(FKIND[f.kind] || '')}">${esc(f.kind || '')}</span></div><p>${fmt(String((PL(f) && PL(f).intro) || f.statement || '').split(/(?<=[.:;])\s/)[0].slice(0, 170))}</p></a>`).join('')}</div></section>` : ''}
     </div>`;
   const wrap = $('#mapwrap');
   const draw = () => { wrap.innerHTML = mapSvg(model, Math.max(300, Math.min(1440, wrap.clientWidth - 2))); };
   draw();
   if (window.ResizeObserver) { let lw = wrap.clientWidth; new ResizeObserver(() => { if (Math.abs(wrap.clientWidth - lw) > 30) { lw = wrap.clientWidth; draw(); } }).observe(wrap); }
-}, { count: () => D.core.counts.knowledge });
+}, { count: () => D.core.counts.map_nodes || D.core.counts.knowledge });
 /* ================= simulations (app/sims/sims.js, loaded on demand) ================= */
 let simsP = null;
 function loadSims() {
@@ -1894,19 +2166,21 @@ function skillCoverage(d, list) {
 }
 function skillPage(s, list, kn, i) {
   const byId = Object.fromEntries(list.map(x => [String(x.id), x]));
-  const sl = id => byId[id] ? `<a class="chip" href="#learn-skills-${esc(id)}"><span class="mono">${esc(byId[id].n ?? id)}</span> ${esc(String(byId[id].statement || '').slice(0, 60))}${String(byId[id].statement || '').length > 60 ? '…' : ''}</a>` : `<span class="chip">${esc(id)}</span>`;
+  const sl = id => byId[id] ? `<a class="chip" href="#learn-skills-${esc(id)}"><span class="mono">${esc(byId[id].n ?? '')}</span> ${esc(String(byId[id].statement || '').slice(0, 60))}${String(byId[id].statement || '').length > 60 ? '…' : ''}</a>` : `<span class="chip">a skill not yet in the list</span>`;
   const kname = id => (kn.items.find(x => x.id === id) || { name: id }).name;
   const pre = arr(s.prereqs || s.prerequisites || s.requires).map(String);
   const after = list.filter(x => arr(x.prereqs || x.prerequisites || x.requires).map(String).includes(String(s.id)));
   const work = s.working; const ex = s.example || s.worked_example;
-  const workLines = w => Array.isArray(w) ? w.map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text ?? l.write, mark: l.mark, why: l.why }) : w && w.mark_lines ? w.mark_lines.map(l => ({ text: l.line ?? l.text, mark: l.mark, why: l.why })) : null;
-  const done = new Set(['id', 'n', 'area', 'statement', 'group', 'status', 'prereqs', 'prerequisites', 'requires', 'knowledge', 'k', 'spec', 'working', 'example', 'worked_example', 'parts', 'marks_weight', 'templates', 'combines_with']);
+  const workLines = w => Array.isArray(w) ? w.map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.plain ?? l.line ?? l.text ?? l.write ?? l.action, sym: l.plain ? (l.action ?? l.line ?? l.text ?? l.write) : null, mark: l.mark, why: l.why }) : w && w.mark_lines ? w.mark_lines.map(l => ({ text: l.plain ?? l.line ?? l.text, sym: l.plain ? l.line ?? l.text : null, mark: l.mark, why: l.why })) : null;
+  const P = s.plain && typeof s.plain === 'object' ? s.plain : typeof s.plain === 'string' ? { plain: s.plain } : null;
+  const done = new Set(['plain', 'key', 'id', 'n', 'area', 'statement', 'group', 'status', 'prereqs', 'prerequisites', 'requires', 'knowledge', 'k', 'spec', 'working', 'example', 'worked_example', 'parts', 'marks_weight', 'templates', 'combines_with']);
   const rest = Object.fromEntries(Object.entries(s).filter(([k]) => !done.has(k)));
-  return `<header class="phead"><a class="back" href="#learn-skills">Skills</a><div class="row"><span class="gl" style="--c:var(--learn)">Skill ${esc(s.n ?? i + 1)} · ${esc(areaName(s.area))}</span><span class="mono small muted">${esc(s.id)}</span>${s.group && s.group !== 'examined' ? `<span class="chip c sev-medium">${esc(human(s.group))}</span>` : ''}${s.status ? `<span class="chip">${esc(s.status)}</span>` : ''}${arr(s.spec).map(c => `<a class="chip" href="#ref-spec-${esc(c)}">${esc(c)}</a>`).join('')}</div><h1 style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">${fmt(s.statement || s.id)}</h1>
+  return `<header class="phead"><a class="back" href="#learn-skills">Skills</a><div class="row"><span class="gl" style="--c:var(--learn)">Skill ${esc(s.n ?? i + 1)} · ${esc(areaName(s.area))}</span>${s.group && s.group !== 'examined' ? `<span class="chip c sev-medium">${esc(human(s.group))}</span>` : ''}${s.status ? `<span class="chip">${esc(s.status)}</span>` : ''}${arr(s.spec).map(c => `<a class="chip" href="#ref-spec-${esc(c)}" title="Specification point ${esc(c)}">${esc(c)}</a>`).join('')}</div><h1 style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">${fmt(s.statement || 'Skill ' + (s.n ?? i + 1))}</h1>
     ${s.marks_weight != null ? `<p class="small muted">Worth ${esc(s.marks_weight)} marks across the 19 papers${arr(s.parts).length ? ` in ${arr(s.parts).length} parts` : ''}.</p>` : ''}</header>
     ${s.status === 'outline only' ? `<div class="warnbox" style="--warn:var(--learn)"><b>Outline only</b><p class="small">This skill's prerequisites, working, example and questions are still being written. Its statement and area are final enough to plan with.</p></div>` : ''}
     ${pre.length || after.length ? `<div class="grid2">${pre.length ? `<section class="stack" style="gap:6px"><h4>Needs first</h4><div class="row">${pre.map(sl).join('')}</div></section>` : '<span></span>'}${after.length ? `<section class="stack" style="gap:6px"><h4>Leads to</h4><div class="row">${after.map(x => sl(String(x.id))).join('')}</div></section>` : ''}</div>` : ''}
     ${arr(s.knowledge || s.k).length ? `<section class="stack" style="gap:6px"><h4>Why it works: in the Map</h4><div class="row">${arr(s.knowledge || s.k).map(k => `<a class="chip" href="#learn-map-${esc(k)}">${esc(kname(k))}</a>`).join('')}</div></section>` : ''}
+    ${P && (P.plain || P.why_works || P.when) ? `<section class="plainbox" aria-label="In plain words">${P.plain ? `<div class="stack" style="gap:4px"><h4>What this means</h4><p>${inl(P.plain)}</p></div>` : ''}${P.why_works ? `<div class="stack" style="gap:4px"><h4>Why it works</h4><p>${inl(P.why_works)}</p></div>` : ''}${P.when ? `<div class="stack" style="gap:4px"><h4>How you spot it</h4><p>${inl(P.when)}</p></div>` : ''}</section>` : ''}
     ${workLines(work) ? `<section class="stack" style="gap:6px"><h4>The working, mark by mark</h4>${bookLines(workLines(work))}</section>` : work ? `<section class="stack" style="gap:6px"><h4>The working</h4>${auto(work)}</section>` : ''}
     ${ex ? `<section class="stack" style="gap:6px"><h4>Worked example</h4>${bookLines((workLines(ex.lines) || []), ex.question, ex.answer)}</section>` : ''}
     ${arr(s.combines_with).length ? `<section class="stack" style="gap:6px"><h4>Often combined with</h4><div class="row">${arr(s.combines_with).map(x => sl(String(typeof x === 'object' ? x.id : x))).join('')}</div></section>` : ''}
@@ -1927,7 +2201,7 @@ PG['learn-skills'].render = async (item, main) => {
   main.innerHTML = `<div class="page"><header class="phead"><h1>Skills</h1><p class="lede">${list.length} numbered can-do statements, in learning order within each area. The Map says why each result is true; this list says what you must be able to do with it in the exam.</p>
     <div class="row"><span class="badge" style="--c:${cov.c}">${cov.ok ? '✓ ' : ''}${esc(cov.text)}</span>${list.some(s => s.group === 'learn-last') ? `<span class="small muted">${list.filter(s => s.group === 'learn-last').length} marked “learn last”</span>` : ''}</div></header>
     <nav class="row" aria-label="Areas">${areas.map(a => `<a class="chip" href="#learn-skills-area-${esc(a)}">${esc(areaName(a))} · ${list.filter(s => (s.area || 'Other') === a).length}</a>`).join('')}</nav>
-    <div>${areas.map(a => { const ss = list.filter(s => (s.area || 'Other') === a); return `<section class="skarea" id="it-area-${esc(a)}"><h2>${esc(areaName(a))}<small>${ss.length} skills${ss.some(s => s.marks_weight != null) ? ' · ' + Math.round(ss.reduce((t, s) => t + (+s.marks_weight || 0), 0)) + ' marks' : ''}</small></h2><div>${ss.map(s => `<a class="sk" href="#learn-skills-${esc(s.id)}" title="${esc(s.id)}"><span class="id">${esc(s.n ?? list.indexOf(s) + 1)}</span><span>${fmt(s.statement || '')}${s.group === 'learn-last' ? ' <span class="chip c sev-medium">learn last</span>' : ''}</span><span class="r">${s.marks_weight != null ? esc(s.marks_weight) + ' m' : ''}</span></a>`).join('')}</div></section>`; }).join('')}</div></div>`;
+    <div>${areas.map(a => { const ss = list.filter(s => (s.area || 'Other') === a); return `<section class="skarea" id="it-area-${esc(a)}"><h2>${esc(areaName(a))}<small>${ss.length} skills${ss.some(s => s.marks_weight != null) ? ' · ' + Math.round(ss.reduce((t, s) => t + (+s.marks_weight || 0), 0)) + ' marks' : ''}</small></h2><div>${ss.map(s => `<a class="sk" href="#learn-skills-${esc(s.id)}"><span class="id">${esc(s.n ?? list.indexOf(s) + 1)}</span><span>${fmt(s.statement || '')}${s.group === 'learn-last' ? ' <span class="chip c sev-medium">learn last</span>' : ''}</span><span class="r">${s.marks_weight != null ? esc(s.marks_weight) + ' m' : ''}</span></a>`).join('')}</div></section>`; }).join('')}</div></div>`;
 };
 PG['learn-skills'].count = () => '';
 
@@ -1943,11 +2217,12 @@ PG['exam-walk'].render = async (item, main) => {
   if (i >= 0) {
     const o = list[i]; const pid = walkPid(o); const p = pid && IX.parts[pid];
     const skills = arr(o.skills || o.skills_in_order || o.skill_order).map(s => typeof s === 'object' ? s : { id: s });
-    const marks = arr(o.lines || o.mark_by_mark || o.walkthrough || o.steps || (Array.isArray(o.marks) ? o.marks : null)).map(m => typeof m === 'string' ? markLines([m])[0] : { text: m.line ?? m.text ?? m.write ?? m.do ?? '', mark: m.mark ?? m.code ?? '', why: [m.why, m.skill && (skById[m.skill] ? `Skill ${skById[m.skill].n ?? m.skill}` : m.skill)].filter(Boolean).join(' · ') });
-    const done = new Set(['id', 'pid', 'part', 'part_id', 'paper', 'slug', 'session', 'q', 'skills', 'skills_in_order', 'skill_order', 'marks', 'mark_by_mark', 'walkthrough', 'steps', 'recognise', 'traps', 'title', 'lines', 'plan', 'answer', 'dont_lose', 'check', 'template']);
+    const marks = arr(o.lines || o.mark_by_mark || o.walkthrough || o.steps || (Array.isArray(o.marks) ? o.marks : null)).map(m => typeof m === 'string' ? markLines([m])[0] : { text: m.line ?? m.text ?? m.write ?? m.do ?? '', mark: m.mark ?? m.code ?? '', why: [m.why, m.skill && (skById[m.skill] ? `Skill ${skById[m.skill].n ?? ''}` : idLike(m.skill) ? '' : m.skill)].filter(Boolean).join(' · ') });
+    const done = new Set(['in_plain_words', 'id', 'pid', 'part', 'part_id', 'paper', 'slug', 'session', 'q', 'skills', 'skills_in_order', 'skill_order', 'marks', 'mark_by_mark', 'walkthrough', 'steps', 'recognise', 'traps', 'title', 'lines', 'plan', 'answer', 'dont_lose', 'check', 'template']);
     const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !done.has(k)));
     main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-walk">Every question</a><span class="gl" style="--c:var(--exam)">Walkthrough</span><h1>${esc(pid ? qLabel(pid) : o.title || 'Part ' + (i + 1))}${p ? ` <span class="muted" style="font-weight:500">· ${esc(p.topic)}</span>` : ''}</h1>${p ? `<p class="lede">${fmt(p.context)}</p><div class="row"><a class="btn sm" href="#${qHash(pid)}">Open the question and mark scheme</a>${p.tpl ? `<a class="chip" href="#exam-templates-${esc(p.tpl)}">${esc(p.tplName || p.tpl)}</a>` : ''}</div>` : ''}</header>
-      ${skills.length ? `<section class="stack" style="gap:6px"><h4>Skills in the order you use them</h4><ol class="chain">${skills.map(s => `<li><span>${skById[s.id] ? `<a href="#learn-skills-${esc(s.id)}"><b class="mono">${esc(skById[s.id].n ?? s.id)}</b></a> ${fmt(skById[s.id].statement)}` : `<b>${fmt(s.statement || s.name || s.id || '')}</b>`}${s.recognise || s.why ? `<br><span class="small muted">${fmt(s.recognise || s.why)}</span>` : ''}</span></li>`).join('')}</ol></section>` : ''}
+      ${o.in_plain_words ? `<section class="plainbox" aria-label="What the question is asking"><div class="stack" style="gap:4px"><h4>What the question is asking</h4>${arr(o.in_plain_words).map(x => `<p>${inl(x)}</p>`).join('')}</div></section>` : ''}
+      ${skills.length ? `<section class="stack" style="gap:6px"><h4>Skills in the order you use them</h4><ol class="chain">${skills.map(s => `<li><span>${skById[s.id] ? `<a href="#learn-skills-${esc(s.id)}"><b class="mono">${esc(skById[s.id].n ?? s.id)}</b></a> ${fmt(skById[s.id].statement)}` : `<b>${fmt(s.statement || s.name || (idLike(s.id) ? 'A skill not yet in the skills list' : s.id) || '')}</b>`}${s.recognise || s.why ? `<br><span class="small muted">${fmt(s.recognise || s.why)}</span>` : ''}</span></li>`).join('')}</ol></section>` : ''}
       ${o.recognise ? `<section class="stack" style="gap:6px"><h4>How to recognise it</h4>${Array.isArray(o.recognise) ? `<ul>${o.recognise.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : `<p>${fmt(o.recognise)}</p>`}</section>` : ''}
       ${arr(o.plan).length ? `<section class="stack" style="gap:6px"><h4>The plan, before you write anything</h4><ol>${arr(o.plan).map(x => `<li>${fmt(x)}</li>`).join('')}</ol></section>` : ''}
       ${marks.length ? `<section class="stack" style="gap:6px"><h4>Mark by mark${typeof o.marks === 'number' ? ` · ${o.marks} marks` : ''}</h4>${bookLines(marks, null, o.answer || null)}</section>` : ''}
@@ -1968,12 +2243,13 @@ PG['exam-walk'].render = async (item, main) => {
 /* ================= past questions ================= */
 const PID_RE = /^(p[12]-(?:specimen|(?:jun|nov)\d{4}))(?:-(\d+)(?:-(.+))?)?$/;
 const revealed = new Set();
+const AO_TIP = { AO1: 'AO1: using standard methods accurately', AO2: 'AO2: reasoning, explaining and proving', AO3: 'AO3: solving problems and modelling real situations' };
 function partNotes(p) {
   const N = [];
   const add = (k, v) => { if (v) N.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`); };
   add('Type', `${esc(TYPE_LABEL[p.type] || p.type)}${p.type2 && p.type2.length ? ` <span class="muted">+ ${p.type2.map(x => esc(TYPE_LABEL[x] || x)).join(', ')}</span>` : ''}`);
-  add('Command', esc(p.cmd) + (p.dr ? ' <span class="chip c sev-high">DR</span>' : '') + (p.hence ? ' <span class="chip">hence</span>' : '') + (p.exact ? ' <span class="chip">exact</span>' : ''));
-  add('Spec', p.spec.map(s => `<a href="#ref-spec-${s}">${s}</a>`).join(', '));
+  add('Command', esc(p.cmd) + (p.dr ? ' <span class="chip c sev-high" title="Detailed reasoning: you must show every step; an answer with no working scores nothing">DR</span>' : '') + (p.hence ? ' <span class="chip">hence</span>' : '') + (p.exact ? ' <span class="chip">exact</span>' : ''));
+  add('Spec point', p.spec.map(s => `<a href="#ref-spec-${s}" title="Specification point ${s}: what the exam board says you must know">${s}</a>`).join(', '));
   if (p.tpl) add('Template', `<a href="#exam-templates-${esc(p.tpl)}">${esc(p.tplName || p.tpl)}</a>${p.tpl2 && IX.tpl[p.tpl2] ? `, <a href="#exam-templates-${esc(p.tpl2)}">${esc(IX.tpl[p.tpl2].name)}</a>` : ''}`);
   if (p.know) add('Knowledge needed', p.know.needs.map(id => `<a href="#learn-map-${esc(id)}">${esc((IX.know[id] || { name: id }).name)}</a>`).join(', ') + (p.know.assumed ? `<br><span class="muted small">${fmt(p.know.assumed)}</span>` : ''));
   if (p.know && p.know.given && p.know.given.length) add('Given in the question', p.know.given.map(fmt).join('; '));
@@ -1990,7 +2266,7 @@ function partBody(p, pp, show) {
     <p class="small">${fmt(p.context)}</p>
     ${partNotes(p)}
     ${show ? `<div class="msbox">${cutout(pp.ms, p.ms.segs, { ms: true, cap: p.ms.exact ? 'Mark scheme' : 'Mark scheme (whole question)' })}
-      <div class="redpen stack"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Marking points · ${esc(p.q)} · ${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</div><div class="mp">${p.mp.map(m => `<span class="c">${esc(m.c)}</span><span class="ao">${esc(m.ao)}</span><span>${fmt(m.p)}</span>`).join('')}</div>
+      <div class="redpen stack"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Marking points · ${esc(p.q)} · ${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</div><div class="mp">${p.mp.map(m => `<span class="c">${esc(m.c)}</span><span class="ao" title="${esc(AO_TIP[String(m.ao).slice(0, 3)] || 'Assessment objective: the skill this mark tests')}">${esc(m.ao)}</span><span>${fmt(m.p)}</span>`).join('')}</div>
       <p class="ansline"><b>Answer</b>${fmt(p.answer)}</p>
       ${p.guidance && (p.guidance.allow || []).length ? `<div class="small"><b style="color:var(--tick)">Allowed:</b> ${p.guidance.allow.map(fmt).join('; ')}</div>` : ''}
       ${p.guidance && (p.guidance.reject || []).length ? `<div class="small"><b style="color:var(--pen)">Refused:</b> ${p.guidance.reject.map(fmt).join('; ')}</div>` : ''}
@@ -2409,7 +2685,7 @@ PG['prac-set'].render = async (item, main) => {
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-act="prf" data-k="${k}" data-v="${v}" aria-pressed="${f[k] === v}">${t}</button>`).join('')}</div>`;
   main.innerHTML = `<div class="page"><header class="phead"><h1>Practice set</h1><p class="lede">${Q.length} original questions in the OCR style, each with a full mark scheme and a worked solution. Graded questions build one step at a time; exam questions match the real papers. ${fmt(meta.description ? '' : '')}</p><p class="small muted">${fmt(meta.description || '')}</p></header>
     ${one ? `<a class="back" href="#prac-set">All practice questions</a>` : `<div class="stack" style="gap:8px"><div class="row">${seg('paper', [['all', 'Both papers'], ['P1', 'Paper 1'], ['P2', 'Paper 2']])}${seg('level', [['all', 'All levels'], ['graded', 'Graded'], ['exam', 'Exam style']])}</div><div class="row">${seg('target', [['all', 'All aims'], ...Object.entries(PR_TARGET).filter(([k]) => Q.some(q => q.target === k))])}</div><p class="small muted">${list.length} questions · ${Object.keys(got).length} self-marked</p></div>`}
-    ${list.map(q => `<article class="sheet stack" id="it-${esc(q.id)}"><div class="row" style="justify-content:space-between"><span class="row"><b class="mono">${esc(q.id)}</b><span class="chip">${esc(q.paper)}</span><span class="chip">${q.level === 'graded' ? 'graded' : 'exam style'}</span>${dots(q.difficulty)}${q.template && IX.tpl[q.template] ? `<a class="small" href="#exam-templates-${esc(q.template)}">${esc(IX.tpl[q.template].name)}</a>` : ''}</span><span class="small mono">${q.marks} marks</span></div>
+    ${list.map(q => `<article class="sheet stack" id="it-${esc(q.id)}"><div class="row" style="justify-content:space-between"><span class="row"><b class="mono">No. ${esc(String(q.id).replace(/^\D+0*/, ''))}</b><span class="chip">${esc(q.paper)}</span><span class="chip">${q.level === 'graded' ? 'graded' : 'exam style'}</span>${dots(q.difficulty)}${q.template && IX.tpl[q.template] ? `<a class="small" href="#exam-templates-${esc(q.template)}">${esc(IX.tpl[q.template].name)}</a>` : ''}</span><span class="small mono">${q.marks} marks</span></div>
       ${q.stem ? `<p>${fmt(q.stem)}</p>` : ''}${(q.parts || []).map(p => `<div class="row" style="align-items:baseline;flex-wrap:nowrap;gap:10px"><b class="mono">${esc(p.label)}</b><span style="flex:1;min-width:0">${fmt(p.text)}</span><span class="small mono muted">[${p.marks}]</span></div>`).join('')}
       <details><summary class="revealbar"><span>Show the mark scheme and worked solution</span><span aria-hidden="true">›</span></summary><div class="stack" style="margin-top:10px">
         <div class="tw"><table class="t"><thead><tr><th>Part</th><th>Mark</th><th>For</th><th>Guidance</th></tr></thead><tbody>${(q.scheme || []).map(s => `<tr><td class="mono">${esc(s.part || '')}</td><td><span class="mk">${esc(s.code)}</span></td><td>${fmt(s.point)}</td><td class="small muted">${fmt(s.guidance || '')}</td></tr>`).join('')}</tbody></table></div>
@@ -2421,6 +2697,50 @@ PG['prac-set'].count = () => '';
 ACT.prf = el => { const f = store.get('prf', { paper: 'all', level: 'all', target: 'all' }); f[el.dataset.k] = el.dataset.v; store.set('prf', f); if (location.hash !== '#prac-set') location.hash = 'prac-set'; else route(); };
 ACT.prsave = el => { const o = $('#' + CSS.escape('pr-' + el.dataset.id)); const s = store.get('practice', {}); s[el.dataset.id] = +o.dataset.v; store.set('practice', s); toast('Saved'); };
 
+/* ================= glossary page (data/glossary.json) ================= */
+const glKey = t => String(t.term || t.id).replace(/^[^\p{L}\p{N}]+/u, '').toLowerCase();
+const glLetter = t => { const c = glKey(t).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+function glSeeLink(id, ix, skById) {
+  const x = String(id);
+  if (skById[x]) return `<a class="chip" href="#learn-skills-${esc(x)}">Skill ${esc(skById[x].n ?? '')}: ${esc(String(skById[x].statement || '').slice(0, 48))}${String(skById[x].statement || '').length > 48 ? '…' : ''}</a>`;
+  if (ix[x]) return `<a class="chip" href="#learn-map-${esc(x)}">${esc(pTitle(ix[x].o))}</a>`;
+  if (GL && GL.byId[x]) return `<a class="chip" href="#ref-glossary-${esc(x)}">${esc(GL.byId[x].term || x)}</a>`;
+  return '';
+}
+page('ref-glossary', 'ref', 'Glossary', 'Every word, symbol and mark code in plain words, A to Z', async (item, main) => {
+  const g = await glossReady(); const P0 = PG['ref-glossary'];
+  if (!g) { main.innerHTML = `<div class="page"><header class="phead"><h1>Glossary</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState('The glossary', 'Every technical word, symbol and mark code used in the course, each with a plain explanation and a tiny example. Once it exists, these words are also underlined wherever they first appear on a page: tap one to see what it means.', 'data/glossary.json')}</div>`; return; }
+  const needSee = g.terms.some(t => arr(t.see).length);
+  const [map, sk] = needSee ? await Promise.all([opt('map'), opt('skills')]) : [null, null];
+  const ix = map ? mapIndex(mapParts(map)) : {}; const skById = sk ? Object.fromEntries(skillList(sk).map(x => [String(x.id), x])) : {};
+  const terms = g.terms.slice().sort((a, b) => glKey(a).localeCompare(glKey(b), 'en'));
+  const kinds = Object.keys(GL_KIND).filter(k => terms.some(t => t.kind === k)).concat([...new Set(terms.map(t => t.kind).filter(k => k && !GL_KIND[k]))]);
+  const f = store.get('glk', 'all'); const kf = kinds.includes(f) ? f : 'all';
+  const letters = [...new Set(terms.map(glLetter))].sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+  const hit = item && g.byId[item] ? item : null;
+  const ent = t => `<article class="glent${hit === String(t.id) ? ' hit' : ''}" id="it-${esc(t.id)}" data-k="${esc(t.kind || '')}" data-s="${esc([t.term, ...arr(t.aliases), t.plain].join(' ').toLowerCase())}"${kf !== 'all' && t.kind !== kf && hit !== String(t.id) ? ' hidden' : ''}>
+    <div class="gh"><h3>${esc(t.term || t.id)}</h3>${t.kind ? `<span class="kindtag">${esc(GL_KIND1[t.kind] || t.kind)}</span>` : ''}</div>
+    ${arr(t.aliases).filter(a => a !== t.term).length ? `<p class="aka" data-nogl>Also written: ${arr(t.aliases).filter(a => a !== t.term).map(a => `<code>${esc(a)}</code>`).join(', ')}</p>` : ''}
+    ${t.plain ? `<p data-nogl>${inl(t.plain)}</p>` : ''}${t.example ? `<p class="ex" data-nogl>${inl(t.example)}</p>` : ''}
+    ${t.more ? `<p class="small" style="color:var(--ink-2)">${inl(t.more)}</p>` : ''}
+    ${arr(t.see).map(x => glSeeLink(x, ix, skById)).filter(Boolean).length ? `<div class="row">${arr(t.see).map(x => glSeeLink(x, ix, skById)).join('')}</div>` : ''}</article>`;
+  main.innerHTML = `<div class="page"><header class="phead"><h1>Glossary</h1><p class="lede">${terms.length} words, symbols and mark codes, each explained in plain words with a tiny example. Wherever one of these first appears on a page it has a dotted underline: tap or click it to see the meaning without leaving the page.</p></header>
+    <div class="stack" style="gap:10px"><div class="glctl"><input type="search" id="glq" placeholder="Find a word or symbol…" aria-label="Find a word or symbol" autocomplete="off"><div class="seg" role="group" aria-label="Kind of term"><button type="button" data-act="glk" data-v="all" aria-pressed="${kf === 'all'}">All</button>${kinds.map(k => `<button type="button" data-act="glk" data-v="${esc(k)}" aria-pressed="${kf === k}">${esc(GL_KIND[k] || human(k))}</button>`).join('')}</div></div>
+    <nav class="glletters" aria-label="Letters">${letters.map(L => `<a href="#ref-glossary-L-${L === '#' ? 'sym' : L}">${L}</a>`).join('')}</nav><p class="small muted" id="glcount" aria-live="polite"></p></div>
+    ${letters.map(L => `<section class="glsec" id="it-L-${L === '#' ? 'sym' : L}"><h2 aria-label="${L === '#' ? 'Symbols' : 'Letter ' + L}">${L}</h2><div>${terms.filter(t => glLetter(t) === L).map(ent).join('')}</div></section>`).join('')}</div>`;
+  const q = $('#glq'); q.addEventListener('input', glApply); glApply();
+  if (hit) { const a = document.getElementById('it-' + hit); if (a) setTimeout(() => a.scrollIntoView({ block: 'start' }), 0); }
+}, { src: ['glossary'], count: () => D.core.counts.glossary || '' });
+function glApply() {
+  const q = ($('#glq') || {}).value || ''; const k = store.get('glk', 'all'); const w = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let n = 0;
+  $$('.glent').forEach(e => { const ok = (k === 'all' || e.dataset.k === k || e.classList.contains('hit')) && w.every(x => e.dataset.s.includes(x)); e.hidden = !ok; if (ok) n++; });
+  $$('.glsec').forEach(s => { s.hidden = !$$('.glent', s).some(e => !e.hidden); });
+  const c = $('#glcount'); if (c) c.textContent = `${n} ${n === 1 ? 'term' : 'terms'} shown`;
+}
+ACT.glk = el => { store.set('glk', el.dataset.v); $$('[data-act="glk"]').forEach(b => b.setAttribute('aria-pressed', b === el)); $$('.glent.hit').forEach(e => e.classList.remove('hit')); glApply(); };
+UNIT['ref-glossary'] = 'terms';
+
 const C_ = k => () => (D.core.counts[k] || '');
 Object.assign(PG['learn-cards'], { count: C_('cards') }); Object.assign(PG['learn-wording'], { count: C_('statements') });
 Object.assign(PG['learn-gaps'], { count: C_('gaps') }); Object.assign(PG['exam-nearmiss'], { count: C_('traps') });
@@ -2431,7 +2751,10 @@ Object.assign(PG['learn-extra'], { count: C_('extra') });
   const t = store.get('theme', 'system'); if (t !== 'system') document.documentElement.setAttribute('data-theme', t);
   try { await need('core'); }
   catch (e) { $('#main').innerHTML = `<div class="page"><div class="wait-state"><div><h3>The data files did not load</h3><p>${esc(e.message || e)}. Check that the <code>data/</code> folder was published next to the page.</p></div></div></div>`; return; }
-  buildSide(); route();
+  buildSide();
+  if (!location.hash && !store.get('seenStart', false)) history.replaceState(null, '', '#start'); // first visit: the front cover
+  route();
+  glossReady().catch(() => {});
   setTimeout(() => { loadSims(); }, 2500);
   const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
   idle(() => { need('parts').catch(() => {}); });
