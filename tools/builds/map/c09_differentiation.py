@@ -28,7 +28,7 @@ N("N-DIFF-first-principles", "Differentiation from first principles", D, ["F-fir
    ("The limit of a polynomial in h as h → 0 is its value at h = 0.", "F-DERIVATIVE")],
   hist="Fermat (about 1636) found tangents by this method with a quantity E that he first divided by and then set to 0. Bishop Berkeley (The Analyst, 1734) mocked such 'ghosts of departed quantities'. The objection was only answered by Cauchy's and Weierstrass's precise definition of a limit (1820s–1860s): h is never 0; we ask what the expression approaches.",
   tpl=["first-principles"],
-  chk="x,h=sp.symbols('x h'); assert sp.limit((2*(x+h)**3-2*x**3)/h,h,0)==6*x**2")
+  extra_deps=["N-DIFF-chord-limit"], chk="x,h=sp.symbols('x h'); assert sp.limit((2*(x+h)**3-2*x**3)/h,h,0)==6*x**2")
 
 N("N-DIFF-power-rule", "The power rule: d/dx(xⁿ) = nxⁿ⁻¹", D, ["R-power-rule-diff", "T-differentiate"], ["1.07i"],
   "For every rational n: d/dx(xⁿ) = nxⁿ⁻¹ (for x > 0 when n is fractional; x ≠ 0 when n is negative). The derivative of a constant is 0.",

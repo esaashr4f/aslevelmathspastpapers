@@ -38880,19 +38880,22 @@
      "step": "A straight line has a gradient; a curve's gradient at a point is defined as the limit of chord gradients.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A straight line has the same gradient everywhere, but a curve does not. So 'the gradient at a point' needs a definition: the limit of chord gradients."
     },
     {
      "step": "Chord gradient through two points: rise/run.",
      "because": "N-COORD-gradient",
      "because_title": "Gradient of a straight line",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The gradient of a chord is rise ÷ run: the change in y divided by the change in x between its two ends."
     },
     {
      "step": "((3 + h)² − 9)/h = (6h + h²)/h = 6 + h for h ≠ 0, which tends to 6.",
      "because": "N-ALG-expand",
      "because_title": "Expanding brackets",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Multiplying out gives ((3 + h)² − 9)/h = (6h + h²)/h = 6 + h when h is not 0. As h gets closer to 0, this gets closer to 6."
     }
    ],
    "statement": "The gradient of y = f(x) at x = a is the limit of the gradients of chords from (a, f(a)) to nearby points (a + h, f(a + h)) as h → 0. This number is the gradient of the tangent at that point.",
@@ -38986,13 +38989,38 @@
     "N-ALG-expand"
    ],
    "used_by": [
+    "N-DIFF-first-principles",
     "N-DIFF-gradient-sketch"
    ],
    "skills": [
     "S-CAL-001",
     "S-CAL-003"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A chord is a straight line joining two points on a curve. Its gradient is rise ÷ run, which you can calculate from the two points. The gradient of a curve at one point is defined as the number that chord gradients approach as the second point slides along the curve onto the first. That number is also the gradient of the tangent: the straight line that touches the curve at that point. Every differentiation rule rests on this definition.",
+    "example": {
+     "question": "Find the gradient of y = x³ at the point (2, 8).",
+     "lines": [
+      "The point is (2, 8), because 2³ = 8.",
+      "Take a second point on the curve at x = 2.1. Its y-value is 2.1³ = 9.261.",
+      "Chord gradient = rise ÷ run = (9.261 − 8)/(2.1 − 2) = 1.261/0.1 = 12.61.",
+      "Move the second point closer, to x = 2.01: (2.01³ − 8)/0.01 = 12.0601.",
+      "In general, with a run of h: ((2 + h)³ − 8)/h = (12h + 6h² + h³)/h = 12 + 6h + h². Dividing by h is allowed because h is not 0.",
+      "As h gets closer to 0, the terms 6h and h² get closer to 0. So the chord gradient approaches 12."
+     ],
+     "answer": "The gradient of y = x³ at (2, 8) is 12. This is also the gradient of the tangent there."
+    },
+    "statement": "Pick a point on a curve. Draw chords from it to nearby points on the curve, a horizontal distance h away. As h gets closer to 0, the chord gradients approach one number. That number is defined to be the gradient of the curve at the point. It is the gradient of the tangent there.",
+    "symbols": [
+     "chord: a straight line segment joining two points on a curve.",
+     "tangent: the straight line that touches a curve at a point and has the same gradient as the curve there.",
+     "h: the run from the fixed point to the second point. It can be positive or negative, but it is never 0.",
+     "h → 0: read 'h tends to 0'. It means h gets as close to 0 as you like without ever equalling 0.",
+     "limit: the single number that an expression gets as close as you like to, as h → 0."
+    ],
+    "exam_plain": "For a gradient 'from first principles' at a point, set up [f(a + h) − f(a)]/h. Then write 'lim (h→0)' or 'as h → 0' at the end. In P2 nov2021 4, the final accuracy mark (A1) needed the limit written, not h = 0 put in."
+   }
   },
   {
    "id": "N-DIFF-first-principles",
@@ -39021,25 +39049,29 @@
      "step": "Definition of the derivative as a limit.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "This is the definition of the derivative: the number that the chord gradient [f(x + h) − f(x)]/h approaches as h gets closer to 0."
     },
     {
      "step": "Expand (x + h)ⁿ by the binomial theorem.",
      "because": "N-BIN-theorem",
      "because_title": "The binomial theorem for positive whole n",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Multiply out (x + h)ⁿ with the binomial expansion (the pattern for powers of a bracket), so that the xⁿ terms cancel."
     },
     {
      "step": "Cancel h: h ≠ 0 during the limit, so dividing by h is allowed.",
      "because": "N-NUM-no-division-by-zero",
      "because_title": "Division by zero is undefined",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Divide every term by h. This is allowed because h is never actually 0 while we do it."
     },
     {
      "step": "The limit of a polynomial in h as h → 0 is its value at h = 0.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "What is left is a sum of powers of h with coefficients. Taken as given: its limit as h → 0 is found by putting h = 0."
     }
    ],
    "statement": "To differentiate f(x) from first principles: write [f(x + h) − f(x)]/h, expand and simplify, cancel the factor h (allowed since h ≠ 0), then let h → 0. For f(x) = x² this gives 2x; for x³, 3x².",
@@ -39297,7 +39329,8 @@
    "depends_on": [
     "F-DERIVATIVE",
     "N-BIN-theorem",
-    "N-NUM-no-division-by-zero"
+    "N-NUM-no-division-by-zero",
+    "N-DIFF-chord-limit"
    ],
    "used_by": [
     "N-DIFF-power-rule"
@@ -39307,7 +39340,32 @@
     "S-CAL-003",
     "S-CAL-002"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A curve's steepness changes from point to point, so you cannot get its gradient from two points the way you can for a straight line. The derivative is the precise definition of 'the gradient at one point'. Take a second point a horizontal distance h away and find the gradient of the chord through both points. The derivative is the number that this chord gradient approaches as h gets closer to 0. Differentiating from first principles means working out that limit directly with algebra, instead of using a ready-made rule.",
+    "example": {
+     "question": "Differentiate f(x) = x² from first principles.",
+     "lines": [
+      "Write the chord gradient between x and x + h: [f(x + h) − f(x)]/h = [(x + h)² − x²]/h. This is rise ÷ run.",
+      "Multiply out the bracket: (x + h)² = x² + 2xh + h².",
+      "Subtract x²: the top becomes 2xh + h².",
+      "Divide each term by h: 2x + h. This is allowed because h is never 0; it only gets close to 0.",
+      "Let h → 0: the expression 2x + h gets as close to 2x as you like.",
+      "Check with numbers at x = 3: h = 0.1 gives 6.1 and h = 0.01 gives 6.01. Both approach 2 × 3 = 6."
+     ],
+     "answer": "f′(x) = 2x."
+    },
+    "statement": "To differentiate f(x) from first principles: write the chord gradient [f(x + h) − f(x)]/h. Multiply out and simplify the top. Cancel the h, which is allowed because h is never 0. Then let h get closer and closer to 0. The number the expression approaches is f′(x). For x² it is 2x; for x³ it is 3x².",
+    "symbols": [
+     "h: a small horizontal distance between two points on the curve. It is never 0.",
+     "h → 0: read 'h tends to 0'. h gets as close to 0 as you like without equalling 0.",
+     "lim (h→0): read 'the limit as h tends to 0 of'. It is the single number the expression approaches as h → 0.",
+     "f(x + h): the output of the function f when the input is x + h.",
+     "f′(x): read 'f dash of x'. It is the derivative of f: the gradient of y = f(x) at that x.",
+     "dy/dx: read 'dee y by dee x'. It is another way to write the derivative when y = f(x). It is one symbol, not a fraction to cancel."
+    ],
+    "exam_plain": "'From first principles' means you must show the chord gradient with h, the expansion, the division by h, and the limit. In P2 specimen 7 there were method marks (M1) for the expansion and for the quotient, and accuracy marks (A1) for the simplified result and the limit. A further E1 (a mark for clear explanation) needed correct 'lim' notation throughout."
+   }
   },
   {
    "id": "N-DIFF-power-rule",
@@ -39335,19 +39393,22 @@
      "step": "Use first principles.",
      "because": "N-DIFF-first-principles",
      "because_title": "Differentiation from first principles",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Start from the definition: the derivative of xⁿ is the limit of the chord gradient [(x + h)ⁿ − xⁿ]/h as h → 0."
     },
     {
      "step": "Binomial theorem: the h¹ term of (x + h)ⁿ is ⁿC₁xⁿ⁻¹h = nxⁿ⁻¹h.",
      "because": "N-BIN-theorem",
      "because_title": "The binomial theorem for positive whole n",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The binomial expansion gives (x + h)ⁿ = xⁿ + nxⁿ⁻¹h + terms with h² or higher. Subtract xⁿ and divide by h. As h → 0 every term still containing h goes to 0, leaving nxⁿ⁻¹."
     },
     {
      "step": "Constant: (c − c)/h = 0 for every h.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "For a constant c, the chord gradient is (c − c)/h = 0 for every h, so the limit is 0."
     }
    ],
    "statement": "For every rational n: d/dx(xⁿ) = nxⁿ⁻¹ (for x > 0 when n is fractional; x ≠ 0 when n is negative). The derivative of a constant is 0.",
@@ -39965,7 +40026,28 @@
     "S-CAL-017",
     "S-CAL-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "To differentiate a function means to find its derivative: the formula for its gradient at every x. Working from first principles every time is slow. Doing it once for a general power n shows a pattern: the derivative of xⁿ is nxⁿ⁻¹. You multiply by the old power, then lower the power by 1. This is the power rule, and almost all AS differentiation uses it.",
+    "example": {
+     "question": "Differentiate x⁵, x⁻³, x^(3/2) and 7.",
+     "lines": [
+      "x⁵: multiply by 5 and lower the power to 4. The derivative is 5x⁴.",
+      "At x = 2 this gives 5 × 2⁴ = 5 × 16 = 80. A chord from x = 2 to x = 2.001 has gradient about 80.08, which agrees.",
+      "x⁻³: multiply by −3 and lower the power from −3 to −4. The derivative is −3x⁻⁴.",
+      "x^(3/2): multiply by 3/2 and lower the power to 1/2. The derivative is (3/2)x^(1/2).",
+      "7: a constant never changes, so its graph is flat. The derivative is 0."
+     ],
+     "answer": "5x⁴, −3x⁻⁴, (3/2)x^(1/2) and 0."
+    },
+    "statement": "For any rational power n, the derivative of xⁿ is nxⁿ⁻¹. Multiply by the old power, then lower the power by 1. The derivative of a constant is 0. For fractional powers this needs x > 0, and for negative powers it needs x ≠ 0.",
+    "symbols": [
+     "xⁿ: for a whole number n, x multiplied by itself n times. Other powers follow the index laws: x⁻¹ = 1/x and x^(1/2) = √x.",
+     "rational number: a number that can be written as one whole number divided by another, such as 3, −2 or 3/2.",
+     "d/dx( ): read 'the derivative with respect to x of' whatever is in the brackets."
+    ],
+    "exam_plain": "Rewrite roots and fractions as powers before differentiating. In P1 jun2019 1(a) the derivative of −5x⁻³ is +15x⁻⁴, because (−5) × (−3) = +15; the sign was the most common error."
+   }
   },
   {
    "id": "N-DIFF-sum-multiple",
@@ -39993,25 +40075,29 @@
      "step": "The chord gradient of af + bg is a × (chord gradient of f) + b × (chord gradient of g).",
      "because": "F-ARITHMETIC",
      "because_title": "The basic rules of arithmetic",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "For a·f + b·g, the chord's rise is a times f's rise plus b times g's rise. Dividing by the same run h gives a × (f's chord gradient) + b × (g's chord gradient)."
     },
     {
      "step": "Limits of sums are sums of limits; constant factors come out.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Taken as given: the limit of a sum is the sum of the limits, and a constant multiplier can be taken outside a limit. So the derivative is a·f′ + b·g′."
     },
     {
      "step": "Rewrite terms as powers first.",
      "because": "N-IND-rewrite-powers",
      "because_title": "Rewrite every term as a power of x before calculus",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Before differentiating, rewrite roots and fractions as powers of x, such as √x = x^(1/2) and 1/x = x⁻¹, so the power rule applies."
     },
     {
      "step": "Power rule on each term.",
      "because": "N-DIFF-power-rule",
      "because_title": "The power rule: d/dx(xⁿ) = nxⁿ⁻¹",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Apply the power rule to each power of x in turn."
     }
    ],
    "statement": "d/dx(af(x) + bg(x)) = af′(x) + bg′(x).",
@@ -40388,7 +40474,30 @@
     "S-CAL-007",
     "S-CAL-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Most expressions you differentiate are several terms added or subtracted. A term is one piece of an expression between + and − signs. Each term is usually a coefficient (a fixed number) times a power of x. This rule says you can differentiate each term on its own and keep the coefficient in front. It works because the chord gradient of a sum is the sum of the chord gradients.",
+    "example": {
+     "question": "Differentiate y = 3x² − 8x + 5/x, and find the gradient at x = 1.",
+     "lines": [
+      "Rewrite 5/x as 5x⁻¹, because 1/x = x⁻¹. Now every term is a number times a power of x.",
+      "3x² gives 3 × 2x = 6x. The 3 stays in front.",
+      "−8x = −8x¹ gives −8 × 1x⁰ = −8, because x⁰ = 1.",
+      "5x⁻¹ gives 5 × (−1)x⁻² = −5x⁻².",
+      "Put the pieces together: dy/dx = 6x − 8 − 5x⁻² = 6x − 8 − 5/x².",
+      "At x = 1 the gradient is 6 − 8 − 5 = −7."
+     ],
+     "answer": "dy/dx = 6x − 8 − 5/x². The gradient at x = 1 is −7."
+    },
+    "statement": "To differentiate a sum, differentiate each term and add the results. A number multiplying a term stays as a multiplier. In symbols, the derivative of a·f(x) + b·g(x) is a·f′(x) + b·g′(x).",
+    "symbols": [
+     "a, b: fixed numbers (constants).",
+     "f′(x), g′(x): the derivatives of the functions f and g.",
+     "term: one piece of an expression, separated from the others by + or − signs.",
+     "coefficient: the number multiplying a power of x, such as the 3 in 3x²."
+    ],
+    "exam_plain": "Each correct term often earns its own mark. In P1 specimen 1(a), the derivative 18x² − 5 of 6x³ − 5x earned one mark (B1) for each term."
+   }
   },
   {
    "id": "N-DIFF-second",
@@ -40417,13 +40526,15 @@
      "step": "Differentiate dy/dx as a function in its own right.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "dy/dx is a function of x like any other, so the same rules (power rule, term by term) differentiate it."
     },
     {
      "step": "A positive derivative of any function means that function is increasing; here the function is the gradient.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A positive derivative of any function means that function is increasing. Here the function is dy/dx, so a positive second derivative means the gradient is increasing."
     }
    ],
    "statement": "f″(x) = d²y/dx² is the derivative of f′(x): the rate of change of the gradient. f″ > 0: the gradient is increasing (curve bends upwards, convex); f″ < 0: gradient decreasing.",
@@ -40734,7 +40845,28 @@
     "S-CAL-006",
     "S-CAL-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The derivative f′(x) is itself a function of x, so you can differentiate it again. The result is the second derivative, written f″(x) or d²y/dx². It is the rate at which the gradient changes as x increases. If it is positive, the gradient is increasing. If it is negative, the gradient is decreasing.",
+    "example": {
+     "question": "For y = x³ − 3x, find d²y/dx², and say whether the gradient is increasing at x = 2 and at x = −1.",
+     "lines": [
+      "First derivative: dy/dx = 3x² − 3, by the power rule on each term.",
+      "Differentiate again: d²y/dx² = 6x, because 3x² gives 6x and the constant −3 gives 0.",
+      "At x = 2: d²y/dx² = 12. This is positive, so the gradient is increasing there.",
+      "Check with numbers: the gradient at x = 2 is 3 × 4 − 3 = 9. At x = 2.1 it is 3 × 4.41 − 3 = 10.23. It has gone up.",
+      "At x = −1: d²y/dx² = −6. This is negative, so the gradient is decreasing there."
+     ],
+     "answer": "d²y/dx² = 6x. The gradient is increasing at x = 2 and decreasing at x = −1."
+    },
+    "statement": "The second derivative is the derivative of the derivative. It measures how fast the gradient changes. If it is positive, the gradient is going up and the curve bends upwards (convex). If it is negative, the gradient is going down and the curve bends downwards (concave).",
+    "symbols": [
+     "f″(x): read 'f double-dash of x'. It is the second derivative.",
+     "d²y/dx²: read 'dee two y by dee x squared'. It is the same second derivative when y = f(x). The 2s are labels, not powers you can cancel.",
+     "convex: the curve bends upwards; concave: the curve bends downwards."
+    ],
+    "exam_plain": "At AS the second derivative is used mostly to decide whether a stationary point is a maximum or a minimum. Write its value, its sign and your conclusion."
+   }
   },
   {
    "id": "N-DIFF-gradient-sketch",
@@ -40762,25 +40894,29 @@
      "step": "f′(x) is the gradient of y = f(x).",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "By definition, f′(x) is the gradient of y = f(x) at each x. So each fact about the slope of f becomes a height on the f′ graph."
     },
     {
      "step": "Gradient 0 at turning points.",
      "because": "N-DIFF-chord-limit",
      "because_title": "The gradient at a point as a limit of chord gradients",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "At a turning point the gradient is 0, so the f′ graph meets the x-axis at that x."
     },
     {
      "step": "The derivative of a cubic is a quadratic (power rule).",
      "because": "N-DIFF-power-rule",
      "because_title": "The power rule: d/dx(xⁿ) = nxⁿ⁻¹",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The power rule lowers each power by 1, so the gradient function of a cubic is a quadratic."
     },
     {
      "step": "The vertex of a parabola is midway between its roots.",
      "because": "N-QUAD-vertex",
      "because_title": "The vertex and the minimum or maximum of a quadratic",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A quadratic's graph is symmetric, so its vertex is halfway between its two roots: halfway between −1 and 3 is 1."
     }
    ],
    "statement": "To sketch y = f′(x) from the graph of y = f(x): where f has a turning point, f′ crosses 0; where f increases, f′ > 0; where f decreases, f′ < 0; the steepest points of f give the extremes of f′.",
@@ -40895,7 +41031,29 @@
     "S-CAL-006",
     "S-CAL-017"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The gradient function y = f′(x) gives, for each x, the gradient of y = f(x) at that x. You can sketch it from the graph of f without a formula. Read off where f is flat, rising or falling, and turn each into a fact about the height of the f′ graph.",
+    "example": {
+     "question": "Sketch the gradient function of f(x) = x² − 4x, whose lowest point is at x = 2.",
+     "lines": [
+      "The lowest point is (2, −4), because f(2) = 4 − 8 = −4.",
+      "Left of x = 2 the curve falls, so f′(x) < 0 there: the f′ graph is below the x-axis.",
+      "At x = 2 the curve is flat, so f′(2) = 0: the f′ graph crosses the x-axis at 2.",
+      "Right of x = 2 the curve rises, so f′(x) > 0: the f′ graph is above the x-axis.",
+      "The power rule confirms it: f′(x) = 2x − 4. This is a straight line with gradient 2 and y-intercept −4, and 2 × 2 − 4 = 0."
+     ],
+     "answer": "y = f′(x) is a straight line rising from left to right. It crosses the x-axis at x = 2, directly below the minimum, and the y-axis at −4."
+    },
+    "statement": "Where y = f(x) has a turning point, the gradient graph crosses the x-axis. Where f is rising, the gradient graph is above the axis. Where f is falling, it is below. Where f is steepest, the gradient graph reaches its highest or lowest value.",
+    "symbols": [
+     "turning point: a point where a curve changes from rising to falling, or from falling to rising.",
+     "root: an x-value where a graph meets the x-axis (where y = 0).",
+     "vertex: the turning point of a parabola (the graph of a quadratic).",
+     "cubic: a function whose highest power of x is x³; quadratic: highest power x²."
+    ],
+    "exam_plain": "In P1 jun2023 3(a), the sketch of f′ for a quadratic f earned three separate marks (B1 each). They were for a negative y-intercept, a positive gradient, and crossing the x-axis directly below the minimum of f."
+   }
   },
   {
    "id": "N-DIFF-tangent",
@@ -40922,19 +41080,22 @@
      "step": "The gradient of the curve at a point is the gradient of its tangent.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "By definition, the gradient of the curve at a point is the gradient of the tangent there."
     },
     {
      "step": "Differentiate and substitute x = a.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Differentiate the curve's equation, then put x = a into the derivative to get the number f′(a)."
     },
     {
      "step": "Line through a point with a gradient.",
      "because": "N-COORD-line-equation",
      "because_title": "Equations of a straight line",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A straight line through (x₁, y₁) with gradient m is y − y₁ = m(x − x₁). Use the point (a, f(a)) and m = f′(a)."
     }
    ],
    "statement": "The tangent to y = f(x) at x = a has gradient f′(a) and passes through (a, f(a)): y − f(a) = f′(a)(x − a).",
@@ -41018,7 +41179,28 @@
     "S-CAL-011",
     "S-CAL-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The tangent to a curve at a point is the straight line through that point with the same gradient as the curve there. The derivative gives that gradient. So finding a tangent takes two numbers, the point and the gradient, and then the equation of a straight line.",
+    "example": {
+     "question": "Find the equation of the tangent to y = x² + 3x at x = 1.",
+     "lines": [
+      "Find the point: y = 1² + 3 × 1 = 4, so the point is (1, 4).",
+      "Find the gradient formula: dy/dx = 2x + 3.",
+      "Put in x = 1: the gradient is 2 + 3 = 5.",
+      "Write the line through (1, 4) with gradient 5: y − 4 = 5(x − 1).",
+      "Multiply out and rearrange: y = 5x − 1."
+     ],
+     "answer": "y = 5x − 1."
+    },
+    "statement": "At x = a the tangent passes through (a, f(a)) and has gradient f′(a). Its equation is y − f(a) = f′(a)(x − a).",
+    "symbols": [
+     "f(a): the y-value of the curve at x = a.",
+     "f′(a): the gradient of the curve at x = a. It is a number, not a formula.",
+     "y − y₁ = m(x − x₁): the equation of the straight line through the point (x₁, y₁) with gradient m."
+    ],
+    "exam_plain": "Put x = a into f to get the y-coordinate, and into f′ to get the gradient. Mixing these up is a common slip. Give the line in the form the question asks for."
+   }
   },
   {
    "id": "N-DIFF-normal",
@@ -41045,19 +41227,22 @@
      "step": "Tangent gradient from the derivative.",
      "because": "N-DIFF-tangent",
      "because_title": "The tangent to a curve at a point",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Find the tangent's gradient by differentiating and putting in x = a."
     },
     {
      "step": "Perpendicular gradients multiply to −1.",
      "because": "N-COORD-perpendicular",
      "because_title": "Perpendicular gradients multiply to −1",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Perpendicular lines have gradients that multiply to −1, so the normal's gradient is −1/f′(a)."
     },
     {
      "step": "Intersection by substitution.",
      "because": "N-ALG-simultaneous-quadratic",
      "because_title": "One linear and one quadratic equation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "To find where the normal meets the curve again, solve the two equations together by substitution."
     }
    ],
    "statement": "The normal at x = a is perpendicular to the tangent: gradient −1/f′(a) (if f′(a) ≠ 0), through (a, f(a)).",
@@ -41248,7 +41433,28 @@
     "S-CAL-011",
     "S-CAL-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The normal to a curve at a point is the straight line through that point at right angles to the tangent. Two lines at right angles have gradients that multiply to −1, unless one of them is horizontal. So the normal's gradient is −1 divided by the tangent's gradient.",
+    "example": {
+     "question": "Find the equation of the normal to y = x² − 2x at x = 3, in the form ax + by + c = 0.",
+     "lines": [
+      "The point: y = 9 − 6 = 3, so the point is (3, 3).",
+      "The tangent's gradient: dy/dx = 2x − 2 = 4 at x = 3.",
+      "The normal's gradient: −1/4, because 4 × (−1/4) = −1.",
+      "The line through (3, 3) with gradient −1/4: y − 3 = −¼(x − 3).",
+      "Multiply both sides by 4: 4y − 12 = −x + 3. Collect everything on one side: x + 4y − 15 = 0."
+     ],
+     "answer": "x + 4y − 15 = 0."
+    },
+    "statement": "At x = a, the normal passes through (a, f(a)) and has gradient −1/f′(a), as long as f′(a) ≠ 0. If f′(a) = 0, the normal is the vertical line x = a.",
+    "symbols": [
+     "normal: the line through a point on a curve that is perpendicular to the tangent there.",
+     "perpendicular: at right angles (90°).",
+     "−1/m: the negative reciprocal of m. Turn the fraction upside down and change its sign."
+    ],
+    "exam_plain": "Use the form the question asks for. In P2 jun2023 7(a) the final accuracy mark (A1) needed whole-number coefficients and '= 0': 2x − 12y + 35 = 0."
+   }
   },
   {
    "id": "N-DIFF-stationary",
@@ -41276,19 +41482,22 @@
      "step": "At a local max or min the gradient cannot be positive (the curve would still rise to one side) or negative, so it is 0.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "At a local maximum or minimum the gradient cannot be positive, because the curve would still be rising on one side. It cannot be negative either. So it is 0."
     },
     {
      "step": "Differentiate.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Differentiate to get the gradient formula dy/dx."
     },
     {
      "step": "Solve f′(x) = 0, often a quadratic.",
      "because": "N-QUAD-solve-factorise",
      "because_title": "Solving a quadratic by factorising",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Set dy/dx = 0 and solve. This is often a quadratic, solved by factorising."
     }
    ],
    "statement": "A stationary point of y = f(x) is where f′(x) = 0: the tangent is horizontal. Local maxima and minima of a smooth curve occur only at stationary points.",
@@ -41749,7 +41958,27 @@
     "S-MECH-014",
     "S-CAL-015"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A stationary point is a point on a curve where the gradient is 0, so the tangent is horizontal. They matter because, away from the ends of an interval, the highest and lowest points of a smooth curve can only be at stationary points. So to find a maximum or minimum, you solve dy/dx = 0.",
+    "example": {
+     "question": "Find the stationary points of y = x³ − 3x + 1.",
+     "lines": [
+      "Differentiate: dy/dx = 3x² − 3.",
+      "Set the gradient to 0: 3x² − 3 = 0.",
+      "Divide by 3: x² = 1, so x = 1 or x = −1.",
+      "Find each y: at x = 1, y = 1 − 3 + 1 = −1. At x = −1, y = −1 + 3 + 1 = 3."
+     ],
+     "answer": "The stationary points are (1, −1) and (−1, 3)."
+    },
+    "statement": "A stationary point of y = f(x) is where f′(x) = 0: the tangent there is horizontal. The local maxima and minima of a smooth curve happen only at stationary points.",
+    "symbols": [
+     "stationary point: a point where dy/dx = 0.",
+     "local maximum: a point higher than all nearby points of the curve. local minimum: lower than all nearby points.",
+     "smooth: the curve has a gradient at every point, with no sharp corners."
+    ],
+    "exam_plain": "If a question tells you a point is stationary, say why you set the derivative to 0. In P1 specimen 4(a), an explanation mark (E1) needed 'stationary at x = 2, so dy/dx = 0 when x = 2'."
+   }
   },
   {
    "id": "N-DIFF-classify",
@@ -41778,19 +42007,22 @@
      "step": "f″ > 0 means the gradient is increasing; passing through 0 it goes from − to +, so the curve goes down then up: a minimum.",
      "because": "N-DIFF-second",
      "because_title": "The second derivative",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "If f″(a) > 0, the gradient is increasing at a. It is 0 at a, so it goes from negative to positive. The curve falls then rises, so the point is a minimum."
     },
     {
      "step": "Similarly f″ < 0 gives a maximum.",
      "because": "N-DIFF-second",
      "because_title": "The second derivative",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "In the same way, f″(a) < 0 means the gradient goes from positive to negative. The curve rises then falls, so the point is a maximum."
     },
     {
      "step": "The sign test uses the meaning of f′ directly.",
      "because": "N-DIFF-stationary",
      "because_title": "Stationary points: where dy/dx = 0",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The sign test uses the meaning of f′ directly: negative means falling and positive means rising. So the pattern of signs shows the shape."
     }
    ],
    "statement": "At a stationary point x = a: f″(a) > 0 ⇒ minimum; f″(a) < 0 ⇒ maximum; f″(a) = 0 ⇒ the test fails — check the sign of f′ just either side instead (− then + is a minimum, + then − a maximum, same sign both sides a point of inflection).",
@@ -42005,7 +42237,27 @@
     "S-MECH-014",
     "S-CAL-015"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Once you have a stationary point, you need to know which kind it is. It may be a maximum (top of a hump), a minimum (bottom of a dip), or neither. The second-derivative test looks at the sign of f″ at the point. The sign test looks at the sign of f′ a little before and a little after it.",
+    "example": {
+     "question": "Classify the stationary points of y = x³ − 3x + 1, which are (1, −1) and (−1, 3). Then classify the stationary point of y = x³ at x = 0.",
+     "lines": [
+      "Second derivative: dy/dx = 3x² − 3, so d²y/dx² = 6x.",
+      "At x = 1: d²y/dx² = 6 > 0, so (1, −1) is a minimum.",
+      "At x = −1: d²y/dx² = −6 < 0, so (−1, 3) is a maximum.",
+      "For y = x³: d²y/dx² = 6x = 0 at x = 0, so the second-derivative test gives no answer.",
+      "Use the sign test: dy/dx = 3x² is 0.03 at x = −0.1 and 0.03 at x = 0.1. It is positive on both sides."
+     ],
+     "answer": "(1, −1) is a minimum and (−1, 3) is a maximum. For y = x³, the point (0, 0) is a point of inflection: the curve rises on both sides."
+    },
+    "statement": "At a stationary point x = a: if f″(a) > 0 it is a minimum, and if f″(a) < 0 it is a maximum. If f″(a) = 0 the test tells you nothing. Then check the sign of f′ a little way to each side. Negative then positive is a minimum, positive then negative is a maximum, and the same sign both sides is a point of inflection.",
+    "symbols": [
+     "point of inflection (stationary): a stationary point where the curve keeps rising, or keeps falling, on both sides.",
+     "⇒: read 'implies'. If the statement on the left is true, the one on the right is true."
+    ],
+    "exam_plain": "Write the value of f″, its sign and the conclusion, such as '30 > 0, so minimum' [P1 specimen 4(b)]. The P1 jun2024 5(b) scheme needed both the sign statement and the conclusion. Note ⚠: f″(a) = 0 does not mean a point of inflection: y = x⁴ has f″(0) = 0 but a minimum at 0."
+   }
   },
   {
    "id": "N-DIFF-increasing",
@@ -42032,19 +42284,22 @@
      "step": "f′ is the gradient; a negative gradient means the graph goes down.",
      "because": "F-DERIVATIVE",
      "because_title": "The definition of the derivative (gradient at a point)",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "f′ is the gradient. A negative gradient means the graph goes down as x increases, so f is decreasing. A positive gradient means it goes up."
     },
     {
      "step": "Differentiate.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Differentiate to get f′(x)."
     },
     {
      "step": "Solve the quadratic inequality.",
      "because": "N-INEQ-quadratic",
      "because_title": "Solving quadratic inequalities",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Solve the quadratic inequality: find where f′(x) = 0, then decide on which side of those roots f′ has the sign you need."
     }
    ],
    "statement": "f is increasing on an interval if f′(x) > 0 there (≥ 0 accepted as 'increasing' in OCR's usage), decreasing if f′(x) < 0. To find where, solve the inequality f′(x) > 0.",
@@ -42153,7 +42408,28 @@
    "skills": [
     "S-CAL-016"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A function is increasing where its graph goes up as x increases, and decreasing where its graph goes down. The derivative is the gradient. So a positive derivative means increasing, and a negative derivative means decreasing. To find where this happens, you solve an inequality in the derivative.",
+    "example": {
+     "question": "Find the set of values of x for which y = 2x³ − 6x is increasing.",
+     "lines": [
+      "Differentiate: dy/dx = 6x² − 6.",
+      "Increasing means dy/dx > 0: 6x² − 6 > 0.",
+      "Divide both sides by 6, which is positive, so the inequality sign stays the same: x² > 1.",
+      "x² > 1 when x is further from 0 than 1 is: x < −1 or x > 1.",
+      "Check: at x = 2, dy/dx = 6 × 4 − 6 = 18 > 0. At x = 0, dy/dx = −6 < 0."
+     ],
+     "answer": "y is increasing for x < −1 and for x > 1. It is decreasing for −1 < x < 1."
+    },
+    "statement": "Where f′(x) > 0, f is increasing. Where f′(x) < 0, f is decreasing. To find the set of x-values, solve the inequality f′(x) > 0 or f′(x) < 0.",
+    "symbols": [
+     "increasing (on an interval): a larger x gives a larger f(x) there.",
+     "set of values: all the x that satisfy a condition, written as inequalities such as −2 < x < 2.",
+     "<, >, ≤, ≥: less than, greater than, less than or equal to, greater than or equal to."
+    ],
+    "exam_plain": "Set up the inequality f′(x) > 0 for the method mark (M1) [P1 jun2018 4(a)(ii)]. OCR accepted either a strict or a non-strict inequality in P1 jun2024 5(c): x ≥ ½ and x > ½ both scored."
+   }
   },
   {
    "id": "N-DIFF-optimisation",
@@ -42181,25 +42457,29 @@
      "step": "Use the constraint to eliminate a variable.",
      "because": "F-EQUALITY",
      "because_title": "What 'equals' means, and doing the same to both sides",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The quantity depends on two lengths, but a fixed condition links them. Rearrange that condition to replace one length by an expression in the other."
     },
     {
      "step": "Rewrite with powers and differentiate.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Write any roots or fractions as powers, then differentiate term by term."
     },
     {
      "step": "Stationary point where the derivative is 0.",
      "because": "N-DIFF-stationary",
      "because_title": "Stationary points: where dy/dx = 0",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A maximum or minimum of a smooth function is at a point where the derivative is 0, so set the derivative to 0 and solve."
     },
     {
      "step": "Justify the nature.",
      "because": "N-DIFF-classify",
      "because_title": "Maximum or minimum: the second-derivative and sign tests",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Use the second derivative (or the sign test) to show whether it is a maximum or a minimum."
     }
    ],
    "statement": "Express the quantity to maximise or minimise in terms of ONE variable (use the constraint to eliminate the other), differentiate, set to 0, solve, and justify max/min (second derivative or sign). Answer the question asked, with units.",
@@ -42433,7 +42713,28 @@
     "S-CAL-014",
     "S-MECH-014"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Optimisation means finding the largest or smallest possible value of a quantity, such as an area or a cost. If the quantity is written as a function of one variable, its maximum or minimum is at a stationary point. So the work is: build that function, differentiate, set the derivative to 0, and check which kind of point you have.",
+    "example": {
+     "question": "A farmer has 40 m of fencing for three sides of a rectangular pen. A wall forms the fourth side. Find the largest possible area.",
+     "lines": [
+      "Let the two sides at right angles to the wall be x m each. The side parallel to the wall is then 40 − 2x m, because the fence totals 40 m.",
+      "Area A = x(40 − 2x) = 40x − 2x². Now A depends on one variable only.",
+      "Differentiate: dA/dx = 40 − 4x.",
+      "Set it to 0: 40 − 4x = 0, so x = 10.",
+      "Check the type: d²A/dx² = −4 < 0, so this is a maximum.",
+      "Area = 10 × (40 − 20) = 10 × 20 = 200 m²."
+     ],
+     "answer": "The largest area is 200 m², when the pen is 10 m by 20 m."
+    },
+    "statement": "Write the quantity you want to make largest or smallest in terms of ONE variable, using the fixed condition to remove the other. Differentiate, set the derivative to 0 and solve. Show whether it is a maximum or a minimum. Answer the question asked, with units.",
+    "symbols": [
+     "constraint: a fixed condition that the variables must satisfy, such as 'the fence is 40 m long'.",
+     "dA/dx and d²A/dx²: the first and second derivatives of A with respect to x."
+    ],
+    "exam_plain": "Reduce to one variable before differentiating; this earned a method mark (M1) in P2 nov2020 7(a). Give the answer to the accuracy asked, with units: P2 nov2020 7(c) wanted the maximum volume to the nearest cm³."
+   }
   },
   {
    "id": "N-INT-plus-c",
@@ -42462,13 +42763,15 @@
      "step": "The derivative of a constant is 0, so F + c has derivative F′ = f.",
      "because": "N-DIFF-power-rule",
      "because_title": "The power rule: d/dx(xⁿ) = nxⁿ⁻¹",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The derivative of a constant is 0, so F(x) + c has derivative F′(x) + 0 = f(x). Every choice of c works."
     },
     {
      "step": "Conversely, functions with the same derivative on an interval differ by a constant.",
      "because": "F-INTEGRAL",
      "because_title": "The definition of the integral, and its link to area",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Taken as given: two functions with the same derivative on an interval differ by a constant. So F(x) + c covers every possible answer."
     }
    ],
    "statement": "If F′(x) = f(x), then every antiderivative of f has the form F(x) + c. So ∫f(x) dx = F(x) + c, with c an arbitrary constant.",
@@ -42772,7 +43075,30 @@
     "S-CAL-023",
     "S-CAL-025"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Integration, in its first meaning, is differentiation run backwards. Given a function f(x), you look for a function F(x) whose derivative is f(x). Such an F is called an antiderivative. There is never only one, because adding a constant to F does not change its derivative. So the answer is a whole family of functions, written F(x) + c.",
+    "example": {
+     "question": "Find every function whose derivative is 6x.",
+     "lines": [
+      "3x² works: its derivative is 3 × 2x = 6x, by the power rule.",
+      "3x² + 1 also works, because the derivative of the constant 1 is 0.",
+      "3x² − 4 also works, for the same reason.",
+      "Their graphs are the same shape moved up or down. At x = 2 each one has gradient 6 × 2 = 12.",
+      "No other function works. Taken as given: two functions with the same derivative on an interval differ by a constant."
+     ],
+     "answer": "∫6x dx = 3x² + c, where c can be any constant."
+    },
+    "statement": "If F′(x) = f(x), then every function whose derivative is f(x) is F(x) plus some constant. So ∫f(x) dx = F(x) + c, where c stands for an unknown constant.",
+    "symbols": [
+     "∫ … dx: the integral sign. ∫f(x) dx means 'all the functions whose derivative with respect to x is f(x)'. The ∫ and the dx go together and enclose the function.",
+     "dx: shows that x is the variable. It closes the integral.",
+     "+ c: the constant of integration, an unknown fixed number that could be anything.",
+     "antiderivative: a function F whose derivative F′ is the given function f.",
+     "F(x): a capital F is the usual name for an antiderivative of f."
+    ],
+    "exam_plain": "Leaving out + c usually costs a mark. It was a separate mark (B1) in P1 jun2018 4(b) and P1 nov2020 1(b). In P1 jun2018 4(b) that mark was also lost if ∫ or dx was still written next to the answer."
+   }
   },
   {
    "id": "N-INT-power-rule",
@@ -42800,31 +43126,36 @@
      "step": "Integration reverses differentiation.",
      "because": "F-INTEGRAL",
      "because_title": "The definition of the integral, and its link to area",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Integrating means finding a function whose derivative is the given one."
     },
     {
      "step": "d/dx(xⁿ⁺¹/(n + 1)) = xⁿ by the power rule, provided n + 1 ≠ 0.",
      "because": "N-DIFF-power-rule",
      "because_title": "The power rule: d/dx(xⁿ) = nxⁿ⁻¹",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "By the power rule, the derivative of xⁿ⁺¹/(n + 1) is (n + 1)xⁿ/(n + 1) = xⁿ. This needs n + 1 ≠ 0, so n ≠ −1."
     },
     {
      "step": "Sums and constant multiples pass through, because they do for derivatives.",
      "because": "N-DIFF-sum-multiple",
      "because_title": "Differentiate term by term; constants come out",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Derivatives can be taken term by term with numbers kept in front, so antiderivatives can too."
     },
     {
      "step": "Rewrite terms as powers first.",
      "because": "N-IND-rewrite-powers",
      "because_title": "Rewrite every term as a power of x before calculus",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Rewrite roots and fractions as powers of x first, so that the rule applies."
     },
     {
      "step": "Add the constant.",
      "because": "N-INT-plus-c",
      "because_title": "Why an indefinite integral has + c",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Add + c, because any constant has derivative 0."
     }
    ],
    "statement": "∫xⁿ dx = xⁿ⁺¹/(n + 1) + c for rational n ≠ −1. Integrate sums term by term; constant factors come out.",
@@ -43312,7 +43643,28 @@
     "S-CAL-023",
     "S-CAL-025"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "To integrate xⁿ, you reverse the power rule. Differentiating multiplies by the old power and lowers the power by 1. So integrating raises the power by 1 and divides by the new power: xⁿ becomes xⁿ⁺¹/(n + 1). This fails only for n = −1, because the new power would be 0 and you would divide by 0.",
+    "example": {
+     "question": "Find ∫(4x³ + 6x − 2/x²) dx.",
+     "lines": [
+      "Rewrite 2/x² as 2x⁻², so every term is a number times a power of x.",
+      "4x³: raise the power to 4 and divide by 4. 4x⁴/4 = x⁴.",
+      "6x = 6x¹: raise the power to 2 and divide by 2. 6x²/2 = 3x².",
+      "−2x⁻²: raise the power to −1 and divide by −1. −2x⁻¹/(−1) = 2x⁻¹.",
+      "Add + c, since any constant could be there.",
+      "Check by differentiating: x⁴ + 3x² + 2x⁻¹ gives 4x³ + 6x − 2x⁻², the original."
+     ],
+     "answer": "x⁴ + 3x² + 2/x + c."
+    },
+    "statement": "For any rational n except −1, ∫xⁿ dx = xⁿ⁺¹/(n + 1) + c. Integrate a sum term by term, and keep any number multiplying a term.",
+    "symbols": [
+     "xⁿ⁺¹/(n + 1): x to the power n + 1, divided by n + 1.",
+     "n ≠ −1: n can be any rational number except −1."
+    ],
+    "exam_plain": "Marks are often given term by term, with + c as a separate mark [P1 specimen 5(a); P1 jun2018 4(b)]. Write 4/x² as 4x⁻² before integrating: that earned a mark (B1) of its own in P1 specimen 5(b)(i)."
+   }
   },
   {
    "id": "N-INT-curve-from-gradient",
@@ -43340,19 +43692,22 @@
      "step": "Integrate.",
      "because": "N-INT-power-rule",
      "because_title": "Integrating xⁿ (n ≠ −1)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Integrate dy/dx with the power rule to get y = F(x) + c."
     },
     {
      "step": "Exactly one member of the family x³ − 2x² + c passes through the point.",
      "because": "N-INT-plus-c",
      "because_title": "Why an indefinite integral has + c",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The curves y = F(x) + c are copies of one curve moved up or down, so exactly one of them passes through the given point."
     },
     {
      "step": "Solve a linear equation for c.",
      "because": "F-EQUALITY",
      "because_title": "What 'equals' means, and doing the same to both sides",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Put the point's x and y into y = F(x) + c and solve the resulting linear equation for c."
     }
    ],
    "statement": "Given dy/dx and one point on the curve, integrate to get y = F(x) + c, then substitute the point to find c.",
@@ -43589,7 +43944,25 @@
     "S-CAL-025",
     "S-MECH-016"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Sometimes you know a curve's gradient formula dy/dx and one point the curve passes through. Integrating gives the whole family of curves with that gradient, y = F(x) + c. The point picks out exactly one of them, because only one value of c puts the curve through that point.",
+    "example": {
+     "question": "A curve has dy/dx = 6x² − 2 and passes through (1, 5). Find its equation.",
+     "lines": [
+      "Integrate each term: y = 6x³/3 − 2x + c = 2x³ − 2x + c.",
+      "Put in the point x = 1, y = 5: 5 = 2 − 2 + c.",
+      "Solve: c = 5.",
+      "Check: at x = 1, y = 2 − 2 + 5 = 5."
+     ],
+     "answer": "y = 2x³ − 2x + 5."
+    },
+    "statement": "Given dy/dx and one point on the curve: integrate to get y = F(x) + c, then put the point's coordinates in to find c.",
+    "symbols": [
+     "linear equation: an equation in which the unknown appears only to the power 1, such as 5 = 0 + c."
+    ],
+    "exam_plain": "Finish with 'y = …'. In P1 jun2022 5(a) the final accuracy mark (A1) needed the 'y ='. Putting the point in to find c earned its own method mark (M1)."
+   }
   },
   {
    "id": "N-INT-definite",
@@ -43617,19 +43990,22 @@
      "step": "Fundamental theorem of calculus.",
      "because": "F-INTEGRAL",
      "because_title": "The definition of the integral, and its link to area",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The fundamental theorem of calculus, taken as given: for a continuous f with antiderivative F, the signed area from a to b equals F(b) − F(a)."
     },
     {
      "step": "(F(b) + c) − (F(a) + c) = F(b) − F(a), so the constant does not matter.",
      "because": "N-INT-plus-c",
      "because_title": "Why an indefinite integral has + c",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Any antiderivative works, because (F(b) + c) − (F(a) + c) = F(b) − F(a). The c cancels."
     },
     {
      "step": "Find F by the power rule.",
      "because": "N-INT-power-rule",
      "because_title": "Integrating xⁿ (n ≠ −1)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Find F with the power rule for integration."
     }
    ],
    "statement": "∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a) for any antiderivative F; the + c cancels.",
@@ -43979,7 +44355,30 @@
     "S-MECH-019",
     "S-CAL-030"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A definite integral has two numbers, called limits, written on the ∫ sign. The definite integral ∫ₐᵇ f(x) dx is defined as the signed area between y = f(x) and the x-axis from x = a to x = b. The fundamental theorem of calculus, taken as given, says this area equals F(b) − F(a), where F is any antiderivative of f. So areas can be found by reversing differentiation.",
+    "example": {
+     "question": "Evaluate ∫₁³ (2x + 1) dx.",
+     "lines": [
+      "Antiderivative: F(x) = x² + x, because its derivative is 2x + 1.",
+      "Upper limit: F(3) = 9 + 3 = 12.",
+      "Lower limit: F(1) = 1 + 1 = 2.",
+      "Subtract: 12 − 2 = 10.",
+      "Check with geometry: the region under the straight line y = 2x + 1 from x = 1 to x = 3 is a trapezium. Its parallel sides are 3 and 7 and its width is 2, so its area is ½(3 + 7) × 2 = 10."
+     ],
+     "answer": "∫₁³ (2x + 1) dx = 10."
+    },
+    "statement": "∫ₐᵇ f(x) dx = F(b) − F(a), where F is any antiderivative of f. This is written [F(x)]ₐᵇ. The + c cancels, so you leave it out.",
+    "symbols": [
+     "∫ₐᵇ f(x) dx: the definite integral of f from a to b. a is the lower limit and b is the upper limit.",
+     "[F(x)]ₐᵇ: shorthand for F(b) − F(a).",
+     "limits (of an integral): the x-values where the area starts and stops. This is a different meaning of 'limit' from h → 0.",
+     "signed area: area above the x-axis counts as positive and area below counts as negative.",
+     "continuous: the graph has no breaks or jumps over the interval."
+    ],
+    "exam_plain": "Show the antiderivative in square brackets with the limits, then both substituted values, then the subtraction. Note ⚠: the theorem needs f to be continuous between the limits. ∫₋₁¹ 1/x² dx is not −2, because 1/x² has no value at x = 0."
+   }
   },
   {
    "id": "N-INT-area",
@@ -44007,19 +44406,22 @@
      "step": "Signed area = definite integral.",
      "because": "F-INTEGRAL",
      "because_title": "The definition of the integral, and its link to area",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The definite integral is the signed area. Where the curve is above the axis, signed area and ordinary area are the same."
     },
     {
      "step": "Find the limits from the roots.",
      "because": "N-QUAD-solve-factorise",
      "because_title": "Solving a quadratic by factorising",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Find the limits by solving f(x) = 0, which gives where the curve meets the x-axis."
     },
     {
      "step": "Evaluate.",
      "because": "N-INT-definite",
      "because_title": "Definite integrals: F(b) − F(a)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Evaluate F(b) − F(a)."
     }
    ],
    "statement": "If f(x) ≥ 0 on [a, b], the area between y = f(x), the x-axis, x = a and x = b is ∫ₐᵇ f(x) dx.",
@@ -44384,7 +44786,27 @@
     "S-CAL-030",
     "S-CAL-028"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Suppose a curve stays on or above the x-axis between x = a and x = b. Then the definite integral from a to b is the area between the curve and the axis. This follows from defining the integral as signed area, because here there are no negative parts. Often you must first find a and b yourself, from where the curve meets the axis.",
+    "example": {
+     "question": "Find the area enclosed by y = 6x − x² and the x-axis.",
+     "lines": [
+      "Find where the curve meets the axis: 6x − x² = x(6 − x) = 0, so x = 0 or x = 6.",
+      "Between 0 and 6 the curve is above the axis. At x = 3, for example, y = 18 − 9 = 9 > 0.",
+      "Antiderivative: 3x² − x³/3.",
+      "At x = 6: 3 × 36 − 216/3 = 108 − 72 = 36. At x = 0: 0.",
+      "Area = 36 − 0 = 36."
+     ],
+     "answer": "36 square units."
+    },
+    "statement": "Suppose f(x) ≥ 0 between x = a and x = b. Then the area between y = f(x), the x-axis and the lines x = a and x = b is ∫ₐᵇ f(x) dx.",
+    "symbols": [
+     "region: the enclosed part of the plane whose area you want.",
+     "square units: the unit of area when the axes have no stated units."
+    ],
+    "exam_plain": "If part of the region is below the axis, you must split at the root. In P1 specimen 5(b)(ii), a single signed integral across the root scored only a special case (SC: a small mark for a partly correct method)."
+   }
   },
   {
    "id": "N-INT-below-axis",
@@ -44412,19 +44834,22 @@
      "step": "The integral is SIGNED area.",
      "because": "F-INTEGRAL",
      "because_title": "The definition of the integral, and its link to area",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The definite integral measures signed area: area below the axis counts as negative."
     },
     {
      "step": "Integrals over adjacent intervals add: ∫ₐᶜ = ∫ₐᵇ + ∫ᵦᶜ (from F(c) − F(a) = [F(c) − F(b)] + [F(b) − F(a)]).",
      "because": "N-INT-definite",
      "because_title": "Definite integrals: F(b) − F(a)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Integrals over side-by-side intervals add: ∫ₐᶜ = ∫ₐᵇ + ∫ᵦᶜ. This holds because F(c) − F(a) = [F(c) − F(b)] + [F(b) − F(a)]."
     },
     {
      "step": "Find where the curve crosses the axis.",
      "because": "N-POLY-cubic-factorise",
      "because_title": "Factorising a cubic completely",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Find where the curve crosses the axis by solving f(x) = 0, so you know where to split."
     }
    ],
    "statement": "Where the curve is below the x-axis, the integral is negative. For the total area of a region crossing the axis, integrate separately on each side of each root and add the absolute values.",
@@ -44795,7 +45220,27 @@
     "S-CAL-030",
     "S-CAL-028"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Where a curve is below the x-axis, f(x) is negative, so the definite integral over that part is negative. The region still has a positive area. If a region lies partly above and partly below the axis, one integral across the whole range lets the two parts cancel. To get the total area, integrate each part separately and add their sizes.",
+    "example": {
+     "question": "Find the total area between y = x² − 4 and the x-axis from x = 0 to x = 3.",
+     "lines": [
+      "Find the root: x² − 4 = 0 at x = 2 (x = −2 is outside the range). The curve is below the axis from 0 to 2 and above it from 2 to 3.",
+      "Antiderivative: F(x) = x³/3 − 4x.",
+      "From 0 to 2: F(2) − F(0) = 8/3 − 8 = −16/3. Negative, because this part is below the axis.",
+      "From 2 to 3: F(3) − F(2) = (9 − 12) − (−16/3) = −3 + 16/3 = 7/3.",
+      "Add the sizes: 16/3 + 7/3 = 23/3.",
+      "Compare: one integral from 0 to 3 gives −16/3 + 7/3 = −3, which is not the area."
+     ],
+     "answer": "Total area = 23/3 ≈ 7.67 square units."
+    },
+    "statement": "Where the curve is below the x-axis, the integral is negative. For the total area of a region that crosses the axis, integrate separately between each pair of neighbouring roots and add the sizes of the results.",
+    "symbols": [
+     "size (absolute value) of a number: the number without its sign. The size of −16/3 is 16/3."
+    ],
+    "exam_plain": "Add the sizes, not the signed values. In P1 nov2020 5(c), adding 8 + (−93.75) earned no method mark (M0). In P1 jun2023 5, integrating x³ − 4x from −2 to 2 in one go gives 0 and scored at most 3 marks."
+   }
   },
   {
    "id": "N-INT-composite-area",
@@ -44823,19 +45268,22 @@
      "step": "Intersections by solving the equations together.",
      "because": "N-ALG-simultaneous-quadratic",
      "because_title": "One linear and one quadratic equation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Find where the curve and the line meet by solving their equations together (substitution)."
     },
     {
      "step": "Area under each as a definite integral.",
      "because": "N-INT-area",
      "because_title": "Area between a curve and the x-axis",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The area under each graph between those x-values is a definite integral, as long as both graphs are above the x-axis there."
     },
     {
      "step": "The region is the difference of two areas; the triangle under y = 2x also has area ½ × 2 × 4 = 4.",
      "because": "F-EUCLID",
      "because_title": "Geometry facts from GCSE",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The region is the larger area with the smaller one removed. The area under a straight line is a triangle or trapezium: the triangle under y = 2x from 0 to 2 has area ½ × 2 × 4 = 4."
     }
    ],
    "statement": "For a region bounded by a curve and a straight line, find their intersections, then combine an integral with simple shapes (triangle, trapezium), or integrate (upper − lower).",
@@ -44989,7 +45437,26 @@
     "S-CAL-026",
     "S-CAL-027"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Some regions are bounded by a curve and a straight line, not by the x-axis alone. First find where the curve and the line cross. Between those x-values, the region's area is the area under the upper graph minus the area under the lower graph. Areas under straight lines can also be found with triangle or trapezium formulas.",
+    "example": {
+     "question": "Find the area enclosed between y = x² and y = x + 2.",
+     "lines": [
+      "Find where they meet: x² = x + 2, so x² − x − 2 = 0, so (x − 2)(x + 1) = 0. They meet at x = −1 and x = 2.",
+      "Between them the line is on top. At x = 0, for example, the line gives 2 and the curve gives 0.",
+      "Area under the line: a trapezium with parallel sides 1 (at x = −1) and 4 (at x = 2), width 3. Area = ½(1 + 4) × 3 = 7.5.",
+      "Area under the curve: ∫₋₁² x² dx = [x³/3]₋₁² = 8/3 − (−1/3) = 3.",
+      "Subtract: 7.5 − 3 = 4.5."
+     ],
+     "answer": "The enclosed area is 4.5 square units (9/2)."
+    },
+    "statement": "For a region bounded by a curve and a straight line: find where they meet. Then take the area under the upper graph minus the area under the lower one between those points. Integrate, or use triangle and trapezium formulas for the straight-line parts.",
+    "symbols": [
+     "trapezium: a four-sided shape with one pair of parallel sides. Its area is ½(a + b)h, where a and b are the parallel sides and h is the distance between them."
+    ],
+    "exam_plain": "In P2 nov2021 8(c), the trapezium under the line earned its own mark (B1) when found by formula. The integral of the curve with its limits earned a method mark (M1)."
+   }
   },
   {
    "id": "N-INT-find-unknown",
@@ -45019,19 +45486,22 @@
      "step": "Evaluate the definite integral with k kept as a letter.",
      "because": "N-INT-definite",
      "because_title": "Definite integrals: F(b) − F(a)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Evaluate the definite integral as F(upper) − F(lower), keeping k as a letter."
     },
     {
      "step": "Solve the quadratic.",
      "because": "N-QUAD-formula",
      "because_title": "The quadratic formula",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Set it equal to the given value. Here this gives a quadratic, solved with the quadratic formula."
     },
     {
      "step": "Apply the given condition to reject a root.",
      "because": "F-LOGIC",
      "because_title": "The rules of logic and proof",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Use the condition in the question (here k > 1) to reject a root that does not satisfy it."
     }
    ],
    "statement": "If ∫ₐᵇ f(x) dx is given and f or a limit contains an unknown k, evaluate the integral in terms of k and solve the resulting equation; reject values that break a stated condition.",
@@ -45242,7 +45712,26 @@
     "S-CAL-026",
     "S-CAL-027"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Sometimes the value of a definite integral is given, and a letter such as k is unknown, either in the function or as a limit. Work out the integral with k kept as a letter. Setting it equal to the given value makes an equation in k. Solve it, then reject any solution that breaks a condition in the question.",
+    "example": {
+     "question": "Given ∫₀ᵏ (2x + 1) dx = 12 and k > 0, find k.",
+     "lines": [
+      "Antiderivative: x² + x.",
+      "Substitute the limits: (k² + k) − (0 + 0) = k² + k.",
+      "Set equal to the given value: k² + k = 12, so k² + k − 12 = 0.",
+      "Factorise: (k + 4)(k − 3) = 0, so k = −4 or k = 3.",
+      "The question says k > 0, so reject k = −4."
+     ],
+     "answer": "k = 3."
+    },
+    "statement": "If a definite integral's value is given and it contains an unknown k, evaluate the integral in terms of k. Set it equal to the given value and solve. Reject values that break a stated condition.",
+    "symbols": [
+     "k: an unknown constant to be found."
+    ],
+    "exam_plain": "Give the reason when you reject a root. In P2 jun2019 7, a mark (B1) was for rejecting (9 − √21)/2 'since a > 5'. If an area lies below the axis, its integral is negative: in P2 jun2024 6, an area of 48 below the axis meant setting the integral equal to −48."
+   }
   },
   {
    "id": "N-VEC-operations",
@@ -45270,19 +45759,22 @@
      "step": "Addition and scaling act on components.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "By definition, vectors add component by component: (ai + bj) + (ci + dj) = (a + c)i + (b + d)j. They scale the same way: k(ai + bj) = kai + kbj."
     },
     {
      "step": "Equal vectors have equal components, giving one equation per component.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Two vectors are equal exactly when their i-components are equal and their j-components are equal. So one vector equation gives two ordinary equations."
     },
     {
      "step": "Solve the two simultaneous equations.",
      "because": "N-ALG-simultaneous-linear",
      "because_title": "Simultaneous linear equations",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Solve the two simultaneous equations by elimination or substitution."
     }
    ],
    "statement": "Vectors add component by component (nose to tail on a diagram); k(xi + yj) = kxi + kyj. Subtraction a − b = a + (−b) reverses b. A vector equation is two equations, one per component.",
@@ -45625,7 +46117,34 @@
     "S-MECH-034",
     "S-VEC-012"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A vector is a quantity with a size and a direction, such as a movement of 3 m east and 4 m north. In two dimensions you describe it by two components: how far it goes in the x-direction and how far in the y-direction. You add vectors by adding matching components, and multiply a vector by a number by multiplying both components. So one vector equation is really two ordinary equations, one for each component.",
+    "example": {
+     "question": "Let a = 2i + j and b = i − 3j. Find 3a + b and a − b. Then find numbers p and q with pa + qb = 4i + 9j.",
+     "lines": [
+      "3a = 6i + 3j, because multiplying by 3 multiplies both components by 3.",
+      "3a + b = (6 + 1)i + (3 − 3)j = 7i + 0j = 7i. Add the i-parts, then the j-parts.",
+      "a − b = (2 − 1)i + (1 − (−3))j = i + 4j.",
+      "pa + qb = (2p + q)i + (p − 3q)j. Match it to 4i + 9j one component at a time.",
+      "i-components: 2p + q = 4. j-components: p − 3q = 9.",
+      "From the first, q = 4 − 2p. Substitute: p − 12 + 6p = 9, so 7p = 21, p = 3 and q = −2.",
+      "Check: 3a − 2b = (6 − 2)i + (3 + 6)j = 4i + 9j."
+     ],
+     "answer": "3a + b = 7i, a − b = i + 4j, p = 3 and q = −2."
+    },
+    "statement": "Vectors add component by component. On a diagram this means drawing them nose to tail. Also, k(xi + yj) = kxi + kyj. a − b means a + (−b), where −b is b reversed. A vector equation gives two equations, one per component.",
+    "symbols": [
+     "vector: a quantity with a size and a direction.",
+     "bold letters a, b: names of vectors. In handwriting you underline them instead.",
+     "i, j: vectors of length 1 pointing along the positive x-axis and the positive y-axis.",
+     "3i − 2j: 3 units in the x-direction and 2 units in the negative y-direction.",
+     "column vector (3 over −2): the same vector written with its x-component on top and its y-component below.",
+     "scalar: an ordinary number with no direction, such as 2 or −3.",
+     "component: the part of a vector along one axis."
+    ],
+    "exam_plain": "In P1 nov2021 4(a), each component of 2(6, −3) − 3(−1, 2) = (15, −12) earned its own mark (B1). Final equations must not still contain i and j: that was refused in P1 jun2026 4(b)(iii)."
+   }
   },
   {
    "id": "N-VEC-magnitude",
@@ -45652,19 +46171,22 @@
      "step": "The components are the legs of a right-angled triangle whose hypotenuse is the vector.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The components are the two shorter sides of a right-angled triangle, and the vector is its longest side."
     },
     {
      "step": "Pythagoras.",
      "because": "F-EUCLID",
      "because_title": "Geometry facts from GCSE",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Pythagoras' theorem: the longest side squared equals the sum of the squares of the other two."
     },
     {
      "step": "Scaling by 1/|v| keeps the direction and gives length 1.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Dividing a vector by its magnitude keeps its direction and makes its length 1."
     }
    ],
    "statement": "|xi + yj| = √(x² + y²).",
@@ -45984,7 +46506,28 @@
     "S-VEC-011",
     "S-VEC-013"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The magnitude of a vector is its length. For xi + yj, the components x and y are the two shorter sides of a right-angled triangle, and the vector is the longest side. So Pythagoras' theorem gives the length: √(x² + y²). A unit vector is a vector of length 1. Dividing a vector by its magnitude gives the unit vector in its direction.",
+    "example": {
+     "question": "Find the magnitude of 6i − 8j and the unit vector in its direction.",
+     "lines": [
+      "The components 6 and −8 are the sides of a right-angled triangle. Squaring removes the sign: 6² = 36 and (−8)² = 64.",
+      "Pythagoras: |6i − 8j| = √(36 + 64) = √100 = 10.",
+      "Divide the vector by 10: (6i − 8j)/10 = 0.6i − 0.8j.",
+      "Check its length: √(0.36 + 0.64) = √1 = 1."
+     ],
+     "answer": "The magnitude is 10. The unit vector is 0.6i − 0.8j."
+    },
+    "statement": "The magnitude of xi + yj is √(x² + y²).",
+    "symbols": [
+     "|a|: the magnitude (length) of the vector a.",
+     "|xi + yj| = √(x² + y²): the length of the vector with components x and y.",
+     "unit vector: a vector of length 1.",
+     "√: the square root that is not negative."
+    ],
+    "exam_plain": "Find the vector first, then use Pythagoras on it, then give an exact value when asked: √13, not 3.61 [P1 jun2024 2(b)]. A decimal 4.47 instead of the exact √20 was refused in P1 jun2026 4(b)(i)."
+   }
   },
   {
    "id": "N-VEC-direction",
@@ -46011,19 +46554,22 @@
      "step": "A vector of length r at angle θ ends at r × (cos θ, sin θ).",
      "because": "F-UNITCIRCLE",
      "because_title": "Sine and cosine defined from the unit circle",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A vector of length r at angle θ to the positive x-axis ends at (r cos θ, r sin θ). This is the unit-circle definition of cos and sin, scaled by r."
     },
     {
      "step": "tan θ = y/x is the gradient.",
      "because": "N-TRIG-tan",
      "because_title": "tan θ = sin θ / cos θ",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "So tan θ = (r sin θ)/(r cos θ) = y/x, which is the gradient of the vector's line."
     },
     {
      "step": "tan⁻¹ only returns angles between −90° and 90°; use the signs of the components to pick the quadrant.",
      "because": "N-TRIG-symmetry",
      "because_title": "Symmetries: sin(180° − θ), cos(−θ), and the quadrant signs",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "tan⁻¹ gives only angles from −90° to 90°. If x < 0, the true angle is 180° away from the calculator's answer, so use the signs of the components to pick it."
     }
    ],
    "statement": "The direction of xi + yj is the angle θ from the positive x-axis with tan θ = y/x, choosing the quadrant from the signs of x and y. A vector of magnitude r at angle θ is r cos θ i + r sin θ j.",
@@ -46122,7 +46668,29 @@
     "S-VEC-011",
     "S-VEC-013"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The direction of a vector is usually given as the angle it makes with the positive x-direction, measured anticlockwise. For xi + yj, the right-angled triangle of components gives tan θ = y/x. A calculator's tan⁻¹ only gives angles between −90° and 90°, so you use the signs of x and y to choose the correct direction. Going the other way, a vector of length r at angle θ has components r cos θ and r sin θ.",
+    "example": {
+     "question": "Find the direction of 2i − 2j. Then write a force of 20 N at 60° to i in components.",
+     "lines": [
+      "For 2i − 2j: x = 2 > 0 and y = −2 < 0, so the vector points right and down.",
+      "tan θ = y/x = −2/2 = −1, and tan⁻¹(−1) = −45°.",
+      "So the vector is 45° below the positive x-axis. Measured anticlockwise, that is 360° − 45° = 315°.",
+      "For the force: x-component = 20 cos 60° = 20 × 0.5 = 10.",
+      "y-component = 20 sin 60° = 20 × (√3/2) = 10√3 ≈ 17.3."
+     ],
+     "answer": "2i − 2j is at −45° (or 315°) to the positive x-axis. The force is 10i + 10√3 j ≈ 10i + 17.3j N."
+    },
+    "statement": "The direction of xi + yj is the angle θ from the positive x-axis with tan θ = y/x, with the quadrant chosen from the signs of x and y. A vector of magnitude r at angle θ is r cos θ i + r sin θ j.",
+    "symbols": [
+     "θ: the Greek letter theta, used for an angle.",
+     "tan⁻¹: the inverse tangent. It gives the angle whose tangent is a given number. It is not 1/tan.",
+     "quadrant: one of the four quarters of the plane cut out by the axes.",
+     "N: newtons, the unit of force."
+    ],
+    "exam_plain": "Always say what your angle is measured from. In P1 jun2023 2(b), '45°' with no reference was refused. In P1 jun2024 2(c), 33.7° (the angle with the y-axis) was refused when the angle with the x-axis was asked."
+   }
   },
   {
    "id": "N-VEC-position",
@@ -46150,13 +46718,15 @@
      "step": "Going from A to B can be done via O: AB = AO + OB = −a + b.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Take the route A → O → B. AO = −a (OA reversed) and OB = b, so AB = −a + b = b − a."
     },
     {
      "step": "Halfway is half the displacement.",
      "because": "N-COORD-midpoint",
      "because_title": "Midpoint of a line segment",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The midpoint is halfway along the movement from A to B, so m = a + ½(b − a) = ½(a + b)."
     }
    ],
    "statement": "The position vector of A is a = OA. The vector from A to B is AB = b − a.",
@@ -46805,7 +47375,29 @@
     "S-VEC-001",
     "S-VEC-012"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A position vector says where a point is, by giving the movement from the origin O to the point. If A is at (2, 5), its position vector is a = 2i + 5j. To go from A to B you can go from A back to O, then from O out to B. That gives the rule AB = b − a.",
+    "example": {
+     "question": "A has position vector 3i + j and B has position vector 7i + 9j. Find AB and the position vector of the midpoint M of AB.",
+     "lines": [
+      "AB = b − a = (7 − 3)i + (9 − 1)j = 4i + 8j.",
+      "M is halfway from A to B, so m = a + ½AB.",
+      "½AB = 2i + 4j.",
+      "m = (3 + 2)i + (1 + 4)j = 5i + 5j.",
+      "Check with the shortcut m = ½(a + b) = ½(10i + 10j) = 5i + 5j."
+     ],
+     "answer": "AB = 4i + 8j and m = 5i + 5j."
+    },
+    "statement": "The position vector of a point A is a = OA, the vector from the origin to A. The vector from A to B is AB = b − a.",
+    "symbols": [
+     "O: the origin, the point (0, 0).",
+     "OA (with an arrow over it): the vector from O to A.",
+     "position vector: the vector from O to a point. A lower-case bold letter matches the point's capital letter: a for A.",
+     "AB (with an arrow): the vector from A to B."
+    ],
+    "exam_plain": "Write each movement as a subtraction of position vectors for the method mark (M1): AB = b − a [P1 jun2023 2(a)(i)]. Give a position vector when one is asked, not coordinates: coordinates scored at most one mark in P1 jun2023 2(c)."
+   }
   },
   {
    "id": "N-VEC-distance",
@@ -46833,13 +47425,15 @@
      "step": "AB = b − a.",
      "because": "N-VEC-position",
      "because_title": "Position vectors and AB = b − a",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The vector from A to B is b − a."
     },
     {
      "step": "Its length is its magnitude.",
      "because": "N-VEC-magnitude",
      "because_title": "Magnitude of a vector",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The length of a vector is its magnitude, found by Pythagoras."
     }
    ],
    "statement": "The distance between A and B is |b − a|.",
@@ -46975,7 +47569,23 @@
     "S-VEC-007",
     "S-VEC-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The distance between two points A and B is the length of the vector from A to B. That vector is b − a, and its length is its magnitude. So the distance is |b − a|, found with Pythagoras on the components.",
+    "example": {
+     "question": "Find the distance between the points with position vectors a = i + 2j and b = 4i + 6j.",
+     "lines": [
+      "The vector from A to B: b − a = (4 − 1)i + (6 − 2)j = 3i + 4j.",
+      "Its magnitude: √(3² + 4²) = √(9 + 16) = √25 = 5."
+     ],
+     "answer": "The distance AB is 5."
+    },
+    "statement": "The distance between points A and B is |b − a|.",
+    "symbols": [
+     "|b − a|: the magnitude of the vector b − a, which is the distance from A to B."
+    ],
+    "exam_plain": "If the vector contains an unknown and the distance is given, square both sides to remove the root. In P2 jun2019 5(b), (1 − 4)² + (2 − k)² = 13 led to k = 0 or k = 4, one mark (A1) each."
+   }
   },
   {
    "id": "N-VEC-parallel-collinear",
@@ -47004,19 +47614,22 @@
      "step": "Scaling a vector keeps or reverses its direction.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Multiplying a vector by a number k keeps its direction (k > 0) or reverses it (k < 0). So u = kv means u and v are parallel."
     },
     {
      "step": "Vectors from position vectors.",
      "because": "N-VEC-position",
      "because_title": "Position vectors and AB = b − a",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Work out each vector as a difference of position vectors."
     },
     {
      "step": "Two parallel lines through a common point are the same line.",
      "because": "F-EUCLID",
      "because_title": "Geometry facts from GCSE",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Two parallel lines that share a point are the same line, so the three points lie on one line."
     }
    ],
    "statement": "u and v (non-zero) are parallel exactly when u = kv for some scalar k. Points A, B, C are collinear when AB is parallel to BC (or AC) AND the two vectors share a point (B).",
@@ -47278,7 +47891,28 @@
     "S-VEC-001",
     "S-VEC-012"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Two vectors are parallel when one is a number times the other: they point the same way or opposite ways, possibly with different lengths. Points are collinear when they all lie on one straight line. For points A, B and C, showing AB and BC are parallel is not enough on its own. They must also share a point, B, so that they lie on the same line rather than on two parallel lines.",
+    "example": {
+     "question": "Show that A(2, 1), B(5, 3) and C(11, 7) are collinear, and find AB : BC.",
+     "lines": [
+      "AB = (5 − 2)i + (3 − 1)j = 3i + 2j.",
+      "BC = (11 − 5)i + (7 − 3)j = 6i + 4j.",
+      "6i + 4j = 2(3i + 2j), so BC = 2AB: the two vectors are parallel.",
+      "AB and BC both pass through the point B, so A, B and C lie on one line.",
+      "BC is twice as long as AB, so AB : BC = 1 : 2."
+     ],
+     "answer": "A, B and C are collinear, and AB : BC = 1 : 2."
+    },
+    "statement": "Non-zero vectors u and v are parallel exactly when u = kv for some number k. Points A, B and C are collinear when AB is parallel to BC and the two vectors share the point B.",
+    "symbols": [
+     "u = kv: the vector u is k times the vector v.",
+     "collinear: lying on one straight line.",
+     "AB : BC: the ratio of the length AB to the length BC."
+    ],
+    "exam_plain": "Show that one vector is a multiple of the other, and state the common point [P1 jun2023 2(a)(i)]. Writing AB + BC = AC does not prove collinearity, because that is true for any three points; examiners' reports refused it."
+   }
   },
   {
    "id": "N-VEC-geometry",
@@ -47308,25 +47942,29 @@
      "step": "Routes add nose to tail.",
      "because": "N-VEC-operations",
      "because_title": "Adding vectors and multiplying by scalars",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Routes add nose to tail: going O → A → C gives OA + AC."
     },
     {
      "step": "Midpoints are halfway along a displacement.",
      "because": "N-VEC-position",
      "because_title": "Position vectors and AB = b − a",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The midpoint of a line is halfway along it, so you add half of that line's vector."
     },
     {
      "step": "Non-parallel a and b give unique coefficients, so equal combinations mean equal coefficients.",
      "because": "F-VECTOR",
      "because_title": "What a vector is",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "If a and b are not parallel, each vector can be written as pa + qb in only one way. So equal combinations have equal numbers in front of a and equal numbers in front of b."
     },
     {
      "step": "Each step of the argument is a deduction.",
      "because": "N-PROOF-deduction",
      "because_title": "Proof by deduction",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Each line of the argument follows from the one before by a stated rule, which is what makes it a proof."
     }
    ],
    "statement": "Name the basic vectors (e.g. OA = a, OB = b), express every route as a combination of them, and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
@@ -48011,7 +48649,28 @@
     "S-VEC-001",
     "S-VEC-012"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Vectors let you prove facts about shapes with algebra. You name two basic vectors, write every other line in the diagram as a combination of them by following routes, and compare. The key fact is this. If a and b are not parallel, the only way pa + qb can equal ra + sb is p = r and q = s.",
+    "example": {
+     "question": "In triangle OAB, OA = a and OB = b. M is the midpoint of OA and N is the midpoint of OB. Show that MN is parallel to AB and half its length.",
+     "lines": [
+      "OM = ½a, because M is halfway along OA.",
+      "ON = ½b, because N is halfway along OB.",
+      "MN = MO + ON = −½a + ½b = ½(b − a), by going from M back to O and then out to N.",
+      "AB = b − a, by going from A back to O and then out to B.",
+      "So MN = ½AB: MN is a positive number times AB, so it is parallel to AB and half as long."
+     ],
+     "answer": "MN = ½AB, so MN is parallel to AB and half its length."
+    },
+    "statement": "Name the basic vectors (for example OA = a and OB = b). Write every route as a combination of them and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
+    "symbols": [
+     "pa + qb: p times the vector a plus q times the vector b, where p and q are numbers.",
+     "bisect: cut into two equal halves.",
+     "parallelogram: a four-sided shape whose opposite sides are parallel and equal in length."
+    ],
+    "exam_plain": "Justify each vector you write. In P1 jun2018 7(b), stating PB = ½(a + c) without justification scored 0. The explanation mark (E1) needed the conclusion in words: 'so the diagonals bisect each other'."
+   }
   },
   {
    "id": "N-SAMP-terms",
@@ -48038,13 +48697,15 @@
      "step": "The terms are definitions.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Population, census, sample and sampling frame are definitions: agreed meanings of words."
     },
     {
      "step": "Different samples give different statistics because they contain different items.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Different samples contain different members, so numbers calculated from them (such as an average) come out different."
     }
    ],
    "statement": "A population is every item of interest; a census measures all of them; a sample is a subset; the sampling frame is the list the sample is chosen from. A census gives exact values but is costly, slow, or destroys items when testing is destructive; a sample is cheaper but varies by chance.",
@@ -48129,7 +48790,30 @@
    "skills": [
     "S-STATS-001"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Statistics answers questions about a large group of things by measuring them. The population is the whole group you want to know about. Measuring every member is a census. Measuring only some of them is a sample. The sampling frame is the actual list you choose the sample from.",
+    "example": {
+     "question": "A school of 1200 students wants to know how long its students sleep. It asks 60 students chosen from the register. Name each part.",
+     "lines": [
+      "Population: all 1200 students, because the question is about the whole school.",
+      "Sample: the 60 students asked.",
+      "Sampling frame: the register, the list the 60 were chosen from.",
+      "The sample is 60/1200 = 0.05 = 5% of the population.",
+      "A census would ask all 1200. It gives the exact answer for the school but takes far more time."
+     ],
+     "answer": "Population: the 1200 students. Sample: the 60 asked. Sampling frame: the register."
+    },
+    "statement": "A population is every item of interest. A census measures all of them. A sample is a part of the population. The sampling frame is the list the sample is chosen from. A census gives exact values but can be costly or slow, and impossible when testing destroys the item. A sample is cheaper, but its results vary by chance.",
+    "symbols": [
+     "population: the whole set of items you want to know about.",
+     "census: a measurement of every member of the population.",
+     "sample: a subset (part) of the population that is measured.",
+     "sampling frame: the list of members from which the sample is chosen.",
+     "statistic: a number calculated from data, such as an average."
+    ],
+    "exam_plain": "Give reasons in the context of the question. In P1 jun2018 9(ii), the explanation mark (E1) needed a reason why students at one school may not represent all UK students."
+   }
   },
   {
    "id": "N-SAMP-random",
@@ -48157,13 +48841,15 @@
      "step": "'Equally likely' assigns probabilities by counting.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "'Equally likely' means probabilities come from counting: the number of favourable cases divided by the total number of cases."
     },
     {
      "step": "The number of samples containing a given student is ³⁹⁹C₁₉ out of ⁴⁰⁰C₂₀.",
      "because": "N-BIN-nCr",
      "because_title": "Counting choices: ⁿCr = n!/(r!(n − r)!)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Samples of 20 from 400 that include one named student: choose the other 19 from the remaining 399, in ³⁹⁹C₁₉ ways. Out of ⁴⁰⁰C₂₀ samples in total, that fraction is 20/400 = 1/20."
     }
    ],
    "statement": "In a simple random sample of size n, every possible group of n members of the population is equally likely to be chosen. Method: number the sampling frame 1 to N and choose n different numbers with a random number generator (ignoring repeats).",
@@ -48320,7 +49006,29 @@
     "S-STATS-004",
     "S-STATS-005"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A simple random sample of size n is chosen so that every possible group of n members is equally likely to be the sample. It is the basic way to avoid choosing in a way that favours some members over others. In practice you number the sampling frame and use random numbers to pick.",
+    "example": {
+     "question": "Choose a simple random sample of 5 from 250 workers. The calculator gives the random numbers 073, 318, 145, 073, 009, 221, 186.",
+     "lines": [
+      "Number the workers 001 to 250 on the list.",
+      "073: use it.",
+      "318: skip it, because there is no worker 318.",
+      "145 and then 073 again: use 145, skip the repeat, because a worker cannot be chosen twice.",
+      "009, 221, 186: use them. That makes 5 workers.",
+      "Each worker has the same chance of being chosen: 5/250 = 0.02."
+     ],
+     "answer": "The sample is workers 073, 145, 009, 221 and 186. Each worker had probability 0.02 of being chosen."
+    },
+    "statement": "In a simple random sample of size n, every possible group of n members is equally likely to be chosen. Method: number the sampling frame from 1 to N, then choose n different numbers with a random number generator, ignoring repeats and numbers out of range.",
+    "symbols": [
+     "n: the sample size; N: the population size.",
+     "ⁿCr: the number of ways to choose r items from n when the order does not matter.",
+     "random number generator: a calculator or computer function whose outputs are equally likely."
+    ],
+    "exam_plain": "Number the frame, read the random numbers, and skip any that are out of range or repeated. In P1 specimen 8(b), 965 and a repeat of 156 had to be discarded."
+   }
   },
   {
    "id": "N-SAMP-methods",
@@ -48349,19 +49057,22 @@
      "step": "A sample is only useful if it represents the population.",
      "because": "N-SAMP-terms",
      "because_title": "Population, sample, census, sampling frame",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A sample is only useful if it represents the population: each kind of member appears in about the right proportion."
     },
     {
      "step": "Random methods give every member a known chance, which protects against bias.",
      "because": "N-SAMP-random",
      "because_title": "Simple random sampling",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Random methods give each member a known chance, so no group is left out by design."
     },
     {
      "step": "Stratified sizes are proportional: n_group = n × (group size)/N.",
      "because": "F-ARITHMETIC",
      "because_title": "The basic rules of arithmetic",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "In stratified sampling, each group's share of the sample matches its share of the population: group sample size = n × (group size) ÷ N."
     }
    ],
    "statement": "Systematic: every k-th item after a random start. Stratified: sample each subgroup in proportion to its size. Quota: interviewer fills quotas of each group (not random). Cluster: randomly choose whole groups. Opportunity (convenience): whoever is available — quick but likely biased. Critique in context: who is left out, and why might they differ?",
@@ -48637,7 +49348,27 @@
     "S-STATS-004",
     "S-STATS-005"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "There are several ways to choose a sample, and they differ in how much chance is involved. Random methods give every member a known chance of being chosen, which protects against bias. Bias is a tendency of a method to give results that are off in one direction. Non-random methods are quicker but can leave out whole groups. Criticising a method means saying who is left out and why they might differ.",
+    "example": {
+     "question": "A college has 600 students: 360 in Year 12 and 240 in Year 13. Take a stratified sample of 50, and describe a systematic sample of 50.",
+     "lines": [
+      "Year 12 is 360/600 = 0.6 of the college, so it gets 0.6 × 50 = 30 places.",
+      "Year 13 is 240/600 = 0.4 of the college, so it gets 0.4 × 50 = 20 places.",
+      "Check: 30 + 20 = 50. Choose the 30 and the 20 by simple random sampling within each year.",
+      "Systematic: 600/50 = 12, so pick a random start from 1 to 12, then every 12th student on the list."
+     ],
+     "answer": "Stratified: 30 from Year 12 and 20 from Year 13. Systematic: every 12th student after a random start from 1 to 12."
+    },
+    "statement": "Systematic: every k-th item after a random start. Stratified: sample each subgroup in proportion to its size. Quota: an interviewer fills a set number from each group, not at random. Cluster: choose whole groups at random. Opportunity: whoever is available, which is quick but likely to be biased. To criticise a method, say who is left out and why they might differ.",
+    "symbols": [
+     "bias: a tendency of a method to give results that are off in one direction.",
+     "strata: the subgroups used in stratified sampling (one is a stratum).",
+     "k-th: every k-th item means items number k, 2k, 3k and so on after the start."
+    ],
+    "exam_plain": "Reasons must fit the situation in the question. In P1 jun2024 13(a), 'only one entrance is used' and 'only early arrivals on one morning' scored as two separate reasons."
+   }
   },
   {
    "id": "N-SAMP-inference",
@@ -48667,13 +49398,15 @@
      "step": "Samples are subsets chosen by chance.",
      "because": "N-SAMP-terms",
      "because_title": "Population, sample, census, sampling frame",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A sample is a subset chosen by chance, so which members it contains, and so its statistics, change from sample to sample."
     },
     {
      "step": "Randomness avoids systematic bias but not chance variation.",
      "because": "N-SAMP-random",
      "because_title": "Simple random sampling",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Random selection removes bias built into the method, but it cannot remove chance variation."
     }
    ],
    "statement": "A sample statistic estimates the population value, but different samples give different results. Larger random samples vary less, so conclusions from them are more reliable; conclusions from a biased sample can be wrong however large it is.",
@@ -48870,7 +49603,27 @@
     "S-LDS-007",
     "S-LDS-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Inference means using a sample to say something about a population. A number calculated from a sample, such as a sample proportion, is an estimate of the population value, not the value itself. A different random sample would give a different estimate; this is sampling variation. Larger random samples vary less, but a biased method stays wrong however large the sample.",
+    "example": {
+     "question": "Two random samples of 25 people each are asked whether they wear glasses. 8 and 11 say yes. What is the proportion in the population?",
+     "lines": [
+      "Sample 1: 8/25 = 0.32.",
+      "Sample 2: 11/25 = 0.44.",
+      "Neither is the population proportion. They differ because each sample contains different people.",
+      "Combining them gives a larger sample of 50: 19/50 = 0.38. A larger random sample gives a more reliable estimate."
+     ],
+     "answer": "The population proportion is unknown. 0.38, from all 50 people, is the best estimate available."
+    },
+    "statement": "A sample statistic estimates the population value, but different samples give different results. Larger random samples vary less, so conclusions from them are more reliable. Conclusions from a biased sample can be wrong however large it is.",
+    "symbols": [
+     "inference: drawing a conclusion about a population from a sample.",
+     "estimate: a value calculated from a sample and used in place of the unknown population value.",
+     "sampling variation: the differences between results from different samples."
+    ],
+    "exam_plain": "Comments must be specific to the situation. 'The last day of term may be untypical' earned the mark in P1 jun2025 12(c)."
+   }
   },
   {
    "id": "N-DATA-mean",
@@ -48900,13 +49653,15 @@
      "step": "The mean is a defined summary: total divided by number.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The mean is a defined summary: the total of the values divided by the number of values."
     },
     {
      "step": "A value x occurring f times contributes fx to the total (repeated addition).",
      "because": "F-ARITHMETIC",
      "because_title": "The basic rules of arithmetic",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A value x that appears f times contributes x + x + … + x (f times) = fx to the total."
     }
    ],
    "statement": "x̄ = Σx/n; from a frequency table x̄ = Σfx/Σf; for grouped data use class midpoints (an estimate). The mean uses every value, so it is affected by extreme values.",
@@ -49291,7 +50046,31 @@
     "S-STATS-009",
     "S-STATS-007"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The mean of a set of numbers is their total divided by how many there are. It is one way to give a single typical value. In a frequency table, each value x occurs f times, so it adds f × x to the total. With grouped data you do not know the exact values, so you use each class's midpoint, and the mean is only an estimate.",
+    "example": {
+     "question": "Find the mean of 4, 7, 7, 10. Then estimate the mean of 20 lengths: 4 in 0 ≤ x < 10, 10 in 10 ≤ x < 20 and 6 in 20 ≤ x < 30.",
+     "lines": [
+      "List: total 4 + 7 + 7 + 10 = 28, and there are 4 values, so the mean is 28/4 = 7.",
+      "Grouped: the midpoints are 5, 15 and 25, halfway across each class.",
+      "Total frequency: Σf = 4 + 10 + 6 = 20.",
+      "Estimated total: Σfx = 4 × 5 + 10 × 15 + 6 × 25 = 20 + 150 + 150 = 320.",
+      "Estimated mean: 320/20 = 16."
+     ],
+     "answer": "The mean of the list is 7. The estimated mean length is 16."
+    },
+    "statement": "Mean x̄ = Σx/n for a list of values, and x̄ = Σfx/Σf for a frequency table. For grouped data use the class midpoints, which gives an estimate. The mean uses every value, so extreme values affect it.",
+    "symbols": [
+     "x̄: read 'x bar'. It is the mean of the x-values.",
+     "Σ: the Greek capital letter sigma, meaning 'add up all of'. Σx is the total of the x-values.",
+     "f: frequency, the number of times a value occurs.",
+     "Σf: the total frequency, which equals n.",
+     "n: the number of data values.",
+     "midpoint (of a class): the value halfway between the class's lower and upper boundaries."
+    ],
+    "exam_plain": "Divide by the total frequency, not by the number of classes [P1 jun2019 9(a)]. A grouped mean is an estimate because 'actual values within each class are unknown' [P1 jun2023 10(b)(ii)]."
+   }
   },
   {
    "id": "N-DATA-median-quartiles",
@@ -49319,13 +50098,15 @@
      "step": "These are defined summaries; conventions for quartiles vary slightly.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "These are defined summaries. Books use slightly different rules for quartiles, and OCR accepts either common rule unless a question says which."
     },
     {
      "step": "Ordering uses the order of the reals.",
      "because": "F-ORDER",
      "because_title": "The rules for < and >",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Putting data in order uses the ordinary order of numbers, from smallest to largest."
     }
    ],
    "statement": "The median is the middle value of ordered data; the lower and upper quartiles Q₁, Q₃ split each half; IQR = Q₃ − Q₁ measures the spread of the middle half and is not affected by extremes. Percentiles generalise this (Q₁ = 25th percentile).",
@@ -49452,7 +50233,28 @@
     "S-STATS-014",
     "S-STATS-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The median is the middle value when the data are put in order: half the values lie below it and half above. The quartiles split the data into quarters. The lower quartile Q₁ is the middle of the lower half, and the upper quartile Q₃ is the middle of the upper half. The interquartile range, Q₃ − Q₁, measures how spread out the middle half of the data is. Extreme values do not affect it.",
+    "example": {
+     "question": "Find the median and interquartile range of 2, 5, 6, 9, 11, 14, 18, 20.",
+     "lines": [
+      "The data are already in order and there are 8 values.",
+      "With an even number of values, the median is halfway between the 4th and 5th: (9 + 11)/2 = 10.",
+      "Lower half 2, 5, 6, 9: Q₁ = (5 + 6)/2 = 5.5.",
+      "Upper half 11, 14, 18, 20: Q₃ = (14 + 18)/2 = 16.",
+      "IQR = Q₃ − Q₁ = 16 − 5.5 = 10.5."
+     ],
+     "answer": "Median 10, IQR 10.5."
+    },
+    "statement": "The median is the middle value of ordered data. Q₁ and Q₃ are the middles of the lower and upper halves. IQR = Q₃ − Q₁ measures the spread of the middle half and is not affected by extremes. Percentiles extend the idea: Q₁ is the 25th percentile.",
+    "symbols": [
+     "Q₁, Q₂, Q₃: the lower quartile, the median, and the upper quartile.",
+     "IQR: the interquartile range, Q₃ − Q₁.",
+     "percentile: the value below which a given percentage of the data lies. Q₁ is the 25th percentile."
+    ],
+    "exam_plain": "Find the median of the data values, not of the frequencies [P1 jun2019 9(b)]. In P1 jun2025 9(c), the median and the IQR from raw data earned one mark (B1) each."
+   }
   },
   {
    "id": "N-DATA-variance",
@@ -49482,19 +50284,22 @@
      "step": "Variance is defined as the mean squared deviation from the mean.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Variance is defined as the mean of the squared deviations from the mean: Σ(x − x̄)²/n."
     },
     {
      "step": "Expand (x − x̄)² = x² − 2x̄x + x̄² and sum: Σx² − 2x̄Σx + nx̄².",
      "because": "N-ALG-expand",
      "because_title": "Expanding brackets",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Multiply out (x − x̄)² = x² − 2x̄x + x̄² and add over all n values: Σx² − 2x̄Σx + nx̄²."
     },
     {
      "step": "Σx = nx̄, so this is Σx² − nx̄², and dividing by n gives Σx²/n − x̄².",
      "because": "N-DATA-mean",
      "because_title": "The mean, including from a frequency table",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Since Σx = nx̄, this is Σx² − 2nx̄² + nx̄² = Σx² − nx̄². Dividing by n gives Σx²/n − x̄²."
     }
    ],
    "statement": "Variance = Σ(x − x̄)²/n = Σx²/n − x̄²; standard deviation = √variance (same units as the data). OCR AS uses divisor n.",
@@ -49792,7 +50597,29 @@
     "S-STATS-013",
     "S-STATS-014"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The standard deviation measures how far the data typically lie from the mean. First find each value's deviation: the value minus the mean. Square each deviation so that negatives do not cancel positives, and take the mean of the squares. That is the variance. The standard deviation is the square root of the variance, which brings it back to the units of the data.",
+    "example": {
+     "question": "Find the variance and standard deviation of 3, 5, 7, 9, 11 in two ways.",
+     "lines": [
+      "Mean: (3 + 5 + 7 + 9 + 11)/5 = 35/5 = 7.",
+      "Deviations from 7: −4, −2, 0, 2, 4. Their squares: 16, 4, 0, 4, 16, with total 40.",
+      "Variance = 40/5 = 8 (the mean of the squared deviations).",
+      "Second way: Σx² = 9 + 25 + 49 + 81 + 121 = 285. Then Σx²/n − x̄² = 285/5 − 7² = 57 − 49 = 8. The same.",
+      "Standard deviation = √8 = 2√2 ≈ 2.83."
+     ],
+     "answer": "Variance 8, standard deviation √8 ≈ 2.83."
+    },
+    "statement": "Variance = Σ(x − x̄)²/n = Σx²/n − x̄². Standard deviation = √variance, in the same units as the data. OCR AS divides by n.",
+    "symbols": [
+     "σ: the Greek small letter sigma. It stands for the standard deviation, and σ² for the variance.",
+     "Σx²: square each value first, then add the squares.",
+     "deviation: a value minus the mean.",
+     "Σ(x − x̄)²: add up the squared deviations."
+    ],
+    "exam_plain": "OCR AS divides by n. In P1 jun2022 8(b) only the divide-by-n value 7.93 scored; the calculator's divide-by-(n − 1) value 8.36 did not. For a frequency table, use Σfx²/Σf − x̄² [P1 jun2024 11(a)(ii)]."
+   }
   },
   {
    "id": "N-DATA-coding",
@@ -49819,19 +50646,22 @@
      "step": "Mean of ax + b: Σ(ax + b)/n = aΣx/n + b.",
      "because": "N-DATA-mean",
      "because_title": "The mean, including from a frequency table",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Mean of ax + b: Σ(ax + b)/n = aΣx/n + nb/n = ax̄ + b."
     },
     {
      "step": "Deviations: y − ȳ = a(x − x̄), so the variance is multiplied by a².",
      "because": "N-DATA-variance",
      "because_title": "Variance and standard deviation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Each deviation becomes (ax + b) − (ax̄ + b) = a(x − x̄). Squaring multiplies each squared deviation by a², so the variance is multiplied by a²."
     },
     {
      "step": "√(a²) = |a|.",
      "because": "N-NUM-square-nonneg",
      "because_title": "A square is never negative",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The standard deviation is the square root, and √(a²) = |a|, because a square root is never negative."
     }
    ],
    "statement": "If every value is changed to y = ax + b, then ȳ = ax̄ + b and sd(y) = |a| × sd(x). Adding a constant moves the data but does not change its spread.",
@@ -49898,7 +50728,27 @@
     "S-STATS-013",
     "S-STATS-014"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Sometimes every value is changed by the same rule, such as converting units. If each x becomes y = ax + b, the mean changes by the same rule. The standard deviation is multiplied by |a| but is not changed by b. Adding b shifts every value by the same amount, so the gaps between values, and so the spread, stay the same.",
+    "example": {
+     "question": "Three marks 50, 60, 70 have mean 60 and standard deviation about 8.16. Each mark is changed to y = 2x + 10. Find the new mean and standard deviation.",
+     "lines": [
+      "New marks: 2 × 50 + 10 = 110, 2 × 60 + 10 = 130, 2 × 70 + 10 = 150.",
+      "New mean: (110 + 130 + 150)/3 = 130. The rule gives the same: 2 × 60 + 10 = 130.",
+      "Old variance: (10² + 0² + 10²)/3 = 200/3, so the old standard deviation is √(200/3) ≈ 8.16.",
+      "New deviations are 20, 0, 20: twice the old ones. The +10 has no effect on them.",
+      "New standard deviation: √(800/3) ≈ 16.33, which is 2 × 8.16."
+     ],
+     "answer": "New mean 130, new standard deviation about 16.33."
+    },
+    "statement": "If every value is changed to y = ax + b, then the new mean is ax̄ + b and the new standard deviation is |a| times the old one. Adding a constant moves the data but does not change its spread.",
+    "symbols": [
+     "|a|: the absolute value of a, its size without its sign. For example |−3| = 3.",
+     "ȳ: the mean of the y-values."
+    ],
+    "exam_plain": "⚠ This rule is not named in the H230 specification. It is useful for understanding, and for checking unit conversions such as °C to °F."
+   }
   },
   {
    "id": "N-DATA-outliers",
@@ -49925,13 +50775,15 @@
      "step": "Both rules are conventions built on defined measures of spread.",
      "because": "N-DATA-median-quartiles",
      "because_title": "Median, quartiles, percentiles, IQR",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The 1.5 × IQR rule is a convention built on the quartiles: the fences are Q₁ − 1.5 × IQR and Q₃ + 1.5 × IQR."
     },
     {
      "step": "The sd rule uses the standard deviation.",
      "because": "N-DATA-variance",
      "because_title": "Variance and standard deviation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The 2-standard-deviation rule is a convention built on the mean and standard deviation: the limits are x̄ − 2σ and x̄ + 2σ."
     }
    ],
    "statement": "Common definitions of an outlier: more than 1.5 × IQR below Q₁ or above Q₃; or more than 2 standard deviations from the mean. An outlier should be investigated: removed only if it is an error, kept if it is a genuine value.",
@@ -50082,7 +50934,27 @@
     "S-STATS-016",
     "S-STATS-029"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "An outlier is a value that lies unusually far from the rest of the data. 'Unusually far' needs a precise test, so two conventions are used. One: more than 1.5 × IQR below Q₁ or above Q₃. Two: more than 2 standard deviations from the mean. Finding an outlier is a prompt to investigate. Remove it only if it is an error; keep it if it is a genuine value.",
+    "example": {
+     "question": "Data have Q₁ = 30 and Q₃ = 42. Are 11, 58 and 63 outliers by the 1.5 × IQR rule? Other data have mean 40 and standard deviation 5. Is 52 an outlier by the 2-standard-deviation rule?",
+     "lines": [
+      "IQR = 42 − 30 = 12, and 1.5 × 12 = 18.",
+      "Lower fence: 30 − 18 = 12. Upper fence: 42 + 18 = 60.",
+      "11 < 12, so 11 is an outlier. 58 lies between the fences, so it is not. 63 > 60, so 63 is an outlier.",
+      "2 standard deviations = 2 × 5 = 10, so the limits are 40 − 10 = 30 and 40 + 10 = 50.",
+      "52 > 50, so 52 is an outlier by this rule."
+     ],
+     "answer": "11 and 63 are outliers, 58 is not. 52 is an outlier by the 2-standard-deviation rule."
+    },
+    "statement": "Common definitions of an outlier: more than 1.5 × IQR below Q₁ or above Q₃, or more than 2 standard deviations from the mean. Investigate an outlier: remove it only if it is an error, and keep it if it is a genuine value.",
+    "symbols": [
+     "outlier: a value unusually far from the rest of the data, by an agreed rule.",
+     "fence: the cut-off value beyond which a data value counts as an outlier."
+    ],
+    "exam_plain": "Show the rule being used for both fences, then conclude [P1 jun2025 9(d)]. In P1 jun2023 10(c), x̄ − 2σ = 57.7 − 2 × 6.20 = 45.3 earned the method mark (M1)."
+   }
   },
   {
    "id": "N-DATA-cleaning",
@@ -50110,13 +50982,15 @@
      "step": "Statistics are defined on recorded values; an impossible value is not a measurement.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Statistics are calculated from recorded measurements. An impossible value is not a measurement of anything, so it does not belong in the calculation."
     },
     {
      "step": "Outliers are a different issue: unusual but possibly real.",
      "because": "N-DATA-outliers",
      "because_title": "Outliers",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Outliers are a different issue: they are unusual but possibly real values, which are investigated rather than removed automatically."
     }
    ],
    "statement": "Before analysing data: remove impossible values (errors), decide how to treat missing values (e.g. 'tr' or blank entries), check units, and justify each decision in context.",
@@ -50156,7 +51030,26 @@
     "S-LDS-007",
     "S-LDS-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Cleaning data means checking a data set before analysing it, and dealing with entries that are wrong, missing or not numbers. An impossible value, such as a negative rainfall, is an error and is removed. Missing entries are left out, which reduces the number of values n. Each decision should be stated with its reason.",
+    "example": {
+     "question": "The ages of six people are recorded as 34, 29, 340, 41, (blank), 27. Clean the data and find the mean age.",
+     "lines": [
+      "340 is not a possible human age, so it is an error. Remove it.",
+      "The blank is missing data. Leave it out.",
+      "That leaves 4 values: 34, 29, 41, 27.",
+      "Mean = (34 + 29 + 41 + 27)/4 = 131/4 = 32.75."
+     ],
+     "answer": "After removing the error and the missing value, the mean age is 32.75 years, from n = 4."
+    },
+    "statement": "Before analysing data: remove impossible values (errors), decide how to treat missing values and entries such as 'tr', check units, and justify each decision in context.",
+    "symbols": [
+     "'tr': in the weather tables of the large data set, a trace of rain: less than 0.05 mm. It is a real value, not missing.",
+     "n/a: not available, meaning the value is missing."
+    ],
+    "exam_plain": "Not examined on its own. It appears inside large-data-set questions, where each decision needs a reason in context."
+   }
   },
   {
    "id": "N-DATA-histogram",
@@ -50185,13 +51078,15 @@
      "step": "Bars of unequal width would mislead if height showed frequency; area is the defined choice.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Area is the defined choice. If heights showed frequency, a class twice as wide would look twice as big for no good reason."
     },
     {
      "step": "Area of a rectangle = width × height.",
      "because": "F-EUCLID",
      "because_title": "Geometry facts from GCSE",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A bar is a rectangle, so its area = width × height = class width × frequency density = frequency."
     }
    ],
    "statement": "In a histogram the AREA of each bar is proportional to its frequency. With equal constant, frequency density = frequency ÷ class width. Estimate frequencies in part of a class by assuming values are spread evenly.",
@@ -50386,7 +51281,28 @@
     "S-STATS-020",
     "S-STATS-028"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A histogram shows grouped continuous data as bars with no gaps between them. The area of each bar, not its height, represents the frequency. This matters when classes have different widths: a wide class would look too important if its height showed the frequency. So the height is the frequency density: frequency ÷ class width.",
+    "example": {
+     "question": "Classes: 0 ≤ x < 10 with frequency 20, 10 ≤ x < 15 with frequency 30, 15 ≤ x < 30 with frequency 45. Find the bar heights, and estimate how many values lie in 10 ≤ x < 12.",
+     "lines": [
+      "Class widths: 10 − 0 = 10, 15 − 10 = 5, 30 − 15 = 15.",
+      "Frequency densities: 20/10 = 2, 30/5 = 6, 45/15 = 3. These are the bar heights.",
+      "Check one area: width 5 × height 6 = 30, the frequency of that class.",
+      "Assume the values in 10 ≤ x < 15 are spread evenly. The part from 10 to 12 has width 2.",
+      "Estimated frequency = 2 × 6 = 12."
+     ],
+     "answer": "Heights 2, 6 and 3. About 12 values lie in 10 ≤ x < 12."
+    },
+    "statement": "In a histogram the area of each bar is proportional to its frequency. With the usual scale, frequency density = frequency ÷ class width. To estimate the frequency in part of a class, assume the values are spread evenly across it.",
+    "symbols": [
+     "frequency density: frequency ÷ class width. It is the height of a histogram bar.",
+     "class width: the upper boundary minus the lower boundary of a class.",
+     "continuous data: measurements that can take any value in a range, such as length or time."
+    ],
+    "exam_plain": "If the vertical scale is not given, use one known class to find how area converts to frequency, then scale the other bars [P1 nov2020 8(a)]. In P1 nov2020 8(b), half of each of two neighbouring classes gave ½ × 24 + ½ × 12 = 18."
+   }
   },
   {
    "id": "N-DATA-diagrams",
@@ -50415,19 +51331,22 @@
      "step": "Data types are defined.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Data types are defined: categorical (labels), discrete (separate values) or continuous (any value in a range). The type decides which diagrams make sense."
     },
     {
      "step": "Histograms represent continuous data by area.",
      "because": "N-DATA-histogram",
      "because_title": "Histograms: area represents frequency",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Histograms show continuous grouped data, with area representing frequency."
     },
     {
      "step": "Box plots display quartiles.",
      "because": "N-DATA-median-quartiles",
      "because_title": "Median, quartiles, percentiles, IQR",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Box plots draw the quartiles and the median, so they show where the data are centred and how spread out they are."
     }
    ],
    "statement": "Box plots show min, Q₁, median, Q₃, max (and outliers); cumulative frequency curves let you read medians and percentiles; bar charts and pie charts suit categorical data; histograms suit continuous grouped data; scatter diagrams show two variables. Choose the diagram that fits the data type and the question.",
@@ -50666,7 +51585,28 @@
     "S-STATS-028",
     "S-STATS-021"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Different diagrams suit different kinds of data. Categorical data (labels such as colours) use bar charts or pie charts. Grouped continuous data use histograms. A box plot summarises one numerical variable with five values and is good for comparing groups. A cumulative frequency graph lets you read off the median and percentiles. A scatter diagram shows two variables measured on the same items.",
+    "example": {
+     "question": "80 values are grouped and drawn as a cumulative frequency graph. Which values do you read off for the median and the quartiles? And what five values does a box plot show for data with smallest 2, Q₁ 5.5, median 10, Q₃ 16 and largest 20?",
+     "lines": [
+      "Median: half of 80 is 40, so read across from 40 on the cumulative frequency axis.",
+      "Q₁: a quarter of 80 is 20. Q₃: three quarters of 80 is 60.",
+      "Box plot: a box from Q₁ = 5.5 to Q₃ = 16 with a line at the median 10.",
+      "Whiskers run out to the smallest value 2 and the largest value 20."
+     ],
+     "answer": "Read at 40 (median), 20 (Q₁) and 60 (Q₃). The box plot shows 2, 5.5, 10, 16 and 20."
+    },
+    "statement": "Box plots show the smallest value, Q₁, the median, Q₃ and the largest value, with outliers marked. Cumulative frequency graphs let you read medians and percentiles. Bar charts and pie charts suit categorical data. Histograms suit continuous grouped data. Scatter diagrams show two variables. Choose the diagram that fits the data type and the question.",
+    "symbols": [
+     "box plot: a box from Q₁ to Q₃ with a line at the median, and whiskers out to the smallest and largest values.",
+     "cumulative frequency: the running total of frequencies up to each value.",
+     "categorical data: data that are labels or categories, not numbers.",
+     "discrete data: numerical data that can only take separate values, such as counts."
+    ],
+    "exam_plain": "Give the reason from the data type. In P1 jun2019 8(b), a histogram could not be drawn because 'the data are not numerical (categorical)'."
+   }
   },
   {
    "id": "N-DATA-compare",
@@ -50696,13 +51636,15 @@
      "step": "Location and spread are separate defined summaries.",
      "because": "N-DATA-median-quartiles",
      "because_title": "Median, quartiles, percentiles, IQR",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Location and spread are separate defined summaries, so a comparison needs one of each."
     },
     {
      "step": "Mean and sd are the alternative pair when the data are not skewed.",
      "because": "N-DATA-variance",
      "because_title": "Variance and standard deviation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Mean with standard deviation is the other usual pair. It suits data that are not skewed."
     }
    ],
    "statement": "A full comparison names one measure of location and one of spread, compares them numerically, and says what each means in the context (e.g. 'on average Group A scored higher; Group B's scores were more consistent').",
@@ -50860,7 +51802,27 @@
     "S-STATS-013",
     "S-STATS-014"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Comparing two distributions means saying how two sets of data differ. A full comparison has two parts. One is a measure of location: where the data are centred, such as the median or the mean. The other is a measure of spread, such as the IQR or the standard deviation. Each part gives the numbers and says what they mean in the situation.",
+    "example": {
+     "question": "Weekly rainfall in Town A has median 12 mm and IQR 9 mm. In Town B the median is 8 mm and the IQR is 4 mm. Compare.",
+     "lines": [
+      "Location: 12 > 8, so Town A had more rain in a typical week.",
+      "Spread: 9 > 4, so Town A's weekly rainfall varied more from week to week.",
+      "Put both into the context of rainfall."
+     ],
+     "answer": "On average Town A had more rain per week than Town B (median 12 mm against 8 mm). Town B's weekly rainfall was more consistent (IQR 4 mm against 9 mm)."
+    },
+    "statement": "A full comparison names one measure of location and one of spread, compares them with the numbers, and says what each means in context.",
+    "symbols": [
+     "location (average): a value describing where the data are centred.",
+     "spread: how far apart the values are.",
+     "skewed: lopsided, with a long tail of values on one side.",
+     "distribution: the pattern of how the values of a data set are spread out."
+    ],
+    "exam_plain": "When the groups are different sizes, compare proportions, not raw numbers. In P1 jun2018 13(iii), a comparison of numbers was refused."
+   }
   },
   {
    "id": "N-DATA-correlation",
@@ -50889,19 +51851,22 @@
      "step": "Plotting pairs as points uses coordinates.",
      "because": "F-FUNCTION",
      "because_title": "Functions, coordinates and graphs",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Each pair of measurements is plotted as a point (x, y) using coordinates."
     },
     {
      "step": "A regression line is a straight-line model.",
      "because": "N-COORD-line-models",
      "because_title": "Straight-line models",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "A regression line is a straight-line model y = a + bx, where a is the y-intercept and b is the gradient."
     },
     {
      "step": "Correlation is a defined measure of linear association.",
      "because": "F-DATA",
      "because_title": "The basic words of statistics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Correlation is a defined measure of how close the points are to a straight line. It says nothing about curved patterns."
     }
    ],
    "statement": "Correlation describes how close points lie to a straight line: positive (both increase together), negative, or none; strong or weak. A regression line y = a + bx predicts y from x; interpolation (inside the data range) is reasonably reliable, extrapolation (outside it) is not. Separate clusters can suggest sub-groups.",
@@ -51257,7 +52222,28 @@
     "S-LDS-008",
     "S-STATS-028"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A scatter diagram plots one point for each item, using two measurements of that item as the point's coordinates. Correlation describes how closely the points lie to a straight line. With positive correlation, higher x goes with higher y. With negative correlation, higher x goes with lower y. A regression line y = a + bx is a straight line fitted to the points and used to predict y from x.",
+    "example": {
+     "question": "Data with x from 4 to 20 have regression line y = 12 + 2.5x. Predict y at x = 10 and at x = 50, and comment on reliability.",
+     "lines": [
+      "At x = 10: y = 12 + 2.5 × 10 = 37.",
+      "At x = 50: y = 12 + 2.5 × 50 = 137.",
+      "x = 10 is inside the range of the data (4 to 20). This is interpolation, which is reasonably reliable.",
+      "x = 50 is far outside the range. This is extrapolation: the straight-line pattern may not continue, so it is unreliable."
+     ],
+     "answer": "37 (reasonably reliable) and 137 (unreliable)."
+    },
+    "statement": "Correlation describes how close points lie to a straight line: positive, negative or none, and strong or weak. A regression line y = a + bx predicts y from x. Interpolation (inside the data range) is reasonably reliable, and extrapolation (outside it) is not. Separate clusters of points can suggest sub-groups.",
+    "symbols": [
+     "correlation: how closely the points of a scatter diagram lie to a straight line.",
+     "regression line: the straight line fitted to the data to predict y from x.",
+     "interpolation: predicting inside the range of the data; extrapolation: predicting outside it.",
+     "linear: to do with straight lines."
+    ],
+    "exam_plain": "State the type of correlation in context: 'negative correlation: the more hours studied, the less earned' [P1 jun2022 8(a)]."
+   }
   },
   {
    "id": "N-DATA-causation",
@@ -51285,13 +52271,15 @@
      "step": "Correlation is a symmetric measure of association between two variables; it contains no information about mechanism.",
      "because": "N-DATA-correlation",
      "because_title": "Scatter diagrams and correlation",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Correlation measures how two variables move together. It treats them the same way round, so it holds no information about which one, if either, causes the other."
     },
     {
      "step": "'A and B occur together' does not give 'A ⇒ B'.",
      "because": "F-LOGIC",
      "because_title": "The rules of logic and proof",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "'A and B happen together' is a different statement from 'A causes B'. The first does not imply the second."
     }
    ],
    "statement": "Two variables can be correlated because one causes the other, because a third variable drives both, or by coincidence. Correlation alone never shows which.",
@@ -51515,7 +52503,25 @@
     "S-STATS-024",
     "S-STATS-023"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Causation means that changing one variable makes the other change. Correlation only says that the two change together. A correlation can come from causation in either direction, from a third variable that drives both, or from coincidence. Data on the two variables alone cannot tell these apart.",
+    "example": {
+     "question": "Towns with more fire engines have more fire damage. Do fire engines cause fire damage?",
+     "lines": [
+      "Ask what else could make both larger.",
+      "Bigger towns have more fire engines and also more buildings that can catch fire.",
+      "So town size, a third variable, can explain the correlation without either causing the other."
+     ],
+     "answer": "No. The correlation shows the two go together, but town size can explain it. Correlation alone does not show cause."
+    },
+    "statement": "Two variables can be correlated because one causes the other, because a third variable drives both, or by coincidence. Correlation alone never shows which.",
+    "symbols": [
+     "causation: one variable changing makes another change.",
+     "third (confounding) variable: another quantity that affects both variables being compared."
+    ],
+    "exam_plain": "Offer a third variable rather than a cause. 'A third factor, such as ability, could affect both' scored in P1 jun2025 9(b)."
+   }
   },
   {
    "id": "N-PROB-bounds-complement",
@@ -51543,25 +52549,29 @@
      "step": "A and A′ are mutually exclusive and together make up S.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A and A′ cannot both happen, and one of them must happen: together they make up every possible outcome."
     },
     {
      "step": "So P(A) + P(A′) = P(S) = 1.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "By the rule for events that cannot happen together, P(A) + P(A′) = P(all outcomes) = 1."
     },
     {
      "step": "P(A′) ≥ 0 gives P(A) ≤ 1.",
      "because": "F-ORDER",
      "because_title": "The rules for < and >",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "P(A′) is at least 0, so P(A) = 1 − P(A′) is at most 1."
     },
     {
      "step": "Independent rolls multiply (see the independence node; here each roll is a fresh fair die).",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Separate rolls of a fair die do not affect each other, so their probabilities multiply: P(no six in 3 rolls) = (5/6)³."
     }
    ],
    "statement": "For every event A: P(A′) = 1 − P(A), and 0 ≤ P(A) ≤ 1. 'At least one' is usually easiest as 1 − P(none).",
@@ -51726,7 +52736,27 @@
     "S-PROB-005",
     "S-PROB-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The complement of an event A, written A′, is the event 'A does not happen'. Exactly one of A and A′ happens, so their probabilities add to 1. This gives P(A′) = 1 − P(A). It also shows that no probability can be more than 1. 'At least one' questions are usually easiest as 1 − P(none).",
+    "example": {
+     "question": "A spinner lands on red with probability 0.35. Find P(not red). Then a fair coin is tossed 4 times: find P(at least one head).",
+     "lines": [
+      "P(not red) = 1 − 0.35 = 0.65, because the spinner either lands on red or it does not.",
+      "The complement of 'at least one head' is 'no heads', which means four tails.",
+      "The tosses do not affect each other, so P(four tails) = ½ × ½ × ½ × ½ = 1/16.",
+      "P(at least one head) = 1 − 1/16 = 15/16."
+     ],
+     "answer": "P(not red) = 0.65 and P(at least one head) = 15/16 = 0.9375."
+    },
+    "statement": "For every event A: P(A′) = 1 − P(A), and 0 ≤ P(A) ≤ 1. 'At least one' is usually easiest as 1 − P(none).",
+    "symbols": [
+     "A′: read 'A dash' or 'not A'. It is the event that A does not happen.",
+     "sample space: the set of all possible outcomes of the experiment.",
+     "0 ≤ P(A) ≤ 1: the probability of A is between 0 and 1, including 0 and 1."
+    ],
+    "exam_plain": "The complement route is accepted for full marks. In P1 jun2018 10(ii), 1 − (5/8)² = 39/64 earned both method marks (M1 M1) and the accuracy mark (A1)."
+   }
   },
   {
    "id": "N-PROB-addition",
@@ -51755,19 +52785,22 @@
      "step": "A ∪ B splits into the non-overlapping pieces A and (B but not A).",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Split 'A or B' into two pieces that cannot both happen: A, and 'B but not A'."
     },
     {
      "step": "B splits into (B and A) and (B but not A), so P(B but not A) = P(B) − P(A ∩ B).",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "B itself splits into 'B and A' and 'B but not A', so P(B but not A) = P(B) − P(A ∩ B)."
     },
     {
      "step": "Add: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
      "because": "F-ARITHMETIC",
      "because_title": "The basic rules of arithmetic",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Add the two pieces from the first step: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
     }
    ],
    "statement": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B). If A and B are mutually exclusive, P(A ∩ B) = 0 and P(A ∪ B) = P(A) + P(B).",
@@ -51994,7 +53027,30 @@
     "S-PROB-003",
     "S-PROB-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A probability is a number from 0 to 1 that measures how likely an event is: 0 means impossible and 1 means certain. Probability is defined by three rules. No probability is negative. The probability that one of all the possible outcomes happens is 1. For events that cannot happen together, probabilities add. The addition rule extends the last rule to events that can overlap, so that the overlap is not counted twice.",
+    "example": {
+     "question": "One card is drawn from a pack of 52. Find P(heart or king).",
+     "lines": [
+      "P(heart) = 13/52, because 13 of the 52 cards are hearts and each card is equally likely.",
+      "P(king) = 4/52.",
+      "One card is both: the king of hearts. P(heart and king) = 1/52.",
+      "Adding 13/52 + 4/52 counts the king of hearts twice, so subtract it once: 13/52 + 4/52 − 1/52 = 16/52.",
+      "Check by counting: 13 hearts plus the 3 other kings is 16 cards."
+     ],
+     "answer": "P(heart or king) = 16/52 = 4/13."
+    },
+    "statement": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B). If A and B are mutually exclusive, P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B).",
+    "symbols": [
+     "P(A): the probability of the event A.",
+     "event: a set of possible outcomes, such as 'the card is a heart'.",
+     "A ∪ B: read 'A union B'. A happens, or B happens, or both.",
+     "A ∩ B: read 'A intersection B'. A and B both happen.",
+     "mutually exclusive: the events cannot both happen, so P(A ∩ B) = 0."
+    ],
+    "exam_plain": "Show the method as well as the value. In P1 nov2021 13(b), the argument ½(1 − 0.02) = 0.49 earned a method mark (M1) and an accuracy mark (A1)."
+   }
   },
   {
    "id": "N-PROB-independence",
@@ -52022,19 +53078,22 @@
      "step": "Independence is DEFINED by the product rule.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "Independence is defined by the product rule P(A ∩ B) = P(A)P(B)."
     },
     {
      "step": "With equally likely outcomes it matches intuition: of the outcomes in B, the fraction also in A equals the fraction of all outcomes in A.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "When outcomes are equally likely, this says: the fraction of B's outcomes that are also in A equals the fraction of all outcomes that are in A. So knowing B happened does not change the chance of A."
     },
     {
      "step": "Mutually exclusive events with non-zero probabilities can never be independent, since 0 ≠ P(A)P(B).",
      "because": "N-NUM-zero-product",
      "because_title": "If a product is zero, a factor is zero",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "If A and B are mutually exclusive, P(A ∩ B) = 0. If both have non-zero probability, P(A)P(B) is not 0, so they cannot be independent."
     }
    ],
    "statement": "A and B are independent when P(A ∩ B) = P(A) × P(B): knowing one happened does not change the probability of the other. To TEST independence, compute both sides.",
@@ -52270,7 +53329,27 @@
     "S-PROB-003",
     "S-PROB-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Two events are independent when one happening does not change the probability of the other. The precise definition is P(A ∩ B) = P(A) × P(B). To test whether two events are independent, work out both sides and compare. Independent is a different idea from mutually exclusive, which means the events cannot both happen.",
+    "example": {
+     "question": "Roll a fair die. A = 'even', B = 'at most 2', C = 'at most 3'. Are A and B independent? Are A and C?",
+     "lines": [
+      "A = {2, 4, 6}, so P(A) = 3/6 = 1/2. B = {1, 2}, so P(B) = 2/6 = 1/3.",
+      "A and B both happen only for a 2, so P(A ∩ B) = 1/6.",
+      "P(A) × P(B) = 1/2 × 1/3 = 1/6, which equals P(A ∩ B). So A and B are independent.",
+      "C = {1, 2, 3}, so P(C) = 1/2. A and C both happen only for a 2, so P(A ∩ C) = 1/6.",
+      "P(A) × P(C) = 1/2 × 1/2 = 1/4, which is not 1/6. So A and C are not independent."
+     ],
+     "answer": "A and B are independent. A and C are not."
+    },
+    "statement": "A and B are independent when P(A ∩ B) = P(A) × P(B): knowing one happened does not change the probability of the other. To test independence, work out both sides.",
+    "symbols": [
+     "independent: P(A ∩ B) = P(A) × P(B).",
+     "{2, 4, 6}: curly brackets list the outcomes that make up an event."
+    ],
+    "exam_plain": "Find every combination of outcomes that gives the result, multiply the probabilities for each, then add them [P1 nov2021 13(a)]."
+   }
   },
   {
    "id": "N-PROB-diagrams",
@@ -52298,13 +53377,15 @@
      "step": "Multiplying along a branch is the product rule for successive stages.",
      "because": "N-PROB-independence",
      "because_title": "Independent events: P(A ∩ B) = P(A)P(B)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Multiplying along a route uses the product rule for stages. Each later branch already uses the probability given what happened earlier."
     },
     {
      "step": "Different routes are mutually exclusive, so add.",
      "because": "N-PROB-addition",
      "because_title": "The addition rule",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Different routes are different outcomes that cannot both happen, so their probabilities add."
     }
    ],
    "statement": "Tree diagram: multiply along branches (each branch probability is for that stage given what happened before), add the results of different routes. Venn diagram / two-way table: fill the overlap first, then the rest, so the total is 1 (or the sample size).",
@@ -52772,7 +53853,27 @@
     "S-PROB-007",
     "S-PROB-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Tree diagrams, Venn diagrams and two-way tables organise the outcomes so you can find probabilities without missing or double-counting any. On a tree, each branch shows the probability of one stage, given what happened before it. Multiply along a route to get the probability of that route. Add the probabilities of the different routes that give the result you want.",
+    "example": {
+     "question": "A bag has 3 red and 5 blue counters. Two are taken out without replacement. Find P(both the same colour).",
+     "lines": [
+      "Route red then red: 3/8 for the first. Then 2 red are left out of 7, so 2/7. Multiply: 3/8 × 2/7 = 6/56.",
+      "Route blue then blue: 5/8, then 4/7. Multiply: 5/8 × 4/7 = 20/56.",
+      "These two routes cannot both happen, so add: 6/56 + 20/56 = 26/56.",
+      "Simplify: 26/56 = 13/28."
+     ],
+     "answer": "P(both the same colour) = 13/28 ≈ 0.464."
+    },
+    "statement": "Tree diagram: multiply along branches, where each branch probability is for that stage given what happened before. Add the results for different routes. Venn diagram or two-way table: fill in the overlap first, then the rest, so that the total is 1 (or the sample size).",
+    "symbols": [
+     "without replacement: an item taken out is not put back, so the next draw is from fewer items.",
+     "two-way table: a table that counts items by two features at once.",
+     "Venn diagram: overlapping circles inside a rectangle. The overlap shows A ∩ B, and the rectangle is the sample space."
+    ],
+    "exam_plain": "Each correct product can earn its own method mark (M1) before you add them [P1 jun2019 12]. Note ⚠: a branch probability 'given the first draw' is a conditional probability. Its general formula, P(A | B) = P(A ∩ B)/P(B), is in Year 2."
+   }
   },
   {
    "id": "N-DIST-discrete",
@@ -52800,19 +53901,22 @@
      "step": "The values are mutually exclusive and exhaustive, so their probabilities add to P(S) = 1.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The values of X cannot happen together and between them cover every outcome, so their probabilities add to 1."
     },
     {
      "step": "Solve the linear equation for k.",
      "because": "F-EQUALITY",
      "because_title": "What 'equals' means, and doing the same to both sides",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "That gives a linear equation in k; solve it."
     },
     {
      "step": "Probabilities of separate values add.",
      "because": "N-PROB-addition",
      "because_title": "The addition rule",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The probability that X is one of several values is the sum of their probabilities, since the values cannot happen together."
     }
    ],
    "statement": "A discrete random variable X takes values x₁, x₂, … with probabilities that are ≥ 0 and add to 1. A table or formula (e.g. P(X = x) = kx) defines it; use ΣP = 1 to find unknown constants.",
@@ -53087,7 +54191,29 @@
     "S-PROB-005",
     "S-PROB-008"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A random variable is a quantity whose value is decided by chance, such as the score on a die. It is discrete if its possible values are separate and can be listed. Its probability distribution gives each possible value together with its probability. All these probabilities are 0 or more, and together they add up to 1.",
+    "example": {
+     "question": "P(X = x) = k(x + 1) for x = 0, 1, 2, 3. Find k and P(X ≤ 1).",
+     "lines": [
+      "Write the probabilities: k, 2k, 3k, 4k for x = 0, 1, 2, 3.",
+      "They must add to 1: k + 2k + 3k + 4k = 10k = 1.",
+      "So k = 1/10 = 0.1.",
+      "P(X ≤ 1) = P(X = 0) + P(X = 1) = 0.1 + 0.2 = 0.3."
+     ],
+     "answer": "k = 0.1 and P(X ≤ 1) = 0.3."
+    },
+    "statement": "A discrete random variable X takes values x₁, x₂, … with probabilities that are all at least 0 and add to 1. A table or a formula (such as P(X = x) = kx) defines it. Use 'the probabilities add to 1' to find unknown constants.",
+    "symbols": [
+     "random variable: a quantity whose value is decided by chance.",
+     "X: a capital letter names the random variable. A small x stands for a particular value it can take.",
+     "P(X = x): the probability that X takes the value x.",
+     "P(X ≤ x): the probability that X is x or less.",
+     "x₁, x₂, …: the first value, the second value, and so on."
+    ],
+    "exam_plain": "Write the equation 'probabilities add to 1' for the method mark. In P1 jun2018 10(i) that was 3/8 + 5/16 + 5p = 1."
+   }
   },
   {
    "id": "N-DIST-binomial-conditions",
@@ -53115,13 +54241,15 @@
      "step": "Each binomial probability is computed assuming independence and constant p.",
      "because": "N-PROB-independence",
      "because_title": "Independent events: P(A ∩ B) = P(A)P(B)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Every binomial probability is calculated by multiplying probabilities for separate trials, which needs independence and the same p each time."
     },
     {
      "step": "A model's assumptions can be criticised against the situation.",
      "because": "F-MODEL",
      "because_title": "Standard modelling assumptions in mechanics",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A model is a simplified description built on assumptions, so it is judged by checking those assumptions against the real situation."
     }
    ],
    "statement": "X ~ B(n, p) models the number of successes when: there is a fixed number n of trials; each trial has two outcomes (success/failure); trials are independent; the probability p of success is the same for every trial. Criticise in context: which condition might fail, and why.",
@@ -53458,7 +54586,27 @@
     "S-PROB-016",
     "S-PROB-017"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The binomial distribution B(n, p) is a model for counting successes. It applies only when four conditions hold. There is a fixed number n of trials. Each trial is a success or a failure. The trials are independent. The probability p of success is the same every time. Before using B(n, p), check which conditions are reasonable in the situation, and say which might fail and why.",
+    "example": {
+     "question": "10 seeds from one packet are planted in one tray. X is the number that germinate. Is B(10, p) a sensible model?",
+     "lines": [
+      "Fixed number of trials: yes, n = 10 seeds.",
+      "Two outcomes: yes, each seed germinates or it does not.",
+      "Independent: doubtful. All 10 seeds share the same tray, soil and watering, so if conditions are poor, many fail together.",
+      "Same p: reasonable if the seeds come from the same packet, but less so if some are older or damaged."
+     ],
+     "answer": "B(10, p) may not fit well, because the seeds in one tray may not germinate independently of each other."
+    },
+    "statement": "X ~ B(n, p) models the number of successes when four things hold. There is a fixed number n of trials, and each trial has two outcomes. The trials are independent, and p is the same for every trial. Criticise in context: say which condition might fail, and why.",
+    "symbols": [
+     "model: a simplified mathematical description of a real situation, resting on stated assumptions.",
+     "parameter: a number that fixes which member of a family of distributions you mean. Here they are n and p.",
+     "germinate: a seed starts to grow."
+    ],
+    "exam_plain": "Give reasons in context. 'Each patient has the same probability of side effects' scored in P1 jun2019 11(a), but 'the probability is independent' was refused."
+   }
   },
   {
    "id": "N-DIST-binomial-formula",
@@ -53487,19 +54635,22 @@
      "step": "One particular sequence with r successes and n − r failures has probability pʳ(1 − p)ⁿ⁻ʳ, multiplying because trials are independent.",
      "because": "N-PROB-independence",
      "because_title": "Independent events: P(A ∩ B) = P(A)P(B)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "One particular sequence with r successes and n − r failures has probability pʳ(1 − p)ⁿ⁻ʳ, multiplying because the trials are independent."
     },
     {
      "step": "There are ⁿCr such sequences (choose which trials succeed).",
      "because": "N-BIN-nCr",
      "because_title": "Counting choices: ⁿCr = n!/(r!(n − r)!)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The number of such sequences is the number of ways to choose which r of the n trials are successes: ⁿCr."
     },
     {
      "step": "They are mutually exclusive, so add: ⁿCr pʳ(1 − p)ⁿ⁻ʳ.",
      "because": "N-PROB-addition",
      "because_title": "The addition rule",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The sequences cannot happen together, so add their probabilities: ⁿCr copies of pʳ(1 − p)ⁿ⁻ʳ."
     }
    ],
    "statement": "If X ~ B(n, p) then P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ for r = 0, 1, …, n.",
@@ -53915,7 +55066,29 @@
     "S-PROB-016",
     "S-PROB-017"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Suppose X counts the successes in n trials that do not affect each other, each with success probability p. Then the probability of exactly r successes is ⁿCr pʳ(1 − p)ⁿ⁻ʳ. This is the binomial distribution, written X ~ B(n, p). The formula comes from two facts. One particular order of r successes and n − r failures has probability pʳ(1 − p)ⁿ⁻ʳ, and there are ⁿCr such orders.",
+    "example": {
+     "question": "X ~ B(4, 0.2). Find P(X = 1).",
+     "lines": [
+      "The orders with exactly one success are SFFF, FSFF, FFSF and FFFS: 4 orders, which is ⁴C₁ = 4.",
+      "Each order has probability 0.2 × 0.8 × 0.8 × 0.8 = 0.2 × 0.8³ = 0.1024, multiplying because the trials do not affect each other.",
+      "The orders cannot happen together, so add: 4 × 0.1024 = 0.4096.",
+      "The formula gives the same: ⁴C₁ × 0.2¹ × 0.8³ = 4 × 0.2 × 0.512 = 0.4096."
+     ],
+     "answer": "P(X = 1) = 0.4096."
+    },
+    "statement": "If X ~ B(n, p), then P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ for r = 0, 1, …, n.",
+    "symbols": [
+     "trial: one go at the experiment, ending in success or failure.",
+     "B(n, p): the binomial distribution with n trials and success probability p.",
+     "X ~ B(n, p): read 'X follows the binomial distribution with n trials and probability p'. The ~ means 'has the distribution'.",
+     "ⁿCr: read 'n choose r'. The number of ways to choose r items from n when order does not matter.",
+     "S, F: success, failure."
+    ],
+    "exam_plain": "In a 'show that', write the formula with the numbers in for the first method mark (M1). In P1 specimen 10(c), the explanation mark (E1) needed both values shown and the conclusion stated."
+   }
   },
   {
    "id": "N-BIN-probability-link",
@@ -53943,19 +55116,22 @@
      "step": "P(X = r) = ⁿCr pʳqⁿ⁻ʳ.",
      "because": "N-DIST-binomial-formula",
      "because_title": "Binomial probabilities: P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "From the binomial distribution, P(X = r) = ⁿCr pʳqⁿ⁻ʳ."
     },
     {
      "step": "That is the r-th term of (q + p)ⁿ by the binomial theorem.",
      "because": "N-BIN-theorem",
      "because_title": "The binomial theorem for positive whole n",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "By the binomial theorem, the term of (q + p)ⁿ containing pʳ is ⁿCr qⁿ⁻ʳpʳ, which is that same probability."
     },
     {
      "step": "The total is (q + p)ⁿ = 1, as probabilities of all outcomes must be.",
      "because": "F-PROBABILITY",
      "because_title": "The rules of probability",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "So the probabilities add to (q + p)ⁿ = 1ⁿ = 1, as the probabilities of all possible outcomes must."
     }
    ],
    "statement": "If X ~ B(n, p) and q = 1 − p, the terms of (q + p)ⁿ = Σ ⁿCr qⁿ⁻ʳpʳ are exactly P(X = 0), P(X = 1), …, P(X = n). They add to (q + p)ⁿ = 1ⁿ = 1.",
@@ -54107,7 +55283,27 @@
     "S-PROB-011",
     "S-PROB-016"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The binomial expansion multiplies out (q + p)ⁿ. If p is the success probability and q = 1 − p is the failure probability, each term of that expansion is one binomial probability. The term containing pʳ is P(X = r). Because q + p = 1, all the terms add to 1ⁿ = 1, as the probabilities of all outcomes must.",
+    "example": {
+     "question": "X ~ B(3, 0.4). Expand (0.6 + 0.4)³ and match the terms to probabilities.",
+     "lines": [
+      "0.6³ = 0.216: no successes, so this is P(X = 0).",
+      "3 × 0.6² × 0.4 = 0.432: one success, so this is P(X = 1).",
+      "3 × 0.6 × 0.4² = 0.288: two successes, so this is P(X = 2).",
+      "0.4³ = 0.064: three successes, so this is P(X = 3).",
+      "Total: 0.216 + 0.432 + 0.288 + 0.064 = 1, which is (0.6 + 0.4)³ = 1³."
+     ],
+     "answer": "The four terms are P(X = 0), P(X = 1), P(X = 2) and P(X = 3), and they add to 1."
+    },
+    "statement": "Let X ~ B(n, p) and q = 1 − p. Then the terms of (q + p)ⁿ = Σ ⁿCr qⁿ⁻ʳpʳ are exactly P(X = 0), P(X = 1), …, P(X = n). They add to (q + p)ⁿ = 1ⁿ = 1.",
+    "symbols": [
+     "q: the failure probability, q = 1 − p.",
+     "Σ: 'add up all of'. Here it adds the terms for r = 0, 1, …, n."
+    ],
+    "exam_plain": "If asked which expansion gives the probabilities, write the whole bracket with its power: (0.92 + 0.08)¹⁵⁰ [P1 jun2022 9(a)(ii)]. The general-term formula alone was refused there."
+   }
   },
   {
    "id": "N-DIST-cumulative",
@@ -54135,19 +55331,22 @@
      "step": "X takes whole-number values only, so 'X ≥ 8' is the complement of 'X ≤ 7'.",
      "because": "N-PROB-bounds-complement",
      "because_title": "0 ≤ P(A) ≤ 1 and P(not A) = 1 − P(A)",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "X can only be a whole number, so 'X ≥ 8' and 'X ≤ 7' cover every case without overlap. So P(X ≥ 8) = 1 − P(X ≤ 7)."
     },
     {
      "step": "Each probability is a sum of binomial terms.",
      "because": "N-DIST-binomial-formula",
      "because_title": "Binomial probabilities: P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Each cumulative probability is a sum of single binomial probabilities from the formula."
     },
     {
      "step": "The calculator's cumulative function adds the terms for you; record what you calculated (P(X ≤ 7) = …).",
      "because": "F-EXAM",
      "because_title": "OCR exam conventions",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The calculator's cumulative function does the adding. Write down what you calculated, such as P(X ≤ 7) = 0.8982, so the examiner can see your method."
     }
    ],
    "statement": "P(X ≤ r) is the sum P(X = 0) + … + P(X = r) (calculator: binomial CD). Other forms convert: P(X ≥ r) = 1 − P(X ≤ r − 1); P(X > r) = 1 − P(X ≤ r); P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a − 1).",
@@ -54537,7 +55736,27 @@
     "S-HT-004",
     "S-HT-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A cumulative probability is the probability of a value up to and including some number: P(X ≤ r). For a binomial X it is the sum P(X = 0) + P(X = 1) + … + P(X = r). Your calculator's cumulative binomial function adds these for you. Other questions, such as 'at least 3', are turned into this form using the complement.",
+    "example": {
+     "question": "X ~ B(10, 0.3). Find P(X ≤ 2), P(X ≥ 3) and P(2 ≤ X ≤ 4).",
+     "lines": [
+      "P(X = 0) ≈ 0.0282, P(X = 1) ≈ 0.1211 and P(X = 2) ≈ 0.2335, from the binomial formula.",
+      "P(X ≤ 2) = 0.0282 + 0.1211 + 0.2335 ≈ 0.3828. The calculator's cumulative function gives this directly.",
+      "'At least 3' is everything except 'at most 2', so P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 1 − 0.3828 = 0.6172.",
+      "'2 to 4' is 'at most 4' with 'at most 1' removed: P(X ≤ 4) − P(X ≤ 1) ≈ 0.8497 − 0.1493 = 0.7004."
+     ],
+     "answer": "P(X ≤ 2) ≈ 0.3828, P(X ≥ 3) ≈ 0.6172 and P(2 ≤ X ≤ 4) ≈ 0.7004."
+    },
+    "statement": "P(X ≤ r) is the sum P(X = 0) + … + P(X = r); on the calculator this is the cumulative binomial function. Other forms convert. P(X ≥ r) = 1 − P(X ≤ r − 1). P(X > r) = 1 − P(X ≤ r). P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a − 1).",
+    "symbols": [
+     "P(X ≤ r): the cumulative probability that X is at most r.",
+     "P(X ≥ r): the probability that X is at least r.",
+     "cumulative binomial function: the calculator function that gives P(X ≤ r) for a binomial distribution."
+    ],
+    "exam_plain": "Write the complement you are using. In P1 jun2018 11(iii), the method mark (M1) was for P(Y ≥ 4) = 1 − P(Y ≤ 3)."
+   }
   },
   {
    "id": "N-HT-hypotheses",
@@ -54565,13 +55784,15 @@
      "step": "Testing starts by fixing H₀, H₁ and α before the data.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "By the agreed rules for a test, H₀, H₁ and the significance level are fixed before the data are seen."
     },
     {
      "step": "The hypotheses are about the population, not the sample, because the sample's value is already known.",
      "because": "N-SAMP-inference",
      "because_title": "Informal inference: samples vary",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The hypotheses are about the population, not the sample. The sample's result is already known, so there is nothing to test about it."
     }
    ],
    "statement": "H₀: p = p₀ (the 'no change' value, assumed true for the calculation). H₁: p < p₀, p > p₀ (one-tailed) or p ≠ p₀ (two-tailed), chosen from the question's claim BEFORE seeing the data. p is the population proportion — define it in context; do not use x̄ or the sample proportion.",
@@ -54940,7 +56161,30 @@
     "S-HT-005",
     "S-HT-007"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A hypothesis test uses a sample to judge a claim about a population. The claim is about a parameter, usually p: the proportion in the whole population, or the probability of success on each trial. The null hypothesis H₀ says p equals the old or standard value. The alternative hypothesis H₁ says how p differs, in the direction the claim suggests. Both are written down before looking at the data.",
+    "example": {
+     "question": "A coin is thought to be biased towards heads. Write the hypotheses for a test.",
+     "lines": [
+      "The parameter: p, the probability that the coin lands heads on a toss.",
+      "H₀ is the standard value for a fair coin: p = 0.5.",
+      "The claim is 'towards heads', so H₁ is one-tailed upwards: p > 0.5."
+     ],
+     "answer": "H₀: p = 0.5, H₁: p > 0.5, where p is the probability that the coin shows heads."
+    },
+    "statement": "H₀: p = p₀, the 'no change' value, assumed true for the calculation. H₁: p < p₀ or p > p₀ (one-tailed), or p ≠ p₀ (two-tailed). Choose H₁ from the claim before seeing the data. p is the population proportion: define it in context. Do not use x̄ or the sample proportion.",
+    "symbols": [
+     "hypothesis: a statement about a population that a test checks against data.",
+     "H₀: read 'H nought'. The null hypothesis, the value assumed true for the calculation.",
+     "H₁: read 'H one'. The alternative hypothesis.",
+     "p₀: the particular value of p stated in H₀.",
+     "≠: not equal to.",
+     "one-tailed: H₁ is p < p₀ or p > p₀. two-tailed: H₁ is p ≠ p₀.",
+     "significance level: a threshold probability, such as 5%, fixed before the test."
+    ],
+    "exam_plain": "Define p in context: 'where p is the probability that the dice shows 2' [P1 nov2021 12(b)]. There one error (p undefined, two tails, or the wrong direction) gave one mark out of two (B1 B0). Writing p as a percentage was refused in P1 jun2018 12."
+   }
   },
   {
    "id": "N-HT-p-value-test",
@@ -54969,19 +56213,22 @@
      "step": "The decision rule is the convention.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The decision rule is an agreed convention: reject H₀ when the p-value is less than or equal to α."
     },
     {
      "step": "The tail probability is a cumulative binomial probability.",
      "because": "N-DIST-cumulative",
      "because_title": "Cumulative binomial probabilities and the calculator",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "For a binomial test, the p-value is a cumulative (tail) probability, found on the calculator."
     },
     {
      "step": "'At least as extreme' in the direction of H₁ is the tail beyond x.",
      "because": "N-HT-hypotheses",
      "because_title": "Null and alternative hypotheses",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "'At least as extreme in the direction of H₁' means the tail beyond the observed value on H₁'s side: P(X ≥ x) when H₁ is p > p₀."
     }
    ],
    "statement": "Assume H₀: X ~ B(n, p₀). Compute the probability of the observed value or more extreme in the direction of H₁ (P(X ≥ x) for H₁: p > p₀; P(X ≤ x) for p < p₀). If it is ≤ α, reject H₀; otherwise do not reject H₀.",
@@ -55373,7 +56620,28 @@
     "S-HT-006",
     "S-HT-009"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A test asks: if H₀ were true, how surprising is this result? The p-value is the probability, assuming H₀ is true, of a result at least as extreme as the one observed, in the direction of H₁. If that probability is at most the significance level α, the result is too unlikely under H₀, so you reject H₀. Otherwise you do not reject H₀.",
+    "example": {
+     "question": "H₀: p = 0.25, H₁: p > 0.25. In 12 trials there are 6 successes. Test at the 5% significance level.",
+     "lines": [
+      "If H₀ is true, X ~ B(12, 0.25).",
+      "H₁ says p is larger, so 'at least as extreme' means 6 or more: find P(X ≥ 6).",
+      "P(X ≥ 6) = 1 − P(X ≤ 5) ≈ 1 − 0.9456 = 0.0544.",
+      "Compare with α: 0.0544 > 0.05, so do not reject H₀."
+     ],
+     "answer": "Do not reject H₀. There is insufficient evidence to suggest that p is greater than 0.25."
+    },
+    "statement": "Assume H₀, so X ~ B(n, p₀). Find the probability of the observed value or anything more extreme in the direction of H₁. That is P(X ≥ x) for H₁: p > p₀, and P(X ≤ x) for H₁: p < p₀. If it is at most α, reject H₀. Otherwise do not reject H₀.",
+    "symbols": [
+     "p-value: the probability, if H₀ is true, of a result at least as extreme as the one observed. It is a different thing from the parameter p.",
+     "α: the Greek letter alpha. It stands for the significance level, such as 5% = 0.05.",
+     "x: the observed number of successes.",
+     "tail: the values at one end of the distribution, beyond a given value."
+    ],
+    "exam_plain": "In P1 jun2024 13(b) there was a method mark (M1) for B(50, 0.3) with X = 9, and an accuracy mark (A1) for P(X ≤ 9) = 0.0402. A further A1FT (an accuracy mark that follows through from your earlier value) was for the explicit comparison 0.0402 < 0.05."
+   }
   },
   {
    "id": "N-HT-critical-region",
@@ -55402,19 +56670,22 @@
      "step": "Reject exactly when the tail probability ≤ α.",
      "because": "N-HT-p-value-test",
      "because_title": "Carrying out a binomial test with a tail probability",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "You reject H₀ exactly when the tail probability is at most α, so the critical region is the set of values where that happens."
     },
     {
      "step": "Tail probabilities grow as the boundary moves inward, so find where they cross α.",
      "because": "N-DIST-cumulative",
      "because_title": "Cumulative binomial probabilities and the calculator",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Tail probabilities grow as the boundary moves towards the middle, so find the two neighbouring boundaries either side of α."
     },
     {
      "step": "The probability of rejecting a true H₀ is the probability of the region under H₀.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The probability of rejecting H₀ when it is true is the probability of the critical region, worked out assuming H₀."
     }
    ],
    "statement": "The critical (rejection) region is the set of values of X for which H₀ would be rejected: the most extreme values whose tail probability is ≤ α. Show the two boundary probabilities. The actual significance level is the probability of landing in the critical region when H₀ is true.",
@@ -55518,7 +56789,27 @@
     "S-HT-007",
     "S-HT-006"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "Instead of finding a p-value for one result, you can list in advance every result that would lead you to reject H₀. That list is the critical region, also called the rejection region. It is made of the most extreme values whose tail probability is at most α. The actual significance level is the probability, if H₀ is true, of landing in the critical region. It is usually a little below α.",
+    "example": {
+     "question": "H₀: p = 0.4, H₁: p > 0.4, n = 20, α = 5%. Find the critical region and the actual significance level.",
+     "lines": [
+      "If H₀ is true, X ~ B(20, 0.4). Large values of X support H₁, so look at upper tails.",
+      "P(X ≥ 12) = 1 − P(X ≤ 11) ≈ 1 − 0.9435 = 0.0565. This is more than 0.05, so 12 is not in the region.",
+      "P(X ≥ 13) = 1 − P(X ≤ 12) ≈ 1 − 0.9790 = 0.0210. This is at most 0.05, so 13 is in the region.",
+      "The critical region is X ≥ 13. Its probability under H₀ is 0.0210."
+     ],
+     "answer": "Critical region X ≥ 13. Actual significance level ≈ 0.0210 (2.1%)."
+    },
+    "statement": "The critical region is the set of values of X for which H₀ would be rejected: the most extreme values whose tail probability is at most α. Show the two boundary probabilities. The actual significance level is the probability of landing in the critical region when H₀ is true.",
+    "symbols": [
+     "critical region (rejection region): the set of values of X that lead to rejecting H₀.",
+     "critical value: the boundary value of the critical region, here 13.",
+     "actual significance level: the true probability of the critical region if H₀ is true."
+    ],
+    "exam_plain": "Show both boundary probabilities. In P1 nov2021 12(c), the accuracy mark (A1) needed both P(X ≤ 4) = 0.0643 and P(X ≤ 3) = 0.0238 to be seen."
+   }
   },
   {
    "id": "N-HT-two-tailed",
@@ -55546,19 +56837,22 @@
      "step": "'≠' counts extremes in both directions, so α is split between the tails.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "'≠' counts extremes in both directions, so the total α is shared: α/2 for each tail."
     },
     {
      "step": "Each tail is a cumulative probability.",
      "because": "N-DIST-cumulative",
      "because_title": "Cumulative binomial probabilities and the calculator",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Each tail probability is a cumulative binomial probability."
     },
     {
      "step": "Same decision rule as one-tailed.",
      "because": "N-HT-p-value-test",
      "because_title": "Carrying out a binomial test with a tail probability",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The decision rule is the same as for one tail: reject H₀ if the tail probability is at most the share of α given to that tail."
     }
    ],
    "statement": "For H₁: p ≠ p₀, compare the tail probability on the side of the observed value with α/2 (or double it and compare with α). The critical region has two parts, each with probability ≤ α/2.",
@@ -55639,7 +56933,26 @@
     "S-HT-008",
     "S-HT-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A two-tailed test is used when the claim is only that p has changed, without saying which way. Then H₁ is p ≠ p₀, and results that are extreme in either direction count as evidence. The significance level α is split equally between the two tails. So you compare the tail probability on the side of your result with α/2.",
+    "example": {
+     "question": "H₀: p = 0.4, H₁: p ≠ 0.4, n = 25, observed x = 4, α = 10%. Carry out the test.",
+     "lines": [
+      "If H₀ is true, X ~ B(25, 0.4), and the expected number is np = 25 × 0.4 = 10.",
+      "4 is below 10, so use the lower tail: P(X ≤ 4) ≈ 0.0095.",
+      "Two tails share the 10%, so each tail gets 5%: compare with 0.05.",
+      "0.0095 < 0.05, so reject H₀."
+     ],
+     "answer": "Reject H₀. There is sufficient evidence to suggest that p is not 0.4."
+    },
+    "statement": "For H₁: p ≠ p₀, compare the tail probability on the side of the observed value with α/2 (or double it and compare with α). The critical region has two parts, each with probability at most α/2.",
+    "symbols": [
+     "α/2: half the significance level.",
+     "np: the expected number of successes, n × p, if H₀ is true. It tells you which tail the result is in."
+    ],
+    "exam_plain": "Compare with half the significance level. In P1 jun2026 11(b)(i), a two-tailed 5% test had to be compared with 0.025, not 0.05."
+   }
   },
   {
    "id": "N-HT-conclusion",
@@ -55668,13 +56981,15 @@
      "step": "A test can only weigh evidence; it never proves H₀ or H₁.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "A test only weighs evidence. Any result could happen by chance whichever hypothesis is true, so it never proves H₀ or H₁."
     },
     {
      "step": "The conclusion refers to the population parameter in context.",
      "because": "N-HT-hypotheses",
      "because_title": "Null and alternative hypotheses",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The hypotheses are about the population parameter, so the conclusion must name it in the situation's own words."
     }
    ],
    "statement": "State the decision about H₀ ('reject H₀' / 'do not reject H₀'), then a conclusion in context that is not definite: 'there is sufficient evidence to suggest that the proportion of … has increased' (or 'insufficient evidence'). Never 'proves' or 'H₀ is true'.",
@@ -55728,7 +57043,25 @@
     "S-CAL-020",
     "S-PROB-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "A test ends with two sentences. First comes the decision about H₀: 'reject H₀' or 'do not reject H₀'. Then comes a conclusion about the real situation, in its own words, that is not definite. A sample can never prove anything about a population, so you write 'there is sufficient evidence to suggest…' or 'there is insufficient evidence to suggest…'.",
+    "example": {
+     "question": "H₀: p = 0.6, H₁: p > 0.6, where p is the proportion of customers who are satisfied. The test gives P(X ≥ 15) = 0.032 at the 5% significance level. Write the decision and conclusion.",
+     "lines": [
+      "Compare: 0.032 < 0.05.",
+      "So the result is in the 5% tail: reject H₀.",
+      "Write the conclusion about the population, in context, without certainty."
+     ],
+     "answer": "0.032 < 0.05, so reject H₀. There is sufficient evidence to suggest that the proportion of customers who are satisfied is greater than 0.6."
+    },
+    "statement": "State the decision about H₀ ('reject H₀' or 'do not reject H₀'). Then give a conclusion in context that is not definite: 'there is sufficient evidence to suggest that…' or 'insufficient evidence'. Never write 'proves' or 'H₀ is true'.",
+    "symbols": [
+     "in context: using the words of the situation (customers, trains), not only symbols.",
+     "reject H₀: decide the data are too unlikely if H₀ were true."
+    ],
+    "exam_plain": "Match the direction of H₁. For a one-tailed test, 'the proportion has changed' was refused in P1 jun2022 9(b); say 'increased' or 'decreased'."
+   }
   },
   {
    "id": "N-HT-meaning",
@@ -55756,19 +57089,22 @@
      "step": "The decision rule limits this probability to at most α.",
      "because": "F-SIGNIFICANCE",
      "because_title": "The decision rule for a hypothesis test",
-     "because_kind": "foundation"
+     "because_kind": "foundation",
+     "plain": "The decision rule rejects only when the tail probability is at most α, so the probability of wrongly rejecting a true H₀ is at most α."
     },
     {
      "step": "Critical regions are built from tail probabilities.",
      "because": "N-HT-critical-region",
      "because_title": "Critical regions and the actual significance level",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "The critical region is built from those tail probabilities, so its probability under H₀ is exactly that chance."
     },
     {
      "step": "Sample results vary by chance.",
      "because": "N-SAMP-inference",
      "because_title": "Informal inference: samples vary",
-     "because_kind": "node"
+     "because_kind": "node",
+     "plain": "Sample results vary by chance, so a correctly carried-out test can still give a wrong conclusion."
     }
    ],
    "statement": "The significance level is the probability of rejecting H₀ when H₀ is actually true (the actual level is the probability of the critical region under H₀). A sample is used to make an inference about the population, so the conclusion can be wrong either way.",
@@ -55803,7 +57139,24 @@
     "S-HT-006",
     "S-HT-010"
    ],
-   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)"
+   "verified_by": "tools/builds/map/verify.py (Python/sympy check of every number in try_first and the derivation)",
+   "plain": {
+    "intro": "The significance level is the probability of rejecting H₀ when H₀ is in fact true. The decision rule is built so that this probability is at most α. Because the conclusion rests on one sample, it can be wrong in either direction: rejecting a true H₀, or failing to reject a false one.",
+    "example": {
+     "question": "A test of H₀: p = 0.4 against H₁: p > 0.4 with n = 20 has critical region X ≥ 13. If H₀ is true, what is the probability that the test wrongly rejects it?",
+     "lines": [
+      "Wrongly rejecting means H₀ is true but X lands in the critical region.",
+      "If H₀ is true, X ~ B(20, 0.4), so this probability is P(X ≥ 13).",
+      "P(X ≥ 13) = 1 − P(X ≤ 12) ≈ 0.0210."
+     ],
+     "answer": "About 0.0210 (2.1%). This is the actual significance level, below the 5% limit."
+    },
+    "statement": "The significance level is the probability of rejecting H₀ when H₀ is actually true. The actual level is the probability of the critical region under H₀. A sample is used to make an inference about the population, so the conclusion can be wrong either way.",
+    "symbols": [
+     "P(X ≥ 9 | H₀): read 'the probability that X ≥ 9, given that H₀ is true'. The | means 'given'."
+    ],
+    "exam_plain": "Not examined on its own. It explains why the significance level matters and why conclusions are written without certainty."
+   }
   },
   {
    "id": "N-MECH-units",
@@ -74241,21 +75594,21 @@
   },
   {
    "pos": 63,
+   "id": "N-COORD-gradient",
+   "title": "Gradient of a straight line",
+   "area": "Coordinate geometry",
+   "layer": 3,
+   "marks_here": 54,
+   "marks_downstream": 1839
+  },
+  {
+   "pos": 64,
    "id": "N-CIRC-line-intersection",
    "title": "Where a line meets a circle",
    "area": "Circles",
    "layer": 3,
    "marks_here": 43,
    "marks_downstream": 552
-  },
-  {
-   "pos": 64,
-   "id": "N-COORD-gradient",
-   "title": "Gradient of a straight line",
-   "area": "Coordinate geometry",
-   "layer": 3,
-   "marks_here": 54,
-   "marks_downstream": 429
   },
   {
    "pos": 65,
@@ -74745,6 +76098,15 @@
   },
   {
    "pos": 119,
+   "id": "N-DIFF-chord-limit",
+   "title": "The gradient at a point as a limit of chord gradients",
+   "area": "Differentiation",
+   "layer": 6,
+   "marks_here": 9,
+   "marks_downstream": 1478
+  },
+  {
+   "pos": 120,
    "id": "N-DIFF-first-principles",
    "title": "Differentiation from first principles",
    "area": "Differentiation",
@@ -74753,7 +76115,7 @@
    "marks_downstream": 1469
   },
   {
-   "pos": 120,
+   "pos": 121,
    "id": "N-DIFF-power-rule",
    "title": "The power rule: d/dx(xⁿ) = nxⁿ⁻¹",
    "area": "Differentiation",
@@ -74762,7 +76124,7 @@
    "marks_downstream": 1451
   },
   {
-   "pos": 121,
+   "pos": 122,
    "id": "N-DIFF-sum-multiple",
    "title": "Differentiate term by term; constants come out",
    "area": "Differentiation",
@@ -74771,7 +76133,7 @@
    "marks_downstream": 1288
   },
   {
-   "pos": 122,
+   "pos": 123,
    "id": "N-INT-plus-c",
    "title": "Why an indefinite integral has + c",
    "area": "Integration",
@@ -74780,7 +76142,7 @@
    "marks_downstream": 850
   },
   {
-   "pos": 123,
+   "pos": 124,
    "id": "N-INT-power-rule",
    "title": "Integrating xⁿ (n ≠ −1)",
    "area": "Integration",
@@ -74789,7 +76151,7 @@
    "marks_downstream": 815
   },
   {
-   "pos": 124,
+   "pos": 125,
    "id": "N-INT-curve-from-gradient",
    "title": "Finding a curve from its gradient and a point",
    "area": "Integration",
@@ -74798,7 +76160,7 @@
    "marks_downstream": 423
   },
   {
-   "pos": 125,
+   "pos": 126,
    "id": "N-DIFF-stationary",
    "title": "Stationary points: where dy/dx = 0",
    "area": "Differentiation",
@@ -74807,7 +76169,7 @@
    "marks_downstream": 351
   },
   {
-   "pos": 126,
+   "pos": 127,
    "id": "N-INT-definite",
    "title": "Definite integrals: F(b) − F(a)",
    "area": "Integration",
@@ -74816,7 +76178,7 @@
    "marks_downstream": 316
   },
   {
-   "pos": 127,
+   "pos": 128,
    "id": "N-INT-below-axis",
    "title": "Regions below the x-axis: split at the roots",
    "area": "Integration",
@@ -74825,7 +76187,7 @@
    "marks_downstream": 97
   },
   {
-   "pos": 128,
+   "pos": 129,
    "id": "N-INT-area",
    "title": "Area between a curve and the x-axis",
    "area": "Integration",
@@ -74834,7 +76196,7 @@
    "marks_downstream": 88
   },
   {
-   "pos": 129,
+   "pos": 130,
    "id": "N-DIFF-second",
    "title": "The second derivative",
    "area": "Differentiation",
@@ -74843,7 +76205,7 @@
    "marks_downstream": 83
   },
   {
-   "pos": 130,
+   "pos": 131,
    "id": "N-DIFF-tangent",
    "title": "The tangent to a curve at a point",
    "area": "Differentiation",
@@ -74852,7 +76214,7 @@
    "marks_downstream": 51
   },
   {
-   "pos": 131,
+   "pos": 132,
    "id": "N-INT-find-unknown",
    "title": "Integrals that determine an unknown",
    "area": "Integration",
@@ -74861,7 +76223,7 @@
    "marks_downstream": 51
   },
   {
-   "pos": 132,
+   "pos": 133,
    "id": "N-DIFF-classify",
    "title": "Maximum or minimum: the second-derivative and sign tests",
    "area": "Differentiation",
@@ -74870,7 +76232,7 @@
    "marks_downstream": 49
   },
   {
-   "pos": 133,
+   "pos": 134,
    "id": "N-DIFF-normal",
    "title": "The normal to a curve at a point",
    "area": "Differentiation",
@@ -74879,7 +76241,7 @@
    "marks_downstream": 27
   },
   {
-   "pos": 134,
+   "pos": 135,
    "id": "N-DIFF-optimisation",
    "title": "Optimisation problems",
    "area": "Differentiation",
@@ -74888,22 +76250,13 @@
    "marks_downstream": 26
   },
   {
-   "pos": 135,
+   "pos": 136,
    "id": "N-INT-composite-area",
    "title": "Areas of regions bounded by a curve and a line",
    "area": "Integration",
    "layer": 6,
    "marks_here": 19,
    "marks_downstream": 19
-  },
-  {
-   "pos": 136,
-   "id": "N-DIFF-chord-limit",
-   "title": "The gradient at a point as a limit of chord gradients",
-   "area": "Differentiation",
-   "layer": 6,
-   "marks_here": 9,
-   "marks_downstream": 17
   },
   {
    "pos": 137,
