@@ -169,6 +169,25 @@ allp = {(p['paper'], p['slug'], str(p['q'])) for it in ki for p in it['parts']}
 if allp - evid:
     errs.append(f'{len(allp - evid)} past-paper parts on no node')
 
+# plain-language layer checks
+import glob as _g
+_ids = set(ids) | {f_['id'] for f_ in lib.FOUNDATIONS} | {i_['id'] for i_ in lib.IDEAS} | {w_['id'] for w_ in lib.WHY}
+_der = {n_['id']: len(n_['der']) for n_ in lib.NODES}
+_der.update({w_['id']: len(w_['answer_steps']) for w_ in lib.WHY})
+nplain = 0
+for _f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plain', '*.json'))):
+    for k_, ov in json.load(open(_f, encoding='utf-8')).items():
+        nplain += 1
+        if k_ not in _ids: errs.append(f"plain {k_}: unknown id ({os.path.basename(_f)})")
+        if ov.get('steps') is not None and k_ in _der and len(ov['steps']) != _der[k_]:
+            errs.append(f"plain {k_}: {len(ov['steps'])} steps but derivation has {_der[k_]}")
+        if not ov.get('intro'): errs.append(f"plain {k_}: missing intro")
+        if ov.get('example') and not ov.get('chk') and any(ch.isdigit() for ch in json.dumps(ov['example'])):
+            errs.append(f"plain {k_}: example has numbers but no chk")
+        if ov.get('chk'):
+            try: exec(ov['chk'], {'sp': sp, '__builtins__': __builtins__})
+            except Exception as e_: errs.append(f"plain {k_}: chk failed {e_}")
+print(f"plain-language entries: {nplain}")
 print(f"nodes {len(ids)}, checks passed {nchk}, ideas {len(lib.IDEAS)}, why {len(lib.WHY)}, "
       f"parts covered {len(evid & allp)}/{len(allp)}, order {len(mp['order'])}")
 if errs:

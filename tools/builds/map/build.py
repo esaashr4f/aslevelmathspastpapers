@@ -305,6 +305,43 @@ for kind, label in KIND_ORDER:
         })
     plain.append(grp)
 
+# ---- plain-language layer (tools/builds/map/plain/*.json, keyed by id; see docs/plain-writing.md) ----
+import glob as _glob
+PLAIN = {}
+for _f in sorted(_glob.glob(os.path.join(ROOT, 'tools', 'builds', 'map', 'plain', '*.json'))):
+    PLAIN.update(json.load(open(_f, encoding='utf-8')))
+_ftitle = {k: v['title'] for k, v in PLAIN.items() if k.startswith('F-') and v.get('title')}
+_ntitle = {n['id']: n.get('title') for n in out_nodes}
+def _apply(rec, steps_key=None):
+    ov = PLAIN.get(rec['id'])
+    if not ov:
+        return
+    rec['plain'] = {k: v for k, v in ov.items() if k not in ('chk', 'steps')}
+    if steps_key and ov.get('steps'):
+        for st, ps in zip(rec.get(steps_key) or [], ov['steps']):
+            if isinstance(st, dict):
+                st['plain'] = ps
+for _r in lib.FOUNDATIONS:
+    _apply(_r)
+    if _r['id'] in _ftitle:
+        _r['title'] = _ftitle[_r['id']]
+for _r in lib.IDEAS:
+    _apply(_r)
+for _r in out_nodes:
+    _apply(_r, 'derivation')
+    for st in _r.get('derivation') or []:
+        if isinstance(st, dict) and st.get('because_kind') == 'foundation' and st.get('because') in _ftitle:
+            st['because_title'] = _ftitle[st['because']]
+def _why(w):
+    r = {'id': w['id'], 'question': w['question'],
+         'answer_steps': [{'step': s, 'because': b} if isinstance(s, str) else s for s, b in w['answer_steps']],
+         'depends_on': w['depends_on']}
+    _apply(r, 'answer_steps')
+    for st in r['answer_steps']:
+        b = st.get('because')
+        if isinstance(b, str):
+            st['because_title'] = _ftitle.get(b) or _ntitle.get(b) or b
+    return r
 partial = '--partial' in sys.argv
 mp = {
     'partial': partial,
@@ -317,9 +354,7 @@ mp = {
     'foundations': lib.FOUNDATIONS,
     'ideas': lib.IDEAS,
     'nodes': out_nodes,
-    'why_like_that': [{'id': w['id'], 'question': w['question'],
-                       'answer_steps': [{'step': s, 'because': b} if isinstance(s, str) else s for s, b in w['answer_steps']],
-                       'depends_on': w['depends_on']} for w in lib.WHY],
+    'why_like_that': [_why(w) for w in lib.WHY],
     'order': order_out,
     'plain_list': plain,
 }

@@ -181,6 +181,24 @@ for k in order:
     'working':s['working'],
     'example':{x:s['example'][x] for x in ('question','lines','answer')}|{'checked':'sympy: '+s['example']['check'] if s['example']['check']!='verbal' else 'no numbers to check (verbal answer)'},
     'parts':pl,'marks_weight':s['marks_weight'],'group':s['group'],'spec':s['spec']})
+# plain-language layer: tools/builds/skills/plain/*.json keyed by skill id (docs/plain-writing.md)
+import glob as _glob
+_PL = {}
+for _f in sorted(_glob.glob('tools/builds/skills/plain/*.json')):
+    _PL.update(json.load(open(_f, encoding='utf-8')))
+_bad = [k for k in _PL if k not in {o['id'] for o in out}]
+assert not _bad, f'plain layer: unknown skill ids {_bad}'
+for _o in out:
+    _ov = _PL.get(_o['id'])
+    if not _ov: continue
+    assert _ov.get('plain') and _ov.get('why_works'), f"plain layer {_o['id']}: needs plain and why_works"
+    _o['plain'] = {k: v for k, v in _ov.items() if k not in ('working', 'example_why')}
+    if _ov.get('working'):
+        assert len(_ov['working']) == len(_o.get('working') or []), f"plain layer {_o['id']}: working count differs"
+        for _w, _p in zip(_o['working'], _ov['working']): _w['plain'] = _p
+    if _ov.get('example_why') and _o.get('example'):
+        assert len(_ov['example_why']) == len(_o['example'].get('lines') or []), f"plain layer {_o['id']}: example_why count differs"
+        for _l, _p in zip(_o['example']['lines'], _ov['example_why']): _l['why'] = _p
 json.dump({'note':'Atomic skill list for OCR H230 (AS). ids are FROZEN (tools/builds/skills/ids-frozen.txt). n = learning order: prerequisites first, then higher marks_weight first; learn-last skills at the end. marks_weight = marks earned in the 19 current-spec papers (a mark earned jointly by k skills counts 1/k to each). Built by tools/builds/skills/build.py from defs/*.txt and mapping.txt; coverage proof in analysis/skills-coverage.json.',
   'areas':areas,'count':len(out),'skills':out},open('data/skills.json','w'),ensure_ascii=False,indent=1)
 cov={'total_mark_points':rows,'total_marks':marks,'covered_mark_points':crow,'covered_marks':cmark,
