@@ -31,3 +31,8 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 - memorise: after tools/builds/memorise/build.py always re-run memorise-enrich/apply.py.
 - walkthroughs: data/walkthroughs/*.json → python3 tools/combine_walkthroughs.py → data/question-walkthroughs.json → tools/merge.py.
 - data/walkthroughs/*.json were patched after their builders ran (audit-W fixes + jargon expansions on first use). Do not re-run tools/builds/walkthroughs/* without porting those.
+
+## Plain-language rewrite (started 3 Dec 2026) — rules: docs/plain-writing.md
+Wave 1 (running): glossary + start-here + tools/check_readability.py; app wiring (start page, glossary popovers, plain-layer rendering); Map plain layers tools/builds/map/plain/{a-foundations-algebra,b-coords-binomial-trig-explog,c-calculus-vectors-stats,d-mechanics-lds-why-ideas}.json; skills plain layers tools/builds/skills/plain/{pure,applied}.json.
+Wave 2 (next): walkthroughs in_plain_words + rewrite (2 agents by paper); technique/LDS/near-miss/guide/templates/extra-lessons/techniques/calculator/statements/gaps/memorise/practice/diagnostic text (2 agents).
+Wave 3: beginner-reader review agents (read pages cold) → fixes; readability checker before/after; maths re-verification; merge, tests, republish to https://claude.ai/artifact/Hff17MJXLZPapMV71bAuYn.
