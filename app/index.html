@@ -2246,6 +2246,7 @@ PG['exam-walk'].render = async (item, main) => {
     const done = new Set(['in_plain_words', 'id', 'pid', 'part', 'part_id', 'paper', 'slug', 'session', 'q', 'skills', 'skills_in_order', 'skill_order', 'marks', 'mark_by_mark', 'walkthrough', 'steps', 'recognise', 'traps', 'title', 'lines', 'plan', 'answer', 'dont_lose', 'check', 'template']);
     const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !done.has(k)));
     main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-walk">Every question</a><span class="gl" style="--c:var(--exam)">Walkthrough</span><h1>${esc(pid ? qLabel(pid) : o.title || 'Part ' + (i + 1))}${p ? ` <span class="muted" style="font-weight:500">· ${esc(p.topic)}</span>` : ''}</h1>${p ? `<p class="lede">${fmt(p.context)}</p><div class="row"><a class="btn sm" href="#${qHash(pid)}">Open the question and mark scheme</a>${p.tpl ? `<a class="chip" href="#exam-templates-${esc(p.tpl)}">${esc(p.tplName || p.tpl)}</a>` : ''}</div>` : ''}</header>
+      ${(() => { const pp = p && IX.paper[`p${p.paper}-${p.slug}`]; const rg = pp && pp.qregions && pp.qregions[p.qn]; return rg ? `<details class="sheet tight" open><summary class="row"><span class="disc">›</span><b style="flex:1">The question as printed</b></summary><div style="margin-top:8px">${cutout(pp.qp, rg.segs, { cap: `Question paper · ${pp.label} · Q${p.qn}` })}</div></details>` : ''; })()}
       ${o.in_plain_words ? `<section class="plainbox" aria-label="What the question is asking"><div class="stack" style="gap:4px"><h4>What the question is asking</h4>${arr(o.in_plain_words).map(x => `<p>${inl(x)}</p>`).join('')}</div></section>` : ''}
       ${skills.length ? `<section class="stack" style="gap:6px"><h4>Skills in the order you use them</h4><ol class="chain">${skills.map(s => `<li><span>${skById[s.id] ? `<a href="#learn-skills-${esc(s.id)}"><b class="mono">${esc(skById[s.id].n ?? s.id)}</b></a> ${fmt(skById[s.id].statement)}` : `<b>${fmt(s.statement || s.name || (idLike(s.id) ? 'A skill not yet in the skills list' : s.id) || '')}</b>`}${s.recognise || s.why ? `<br><span class="small muted">${fmt(s.recognise || s.why)}</span>` : ''}</span></li>`).join('')}</ol></section>` : ''}
       ${o.recognise ? `<section class="stack" style="gap:6px"><h4>How to recognise it</h4>${Array.isArray(o.recognise) ? `<ul>${o.recognise.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : `<p>${fmt(o.recognise)}</p>`}</section>` : ''}
@@ -2282,6 +2283,17 @@ function codeMeaning(c) {
   return t + (bits.length ? ': ' + bits.join('; ') : '');
 }
 const AO_TIP = { AO1: 'AO1: using standard methods accurately', AO2: 'AO2: reasoning, explaining and proving', AO3: 'AO3: solving problems and modelling real situations' };
+const ABBR = { SC: 'special case: a fixed, reduced mark for one particular incomplete answer', BC: 'by calculator: the value may come straight from the calculator', www: 'without wrong working: the answer scores only if no wrong step led to it', AG: 'answer given: the result is printed in the question, so every step to it must be shown', cao: 'correct answer only', isw: 'ignore subsequent working: anything written after a correct answer is ignored', oe: 'or equivalent: any equal form is accepted', soi: 'seen or implied', ft: 'follow through: a later mark can use your own earlier wrong value', FT: 'follow through: a later mark can use your own earlier wrong value', dep: 'dependent: given only if the earlier starred (*) mark was given', DR: 'detailed reasoning: every algebraic step must be written', awrt: 'any answer which rounds to the stated value', nfww: 'not from wrong working' };
+/** under a part's scheme notes: what each code and abbreviation in them means */
+function noteKey(p) {
+  const g = p.guidance || {}; const txt = [...arr(g.allow), ...arr(g.reject), ...arr(g.notes)].join(' ');
+  if (!txt) return '';
+  const known = new Set(p.mp.map(m => String(m.c).trim()));
+  const codes = [...new Set(txt.match(/(?<![\w])d?[MABE]\d(?:\s?(?:FT|ft|f|dep\*{0,2}|\*{1,2}))*(?![\w])/g) || [])].filter(c => !known.has(c) && codeMeaning(c) && !/^[MABE][0-9]$/.test(c));
+  const ab = Object.keys(ABBR).filter(a => new RegExp(`(?<![\\w])${a}(?![\\w])`).test(txt));
+  const items = [...codes.map(c => `<b>${esc(c)}</b> means ${esc(codeMeaning(c))}.`), ...ab.map(a => `<b>${esc(a)}</b> means ${esc(ABBR[a])}.`)];
+  return items.length ? `<p class="small muted codekey">In these notes: ${items.join(' ')}</p>` : '';
+}
 const AO_KEY = 'Each line gives the mark code, then the assessment objective (AO): the kind of skill the mark tests. AO1 is using routine methods, AO2 is reasoning and explaining, AO3 is solving problems and modelling. The figure after AO names a finer strand of that skill.';
 /** a plain key for the unusual codes in a list (anything beyond a bare M1, A1, B1, E1) */
 function codeKey(codes) { const u = [...new Set(arr(codes).map(c => String(c).trim()))].filter(c => !/^[MABE]1$/.test(c) && codeMeaning(c)); return u.length ? `<p class="small muted codekey">${u.map(c => `<b>${esc(c)}</b> means ${esc(codeMeaning(c))}.`).join(' ')}</p>` : ''; }
@@ -2311,7 +2323,7 @@ function partBody(p, pp, show) {
       <p class="ansline"><b>Answer</b>${fmt(p.answer)}</p>
       ${p.guidance && (p.guidance.allow || []).length ? `<div class="small"><b style="color:var(--tick)">Allowed:</b> ${p.guidance.allow.map(fmt).join('; ')}</div>` : ''}
       ${p.guidance && (p.guidance.reject || []).length ? `<div class="small"><b style="color:var(--pen)">Refused:</b> ${p.guidance.reject.map(fmt).join('; ')}</div>` : ''}
-      ${p.guidance && (p.guidance.notes || []).length ? `<div class="small muted">${p.guidance.notes.map(fmt).join('; ')}</div>` : ''}</div>
+      ${p.guidance && (p.guidance.notes || []).length ? `<div class="small muted">${p.guidance.notes.map(fmt).join('; ')}</div>` : ''}${noteKey(p)}</div>
       ${p.pitfalls && p.pitfalls.length ? `<div class="pen"><h4>How a correct-looking answer loses marks here</h4><ul class="small">${p.pitfalls.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>` : ''}
       ${p.nm && p.nm.length ? `<div class="small"><b>Near misses:</b> ${p.nm.map(([c, id, t]) => `<a href="#exam-nearmiss-${esc(id)}">${esc(t)}</a>`).join(' · ')}</div>` : ''}
       ${er ? `<div class="erep stack" style="gap:6px"><div class="eh"><h4>Examiners' report</h4><span class="chip c ${er.performance === 'poor' ? 'sev-high' : er.performance === 'mixed' ? 'sev-medium' : ''}" style="${er.performance === 'well' ? '--c:var(--tick);--ct:var(--tick-tint)' : ''}">${esc(er.performance || '')}</span>${(er.causes || []).map(c => `<span class="chip">${esc(CAUSE[c] || c)}</span>`).join('')}</div><p class="small">${fmt(er.summary)}</p>
