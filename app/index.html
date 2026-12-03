@@ -267,6 +267,7 @@ details.sheet>summary{min-height:28px}
 .seg button[aria-pressed="true"]{background:var(--gc,var(--ink));color:var(--sheet)}
 main[data-g="plan"] .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:1px 9px;font:600 .75rem/1.6 var(--f-body);color:var(--ink-2);background:var(--sheet);white-space:nowrap;text-decoration:none}
+a.chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .chip.c{border-color:transparent;background:var(--ct,var(--line-soft));color:var(--c,var(--ink))}
 a.chip{color:var(--ink-2)}
 @media (hover:hover){a.chip:hover{border-color:var(--gc,var(--faint))}}
@@ -1722,6 +1723,20 @@ function derSteps(o) {
     return { t: s, b: [] };
   });
 }
+const sameText = (a, b) => { const n = x => String(x || '').toLowerCase().replace(/≠/g, 'is not equal to').replace(/≥/g, 'is at least').replace(/[^\p{L}\p{N}]+/gu, ''); return !!a && n(a) === n(b); };
+/** Exam layer: mark lines, with a plain key for the codes and the long tail folded away */
+function examMarkLines(ex, evq) {
+  const L = arr(ex.mark_lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text, mark: l.mark, why: (l.why || '') + evq(l.evidence) });
+  if (!L.length) return '';
+  const head = L.slice(0, 4), tail = L.slice(4);
+  return `<div class="stack" style="gap:6px"><h4>Mark by mark</h4><p class="small muted">${MARK_KEY}</p>${codeKey(L.map(l => l.mark))}${bookLines(head)}${tail.length ? `<details class="sheet tight"><summary class="small"><span class="disc">›</span> More marking detail (${tail.length} more ${tail.length === 1 ? 'line' : 'lines'})</summary>${bookLines(tail)}</details>` : ''}</div>`;
+}
+function examLater(ex) {
+  const L = arr(ex.later).filter(x => x && x.id);
+  if (!L.length) return '';
+  const lead = String(ex.later_note || '').replace(/\s*Their marking is shown on:[\s\S]*$/, '').trim() || 'The past-paper questions that use this rule also need topics you meet later.';
+  return `<p class="small">${fmt(lead)} Their marking is shown on: ${L.map(x => `<a href="#learn-map-${esc(x.id)}">${esc(subU(x.title || humanId(x.id)))}</a>`).join(', ')}.</p>`;
+}
 function mapEntryPage(id, map, kn) {
   const M = mapParts(map); const ix = mapIndex(M); const e = ix[id]; if (!e) return null;
   const o = e.o; const kind = e.kind;
@@ -1741,7 +1756,7 @@ function mapEntryPage(id, map, kn) {
   const pex = P && P.example && typeof P.example === 'object' ? P.example : null;
   const plainTop = P ? `${P.intro ? `<div class="prose stack" style="gap:8px">${arr(P.intro).map(x => `<p class="lede">${inl(x)}</p>`).join('')}</div>` : ''}
     ${pex ? `<section class="stack" style="gap:6px" aria-label="Example"><h4>An example with numbers</h4>${bookLines(arr(pex.lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text ?? l.write ?? '', mark: l.mark, why: l.why ?? l.reason }), pex.question, pex.answer ? 'Answer: ' + pex.answer : '')}</section>` : ''}
-    ${P.statement || formalStmt ? `<section class="stack" style="gap:8px" aria-label="The rule">${P.statement ? `<div class="stack" style="gap:4px"><h4>${kind === 'why' ? 'The answer in plain words' : 'The rule in plain words'}</h4><p class="plainst">${inl(P.statement)}</p></div>` : ''}${formalStmt ? `<div class="formal"><span class="lbl">${P.statement ? 'The same rule in symbols' : 'The rule'}</span>${stmt(formalStmt)}</div>` : ''}</section>` : ''}
+    ${P.statement || formalStmt ? `<section class="stack" style="gap:8px" aria-label="The rule">${P.statement ? `<div class="stack" style="gap:4px"><h4>${kind === 'why' ? 'The answer in plain words' : 'The rule in plain words'}</h4><p class="plainst">${inl(P.statement)}</p></div>` : ''}${formalStmt && !sameText(P.statement, formalStmt) ? `<div class="formal"><span class="lbl">${P.statement ? 'The formal statement' : 'The rule'}</span>${stmt(formalStmt)}</div>` : ''}</section>` : ''}
     ${arr(P.symbols).length ? `<section class="stack" style="gap:6px" aria-label="Symbols on this page"><h4>Symbols on this page</h4><ul class="symlist">${arr(P.symbols).map(x => { const m = /^([^:]{1,40}):\s*(.*)$/s.exec(String(x)); return `<li>${m ? `<b>${fmt(m[1])}</b>${inl(m[2])}` : inl(x)}</li>`; }).join('')}</ul></section>` : ''}` : '';
   const psteps = P ? arr(P.steps) : [];
   const stepHtml = (s, i) => `<li><span>${psteps[i] ? `<span class="pstep">${inl(psteps[i])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}${s.b.map((b, j) => mapRef(String(b), ix, kn, (s.bt || [])[j])).join('')}</span></li>`;
@@ -1757,10 +1772,10 @@ function mapEntryPage(id, map, kn) {
       ${beyondBlock(o.beyond_as || o.beyond || tr.beyond_as)}${tr.notes ? `<p class="small muted">${fmt(tr.notes)}</p>` : ''}
       ${o.history || o.hist ? `<div class="stack" style="gap:6px"><h4>Where it came from</h4><p class="prose">${fmt(o.history || o.hist)}</p></div>` : ''}
       ${o.notes ? `<p class="small muted">${fmt(o.notes)}</p>` : ''}</div></section>
-    ${(P && P.exam_plain) || arr(ex.what_to_write).length || arr(ex.mark_lines).length || arr(ex.templates).length || arr(ex.techniques).length || ex.note ? `<section style="--c:var(--exam)" aria-label="Exam"><div class="lay-h"><span class="k">2</span><h2>Exam</h2><span class="small muted">what to write, mark by mark</span></div><div class="stack lg">
-      ${P && P.exam_plain ? `<p class="examplain">${inl(P.exam_plain)}</p>` : ''}${ex.note && !arr(ex.what_to_write).length && !arr(ex.mark_lines).length ? `<p class="small muted">${fmt(ex.note)}</p>` : ''}
+    ${(P && P.exam_plain) || arr(ex.what_to_write).length || arr(ex.mark_lines).length || arr(ex.templates).length || arr(ex.techniques).length || ex.note || arr(ex.later).length ? `<section style="--c:var(--exam)" aria-label="Exam"><div class="lay-h"><span class="k">2</span><h2>Exam</h2><span class="small muted">what to write, mark by mark</span></div><div class="stack lg">
+      ${P && P.exam_plain ? `<p class="examplain">${inl(P.exam_plain)}</p>` : ''}${ex.note ? `<p class="small muted">${fmt(ex.note)}</p>` : ''}${examLater(ex)}
       ${arr(ex.what_to_write).length ? `<div class="stack" style="gap:6px"><h4>What to write</h4><ul>${arr(ex.what_to_write).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}
-      ${arr(ex.mark_lines).length ? `<div class="stack" style="gap:6px"><h4>Mark by mark</h4>${bookLines(arr(ex.mark_lines).map(l => typeof l === 'string' ? markLines([l])[0] : { text: l.line ?? l.text, mark: l.mark, why: (l.why || '') + evq(l.evidence) }))}</div>` : ''}
+      ${examMarkLines(ex, evq)}
       ${arr(ex.accepted_alternatives).length ? `<div class="tick"><h4>Accepted alternatives</h4><ul>${arr(ex.accepted_alternatives).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}
       ${arr(ex.refused).length ? `<div class="pen"><h4>Refused</h4><ul>${arr(ex.refused).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}
       ${arr(ex.detailed_reasoning || ex.dr).length ? `<div class="stack" style="gap:6px"><h4>Detailed reasoning (DR)</h4><ul>${arr(ex.detailed_reasoning || ex.dr).map(s => `<li>${fmt(s)}</li>`).join('')}</ul></div>` : ''}

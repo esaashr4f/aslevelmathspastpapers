@@ -184,7 +184,7 @@ async function injectFixtures(page) {
   return page.evaluate(async (NODE) => {
     const [m] = await need('map');
     const n = m.nodes.find(x => x.id === NODE);
-    if (n && !n.plain) n.plain = {
+    if (n) n.plain = { // always the fixture: the test checks rendering, not the real wording
       title: 'Zero times any number is zero',
       intro: 'When you multiply any number by zero, the answer is **zero**. This page proves it using only the basic rules of arithmetic, so it is a zorblax you never have to take on trust.',
       example: { question: 'Show that 7 × 0 = 0.', lines: ['0 + 0 = 0, because adding 0 changes nothing', '[M1] 7 × (0 + 0) = 7 × 0 + 7 × 0, multiplying out the bracket', '[A1] 7 × 0 = 7 × 0 + 7 × 0, so take 7 × 0 from both sides: 7 × 0 = 0'], answer: '7 × 0 = 0' },
