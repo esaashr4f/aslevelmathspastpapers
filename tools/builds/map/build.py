@@ -108,7 +108,8 @@ for n in NODES:
 # a later node instead, and the early node says where.
 TOPICS = [
     (r'\bsurds?\b', ['N-SURD-product']),
-    (r'rationalis|conjugate', ['N-SURD-rationalise']),
+    (r'rationalis|conjugate|/\(\d* ?[+−-]? ?\d*√|\)/\(\d+ ?[+−-] ?\d+\)', ['N-SURD-rationalise']),
+    (r'\bcubic', ['N-POLY-cubic-factorise']),
     (r'⁻[¹²³⁴⁵⁶⁷⁸⁹½]|\^\((?:−|-)\s*[0-9½]|negative ind', ['N-IND-negative']),
     (r'\^\((?:−|-)?\s*\d+/\d+\)|\^\((?:−|-)?½\)|[⁰¹²³⁴⁵⁶⁷⁸⁹]ᐟ|fractional ind|quadratic in √', ['N-IND-fractional']),
     (r'√\(?[a-z]', ['N-IND-fractional']),
@@ -117,7 +118,7 @@ TOPICS = [
     (r'quadratic formula', ['N-QUAD-formula']),
     (r'discriminant|b² ?[−-] ?4ac|b\^2 ?[−-] ?4ac', ['N-QUAD-discriminant']),
     (r'factor theorem|remainder theorem', ['N-POLY-factor-theorem']),
-    (r'disguise|quadratic in (?:y|u|√|x\^|x[²³]|eˣ|2ˣ|sin|cos|tan)|substitution', ['N-QUAD-hidden']),
+    (r'disguise|quadratic in (?:y|u|√|x\^|x[²³]|eˣ|2ˣ|sin|cos|tan)|substitution|\(\d*√x ?[+−-]|\(\(x ?[+−-] ?\d\)² ?[+−-]|quadratic in \(|[a-z]³ = ', ['N-QUAD-hidden']),
     (r'[∪∩]|set notation|\{x ?:', ['N-INEQ-notation']),
     (r'asymptote', ['N-GRAPH-reciprocal']),
     (r'translat|stretch|reflect(?:ion|ed in)', ['N-TRANS-translate']),
@@ -128,7 +129,7 @@ TOPICS = [
     (r'\b(?:sin|cos|tan) ?\d[a-zθ]|\b(?:sin|cos|tan) ?\([a-zθ0-9]+ ?[+−-]', ['N-TRIG-multiple-angle']),
     (r'\be\^|\be[ˣʸᵏ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]|\d\^\(\d*\s*[a-z]|\d[ˣʸ]|exponential', ['N-EXP-function']),
     (r'\bln\b|\blog|logarithm', ['N-LOG-definition']),
-    (r'd[a-z]/d[a-z]|differentiat|derivative|f′|first principles|stationary|∫|integra|\+ ?c\b', ['N-DIFF-chord-limit']),
+    (r'd[a-z]/d[a-z]|differentiat|derivative|f′|first principles|calculus|stationary|∫|integra|\+ ?c\b', ['N-DIFF-chord-limit']),
     (r'\bvectors?\b|\d?i ?[+−-] ?\d*j\b', ['N-VEC-operations']),
     (r'\bsampl', ['N-SAMP-terms']),
     (r'probabilit|\bP\(', ['N-PROB-addition']),
@@ -238,7 +239,7 @@ def exam_layer(n, parts, kept, later):
         out['note'] = ('Not examined on its own. It is a step inside: ' +
                        ', '.join(NODE_BY[u]['title'] for u in USED_BY[n['id']][:8]) + '.') if USED_BY[n['id']] else 'Not examined on its own.'
     elif not any(out[k] for k in ('what_to_write', 'mark_lines', 'accepted_alternatives', 'refused', 'detailed_reasoning')):
-        out['note'] = out.get('later_note') or 'No marking detail is recorded for this rule on its own.'
+        out['note'] = out.pop('later_note', None) or 'No marking detail is recorded for this rule on its own.'
     return out
 
 

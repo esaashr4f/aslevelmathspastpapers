@@ -110,7 +110,7 @@ N("N-SURD-product", "√a × √b = √(ab)", A, ["R-surds"], ["1.02b"],
    ("(√a √b)² = (√a)²(√b)² = ab, because powers spread over products.", "N-IND-power-of-power"),
    ("√a √b ≥ 0, and the only non-negative number whose square is ab is √(ab).", "F-COMPLETENESS")],
   tpl=["indices-surds", "triangle-trig-rules", "vectors-coordinates", "circle-centre-radius", "discriminant-roots", "optimisation-context"],
-  chk="assert sp.sqrt(3)*sp.sqrt(12)==6 and sp.sqrt(9)+sp.sqrt(16)==7 and sp.sqrt(25)==5")
+  exam_kw=r"√\d+ ?[×·] ?√|√\(|√45|\d√\d|√\d+ = ", chk="assert sp.sqrt(3)*sp.sqrt(12)==6 and sp.sqrt(9)+sp.sqrt(16)==7 and sp.sqrt(25)==5")
 
 N("N-SURD-simplify", "Simplifying surds", A, ["R-surds", "V-exact"], ["1.02b"],
   "To simplify √n, write n = k²m with k² the largest square factor: √n = k√m. Like surds add: p√m + q√m = (p + q)√m.",
