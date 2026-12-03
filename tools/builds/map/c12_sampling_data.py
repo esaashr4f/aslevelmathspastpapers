@@ -4,11 +4,11 @@ S = "Sampling"
 D = "Data"
 
 N("N-SAMP-terms", "Population, sample, census, sampling frame", S, ["S-sampling-terms"], ["2.01a"],
-  "A population is every item of interest; a census measures all of them; a sample is a subset; the sampling frame is the list the sample is chosen from. A census gives exact values but is costly, slow, or destroys items when testing is destructive; a sample is cheaper but varies by chance.",
+  "A population is every item of interest. A census measures all of them. A sample is a subset. The sampling frame is the list the sample is chosen from. A census gives exact values but is costly, slow, or destroys items when testing is destructive; a sample is cheaper but varies by chance.",
   ("A factory tests light bulbs by running them until they fail. Why must it use a sample, and what is the population?",
    "What happens to a bulb that is tested?",
    "Testing destroys it.",
-   "The population is all bulbs of interest (e.g. all bulbs made that week).",
+   "The population is all bulbs of interest (for example all bulbs made that week).",
    "A census would destroy every bulb, so a sample is used. Population: all the bulbs produced (in the period of interest)."),
   [("The terms are definitions.", "F-DATA"),
    ("Different samples give different statistics because they contain different items.", "F-DATA")],
@@ -64,7 +64,7 @@ N("N-DATA-mean", "The mean, including from a frequency table", D, ["R-stats-meas
   chk="assert sp.Rational(5*1+8*2+4*3+3*4,20)==sp.Rational(9,4)")
 
 N("N-DATA-median-quartiles", "Median, quartiles, percentiles, IQR", D, ["R-stats-measures", "T-stats-calc"], ["2.02f"],
-  "The median is the middle value of ordered data; the lower and upper quartiles Q₁, Q₃ split each half; IQR = Q₃ − Q₁ measures the spread of the middle half and is not affected by extremes. Percentiles generalise this (Q₁ = 25th percentile).",
+  "The median is the middle value of ordered data. The lower and upper quartiles Q₁, Q₃ split each half. IQR = Q₃ − Q₁ measures the spread of the middle half and is not affected by extreme values. Percentiles generalise this (Q₁ = 25th percentile).",
   ("Find the median and IQR of 3, 7, 8, 12, 13, 15, 20, 21, 30.",
    "n = 9, so the median is the 5th value.",
    "Lower half 3, 7, 8, 12 → Q₁ = 7.5; upper half 15, 20, 21, 30 → Q₃ = 20.5.",
@@ -116,7 +116,7 @@ N("N-DATA-outliers", "Outliers", D, ["R-outliers"], ["2.02h"],
   chk="assert 20+1.5*8==32 and 50+2*6==62")
 
 N("N-DATA-cleaning", "Cleaning data", D, ["R-outliers", "L-lds-reasoning"], ["2.02j"],
-  "Before analysing data: remove impossible values (errors), decide how to treat missing values (e.g. 'tr' or blank entries), check units, and justify each decision in context.",
+  "Before analysing data, remove impossible values (errors) and check units. Decide how to treat missing values (for example 'tr' or blank entries). Justify each decision in context.",
   ("A table of daily rainfall contains the entries 2.4, tr, −1.0, n/a, 0.6. Which are errors and how would you handle each?",
    "Rainfall cannot be negative.",
    "'tr' means a trace (less than 0.05 mm), not missing.",
@@ -140,7 +140,7 @@ N("N-DATA-histogram", "Histograms: area represents frequency", D, ["R-histogram"
   chk="assert sp.Rational(30,15)==2 and 6*2==12")
 
 N("N-DATA-diagrams", "Box plots, cumulative frequency and other diagrams", D, ["T-data-diagrams", "S-diagram-choice"], ["2.02a", "2.02i"],
-  "Box plots show min, Q₁, median, Q₃, max (and outliers); cumulative frequency curves let you read medians and percentiles; bar charts and pie charts suit categorical data; histograms suit continuous grouped data; scatter diagrams show two variables. Choose the diagram that fits the data type and the question.",
+  "Box plots show min, Q₁, median, Q₃, max (and outliers). Cumulative frequency curves let you read medians and percentiles. Bar charts and pie charts suit categorical data. Histograms suit continuous grouped data. Scatter diagrams show two variables. Choose the diagram that fits the data type and the question.",
   ("Which diagram suits (a) favourite fruit of 50 people, (b) masses of 200 apples in grouped classes, (c) comparing two classes' test scores? Give reasons.",
    "Is each variable categorical or numerical, discrete or continuous?",
    "Fruit is categorical; mass continuous.",
@@ -153,12 +153,12 @@ N("N-DATA-diagrams", "Box plots, cumulative frequency and other diagrams", D, ["
   chk="pass  # no numbers in this node")
 
 N("N-DATA-compare", "Comparing distributions in context", D, ["T-data-diagrams", "V-context", "R-stats-measures"], ["2.02a", "2.02f"],
-  "A full comparison names one measure of location and one of spread, compares them numerically, and says what each means in the context (e.g. 'on average Group A scored higher; Group B's scores were more consistent').",
+  "A full comparison names one measure of location (average) and one of spread. It compares them with numbers and says what each means in the context. For example: 'on average Group A scored higher; Group B's scores were more consistent'.",
   ("Class X: median 62, IQR 15. Class Y: median 55, IQR 8. Compare.",
    "Location: medians.",
    "Spread: IQRs.",
    "Interpret both in context.",
-   "Class X scored higher on average (median 62 vs 55); Class Y's scores were less spread out, i.e. more consistent (IQR 8 vs 15)."),
+   "Class X scored higher on average (median 62 vs 55); Class Y's scores were less spread out, so more consistent (IQR 8 vs 15)."),
   [("Location and spread are separate defined summaries.", "N-DATA-median-quartiles"),
    ("Mean and sd are the alternative pair when the data are not skewed.", "N-DATA-variance")],
   tpl=["lds-table-claims", "summary-statistics", "histogram", "lds-age-cohort-projection"], kw=r"compar|differ|consistent|spread|average",

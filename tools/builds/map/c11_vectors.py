@@ -79,7 +79,7 @@ N("N-VEC-parallel-collinear", "Parallel vectors and collinear points", V, ["R-ve
   chk="assert (6,8)==tuple(2*v for v in (3,4))")
 
 N("N-VEC-geometry", "Proving geometric facts with vectors", V, ["R-vector-geometry", "T-vectors", "T-proof-deduction"], ["1.10g", "1.10e"],
-  "Name the basic vectors (e.g. OA = a, OB = b), express every route as a combination of them, and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
+  "Name the basic vectors (for example OA = a, OB = b), express every route as a combination of them, and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
   ("OACB is a parallelogram with OA = a, OB = b. M is the midpoint of AC. Express OM, and show the diagonals bisect each other.",
    "OC = a + b. AC = b.",
    "OM = a + ½b.",

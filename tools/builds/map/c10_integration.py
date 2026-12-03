@@ -84,7 +84,7 @@ N("N-INT-below-axis", "Regions below the x-axis: split at the roots", I, ["R-def
   chk="x=sp.symbols('x'); a=sp.integrate(x**2-1,(x,0,1)); b=sp.integrate(x**2-1,(x,1,2)); assert a==-sp.Rational(2,3) and b==sp.Rational(4,3) and abs(a)+b==2")
 
 N("N-INT-composite-area", "Areas of regions bounded by a curve and a line", I, ["T-area", "R-definite-area"], ["1.08e"],
-  "For a region bounded by a curve and a straight line, find their intersections, then combine an integral with simple shapes (triangle, trapezium), or integrate (upper − lower).",
+  "For a region bounded by a curve and a straight line, first find where they intersect. Then combine an integral with simple shapes (triangle, trapezium), or integrate (upper − lower).",
   ("Find the area enclosed between y = x² and y = 2x.",
    "Intersections: x² = 2x at x = 0, 2.",
    "Between them the line is above. Area = area under line − area under curve.",
@@ -97,7 +97,7 @@ N("N-INT-composite-area", "Areas of regions bounded by a curve and a line", I, [
   chk="x=sp.symbols('x'); assert sp.integrate(2*x-x**2,(x,0,2))==sp.Rational(4,3)")
 
 N("N-INT-find-unknown", "Integrals that determine an unknown", I, ["T-integrate", "R-definite-area", "T-area"], ["1.08d", "1.02f"],
-  "If ∫ₐᵇ f(x) dx is given and f or a limit contains an unknown k, evaluate the integral in terms of k and solve the resulting equation; reject values that break a stated condition.",
+  "Suppose the value of ∫ₐᵇ f(x) dx is given, and f or a limit contains an unknown k. Evaluate the integral in terms of k and solve the resulting equation. Reject values that break a stated condition.",
   ("Given ∫₁ᵏ (2x − 3) dx = 4 with k > 1, find k.",
    "[x² − 3x]₁ᵏ = (k² − 3k) − (1 − 3).",
    "k² − 3k + 2 = 4 ⇒ k² − 3k − 2 = 0.",

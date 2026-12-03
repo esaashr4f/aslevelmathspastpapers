@@ -4,7 +4,7 @@ L = "Large Data Set"
 X = "Exam conventions"
 
 N("N-LDS-structure", "What the Large Data Set contains", L, ["L-lds-structure"], ["2.02a", "2.01b"],
-  "OCR's Large Data Set gives census counts for each local authority (LA) in England and Wales, for 2001 and 2011: method of travel to work (people in employment aged 16–74) and age structure. Numbers are counts; to compare LAs of different sizes, use proportions of the correct total.",
+  "OCR's Large Data Set gives census counts for each local authority (LA) in England and Wales, for 2001 and 2011. It covers method of travel to work (people in employment aged 16–74) and age structure. Numbers are counts. To compare LAs of different sizes, use proportions of the correct total.",
   ("LA A has 12 000 people who cycle to work out of 80 000 in employment; LA B has 9000 out of 45 000. Which has the greater proportion of cyclists?",
    "Counts are not comparable when totals differ.",
    "Proportions: 12 000/80 000 and 9000/45 000.",
@@ -17,12 +17,12 @@ N("N-LDS-structure", "What the Large Data Set contains", L, ["L-lds-structure"],
   chk="assert sp.Rational(12000,80000)==sp.Rational(3,20) and sp.Rational(9000,45000)==sp.Rational(1,5)")
 
 N("N-LDS-reasoning", "Reasoning with Large Data Set extracts", L, ["L-lds-reasoning", "V-context"], ["2.02a", "2.01b", "2.02j"],
-  "Answer LDS questions by naming the LA or category, quoting at least one figure or comparison, choosing number or proportion to fit the question, and explaining with context (students in university towns, retirees in coastal LAs, metro systems in cities). Age cohorts move exactly 10 years between 2001 and 2011. Conclusions are tentative ('suggests').",
+  "Answer Large Data Set questions by naming the LA or category and quoting at least one figure or comparison. Choose number or proportion to fit the question. Explain with context: students in university towns, retirees in coastal LAs, metro systems in cities. Age cohorts move exactly 10 years between 2001 and 2011. Conclusions are tentative ('suggests').",
   ("In 2001 an LA had 5200 people aged 20–29; in 2011 it had 3100 aged 30–39. What might explain the difference?",
    "The 2011 30–39 group is the same cohort as 2001's 20–29, ten years older.",
    "The cohort fell by 2100.",
    "Who leaves an area in their twenties?",
-   "A fall of 2100 in the same cohort suggests net migration out (e.g. students leaving a university town after graduating), plus a few deaths."),
+   "A fall of 2100 in the same cohort suggests net migration out (for example students leaving a university town after graduating), plus a few deaths."),
   [("Know what the data set records.", "N-LDS-structure"),
    ("Ten years later every person is ten years older, so cohorts shift by exactly one 10-year band.", "F-ARITHMETIC"),
    ("Data give association, not proven cause: conclusions are tentative.", "N-DATA-causation"),
@@ -31,7 +31,7 @@ N("N-LDS-reasoning", "Reasoning with Large Data Set extracts", L, ["L-lds-reason
   chk="assert 5200-3100==2100")
 
 N("N-EXAM-exact-accuracy", "Exact answers and accuracy", X, ["V-exact", "V-accuracy"], ["1.02b"],
-  "'Exact' means keep surds, fractions, π, e and ln (e.g. 3√5, ln 5, 32/3), never a rounded decimal. Otherwise give answers to 3 significant figures (angles to 1 d.p. also accepted), keeping unrounded values in intermediate working. Answers in context get units.",
+  "'Exact' means keep surds, fractions, π, e and ln (for example 3√5, ln 5, 32/3), never a rounded decimal. Otherwise give answers to 3 significant figures (angles to 1 d.p. also accepted), keeping unrounded values in intermediate working. Answers in context get units.",
   ("Solve x² − 4x − 1 = 0 'giving your answers in exact form', and then to 3 s.f.",
    "Use the formula or completing the square.",
    "x = 2 ± √5.",
@@ -70,7 +70,7 @@ N("N-EXAM-hence", "'Hence' and 'hence or otherwise'", X, ["V-hence"], ["1.01a"],
   chk="x=sp.symbols('x'); assert set(sp.solve(x**3-7*x+6,x))=={1,2,-3}")
 
 N("N-EXAM-detailed-reasoning", "'Show detailed reasoning' (DR)", X, ["V-detailed-reasoning", "C-equation-solver"], ["1.01a", "1.02f"],
-  "Under DR, the full analytical method must be written: factorisation or formula with values, log laws line by line, integrals with limits substituted, impossible roots rejected with a reason. Calculator-only answers (equation solver, numerical integration) get no credit; the calculator may be used only to check.",
+  "When a question says 'show detailed reasoning' (DR), the full method must be written. That means factorisation or formula with values, log laws line by line, integrals with limits substituted, and impossible roots rejected with a reason. Calculator-only answers (equation solver, numerical integration) get no credit; the calculator may be used only to check.",
   ("In this question you must show detailed reasoning. Solve 3x² − 5x − 1 = 0.",
    "Write the formula with the values substituted.",
    "x = (5 ± √(25 + 12))/6.",
@@ -94,7 +94,7 @@ N("N-EXAM-command-words", "Command words: state, find, determine, show", X, ["V-
   chk="assert 9-20==-11")
 
 N("N-EXAM-context", "Answering in context", X, ["V-context"], ["2.05b", "2.02a"],
-  "When a question has a context, the final answer must refer to it: units, what the number means, and (in statistics) the population and property in tentative language.",
+  "When a question has a context, the final answer must refer to it. Give units and say what the number means. In statistics, name the population and property in tentative language ('suggests').",
   ("A model gives t = 4.62 for when a car's value halves. Write the answer in context.",
    "What is t?",
    "Years since purchase.",

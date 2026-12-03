@@ -60,7 +60,7 @@ N("N-COORD-parallel", "Parallel lines have equal gradients", C, ["R-parallel-per
    "Rearrange 3x + 2y = 7 to y = … to read off the gradient.",
    "y = −1.5x + 3.5, so m = −1.5.",
    "Use y − 5 = −1.5(x − 2).",
-   "y = −1.5x + 8, i.e. 3x + 2y − 16 = 0."),
+   "y = −1.5x + 8, or 3x + 2y − 16 = 0."),
   [("Parallel lines make equal angles with the x-axis (corresponding angles).", "F-EUCLID"),
    ("The gradient is the ratio from a right-angled triangle with that angle, so equal angles give equal gradients and vice versa.", "N-COORD-gradient"),
    ("Then use the point-gradient form.", "N-COORD-line-equation")],
@@ -68,7 +68,7 @@ N("N-COORD-parallel", "Parallel lines have equal gradients", C, ["R-parallel-per
   chk="x,y=sp.symbols('x y'); L=3*x+2*y-16; assert L.subs({x:2,y:5})==0")
 
 N("N-COORD-perpendicular", "Perpendicular gradients multiply to −1", C, ["R-parallel-perp"], ["1.03b"],
-  "Two lines with gradients m₁ and m₂ (neither vertical nor horizontal) are perpendicular exactly when m₁m₂ = −1, i.e. m₂ = −1/m₁.",
+  "Two lines with gradients m₁ and m₂ (neither vertical nor horizontal) are perpendicular exactly when m₁m₂ = −1, that is, when m₂ = −1/m₁.",
   ("Find the gradient perpendicular to a line of gradient 2/3, and show why rotating the direction (3, 2) by 90° gives it.",
    "Rotating the step '3 right, 2 up' by 90° anticlockwise gives '2 left, 3 up'.",
    "The rotated step has gradient 3/(−2).",
@@ -89,7 +89,7 @@ N("N-COORD-perp-bisector", "The perpendicular bisector of a segment", C, ["R-par
    "y = −2x + 9."),
   [("Through the midpoint.", "N-COORD-midpoint"),
    ("Perpendicular gradient.", "N-COORD-perpendicular"),
-   ("Points equidistant from A and B: (x − 1)² + (y − 2)² = (x − 5)² + (y − 4)² simplifies to the same line, so 'equidistant' and 'on the bisector' are the same condition.", "N-COORD-distance")],
+   ("Points equidistant from A and B (the same distance from each) satisfy (x − 1)² + (y − 2)² = (x − 5)² + (y − 4)². This simplifies to the same line. So 'equidistant' and 'on the bisector' are the same condition.", "N-COORD-distance")],
   tpl=["circle-tangent-geometry", "coord-geometry-lines", "circle-centre-radius"], kw=r"bisector|equidistant|three points",
   chk="x,y=sp.symbols('x y'); e=sp.expand((x-1)**2+(y-2)**2-(x-5)**2-(y-4)**2); assert sp.simplify(e.subs(y,-2*x+9))==0")
 

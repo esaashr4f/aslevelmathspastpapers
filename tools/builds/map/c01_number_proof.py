@@ -4,7 +4,7 @@ A = "Number and proof"
 
 N("N-NUM-times-zero", "Anything times zero is zero", A, ["T-expand-factorise"], ["1.01a"],
   "For every real number a, a × 0 = 0.",
-  ("Using only the rules in F-ARITHMETIC (no 'everybody knows'), show that 7 × 0 = 0.",
+  ("Using only the arithmetic rules for real numbers (no 'everybody knows'), show that 7 × 0 = 0.",
    "Start from something the rules tell you about 0: 0 + 0 = 0.",
    "Multiply both sides of 0 + 0 = 0 by 7 and use the distributive law on the left.",
    "You get 7×0 + 7×0 = 7×0. Add −(7×0) to both sides.",
@@ -59,7 +59,7 @@ N("N-NUM-no-division-by-zero", "Division by zero is undefined", A, ["T-solve-qua
    ("So 0 = 1, which contradicts the axiom 1 ≠ 0. Hence 0 has no reciprocal and a ÷ 0 = a × (1/0) is meaningless.", "F-LOGIC"),
    ("Dividing an equation by an expression E is multiplying by 1/E, which only exists when E ≠ 0. If E = 0 is possible, that case must be checked separately.", "F-EQUALITY"),
    ("Safer: collect on one side and factorise, then use the zero-product rule.", "N-NUM-zero-product")],
-  beyond=["⚠ In calculus, expressions like (x² − 1)/(x − 1) as x → 1 are handled with limits; the value at x = 1 is still undefined even though the limit is 2."],
+  beyond=["⚠ In calculus, expressions like (x² − 1)/(x − 1) as x → 1 are handled with limits. The value at x = 1 is still undefined, even though the limit is 2."],
   tpl=["trig-identity-quadratic", "polynomial-in-disguise"], kw=r"divid|cancel|sin|x\s*=\s*0",
   chk="x=sp.symbols('x'); assert set(sp.solve(x**2-5*x,x))=={0,5}")
 
@@ -87,7 +87,7 @@ N("N-NUM-inequality-flip", "Multiplying an inequality by a negative reverses it"
    "x < −2. Check: x = −3 gives 16 > 13 (true); x = 0 gives 7 > 13 (false)."),
   [("Start with a < b and c < 0. Then −c > 0, because adding −c to both sides of c < 0 gives 0 < −c.", "F-ORDER"),
    ("Multiply a < b by the positive number −c: −ca < −cb.", "F-ORDER"),
-   ("Add ca + cb to both sides: cb < ca, i.e. ac > bc.", "F-ORDER"),
+   ("Add ca + cb to both sides: cb < ca, which is the same as ac > bc.", "F-ORDER"),
    ("(−ca = −(ca) by the sign rule for products.)", "N-NUM-neg-times-neg")],
   beyond=["⚠ Never multiply an inequality by an expression whose sign you do not know (such as x). Split into cases or multiply by x², which is ≥ 0."],
   tpl=["quadratic-inequality", "inequality-region", "discriminant-roots"],
@@ -126,7 +126,7 @@ N("N-PROOF-integer-forms", "Writing even, odd and consecutive integers", P, ["T-
   chk="n=sp.symbols('n'); assert sp.expand(n+(n+1)+(n+2)-3*(n+1))==0")
 
 N("N-PROOF-deduction", "Proof by deduction", P, ["T-proof-deduction", "V-show-that", "V-logic"], ["1.01a"],
-  "A proof by deduction starts from what is given, makes a chain of steps each justified by a definition, an earlier result or algebra, and ends with exactly the statement to be proved, followed by a conclusion sentence.",
+  "A proof by deduction starts from what is given. It makes a chain of steps, each justified by a definition, an earlier result or algebra. It ends with exactly the statement to be proved, followed by a conclusion sentence.",
   ("Prove that the difference between the squares of two consecutive odd numbers is a multiple of 8.",
    "Let the odd numbers be 2n + 1 and 2n + 3 for an integer n.",
    "Expand (2n + 3)² − (2n + 1)².",
@@ -140,7 +140,7 @@ N("N-PROOF-deduction", "Proof by deduction", P, ["T-proof-deduction", "V-show-th
   chk="n=sp.symbols('n'); assert sp.expand((2*n+3)**2-(2*n+1)**2)==8*n+8")
 
 N("N-PROOF-connectives", "Implies, if and only if, identically equal", P, ["V-logic"], ["1.01b"],
-  "P ⇒ Q: whenever P is true, Q is true. P ⇐ Q: Q ⇒ P. P ⇔ Q: both. A ≡ B: A and B are equal for every value of the variable (an identity), not just for some values (an equation).",
+  "P ⇒ Q: whenever P is true, Q is true. P ⇐ Q: Q ⇒ P. P ⇔ Q: both. A ≡ B: A and B are equal for every value of the variable (an identity), not only for some values (an equation).",
   ("Insert ⇒, ⇐ or ⇔ between 'x = 3' and 'x² = 9'. Then say whether x² − 9 ≡ (x − 3)(x + 3) or x² − 9 = 0 is the identity.",
    "Test each direction: if x = 3, is x² = 9? If x² = 9, must x = 3?",
    "x = −3 also gives x² = 9.",
@@ -153,7 +153,7 @@ N("N-PROOF-connectives", "Implies, if and only if, identically equal", P, ["V-lo
   chk="x=sp.symbols('x'); assert sp.expand((x-3)*(x+3))==x**2-9 and (-3)**2==9")
 
 N("N-PROOF-exhaustion", "Proof by exhaustion (checking every case)", P, ["T-proof-exhaustion"], ["1.01a"],
-  "If every possible case is listed and the statement is proved in each one, the statement is proved. The cases must cover everything (e.g. n even or n odd).",
+  "If every possible case is listed and the statement is proved in each one, the statement is proved. The cases must cover everything, for example n even or n odd.",
   ("Prove that n² + n is even for every integer n by considering cases.",
    "Every integer is even or odd. Write n = 2k in one case and n = 2k + 1 in the other.",
    "Even case: (2k)² + 2k = 2(2k² + k). Odd case: expand (2k + 1)² + (2k + 1).",

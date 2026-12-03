@@ -82,7 +82,7 @@ N("N-BIN-find-unknown", "Finding an unknown from a coefficient", B, ["T-binomial
   chk="k=sp.symbols('k'); assert set(sp.solve(28*k**2-252,k))=={3,-3} and sp.binomial(8,2)==28")
 
 N("N-BIN-product-of-brackets", "Coefficients in a product with a binomial", B, ["T-binomial-coefficient"], ["1.04a", "1.02j"],
-  "To find the coefficient of xᵏ in (c + dx)(a + bx)ⁿ, add c × (coefficient of xᵏ in the expansion) and d × (coefficient of xᵏ⁻¹): only those two pairings give xᵏ.",
+  "To find the coefficient of xᵏ in (c + dx)(a + bx)ⁿ, add two products: c × (coefficient of xᵏ in the expansion) and d × (coefficient of xᵏ⁻¹). Only those two pairings give xᵏ.",
   ("Find the coefficient of x² in (1 + 2x)(3 − x)⁴.",
    "(3 − x)⁴ = 81 − 108x + 54x² − …",
    "x² arises from 1 × 54x² and from 2x × (−108x).",

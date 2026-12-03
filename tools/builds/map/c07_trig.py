@@ -62,14 +62,14 @@ N("N-TRIG-exact-30-60", "Exact values at 30° and 60°", T, ["R-trig-exact"], ["
    "The third side is √(4 − 1) = √3.",
    "The 30° angle is opposite the side of length 1.",
    "cos 30° = √3/2; tan 60° = √3/1 = √3."),
-  [("An equilateral triangle has three 60° angles; the line from a vertex to the midpoint of the opposite side bisects that angle and is perpendicular to the side.", "F-EUCLID"),
+  [("An equilateral triangle has three 60° angles. The line from a vertex (corner) to the midpoint of the opposite side cuts that angle in half and is perpendicular to the side.", "F-EUCLID"),
    ("Pythagoras gives the height √3.", "F-EUCLID"),
    ("Read off the ratios.", "N-TRIG-right-triangle")],
   tpl=["triangle-trig-rules", "trig-equation-basic", "trig-multiple-angle", "polynomial-in-disguise", "trig-identity-quadratic"], kw=r"30|60|√3|1/2|½|exact",
   chk="assert sp.cos(sp.pi/6)==sp.sqrt(3)/2 and sp.tan(sp.pi/3)==sp.sqrt(3) and sp.sin(sp.pi/6)==sp.Rational(1,2)")
 
 N("N-TRIG-axes", "Values at 0°, 90°, 180°, 270°", T, ["R-trig-exact"], ["1.05a"],
-  "sin 0° = 0, sin 90° = 1, sin 180° = 0, sin 270° = −1; cos 0° = 1, cos 90° = 0, cos 180° = −1, cos 270° = 0; tan 0° = tan 180° = 0, tan 90° and tan 270° undefined.",
+  "sin 0° = 0, sin 90° = 1, sin 180° = 0, sin 270° = −1. cos 0° = 1, cos 90° = 0, cos 180° = −1, cos 270° = 0. tan 0° = tan 180° = 0, and tan 90° and tan 270° are undefined.",
   ("Read off sin 270° and cos 180° from the unit circle, and solve sin x = −1 for 0° ≤ x < 360°.",
    "At 270° the point P is straight down: (0, −1).",
    "At 180° P is (−1, 0).",
@@ -88,7 +88,7 @@ N("N-TRIG-range", "sin and cos lie between −1 and 1", T, ["R-trig-graphs"], ["
    "cos x = −3 is impossible.",
    "cos x = 1/2 only: x = 60° or 300°."),
   [("sin θ and cos θ are coordinates of a point on a circle of radius 1.", "F-UNITCIRCLE"),
-   ("x² + y² = 1 and y² ≥ 0 force x² ≤ 1, i.e. −1 ≤ x ≤ 1; the same for y.", "N-NUM-square-nonneg"),
+   ("x² + y² = 1 and y² ≥ 0 force x² ≤ 1, so −1 ≤ x ≤ 1. The same holds for y.", "N-NUM-square-nonneg"),
    ("tan θ is the gradient of OP, and every gradient occurs as θ turns.", "N-TRIG-tan")],
   tpl=["trig-identity-quadratic", "trig-model-context", "polynomial-in-disguise"], kw=r"impossible|reject|no solution|−1 ≤|cannot|max|min|−3|= ?2|1\.5|> ?1",
   chk="x=sp.symbols('x'); c=sp.symbols('c'); assert set(sp.solve(2*c**2+5*c-3,c))=={sp.Rational(1,2),-3}; assert sp.cos(sp.pi/3)==sp.Rational(1,2)==sp.cos(5*sp.pi/3)")
@@ -97,7 +97,7 @@ N("N-TRIG-symmetry", "Symmetries: sin(180° − θ), cos(−θ), and the quadran
   "sin(180° − θ) = sin θ; cos(−θ) = cos θ, so cos(360° − θ) = cos θ; tan(180° + θ) = tan θ. Signs by quadrant: all positive in the 1st, sin in the 2nd, tan in the 3rd, cos in the 4th.",
   ("Given sin 40° ≈ 0.643, find all x in 0° ≤ x < 360° with sin x ≈ 0.643, and all with cos x = cos 40°.",
    "Reflecting P in the y-axis keeps its y-coordinate: angle 180° − 40°.",
-   "Reflecting P in the x-axis keeps its x-coordinate: angle −40°, i.e. 320°.",
+   "Reflecting P in the x-axis keeps its x-coordinate: angle −40°, which is the same as 320°.",
    "Those are all the points of the circle at those heights / widths.",
    "sin x ≈ 0.643: x = 40°, 140°. cos x = cos 40°: x = 40°, 320°."),
   [("Reflecting the point P(cos θ, sin θ) in the y-axis gives (−cos θ, sin θ), the point at angle 180° − θ.", "F-UNITCIRCLE"),
@@ -160,7 +160,7 @@ N("N-TRIG-multiple-angle", "Equations in sin(kx) or cos(x + a): change the inter
   chk="assert all(abs(float(sp.cos(sp.rad(2*a)))-0.5)<1e-12 for a in (30,150,210,330))")
 
 N("N-TRIG-identity-quadratic", "Using sin² + cos² = 1 to get a quadratic in one function", T, ["T-trig-equations", "R-trig-identities"], ["1.05o", "1.05j"],
-  "If an equation contains both sin²x and cos x (or cos²x and sin x), replace the square using sin²x = 1 − cos²x (or cos²x = 1 − sin²x) to get a quadratic in a single trig function. Solve, reject values outside [−1, 1], then solve each basic equation.",
+  "Suppose an equation contains both sin²x and cos x (or cos²x and sin x). Replace the square using sin²x = 1 − cos²x (or cos²x = 1 − sin²x). This gives a quadratic in a single trig function. Solve, reject values outside [−1, 1], then solve each basic equation.",
   ("Solve 2cos²x + 3 sin x − 3 = 0 for 0° ≤ x ≤ 180°.",
    "Replace cos²x with 1 − sin²x.",
    "2 − 2sin²x + 3 sin x − 3 = 0 ⇒ 2sin²x − 3 sin x + 1 = 0.",
@@ -187,7 +187,7 @@ N("N-TRIG-tan-form", "a sin x = b cos x means tan x = b/a", T, ["T-trig-equation
   chk="a=float(sp.deg(sp.atan(sp.Rational(4,3)))); assert abs(a-53.13)<0.01 and abs(3*sp.sin(sp.rad(a+180)).evalf()-4*sp.cos(sp.rad(a+180)).evalf())<1e-9")
 
 N("N-TRIG-identity-proof", "Proving a trig identity", T, ["R-trig-identities", "V-show-that"], ["1.05j", "1.01a"],
-  "To prove A ≡ B, start from one side (usually the more complicated) and transform it step by step, using only known identities and algebra, until it becomes the other side. Do not start from the equation A = B and work on both sides.",
+  "To prove A ≡ B, start from one side (usually the more complicated one). Transform it step by step, using only known identities and algebra, until it becomes the other side. Do not start from the equation A = B and work on both sides.",
   ("Prove that (1 − cos²x)/(sin x cos x) ≡ tan x.",
    "Replace 1 − cos²x with sin²x.",
    "sin²x/(sin x cos x).",
@@ -197,7 +197,7 @@ N("N-TRIG-identity-proof", "Proving a trig identity", T, ["R-trig-identities", "
    ("1 − cos²x = sin²x.", "N-TRIG-pythagorean"),
    ("Cancel common factors only.", "N-NUM-fractions"),
    ("sin/cos = tan.", "N-TRIG-tan")],
-  beyond=["⚠ Working on both sides at once and 'arriving at 0 = 0' is not a valid proof unless every step is reversible (⇔); squaring both sides, for example, is not."],
+  beyond=["⚠ Working on both sides at once and 'arriving at 0 = 0' is not a valid proof unless every step can be undone (⇔). Squaring both sides, for example, cannot be undone."],
   tpl=["trig-identity-proof", "trig-identity-quadratic"], kw=r"show|prove|identity|≡",
   chk="x=sp.symbols('x'); assert sp.simplify((1-sp.cos(x)**2)/(sp.sin(x)*sp.cos(x))-sp.tan(x))==0")
 
@@ -210,7 +210,7 @@ N("N-TRIG-sine-rule", "The sine rule", T, ["R-sine-rule", "T-triangle-solving"],
    "b ≈ 11.3 cm."),
   [("Drop the perpendicular h from C to the line AB. In the two right-angled triangles, h = b sin A and h = a sin B.", "N-TRIG-right-triangle"),
    ("If the angle at B is obtuse, h = a sin(180° − B) = a sin B, so the same formula holds.", "N-TRIG-symmetry"),
-   ("So b sin A = a sin B, i.e. a/sin A = b/sin B; the same with the perpendicular from A gives the third ratio.", "F-EQUALITY")],
+   ("So b sin A = a sin B, so a/sin A = b/sin B. The same with the perpendicular from A gives the third ratio.", "F-EQUALITY")],
   tpl=["triangle-trig-rules"], kw=r"sine rule|sin [ABC]|/sin",
   chk="b=8*sp.sin(sp.rad(65))/sp.sin(sp.rad(40)); assert abs(b.evalf()-11.28)<0.01")
 

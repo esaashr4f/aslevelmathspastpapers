@@ -85,7 +85,7 @@ N("N-IND-fractional", "Fractional indices are roots", A, ["R-indices", "R-surds"
   chk="assert sp.Integer(8)**sp.Rational(2,3)==4 and sp.Integer(27)**sp.Rational(-4,3)==sp.Rational(1,81)")
 
 N("N-IND-rewrite-powers", "Rewrite every term as a power of x before calculus", A, ["R-indices", "T-simplify-fractions"], ["1.02a", "1.07i", "1.08b"],
-  "Before differentiating or integrating, write each term as k xⁿ: 1/xⁿ = x⁻ⁿ, √x = x^(1/2), ⁿ√(xᵐ) = x^(m/n), and split fractions with a single-term denominator term by term.",
+  "Before differentiating or integrating, write each term as k xⁿ: 1/xⁿ = x⁻ⁿ, √x = x^(1/2), ⁿ√(xᵐ) = x^(m/n). Split a fraction with a single-term denominator (bottom) into one fraction per term.",
   ("Write (3x² − 4√x)/x in the form ax^p + bx^q.",
    "A single-term denominator divides each term on top separately.",
    "3x²/x = 3x and 4√x/x = 4x^(1/2)/x¹.",

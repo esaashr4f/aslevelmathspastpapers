@@ -3,7 +3,7 @@ from lib import N
 E = "Exponentials and logarithms"
 
 N("N-EXP-function", "The exponential function aˣ and its graph", E, ["R-exp-graphs"], ["1.06a"],
-  "For a > 0, aˣ is defined for every real x (whole, fractional, then all reals by filling the gaps). aˣ > 0 always; a⁰ = 1, so the graph passes through (0, 1); for a > 1 it increases, for 0 < a < 1 it decreases; the x-axis is an asymptote.",
+  "For a > 0, aˣ is defined for every real x (whole, fractional, then all reals by filling the gaps). aˣ > 0 always. a⁰ = 1, so the graph passes through (0, 1). For a > 1 it increases; for 0 < a < 1 it decreases. The x-axis is an asymptote (a line the graph gets closer and closer to).",
   ("Tabulate 2ˣ for x = −3, −1, 0, 1/2, 3 and describe the graph. Why is 2ˣ never 0 or negative?",
    "Use the index definitions: negative → reciprocal, 1/2 → square root.",
    "1/8, 1/2, 1, √2 ≈ 1.414, 8.",
@@ -208,7 +208,7 @@ N("N-EXP-models", "Exponential growth and decay models", E, ["T-exp-modelling", 
   chk="assert abs(18000*sp.exp(-0.6).evalf()-9878.6)<0.1 and abs(float(sp.log(2)/0.15)-4.621)<0.001")
 
 N("N-LOG-linear-power", "Log graphs for y = axⁿ", E, ["R-log-linear", "T-log-graph"], ["1.06h"],
-  "If y = axⁿ then log y = n log x + log a: a straight line when log y is plotted against log x, with gradient n and intercept log a.",
+  "If y = axⁿ then log y = n log x + log a. So plotting log y against log x gives a straight line, with gradient n and intercept log a.",
   ("Data fit a line log y = 1.5 log x + 0.3 (base 10). Find the model y = axⁿ.",
    "Compare with log y = n log x + log a.",
    "n = 1.5; log a = 0.3.",
@@ -222,7 +222,7 @@ N("N-LOG-linear-power", "Log graphs for y = axⁿ", E, ["R-log-linear", "T-log-g
   chk="assert abs(10**0.3-1.995)<0.001")
 
 N("N-LOG-linear-exp", "Log graphs for y = kbˣ", E, ["R-log-linear", "T-log-graph"], ["1.06h"],
-  "If y = kbˣ then log y = x log b + log k: a straight line when log y is plotted against x (not log x), gradient log b, intercept log k.",
+  "If y = kbˣ then log y = x log b + log k. So plotting log y against x (not log x) gives a straight line, with gradient log b and intercept log k.",
   ("A line of best fit of ln y against x passes through (0, 1.2) and (5, 3.2). Find k and b in y = kbˣ.",
    "Gradient = (3.2 − 1.2)/5 = 0.4 = ln b.",
    "Intercept 1.2 = ln k.",

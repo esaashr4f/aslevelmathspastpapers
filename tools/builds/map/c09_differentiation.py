@@ -40,7 +40,7 @@ N("N-DIFF-power-rule", "The power rule: d/dx(xⁿ) = nxⁿ⁻¹", D, ["R-power-r
   [("Use first principles.", "N-DIFF-first-principles"),
    ("Binomial theorem: the h¹ term of (x + h)ⁿ is ⁿC₁xⁿ⁻¹h = nxⁿ⁻¹h.", "N-BIN-theorem"),
    ("Constant: (c − c)/h = 0 for every h.", "F-DERIVATIVE")],
-  beyond=["⚠ The proof above covers whole n. For negative and fractional n the rule is true but needs the chain rule or a different expansion (Year 2); at AS it is used for rational n as a stated result (spec 1.07i)."],
+  beyond=["⚠ The proof above covers whole n. For negative and fractional n the rule is true, but the proof needs the chain rule or a different expansion (Year 2). At AS it is used for any fraction n as a stated result (spec 1.07i)."],
   hist="K", tpl=["differentiate-powers", "gradient-function-graph", "stationary-points-nature", "kinematics-calculus"],
   chk="x=sp.symbols('x',positive=True); assert sp.diff(x**-2,x)==-2*x**-3 and sp.diff(sp.sqrt(x),x)==x**sp.Rational(-1,2)/2")
 
@@ -71,7 +71,7 @@ N("N-DIFF-second", "The second derivative", D, ["R-stationary", "T-differentiate
   chk="x=sp.symbols('x'); assert sp.expand(sp.diff(x**3-6*x**2,x,2))==6*x-12")
 
 N("N-DIFF-gradient-sketch", "Sketching the gradient function", D, ["R-power-rule-diff", "T-sketch-curve"], ["1.07c"],
-  "To sketch y = f′(x) from the graph of y = f(x): where f has a turning point, f′ crosses 0; where f increases, f′ > 0; where f decreases, f′ < 0; the steepest points of f give the extremes of f′.",
+  "To sketch y = f′(x) from the graph of y = f(x), read the gradient of f. Where f has a turning point, f′ crosses 0. Where f increases, f′ > 0. Where f decreases, f′ < 0. The steepest points of f give the largest and smallest values of f′.",
   ("y = f(x) is a positive cubic with a maximum at x = −1 and a minimum at x = 3. Sketch y = f′(x).",
    "f′(−1) = f′(3) = 0.",
    "f increases for x < −1 and x > 3, decreases between.",
@@ -101,7 +101,7 @@ N("N-DIFF-normal", "The normal to a curve at a point", D, ["R-tangent-normal"], 
   "The normal at x = a is perpendicular to the tangent: gradient −1/f′(a) (if f′(a) ≠ 0), through (a, f(a)).",
   ("Find the normal to y = 4/x at (2, 2), and where it meets the curve again.",
    "dy/dx = −4/x² = −1 at x = 2, so the normal has gradient 1.",
-   "y − 2 = 1(x − 2), i.e. y = x.",
+   "y − 2 = 1(x − 2), so y = x.",
    "Solve x = 4/x: x² = 4.",
    "Normal y = x; it meets the curve again at (−2, −2)."),
   [("Tangent gradient from the derivative.", "N-DIFF-tangent"),
@@ -124,11 +124,11 @@ N("N-DIFF-stationary", "Stationary points: where dy/dx = 0", D, ["R-stationary",
   chk="x=sp.symbols('x'); f=2*x**3-3*x**2-12*x+4; assert set(sp.solve(sp.diff(f,x),x))=={2,-1} and f.subs(x,2)==-16 and f.subs(x,-1)==11")
 
 N("N-DIFF-classify", "Maximum or minimum: the second-derivative and sign tests", D, ["R-stationary", "T-stationary-points"], ["1.07n", "1.07e"],
-  "At a stationary point x = a: f″(a) > 0 ⇒ minimum; f″(a) < 0 ⇒ maximum; f″(a) = 0 ⇒ the test fails — check the sign of f′ just either side instead (− then + is a minimum, + then − a maximum, same sign both sides a point of inflection).",
+  "At a stationary point x = a: f″(a) > 0 ⇒ minimum; f″(a) < 0 ⇒ maximum. If f″(a) = 0 the test fails. Instead check the sign of f′ a little either side. − then + is a minimum, + then − is a maximum, and the same sign both sides is a point of inflection.",
   ("Classify the stationary points of y = 2x³ − 3x² − 12x + 4, and of y = x⁴ at x = 0.",
    "f″(x) = 12x − 6.",
    "f″(2) = 18 > 0; f″(−1) = −18 < 0. For x⁴, f″(0) = 0.",
-   "For x⁴: f′ = 4x³ is negative just left of 0, positive just right.",
+   "For x⁴: f′ = 4x³ is negative a little to the left of 0 and positive a little to the right.",
    "(2, −16) minimum, (−1, 11) maximum; x⁴ has a minimum at 0 although f″(0) = 0."),
   [("f″ > 0 means the gradient is increasing; passing through 0 it goes from − to +, so the curve goes down then up: a minimum.", "N-DIFF-second"),
    ("Similarly f″ < 0 gives a maximum.", "N-DIFF-second"),
@@ -151,7 +151,7 @@ N("N-DIFF-increasing", "Increasing and decreasing functions", D, ["R-increasing"
   chk="x=sp.symbols('x'); assert sp.solve_univariate_inequality(sp.diff(x**3-12*x,x)<0,x,relational=False)==sp.Interval.open(-2,2)")
 
 N("N-DIFF-optimisation", "Optimisation problems", D, ["T-optimisation", "R-stationary"], ["1.07n"],
-  "Express the quantity to maximise or minimise in terms of ONE variable (use the constraint to eliminate the other), differentiate, set to 0, solve, and justify max/min (second derivative or sign). Answer the question asked, with units.",
+  "Express the quantity to maximise or minimise in terms of ONE variable. Use the constraint (the fixed condition) to eliminate the other. Differentiate, set to 0 and solve. Justify max or min using the second derivative or the sign of the gradient. Answer the question asked, with units.",
   ("An open box has a square base of side x cm and volume 32 000 cm³. Show the outside area is A = x² + 128000/x and find its minimum.",
    "Height h = 32000/x², area = x² + 4xh.",
    "dA/dx = 2x − 128000/x² = 0.",

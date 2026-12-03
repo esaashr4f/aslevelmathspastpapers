@@ -11,11 +11,11 @@ W("WHY-zero-power", "Why is a⁰ = 1 and not 0?",
 W("WHY-neg-neg", "Why is a negative times a negative positive?",
   [("Keep the distributive law a(b + c) = ab + ac for all numbers, including negatives.", "F-ARITHMETIC"),
    ("(−1)(1 + (−1)) = (−1) × 0 = 0.", "N-NUM-times-zero"),
-   ("Expanding: (−1)(1) + (−1)(−1) = 0, i.e. −1 + (−1)(−1) = 0.", "F-ARITHMETIC"),
+   ("Expanding: (−1)(1) + (−1)(−1) = 0, so −1 + (−1)(−1) = 0.", "F-ARITHMETIC"),
    ("The only number that adds to −1 to give 0 is 1, so (−1)(−1) = 1. Any other choice destroys the distributive law.", "N-NUM-neg-times-neg")],
   ["N-NUM-neg-times-neg"], chk="assert (-1)*(-1)==1")
 
-W("WHY-no-div-zero", "Why can't we divide by zero — why not just say 1/0 = ∞?",
+W("WHY-no-div-zero", "Why can't we divide by zero — why not say 1/0 = ∞?",
   [("Dividing by b means multiplying by the number 1/b with b × (1/b) = 1.", "F-ARITHMETIC"),
    ("But 0 × anything = 0, never 1.", "N-NUM-times-zero"),
    ("So no real number can be 1/0. If we invent a symbol ∞ with 0 × ∞ = 1, then 2 = 2 × (0 × ∞) = (2 × 0) × ∞ = 0 × ∞ = 1: arithmetic collapses.", "N-NUM-no-division-by-zero")],
@@ -47,9 +47,9 @@ W("WHY-prob-le-1", "Why can a probability never exceed 1?",
   ["N-PROB-bounds-complement"])
 
 W("WHY-fma-definition", "Is F = ma a law of nature or a definition?",
-  [("Partly a definition: the newton is DEFINED as the force that gives 1 kg an acceleration of 1 m s⁻², and masses are compared by their accelerations under the same force.", "F-SI"),
-   ("Partly empirical: experiment shows that forces defined this way add as vectors, that two identical springs stretched by the same amount and pulling together give twice the acceleration of one, and that the same rule works for every body.", "F-NEWTON"),
-   ("The real content is that the resultant of ALL forces fixes the acceleration, and that forces come from identifiable sources (weight, tension, contact) — this is what makes problems solvable.", "N-FORCE-n2")],
+  [("Partly a definition: the newton is DEFINED as the force that gives 1 kg an acceleration of 1 m s⁻². Masses are compared by their accelerations under the same force.", "F-SI"),
+   ("Partly empirical (found by experiment). Forces defined this way add as vectors. Two identical springs stretched by the same amount and pulling together give twice the acceleration of one. The same rule works for every body.", "F-NEWTON"),
+   ("The real content is that the resultant of ALL forces fixes the acceleration. Also, forces come from identifiable sources (weight, tension, contact). This is what makes problems solvable.", "N-FORCE-n2")],
   ["N-FORCE-n2"])
 
 W("WHY-x2-nonneg", "Why is a square never negative?",
@@ -106,7 +106,7 @@ W("WHY-e-special", "What is special about e?",
   ["N-EXP-e-derivative"])
 
 W("WHY-histogram-area", "Why do histograms use area, not height?",
-  [("If classes have different widths, a wide class can collect many values just because it is wide.", "F-DATA"),
+  [("If classes have different widths, a wide class can collect many values only because it is wide.", "F-DATA"),
    ("Using height = frequency/width (density) makes area = frequency, so the eye compares amounts fairly.", "N-DATA-histogram")],
   ["N-DATA-histogram"])
 

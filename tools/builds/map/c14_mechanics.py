@@ -222,7 +222,7 @@ N("N-FORCE-friction", "Friction as a force opposing motion", F, ["M-smooth-rough
    "F = 40 − 10.",
    "Direction: opposite to the motion.",
    "30 N, opposing the motion."),
-  [("Friction is a contact force along the surface (an empirical fact modelled simply).", "F-MODEL"),
+  [("Friction is a contact force along the surface (a fact found by experiment, given a simple model).", "F-MODEL"),
    ("Use N2 along the line of motion.", "N-FORCE-n2")],
   beyond=["⚠ The model F ≤ μR (coefficient of friction) is Year 2 A-level; real friction also depends on speed and surface details."],
   tpl=["connected-particles-pulley", "mechanics-model-assumptions"], kw=r"friction|rough|smooth|resistance",
@@ -256,7 +256,7 @@ N("N-FORCE-pulley", "Particles connected over a smooth pulley", F, ["T-connected
   chk="g=sp.Rational(49,5); a=2*g/8; assert a==sp.Rational(49,20) and 3*g+3*a==sp.Rational(147,4)")
 
 N("N-FORCE-string-breaks", "When a string breaks: a new stage of motion", F, ["T-connected-particles", "T-suvat-problems", "F-suvat"], ["3.03k", "3.02d"],
-  "Split the motion into stages. Stage 1: connected system, find a₁ and the velocity when the string breaks. Stage 2: each particle has a new acceleration from its own forces (e.g. only gravity, or friction); the final velocity of stage 1 is the initial velocity of stage 2.",
+  "Split the motion into stages. Stage 1: connected system, find a₁ and the velocity when the string breaks. Stage 2: each particle has a new acceleration from its own forces (for example only gravity, or friction). The final velocity of stage 1 is the initial velocity of stage 2.",
   ("A particle is pulled up from rest with acceleration 2 m s⁻² for 3 s, then the string breaks. How much higher does it rise (g = 9.8)?",
    "Velocity at the break: v = 0 + 2 × 3 = 6.",
    "After: only gravity, a = −9.8, rises until v = 0.",
@@ -270,7 +270,7 @@ N("N-FORCE-string-breaks", "When a string breaks: a new stage of motion", F, ["T
   chk="assert abs(36/19.6-1.8367)<1e-4")
 
 N("N-MOD-particle", "The particle model", M, ["M-particle", "M-model-critique"], ["3.03j", "3.03k"],
-  "Modelling a body as a particle means treating all its mass as at one point: size, shape and rotation are ignored, so forces act at one point and air resistance from its shape is ignored.",
+  "Modelling a body as a particle means treating all its mass as at one point. Size, shape and rotation are ignored. So forces act at one point, and air resistance from its shape is ignored.",
   ("A football is modelled as a particle. Name two effects this ignores.",
    "What does a real ball do that a point cannot?",
    "It spins; it has size, so air resistance depends on its shape.",
@@ -294,7 +294,7 @@ N("N-MOD-strings-surfaces", "Light, inextensible, smooth: what each assumption d
   chk="assert 0*5==0")
 
 N("N-MOD-critique", "Criticising and refining models", M, ["M-model-critique", "V-context"], ["3.03j", "1.03c"],
-  "To criticise a model: name an assumption, say how reality differs, and say what effect that has on the answer (too big / too small / invalid after a time). To refine: remove one assumption (add air resistance, allow variable acceleration, limit the domain).",
+  "To criticise a model, name an assumption and say how reality differs. Then say what effect that has on the answer: too big, too small, or invalid after a time. To refine: remove one assumption (add air resistance, allow variable acceleration, limit the domain).",
   ("A model predicts a stone dropped from 45 m takes 3.03 s to land. Is the real time longer or shorter, and why?",
    "Which assumption about falling is unrealistic?",
    "Air resistance is ignored.",

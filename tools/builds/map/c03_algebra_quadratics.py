@@ -40,7 +40,7 @@ N("N-ALG-factorise-quadratic", "Factorising a quadratic", A, ["T-expand-factoris
   [("Expand (x + p)(x + q) = x² + (p + q)x + pq.", "N-ALG-expand"),
    ("Two polynomials are equal for all x exactly when their coefficients match, so p + q = b and pq = c.", "F-EQUALITY"),
    ("For ax² + bx + c: (mx + p)(nx + q) has mn = a, pq = c, and the two middle products mq and np multiply to mnpq = ac and add to b. That is why we look for two numbers with product ac and sum b.", "F-ARITHMETIC")],
-  beyond=["⚠ Most quadratics do not factorise with whole numbers (e.g. x² − 2x − 1). Then use the formula or completing the square."],
+  beyond=["⚠ Most quadratics do not factorise with whole numbers, for example x² − 2x − 1. Then use the formula or completing the square."],
   tpl=["cubic-factor-theorem", "stationary-points-nature", "quadratic-inequality", "curve-sketching", "polynomial-in-disguise"],
   chk="x=sp.symbols('x'); assert sp.expand((3*x+4)*(2*x-3))==6*x**2-x-12")
 
@@ -65,13 +65,13 @@ N("N-QUAD-complete-square", "Completing the square", Q, ["T-complete-square", "R
    "2[(x − 3)² − 9] + 23 = 2(x − 3)² − 18 + 23.",
    "2x² − 12x + 23 = 2(x − 3)² + 5."),
   [("Expand (x + k)² = x² + 2kx + k².", "N-ALG-expand"),
-   ("To match x² + bx we need 2k = b, so k = b/2; the expansion has an extra k², which we subtract back: x² + bx = (x + b/2)² − b²/4.", "F-EQUALITY"),
+   ("To match x² + bx we need 2k = b, so k = b/2. The expansion has an extra k², which we subtract back: x² + bx = (x + b/2)² − b²/4.", "F-EQUALITY"),
    ("For a ≠ 1, factor a out of the x² and x terms first (distributive law), complete the square inside, then multiply back.", "F-ARITHMETIC")],
   tpl=["complete-the-square", "circle-centre-radius", "graph-transformations"],
   chk="x=sp.symbols('x'); assert sp.expand(2*(x-3)**2+5-(2*x**2-12*x+23))==0")
 
 N("N-QUAD-vertex", "The vertex and the minimum or maximum of a quadratic", Q, ["R-completed-square"], ["1.02d", "1.02e"],
-  "If y = a(x + p)² + q, the turning point (vertex) is (−p, q) and the line of symmetry is x = −p. If a > 0 it is a minimum, value q; if a < 0 a maximum.",
+  "If y = a(x + p)² + q, the turning point (vertex) is (−p, q). The line of symmetry is x = −p. If a > 0 it is a minimum, value q; if a < 0 a maximum.",
   ("Find the minimum value of 2x² − 12x + 23 and the x where it occurs.",
    "Use the completed square form 2(x − 3)² + 5.",
    "(x − 3)² ≥ 0, with equality only at x = 3.",
@@ -88,7 +88,7 @@ N("N-QUAD-formula", "The quadratic formula", Q, ["R-quadratic-formula", "T-solve
   "For a ≠ 0, the solutions of ax² + bx + c = 0 are x = (−b ± √(b² − 4ac))/(2a), when b² − 4ac ≥ 0.",
   ("Solve x² − 4x − 1 = 0 exactly, and derive your answer by completing the square rather than quoting the formula.",
    "x² − 4x = (x − 2)² − 4.",
-   "So (x − 2)² − 5 = 0, i.e. (x − 2)² = 5.",
+   "So (x − 2)² − 5 = 0, so (x − 2)² = 5.",
    "Take square roots, remembering both signs.",
    "x = 2 ± √5 (≈ 4.236 and −0.236). The formula gives (4 ± √20)/2 = 2 ± √5, the same."),
   [("Divide by a (a ≠ 0): x² + (b/a)x + c/a = 0.", "F-EQUALITY"),
@@ -122,7 +122,7 @@ N("N-QUAD-hidden", "Quadratics in disguise", Q, ["T-solve-quadratic", "R-indices
    "x = 4 or x = 9."),
   [("Rewrite every term as a power of the same function u = f(x): x = (x^(1/2))².", "N-IND-fractional"),
    ("Solve the quadratic in u.", "N-QUAD-solve-factorise"),
-   ("Each solution u = k gives an equation f(x) = k; f can only take some values (√x ≥ 0, eˣ > 0, −1 ≤ sin x ≤ 1), so reject impossible k.", "F-FUNCTION")],
+   ("Each solution u = k gives an equation f(x) = k. f can only take some values (√x ≥ 0, eˣ > 0, −1 ≤ sin x ≤ 1), so reject impossible k.", "F-FUNCTION")],
   tpl=["polynomial-in-disguise", "trig-identity-quadratic", "exponential-equation"],
   chk="x=sp.symbols('x',positive=True); assert set(sp.solve(x-5*sp.sqrt(x)+6,x))=={4,9}")
 
@@ -141,7 +141,7 @@ N("N-QUAD-graph", "The graph of a quadratic", Q, ["R-curve-shapes", "T-sketch-cu
   chk="x=sp.symbols('x'); f=-x**2+2*x+8; assert set(sp.solve(f,x))=={-2,4} and f.subs(x,0)==8 and f.subs(x,1)==9")
 
 N("N-ALG-simultaneous-linear", "Simultaneous linear equations", A, ["T-simultaneous"], ["1.02c"],
-  "Two linear equations in x and y can be solved by elimination (add/subtract multiples to remove one unknown) or substitution (make one unknown the subject and substitute). Geometrically the solution is the crossing point of two straight lines.",
+  "Two linear equations in x and y can be solved in two ways. Elimination: add or subtract multiples to remove one unknown. Substitution: make one unknown the subject and substitute. Geometrically the solution is the crossing point of two straight lines.",
   ("Solve 3x + 2y = 16 and 5x − 4y = 1.",
    "Double the first equation so the y terms cancel when you add.",
    "6x + 4y = 32; adding 5x − 4y = 1 gives 11x = 33.",
@@ -154,7 +154,7 @@ N("N-ALG-simultaneous-linear", "Simultaneous linear equations", A, ["T-simultane
   chk="x,y=sp.symbols('x y'); assert sp.solve([3*x+2*y-16,5*x-4*y-1],[x,y])=={x:3,y:sp.Rational(7,2)}")
 
 N("N-ALG-simultaneous-quadratic", "One linear and one quadratic equation", A, ["T-simultaneous", "T-intersections"], ["1.02c", "1.02q"],
-  "Make one unknown the subject of the LINEAR equation, substitute into the quadratic, solve the resulting quadratic, then find the matching value of the other unknown for each solution (pair them).",
+  "Make one unknown the subject of the LINEAR equation (the one with no squares). Substitute into the quadratic and solve the resulting quadratic. Then find the matching value of the other unknown for each solution (pair them).",
   ("Solve y = 2x − 1 and x² + y² = 10.",
    "Substitute y = 2x − 1 into the second equation.",
    "x² + (2x − 1)² = 10 ⇒ 5x² − 4x − 9 = 0 ⇒ (5x − 9)(x + 1) = 0.",
@@ -177,7 +177,7 @@ N("N-QUAD-tangent-condition", "A line meets a curve: the discriminant decides ho
   [("Intersection points satisfy both equations: substitute.", "N-ALG-simultaneous-quadratic"),
    ("The number of real solutions is set by the discriminant.", "N-QUAD-discriminant"),
    ("One solution means the line meets the curve at exactly one point; for a quadratic curve and a non-vertical line that is a tangent.", "F-FUNCTION")],
-  beyond=["⚠ 'Meets exactly once' equals 'tangent' for a parabola or circle and a line, but not in general: a cubic can be crossed (not touched) at one point, and a line can be tangent at one point and cross elsewhere."],
+  beyond=["⚠ For a line and a parabola or circle, 'meets exactly once' means the same as 'tangent'. This is not true in general. A cubic can be crossed (not touched) at one point. A line can be tangent at one point and cross the curve elsewhere."],
   tpl=["line-meets-curve-discriminant", "discriminant-roots"],
   chk="x,c=sp.symbols('x c'); assert sp.solve(16-4*(5-c),c)==[1] and sp.solve(x**2-4*x+4,x)==[2]")
 
@@ -187,14 +187,14 @@ N("N-INEQ-linear", "Solving linear inequalities", I, ["T-solve-inequality", "R-i
    "Subtract 3 from all three parts.",
    "−8 ≤ −2x < 6. Now divide all parts by −2.",
    "Both signs reverse.",
-   "4 ≥ x > −3, i.e. −3 < x ≤ 4."),
+   "4 ≥ x > −3, which is written −3 < x ≤ 4."),
   [("Adding the same number to all parts keeps each inequality.", "F-ORDER"),
    ("Dividing by a negative reverses each inequality.", "N-NUM-inequality-flip")],
   tpl=["inequality-region", "quadratic-inequality", "stationary-points-nature"], kw=r"linear|\d\s*x\s*[<>≤≥]|<|>",
   chk="x=sp.symbols('x'); a=sp.solve_univariate_inequality(-5<=3-2*x,x,relational=False); b=sp.solve_univariate_inequality(3-2*x<9,x,relational=False); assert a.intersect(b)==sp.Interval.Lopen(-3,4)")
 
 N("N-INEQ-quadratic", "Solving quadratic inequalities", I, ["T-solve-inequality", "R-inequality-rules"], ["1.02g", "1.02p"],
-  "To solve ax² + bx + c > 0 (or < 0): find the roots (critical values), sketch the parabola, and read off where the curve is above (or below) the x-axis. For a > 0: > 0 outside the roots, < 0 between them.",
+  "To solve ax² + bx + c > 0 (or < 0), first find the roots (the critical values). Sketch the parabola. Read off where the curve is above (or below) the x-axis. For a > 0: > 0 outside the roots, < 0 between them.",
   ("Solve x² − x − 6 > 0.",
    "Find the critical values: x² − x − 6 = (x − 3)(x + 2) = 0.",
    "Sketch: ∪-shaped, crossing at −2 and 3. Where is it above the axis?",
@@ -235,7 +235,7 @@ N("N-INEQ-region", "Inequalities as regions of the plane", I, ["R-inequality-rul
   chk="assert (0>0-4) and (0<=2) and not (1<=2-2)")
 
 N("N-QUAD-discriminant-parameter", "Discriminant conditions with an unknown constant", Q, ["R-discriminant", "T-solve-inequality"], ["1.02d", "1.02g"],
-  "To find the values of k for which a quadratic has two / no real roots, form Δ in terms of k and solve the inequality Δ > 0 or Δ < 0 (a quadratic inequality in k). 'Real roots' (not 'distinct') means Δ ≥ 0.",
+  "Suppose you need the values of k for which a quadratic has two real roots, or none. Form the discriminant Δ = b² − 4ac in terms of k. Then solve the inequality Δ > 0 or Δ < 0 (a quadratic inequality in k). 'Real roots' (not 'distinct') means Δ ≥ 0.",
   ("Find the set of values of k for which x² + kx + k + 3 = 0 has no real roots.",
    "Δ = k² − 4(k + 3).",
    "Solve k² − 4k − 12 < 0. Factorise: (k − 6)(k + 2) < 0.",

@@ -2,10 +2,10 @@
 from lib import I
 
 I("IDEA-laws-preserved", "Number and proof", "Extend definitions so the old laws keep working",
-  "When a symbol is extended to new cases (negative numbers, zero and negative powers, fractional powers, 0!, sin of obtuse angles), mathematicians choose the one meaning that keeps the existing laws true. The 'strange' rules are forced, not invented.",
+  "Sometimes a symbol is extended to new cases: negative numbers, zero and negative powers, fractional powers, 0!, sin of obtuse angles. Then mathematicians choose the one meaning that keeps the existing laws true. The 'strange' rules are forced, not invented.",
   ["N-NUM-neg-times-neg", "N-IND-zero", "N-IND-negative", "N-IND-fractional", "N-BIN-factorial", "N-TRIG-right-triangle", "N-EXP-function"])
 I("IDEA-zero-product", "Algebra", "Make one side zero and factorise",
-  "Because a product is zero only when a factor is zero, almost every equation is solved by collecting terms on one side and factorising — never by dividing by something that might be zero.",
+  "A product is zero only when a factor is zero. So almost every equation is solved by collecting terms on one side and factorising. It is never solved by dividing by something that might be zero.",
   ["N-NUM-zero-product", "N-NUM-no-division-by-zero", "N-QUAD-solve-factorise", "N-POLY-cubic-factorise", "N-KIN-two-bodies", "N-EXAM-hence"])
 I("IDEA-equivalence", "Algebra", "Reversible steps keep solutions; irreversible steps need a check",
   "Adding, and multiplying by a non-zero number, are reversible (⇔). Squaring, multiplying by an expression that might be 0, and combining logs are not (⇒ only), so they can add false solutions that must be checked.",
@@ -35,16 +35,16 @@ I("IDEA-pythagoras-distance", "Coordinate geometry", "Distance is Pythagoras",
   "Every length in coordinates or vectors — distance, radius, magnitude, tangent length — is Pythagoras on the coordinate differences.",
   ["N-COORD-distance", "N-CIRC-equation", "N-VEC-magnitude", "N-VEC-distance", "N-CIRC-tangent-from-point", "N-TRIG-pythagorean"])
 I("IDEA-gradient-ratio", "Coordinate geometry", "Gradient is a ratio fixed by an angle",
-  "rise/run is constant along a line because of similar triangles; parallel means equal gradients, perpendicular means m₁m₂ = −1, and tan θ is the gradient at angle θ.",
+  "rise/run is constant along a line because of similar triangles. Parallel means equal gradients. Perpendicular means m₁m₂ = −1. tan θ is the gradient of a line at angle θ.",
   ["N-COORD-gradient", "N-COORD-parallel", "N-COORD-perpendicular", "N-TRIG-tan", "N-DIFF-tangent", "N-DIFF-normal"])
 I("IDEA-circle-perp", "Circles", "Circle facts are right angles in disguise",
-  "Angle in a semicircle, tangent ⊥ radius, perpendicular bisector of a chord through the centre: each gives a perpendicular, i.e. gradients multiplying to −1.",
+  "Angle in a semicircle, tangent ⊥ radius, perpendicular bisector of a chord through the centre: each gives a perpendicular, so the two gradients multiply to −1.",
   ["N-CIRC-semicircle", "N-CIRC-perp-chord", "N-CIRC-tangent-radius", "N-CIRC-three-points"])
 I("IDEA-choose-count", "Binomial expansion", "Expanding is choosing",
   "Multiplying out (a + b)ⁿ chooses a or b from each bracket, so coefficients count choices: ⁿCr. The same count gives binomial probabilities.",
   ["N-BIN-nCr", "N-BIN-theorem", "N-BIN-general-term", "N-BIN-pascal", "N-DIST-binomial-formula", "N-BIN-probability-link"])
 I("IDEA-unit-circle", "Trigonometry", "sin and cos are coordinates on the unit circle",
-  "Defining cos θ and sin θ as the x and y of a point on the unit circle gives every trig property at once: ranges, signs, symmetries, periodicity, the Pythagorean identity, and the sine and cosine rules.",
+  "Define cos θ and sin θ as the x and y of a point on the unit circle (the circle of radius 1 centred at the origin). This one definition gives every trig property at once. It gives the ranges, signs, symmetries, periodicity (repeating every 360°), the Pythagorean identity, and the sine and cosine rules.",
   ["N-TRIG-right-triangle", "N-TRIG-pythagorean", "N-TRIG-range", "N-TRIG-symmetry", "N-TRIG-period", "N-TRIG-graphs", "N-TRIG-cosine-rule"])
 I("IDEA-trig-chain", "Trigonometry", "Trig equation chain: identity → quadratic → reject → symmetry → interval",
   "Most trig equations reduce to one function by an identity, then to a quadratic, then to basic equations whose solutions come from symmetry and the period.",
@@ -92,7 +92,7 @@ I("IDEA-n2l-each-body", "Forces", "Draw the forces, then F = ma for each body (o
   "Every mechanics problem is: choose bodies, list all forces with directions, write resultant = ma along the motion, then use kinematics.",
   ["N-FORCE-n2", "N-FORCE-connected-line", "N-FORCE-pulley", "N-FORCE-string-breaks", "N-FORCE-normal-n3", "N-FORCE-friction"])
 I("IDEA-models", "Modelling", "Every model is a set of named simplifications",
-  "Particle, light inextensible string, smooth surface, constant g, linear or exponential growth: each removes one real effect, and criticising a model means naming the effect and its consequence.",
+  "Particle, light inextensible string, smooth surface, constant g, linear or exponential growth: each removes one real effect. Criticising a model means naming the effect and its consequence.",
   ["N-MOD-particle", "N-MOD-strings-surfaces", "N-MOD-critique", "N-EXP-models", "N-COORD-line-models", "N-DIST-binomial-conditions"])
 I("IDEA-exam-separate", "Exam conventions", "Exam rules are separate from the mathematics",
   "What counts as enough working (DR, show that, hence, determine), accuracy and context are conventions about marks; they never change what is true.",

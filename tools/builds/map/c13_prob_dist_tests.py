@@ -53,12 +53,12 @@ N("N-PROB-diagrams", "Tree diagrams, Venn diagrams and two-way tables", P, ["T-p
    "24/90 + 24/90 = 48/90 = 8/15."),
   [("Multiplying along a branch is the product rule for successive stages.", "N-PROB-independence"),
    ("Different routes are mutually exclusive, so add.", "N-PROB-addition")],
-  beyond=["⚠ The second-stage probabilities 'given the first' are conditional probabilities; their general formula P(A|B) = P(A ∩ B)/P(B) is Year 2, but trees and two-way tables use the idea at AS."],
+  beyond=["⚠ The second-stage probabilities 'given the first' are conditional probabilities. Their general formula P(A|B) = P(A ∩ B)/P(B) is Year 2. Trees and two-way tables use the idea at AS."],
   tpl=["venn-two-way-conditional", "discrete-distribution-combined"],
   chk="assert sp.Rational(4,10)*sp.Rational(6,9)*2==sp.Rational(8,15)")
 
 N("N-DIST-discrete", "Discrete probability distributions", D, ["R-prob-rules", "T-probability"], ["2.04a"],
-  "A discrete random variable X takes values x₁, x₂, … with probabilities that are ≥ 0 and add to 1. A table or formula (e.g. P(X = x) = kx) defines it; use ΣP = 1 to find unknown constants.",
+  "A discrete random variable X takes values x₁, x₂, … with probabilities that are ≥ 0 and add to 1. A table or formula (for example P(X = x) = kx) defines it; use ΣP = 1 to find unknown constants.",
   ("P(X = x) = kx for x = 1, 2, 3, 4. Find k and P(X ≥ 3).",
    "ΣP = k(1 + 2 + 3 + 4) = 1.",
    "k = 1/10.",
@@ -71,7 +71,7 @@ N("N-DIST-discrete", "Discrete probability distributions", D, ["R-prob-rules", "
   chk="assert sp.Rational(1,10)*(1+2+3+4)==1 and sp.Rational(7,10)==sp.Rational(3+4,10)")
 
 N("N-DIST-binomial-conditions", "When is a binomial model appropriate?", D, ["S-binomial-conditions", "F-binomial-dist"], ["2.04b"],
-  "X ~ B(n, p) models the number of successes when: there is a fixed number n of trials; each trial has two outcomes (success/failure); trials are independent; the probability p of success is the same for every trial. Criticise in context: which condition might fail, and why.",
+  "X ~ B(n, p) models the number of successes when four conditions hold. There is a fixed number n of trials. Each trial has two outcomes (success/failure). Trials are independent. The probability p of success is the same for every trial. Criticise in context: which condition might fail, and why.",
   ("X is the number of a family's 6 children who catch flu one winter. Explain why B(6, 0.2) may not be a good model.",
    "Check each condition.",
    "Are the children's outcomes independent?",
@@ -146,7 +146,7 @@ N("N-HT-p-value-test", "Carrying out a binomial test with a tail probability", H
   chk="c=float(sum(sp.binomial(20,i)*sp.Rational(3,10)**i*sp.Rational(7,10)**(20-i) for i in range(10))); assert abs(c-0.9520)<5e-5 and abs(1-c-0.0480)<5e-5")
 
 N("N-HT-critical-region", "Critical regions and the actual significance level", H, ["T-critical-region", "T-hypothesis-test"], ["2.05a", "2.05b"],
-  "The critical (rejection) region is the set of values of X for which H₀ would be rejected: the most extreme values whose tail probability is ≤ α. Show the two boundary probabilities. The actual significance level is the probability of landing in the critical region when H₀ is true.",
+  "The critical (rejection) region is the set of values of X for which H₀ would be rejected. It is the most extreme values, whose tail probability is ≤ α. Show the two boundary probabilities. The actual significance level is the probability of landing in the critical region when H₀ is true.",
   ("H₀: p = 1/6, H₁: p < 1/6, n = 50, α = 5%. Find the critical region and the actual significance level.",
    "Under H₀, X ~ B(50, 1/6). Find P(X ≤ k) for small k.",
    "P(X ≤ 3) ≈ 0.0238; P(X ≤ 4) ≈ 0.0643.",
@@ -172,7 +172,7 @@ N("N-HT-two-tailed", "Two-tailed tests", H, ["T-hypothesis-test", "S-hypothesis-
   chk="c=float(sum(sp.binomial(30,i)*sp.Rational(1,2)**30 for i in range(21))); assert abs(1-c-0.0214)<5e-5")
 
 N("N-HT-conclusion", "Writing the conclusion: non-assertive and in context", H, ["S-hypothesis-language", "V-context"], ["2.05b", "2.05c"],
-  "State the decision about H₀ ('reject H₀' / 'do not reject H₀'), then a conclusion in context that is not definite: 'there is sufficient evidence to suggest that the proportion of … has increased' (or 'insufficient evidence'). Never 'proves' or 'H₀ is true'.",
+  "State the decision about H₀ ('reject H₀' / 'do not reject H₀'). Then give a conclusion in context that is not definite. For example: 'there is sufficient evidence to suggest that the proportion of … has increased' (or 'insufficient evidence'). Never 'proves' or 'H₀ is true'.",
   ("A test gives P(X ≤ 4) = 0.081 with α = 5% and H₁: p < 0.25 (p = proportion of trains that are late). Write the decision and conclusion.",
    "Compare 0.081 with 0.05.",
    "0.081 > 0.05: do not reject H₀.",

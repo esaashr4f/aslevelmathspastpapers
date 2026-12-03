@@ -68,7 +68,7 @@ N("N-CIRC-three-points", "The circle through three points", "Circles", ["R-circl
   chk="assert all((px-3)**2+(py-4)**2==25 for px,py in [(0,0),(6,0),(0,8)])")
 
 N("N-CIRC-tangent-from-point", "Tangents from an external point", "Circles", ["R-circle-properties", "T-line-circle"], ["1.03f"],
-  "From a point P outside a circle with centre O and radius r there are two tangents; each has length √(OP² − r²), since the tangent is perpendicular to the radius at the point of contact.",
+  "From a point P outside a circle with centre O and radius r there are two tangents. Each has length √(OP² − r²), because the tangent is perpendicular to the radius at the point of contact.",
   ("Find the length of a tangent from P(7, 1) to the circle (x − 1)² + (y + 7)² = 36.",
    "OP² = 6² + 8² = 100.",
    "The radius, tangent and OP form a right-angled triangle with hypotenuse OP.",
