@@ -40,7 +40,7 @@ N("N-NUM-neg-times-neg", "Negative times negative is positive", A, ["T-expand-fa
    "(−1)×1 + (−1)(−1) = 0, and (−1)×1 = −1. So (−1)(−1) is the number that adds to −1 to give 0.",
    "(−1)(−1) = 1, because (−1)(1 + (−1)) = 0 gives −1 + (−1)(−1) = 0, and the only number that adds to −1 to make 0 is 1."),
   [("ab + (−a)b = (a + (−a))b = 0 × b = 0, by the distributive law and a × 0 = 0.", "N-NUM-times-zero"),
-   ("So (−a)b is a number that adds to ab to give 0. A number has only one negative: if x + y = 0 and x + z = 0, add z to both sides of the first to get x + y + z = z; regroup as (x + z) + y = z; since x + z = 0 this is y = z. So (−a)b = −(ab).", "F-ARITHMETIC"),
+   ("So (−a)b is a number that adds to ab to give 0. A number has only one negative. Suppose x + y = 0 and x + z = 0. Add z to both sides of the first: x + y + z = z. Regroup: (x + z) + y = z. Since x + z = 0, this says y = z. So (−a)b = −(ab).", "F-ARITHMETIC"),
    ("Apply this twice: (−a)(−b) = −(a(−b)) = −(−(ab)).", "F-ARITHMETIC"),
    ("−(−c) = c, because c + (−c) = 0 says c is the negative of −c.", "F-ARITHMETIC")],
   notes="The rule is forced, not chosen: if (−1)(−1) were −1, the distributive law would break. Mathematicians kept the distributive law and accepted the consequence.",

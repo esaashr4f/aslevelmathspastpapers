@@ -38,7 +38,7 @@ W("WHY-plus-c", "Why does an indefinite integral need + c?",
   [("Integration asks: which functions have derivative f?", "F-INTEGRAL"),
    ("Adding a constant does not change a gradient: d/dx(F + c) = F′ + 0 = F′.", "N-DIFF-sum-multiple"),
    ("Conversely, suppose G is another answer. Then D = G − F has derivative f − f = 0 at every x.", "N-DIFF-sum-multiple"),
-   ("A function whose gradient is 0 at every point of an interval is constant: if D(p) ≠ D(q), the graph would have to rise or fall somewhere between p and q, and there its gradient would not be 0. ⚠ Making this exact needs the mean value theorem, proved beyond AS; at AS it is taken as given.", "F-INTEGRAL"),
+   ("A function whose gradient is 0 at every point of an interval is constant. If D(p) ≠ D(q), the graph would have to rise or fall somewhere between p and q. There its gradient would not be 0. ⚠ Making this exact needs the mean value theorem, proved beyond AS; at AS it is taken as given.", "F-INTEGRAL"),
    ("So G = F + c for some constant c. The complete answer is the family F + c, and one extra fact (a point on the curve) picks out c.", "F-EQUALITY")],
   ["N-INT-plus-c"])
 
