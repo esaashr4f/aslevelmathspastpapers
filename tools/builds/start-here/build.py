@@ -69,7 +69,7 @@ sections = [
    "**Exact.** Give the true value, not a rounded decimal. Keep square roots, π, e, logs and fractions. √13 is exact; 3.61 is not. 1/3 is exact; 0.333 is not.",
    "**In context.** Your sentence must name the real things in the question, not only the letters. Not \"reject H₀\", but \"there is evidence that the proportion of shoppers who buy coffee has increased\".",
    "**Hence.** Use the result of the previous part as your starting point. Another method usually earns 0, even if it reaches the right answer. **Hence or otherwise** means the previous result is the quick route, but any correct method gets full marks.",
-   "**Determine** means you must justify each result with working. **Find** and **Calculate** let a correct bare answer score, but a wrong bare answer scores 0, so working protects you. **State** and **Write down** need no working."],
+   "**Determine** means you must justify each result with working. **Find** and **Calculate** can give some or all marks for a correct answer with no working, but a wrong answer with no working scores 0, so working protects you. **State** and **Write down** need no working."],
   "next": "#exam-writing"},
  {"id": "large-data-set", "title": "The Large Data Set",
   "body": [
