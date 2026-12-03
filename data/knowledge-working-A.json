@@ -37,16 +37,16 @@
     "Step 3 (why ⁿCr = n!/(r!(n − r)!)): line up all n brackets in order: n! orderings. Calling the first r 'the b-brackets' gives a choice, but each choice is produced r! × (n − r)! times (shuffle the chosen ones among themselves and the unchosen ones among themselves). So the number of distinct choices is n!/(r!(n − r)!).",
     "Step 4 (add up over r): (a + b)ⁿ = Σ (r = 0 to n) ⁿCr aⁿ⁻ʳbʳ. This is the booklet formula. Check with r = 0: ⁿC₀ = n!/(0!n!) = 1, which is why 0! = 1 was the sensible definition.",
     "Step 5 (symmetry): choosing which r brackets give b is the same as choosing which n − r give a, so ⁿCr = ⁿCₙ₋ᵣ. This is why the coefficients read the same forwards and backwards (1, 4, 6, 4, 1).",
-    "Step 6 (Pascal's rule): a choice of r from n either includes a particular object (then choose r − 1 from the other n − 1) or excludes it (choose r from the other n − 1). So ⁿCr = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cr: each entry of Pascal's triangle is the sum of the two above it.",
+    "Step 6 (Pascal's rule): fix one particular object. A choice of r from n either includes it (then choose r − 1 from the other n − 1) or excludes it (choose r from the other n − 1). So ⁿCr = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cr: each entry of Pascal's triangle is the sum of the two above it.",
     "Step 7 (substituting a real bracket like (2 − 5x)): the formula is about any two quantities. Put a = 2 and b = −5x, keeping the minus sign and the coefficient inside b, so bʳ = (−5x)ʳ = (−5)ʳxʳ. This is the step where most marks are lost: the whole of b is raised to the power, in a bracket."
    ],
-   "statement": "For any numbers or expressions a and b and any positive integer n: (a + b)ⁿ = Σ (r = 0 to n) ⁿCr aⁿ⁻ʳbʳ, where ⁿCr = n!/(r!(n − r)!) is the number of ways to choose r objects from n. The general term (the one containing bʳ) is ⁿCr aⁿ⁻ʳbʳ. There are n + 1 terms, the powers of a and b in each term add to n, the coefficients are symmetric (ⁿCr = ⁿCₙ₋ᵣ), and they form row n of Pascal's triangle.",
+   "statement": "For any numbers or expressions a and b and any positive integer n: (a + b)ⁿ = Σ (r = 0 to n) ⁿCr aⁿ⁻ʳbʳ, where ⁿCr = n!/(r!(n − r)!) is the number of ways to choose r objects from n. The general term (the one containing bʳ) is ⁿCr aⁿ⁻ʳbʳ. There are n + 1 terms. The powers of a and b in each term add to n. The coefficients are symmetric (ⁿCr = ⁿCₙ₋ᵣ), and they form row n of Pascal's triangle.",
    "beyond_as": [
-    "⚠ At AS, n is a positive integer and the expansion stops after n + 1 terms. For negative or fractional n (A-level Year 2, for example (1 + x)^(−1) = 1 − x + x² − …) the series never stops and is only valid for |x| < 1 (when the second term is scaled so the bracket is (1 + bx), for |bx| < 1). AS questions never ask for this.",
+    "⚠ At AS, n is a positive integer and the expansion stops after n + 1 terms. For negative or fractional n (A-level Year 2, for example (1 + x)^(−1) = 1 − x + x² − …) the series never stops. It is then only valid for |x| < 1 (when the second term is scaled so the bracket is (1 + bx), for |bx| < 1). AS questions never ask for this.",
     "⚠ ⁿCr written with n not a positive integer still makes sense as n(n − 1)…(n − r + 1)/r!, but NOT as a count of choices. The factorial form n!/(r!(n − r)!) only works for whole numbers 0 ≤ r ≤ n.",
     "⚠ The formula assumes ab = ba (ordinary numbers). For objects that do not commute (matrices, operators in quantum mechanics) (a + b)² ≠ a² + 2ab + b² in general."
    ],
-   "history": "Binomial coefficients arranged in a triangle were known long before Pascal: al-Karaji (Baghdad, around 1000) and Jia Xian (China, 11th century, recorded by Yang Hui in 1261) used them for expanding powers and extracting roots. Blaise Pascal's Traité du triangle arithmétique (written 1654, published 1665) proved its properties systematically and linked them to counting chances, which is the link to the binomial distribution. Isaac Newton (around 1665) extended the expansion to fractional and negative powers, where it becomes an infinite series.",
+   "history": "Binomial coefficients arranged in a triangle were known long before Pascal. Al-Karaji (Baghdad, around 1000) and Jia Xian (China, 11th century, recorded by Yang Hui in 1261) used them for expanding powers and extracting roots. Blaise Pascal's Traité du triangle arithmétique (written 1654, published 1665) proved its properties systematically and linked them to counting chances, which is the link to the binomial distribution. Isaac Newton (around 1665) extended the expansion to fractional and negative powers, where it becomes an infinite series.",
    "uses": [
     "Write down the first few terms of (a + bx)ⁿ in ascending powers of x {binomial-expansion}, for example [P2 jun2019 4(a)], [P2 jun2023 4(a)], [P1 specimen 10(a)].",
     "Find one specific term or coefficient using the general term ⁿCr aⁿ⁻ʳbʳ {binomial-expansion}, for example [P1 jun2022 1], [P1 jun2024 4(a)], [P1 jun2025 5(a)].",
@@ -57,7 +57,7 @@
    ],
    "working": {
     "what_examiners_expect": [
-     "Each term written as coefficient × power of a × power of b, with b in a bracket including its sign and number: 5 × 2⁴ × (−5x), not 5 × 2⁴ × −5x² or 5 × 2⁴ × 5x [P2 jun2019 4(a)].",
+     "Write each term as coefficient × power of a × power of b, with b in a bracket including its sign and number. So write 5 × 2⁴ × (−5x), not 5 × 2⁴ × −5x² or 5 × 2⁴ × 5x [P2 jun2019 4(a)].",
      "The M1 is for at least two terms with the correct binomial coefficients and the correct powers of both parts of the bracket. The A marks are for simplified coefficients [P2 jun2019 4(a)], [P2 jun2023 4(a)]. M1 is a method mark: it is given for a correct method, even if a number goes wrong later.",
      "When a TERM is asked for, give coefficient and power of x together (−720x³), not −720 alone [P1 jun2022 1], [P1 jun2024 4(a)].",
      "When a COEFFICIENT is asked for, the number is the answer (41472); 41472x⁷ is condoned but 41472x² is not [P1 jun2025 5(a)]. To condone means the examiner lets that slip pass without losing a mark in that part.",
@@ -190,7 +190,7 @@
      "Giving 792 or 792a⁷ instead of the full term 792a⁷b⁵ [P1 jun2024 4(a)] (examiners' report).",
      "Using kx instead of kx/3 is treated as a misread and penalised (MR −2) [P2 jun2023 4(a)]. MR means \"misread\": you copied a number from the question wrongly, and are marked on your version, usually with marks taken off."
     ],
-    "dr": "The binomial expansion itself has not been examined under 'detailed reasoning', but it appears inside DR 'show that' work: in [P1 jun2024 7(a)] the expansion of (x + 2)⁴ − 6(x + 2)² − 16 had to be written out fully enough to reach the given x⁴ + 8x³ + 18x² + 8x − 24, and the examiners' report says marks were lost for omitting the −16 or claiming non-equivalent lines were equal. DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
+    "dr": "The binomial expansion itself has not been examined under 'detailed reasoning', but it appears inside DR 'show that' work. In [P1 jun2024 7(a)] the expansion of (x + 2)⁴ − 6(x + 2)² − 16 had to be written out fully enough to reach the given x⁴ + 8x³ + 18x² + 8x − 24. The examiners' report says marks were lost for omitting the −16 or claiming non-equivalent lines were equal. DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
    },
    "worked_example": {
     "question": "Find the first three terms, in ascending powers of x, of (3 − x/2)⁶. Give each coefficient as an exact number. [3 marks]",
@@ -288,10 +288,10 @@
    "beyond_as": [
     "⚠ For a negative base and a fractional index, the laws break. (−8)^(1/3) = −2 as a real cube root, but (−8)^(2/6) 'should' be the same index and ((−8)²)^(1/6) = 64^(1/6) = 2. Different answers for the 'same' power. This is why the spec and exam use a > 0 whenever the index is not an integer. (Python even returns a complex number for (−8)**(1/3).)",
     "⚠ 0⁰ is left undefined in analysis (it is set to 1 by convention in combinatorics and in the binomial theorem). 0⁻¹ is undefined.",
-    "⚠ Irrational indices such as 2^√2 are not covered by the p/q definition. They are defined as limits (or as e^(√2 ln 2)), which is how the exponential function aˣ is defined for all real x at A level — the laws still hold, but the justification is different.",
+    "⚠ Irrational indices such as 2^√2 are not covered by the p/q definition. They are defined as limits (or as e^(√2 ln 2)). This is how the exponential function aˣ is defined for all real x at A level. The laws still hold, but the justification is different.",
     "⚠ √(x²) = |x|, not x. At AS, x is usually positive in these questions so the distinction never bites, but it is not true for negative x."
    ],
-   "history": "Integer powers are ancient, but writing them as raised numbers is due to René Descartes (La Géométrie, 1637). Nicole Oresme (14th century) already experimented with fractional powers. John Wallis (Arithmetica Infinitorum, 1656) and Isaac Newton (letter to Oldenburg, 1676) made negative and fractional indices standard, explicitly on the grounds that the laws should keep working — exactly the 'extend by consistency' argument above.",
+   "history": "Integer powers are ancient, but writing them as raised numbers is due to René Descartes (La Géométrie, 1637). Nicole Oresme (14th century) already experimented with fractional powers. John Wallis (Arithmetica Infinitorum, 1656) and Isaac Newton (letter to Oldenburg, 1676) made negative and fractional indices standard. They did so explicitly because the laws should keep working: exactly the 'extend by consistency' argument above.",
    "uses": [
     "Rewrite terms like 5/x³ or 4√x as kxⁿ before differentiating {differentiate-powers} or integrating {integrate-powers}: [P1 jun2019 1(a)], [P1 nov2020 1(a)], [P1 jun2018 4(b)], [P1 specimen 5(b)(i)].",
     "Simplify or express in a required form {indices-surds}: [P1 jun2018 1(i)], [P1 jun2024 9], [P1 jun2026 1(a)].",
@@ -453,7 +453,7 @@
      "Term-by-term division of the numerator by the denominator (invalid) gained nothing [P1 jun2024 9] (examiners' report).",
      "In 2018 a final answer still containing ∫ or dx lost the last B1 [P1 jun2018 4(b)]."
     ],
-    "dr": "Under DR the index manipulation itself must be shown: [P1 jun2018 1(i)] (intermediate step or M0 A0), [P1 jun2024 9] (marked as DR in the scheme even though the paper does not print it — factorising steps required), [P1 jun2025 1(c)] (the equation 3z − 10 = 4 must appear). In [P2 jun2018 8] the answer a = 27 with no working scores 0/9."
+    "dr": "Under DR the index manipulation itself must be shown. In [P1 jun2018 1(i)] it was an intermediate step or M0 A0. [P1 jun2024 9] was marked as DR in the scheme even though the paper does not print it, so factorising steps were required. In [P1 jun2025 1(c)] the equation 3z − 10 = 4 must appear. In [P2 jun2018 8] the answer a = 27 with no working scores 0/9."
    },
    "worked_example": {
     "question": "y = (2x − 3√x)/x². (a) Write y in the form ax^p + bx^q. (b) Hence find dy/dx and its exact value when x = 4. [5 marks]",
@@ -552,7 +552,7 @@
     "Why √a + √b ≠ √(a + b): try a = b = 1: √1 + √1 = 2 but √2 ≈ 1.414. The product rule comes from (xy)² = x²y²; there is no corresponding rule for sums because (x + y)² = x² + 2xy + y² has an extra 2xy.",
     "Rationalising k/√a: multiply by √a/√a. Denominator becomes a, a whole number.",
     "Rationalising k/(p + q√r): we need something which, multiplied by p + q√r, kills the surd. The difference of two squares does it: (p + q√r)(p − q√r) = p² − q²r, which is rational. So multiply top and bottom by the conjugate p − q√r. How you'd think of it: '(something)(something) with the surd squared and the cross terms cancelling' — that is exactly a difference of two squares.",
-    "Why bother? (i) Exam answers are required in the form a + b√c, which is unique: if a + b√c = d + e√c with a, b, d, e rational and √c irrational, then a = d and b = e (otherwise √c = (a − d)/(e − b) would be rational). (ii) Before calculators, dividing by 1.414… was hard; multiplying was easy."
+    "Why bother? (i) Exam answers are required in the form a + b√c, and this form is unique. Suppose a + b√c = d + e√c with a, b, d, e rational and √c irrational. Then a = d and b = e (otherwise √c = (a − d)/(e − b) would be rational). (ii) Before calculators, dividing by 1.414… was hard; multiplying was easy."
    ],
    "statement": "For a, b ≥ 0: √(ab) = √a√b; for a ≥ 0, b > 0: √(a/b) = √a/√b. In general √(a + b) ≠ √a + √b. To rationalise k/(p + q√r), multiply numerator and denominator by p − q√r, giving k(p − q√r)/(p² − q²r). Here p, q, r, k are rational, r > 0 not a perfect square.",
    "beyond_as": [
@@ -846,9 +846,9 @@
    ],
    "working": {
     "what_examiners_expect": [
-     "Write the three-term quadratic = 0 on the page before solving (it is the M1 in [P2 jun2023 4(b)], and the solving M1 in [P2 jun2025 7(b)] depends on both earlier M marks). M1 is a method mark: it is given for a correct method, even if a number goes wrong later.",
-     "Calculator solving (BC) is allowed for the final value in these 'Determine' questions, but the exact form must be given and the root chosen with a reason: positive k only [P2 jun2023 4(b)]. a > 5 justified [P2 jun2025 7(b)]. BC means \"by calculator\": the value may come straight from a calculator function, with no working shown.",
-     "If the paper says 'detailed reasoning', write the formula with your numbers substituted: x = (−(−16) ± √((−16)² − 4(5)(−12)))/(2 × 5) — a calculator root alone would score 0 under DR (see the DR rule in “Solving quadratics”). DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
+     "Write the three-term quadratic = 0 on the page before solving. It is the M1 in [P2 jun2023 4(b)], and the solving M1 in [P2 jun2025 7(b)] depends on both earlier M marks. M1 is a method mark: it is given for a correct method, even if a number goes wrong later.",
+     "Calculator solving (BC) is allowed for the final value in these 'Determine' questions. But the exact form must be given and the root chosen with a reason: positive k only [P2 jun2023 4(b)]. a > 5 justified [P2 jun2025 7(b)]. BC means \"by calculator\": the value may come straight from a calculator function, with no working shown.",
+     "If the paper says 'detailed reasoning', write the formula with your numbers substituted: x = (−(−16) ± √((−16)² − 4(5)(−12)))/(2 × 5). A calculator root alone would score 0 under DR (see the DR rule in “Solving quadratics”). DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
     ],
     "mark_lines": [
      {
@@ -981,7 +981,7 @@
      "kind": "established result"
     },
     {
-     "statement": "A line is a tangent to a curve (at AS, a quadratic curve or circle) where it meets it at exactly one point, that is, the equation for the intersections has a repeated root.",
+     "statement": "A line is a tangent to a curve (at AS, a quadratic curve or circle) where it meets it at exactly one point. That is, the equation for the intersections has a repeated root.",
      "kind": "definition"
     },
     {
@@ -989,7 +989,7 @@
      "kind": "convention"
     }
    ],
-   "concrete_case": "Three quadratics with the same a and b: x² − 4x + 3 = 0 has Δ = 16 − 12 = 4 > 0: roots (4 ± 2)/2 = 3 and 1 — the parabola crosses the axis twice. x² − 4x + 4 = 0 has Δ = 16 − 16 = 0: root (4 ± 0)/2 = 2 only — the parabola (x − 2)² touches the axis without crossing it at (2, 0). x² − 4x + 5 = 0 has Δ = 16 − 20 = −4 < 0: √(−4) is not real, so no real roots — the parabola (x − 2)² + 1 sits entirely above the axis, its lowest point is (2, 1). Raising c by 1 each time lifts the curve by 1, and Δ falls by 4 each time.",
+   "concrete_case": "Three quadratics with the same a and b: x² − 4x + 3 = 0 has Δ = 16 − 12 = 4 > 0: roots (4 ± 2)/2 = 3 and 1 — the parabola crosses the axis twice. x² − 4x + 4 = 0 has Δ = 16 − 16 = 0: root (4 ± 0)/2 = 2 only — the parabola (x − 2)² touches the axis without crossing it at (2, 0). x² − 4x + 5 = 0 has Δ = 16 − 20 = −4 < 0. √(−4) is not real, so there are no real roots. The parabola (x − 2)² + 1 sits entirely above the axis, and its lowest point is (2, 1). Raising c by 1 each time lifts the curve by 1, and Δ falls by 4 each time.",
    "derivation": [
     "From the formula, the two roots are (−b + √Δ)/(2a) and (−b − √Δ)/(2a). They differ only in the sign in front of √Δ.",
     "If Δ > 0, √Δ is a positive real number, so the two values are real and different: two distinct real roots.",
@@ -997,12 +997,12 @@
     "If Δ < 0, √Δ is not a real number: no real roots. Graphically the whole parabola is above the axis (a > 0) or below it (a < 0).",
     "Link to completing the square: ax² + bx + c = a[(x + b/(2a))² − Δ/(4a²)]. For a > 0 the minimum value of the quadratic is −Δ/(4a): negative (crosses), zero (touches) or positive (misses) exactly as Δ is >0, =0, <0. Two derivations, same condition — that is why both routes are accepted in the schemes [P1 jun2018 2(i)], [P1 specimen 7(c)].",
     "Line meets curve: substituting the line into the curve gives one quadratic whose roots are the x- (or y-) coordinates of intersections. Its discriminant decides 2 / 1 (tangent) / 0 intersection points. How you'd think: 'number of intersections' always translates into 'number of roots of one equation'.",
-    "Unknown in the coefficients: if a, b or c contain k, Δ is an expression in k, and 'no real roots' becomes an inequality in k (often itself quadratic, solved by sketching — see “Solving inequalities”)."
+    "Unknown in the coefficients: if a, b or c contain k, then Δ is an expression in k. 'No real roots' becomes an inequality in k (often itself quadratic, solved by sketching; see “Solving inequalities”)."
    ],
    "statement": "For ax² + bx + c = 0 with real a ≠ 0, b, c and Δ = b² − 4ac: Δ > 0 ⇔ two distinct real roots. Δ = 0 ⇔ one repeated real root x = −b/(2a). Δ < 0 ⇔ no real roots. 'Real roots' (at least one) ⇔ Δ ≥ 0. For a line and a curve whose intersection equation is this quadratic, these are 2 intersection points, a tangent, and no intersection.",
    "beyond_as": [
     "⚠ 'No real roots' does not mean 'no roots': when Δ < 0 there are two complex roots (A-level Further Maths). The AS exam always says 'real'.",
-    "⚠ The conditions require a ≠ 0. If a = k, the value k = 0 must be checked separately: for example kx² + 3x + k = 0 with k = 0 is 3x = 0, which HAS a root, so k = 0 must not be included in a 'no real roots' set. In [P2 jun2023 1] the answer k < −3/2 or k > 3/2 already excludes 0.",
+    "⚠ The conditions require a ≠ 0. If a = k, the value k = 0 must be checked separately. For example kx² + 3x + k = 0 with k = 0 is 3x = 0, which HAS a root. So k = 0 must not be included in a 'no real roots' set. In [P2 jun2023 1] the answer k < −3/2 or k > 3/2 already excludes 0.",
     "⚠ 'Tangent ⇔ repeated root' is true for lines meeting quadratic curves and circles. For a cubic a line can be a tangent at one point and cross the curve elsewhere, so 'meets once' and 'tangent' are no longer the same thing.",
     "⚠ The discriminant condition with a ≠ 0 is for real coefficients. With complex coefficients 'positive' has no meaning."
    ],
@@ -1016,7 +1016,7 @@
    ],
    "working": {
     "what_examiners_expect": [
-     "Write b² − 4ac as a separate expression with the correct a, b, c substituted, then the condition (> 0, = 0, < 0). Whether b² − 4ac may sit inside the quadratic formula depends on the scheme: it was NOT given there in [P2 jun2023 1] and [P2 jun2024 3(a)], but [P2 jun2025 4(c)] allowed it. The safe habit is to always write the discriminant on its own line.",
+     "Write b² − 4ac as a separate expression with the correct a, b, c substituted, then the condition (> 0, = 0, < 0). Whether b² − 4ac may sit inside the quadratic formula depends on the scheme. It was NOT given there in [P2 jun2023 1] and [P2 jun2024 3(a)], but [P2 jun2025 4(c)] allowed it. The safe habit is to always write the discriminant on its own line.",
      "Rearrange to ax² + bx + c = 0 first, collecting all x terms: kx² + (2k − 3)x + 2k + 1 = 0 is a B1 on its own [P2 jun2024 3(a)]. B1 is an independent mark: it is given for a correct result on its own, with no method mark needed.",
      "With a parameter in c, use the whole constant: for 2x² − x − 3 = k, c = −3 − k [P1 specimen 7(c)].",
      "Find both critical values of k and then select the correct region from the sign of the quadratic in k [P2 jun2023 1].",
@@ -1301,9 +1301,9 @@
     "Link to the discriminant: expanding a(x + p)² + q gives b = 2ap and c = ap² + q, so b² − 4ac = 4a²p² − 4a(ap² + q) = −4aq. For a > 0, Δ and q have opposite signs, which is the same three-way condition.",
     "Link to transformations: y = a(x + p)² + q is y = x² stretched vertically by a, translated by the vector (−p, q). So the vertex (0, 0) of y = x² moves to (−p, q)."
    ],
-   "statement": "For y = a(x + p)² + q (a ≠ 0): the turning point is (−p, q). It is a minimum if a > 0 and a maximum if a < 0. The line of symmetry is x = −p. The minimum (or maximum) value of y is q. For a > 0, a(x + p)² + q = 0 has two distinct real roots if q < 0, one repeated root if q = 0, and no real roots if q > 0 (reverse the conditions on q when a < 0).",
+   "statement": "For y = a(x + p)² + q (a ≠ 0): the turning point is (−p, q). It is a minimum if a > 0 and a maximum if a < 0. The line of symmetry is x = −p. The minimum (or maximum) value of y is q. For a > 0, a(x + p)² + q = 0 has two distinct real roots if q < 0, one repeated root if q = 0, and no real roots if q > 0. Reverse the conditions on q when a < 0.",
    "beyond_as": [
-    "⚠ The minimum value q is the minimum over ALL real x. If x is restricted (for example a time t between two values, or x ≥ 0), the least value on that interval may be at an end point instead — always check the vertex lies inside the allowed range [P2 nov2020 11(c)].",
+    "⚠ The minimum value q is the minimum over ALL real x. If x is restricted (for example a time t between two values, or x ≥ 0), the least value on that interval may be at an end point instead. Always check the vertex lies inside the allowed range [P2 nov2020 11(c)].",
     "⚠ The 'no real roots when q > 0' argument uses a > 0. For a < 0 it is q < 0 that gives no real roots (the curve's maximum is below the axis)."
    ],
    "history": null,
@@ -1316,7 +1316,7 @@
    ],
    "working": {
     "what_examiners_expect": [
-     "When the part says 'state', read the answer from the previous completed square — differentiating again was unnecessary (though accepted) [P2 jun2019 2(b)], and recalculating the discriminant wasted time [P2 jun2018 4(ii)].",
+     "When the part says 'state', read the answer from the previous completed square. Differentiating again was unnecessary (though accepted) [P2 jun2019 2(b)], and recalculating the discriminant wasted time [P2 jun2018 4(ii)].",
      "The vertex coordinates follow through (ft) from your completed square: x = −q, y = r [P2 jun2019 2(b)]. FT (or ft) means \"follow-through\": you can earn the mark with correct work that uses your own wrong earlier answer.",
      "For 'explain fully', all three cases of r (r < 0, r = 0, r > 0) are needed for the A1 [P2 jun2018 4(iii)]. A1 is an accuracy mark: it is given for a correct answer or value, and only if the method mark it relies on was given.",
      "To show a quadratic from a vertex and a root: write k(x − 3)² − 16, use the point to find k, expand to the given answer [P2 jun2025 7(a)]."
@@ -1527,16 +1527,16 @@
     "(⇐) If f(a) = 0 then R = 0, so f(x) ≡ (x − a)q(x): (x − a) is a factor.",
     "(⇒) If (x − a) is a factor, f(x) = (x − a)q(x), so f(a) = 0 × q(a) = 0.",
     "Together: (x − a) is a factor ⇔ f(a) = 0.",
-    "For (ax − b) with a ≠ 0: ax − b = a(x − b/a), and a constant multiple does not affect being a factor, so (ax − b) is a factor ⇔ (x − b/a) is a factor ⇔ f(b/a) = 0. The value to substitute is the x that makes the bracket zero: 2x + 1 = 0 at x = −1/2.",
-    "Finding a factor to try: if f has integer coefficients and (x − a) is a factor with a an integer, then a must divide the constant term (the constant of f is (−a) × constant of q). So test divisors of the constant: ±1, ±2, ±3, ±6 for constant 6."
+    "For (ax − b) with a ≠ 0: ax − b = a(x − b/a), and a constant multiple does not affect being a factor. So (ax − b) is a factor ⇔ (x − b/a) is a factor ⇔ f(b/a) = 0. The value to substitute is the x that makes the bracket zero: 2x + 1 = 0 at x = −1/2.",
+    "Finding a factor to try: suppose f has integer coefficients and (x − a) is a factor with a an integer. Then a must divide the constant term (the constant of f is (−a) × constant of q). So test divisors of the constant: ±1, ±2, ±3, ±6 for constant 6."
    ],
    "statement": "For a polynomial f(x) and constants a, b (a ≠ 0 in the second form): (x − a) is a factor of f(x) ⇔ f(a) = 0. (ax − b) is a factor of f(x) ⇔ f(b/a) = 0. More generally (remainder theorem) the remainder when f(x) is divided by (x − a) is f(a).",
    "beyond_as": [
-    "⚠ The theorem tells you about linear factors with a real root. A cubic with real coefficients always has at least one real root, but a quartic like x⁴ + 1 has no real linear factors at all yet does factorise into real quadratics: (x² + √2x + 1)(x² − √2x + 1).",
-    "⚠ The remainder theorem (the remainder on dividing f(x) by (x − a) is f(a)) is true and is used in the derivation above, but the OCR AS specification (1.02j) lists only the factor theorem. Exam questions ask you to use f(a) = 0 ⇔ (x − a) is a factor, not to find remainders.",
+    "⚠ The theorem tells you about linear factors with a real root. A cubic with real coefficients always has at least one real root. But a quartic like x⁴ + 1 has no real linear factors at all, yet does factorise into real quadratics: (x² + √2x + 1)(x² − √2x + 1).",
+    "⚠ The remainder theorem (the remainder on dividing f(x) by (x − a) is f(a)) is true and is used in the derivation above. But the OCR AS specification (1.02j) lists only the factor theorem. Exam questions ask you to use f(a) = 0 ⇔ (x − a) is a factor, not to find remainders.",
     "⚠ The rational-root test (try divisors of the constant / divisors of the leading coefficient) finds rational roots only. Irrational roots like (1 ± √5)/2 are never found by testing small numbers."
    ],
-   "history": "The idea that a root a gives a factor (x − a) appears in Descartes' La Géométrie (1637). It underlies the Fundamental Theorem of Algebra (Gauss gave a proof in 1799, with a gap that was filled later; Argand, 1806/1814, gave the first essentially complete proof): every polynomial of degree n has exactly n complex roots counted with multiplicity, so it splits into n linear factors over the complex numbers.",
+   "history": "The idea that a root a gives a factor (x − a) appears in Descartes' La Géométrie (1637). It underlies the Fundamental Theorem of Algebra (Gauss gave a proof in 1799, with a gap that was filled later; Argand, 1806/1814, gave the first essentially complete proof). That theorem says every polynomial of degree n has exactly n complex roots counted with multiplicity. So it splits into n linear factors over the complex numbers.",
    "uses": [
     "Show a given linear expression is a factor {cubic-factor-theorem}: [P1 specimen 6(a)], [P2 jun2025 4(b)].",
     "Find an unknown coefficient from a known factor {cubic-factor-theorem}: [P2 nov2021 1], [P1 jun2022 2(a)], [P2 nov2020 4(a)].",
@@ -1748,7 +1748,7 @@
      "kind": "established result"
     },
     {
-     "statement": "Solutions of inequalities are written with 'and' for an interval between two values (−2 < x < 3), 'or' / union ∪ for two separate pieces, or set notation {x : x < −3} ∪ {x : x > 2}, or interval notation (−2, 3), [2, ∞).",
+     "statement": "Solutions of inequalities are written in one of four ways. Use 'and' for an interval between two values (−2 < x < 3), and 'or' / union ∪ for two separate pieces. Or use set notation {x : x < −3} ∪ {x : x > 2}, or interval notation (−2, 3), [2, ∞).",
      "kind": "convention"
     },
     {
@@ -2429,7 +2429,7 @@
     "answer": "(a) y = x² − 2x − 3 (b) (1, −4) (c) stretch, scale factor 3, parallel to the y-axis"
    },
    "traps": [
-    "Wrong direction for a horizontal translation: x + 4 for 'positive x-direction' [P2 jun2018 2(i)], x − 2 for translation (−2, 0) [P2 jun2022 5(c)], x = 9 instead of 1 [P2 jun2024 4(b)].",
+    "Wrong direction for a horizontal translation. Examples: x + 4 for 'positive x-direction' [P2 jun2018 2(i)], x − 2 for translation (−2, 0) [P2 jun2022 5(c)], x = 9 instead of 1 [P2 jun2024 4(b)].",
     "Putting the change outside: 2/(3 + x) + 4 instead of 2/(3 + x − 4) [P2 jun2018 2(i)] (examiners' report).",
     "Halving x instead of y for a y-stretch: (1/4, −2) [P2 jun2019 3(c)].",
     "Using x/4 for a stretch of factor 1/4 parallel to the x-axis (that is factor 4) [P2 jun2024 4(a)]; ln(3x) for factor 3 [P2 jun2025 6(a)].",
@@ -2479,7 +2479,7 @@
      "kind": "convention"
     }
    ],
-   "concrete_case": "y = 2/x: x = 1, 2, 10, 100 give y = 2, 1, 0.2, 0.02 → creeps towards the x-axis but never reaches 0. x = 0.1, 0.01 give y = 20, 200 → shoots up the y-axis. x = −1 gives −2: the curve is in quadrants 1 and 3. y = −1/x²: x = ±1 give −1, x = ±0.1 give −100, x = ±10 give −0.01: always negative, symmetric in the y-axis, in quadrants 3 and 4. y = x³ − 6x² + 9x = x(x − 3)²: x = 0 is a single root (crosses), x = 3 is a double root (touches) — the curve has a maximum (1, 4) and a minimum (3, 0) sitting on the axis [P1 jun2018 6(ii)].",
+   "concrete_case": "y = 2/x: x = 1, 2, 10, 100 give y = 2, 1, 0.2, 0.02 → creeps towards the x-axis but never reaches 0. x = 0.1, 0.01 give y = 20, 200 → shoots up the y-axis. x = −1 gives −2: the curve is in quadrants 1 and 3. y = −1/x²: x = ±1 give −1, x = ±0.1 give −100, x = ±10 give −0.01: always negative, symmetric in the y-axis, in quadrants 3 and 4. y = x³ − 6x² + 9x = x(x − 3)²: x = 0 is a single root (crosses), and x = 3 is a double root (touches). The curve has a maximum (1, 4) and a minimum (3, 0) sitting on the axis [P1 jun2018 6(ii)].",
    "derivation": [
     "Polynomial ends: for y = ax³ + …, when x is large positive, ax³ dominates: y → +∞ if a > 0. When x is large negative, x³ < 0, so y → −∞ if a > 0. Hence a positive cubic goes from bottom-left to top-right; a negative cubic the opposite. For even degree (x², x⁴) both ends go the same way: up if a > 0, down if a < 0.",
     "Crossing vs touching: near a root r of multiplicity m, f(x) ≈ C(x − r)ᵐ with C ≠ 0. For odd m, (x − r)ᵐ changes sign as x passes r (the curve crosses); for even m it does not (the curve touches and bounces back). This is why x(x − 3)² touches at x = 3.",
@@ -2745,7 +2745,7 @@
     "what_examiners_expect": [
      "Gradient written as Δy/Δx with the coordinates substituted — Δx/Δy was a common error [P2 jun2024 8(b)], [P2 jun2023 6(d)].",
      "Then y − y₁ = m(x − x₁) with the point substituted (M1) [P2 jun2025 1], [P2 jun2023 7(a)]. M1 is a method mark: it is given for a correct method, even if a number goes wrong later.",
-     "When a form is requested (ax + by + c = 0 with integers, px + qy = r), the A1 needs exactly that form: y = 2x + 1 loses it [P2 jun2025 1], [P2 jun2023 6(d)], [P2 jun2023 7(a)], [P2 nov2020 3]. A1 is an accuracy mark: it is given for a correct answer or value, and only if the method mark it relies on was given.",
+     "When a form is requested (ax + by + c = 0 with integers, px + qy = r), the A1 needs exactly that form. y = 2x + 1 loses it [P2 jun2025 1], [P2 jun2023 6(d)], [P2 jun2023 7(a)], [P2 nov2020 3]. A1 is an accuracy mark: it is given for a correct answer or value, and only if the method mark it relies on was given.",
      "Linear model: two equations (or a gradient) from the data, then solve (BC possible) [P2 nov2021 3(a)]. BC means \"by calculator\": the value may come straight from a calculator function, with no working shown.",
      "Coordinates where a line meets an axis must be given as coordinates if asked [P1 jun2025 8]."
     ],
@@ -2980,7 +2980,7 @@
    "derivation": [
     "Parallel ⇔ equal gradients: the gradient measures direction (the angle θ with the x-axis, m = tan θ). Same direction ⇔ same θ (in 0° to 180°) ⇔ same m. Algebraically, y = mx + c₁ and y = mx + c₂ give mx + c₁ = mx + c₂ ⇒ c₁ = c₂, so distinct parallel lines never meet.",
     "Perpendicular ⇔ m₁m₂ = −1: a line of gradient m has direction vector (1, m). Rotating by 90° (premise 3) gives (−m, 1), whose gradient is 1/(−m) = −1/m. So the perpendicular gradient is the negative reciprocal: m₂ = −1/m₁, that is, m₁m₂ = −1.",
-    "Check by Pythagoras: directions (1, m₁) and (1, m₂) from the origin are perpendicular ⇔ |(1, m₁)|² + |(1, m₂)|² = |(1, m₁) − (1, m₂)|² ⇔ 2 + m₁² + m₂² = (m₁ − m₂)² = m₁² − 2m₁m₂ + m₂² ⇔ 2 = −2m₁m₂ ⇔ m₁m₂ = −1. Two independent derivations agree.",
+    "Check by Pythagoras. Directions (1, m₁) and (1, m₂) from the origin are perpendicular ⇔ |(1, m₁)|² + |(1, m₂)|² = |(1, m₁) − (1, m₂)|². That is 2 + m₁² + m₂² = (m₁ − m₂)² = m₁² − 2m₁m₂ + m₂², so 2 = −2m₁m₂ ⇔ m₁m₂ = −1. Two independent derivations agree.",
     "Exceptions: horizontal (m = 0) and vertical (undefined m) lines are perpendicular but m₁m₂ = −1 cannot be written. Handle them directly.",
     "How you'd think in problems: 'tangent to a circle' → radius ⟂ tangent. 'normal' → perpendicular to the tangent. 'perpendicular bisector' → perpendicular gradient through the midpoint. 'right angle at B' → gradients of BA and BC multiply to −1 (or Pythagoras)."
    ],
@@ -3234,7 +3234,7 @@
     "Both sides are non-negative, so squaring is reversible: ⇔ (x − a)² + (y − b)² = r². This is why the right-hand side is r², not r.",
     "Expanding: x² + y² − 2ax − 2by + (a² + b² − r²) = 0. So a circle's expanded equation has: equal coefficients of x² and y², no xy term, D = −2a, E = −2b, F = a² + b² − r².",
     "Going back: from x² + y² + Dx + Ey + F = 0, complete the square in x and in y separately: (x + D/2)² + (y + E/2)² = D²/4 + E²/4 − F. Centre (−D/2, −E/2); radius √(D²/4 + E²/4 − F).",
-    "Unknown constant in the equation: complete the square with the letter kept, then set the right-hand side equal to r²: for example (x − 2)² + (y + k/2)² = k²/4 − 8, and radius 1 means k²/4 − 8 = 1, k = ±6 [P1 jun2019 2].",
+    "Unknown constant in the equation: complete the square with the letter kept, then set the right-hand side equal to r². For example (x − 2)² + (y + k/2)² = k²/4 − 8, and radius 1 means k²/4 − 8 = 1, k = ±6 [P1 jun2019 2].",
     "Testing a point: substitute it; LHS (left-hand side) < r² inside, = r² on, > r² outside."
    ],
    "statement": "The circle with centre (a, b) and radius r > 0 has equation (x − a)² + (y − b)² = r². Conversely x² + y² + Dx + Ey + F = 0 is a circle with centre (−D/2, −E/2) and radius √(D²/4 + E²/4 − F), provided D²/4 + E²/4 − F > 0.",
@@ -3437,7 +3437,7 @@
     },
     {
      "question": "Why does a circle's equation have no xy term, and why must the x² and y² coefficients be equal?",
-     "answer": "It comes from (x − a)² + (y − b)² = r², where x and y appear in separate squares each with coefficient 1: no product xy can arise, and x², y² each appear once with coefficient 1."
+     "answer": "It comes from (x − a)² + (y − b)² = r², where x and y appear in separate squares, each with coefficient 1. So no product xy can arise, and x², y² each appear once with coefficient 1."
     }
    ],
    "questions": 10
@@ -3471,7 +3471,7 @@
    "derivation": [
     "Angle in a semicircle: let AB be a diameter with centre O and P on the circle. OA = OB = OP (premise 1), so triangles OAP and OBP are isosceles: angle OAP = angle OPA = α and angle OBP = angle OPB = β. Angles of triangle APB: α + β + (α + β) = 180°, so α + β = 90° = angle APB.",
     "Perpendicular from the centre bisects a chord: for chord PQ, OP = OQ, so triangle OPQ is isosceles. By premise 2 the line from O to the midpoint M of PQ is perpendicular to PQ. Conversely the perpendicular from O to PQ lands at M. Consequence: the perpendicular bisector of ANY chord passes through the centre — two chords' bisectors meet at the centre.",
-    "Tangent ⟂ radius: let the tangent touch at T and suppose it were not perpendicular to OT. Then the foot F of the perpendicular from O to the line is a different point, with OF < OT = r (the hypotenuse OT is the longest side of right triangle OFT). Reflect T in F to get T′ on the line with OT′ = OT = r, so T′ is also on the circle — two meeting points, contradicting 'tangent'. Hence the tangent is perpendicular to the radius.",
+    "Tangent ⟂ radius: let the tangent touch at T and suppose it were not perpendicular to OT. Then the foot F of the perpendicular from O to the line is a different point. And OF < OT = r, because the hypotenuse OT is the longest side of right triangle OFT. Reflect T in F to get T′ on the line with OT′ = OT = r, so T′ is also on the circle — two meeting points, contradicting 'tangent'. Hence the tangent is perpendicular to the radius.",
     "Two tangents from an external point P are equal in length, and the line PO bisects the angle between them (congruent right triangles sharing hypotenuse PO). This is what makes the half-angle method work in [P1 jun2023 8].",
     "In coordinates: 'perpendicular' becomes m₁m₂ = −1, 'midpoint' becomes the average of coordinates, 'distance' becomes Pythagoras."
    ],
@@ -3622,7 +3622,7 @@
      "Trial and improvement under 'Determine' [P1 jun2019 6(b)] (examiners' report).",
      "Centre or radius obtained with wrong working (nfww) [P1 jun2023 8]. nfww means \"not from wrong working\": the answer scores only if no wrong step led to it."
     ],
-    "dr": "DR in [P1 jun2018 8], [P2 nov2020 6], [P1 jun2023 8]: the geometric step (normal through the point; perpendicular line through the centre; the right-angled triangle) and the algebra must be shown by hand."
+    "dr": "DR in [P1 jun2018 8], [P2 nov2020 6], [P1 jun2023 8]: the geometric step and the algebra must be shown by hand. The geometric step is the normal through the point, the perpendicular line through the centre, or the right-angled triangle."
    },
    "worked_example": {
     "question": "The circle C has centre (2, 6) and radius 5. The point P(6, 3) lies on C. (a) Find the equation of the tangent to C at P, in the form ax + by + c = 0. (b) A(−1, 2) and B(5, 10) are the ends of a diameter. Show that angle APB = 90°. [5 marks]",
@@ -3863,7 +3863,7 @@
      "Bare answers under DR: SC B0 B1 B0 [P1 jun2018 3(ii)]. SC means \"special case\": a fixed, reduced mark the mark scheme allows for one particular incomplete answer. A 0 after the letter, as in B0, means that mark is not given.",
      "Notation such as sin θ² for sin²θ [P1 nov2020 3(a)]."
     ],
-    "dr": "Several exact-angle equations are DR: [P1 jun2018 3(ii)] (3p = 60°, 240° must be seen), [P1 nov2020 3(a)], [P1 jun2022 4(b)], [P1 jun2019 3(b)], [P1 specimen 6(b)] — the trig value and how each angle is obtained must be written."
+    "dr": "Several exact-angle equations are DR: [P1 jun2018 3(ii)] (3p = 60°, 240° must be seen), [P1 nov2020 3(a)], [P1 jun2022 4(b)], [P1 jun2019 3(b)], [P1 specimen 6(b)]. The trig value and how each angle is obtained must be written."
    },
    "worked_example": {
     "question": "Triangle PQR has PQ = 6 cm, PR = 8 cm and angle QPR = 60°. Find, in exact form, (a) the area of the triangle, (b) the length QR. [5 marks]",
@@ -3942,7 +3942,7 @@
    ],
    "concrete_case": "Triangle with B = 45°, AB = c = 20, AC = b = 16. sin C / c = sin B / b gives sin C = 20 sin 45° / 16 = 0.88388 [P2 jun2018 1(i)]. sin⁻¹ gives C = 62.1°. But sin 117.9° = sin 62.1° too, and 45° + 117.9° = 162.9° < 180°, leaving A = 17.1° > 0. So BOTH triangles exist: the side AC = 16 can swing to meet the line BC at two points. Check: with C = 62.1°, A = 72.9°, a = 16 sin 72.9°/sin 45° ≈ 21.6; with C = 117.9°, A = 17.1°, a ≈ 6.7. Two different triangles fit the data.",
    "derivation": [
-    "Drop the perpendicular from C to the line AB (length h). In the right triangle on the A side: h = b sin A (premise 2). On the B side: h = a sin B. (If B is obtuse, the foot is outside AB and the angle in the right triangle is 180° − B, but sin(180° − B) = sin B, premise 3, so h = a sin B still.)",
+    "Drop the perpendicular from C to the line AB (length h). In the right triangle on the A side: h = b sin A (premise 2). On the B side: h = a sin B. (If B is obtuse, the foot is outside AB and the angle in the right triangle is 180° − B. But sin(180° − B) = sin B, premise 3, so h = a sin B still.)",
     "Equate: b sin A = a sin B ⇒ a/sin A = b/sin B. Dropping the perpendicular from A instead gives b/sin B = c/sin C.",
     "So a/sin A = b/sin B = c/sin C (or flipped: sin A/a = sin B/b = sin C/c — use this form when finding an angle).",
     "When to use it: you know a side and its opposite angle (a 'matched pair') plus one more side or angle.",
@@ -3951,7 +3951,7 @@
    ],
    "statement": "In any triangle ABC with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C. When solving sin θ = k for an angle θ of a triangle with 0 < k < 1, both θ = sin⁻¹k and θ = 180° − sin⁻¹k must be checked against the angle sum.",
    "beyond_as": [
-    "⚠ The common ratio a/sin A equals 2R, the diameter of the circumscribed circle — a fact not needed at AS but explaining why the ratio is the same for all three pairs.",
+    "⚠ The common ratio a/sin A equals 2R, the diameter of the circumscribed circle. This fact is not needed at AS, but it explains why the ratio is the same for all three pairs.",
     "⚠ On a sphere (navigation, astronomy) the sine rule becomes sin a/sin A = sin b/sin B = sin c/sin C with sides measured as angles.",
     "⚠ The inverse sine on a calculator returns only angles in [−90°, 90°], which is exactly why the obtuse possibility must be added by hand."
    ],
@@ -4338,11 +4338,11 @@
      "kind": "convention"
     },
     {
-     "statement": "To prove an identity, start from one side and transform it by valid steps into the other (or transform both sides to the same expression), never assume what is to be proved.",
+     "statement": "To prove an identity, start from one side and transform it by valid steps into the other. Or transform both sides to the same expression. Never assume what is to be proved.",
      "kind": "convention"
     }
    ],
-   "concrete_case": "θ = 30°: sin 30° = 0.5, cos 30° = 0.8660; sin² + cos² = 0.25 + 0.75 = 1; sin/cos = 0.5774 = tan 30° ✓. θ = 200°: sin = −0.3420, cos = −0.9397; squares 0.1170 + 0.8830 = 1.0000; ratio 0.3640 = tan 200° ✓. Equation vs identity: 2cos²x = 2 − sin x is only true for some x (0°, 30°, 150°, 180° in [0°, 180°] [P2 specimen 2]), but sin²x + cos²x = 1 is true for every x.",
+   "concrete_case": "θ = 30°: sin 30° = 0.5, cos 30° = 0.8660; sin² + cos² = 0.25 + 0.75 = 1; sin/cos = 0.5774 = tan 30° ✓. θ = 200°: sin = −0.3420, cos = −0.9397; squares 0.1170 + 0.8830 = 1.0000; ratio 0.3640 = tan 200° ✓. Equation versus identity: 2cos²x = 2 − sin x is only true for some x (0°, 30°, 150°, 180° in [0°, 180°] [P2 specimen 2]). But sin²x + cos²x = 1 is true for every x.",
    "derivation": [
     "sin²θ + cos²θ ≡ 1: the point (cos θ, sin θ) lies on the circle x² + y² = 1 (premise 1), so substitute x = cos θ, y = sin θ. Valid for every θ, including obtuse and negative angles, because the unit-circle definition covers them all. For acute θ it is exactly Pythagoras' theorem in the right triangle with hypotenuse 1.",
     "tan θ ≡ sin θ / cos θ: this is the definition (premise 2); it is an identity wherever cos θ ≠ 0.",
@@ -4350,7 +4350,7 @@
     "Why they matter in equations: an equation mixing sin and cos (for example 5 sin x − 1 = 2cos²x) cannot be solved until it is in ONE function. Replace cos²x by 1 − sin²x to get a quadratic in sin x [P1 jun2022 4(b)]. How you'd think of it: look at which function appears to an odd power; convert the squared one into it.",
     "When tan appears: replace tan x by sin x / cos x and multiply through by cos x (allowed when cos x ≠ 0) [P2 jun2018 7(i)].",
     "Exact values from a known ratio: if cos A = 2/3 and A is an angle of a triangle (0° < A < 180°), then sin A = +√(1 − 4/9) = √5/3. sin is positive for angles in a triangle, but cos can be either sign [P2 jun2025 3(b)], [P1 jun2024 3].",
-    "Proof technique: combine fractions over a common denominator, use sin² + cos² = 1 to make the numerator in one function, then FACTORISE and cancel common factors (never cancel individual terms) [P1 nov2020 3(b)], [P1 jun2025 4(a)]."
+    "Proof technique: combine fractions over a common denominator, and use sin² + cos² = 1 to make the numerator in one function. Then FACTORISE and cancel common factors (never cancel individual terms) [P1 nov2020 3(b)], [P1 jun2025 4(a)]."
    ],
    "statement": "For all θ: sin²θ + cos²θ ≡ 1. For all θ with cos θ ≠ 0: tan θ ≡ sin θ / cos θ. Consequences: sin²θ ≡ 1 − cos²θ, cos²θ ≡ 1 − sin²θ, tan²θ + 1 ≡ 1/cos²θ.",
    "beyond_as": [
@@ -4602,7 +4602,7 @@
      "Extra solutions in range lose the A1 [P1 jun2023 1(b)], [P1 jun2022 4(b)].",
      "Using 'sin + cos = 1' [P1 jun2023 1(a)], [P1 jun2025 4(a)] (examiners' reports)."
     ],
-    "dr": "DR versions: [P2 specimen 2] (one step of simplification must be seen), [P2 jun2019 6(a)] (sufficient working for the AG; tanθ cosθ = sinθ shown), [P1 nov2020 3(a)], [P1 nov2020 3(b)] (factorised line and result must be seen), [P1 jun2022 4(b)] (quadratic solved by hand, sin x = −3 rejected)."
+    "dr": "DR versions: [P2 specimen 2] (one step of simplification must be seen), [P2 jun2019 6(a)] (sufficient working for the AG; tanθ cosθ = sinθ shown), [P1 nov2020 3(a)]. Also [P1 nov2020 3(b)] (factorised line and result must be seen) and [P1 jun2022 4(b)] (quadratic solved by hand, sin x = −3 rejected)."
    },
    "worked_example": {
     "question": "(a) Show that the equation 2 tan x sin x = 3 can be written as 2cos²x + 3cos x − 2 = 0. (b) Hence solve 2 tan x sin x = 3 for 0° ≤ x < 360°. [6 marks]",
@@ -4862,7 +4862,7 @@
      "x = −0.394 (principal value giving a negative x); x = 8.4 (insufficient accuracy); 'cos 30x + cos 60' [P2 jun2024 7(b)] (examiners' report).",
      "Roots found but not turned into inequality intervals [P2 jun2019 6(b)] (examiners' report)."
     ],
-    "dr": "[P2 jun2019 6(b)] is DR: write the quadratic in sin θ explicitly (6 sin²θ + sin θ − 2 = 0), then write the method that solves it — factorise, (2 sin θ − 1)(3 sin θ + 2) = 0, or the formula with the values substituted — before giving the roots sin θ = 1/2 and sin θ = −2/3. Candidates who only wrote the two roots from a calculator lost the M1 (examiners' report). Turn each root into θ, then use the graph to choose the intervals. DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
+    "dr": "[P2 jun2019 6(b)] is DR. First write the quadratic in sin θ explicitly (6 sin²θ + sin θ − 2 = 0). Then write the method that solves it: factorise, (2 sin θ − 1)(3 sin θ + 2) = 0, or the formula with the values substituted. Only then give the roots sin θ = 1/2 and sin θ = −2/3. Candidates who only wrote the two roots from a calculator lost the M1 (examiners' report). Turn each root into θ, then use the graph to choose the intervals. DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
    },
    "worked_example": {
     "question": "The height h m of a point on a wheel above the ground, t seconds after the start, is modelled by h = 12 − 10 cos(15t)°. (a) State the greatest and least heights. (b) Find the time for one revolution. (c) Find the first two times at which h = 17. [6 marks]",
@@ -4946,13 +4946,13 @@
     "Domain and range: since aˣ is always positive, logₐ y is only defined for y > 0; since aˣ takes every positive value, logₐ y can be any real number.",
     "Special values from the definition: a⁰ = 1 ⇒ logₐ 1 = 0; a¹ = a ⇒ logₐ a = 1; ln 1 = 0, ln e = 1.",
     "Converting between forms is the whole skill: 'log₂(x − 3/2) = −3' means x − 3/2 = 2⁻³ = 1/8 [P2 jun2022 6(b)]; 'log_y(1/8) = −3/2' means y^(−3/2) = 1/8 [P1 jun2025 6(b)].",
-    "Graph: y = logₐ x is the reflection of y = aˣ in y = x (true of any inverse function), so it passes through (1, 0), has the y-axis as an asymptote, and (for a > 1) increases slowly.",
+    "Graph: y = logₐ x is the reflection of y = aˣ in y = x (true of any inverse function). So it passes through (1, 0), has the y-axis as an asymptote, and (for a > 1) increases slowly.",
     "Logic: ln y < 0 ⇒ y < 1 (and in fact ⇔ for y > 0); but 'y < 1 ⇒ ln y < 0' fails for y ≤ 0 where ln y is undefined. So the correct connective between 'ln y < 0' and 'y < 1' is ⇒ [P2 jun2018 3(iii)]."
    ],
    "statement": "For a > 0, a ≠ 1 and y > 0: x = logₐ y ⇔ aˣ = y. In particular logₐ 1 = 0, logₐ a = 1, a^(logₐ y) = y, logₐ(aˣ) = x; ln y = logₑ y, so ln y = x ⇔ y = eˣ, ln 1 = 0, ln e = 1.",
    "beyond_as": [
     "⚠ Logarithms of negative numbers and zero do not exist as real numbers. In complex analysis ln(−1) = iπ (+2πik), but that is far beyond AS; at AS any value making the argument of a log ≤ 0 must be rejected [P2 jun2019 8(b)].",
-    "⚠ Change of base (logₐ y = ln y / ln a) is excluded from the AS spec, but answers like x = ln 3 / ln(9/2) arise naturally from taking logs of both sides of an equation like 9ˣ = 3 × 2ˣ, and are accepted (see “Laws of logarithms”).",
+    "⚠ Change of base (logₐ y = ln y / ln a) is excluded from the AS spec. But answers like x = ln 3 / ln(9/2) arise naturally from taking logs of both sides of an equation like 9ˣ = 3 × 2ˣ. They are accepted (see “Laws of logarithms”).",
     "⚠ For base a with 0 < a < 1, logₐ is a decreasing function, which reverses inequalities when you 'take logs'. AS uses bases > 1 (2, 3, 10, e)."
    ],
    "history": "John Napier published logarithms in 1614 (Mirifici Logarithmorum Canonis Descriptio) to turn multiplication into addition for astronomers; Henry Briggs then created base-10 tables (1617, 1624). Logarithms were invented before exponents were written as powers — the definition 'logₐ y is the exponent' came later with Euler (1748), who also introduced e as the natural base.",
@@ -5146,7 +5146,7 @@
      "Extra intersection points [P1 jun2019 7(c)].",
      "Jumping to y = 4 under DR without the index step [P1 jun2025 6(b)]. DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing."
     ],
-    "dr": "Converting between log and index form must be shown under DR: [P1 jun2025 6(b)] ('An intermediate step must be seen (between first M1 and solution) otherwise M1M0A0'), [P1 jun2025 6(a)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)]. A 0 after the letter, as in M0, means that mark is not given."
+    "dr": "Converting between log and index form must be shown under DR. In [P1 jun2025 6(b)] the scheme says 'An intermediate step must be seen (between first M1 and solution) otherwise M1M0A0'. The same applies in [P1 jun2025 6(a)], [P2 nov2020 4(c)(i)], [P2 jun2025 8(b)]. A 0 after the letter, as in M0, means that mark is not given."
    },
    "worked_example": {
     "question": "In this question you must show detailed reasoning. (a) Solve log_x 27 = 3/2. (b) Solve log₂(x − 1) = −2. [5 marks]",
@@ -5227,7 +5227,7 @@
     "Power law: xᵏ = (aᵐ)ᵏ = aᵐᵏ, so logₐ(xᵏ) = km = k logₐ x. Valid for any real k, including k = −1 (logₐ(1/x) = −logₐ x) and k = 1/2.",
     "Special cases: logₐ 1 = 0 and logₐ a = 1 (from a⁰ = 1, a¹ = a). A constant can be written as a log: 3 = log₂ 8, 2 = log₃ 9 — useful for combining into one log.",
     "Solving log equations: (1) use the laws to collect into a single log on each side (or log = number). (2) remove logs using premise 4 or the definition. (3) solve the algebra. (4) reject any solution making an original log's argument ≤ 0.",
-    "Linearising models: y = pqˣ ⇒ log y = log p + x log q (product law then power law), a straight line in x with gradient log q and intercept log p [P2 specimen 5(a)].",
+    "Linearising models: y = pqˣ ⇒ log y = log p + x log q (product law then power law). This is a straight line in x with gradient log q and intercept log p [P2 specimen 5(a)].",
     "Exponential equations with different bases: take logs of both sides, use the power law to bring x down, then the equation is linear in x [P1 nov2020 6(c)]."
    ],
    "statement": "For a > 0, a ≠ 1, x > 0, y > 0 and any real k: logₐ(xy) = logₐ x + logₐ y. logₐ(x/y) = logₐ x − logₐ y. logₐ(xᵏ) = k logₐ x. logₐ 1 = 0. logₐ a = 1. There are no laws for logₐ(x + y), logₐ(x − y), (logₐ x)(logₐ y) or logₐ x / logₐ y.",
@@ -5460,7 +5460,7 @@
      "log P = log(kaᵗ) alone [P1 jun2022 6(b)(i)].",
      "Trial and improvement under DR scores 0 [P1 jun2026 7(b)]."
     ],
-    "dr": "DR log equations need every law visible: [P1 jun2024 1] (answer without working scores 0), [P1 jun2025 6(a)] (handling of the log₃2 terms must be shown, else max 2/4), [P1 nov2020 6(c)] (logs of both sides, linear equation, exact answer), [P2 nov2020 4(c)(ii)], [P1 jun2026 7(b)] (logarithms, not trial and improvement)."
+    "dr": "DR log equations need every law visible. In [P1 jun2024 1] an answer without working scores 0. In [P1 jun2025 6(a)] the handling of the log₃2 terms must be shown, else max 2/4. [P1 nov2020 6(c)] needs logs of both sides, a linear equation and an exact answer. See also [P2 nov2020 4(c)(ii)], and [P1 jun2026 7(b)] (logarithms, not trial and improvement)."
    },
    "worked_example": {
     "question": "In this question you must show detailed reasoning. Solve log₂(x + 2) + log₂(x − 2) = 5. [4 marks]",
@@ -5976,7 +5976,7 @@
      "kind": "definition"
     }
    ],
-   "concrete_case": "y = 3x^1.5 at x = 2, 4, 8, 16 gives y = 8.485, 24, 67.88, 192. Plotted directly, a curve. Now take logs: log x = 0.301, 0.602, 0.903, 1.204 and log y = 0.929, 1.380, 1.832, 2.283. Each step of 0.301 in log x raises log y by 0.4515 = 1.5 × 0.301: a straight line with gradient 1.5 = n and intercept log 3 = 0.477 (Python fit: 1.5000, 0.4771). Doubling x always multiplies y by 2^1.5 — a power law turns into 'equal steps' on log–log axes.",
+   "concrete_case": "y = 3x^1.5 at x = 2, 4, 8, 16 gives y = 8.485, 24, 67.88, 192. Plotted directly, a curve. Now take logs: log x = 0.301, 0.602, 0.903, 1.204 and log y = 0.929, 1.380, 1.832, 2.283. Each step of 0.301 in log x raises log y by 0.4515 = 1.5 × 0.301. So the points lie on a straight line with gradient 1.5 = n and intercept log 3 = 0.477 (Python fit: 1.5000, 0.4771). Doubling x always multiplies y by 2^1.5 — a power law turns into 'equal steps' on log–log axes.",
    "derivation": [
     "Power law y = axⁿ: take logs of both sides: log y = log(axⁿ) = log a + log(xⁿ) = log a + n log x. Compare with Y = mX + c: Y = log y, X = log x, gradient m = n, intercept c = log a. So plot log y against log x (log–log graph).",
     "Exponential y = kbˣ: log y = log k + log(bˣ) = log k + x log b. So Y = log y, X = x (not log x!), gradient = log b, intercept = log k. Plot log y against x (log–linear graph).",
@@ -5991,7 +5991,7 @@
     "⚠ Fitting a straight line to logged data minimises errors in log y, not in y; the resulting a, n can differ from a direct curve fit. A-level does this by eye or calculator; statistics courses treat it properly.",
     "⚠ Natural logs work equally well: ln y = ln k + x ln b, then b = e^(gradient). Mixing bases between steps is the error."
    ],
-   "history": "Log–log and semi-log graph paper were standard scientific tools from the late 19th century, used to discover power laws such as Kepler's third law (T² ∝ a³, found by Kepler in 1619 by numerical comparison) and allometric laws in biology.",
+   "history": "Log–log and semi-log graph paper were standard scientific tools from the late 19th century. They were used to discover power laws such as Kepler's third law (T² ∝ a³, found by Kepler in 1619 by numerical comparison) and allometric laws in biology.",
    "uses": [
     "Show the linear form and identify gradient/intercept {log-linearise-model}: [P2 specimen 5(a)], [P1 jun2022 6(b)(i)].",
     "Say what to plot {log-linearise-model}: [P1 nov2021 7(a)], [P1 nov2021 7(b)].",
@@ -6184,7 +6184,7 @@
    "name": "Magnitude and direction of a vector",
    "premises": [
     {
-     "statement": "A vector in two dimensions is a quantity with size and direction, written xi + yj or as a column (x, y)ᵀ, where i and j are unit vectors in the positive x and y directions. A scalar has size only.",
+     "statement": "A vector in two dimensions is a quantity with size and direction. It is written xi + yj or as a column (x, y)ᵀ, where i and j are unit vectors in the positive x and y directions. A scalar has size only.",
      "kind": "definition"
     },
     {
@@ -6204,7 +6204,7 @@
      "kind": "definition"
     }
    ],
-   "concrete_case": "v = −5i + 12j: 5 left and 12 up. Length √(25 + 144) = √169 = 13. The direction: tan⁻¹(12/5) = 67.4° is the angle with the NEGATIVE x-axis (a sketch shows v points into the second quadrant), so the angle from the positive x-axis is 180° − 67.4° = 112.6°. Unit vector: (−5i + 12j)/13 = −0.385i + 0.923j, whose length is √(25 + 144)/13 = 1 ✓. A calculator's tan⁻¹(12/(−5)) gives −67.4°, which is wrong for this vector — the quadrant must come from the sketch.",
+   "concrete_case": "v = −5i + 12j: 5 left and 12 up. Length √(25 + 144) = √169 = 13. The direction: tan⁻¹(12/5) = 67.4° is the angle with the NEGATIVE x-axis (a sketch shows v points into the second quadrant). So the angle from the positive x-axis is 180° − 67.4° = 112.6°. Unit vector: (−5i + 12j)/13 = −0.385i + 0.923j, whose length is √(25 + 144)/13 = 1 ✓. A calculator's tan⁻¹(12/(−5)) gives −67.4°, which is wrong for this vector — the quadrant must come from the sketch.",
    "derivation": [
     "Magnitude: the components x and y are perpendicular (i ⟂ j), so the vector is the hypotenuse of a right-angled triangle with legs |x| and |y|: |v| = √(x² + y²) (premise 4).",
     "Distance between points: the displacement AB = b − a has components (x₂ − x₁, y₂ − y₁), so |AB| = √((x₂ − x₁)² + (y₂ − y₁)²) — the distance formula is a magnitude.",
@@ -6437,7 +6437,7 @@
     },
     {
      "question": "Explain why |a + b| ≤ |a| + |b|, with equality only when a and b point the same way. Test with a = 3i, b = 4j.",
-     "answer": "a, b and a + b form a triangle, and any side is at most the sum of the other two, equal only if the triangle is flat with a and b in the same direction. |3i + 4j| = 5 < 3 + 4 = 7."
+     "answer": "a, b and a + b form a triangle, and any side is at most the sum of the other two. They are equal only if the triangle is flat, with a and b in the same direction. |3i + 4j| = 5 < 3 + 4 = 7."
     },
     {
      "question": "Why does 'the angle of 3i − 4j' have two common answers, −53.1° and 306.9°, and which does the spec prefer?",
@@ -6782,7 +6782,7 @@
    "concrete_case": "(x + 3)² = (x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9, not x² + 9 (check x = 1: 16 vs 10). Then (2x − 1)(x² + 6x + 9) = 2x³ + 12x² + 18x − x² − 6x − 9 = 2x³ + 11x² + 12x − 9 (Python). Factorising 6x² + x − 12: need two numbers with product 6 × (−12) = −72 and sum 1: 9 and −8. 6x² + 9x − 8x − 12 = 3x(2x + 3) − 4(2x + 3) = (2x + 3)(3x − 4). Check: 6x² − 8x + 9x − 12 ✓.",
    "derivation": [
     "Expanding a product of two brackets: (a + b)(c + d) = a(c + d) + b(c + d) = ac + ad + bc + bd — four products. For three brackets, expand two first, then multiply by the third.",
-    "Only some terms are needed when a coefficient is asked: the x term of (1 + 2ax + a²x²)(32 − 400x + …) comes from 1 × (−400x) and 2ax × 32, so 64a − 400 [P2 jun2019 4(b)]. How you'd think: list every pair of terms whose powers add to the one you want.",
+    "Only some terms are needed when a coefficient is asked. The x term of (1 + 2ax + a²x²)(32 − 400x + …) comes from 1 × (−400x) and 2ax × 32, so it is 64a − 400 [P2 jun2019 4(b)]. How you'd think: list every pair of terms whose powers add to the one you want.",
     "Factorising — always look first for a common factor: 2x³ − 8x = 2x(x² − 4).",
     "Then recognise patterns: x² − 4 = (x − 2)(x + 2) (difference of two squares); so 2x³ − 8x = 2x(x − 2)(x + 2).",
     "Quadratic ax² + bx + c: find two numbers with product ac and sum b, split the middle term, factorise in pairs (as in the concrete case). If none exist with integers, the quadratic may not factorise nicely — use the formula.",
@@ -6790,7 +6790,7 @@
     "Hidden structure: x⁴ − 5x² + 4 is a quadratic in x²: (x² − 1)(x² − 4) = (x − 1)(x + 1)(x − 2)(x + 2). y⁶ + 7y³ − 8 = (y³ + 8)(y³ − 1) [P1 jun2025 1(b)].",
     "Why factorise: roots (sketching, inequalities, solving), cancelling in fractions, and spotting proof structure such as 3(…) + 2."
    ],
-   "statement": "Expanding: multiply every term of each bracket by every term of the other(s) and collect like terms. Factorising: take out the highest common factor, then use difference of two squares a² − b² = (a − b)(a + b), perfect squares, or for ax² + bx + c find p, q with pq = ac, p + q = b and split the middle term. A product is zero if and only if one factor is zero.",
+   "statement": "Expanding: multiply every term of each bracket by every term of the other(s) and collect like terms. Factorising: take out the highest common factor first. Then use the difference of two squares a² − b² = (a − b)(a + b), or perfect squares. For ax² + bx + c, find p, q with pq = ac and p + q = b, then split the middle term. A product is zero if and only if one factor is zero.",
    "beyond_as": [
     "⚠ Some polynomials do not factorise over the rationals (x² − 2 = (x − √2)(x + √2) needs surds; x² + 1 needs complex numbers). 'Factorise' at AS means with integer or rational coefficients unless stated.",
     "⚠ In non-commutative algebra (matrices) (a + b)² = a² + ab + ba + b², which is not a² + 2ab + b²."
@@ -6947,7 +6947,7 @@
      "2a − 400 = 48 (using a instead of 2a) earns only the second M1 [P2 jun2019 4(b)].",
      "Factorising with wrong signs, for example (x − 3)(x + 2) for 6 + x − x² [P1 jun2018 2(ii)] (examiners' report)."
     ],
-    "dr": "Factorisation is the key visible step in many DR parts: [P1 nov2020 6(a)], [P2 jun2022 11(b)] (quadratic must be solved by hand), [P1 jun2023 5] (roots from x(x² − 4)), [P2 jun2025 5], [P1 jun2025 1(b)] (answers only 0/4)."
+    "dr": "Factorisation is the key visible step in many DR parts: [P1 nov2020 6(a)], [P2 jun2022 11(b)] (quadratic must be solved by hand), [P1 jun2023 5] (roots from x(x² − 4)). Also [P2 jun2025 5] and [P1 jun2025 1(b)] (answers only 0/4)."
    },
    "worked_example": {
     "question": "(a) Expand and simplify (2x − 1)(x + 3)². (b) Factorise completely 6x² + x − 12 and 2x³ − 8x. [6 marks]",
@@ -7034,7 +7034,7 @@
     "Cancelling: if numerator = FC and denominator = GC with C ≠ 0, then FC/(GC) = F/G (premise 1, dividing top and bottom by C). So the method is: factorise top and bottom fully, then cancel common factors. How you'd think: cancelling IS dividing top and bottom by the same thing, which only works for a factor of the whole top and whole bottom.",
     "Adding: a/b + c/d = ad/(bd) + cb/(bd) = (ad + bc)/(bd). With algebra: 2/(x + 1) − 1/(x − 1) = [2(x − 1) − (x + 1)]/[(x + 1)(x − 1)] = (x − 3)/(x² − 1).",
     "Splitting a single-denominator sum (premise 3) turns a fraction into powers of x ready for calculus: (4 − x²)/x² = 4x⁻² − 1 [P1 specimen 5(b)(i)].",
-    "Clearing denominators in equations: multiply EVERY term of both sides by the denominator: 2 sin x (sin x / cos x) = cos x + 5 ⇒ 2 sin²x = cos²x + 5 cos x [P2 jun2018 7(i)].",
+    "Clearing denominators in equations: multiply EVERY term of both sides by the denominator. For example 2 sin x (sin x / cos x) = cos x + 5 ⇒ 2 sin²x = cos²x + 5 cos x [P2 jun2018 7(i)].",
     "In identities: combine over a common denominator, simplify the numerator using an identity, factorise, then cancel [P1 jun2025 4(a)].",
     "Restrictions: a cancelled factor must be non-zero, so (x² − 9)/(x² + x − 6) = (x − 3)/(x − 2) only for x ≠ −3 (and x ≠ 2)."
    ],
@@ -7237,7 +7237,7 @@
      "kind": "established result"
     },
     {
-     "statement": "A 'quadratic in disguise' is an equation that becomes quadratic after substituting u for some expression: u = x³ in x⁶ + 7x³ − 8, u = √x in 3x + 1 = 4√x, u = eˣ in e^(2x) − 4eˣ + 3, u = sin x in 2sin²x + 5 sin x − 3.",
+     "statement": "A 'quadratic in disguise' is an equation that becomes quadratic after substituting u for some expression. Examples: u = x³ in x⁶ + 7x³ − 8, u = √x in 3x + 1 = 4√x, u = eˣ in e^(2x) − 4eˣ + 3, u = sin x in 2sin²x + 5 sin x − 3.",
      "kind": "definition"
     },
     {
@@ -7251,7 +7251,7 @@
    ],
    "concrete_case": "8x⁶ + 7x³ − 1 = 0 looks like a sixth-degree equation. But x⁶ = (x³)², so with u = x³: 8u² + 7u − 1 = 0, (8u − 1)(u + 1) = 0, u = 1/8 or −1. Then x³ = 1/8 ⇒ x = 1/2, and x³ = −1 ⇒ x = −1 (negative numbers DO have real cube roots) [P1 jun2023 6(a)]. Check: 8(1/64) + 7(1/8) − 1 = 1/8 + 7/8 − 1 = 0 ✓. Compare x³ − 7x^(3/2) − 8 = 0: u = x^(3/2): (u − 8)(u + 1) = 0; u = −1 is impossible since x^(3/2) ≥ 0, so only x^(3/2) = 8, x = 8^(2/3) = 4 [P1 nov2020 6(b)].",
    "derivation": [
-    "Recognise the structure: look for two terms whose powers are in ratio 2 : 1 (x⁶ and x³; x and √x; e^(2y) and e^y; (x + 2)⁴ and (x + 2)²) plus a constant.",
+    "Recognise the structure: look for two terms whose powers are in ratio 2 : 1, plus a constant. Examples are x⁶ and x³; x and √x; e^(2y) and e^y; (x + 2)⁴ and (x + 2)².",
     "Substitute u for the 'half-power' expression and write the quadratic in u explicitly. How you'd think: once the variable is renamed, it is an ordinary quadratic you already know how to solve.",
     "Solve for u by factorising or the formula (written out if DR).",
     "Check each u against the range of the substituted expression (premise 3) and reject impossible values with a stated reason.",
@@ -7460,7 +7460,7 @@
      "t = 0 accepted as a meeting time from ignoring the 1.5 s delay [P2 nov2020 11(a)] (examiners' report).",
      "Equating the left-hand sides of two equations instead of substituting [P1 nov2020 7] (examiners' report)."
     ],
-    "dr": "Disguised quadratics are usually DR: [P1 nov2020 6(b)], [P2 jun2022 2], [P1 jun2024 7(b)], [P1 jun2025 1(a)], [P1 jun2025 1(b)], [P2 jun2025 8(b)] — the substitution, the factorisation or formula, the rejected values and the back-substitution must all be written. Calculator-solved quadratics lost the marks in [P2 jun2025 8(b)] and [P2 jun2022 2] (examiners' reports)."
+    "dr": "Disguised quadratics are usually DR: [P1 nov2020 6(b)], [P2 jun2022 2], [P1 jun2024 7(b)], [P1 jun2025 1(a)], [P1 jun2025 1(b)], [P2 jun2025 8(b)]. The substitution, the factorisation or formula, the rejected values and the back-substitution must all be written. Calculator-solved quadratics lost the marks in [P2 jun2025 8(b)] and [P2 jun2022 2] (examiners' reports)."
    },
    "worked_example": {
     "question": "In this question you must show detailed reasoning. Solve 2x − 7√x + 3 = 0. [4 marks]",
@@ -7542,14 +7542,14 @@
     "Multiply out the square bracket: a(x + b/(2a))² − b²/(4a) + c. So p = b/(2a) and q = c − b²/(4a). The most common error is forgetting to multiply the subtracted (b/(2a))² by a [P2 jun2024 1(a)], [P2 jun2019 2(a)].",
     "Alternative by comparing coefficients: set ax² + bx + c ≡ a(x + p)² + q = ax² + 2apx + ap² + q and match: x² term gives a. x term gives 2ap = b. Constant gives ap² + q = c. Accepted, one B1 for each [P2 jun2024 1(a)]. B1 is an independent mark: it is given for a correct result on its own, with no method mark needed.",
     "For circles: complete the square separately in x and in y: x² + y² − 6x + 9y + 19 = 0 → (x − 3)² − 9 + (y + 9/2)² − 81/4 + 19 = 0 → (x − 3)² + (y + 9/2)² = 41/4. Centre (3, −9/2), radius √41/2 [P2 nov2021 7(a)].",
-    "Why it is worth doing: once in the form a(x + p)² + q, the expression's minimum/maximum, vertex, symmetry line, number of roots, and the transformation from y = x² can all be read off (see “Completed square and vertex”)."
+    "Why it is worth doing: once the expression is in the form a(x + p)² + q, much can be read off. That includes its minimum/maximum, vertex, symmetry line, number of roots, and the transformation from y = x² (see “Completed square and vertex”)."
    ],
    "statement": "For a ≠ 0: ax² + bx + c ≡ a(x + b/(2a))² + c − b²/(4a). Method: (1) factor a from the x² and x terms. (2) halve the new x coefficient to get the number inside the bracket. (3) subtract its square inside the bracket. (4) multiply out the a and collect constants. For a circle x² + y² + Dx + Ey + F = 0: (x + D/2)² + (y + E/2)² = D²/4 + E²/4 − F, centre (−D/2, −E/2), radius √(D²/4 + E²/4 − F).",
    "beyond_as": [
     "⚠ For a circle equation, if D²/4 + E²/4 − F ≤ 0 the 'circle' is a single point (= 0) or has no real points (< 0). The exam always gives real circles, but in 'find k' questions you may need r² > 0 as a condition.",
     "⚠ Completing the square generalises: in more variables it diagonalises quadratic forms, and in integration (A-level Year 2 and beyond) it turns ∫1/(x² + 2x + 5)dx into an arctan integral."
    ],
-   "history": "Al-Khwarizmi (Baghdad, around 820) solved x² + 10x = 39 by literally completing a square: a square of side x with two 5-by-x rectangles needs a 5-by-5 corner square (25) added to become a full square of side x + 5, area 64, so x + 5 = 8 and x = 3. The algebraic method is that picture written in symbols.",
+   "history": "Al-Khwarizmi (Baghdad, around 820) solved x² + 10x = 39 by literally completing a square. A square of side x with two 5-by-x rectangles needs a 5-by-5 corner square (25) added to become a full square of side x + 5. Its area is 64, so x + 5 = 8 and x = 3. The algebraic method is that picture written in symbols.",
    "uses": [
     "Express a quadratic in the form a(x + b)² + c {complete-the-square}: [P2 jun2018 4(i)], [P2 jun2019 2(a)], [P2 jun2024 1(a)], [P1 jun2025 3(a)].",
     "Find a circle's centre and radius, or an unknown from the radius {circle-centre-radius}: [P2 nov2021 7(a)], [P2 jun2022 4], [P1 jun2019 2], [P1 jun2025 3(b)].",
