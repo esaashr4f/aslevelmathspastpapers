@@ -31,6 +31,7 @@ All source data and analysis; knowledge-working A/B/C (113 items); marks-method;
 - memorise: after tools/builds/memorise/build.py always re-run memorise-enrich/apply.py.
 - walkthroughs: data/walkthroughs/*.json → python3 tools/combine_walkthroughs.py → data/question-walkthroughs.json → tools/merge.py.
 - data/walkthroughs/*.json were patched after their builders ran (audit-W fixes + jargon expansions on first use). Do not re-run tools/builds/walkthroughs/* without porting those.
+- data/knowledge.json and data/knowledge-working-{A,B,C}.json were rewritten in place for plain language (Dec 2026: plain statements in knowledge.json; mark codes and exam abbreviations explained on first use in each item; long sentences split; e.g./i.e./just/clearly and internal ids removed). These JSON files are now the source of truth. Do NOT re-run tools/builds/kw-A/assemble.py, tools/builds/kw-B/build.py or tools/builds/kw-C/build.py: they would overwrite the rewrite.
 
 ## Plain-language rewrite (started 3 Dec 2026) — rules: docs/plain-writing.md
 Wave 1 (running): glossary + start-here + tools/check_readability.py; app wiring (start page, glossary popovers, plain-layer rendering); Map plain layers tools/builds/map/plain/{a-foundations-algebra,b-coords-binomial-trig-explog,c-calculus-vectors-stats,d-mechanics-lds-why-ideas}.json; skills plain layers tools/builds/skills/plain/{pure,applied}.json.
