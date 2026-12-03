@@ -24,7 +24,7 @@ P['T-exp-modelling'] = {
 P['T-log-graph'] = {
  'e0': "+Why: a best-fit line averages out the scatter in measured data. Joining the dots follows the errors instead of the pattern.",
  'e1': "+Why: the line is log P = log k + t log a, so k = 10^intercept and a = 10^gradient. Graph readings are approximate, so a range of values is accepted.",
- 'e2': "+Why: the line is log y = log p + x log q, so its gradient is log q and its intercept is log p. Raising 10 to those powers gives q and p.",
+ 'e2': "+Why: the line is log y = log p + x log q. So its gradient is log q and its intercept is log p, and raising 10 to those powers gives q and p.",
  'e3': "+Why: the gradient is the change in the vertical quantity per unit of the horizontal one, so it equals n only with log Q on the vertical axis.",
  'a0': "+Why: a correct line can only come from correctly plotted points.",
  'a1': "+Why: follow-through credits correct use of your own line, and a point off the line does not satisfy the line's equation.",

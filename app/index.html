@@ -895,6 +895,7 @@ function bookLines(lines, q, ans) {
     return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym && String(l.sym).trim() !== String(t).trim() ? `<span class="sym"><span>${esc(l.symLabel || 'Mark scheme wording')}</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
   }).join('')}${ans ? `<div class="ans">${fmt(ans)}</div>` : ''}</div>`;
 }
+const COL_LABEL = { code: 'Mark', awarded_for: 'What it was given for', slug: 'Exam session', q: 'Question' };
 function auto(v, key = '', depth = 0) {
   if (v == null || v === '') return '';
   if (scalar(v)) {
@@ -913,7 +914,7 @@ function auto(v, key = '', depth = 0) {
     }
     if (v.every(o => o && typeof o === 'object' && !Array.isArray(o) && Object.values(o).every(x => scalar(x)) ) && Object.keys(v[0]).length <= 7) {
       const cols = [...new Set(v.flatMap(o => Object.keys(o)))].filter(c => c !== 'pid');
-      return `<div class="tw"><table class="t"><thead><tr>${cols.map(c => `<th${typeof v[0][c] === 'number' ? ' class="num"' : ''}>${esc(human(c))}</th>`).join('')}</tr></thead><tbody>${v.map(o => `<tr>${cols.map(c => `<td${typeof o[c] === 'number' ? ' class="num"' : ''}>${typeof o[c] === 'number' ? esc(o[c].toLocaleString('en-GB')) : fmt(o[c] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `<div class="tw"><table class="t"><thead><tr>${cols.map(c => `<th${typeof v[0][c] === 'number' ? ' class="num"' : ''}>${esc(COL_LABEL[c] || human(c))}</th>`).join('')}</tr></thead><tbody>${v.map(o => `<tr>${cols.map(c => `<td${typeof o[c] === 'number' ? ' class="num"' : ''}>${typeof o[c] === 'number' ? esc(o[c].toLocaleString('en-GB')) : fmt(o[c] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
     return `<div class="stack">${v.map(o => {
       if (scalar(o)) return `<p>${fmt(o)}</p>`;
@@ -1590,6 +1591,9 @@ function mapModel(map, kn) {
   }).filter(b => b.nodes.length);
   return { bands: [...found, ...bands], edges: null, M };
 }
+/** for plain-text places (SVG labels, chips): log_a -> logₐ with Unicode subscripts where they exist */
+const SUBU = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', a: 'ₐ', e: 'ₑ', h: 'ₕ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ', s: 'ₛ', t: 'ₜ', x: 'ₓ' };
+const subU = t => String(t ?? '').replace(/(?<![\p{L}\p{N}_\/.-])(log|\p{L})_([0-9aehklmnoprstx]{1,3})(?![\p{L}\p{N}_\/])/gu, (m, b, x) => b + [...x].map(c => SUBU[c]).join(''));
 function mapSvg(model, W) {
   const NW = W < 560 ? 148 : 168, NH = 48, GX = 12, GY = 12, PADX = 18;
   const cols = Math.max(2, Math.floor((W - 2 * PADX + GX) / (NW + GX)));
@@ -1602,7 +1606,7 @@ function mapSvg(model, W) {
     b.nodes.forEach((n, i) => {
       const cx = PADX + (i % cols) * (NW + GX), cy = y + Math.floor(i / cols) * (NH + GY);
       pos[n.id] = [cx, cy, bi, b.id];
-      const words = n.name.length > 50 ? n.name.slice(0, 48) + '…' : n.name;
+      const nm = subU(n.name); const words = nm.length > 50 ? nm.slice(0, 48) + '…' : nm;
       const lines = wrapText(words, NW < 160 ? 22 : 25).slice(0, 2);
       const rot = (jit(i + bi * 31, 1.2)).toFixed(2);
       out += `<a class="mapnode ${n.cls}" href="#learn-map-${esc(n.id)}" aria-label="${esc(n.name)}"><g transform="rotate(${rot} ${cx + NW / 2} ${cy + NH / 2})"><rect class="c" x="${cx}" y="${cy}" width="${NW}" height="${NH}" rx="1.5" filter="url(#pencil)"/><rect class="t" x="${cx + 1}" y="${cy + 1}" width="${NW - 2}" height="2"/>${lines.map((l, j) => `<text x="${cx + 9}" y="${cy + (lines.length > 1 ? 19 + j * 13 : 25)}">${esc(l)}</text>`).join('')}${n.meta ? `<text class="m" x="${cx + NW - 7}" y="${cy + NH - 6}" text-anchor="end">${esc(n.meta)}</text>` : ''}</g></a>`;
@@ -1703,7 +1707,7 @@ function knowNode(k, kn) {
 function mapRef(id, ix, kn, bt) {
   const e = ix[id]; const k = !e && kn.items.find(x => x.id === id);
   const t = e ? pTitle(e.o) : k ? (PL(k) && PL(k).title) || k.name : bt && !idLike(bt) ? String(bt) : humanId(id);
-  return `<a class="because" href="#learn-map-${esc(id)}" title="${esc(t)}">${esc(t.length > 40 ? t.slice(0, 38) + '…' : t)}</a>`;
+  const u = subU(t); return `<a class="because" href="#learn-map-${esc(id)}" title="${esc(u)}">${esc(u.length > 40 ? u.slice(0, 38) + '…' : u)}</a>`;
 }
 function tryFirst(o) {
   const tf = o.try_first || o.tf; if (!tf) return null;
@@ -2097,7 +2101,7 @@ page('exam-nearmiss', 'exam', 'Near misses', 'How correct maths still loses mark
   const special = ['drift', 'leniencies', 'checklist'].includes(item) ? item : null;
   const rail = `<nav class="rail sheet tight" aria-label="Chapters"><a class="li" href="#exam-nearmiss" style="--c:var(--exam)"${!ch && !special ? ' aria-current="true"' : ''}><span class="m">Overview and checklist</span></a>${N.chapters.map(c => `<a class="li" href="#exam-nearmiss-${c.id}" style="--c:var(--exam)"${ch === c ? ' aria-current="true"' : ''}><span class="m">${esc(c.title)}</span><span class="r">${c.traps.length}</span></a>`).join('')}<a class="li" href="#exam-nearmiss-drift" style="--c:var(--exam)"${special === 'drift' ? ' aria-current="true"' : ''}><span class="m">Rules that changed between years</span><span class="r">${N.drift.length}</span></a><a class="li" href="#exam-nearmiss-leniencies" style="--c:var(--exam)"${special === 'leniencies' ? ' aria-current="true"' : ''}><span class="m">What is not penalised</span><span class="r">${N.leniencies.length}</span></a></nav>`;
   const trapHtml = t => `<article class="sheet stack" id="it-${esc(t.id)}"><div class="row" style="justify-content:space-between;align-items:flex-start"><h3 style="flex:1;min-width:0">${fmt(t.title)}</h3><span class="chip c sev-${esc(t.severity)}">${esc(t.severity)}</span></div>
-    <p class="small muted">${t.sessions} ${t.sessions === 1 ? 'session' : 'sessions'} · at stake: ${fmt(t.marks_at_stake)}</p>
+    <p class="small muted">Seen in ${t.sessions} exam ${t.sessions === 1 ? 'session' : 'sessions'} · at stake: ${fmt(t.marks_at_stake)}</p>
     <p><b>Rule.</b> ${fmt(t.rule)}</p><p class="small">${fmt(t.why)}</p>
     <div class="grid2"><div class="pen"><h4>Loses the mark</h4><div class="small" style="font-family:var(--f-write);font-size:1rem;white-space:pre-wrap">${fmt(t.lost)}</div></div><div class="tick"><h4>Scores</h4><div class="small" style="font-family:var(--f-write);font-size:1rem;white-space:pre-wrap">${fmt(t.scores)}</div></div></div>
     <p class="small"><b>Check:</b> ${fmt(t.check)}</p>${t.drift ? `<div class="warnbox small"><b>Drift.</b> ${fmt(t.drift)}</div>` : ''}${qrefs(t.refs)}</article>`;
@@ -2106,7 +2110,7 @@ page('exam-nearmiss', 'exam', 'Near misses', 'How correct maths still loses mark
   else if (special === 'drift') d = `<div class="stack"><header class="phead"><h1 style="font-size:1.6rem">Rules that changed between years</h1><p class="lede">Mark schemes are not perfectly consistent. Where a rule drifted, use the safe habit.</p></header>${N.drift.map(x => `<article class="sheet stack"><h3>${fmt(x.rule)}</h3><p class="small">${fmt(x.history)}</p><div class="tick"><b>Safe habit.</b> ${fmt(x.safe_habit)}</div>${qrefs(x.refs)}</article>`).join('')}</div>`;
   else if (special === 'leniencies') d = `<div class="stack"><header class="phead"><h1 style="font-size:1.6rem">What is not penalised</h1><p class="lede">Knowing what the scheme forgives saves time you would spend on unnecessary care.</p></header>${N.leniencies.map(x => `<article class="tick stack" style="gap:6px"><b>${fmt(x.rule)}</b><span class="small">${fmt(x.meaning)}</span>${qrefs(x.refs)}</article>`).join('')}</div>`;
   else d = `<div class="stack lg"><div class="sheet prose"><p>${fmt(N.intro)}</p></div><section class="sheet stack" id="it-checklist"><h2>End-of-part checklist</h2>${N.checklist.map((c, i) => `<label class="ck"><input type="checkbox" data-act="nmck" data-id="${i}"${(store.get('nmck', {}))[i] ? ' checked' : ''}><span>${fmt(c)}</span></label>`).join('')}</section>
-    <section class="stack"><h2>Highest-severity traps</h2>${N.chapters.flatMap(c => c.traps).filter(t => t.severity === 'high').sort((a, b) => b.sessions - a.sessions).slice(0, 12).map(t => `<a class="li" href="#exam-nearmiss-${esc(t.id)}"><span class="m"><b>${esc(t.title)}</b><span class="s">${fmt(t.rule).slice(0, 220)}</span></span><span class="r">${t.sessions} sessions</span></a>`).join('')}</section></div>`;
+    <section class="stack"><h2>Highest-severity traps</h2>${N.chapters.flatMap(c => c.traps).filter(t => t.severity === 'high').sort((a, b) => b.sessions - a.sessions).slice(0, 12).map(t => `<a class="li" href="#exam-nearmiss-${esc(t.id)}"><span class="m"><b>${esc(t.title)}</b><span class="s">${fmt(t.rule).slice(0, 220)}</span></span><span class="r">seen in ${t.sessions} exam ${t.sessions === 1 ? 'session' : 'sessions'}</span></a>`).join('')}</section></div>`;
   main.innerHTML = `<div class="page wide"><header class="phead"><h1>${esc(N.title)}</h1><p class="small muted">${esc(N.papers)}</p></header><div class="split">${rail}<div style="min-width:0">${d}</div></div></div>`;
   if (trap) setTimeout(() => { const a = document.getElementById('it-' + trap.id); if (a) a.scrollIntoView({ block: 'start' }); }, 0);
 }, { count: () => '' });
@@ -2120,7 +2124,7 @@ page('exam-guide', 'exam', 'Question guide', 'Each question type: recognise it, 
   if (!t) d = `<div class="stack lg"><div class="sheet prose stack"><p>${fmt(G.intro)}</p><ul class="small muted">${G.notes.map(n => `<li>${fmt(n)}</li>`).join('')}</ul></div>
     ${G.families.map(f => `<section class="stack"><div class="row" style="justify-content:space-between"><h2>${esc(f.name)}</h2><span class="mono small muted">${f.share}% of marks</span></div><div class="sheet tight"><div class="list">${f.types.map(ty => G.types.find(x => x.type === ty)).filter(Boolean).map(x => `<a class="li" href="#exam-guide-${x.type}"><span class="m"><b>${esc(x.label)}</b><span class="s">${x.parts} parts · ${x.avg_marks} marks each on average · poorly answered ${x.poor_rate}% of reviewed parts</span></span><span class="r">${x.share}%</span></a>`).join('')}</div></div></section>`).join('')}</div>`;
   else d = `<article class="stack lg"><header class="phead"><span class="gl" style="--c:var(--exam)">${t.share}% of all marks · ${t.parts} parts</span><h1 style="font-size:1.6rem">${esc(t.label)}</h1></header>
-    <div class="stats"><div class="stat"><b>${t.marks}</b><span>marks in 19 papers</span></div><div class="stat"><b>${t.avg_marks}</b><span>marks per part</span></div><div class="stat"><b>${t.poor_rate}%</b><span>poorly answered</span></div><div class="stat"><b>${t.well_rate}%</b><span>well answered</span></div><div class="stat"><b>${t.dr_parts}</b><span>under DR</span></div></div>
+    <div class="stats"><div class="stat"><b>${t.marks}</b><span>marks in 19 papers</span></div><div class="stat"><b>${t.avg_marks}</b><span>marks per part</span></div><div class="stat"><b>${t.poor_rate}%</b><span>poorly answered${t.reviewed != null ? ` (of ${plural(t.reviewed, 'part')} the examiners' reports rated)` : ''}</span></div><div class="stat"><b>${t.well_rate}%</b><span>well answered</span></div><div class="stat"><b>${t.dr_parts}</b><span>under DR</span></div></div>
     <section class="sheet stack"><h3>How to recognise it</h3><p>${fmt(t.recognise.notes)}</p><p class="small"><b>Command words:</b> ${t.recognise.command_words.map(esc).join(', ')}</p><p class="small"><b>Mark pattern:</b> <span class="mono">${fmt(t.recognise.mark_pattern)}</span></p></section>
     <section class="sheet"><h3 style="margin-bottom:8px">What to write</h3><ol class="chain">${t.what_to_write.map(s => `<li><span>${fmt(s)}</span></li>`).join('')}</ol></section>
     <section class="stack" style="gap:6px"><h3>Model layout <span class="small muted">(${t.model.marks} marks)</span></h3>${bookLines(t.model.lines, t.model.question)}</section>
@@ -2144,7 +2148,7 @@ page('exam-templates', 'exam', 'Templates', 'The 66 recurring set-ups with their
   }
   const nOld = old ? old.items.filter(o => o.template === t.id).length : 0;
   main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-templates">Templates</a><span class="gl" style="--c:var(--exam)">${esc(SEC_LABEL[t.section] || t.section)}</span><h1>${esc(t.name)}</h1>${specLine(t.spec)}</header>
-    <div class="stats"><div class="stat"><b>${t.stats.marks}</b><span>marks</span></div><div class="stat"><b>${t.stats.parts}</b><span>parts</span></div><div class="stat"><b>${t.stats.n_sessions}</b><span>sessions</span></div><div class="stat"><b>${dots(t.stats.avg_difficulty)}</b><span>average difficulty ${t.stats.avg_difficulty} on a 1 to 3 scale</span></div><div class="stat"><b>${Math.round(t.stats.poor_rate)}%</b><span>poorly answered</span></div></div>
+    <div class="stats"><div class="stat"><b>${t.stats.marks}</b><span>marks</span></div><div class="stat"><b>${t.stats.parts}</b><span>parts</span></div><div class="stat"><b>${t.stats.n_sessions}</b><span>exam sessions</span></div><div class="stat"><b>${dots(t.stats.avg_difficulty)}</b><span>average difficulty ${t.stats.avg_difficulty} on a 1 to 3 scale</span></div><div class="stat"><b>${Math.round(t.stats.poor_rate)}%</b><span>poorly answered</span></div></div>
     <section class="sheet stack"><h3>How to recognise it</h3><p>${fmt(t.recognise)}</p></section>
     ${simBlock(simsFor('templates', t.id))}
     <section class="stack" style="gap:6px"><h3>Route</h3>${bookLines(t.route.map(r => ({ text: r })))}</section>

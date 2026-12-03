@@ -3,7 +3,7 @@ S Know the graphs of aˣ and eˣ: always positive, through (0, 1), x-axis as asy
 K R-exp-graphs
 C 1.06a
 W B1: state eˣ > 0 for all x as the reason for rejecting a negative value
-Q Why has e^(x/2) = −1 no solution? [1]
+Q Explain why e^(x/2) = −1 has no solution. [1]
 L e^(x/2) > 0 for every real x || B1 || graph never below the axis
 A eˣ is always positive
 V solve(exp(x/2)+1,x)==[]
@@ -116,7 +116,7 @@ K R-log-definition V-detailed-reasoning
 P logdef
 C 1.06c
 W A1/B1: 'x = −2√2 rejected because log₂ x needs x > 0'
-Q x² = 8 came from log₂ x = ... Which root is valid? [1]
+Q Solving an equation with log₂ x led to x² = 8. Which root is valid? [1]
 L x = 2√2 only; x = −2√2 rejected since log₂ x is undefined for x ≤ 0 || B1 || domain
 A x = 2√2
 V solve(x**2-8,x)==[-2*sqrt(2),2*sqrt(2)]
@@ -128,7 +128,7 @@ P expgraph
 C 1.06b
 W M1/B1: derivative ke^(kx)
 W A1/E1: gradient value, or 'rate of change is k × the quantity' in context
-Q m = 150e^(2t). What does the model say about dm/dt? [2]
+Q A club's membership m after t weeks is modelled by m = 150e^(2t). What does the model say about dm/dt? [2]
 L dm/dt = 300e^(2t) || M1 || ke^(kt)
 L = 2m: rate of growth is proportional to the membership || E1 || interpret
 A dm/dt = 2m
@@ -139,7 +139,7 @@ S Evaluate an exponential model at a given time.
 K T-exp-modelling
 C 1.06i
 W B1: value to sensible accuracy
-Q P = 100eᵗ. Find P at t = 4. [1]
+Q A population is modelled by P = 100eᵗ. Find P when t = 4. [1]
 L 100e⁴ = 5460 || B1 || substitute
 A 5460
 V abs(100*exp(4)-5459.8).evalf()<0.1
@@ -180,7 +180,7 @@ K T-exp-modelling V-context
 P emeval
 C 1.06i
 W B1: meaning of the constant in context
-Q In T = 25 + 75e^(−t/5), what is 25? [1]
+Q Water cools so that its temperature is T = 25 + 75e^(−t/5) °C. What does the 25 represent? [1]
 L as t → ∞, e^(−t/5) → 0, so T → 25: the room temperature || B1 || long-term value
 A long-term (room) temperature
 V limit(25+75*exp(-t/5),t,oo)==25
@@ -191,7 +191,7 @@ K M-model-critique V-context
 P eminterp
 C 1.06i
 W B1: specific suggestion linked to the context
-Q How can m = 150e^(2t) be changed to level off at 60 000? [1]
+Q How can the membership model m = 150e^(2t) be changed so that it levels off at 60 000? [1]
 L use m = 60000 − Ae^(−kt) (approaches 60 000) || B1 || limiting value
 A a model with limit 60 000
 V limit(60000-59850*exp(-2*t),t,oo)==60000
@@ -205,7 +205,7 @@ W M1: multiplier model for each stage
 W M1: inequality, take logs
 W A1: n value
 W A1: whole-number answer in context
-Q £200 grows by 4% a year. First whole year it exceeds £300? [3]
+Q £200 grows by 4% a year. After how many whole years does it first exceed £300? [3]
 L 200 × 1.04ⁿ > 300 || M1 || model
 L n > ln 1.5/ln 1.04 = 10.34 || M1 || logs
 L 11 years || A1 || first whole year
@@ -219,7 +219,7 @@ P loglaws
 C 1.06h
 W M1: take logs with the laws correctly
 W A1: log y = log k + x log a with m and c identified
-Q Linearise P = 3 × 2ᵗ. [2]
+Q Take logs of P = 3 × 2ᵗ to get the equation of a straight line. [2]
 L log P = log 3 + t log 2 || M1 || logs
 L gradient log 2, intercept log 3 || A1 || identify
 A log P = log 3 + t log 2
@@ -232,7 +232,7 @@ P loglaws
 C 1.06h
 W B1: state the variables to plot (log y and log x)
 W A1: identify n as the gradient
-Q What straight-line graph comes from Q = aPⁿ? [2]
+Q Q = aPⁿ. What should you plot to get a straight line, and what is its gradient? [2]
 L log Q = log a + n log P || B1 || logs
 L plot log Q against log P: gradient n || A1 || identify
 A log Q vs log P, gradient n
@@ -262,7 +262,7 @@ P logkax
 C 1.06h
 W B1: points plotted (within the tolerance)
 W B1: reasonable line of best fit
-Q Point to plot for t = 2, P = 250 on a log₁₀ P graph. [1]
+Q Which point do you plot for t = 2, P = 250 on a graph of log₁₀ P against t? [1]
 L (2, 2.40) || B1 || log₁₀ 250 = 2.398
 A (2, 2.40)
 V abs(log(250,10)-2.398).evalf()<0.001
@@ -287,7 +287,7 @@ P expsolve
 C 1.06i
 W M1: N₀/2 = N₀e^(−kT) gives T = ln 2/k
 W A1: value
-Q k = 0.1 per year. Half-life? [2]
+Q An amount decays as N = N₀e^(−0.1t), with t in years. Find the half-life (the time to halve). [2]
 L e^(−0.1T) = 1/2 || M1 || half of N₀
 L T = 10 ln 2 ≈ 6.93 years || A1 || solve
 A 6.93 years

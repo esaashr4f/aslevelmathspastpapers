@@ -49,7 +49,7 @@ K S-sampling-methods
 P critsam
 C 2.01d
 W E1: method described and one weakness in context
-Q Systematic sample of 20 from 400: interval? [1]
+Q You take a systematic sample of 20 from a list of 400. What is the gap between chosen items? [1]
 L every 400/20 = 20th member from a random start; biased if the list has a pattern every 20 || E1 || describe and critique
 A every 20th
 V Rational(400,20)==20
@@ -59,7 +59,7 @@ S Calculate the mean from a list or from Σx and n.
 K R-stats-measures C-stats-mode
 C 2.02f 2.02g
 W B1: Σx/n
-Q Mean of 25, 31, 18, 40. [1]
+Q Find the mean of 25, 31, 18, 40. [1]
 L 114/4 = 28.5 || B1 || sum over count
 A 28.5
 V Rational(25+31+18+40,4)==Rational(57,2)
@@ -70,7 +70,7 @@ K F-sd C-stats-mode
 P mean
 C 2.02g
 W B1: sd to 3 s.f.
-Q sd of 2, 4, 4, 4, 5, 5, 7, 9. [1]
+Q Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9. [1]
 L mean 5; Σ(x − 5)²/8 = 32/8 = 4; sd = 2 || B1 || √variance
 A 2
 V sqrt(Rational(sum((v-5)**2 for v in (2,4,4,4,5,5,7,9)),8))==2
@@ -82,7 +82,7 @@ P mean
 C 2.02g
 W M1: Σfx with midpoints over Σf
 W A1: estimate
-Q Classes 0–10 (f = 4), 10–20 (f = 6). Estimate the mean. [2]
+Q Class 0–10 has frequency 4 and class 10–20 has frequency 6. Estimate the mean. [2]
 L (5×4 + 15×6)/10 || M1 || midpoints
 L = 11 || A1 || estimate
 A 11
@@ -94,7 +94,7 @@ K T-stats-calc F-sd
 P gmean sdlist
 C 2.02g
 W A1: sd estimate
-Q Classes 0–10 (f = 4), 10–20 (f = 6). Estimate the sd. [1]
+Q Class 0–10 has frequency 4 and class 10–20 has frequency 6. Estimate the standard deviation. [1]
 L √(Σfx²/Σf − 11²) = √(1450/10 − 11²) = √24 = 4.90 || A1 || Σfx² = 4 × 5² + 6 × 15² = 1450, mean 11
 A 4.90
 V 25*4+225*6==1450 and Rational(1450,10)-121==24 and abs(sqrt(24)-4.899).evalf()<0.001
@@ -107,7 +107,7 @@ C 2.02g
 W M1: Σfx²/Σf − mean²
 W M1: square root
 W A1: sd
-Q Σfx² = 650, Σf = 50, mean 3.4. sd? [3]
+Q For a frequency table, Σfx² = 650, Σf = 50 and the mean is 3.4. Find the standard deviation. [3]
 L 650/50 − 3.4² = 1.44 || M1 || variance
 L √1.44 || M1 || root
 L = 1.2 || A1 || sd
@@ -122,7 +122,7 @@ C 2.02g
 W M1: mean expression with the unknown
 W M1: equate to the given mean
 W A1: value
-Q Frequencies give Σfx = 73 + 6a and Σf = 23 + a; mean 3.4. Find a. [3]
+Q In a table of dice scores, the score 6 has unknown frequency a. The total of the scores is Σfx = 73 + 6a and the number of scores is Σf = 23 + a. The mean is 3.4. Find a. [3]
 L mean = (73 + 6a)/(23 + a) || M1 || Σfx/Σf
 L (73 + 6a)/(23 + a) = 3.4 || M1 || equate
 L a = 2 || A1 || solve
@@ -135,7 +135,7 @@ K R-stats-measures
 C 2.02f
 W B1: median
 W B1: IQR = Q3 − Q1
-Q Data 3, 5, 7, 8, 12, 13, 14, 18, 21. Median and IQR. [2]
+Q Find the median and interquartile range of 3, 5, 7, 8, 12, 13, 14, 18, 21. [2]
 L median 12 || B1 || 5th value
 L Q1 = 6, Q3 = 16, IQR = 10 || B1 || quartiles of the halves
 A 12; 10
@@ -158,7 +158,7 @@ K R-stats-measures R-outliers
 P median mean
 C 2.02f
 W B1: choice with a reason in context
-Q Data 1, 2, 2, 3, 30: median or mean? [1]
+Q Which average, the median or the mean, better describes 1, 2, 2, 3, 30? [1]
 L median (2) not distorted by the extreme 30 (mean 7.6) || B1 || reason
 A median
 V Rational(1+2+2+3+30,5)==Rational(38,5)
@@ -170,7 +170,7 @@ P sdlist
 C 2.02h
 W M1: mean ± 2sd computed
 W A1: outliers identified/counted
-Q Mean 57.7, sd 6.2. Outlier limits? [2]
+Q Data have mean 57.7 and standard deviation 6.2. An outlier is more than 2 standard deviations from the mean. Find the limits. [2]
 L 57.7 ± 12.4 || M1 || 2sd
 L below 45.3 or above 70.1 || A1 || limits
 A 45.3 and 70.1
@@ -182,7 +182,7 @@ K R-outliers
 P median
 C 2.02h
 W B1: fences and conclusion
-Q Q1 = 20, Q3 = 32. Is 52 an outlier? [1]
+Q The lower quartile is 20 and the upper quartile is 32. Is 52 an outlier? [1]
 L upper fence 32 + 18 = 50; 52 > 50 so yes || B1 || fence
 A yes
 V 32+Rational(3,2)*12==50
@@ -204,7 +204,7 @@ K R-histogram
 C 2.02b
 W M1: frequency ÷ class width
 W A1: height at the scale
-Q f = 2143 in class 0–5, 1 cm = 1000 density units. Height? [2]
+Q Class 0–5 has frequency 2143. On the histogram, 1 cm stands for 1000 units of frequency density. Find the bar's height. [2]
 L 2143/5 = 428.6 || M1 || density
 L 0.429 cm || A1 || scale
 A 0.429 cm
@@ -217,7 +217,7 @@ P fd
 C 2.02b
 W M1: scale factor from a known bar
 W A1: required frequency
-Q Bar of width 1 and height 30 is 30 worms. Bar of width 2, height 8? [2]
+Q On a histogram, a bar of width 1 and height 30 stands for 30 worms. How many worms does a bar of width 2 and height 8 stand for? [2]
 L area 30 ↔ 30 worms, so 1 unit area = 1 worm || M1 || scale
 L 2 × 8 = 16 || A1 || area
 A 16
@@ -230,7 +230,7 @@ P histfreq
 C 2.02b
 W M1: fraction of each class
 W A1: estimate
-Q Class 4–5 has 24, class 5–6 has 12. Estimate 4.5 to 5.5. [2]
+Q Class 4–5 holds 24 values and class 5–6 holds 12. Estimate how many lie between 4.5 and 5.5. [2]
 L ½ × 24 + ½ × 12 || M1 || half of each
 L = 18 || A1 || estimate
 A 18
@@ -251,7 +251,7 @@ S Describe correlation on a scatter diagram (positive/negative, strong/weak) in 
 K S-correlation V-context
 C 2.02c 2.02d
 W B1: type of correlation in context
-Q Hours gaming up, test marks down. Describe. [1]
+Q As hours spent gaming go up, test marks go down. Describe the correlation. [1]
 L negative correlation: students who game more tend to score lower || B1 || in context
 A negative correlation
 V verbal
@@ -284,7 +284,7 @@ S Read values from tables and diagrams (radar, bar, scatter) accurately.
 K T-data-diagrams
 C 2.02a
 W B1: value within tolerance
-Q A bar reaches between 80 000 and 90 000. Estimate. [1]
+Q A bar on a chart ends between the 80 000 and 90 000 lines. Estimate its value. [1]
 L about 85 000 || B1 || read the scale
 A 85 000
 V 80000<85000<90000
@@ -317,7 +317,7 @@ S Read and draw cumulative frequency graphs, stem-and-leaf diagrams and box plot
 K T-data-diagrams
 C 2.02a
 W B1: median at n/2 on the cumulative frequency axis
-Q Cumulative frequency of 80: median position? [1]
+Q A cumulative frequency graph goes up to a total of 80. Where do you read off the median? [1]
 L read the value at cumulative frequency 40 || B1 || n/2
 A 40th value
 V Rational(80,2)==40
@@ -328,7 +328,7 @@ K R-outliers
 P out2sd
 C 2.02j
 W B1: identify the invalid value and its treatment
-Q Ages 17, 18, 171, 19: what to do? [1]
+Q A list of ages contains 17, 18, 171 and 19. What should you do before calculating? [1]
 L 171 is an impossible age (likely 17 or 71 mistyped): remove or correct before calculating || B1 || clean
 A remove/correct 171
 V Rational(17+18+19,3)==18
@@ -338,7 +338,7 @@ S Know the structure of the Large Data Set (2001/2011 census, travel to work, ag
 K L-lds-structure
 C 2.02a
 W B1: point about how the data set is organised
-Q Why might a table of 15 LAs omit the largest decreases? [1]
+Q A table shows 15 LAs with large falls in driving to work, but London LAs were left out. Why might it miss the largest falls? [1]
 L the table excludes London LAs, which could have larger decreases || B1 || structure
 A London LAs excluded
 V verbal
@@ -372,7 +372,7 @@ K L-lds-reasoning V-context
 P ldsprop
 C 2.02a
 W B1: quote relevant figures and say whether they support the claim
-Q Claim: B has higher emissions per worker. Evidence? [1]
+Q Someone claims LA B has higher car emissions per worker than LA A. Give evidence from the data for this claim. [1]
 L B has 70% driving to work against A's 55%, supporting the claim || B1 || figures
 A as stated
 V 70>55
@@ -384,9 +384,9 @@ P ldsstruct
 C 2.02a
 W B1: LA identified
 W B1: data feature quoted as the reason
-Q Which LA opened a tram in 2004? [2]
+Q People travelling to work by metro, light rail or tram, 2001 then 2011: LA1 14 369 then 22 486; LA2 190 then 323; LA3 35 then 33; LA4 65 then 2495. Which LA opened a tram in 2004? [2]
 L LA4 || B1 || identify
-L its underground/tram figure rose sharply from 2001 to 2011 || B1 || reason
+L its figure rose from 65 to 2495, about 38 times as many; no other LA changed like that || B1 || reason
 A LA4
 V verbal
 
@@ -396,7 +396,7 @@ K L-lds-structure
 P ldsstruct
 C 2.02a
 W B1: specific limitation
-Q Disadvantage of LA-level data for local planning? [1]
+Q Give one disadvantage of using Local Authority level data for planning in one town. [1]
 L LA totals hide differences between areas within the LA || B1 || limitation
 A as stated
 V verbal
@@ -407,7 +407,7 @@ K L-lds-reasoning M-model-critique
 P ldscohort
 C 2.02a
 W B1: assumption
-Q Assumption to project 2011 children to 2021 adults? [1]
+Q What must you assume to use 2011 numbers of children to predict 2021 numbers of young adults? [1]
 L little migration in or out of the LA || B1 || assumption
 A little migration
 V verbal
@@ -418,7 +418,7 @@ K L-lds-reasoning T-data-diagrams
 P ldsprop
 C 2.02a
 W B1: one valid change (or reason) per mark
-Q Driving rose from 55% to 61%. Change? [1]
+Q The share of workers driving to work rose from 55% to 61%. Describe the change. [1]
 L more people drive to work (6 percentage points) || B1 || change
 A more driving
 V 61-55==6
@@ -428,7 +428,7 @@ S Find a probability from a table, Venn diagram or list (favourable ÷ total), a
 K T-probability R-prob-rules
 C 2.03b
 W B1: probability
-Q 160 of 400 passed Maths. P(passed Maths)? [1]
+Q 160 of 400 people passed Maths. Find P(passed Maths). [1]
 L 160/400 = 2/5 || B1 || favourable over total
 A 2/5
 V Rational(160,400)==Rational(2,5)
@@ -439,7 +439,7 @@ K T-probability R-prob-rules
 P pbasic
 C 2.03b
 W B1: restricted total used as the denominator
-Q 120 people from town A, 55 adults. P(adult | from A)? [1]
+Q 120 people are from town A, and 55 of them are adults. Find P(adult | from A), the probability of an adult given the person is from A. [1]
 L 55/120 = 11/24 || B1 || restrict to A
 A 11/24
 V Rational(55,120)==Rational(11,24)
@@ -450,7 +450,7 @@ K T-probability
 P pbasic
 C 2.03b
 W B1: entries consistent with all totals
-Q Total 400; 120 from A; 55 adults from A. Children from A? [1]
+Q Of 400 people, 120 are from town A and 55 of those are adults. How many children are from A? [1]
 L 120 − 55 = 65 || B1 || row total
 A 65
 V 120-55==65
@@ -462,7 +462,7 @@ P pbasic pcond
 C 2.03a 2.03b
 W M1: correct product with reduced denominators
 W A1: sum of all valid orders
-Q 20 of 45 passed Maths; two chosen. P(both passed)? [2]
+Q 20 of 45 people passed Maths. Two are chosen without replacement. Find P(both passed). [2]
 L 20/45 × 19/44 || M1 || without replacement
 L = 19/99 || A1 || simplify
 A 19/99
@@ -474,7 +474,7 @@ K T-probability
 P pbasic
 C 2.04a 2.03b
 W B1/M1: complete list of qualifying outcomes
-Q Two values from {1,2,3}: list pairs with product > sum. [1]
+Q Two values are each taken from {1, 2, 3}. List the pairs whose product is greater than their sum. [1]
 L (2,3), (3,2), (3,3) || M1 || systematic list
 A three pairs
 V [(i,j) for i in (1,2,3) for j in (1,2,3) if i*j>i+j]==[(2,3),(3,2),(3,3)]
@@ -500,7 +500,7 @@ K R-prob-rules
 C 2.04a
 W M1: Σ P = 1 written
 W A1: unknown
-Q P(X = x): 3/8, 5/16, 4p, p. Find p. [2]
+Q X has four values with probabilities 3/8, 5/16, 4p and p. Find p. [2]
 L 3/8 + 5/16 + 5p = 1 || M1 || total 1
 L p = 1/16 || A1 || solve
 A 1/16
@@ -512,7 +512,7 @@ K T-probability
 P psum1
 C 2.04a
 W B1: correct table
-Q P(X = x) = 1/2 − x/10 for x = 1, 2, 3, 4. Tabulate. [1]
+Q P(X = x) = 1/2 − x/10 for x = 1, 2, 3, 4. Show the distribution in a table. [1]
 L 0.4, 0.3, 0.2, 0.1 || B1 || substitute each x
 A 0.4, 0.3, 0.2, 0.1
 V [Rational(1,2)-Rational(v,10) for v in (1,2,3,4)]==[Rational(2,5),Rational(3,10),Rational(1,5),Rational(1,10)] and sum(Rational(1,2)-Rational(v,10) for v in (1,2,3,4))==1
@@ -524,7 +524,7 @@ P pcomb
 C 2.04a
 W M1: ½(1 − P(equal))
 W A1: value
-Q P(Y₁ = Y₂) = 0.02. P(Y₁ > Y₂)? [2]
+Q Y₁ and Y₂ are independent values of Y, and P(Y₁ = Y₂) = 0.02. Find P(Y₁ > Y₂). [2]
 L ½(1 − 0.02) || M1 || symmetry
 L = 0.49 || A1 || value
 A 0.49
@@ -536,7 +536,7 @@ K M-model-critique V-context
 P pcomb
 C 2.04a
 W B1: comparison of the data with the model, with a conclusion
-Q Model mean 1.6 goals per match; a team scored 31 in 10 matches. Doubt? [1]
+Q A model gives a mean of 1.6 goals per match. A team scored 31 goals in 10 matches. Does this cast doubt on the model? [1]
 L 3.1 per match is far above 1.6, so the data cast doubt on the model || B1 || compare
 A yes
 V Rational(31,10)>Rational(16,10)
@@ -546,7 +546,7 @@ S State a binomial model B(n, p) with both parameters from the context.
 K F-binomial-dist
 C 2.04b
 W B1: B(n, p) with n and p correct
-Q 150 shoppers, 8% use the shop. Model for the number who use it? [1]
+Q 150 shoppers are asked, and 8% of all shoppers use the shop. State a model for the number who use it. [1]
 L X ~ B(150, 0.08) || B1 || parameters
 A B(150, 0.08)
 V verbal
@@ -557,7 +557,7 @@ K S-binomial-conditions V-context
 P bstate
 C 2.04b
 W B1: one condition stated in context
-Q Days a kingfisher is seen in a week: one condition? [1]
+Q X is the number of days in a week on which a kingfisher is seen. State one condition for X to be binomial. [1]
 L sightings on different days are independent || B1 || in context
 A independence of days
 V verbal
@@ -568,7 +568,7 @@ K S-binomial-conditions S-sampling-methods V-context
 P bcond
 C 2.04b 2.01d
 W B1: condition named and why it fails here
-Q 60 students chosen without replacement from 300. Valid? [1]
+Q 60 students are chosen without replacement from 300. Is a binomial model still reasonable? [1]
 L the probability changes slightly after each choice so trials are not exactly independent; with 300 the effect is small || B1 || argument
 A approximately valid
 V Rational(225,300)-Rational(224,299) < Rational(1,100)
@@ -579,7 +579,7 @@ K F-binomial-dist C-binomial
 P bstate
 C 2.04c
 W B1: probability to 3 s.f.
-Q X ~ B(7, 0.3). P(X = 2). [1]
+Q X ~ B(7, 0.3). Find P(X = 2). [1]
 L ⁷C₂(0.3)²(0.7)⁵ = 0.318 || B1 || pdf
 A 0.318
 V abs(binomial(7,2)*Float('0.3')**2*Float('0.7')**5-0.3177)<0.0001
@@ -591,7 +591,7 @@ P bpoint
 C 2.04c
 W M1: correct complement / cumulative
 W A1: value
-Q Y ~ B(6, 0.318). P(Y ≥ 4). [2]
+Q Y ~ B(6, 0.318). Find P(Y ≥ 4). [2]
 L 1 − P(Y ≤ 3) || M1 || complement
 L = 0.0857 || A1 || value with p = 0.318 (with the unrounded p = 0.31765… it is 0.0854: keep full calculator values when p came from an earlier part)
 A 0.0857
@@ -618,7 +618,7 @@ K F-binomial-dist T-binomial-calc
 P bpoint bcum
 C 2.04b 2.04c
 W M1: B(new n, first probability)
-Q P(2 sightings in a week) = 0.318. Model for weeks with 2 sightings out of 6? [1]
+Q P(2 sightings in a week) = 0.318. State a model for the number of weeks, out of 6, with 2 sightings. [1]
 L B(6, 0.318) || M1 || second binomial
 A B(6, 0.318)
 V verbal
@@ -628,7 +628,7 @@ S Write the null hypothesis H₀: p = value, defining p as the population propor
 K S-hypothesis-language T-hypothesis-test
 C 2.05a
 W B1: H₀: p = p₀ with p defined
-Q Test whether a dice shows 2 less often than 1/6. H₀? [1]
+Q You test whether a dice shows 2 less often than 1 time in 6. State the null hypothesis H₀. [1]
 L H₀: p = 1/6, where p is the probability the dice shows 2 || B1 || defined
 A H₀: p = 1/6
 V verbal
@@ -639,7 +639,7 @@ K S-hypothesis-language
 P hyp
 C 2.05a
 W B1: H₁ with correct inequality
-Q 'Has the proportion increased from 0.08?' H₁? [1]
+Q The question asks: has the proportion increased from 0.08? State the alternative hypothesis H₁. [1]
 L H₁: p > 0.08 || B1 || 'increased'
 A p > 0.08
 V verbal
@@ -650,7 +650,7 @@ K F-binomial-dist T-hypothesis-test
 P bstate hyp
 C 2.05b
 W M1: B(n, p₀) and the observed x
-Q 18 of 150, H₀: p = 0.08. [1]
+Q 18 of 150 shoppers use the shop, and H₀: p = 0.08. State the distribution of X if H₀ is true, and the value observed. [1]
 L X ~ B(150, 0.08), x = 18 || M1 || under H₀
 A B(150, 0.08), x = 18
 V verbal
@@ -661,7 +661,7 @@ K T-hypothesis-test C-binomial
 P h0dist bcum
 C 2.05b
 W A1: tail probability
-Q X ~ B(20, 0.25), x = 1, H₁: p < 0.25. [1]
+Q If H₀ is true, X ~ B(20, 0.25). You observe x = 1, and H₁: p < 0.25. Find the probability to compare with the significance level. [1]
 L P(X ≤ 1) = 0.0243 || A1 || lower tail
 A 0.0243
 V abs(sum(binomial(20,j)*Rational(1,4)**j*Rational(3,4)**(20-j) for j in (0,1)).evalf()-0.0243)<0.0001
@@ -672,7 +672,7 @@ K T-hypothesis-test
 P tailp
 C 2.05b
 W A1: explicit comparison
-Q 0.0551 vs 5%. [1]
+Q In a one-tailed test at the 5% level, the probability found is 0.0551. Compare it with the significance level. [1]
 L 0.0551 > 0.05 || A1 || comparison
 A 0.0551 > 0.05
 V Float('0.0551')>0.05
@@ -683,7 +683,7 @@ K T-hypothesis-test S-hypothesis-language
 P htcmp hyp1
 C 2.05b
 W A1: compare with α/2
-Q Two-tailed 5% test, P(X ≤ 6) = 0.0308. [1]
+Q In a two-tailed test at the 5% level, P(X ≤ 6) = 0.0308. What do you compare it with? [1]
 L compare with 0.025: 0.0308 > 0.025 || A1 || halve α
 A 0.0308 > 0.025
 V Float('0.0308')>Float('0.05')/2
@@ -694,7 +694,7 @@ K T-hypothesis-test
 P htcmp
 C 2.05b
 W M1: correct decision about H₀
-Q 0.0243 < 0.025. Decision? [1]
+Q The probability found, 0.0243, is less than 0.025. What is the decision about H₀? [1]
 L reject H₀ || M1 || below the level
 A reject H₀
 V Float('0.0243')<Float('0.025')
@@ -705,7 +705,7 @@ K V-context S-hypothesis-language
 P decision
 C 2.05b 2.05c
 W A1: in context, non-assertive wording
-Q Reject H₀ (H₁: p < 0.25). Conclusion? [1]
+Q You reject H₀, and H₁ is p < 0.25. Write the conclusion. [1]
 L there is sufficient evidence to suggest that fewer than a quarter of packets contain a gift || A1 || context, not definite
 A as stated
 V verbal
@@ -718,7 +718,7 @@ C 2.05b
 W M1: cumulative probabilities tried
 W A1: both boundary probabilities seen
 W A1: region stated
-Q X ~ B(50, 1/6), lower 5% region. [3]
+Q X ~ B(50, 1/6). Find the rejection region in the lower tail at the 5% level. [3]
 L try cumulative probabilities P(X ≤ a) || M1 || method
 L P(X ≤ 3) = 0.0238, P(X ≤ 4) = 0.0643 || A1 || both sides
 L X ≤ 3 || A1 || region
@@ -731,7 +731,7 @@ K S-hypothesis-language
 P tailp
 C 2.05a 2.05c
 W B1: we need the probability of a result at least as extreme as the observed one
-Q Why not compare P(X = 50) with 5%? [1]
+Q Why is it wrong to compare P(X = 50) with 5%? [1]
 L the test asks how likely a result this extreme or more is: P(X ≥ 50) || B1 || tail
 A tail probability
 V verbal

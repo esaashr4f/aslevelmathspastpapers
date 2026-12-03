@@ -37,8 +37,9 @@
     "Write the chord gradient between x and x + h: [f(x + h) − f(x)]/h = [(x + h)² − x²]/h. This is rise ÷ run.",
     "Multiply out the bracket: (x + h)² = x² + 2xh + h².",
     "Subtract x²: the top becomes 2xh + h².",
-    "Divide each term by h: 2x + h. This is allowed because h is never 0; it only gets close to 0.",
+    "Divide each term by h: 2x + h. This is allowed because h is never 0 in the chord gradient; it only gets close to 0.",
     "Let h → 0: the expression 2x + h gets as close to 2x as you like.",
+    "Is that the same as putting h = 0? Not in the chord gradient: there h = 0 gives 0/0, which has no value. After cancelling, 2x + h is a different expression, and it does have a value at h = 0, namely 2x. The chord gradients approach that value. That is why you write 'lim', not 'h = 0'.",
     "Check with numbers at x = 3: h = 0.1 gives 6.1 and h = 0.01 gives 6.01. Both approach 2 × 3 = 6."
    ],
    "answer": "f′(x) = 2x."
@@ -48,7 +49,7 @@
    "This is the definition of the derivative: the number that the chord gradient [f(x + h) − f(x)]/h approaches as h gets closer to 0.",
    "Multiply out (x + h)ⁿ with the binomial expansion (the pattern for powers of a bracket), so that the xⁿ terms cancel.",
    "Divide every term by h. This is allowed because h is never actually 0 while we do it.",
-   "What is left is a sum of powers of h with coefficients. Taken as given: its limit as h → 0 is found by putting h = 0."
+   "What is left is a polynomial in h (a sum of terms such as 6x²h). Taken as given: its limit as h → 0 equals its value at h = 0. This is not 'setting h = 0' in the chord gradient, where h = 0 gives 0/0. The cancelled expression has a value at h = 0, so its limit is that value."
   ],
   "symbols": [
    "h: a small horizontal distance between two points on the curve. It is never 0.",
@@ -58,7 +59,7 @@
    "f′(x): read 'f dash of x'. It is the derivative of f: the gradient of y = f(x) at that x.",
    "dy/dx: read 'dee y by dee x'. It is another way to write the derivative when y = f(x). It is one symbol, not a fraction to cancel."
   ],
-  "exam_plain": "'From first principles' means you must show the chord gradient with h, the expansion, the division by h, and the limit. In P2 specimen 7 there were method marks (M1) for the expansion and for the quotient, and accuracy marks (A1) for the simplified result and the limit. A further E1 (a mark for clear explanation) needed correct 'lim' notation throughout.",
+  "exam_plain": "'From first principles' means you must show the chord gradient with h, the expansion, the division by h, and the limit. In P2 specimen 7 there were method marks (M1) for the expansion and for the quotient, and accuracy marks (A1) for the simplified result and the limit. A further E1 (a mark for clear explanation) needed correct 'lim' notation throughout. Write the limit, not 'h = 0': in P2 November 2021 Q4 the last mark needed it to be 'explicit that the limit (and not simply h = 0) is considered'.",
   "chk": "x,h=sp.symbols('x h')\nassert sp.expand((x+h)**2)==x**2+2*x*h+h**2\nassert sp.simplify(((x+h)**2-x**2)/h-(2*x+h))==0 and sp.limit(((x+h)**2-x**2)/h,h,0)==2*x\nassert (2*3+sp.Rational(1,10), 2*3+sp.Rational(1,100))==(sp.Rational(61,10),sp.Rational(601,100))\nassert sp.limit(((x+h)**3-x**3)/h,h,0)==3*x**2"
  },
  "N-DIFF-power-rule": {
@@ -239,7 +240,7 @@
    ],
    "answer": "The stationary points are (1, −1) and (−1, 3)."
   },
-  "statement": "A stationary point of y = f(x) is where f′(x) = 0: the tangent there is horizontal. The local maxima and minima of a smooth curve happen only at stationary points.",
+  "statement": null,
   "steps": [
    "At a local maximum or minimum the gradient cannot be positive, because the curve would still be rising on one side. It cannot be negative either. So it is 0.",
    "Differentiate to get the gradient formula dy/dx.",
@@ -619,7 +620,7 @@
    ],
    "answer": "2i − 2j is at −45° (or 315°) to the positive x-axis. The force is 10i + 10√3 j ≈ 10i + 17.3j N."
   },
-  "statement": "The direction of xi + yj is the angle θ from the positive x-axis with tan θ = y/x, with the quadrant chosen from the signs of x and y. A vector of magnitude r at angle θ is r cos θ i + r sin θ j.",
+  "statement": null,
   "steps": [
    "A vector of length r at angle θ to the positive x-axis ends at (r cos θ, r sin θ). This is the unit-circle definition of cos and sin, scaled by r.",
    "So tan θ = (r sin θ)/(r cos θ) = y/x, which is the gradient of the vector's line.",
@@ -649,10 +650,11 @@
   },
   "statement": "The position vector of a point A is a = OA, the vector from the origin to A. The vector from A to B is AB = b − a.",
   "steps": [
-   "Take the route A → O → B. AO = −a (OA reversed) and OB = b, so AB = −a + b = b − a.",
+   "Take the route A → O → B: AB = AO + OB. AO is OA reversed. Reversing a movement changes the sign of each part, so AO = −a. OB = b, so AB = −a + b = b − a.",
    "The midpoint is halfway along the movement from A to B, so m = a + ½(b − a) = ½(a + b)."
   ],
   "symbols": [
+   "i, j: one unit across (in the x direction) and one unit up (in the y direction). 2i + 5j means 2 across and 5 up",
    "O: the origin, the point (0, 0).",
    "OA (with an arrow over it): the vector from O to A.",
    "position vector: the vector from O to a point. A lower-case bold letter matches the point's capital letter: a for A.",
@@ -671,7 +673,7 @@
    ],
    "answer": "The distance AB is 5."
   },
-  "statement": "The distance between points A and B is |b − a|.",
+  "statement": null,
   "steps": [
    "The vector from A to B is b − a.",
    "The length of a vector is its magnitude, found by Pythagoras."
@@ -722,7 +724,7 @@
    ],
    "answer": "MN = ½AB, so MN is parallel to AB and half its length."
   },
-  "statement": "Name the basic vectors (for example OA = a and OB = b). Write every route as a combination of them and compare. If a and b are not parallel, then pa + qb = ra + sb forces p = r and q = s.",
+  "statement": null,
   "steps": [
    "Routes add nose to tail: going O → A → C gives OA + AC.",
    "The midpoint of a line is halfway along it, so you add half of that line's vector.",
@@ -830,7 +832,7 @@
    ],
    "answer": "The population proportion is unknown. 0.38, from all 50 people, is the best estimate available."
   },
-  "statement": "A sample statistic estimates the population value, but different samples give different results. Larger random samples vary less, so conclusions from them are more reliable. Conclusions from a biased sample can be wrong however large it is.",
+  "statement": null,
   "steps": [
    "A sample is a subset chosen by chance, so which members it contains, and so its statistics, change from sample to sample.",
    "Random selection removes bias built into the method, but it cannot remove chance variation."
@@ -911,7 +913,7 @@
    ],
    "answer": "Variance 8, standard deviation √8 ≈ 2.83."
   },
-  "statement": "Variance = Σ(x − x̄)²/n = Σx²/n − x̄². Standard deviation = √variance, in the same units as the data. OCR AS divides by n.",
+  "statement": null,
   "steps": [
    "Variance is defined as the mean of the squared deviations from the mean: Σ(x − x̄)²/n.",
    "Multiply out (x − x̄)² = x² − 2x̄x + x̄² and add over all n values: Σx² − 2x̄Σx + nx̄².",
@@ -1117,7 +1119,7 @@
    ],
    "answer": "No. The correlation shows the two go together, but town size can explain it. Correlation alone does not show cause."
   },
-  "statement": "Two variables can be correlated because one causes the other, because a third variable drives both, or by coincidence. Correlation alone never shows which.",
+  "statement": null,
   "steps": [
    "Correlation measures how two variables move together. It treats them the same way round, so it holds no information about which one, if either, causes the other.",
    "'A and B happen together' is a different statement from 'A causes B'. The first does not imply the second."
@@ -1141,7 +1143,7 @@
    ],
    "answer": "P(not red) = 0.65 and P(at least one head) = 15/16 = 0.9375."
   },
-  "statement": "For every event A: P(A′) = 1 − P(A), and 0 ≤ P(A) ≤ 1. 'At least one' is usually easiest as 1 − P(none).",
+  "statement": null,
   "steps": [
    "A and A′ cannot both happen, and one of them must happen: together they make up every possible outcome.",
    "By the rule for events that cannot happen together, P(A) + P(A′) = P(all outcomes) = 1.",
@@ -1169,7 +1171,7 @@
    ],
    "answer": "P(heart or king) = 16/52 = 4/13."
   },
-  "statement": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B). If A and B are mutually exclusive, P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B).",
+  "statement": null,
   "steps": [
    "Split 'A or B' into two pieces that cannot both happen: A, and 'B but not A'.",
    "B itself splits into 'B and A' and 'B but not A', so P(B but not A) = P(B) − P(A ∩ B).",
@@ -1198,17 +1200,19 @@
    ],
    "answer": "A and B are independent. A and C are not."
   },
-  "statement": "A and B are independent when P(A ∩ B) = P(A) × P(B): knowing one happened does not change the probability of the other. To test independence, work out both sides.",
+  "statement": null,
   "steps": [
    "Independence is defined by the product rule P(A ∩ B) = P(A)P(B).",
-   "When outcomes are equally likely, this says: the fraction of B's outcomes that are also in A equals the fraction of all outcomes that are in A. So knowing B happened does not change the chance of A.",
+   "Why this definition: when outcomes are equally likely, P(A ∩ B)/P(B) is the fraction of B's outcomes that are also in A. Independence means knowing B happened does not change the chance of A. So this fraction equals P(A). Multiply both sides by P(B) to get P(A ∩ B) = P(A)P(B).",
    "If A and B are mutually exclusive, P(A ∩ B) = 0. If both have non-zero probability, P(A)P(B) is not 0, so they cannot be independent."
   ],
   "symbols": [
+   "P(A): the probability that event A happens",
+   "A ∩ B: the event that A and B both happen (read 'A and B')",
    "independent: P(A ∩ B) = P(A) × P(B).",
    "{2, 4, 6}: curly brackets list the outcomes that make up an event."
   ],
-  "exam_plain": "Find every combination of outcomes that gives the result, multiply the probabilities for each, then add them [P1 nov2021 13(a)].",
+  "exam_plain": "To decide whether two events are independent, work out P(A ∩ B) and P(A) × P(B) separately, write both values, and compare them before stating the conclusion.",
   "chk": "from fractions import Fraction as Fr\nA={2,4,6}; B={1,2}; C={1,2,3}; p=lambda s: Fr(len(s),6)\nassert p(A)==Fr(1,2) and p(B)==Fr(1,3) and p(A&B)==Fr(1,6)==p(A)*p(B)\nassert p(C)==Fr(1,2) and p(A&C)==Fr(1,6) and p(A)*p(C)==Fr(1,4)!=p(A&C)"
  },
  "N-PROB-diagrams": {
@@ -1223,7 +1227,7 @@
    ],
    "answer": "P(both the same colour) = 13/28 ≈ 0.464."
   },
-  "statement": "Tree diagram: multiply along branches, where each branch probability is for that stage given what happened before. Add the results for different routes. Venn diagram or two-way table: fill in the overlap first, then the rest, so that the total is 1 (or the sample size).",
+  "statement": null,
   "steps": [
    "Multiplying along a route uses the product rule for stages. Each later branch already uses the probability given what happened earlier.",
    "Different routes are different outcomes that cannot both happen, so their probabilities add."
@@ -1301,7 +1305,7 @@
    ],
    "answer": "P(X = 1) = 0.4096."
   },
-  "statement": "If X ~ B(n, p), then P(X = r) = ⁿCr pʳ(1 − p)ⁿ⁻ʳ for r = 0, 1, …, n.",
+  "statement": null,
   "steps": [
    "One particular sequence with r successes and n − r failures has probability pʳ(1 − p)ⁿ⁻ʳ, multiplying because the trials are independent.",
    "The number of such sequences is the number of ways to choose which r of the n trials are successes: ⁿCr.",
@@ -1330,7 +1334,7 @@
    ],
    "answer": "The four terms are P(X = 0), P(X = 1), P(X = 2) and P(X = 3), and they add to 1."
   },
-  "statement": "Let X ~ B(n, p) and q = 1 − p. Then the terms of (q + p)ⁿ = Σ ⁿCr qⁿ⁻ʳpʳ are exactly P(X = 0), P(X = 1), …, P(X = n). They add to (q + p)ⁿ = 1ⁿ = 1.",
+  "statement": null,
   "steps": [
    "From the binomial distribution, P(X = r) = ⁿCr pʳqⁿ⁻ʳ.",
    "By the binomial theorem, the term of (q + p)ⁿ containing pʳ is ⁿCr qⁿ⁻ʳpʳ, which is that same probability.",
@@ -1380,7 +1384,7 @@
    ],
    "answer": "H₀: p = 0.5, H₁: p > 0.5, where p is the probability that the coin shows heads."
   },
-  "statement": "H₀: p = p₀, the 'no change' value, assumed true for the calculation. H₁: p < p₀ or p > p₀ (one-tailed), or p ≠ p₀ (two-tailed). Choose H₁ from the claim before seeing the data. p is the population proportion: define it in context. Do not use x̄ or the sample proportion.",
+  "statement": null,
   "steps": [
    "By the agreed rules for a test, H₀, H₁ and the significance level are fixed before the data are seen.",
    "The hypotheses are about the population, not the sample. The sample's result is already known, so there is nothing to test about it."
@@ -1404,12 +1408,13 @@
    "lines": [
     "If H₀ is true, X ~ B(12, 0.25).",
     "H₁ says p is larger, so 'at least as extreme' means 6 or more: find P(X ≥ 6).",
-    "P(X ≥ 6) = 1 − P(X ≤ 5) ≈ 1 − 0.9456 = 0.0544.",
+    "P(X ≤ 5) ≈ 0.9456, from the calculator's cumulative binomial function with n = 12 and p = 0.25. It adds up P(X = 0), P(X = 1), …, P(X = 5).",
+    "So P(X ≥ 6) = 1 − P(X ≤ 5) ≈ 1 − 0.9456 = 0.0544.",
     "Compare with α: 0.0544 > 0.05, so do not reject H₀."
    ],
    "answer": "Do not reject H₀. There is insufficient evidence to suggest that p is greater than 0.25."
   },
-  "statement": "Assume H₀, so X ~ B(n, p₀). Find the probability of the observed value or anything more extreme in the direction of H₁. That is P(X ≥ x) for H₁: p > p₀, and P(X ≤ x) for H₁: p < p₀. If it is at most α, reject H₀. Otherwise do not reject H₀.",
+  "statement": null,
   "steps": [
    "The decision rule is an agreed convention: reject H₀ when the p-value is less than or equal to α.",
    "For a binomial test, the p-value is a cumulative (tail) probability, found on the calculator.",
@@ -1462,7 +1467,7 @@
    ],
    "answer": "Reject H₀. There is sufficient evidence to suggest that p is not 0.4."
   },
-  "statement": "For H₁: p ≠ p₀, compare the tail probability on the side of the observed value with α/2 (or double it and compare with α). The critical region has two parts, each with probability at most α/2.",
+  "statement": null,
   "steps": [
    "'≠' counts extremes in both directions, so the total α is shared: α/2 for each tail.",
    "Each tail probability is a cumulative binomial probability.",
@@ -1509,7 +1514,7 @@
    ],
    "answer": "About 0.0210 (2.1%). This is the actual significance level, below the 5% limit."
   },
-  "statement": "The significance level is the probability of rejecting H₀ when H₀ is actually true. The actual level is the probability of the critical region under H₀. A sample is used to make an inference about the population, so the conclusion can be wrong either way.",
+  "statement": null,
   "steps": [
    "The decision rule rejects only when the tail probability is at most α, so the probability of wrongly rejecting a true H₀ is at most α.",
    "The critical region is built from those tail probabilities, so its probability under H₀ is exactly that chance.",
