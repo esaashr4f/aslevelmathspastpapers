@@ -844,6 +844,7 @@ function fmt(s) {
   h = h.replace(CITE, (m, p, sl, q) => `<a class="qref" href="#q-p${p}-${sl}-${hs(q)}">P${p} ${SESS_SHORT(sl)} ${q}</a>`);
   h = h.replace(/\{([a-z0-9-]+)\}/g, (m, id) => IX.tpl[id] ? `<a href="#exam-templates-${id}">${esc(IX.tpl[id].name)}</a>` : m);
   h = h.replace(/⚠/g, '<span class="wsign">⚠</span>');
+  h = h.replace(/\bF-[A-Z]{1,14}\b/g, m => (typeof FNAME === 'object' && FNAME[m]) ? `“${FNAME[m]}”` : m); // never show a foundation id to the reader
   h = h.replace(/\^\(([^()<>^]{1,14})\)/g, '<sup>$1</sup>').replace(/\^(−?-?[0-9]+(?:\.[0-9]+)?|[a-zA-Zθ])(?![\w(])/g, '<sup>$1</sup>');
   h = h.replace(/\n/g, '<br>');
   return h;
@@ -2724,7 +2725,7 @@ page('ref-glossary', 'ref', 'Glossary', 'Every word, symbol and mark code in pla
     ${t.plain ? `<p data-nogl>${inl(t.plain)}</p>` : ''}${t.example ? `<p class="ex" data-nogl>${inl(t.example)}</p>` : ''}
     ${t.more ? `<p class="small" style="color:var(--ink-2)">${inl(t.more)}</p>` : ''}
     ${arr(t.see).map(x => glSeeLink(x, ix, skById)).filter(Boolean).length ? `<div class="row">${arr(t.see).map(x => glSeeLink(x, ix, skById)).join('')}</div>` : ''}</article>`;
-  main.innerHTML = `<div class="page"><header class="phead"><h1>Glossary</h1><p class="lede">${terms.length} words, symbols and mark codes, each explained in plain words with a tiny example. Wherever one of these first appears on a page it has a dotted underline: tap or click it to see the meaning without leaving the page.</p></header>
+  main.innerHTML = `<div class="page"><header class="phead"><h1>Glossary</h1><p class="lede">${plural(terms.length, 'entry', 'entries')}: words, symbols and mark codes, each explained in plain words with a tiny example. Wherever one of these first appears on a page it has a dotted underline: tap or click it to see the meaning without leaving the page.</p></header>
     <div class="stack" style="gap:10px"><div class="glctl"><input type="search" id="glq" placeholder="Find a word or symbol…" aria-label="Find a word or symbol" autocomplete="off"><div class="seg" role="group" aria-label="Kind of term"><button type="button" data-act="glk" data-v="all" aria-pressed="${kf === 'all'}">All</button>${kinds.map(k => `<button type="button" data-act="glk" data-v="${esc(k)}" aria-pressed="${kf === k}">${esc(GL_KIND[k] || human(k))}</button>`).join('')}</div></div>
     <nav class="glletters" aria-label="Letters">${letters.map(L => `<a href="#ref-glossary-L-${L === '#' ? 'sym' : L}">${L}</a>`).join('')}</nav><p class="small muted" id="glcount" aria-live="polite"></p></div>
     ${letters.map(L => `<section class="glsec" id="it-L-${L === '#' ? 'sym' : L}"><h2 aria-label="${L === '#' ? 'Symbols' : 'Letter ' + L}">${L}</h2><div>${terms.filter(t => glLetter(t) === L).map(ent).join('')}</div></section>`).join('')}</div>`;
