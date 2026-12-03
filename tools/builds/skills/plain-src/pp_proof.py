@@ -1,0 +1,57 @@
+D = {
+"S-PROOF-001": dict(
+ plain="An integer is a whole number: positive, negative or zero. To prove something about every integer of a type, you write a general one using a letter k that stands for any integer. An even number is any number of the form 2k, and an odd number is any number of the form 2k + 1.",
+ why_works="These forms are the definitions. Even means 'a whole number of 2s', so it equals 2k for some integer k. Odd means one more than an even number, so it equals 2k + 1. Every integer leaves remainder 0, 1 or 2 when divided by 3, so it is 3k, 3k + 1 or 3k + 2.",
+ when="The question says 'prove' and talks about every even, odd, consecutive or multiple-of-3 number. Testing a few numbers is not a proof, so you need a letter that covers all of them.",
+ working=["Write each number as an expression in a letter such as k, and say that k is an integer."],
+ example_why=["Odd numbers are 2 apart, so the odd number before 2k + 1 is 2k − 1. Both are odd because each is an even number 2k with 1 taken off or added on."]),
+"S-PROOF-002": dict(
+ plain="A proof by deduction starts from what you are given and uses algebra rules, one step at a time, to reach what you must show. This skill is the algebra part: expanding brackets and taking out a factor until the expression has the shape the question asks for.",
+ why_works="Each rewrite (expanding, collecting, factorising) produces an expression equal to the one before for every value of the letter. So the final shape is equal to the starting expression, and anything true of the final shape is true of the start.",
+ when="The question gives a target shape, such as 'show this has the form 4m + 2' or 'is a multiple of 3'. You rearrange until that shape appears.",
+ working=["Multiply out every bracket and collect terms that have the same power of the letter.",
+          "Take out the common factor the target needs (such as 4) so the expression matches the required form exactly."],
+ example_why=["(2k + 1)² means (2k + 1)(2k + 1). Multiplying out gives 4k² + 4k + 1, and adding 1 gives 4k² + 4k + 2.",
+              "Both 4k² and 4k contain a factor 4, so taking it out leaves 4(k² + k) + 2, the shape 4m + 2 with m = k² + k."]),
+"S-PROOF-003": dict(
+ plain="The conclusion is the sentence that says why the expression you reached proves the claim. Algebra alone is not a proof until you state what the final form tells you.",
+ why_works="A form such as 4m + 2 only means 'two more than a multiple of 4' if m is an integer. So you must say m is an integer (integers added or multiplied give integers) and then state what follows about the original claim.",
+ when="Every 'prove' or 'show that' question ends with this. The mark scheme gives a separate mark for the concluding statement.",
+ working=["Write a sentence saying the bracket is an integer, so the form gives the property asked about, and restate the claim as proved."],
+ example_why=["k² + k is an integer because k is. So n² + 1 is a multiple of 4 plus 2, which leaves remainder 2 when divided by 4, and so cannot be a multiple of 4."]),
+"S-PROOF-004": dict(
+ plain="Proof by exhaustion means splitting every possible case into a small number of groups and proving the claim separately in each group. If the groups cover every possibility, the claim is proved for all of them.",
+ why_works="Every integer is either even or odd, and every integer is 3k, 3k + 1 or 3k + 2. So a list of these cases leaves nothing out. Proving each case therefore proves the statement for every integer.",
+ when="The question says 'by considering' odd and even, or remainders, or the statement is about a small finite set of numbers. It also fits when one algebraic form will not cover everything at once.",
+ working=["List every case so that together they cover all possibilities, and prove the claim in each case. Leaving one case out loses marks."],
+ example_why=["Put n = 2k. Then n² + 1 = 4k² + 1, which is a multiple of 4 plus 1. That leaves remainder 1 on division by 4, so it is not a multiple of 4."]),
+"S-PROOF-005": dict(
+ plain="A counter-example is one specific case where the 'if' part of a statement is true but the 'then' part is false. One counter-example proves that a 'for every' statement is false.",
+ why_works="A statement that says 'for every p' claims there are no exceptions. A single exception, shown by calculation, makes that claim false.",
+ when="The question says 'disprove', 'show that this statement is not true' or 'give a counter-example'.",
+ working=["Choose a value that satisfies the conditions and show the calculation where the statement fails.",
+          "Write a sentence saying the statement is therefore false."],
+ example_why=["p = 3 is a positive integer. 2³ = 8 and 3² = 9, and 8 is less than 9, so 2ᵖ ≥ p² fails at p = 3."]),
+"S-PROOF-006": dict(
+ plain="The symbols connect two statements P and Q. P ⇒ Q means 'if P is true then Q is true'. P ⇐ Q means 'if Q is true then P is true'. P ⇔ Q means both are true, so P and Q are true in exactly the same cases.",
+ why_works="'P implies Q' fails as soon as one case has P true and Q false. So you test each direction separately, looking for such a case.",
+ when="The question gives two statements and asks you to put ⇒, ⇐ or ⇔ between them, or asks whether one statement implies the other.",
+ working=["Check the forward direction and the backward direction separately, then choose the symbol that matches the directions that hold."],
+ example_why=["If x = 3 then x² = 9, so Q gives P. But x = −3 also gives x² = 9, so P does not give Q. Only one direction holds, so the symbol is P ⇐ Q."]),
+"S-PROOF-007": dict(
+ plain="To prove one expression is always at least as big as another, you subtract them. You then show the difference is a square (or a positive number times a square), which can never be negative.",
+ why_works="A ≥ B means exactly the same as A − B ≥ 0. Any real number squared is zero or positive, since a positive times a positive and a negative times a negative are both positive. So if A − B equals a square, A ≥ B.",
+ when="The question asks you to prove an inequality (≥ or ≤) that holds for all real numbers, often with two letters such as a and b.",
+ working=["Write the larger side minus the smaller side as one expression.",
+          "Put everything over a common denominator so the top can be expanded and simplified.",
+          "Simplify the top to a square times a positive number and state that this is at least 0."],
+ example_why=["Proving the first side is at least the second means proving their difference is at least 0. ((a + b)/2)² is (a + b)²/4.",
+              "The lowest common denominator of 2 and 4 is 4. So the first fraction becomes (2a² + 2b²)/4, and (a + b)² is expanded to a² + 2ab + b².",
+              "The top collects to a² − 2ab + b², which is (a − b)². A square divided by 4 is never negative, so the inequality is proved."]),
+"S-PROOF-008": dict(
+ plain="These words name kinds of number. An integer is a whole number. A rational number is one that can be written as a fraction of two integers. An irrational number is a real number that cannot. A prime is a whole number above 1 whose only factors are 1 and itself.",
+ why_works="A proof or counter-example only counts if every number you use is the kind the statement talks about. So you must know each definition exactly and check your numbers against it.",
+ when="The question uses words such as rational, irrational, prime or integer, or asks you to choose numbers of a given kind.",
+ working=["Pick numbers that meet every condition in the question, and say which kind each number is."],
+ example_why=["√2 cannot be written as a fraction of two integers, so it is irrational, and so is −√2. Their sum is 0, and 0 = 0/1 is rational."]),
+}
