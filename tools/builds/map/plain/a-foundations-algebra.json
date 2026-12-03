@@ -1,0 +1,1760 @@
+{
+ "F-ARITHMETIC": {
+  "title": "The basic rules of arithmetic",
+  "intro": "These are the six rules that ordinary adding and multiplying obey. Every algebra step you take, such as expanding, collecting terms or cancelling, is a chain of these rules. They are not proved. They are the agreed starting point. When you ask 'why is this algebra step allowed?', the answer always ends at one of these six rules.",
+  "example": {
+   "question": "Check the distributive law with numbers: is 3 × (4 + 5) the same as 3 × 4 + 3 × 5?",
+   "lines": [
+    "Left side: 4 + 5 = 9, and 3 × 9 = 27.",
+    "Right side: 3 × 4 = 12 and 3 × 5 = 15, and 12 + 15 = 27.",
+    "Both sides are 27. The distributive law says this happens for every choice of three numbers, not only these."
+   ],
+   "answer": "Yes: both are 27."
+  },
+  "statement": "For any real numbers a, b and c: (1) Order does not matter: a + b = b + a and ab = ba. (2) Grouping does not matter: (a + b) + c = a + (b + c) and (ab)c = a(bc). (3) Multiplying a bracket means multiplying each term inside it: a(b + c) = ab + ac. This is called the distributive law. (4) Adding 0 changes nothing, and multiplying by 1 changes nothing. (5) Every number a has a negative, −a, which adds to a to give 0. (6) Every number a except 0 has a reciprocal, 1/a, which multiplies a to give 1. Subtracting b means adding −b. Dividing by b means multiplying by 1/b.",
+  "symbols": [
+   "a, b, c: letters standing for any real numbers",
+   "real number: any number on the number line, including negatives, fractions, and numbers like √2 and π",
+   "ab: a × b (two letters written side by side means multiply them)",
+   "−a: the negative of a, the number that adds to a to give 0",
+   "1/a: the reciprocal of a, the number that multiplies a to give 1",
+   "≠: 'is not equal to'",
+   "term: one of the parts of an expression joined by + or −"
+  ],
+  "chk": "assert 3*(4+5)==3*4+3*5==27 and 4+5==9 and 12+15==27"
+ },
+ "F-ORDER": {
+  "title": "The rules for < and >",
+  "intro": "Real numbers can be put in order along the number line. These three rules say how 'less than' behaves when you add or multiply. They are the starting point for every inequality you solve. The rule that multiplying by a negative number flips the sign is proved from them, not assumed.",
+  "example": {
+   "question": "Start from 2 < 5. What happens when you add 10, multiply by 3, or multiply by −1?",
+   "lines": [
+    "2 < 5 is true: 2 lies to the left of 5 on the number line.",
+    "Add 10 to both sides: 12 < 15. Rule 1 says adding the same number keeps the order.",
+    "Multiply both sides by 3, which is positive: 6 < 15. Rule 2 says multiplying by a positive number keeps the order.",
+    "Multiply both sides by −1 instead: you get −2 and −5, and −2 > −5. Rule 2 says nothing about negative multipliers. The flip for negatives is proved later from these rules."
+   ],
+   "answer": "Adding any number, or multiplying by a positive number, keeps the direction of <."
+  },
+  "statement": "For any two real numbers a and b, exactly one of these is true: a < b, a = b, or a > b. (1) If a < b, then a + c < b + c for every c. (2) If a < b and c is positive, then ac < bc. (3) If a < b and b < c, then a < c.",
+  "symbols": [
+   "<: 'is less than'. a < b means a lies to the left of b on the number line",
+   ">: 'is greater than'. a > b means the same as b < a",
+   "≤: 'is less than or equal to'. a ≤ b means a < b or a = b",
+   "≥: 'is greater than or equal to'",
+   "positive: greater than 0; negative: less than 0"
+  ],
+  "chk": "assert 2<5 and 2+10==12 and 5+10==15 and 12<15 and 2*3==6 and 5*3==15 and 6<15 and -2>-5"
+ },
+ "F-COMPLETENESS": {
+  "title": "The number line has no gaps",
+  "intro": "The real numbers fill the whole number line, with no holes. This is why √2 exists even though it is not a fraction. AS uses three consequences of this fact without proving them. Roots exist; an unbroken curve that goes from below the x-axis to above it must cross it; and limits exist. The proofs belong to a university course.",
+  "example": {
+   "question": "Show that the equation x² = 2 has a solution between 1.4 and 1.5.",
+   "lines": [
+    "1.4² = 1.96, which is less than 2.",
+    "1.5² = 2.25, which is more than 2.",
+    "The graph of y = x² has no breaks or jumps. So as x goes from 1.4 to 1.5, y passes through every value from 1.96 to 2.25, including 2.",
+    "So some x between 1.4 and 1.5 has x² = 2. That number is called √2, and it is about 1.41421."
+   ],
+   "answer": "There is a number √2 ≈ 1.414 between 1.4 and 1.5."
+  },
+  "statement": "Three facts are taken as given. (1) Every positive number b has exactly one positive n-th root: one positive number whose n-th power is b. (2) Suppose a curve has no breaks or jumps on an interval, is negative at one point and positive at another. Then it equals 0 somewhere between them. (3) A quantity that settles down to one value as h shrinks towards 0 settles on a real number. This is what gives powers like 2^√2 a meaning.",
+  "symbols": [
+   "√2: the positive number whose square is 2",
+   "ⁿ√b: the n-th root of b, the positive number whose n-th power is b (³√8 = 2 because 2³ = 8)",
+   "interval: all the numbers between two end values",
+   "h → 0: 'h gets closer and closer to 0'",
+   "≈: 'is approximately equal to'"
+  ],
+  "chk": "assert 1.4**2<2<1.5**2 and abs(1.4**2-1.96)<1e-12 and abs(1.5**2-2.25)<1e-12 and abs(float(sp.sqrt(2))-1.41421)<1e-5 and abs(float(sp.sqrt(2))-1.414)<1e-3 and sp.cbrt(8)==2 and 2**3==8"
+ },
+ "F-EQUALITY": {
+  "title": "What 'equals' means, and doing the same to both sides",
+  "intro": "a = b means a and b are the same number, written two ways. So you may swap one for the other anywhere. You may also do the same thing to both sides of an equation. Some operations can be undone and some cannot. That difference decides when you must check your answers and when you must not divide.",
+  "example": {
+   "question": "Solve 3x + 2 = 14. Then see what squaring both sides of x = 2 does.",
+   "lines": [
+    "Subtract 2 from both sides: 3x = 12. Subtracting can be undone by adding 2, so no solutions are gained or lost.",
+    "Divide both sides by 3: x = 4. Dividing by 3 can be undone by multiplying by 3, because 3 is not 0.",
+    "Check: 3 × 4 + 2 = 14. True.",
+    "Now start from x = 2 and square both sides: x² = 4.",
+    "x² = 4 has two solutions, 2 and −2. Squaring added the false solution −2. Squaring cannot be undone, because 2 and −2 both square to 4."
+   ],
+   "answer": "x = 4. Squaring both sides can add solutions that do not fit the original equation."
+  },
+  "statement": "a = b means a and b are the same number. (1) You may replace anything by something equal to it. (2) Doing the same operation to both sides of a true equation gives a true equation. (3) If the operation can be undone, the new equation has exactly the same solutions as the old one. Adding a number, multiplying by a non-zero number and applying a one-to-one function are such steps. The two equations are then called equivalent. (4) If the operation cannot be undone, the new equation may have extra solutions. Squaring both sides, or multiplying by something that might be 0, are such steps. Dividing by something that might be 0 can lose solutions.",
+  "symbols": [
+   "=: 'is equal to'. Both sides are the same number",
+   "equation: a statement that two expressions are equal, true for some values of the letter",
+   "solution: a value of the letter that makes the equation true",
+   "one-to-one function: a rule where different inputs always give different outputs, so you can work back from the output to the input",
+   "⇒: 'implies'. If the left is true, the right is true",
+   "⇔: 'is equivalent to'. Each statement implies the other"
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.solve(3*x+2-14,x)==[4] and 14-2==12 and 12/3==4 and 3*4+2==14 and set(sp.solve(x**2-4,x))=={2,-2} and 2**2==4==(-2)**2"
+ },
+ "F-LOGIC": {
+  "title": "The rules of logic and proof",
+  "intro": "Mathematics decides what is true by proof, not by checking examples. These are the agreed meanings of 'implies', 'if and only if' and 'for all', and the definition of a proof. Every 'show that' and 'prove' question is marked against this structure.",
+  "example": {
+   "question": "Is 'if x = 3 then x² = 9' true? Is its reverse, 'if x² = 9 then x = 3', true?",
+   "lines": [
+    "If x = 3, then x² = 3 × 3 = 9. So the first statement is true in every case where x = 3.",
+    "For the reverse, try x = −3: (−3)² = 9, but x is not 3.",
+    "One case where the reverse fails is enough to make it false.",
+    "So 'x = 3 ⇒ x² = 9' is true, but 'x² = 9 ⇒ x = 3' is false."
+   ],
+   "answer": "The first is true. Its reverse (the converse) is false, because x = −3 is a counter-example."
+  },
+  "statement": "A statement is either true or false. 'P ⇒ Q' means: in every case where P is true, Q is also true. 'P ⇔ Q' means P ⇒ Q and Q ⇒ P are both true. A statement 'for all x' is false as soon as one x makes it false. A proof is a finite chain of lines. Each line is a given fact, a definition, an earlier result, or follows from earlier lines by a valid step. The last line is the claim. Knowing P ⇒ Q does not tell you Q ⇒ P. That reverse statement is called the converse.",
+  "symbols": [
+   "P, Q: letters standing for statements that are either true or false",
+   "⇒: 'implies', read 'if … then …'",
+   "⇔: 'if and only if'. Each statement implies the other",
+   "converse: the statement with the two sides of ⇒ swapped",
+   "counter-example: one case that makes a 'for all' statement false"
+  ],
+  "chk": "assert 3*3==9 and (-3)**2==9"
+ },
+ "F-FUNCTION": {
+  "title": "Functions, coordinates and graphs",
+  "intro": "A function is a rule that takes an input number and gives back exactly one output number. Coordinates name each point of a flat plane by two numbers. A graph is the set of all points whose coordinates obey an equation. Together these turn questions about curves into questions about algebra.",
+  "example": {
+   "question": "Let f(x) = x² + 1. Find f(3), and decide whether (2, 5) and (2, 4) are on the graph of y = f(x).",
+   "lines": [
+    "f(3) means 'put 3 in place of x': 3² + 1 = 10.",
+    "f(2) = 2² + 1 = 5.",
+    "(2, 5) has y = 5, which equals f(2). So it is on the graph.",
+    "(2, 4) has y = 4, but f(2) = 5. So it is not on the graph."
+   ],
+   "answer": "f(3) = 10. (2, 5) is on the graph and (2, 4) is not."
+  },
+  "statement": "A function f is a rule that gives each allowed input x exactly one output, written f(x). The set of allowed inputs is the domain. The plane has two number lines at right angles, called the axes, crossing at the origin (0, 0). A point is named by an ordered pair (x, y): x is the distance across and y the distance up. The graph of y = f(x) is the set of all points (x, f(x)). The graph of any equation in x and y is the set of all points whose coordinates make the equation true.",
+  "symbols": [
+   "f(x): read 'f of x', the output of the function f when the input is x",
+   "domain: the set of inputs a function accepts",
+   "(x, y): the point x units across and y units up from the origin",
+   "origin: the point (0, 0) where the axes cross",
+   "x-axis, y-axis: the horizontal and the vertical number lines"
+  ],
+  "chk": "f=lambda x:x**2+1; assert f(3)==10 and f(2)==5 and f(2)!=4"
+ },
+ "F-POWER": {
+  "title": "What a whole-number power means",
+  "intro": "A power is repeated multiplication. 2⁵ means five 2s multiplied together. This is the only meaning of a power that needs no argument. Every other kind of power (zero, negative or fractional) is defined later, so that the rules for whole-number powers keep working.",
+  "example": {
+   "question": "Work out 2⁵, 3⁴ and (−2)³, and name the base and the index.",
+   "lines": [
+    "2⁵ = 2 × 2 × 2 × 2 × 2 = 32. The base is 2. The index is 5, the number of 2s.",
+    "3⁴ = 3 × 3 × 3 × 3 = 81. The base is 3 and the index is 4.",
+    "(−2)³ = (−2) × (−2) × (−2) = −8. A negative base is fine when the index is a whole number."
+   ],
+   "answer": "2⁵ = 32, 3⁴ = 81 and (−2)³ = −8."
+  },
+  "statement": "For a real number a and a whole number n of at least 1, aⁿ means n copies of a multiplied together. a is called the base. n is called the index (also the power or the exponent).",
+  "symbols": [
+   "aⁿ: read 'a to the power n', n copies of a multiplied together",
+   "base: the number being multiplied (a in aⁿ)",
+   "index, power, exponent: three names for n in aⁿ, the number of copies"
+  ],
+  "chk": "assert 2**5==32 and 3**4==81 and (-2)**3==-8"
+ },
+ "F-EUCLID": {
+  "title": "Geometry facts from GCSE",
+  "intro": "These are flat-plane geometry facts you met at GCSE. AS takes them as given. They are proved in Euclid's Elements from simpler starting rules. Coordinate geometry, trigonometry and vectors all rest on them. The distance formula comes from Pythagoras. Sine and cosine make sense because similar triangles have equal side ratios.",
+  "example": {
+   "question": "A right-angled triangle has shorter sides 3 and 4, and one angle of 37°. Find the longest side and the third angle.",
+   "lines": [
+    "Pythagoras: c² = 3² + 4² = 9 + 16 = 25.",
+    "c is a length, so it is positive: c = 5.",
+    "The angles of a triangle add to 180°: 180° − 90° − 37° = 53°."
+   ],
+   "answer": "The hypotenuse is 5 and the third angle is 53°."
+  },
+  "statement": "Angles on a straight line add to 180°. The angles of a triangle add to 180°. Triangles with the same angles (similar triangles) have their sides in the same ratio. In a right-angled triangle with longest side c and other sides a and b, a² + b² = c² (Pythagoras). The reverse holds too: if a² + b² = c², the angle opposite c is a right angle. The two base angles of an isosceles triangle are equal. A triangle's area is ½ × base × perpendicular height. The angle at the centre of a circle is twice the angle at the circumference standing on the same arc.",
+  "symbols": [
+   "hypotenuse: the longest side of a right-angled triangle, opposite the right angle",
+   "similar triangles: triangles with the same three angles",
+   "perpendicular: at right angles (90°)",
+   "isosceles triangle: a triangle with two equal sides"
+  ],
+  "chk": "assert 3**2+4**2==9+16==25==5**2 and 180-90-37==53"
+ },
+ "F-UNITCIRCLE": {
+  "title": "Sine and cosine defined from the unit circle",
+  "intro": "At GCSE, sine and cosine are ratios of sides in a right-angled triangle. That only works for angles between 0° and 90°. The unit-circle definition works for every angle, including 150°, −30° and 400°. Where both definitions make sense, they agree.",
+  "example": {
+   "question": "Use the unit circle to find cos 90°, sin 90°, cos 180° and sin 180°.",
+   "lines": [
+    "The unit circle has radius 1 and centre (0, 0).",
+    "Turn 90° anticlockwise from the positive x-axis. You reach the top of the circle, the point (0, 1).",
+    "cos 90° is the x-coordinate, 0. sin 90° is the y-coordinate, 1.",
+    "Turn 180° instead. You reach (−1, 0). So cos 180° = −1 and sin 180° = 0."
+   ],
+   "answer": "cos 90° = 0, sin 90° = 1, cos 180° = −1, sin 180° = 0."
+  },
+  "statement": "Draw the circle of radius 1 with its centre at the origin. Measure an angle θ from the positive x-axis: anticlockwise counts as positive, clockwise as negative. A full turn is 360°, a convention from Babylonian astronomy. Turn a line from the origin through θ. It meets the circle at a point P. Define cos θ as the x-coordinate of P, and sin θ as the y-coordinate of P.",
+  "symbols": [
+   "θ: the Greek letter theta, standing for an angle",
+   "unit circle: the circle of radius 1 centred at the origin",
+   "cos θ: the x-coordinate of the point at angle θ on the unit circle",
+   "sin θ: the y-coordinate of that point",
+   "anticlockwise: the opposite direction to the hands of a clock"
+  ],
+  "chk": "assert sp.cos(sp.pi/2)==0 and sp.sin(sp.pi/2)==1 and sp.cos(sp.pi)==-1 and sp.sin(sp.pi)==0 and 180+180==360"
+ },
+ "F-DERIVATIVE": {
+  "title": "The definition of the derivative (gradient at a point)",
+  "intro": "The gradient of a straight line is rise ÷ run. A curve has a different steepness at each point. You cannot find it from one point alone, because that would be 0 ÷ 0. So the gradient at a point is defined as the value that chord gradients approach as the second point moves closer to the first. This definition is the base of all of differentiation.",
+  "example": {
+   "question": "Find the gradient of y = x² at x = 3 from the definition, using chords.",
+   "lines": [
+    "Take the chord from (3, 9) to the nearby point (3 + h, (3 + h)²).",
+    "Its gradient is [(3 + h)² − 9]/h = (9 + 6h + h² − 9)/h = (6h + h²)/h.",
+    "For h not 0 this is 6 + h. With h = 0.1 it is 6.1. With h = 0.01 it is 6.01.",
+    "As h gets closer to 0, 6 + h gets closer to 6. So the gradient at x = 3 is 6."
+   ],
+   "answer": "The gradient of y = x² at x = 3 is 6."
+  },
+  "statement": "For a function f, the chord from (x, f(x)) to (x + h, f(x + h)) has gradient [f(x + h) − f(x)]/h. The derivative f′(x) is defined as the value this approaches as h gets closer and closer to 0, if there is one such value. It is the gradient of the curve, and of its tangent, at x. When y = f(x), f′(x) is also written dy/dx. Three limit rules are taken as given. The limit of a sum is the sum of the limits. A constant multiplier can be taken outside a limit. The limit of a polynomial in h, as h → 0, is its value at h = 0.",
+  "symbols": [
+   "chord: a straight line joining two points on a curve",
+   "gradient: rise ÷ run, the change in y divided by the change in x",
+   "tangent: the straight line that touches the curve at a point and has the same gradient as the curve there",
+   "lim (h→0): 'the value approached as h gets closer and closer to 0', called the limit",
+   "f′(x): read 'f dash of x', the derivative, the gradient of y = f(x) at x",
+   "dy/dx: another way to write the derivative of y with respect to x. It is one symbol, not a fraction"
+  ],
+  "chk": "h=sp.symbols('h'); g=sp.cancel(((3+h)**2-9)/h); assert g==h+6 and sp.expand((3+h)**2)==9+6*h+h**2 and g.subs(h,sp.Rational(1,10))==sp.Rational(61,10) and g.subs(h,sp.Rational(1,100))==sp.Rational(601,100) and sp.limit(g,h,0)==6 and 3**2==9"
+ },
+ "F-INTEGRAL": {
+  "title": "The definition of the integral, and its link to area",
+  "intro": "Integration starts as differentiation run backwards: find a function whose derivative is the one you were given. A deep theorem then says this same process gives areas under curves. AS asks you to use that theorem, not to prove it.",
+  "example": {
+   "question": "Find the area under y = 2x from x = 0 to x = 3, by integration and by geometry.",
+   "lines": [
+    "x² has derivative 2x, so x² is an antiderivative of 2x.",
+    "By the fundamental theorem, the area is F(3) − F(0) = 3² − 0² = 9.",
+    "Check by geometry: the region is a triangle with base 3 and height 2 × 3 = 6.",
+    "Its area is ½ × 3 × 6 = 9. The two methods agree."
+   ],
+   "answer": "The area is 9."
+  },
+  "statement": "(1) Definition: F is an antiderivative of f if F′(x) = f(x). The indefinite integral ∫f(x) dx means the whole family of antiderivatives. (2) Taken as given: two functions with the same derivative on an interval differ by a constant. (3) Taken as given (the fundamental theorem of calculus): suppose f is continuous from x = a to x = b, and F′ = f. Then the signed area between y = f(x) and the x-axis from x = a to x = b is F(b) − F(a). This is written ∫ₐᵇ f(x) dx. 'Signed' means area above the x-axis counts as positive and area below counts as negative.",
+  "symbols": [
+   "antiderivative: a function whose derivative is the given function",
+   "∫f(x) dx: the indefinite integral, all the antiderivatives of f, written F(x) + c",
+   "∫ₐᵇ f(x) dx: the definite integral from a to b, the signed area, equal to F(b) − F(a)",
+   "continuous: the graph has no breaks or jumps on the interval",
+   "c: an arbitrary constant, which can be any fixed number"
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.diff(x**2,x)==2*x and 3**2-0**2==9 and sp.integrate(2*x,(x,0,3))==9 and 2*3==6 and sp.Rational(1,2)*3*6==9"
+ },
+ "F-E": {
+  "title": "The definition of the number e",
+  "intro": "Every exponential graph y = aˣ passes through (0, 1), but its steepness there depends on a. For a = 2 the gradient at x = 0 is about 0.69. For a = 3 it is about 1.10. e is defined as the one base, between 2 and 3, for which this gradient is exactly 1. That choice makes eˣ its own derivative.",
+  "example": {
+   "question": "Estimate the gradient of y = 2ˣ and of y = 3ˣ at x = 0, using a short chord.",
+   "lines": [
+    "Use the chord from x = 0 to x = 0.001. Its gradient is (a^0.001 − a⁰)/0.001 = (a^0.001 − 1)/0.001.",
+    "For a = 2: (2^0.001 − 1)/0.001 ≈ 0.693.",
+    "For a = 3: (3^0.001 − 1)/0.001 ≈ 1.099.",
+    "One is below 1 and one is above 1, so some base between 2 and 3 gives exactly 1. That base is e ≈ 2.71828."
+   ],
+   "answer": "About 0.693 for base 2 and 1.099 for base 3. The base e ≈ 2.718 lies between them, with gradient exactly 1."
+  },
+  "statement": "Among the exponential functions y = aˣ with a > 0, the gradient at x = 0 increases as a increases. It is about 0.69 for a = 2 and about 1.10 for a = 3. Define e as the base for which the gradient of y = eˣ at x = 0 is exactly 1. That such a base exists is taken as given. e = 2.71828…, and e is also the limit of (1 + 1/n)ⁿ as n grows without bound.",
+  "symbols": [
+   "e: the number 2.71828…, defined as the base whose exponential graph has gradient 1 at x = 0",
+   "aˣ: an exponential function. The base a is fixed and the power x varies",
+   "n → ∞: 'n grows without bound'"
+  ],
+  "chk": "f=lambda a:(a**0.001-1)/0.001; assert abs(f(2)-0.693)<0.001 and abs(f(3)-1.099)<0.001 and abs(float(sp.E)-2.71828)<1e-5 and abs(float(sp.log(2))-0.69)<0.01 and abs(float(sp.log(3))-1.10)<0.01 and 2**0==1"
+ },
+ "F-PROBABILITY": {
+  "title": "The rules of probability",
+  "intro": "A probability is a number from 0 to 1 attached to an event, measuring how likely it is. These three rules, set out by Kolmogorov in 1933, define what counts as a probability. Every probability rule at AS is derived from them.",
+  "example": {
+   "question": "A fair six-sided dice is rolled. Find the probability of an even number, and of 'an even number or a 5'.",
+   "lines": [
+    "The sample space is {1, 2, 3, 4, 5, 6}: six equally likely outcomes.",
+    "'Even' is the event {2, 4, 6}, which has 3 outcomes. So P(even) = 3/6 = 1/2.",
+    "'Even' and 'a 5' cannot both happen, so rule 3 lets you add: P(even or 5) = 1/2 + 1/6 = 2/3."
+   ],
+   "answer": "P(even) = 1/2 and P(even or 5) = 2/3."
+  },
+  "statement": "An experiment has a set S of all possible outcomes, called the sample space. An event is a set of outcomes. A probability P gives each event a number so that: (1) P(A) ≥ 0 for every event A. (2) P(S) = 1. (3) If A and B cannot both happen, P(A or B) = P(A) + P(B). If all n outcomes in S are equally likely, these rules force P(A) = (number of outcomes in A) ÷ n.",
+  "symbols": [
+   "S: the sample space, the set of all possible outcomes",
+   "event: a set of outcomes, such as 'an even number'",
+   "P(A): the probability of event A",
+   "mutually exclusive: describes two events that cannot both happen",
+   "{1, 2, 3}: curly brackets list the members of a set"
+  ],
+  "chk": "assert sp.Rational(3,6)==sp.Rational(1,2) and sp.Rational(1,2)+sp.Rational(1,6)==sp.Rational(2,3) and len([2,4,6])==3 and len(range(1,7))==6"
+ },
+ "F-DATA": {
+  "title": "The basic words of statistics",
+  "intro": "Statistics starts from definitions, not theorems. A population is everything you want to know about. A sample is the part you actually measure. Averages and measures of spread, such as the mean and the median, are agreed recipes for summarising data. Knowing they are choices lets you judge which one suits a situation.",
+  "example": {
+   "question": "Find the mean and the median of 2, 3, 3, 5, 12.",
+   "lines": [
+    "Mean: add the values and divide by how many there are: (2 + 3 + 3 + 5 + 12)/5 = 25/5 = 5.",
+    "Median: the middle value when the data are in order. There are 5 values, so it is the 3rd one: 3.",
+    "The 12 pulls the mean up but does not move the median. That is why the median often suits data with an extreme value."
+   ],
+   "answer": "Mean 5, median 3."
+  },
+  "statement": "A population is the whole set of items of interest. A census measures every member. A sample measures only some. A sampling frame is the list from which a sample is chosen. A variable is a quantity recorded for each item. It is categorical (a name or category) or numerical. Numerical data are discrete (separate values, such as counts) or continuous (any value in a range, such as lengths). A statistic is a number calculated from data. The mean, median, mode, quartiles, range, interquartile range, variance and standard deviation are each defined by an agreed rule.",
+  "symbols": [
+   "mean: the sum of the values divided by how many values there are",
+   "median: the middle value when the data are in order",
+   "quartiles: the values one quarter and three quarters of the way through the ordered data",
+   "interquartile range: the upper quartile minus the lower quartile"
+  ],
+  "chk": "d=[2,3,3,5,12]; assert sum(d)==25 and sum(d)/5==5 and sorted(d)[2]==3 and len(d)==5"
+ },
+ "F-SIGNIFICANCE": {
+  "title": "The decision rule for a hypothesis test",
+  "intro": "A sample can never prove something about a whole population, because any result could happen by chance. A hypothesis test is an agreed decision rule instead. You assume a default claim is true and work out how unlikely your result would be. If it is unlikely enough, you reject the default claim.",
+  "example": {
+   "question": "A coin is claimed to be fair. In 10 flips you get 9 heads. Test at the 5% level whether the coin is biased towards heads.",
+   "lines": [
+    "Let p be the probability of a head. H₀: p = 0.5 (fair). H₁: p > 0.5 (biased towards heads).",
+    "Assume H₀ is true. Then the number of heads X follows B(10, 0.5).",
+    "P(X ≥ 9) = P(X = 9) + P(X = 10) = (10 + 1)/1024 = 11/1024 ≈ 0.0107.",
+    "0.0107 is less than 0.05, so reject H₀. There is evidence at the 5% level that the coin is biased towards heads."
+   ],
+   "answer": "Reject H₀, because the probability 0.0107 is below 5%."
+  },
+  "statement": "Before collecting data, choose a null hypothesis H₀, which gives the parameter one specific value. Choose an alternative hypothesis H₁, which says the parameter is bigger, smaller or different. Fix a significance level α, such as 5%. Then assume H₀ is true. Calculate the probability of a result at least as extreme as the one observed, in the direction of H₁. If that probability is less than or equal to α, reject H₀ in favour of H₁. Otherwise, do not reject H₀.",
+  "symbols": [
+   "H₀: the null hypothesis, the default claim being tested",
+   "H₁: the alternative hypothesis, what you conclude if you reject H₀",
+   "parameter: a fixed number describing the population, such as the probability p of a head",
+   "α: the Greek letter alpha, the significance level. It is the cut-off probability for rejecting H₀",
+   "B(n, p): the binomial distribution, the number of successes in n independent trials that each succeed with probability p",
+   "p-value: the probability, assuming H₀ is true, of a result at least as extreme as the one observed"
+  ],
+  "chk": "from math import comb; pv=sp.Rational(comb(10,9)+comb(10,10),2**10); assert comb(10,9)==10 and 2**10==1024 and pv==sp.Rational(11,1024) and abs(float(pv)-0.0107)<0.0001 and pv<=sp.Rational(5,100)"
+ },
+ "F-VECTOR": {
+  "title": "What a vector is",
+  "intro": "A vector is a quantity with a size and a direction, such as '3 right and 4 up'. Writing it as two components turns geometry into arithmetic on pairs of numbers. Adding two vectors means making the first move and then the second.",
+  "example": {
+   "question": "Add the vectors 3i + 4j and −i + 2j, and find the length of 3i + 4j.",
+   "lines": [
+    "Add the i parts: 3 + (−1) = 2. Add the j parts: 4 + 2 = 6. So the sum is 2i + 6j.",
+    "This is the same as making the first move and then the second, nose to tail.",
+    "The length of 3i + 4j is the hypotenuse of a right-angled triangle with sides 3 and 4: √(3² + 4²) = 5."
+   ],
+   "answer": "The sum is 2i + 6j. The length of 3i + 4j is 5."
+  },
+  "statement": "A vector is a quantity with a size (its magnitude) and a direction. In two dimensions every vector can be written in exactly one way as xi + yj. Here i and j are unit vectors, of length 1, along the positive x- and y-axes. In column form, x is written above y. Vectors are added nose to tail, which is the same as adding components: (ai + bj) + (ci + dj) = (a + c)i + (b + d)j. Multiplying a vector by a number k multiplies both components by k. Two vectors are equal exactly when their components are equal.",
+  "symbols": [
+   "i, j: unit vectors of length 1, pointing along the positive x-axis and y-axis",
+   "component: the number in front of i or j",
+   "magnitude: the length of a vector",
+   "unit vector: a vector of length 1"
+  ],
+  "chk": "assert 3+(-1)==2 and 4+2==6 and sp.sqrt(3**2+4**2)==5"
+ },
+ "F-NEWTON": {
+  "title": "Newton's laws of motion",
+  "intro": "Newton's three laws are the starting point for all AS mechanics. They are empirical: found and tested by experiment, not proved. The second law, F = ma, links the total force on an object to how fast its velocity changes. It is also partly a definition, because it is how the newton, the unit of force, is defined.",
+  "example": {
+   "question": "A 2 kg box on smooth ice is pushed with a horizontal force of 6 N. Find its acceleration.",
+   "lines": [
+    "The resultant force is 6 N, because nothing else acts horizontally on smooth ice.",
+    "Newton's second law: F = ma, so 6 = 2a.",
+    "Divide both sides by 2: a = 3 m s⁻²."
+   ],
+   "answer": "3 m s⁻², in the direction of the push."
+  },
+  "statement": "For a particle of constant mass m: (N1) If the resultant force on it is zero, it stays at rest or moves at constant velocity. (N2) The resultant force F and the acceleration a satisfy F = ma, and they point the same way. (N3) If body A pushes or pulls body B, then B pushes or pulls A with a force of equal size in the opposite direction. Forces are vectors. Several forces on a particle have the same effect as their vector sum, called the resultant.",
+  "symbols": [
+   "F: force, measured in newtons (N)",
+   "m: mass, measured in kilograms (kg)",
+   "a: acceleration, the rate of change of velocity, in metres per second per second (m s⁻²)",
+   "resultant: the vector sum of all the forces acting",
+   "velocity: speed together with a direction",
+   "particle: an object treated as a single point"
+  ],
+  "chk": "assert sp.Rational(6,2)==3 and 2*3==6"
+ },
+ "F-MODEL": {
+  "title": "Standard modelling assumptions in mechanics",
+  "intro": "Real objects are too complicated to describe exactly. These deliberate simplifications make Newton's laws solvable. Each one removes a specific effect, and you may be asked to criticise any of them.",
+  "example": {
+   "question": "A ball is dropped from rest. Using the standard model, find its speed after 2 seconds.",
+   "lines": [
+    "Model the ball as a particle and ignore air resistance.",
+    "Then it falls with constant acceleration g = 9.8 m s⁻².",
+    "Speed after 2 s = 0 + 9.8 × 2 = 19.6 m s⁻¹.",
+    "In reality air resistance makes the true speed a little less."
+   ],
+   "answer": "19.6 m s⁻¹ in the model."
+  },
+  "statement": "Unless a question says otherwise: an object is a particle, with all its mass at one point and its size and rotation ignored. Near the Earth's surface every particle falls with the same constant acceleration g = 9.8 m s⁻². So its weight is W = mg. Air resistance is ignored. A light string has negligible mass. An inextensible string does not stretch. A smooth surface or pulley exerts no friction. A rough surface can exert friction, which opposes motion or attempted motion.",
+  "symbols": [
+   "g: the acceleration due to gravity, taken as 9.8 m s⁻²",
+   "W: weight, the force of gravity on an object, W = mg",
+   "negligible: small enough to ignore",
+   "inextensible: does not stretch",
+   "friction: a force along a surface that opposes sliding"
+  ],
+  "chk": "assert abs(0+9.8*2-19.6)<1e-12"
+ },
+ "F-SI": {
+  "title": "SI units",
+  "intro": "Units are agreed standards, not facts of nature. The SI system fixes the metre, the second and the kilogram, and builds every other unit from them. Working in one consistent system is what lets F = ma hold with no extra constant.",
+  "example": {
+   "question": "A car travels at 72 km/h. Convert this to m s⁻¹.",
+   "lines": [
+    "1 km = 1000 m and 1 hour = 3600 s.",
+    "So 72 km/h means 72 × 1000 m every 3600 s.",
+    "72000 ÷ 3600 = 20, so the speed is 20 m s⁻¹."
+   ],
+   "answer": "20 m s⁻¹."
+  },
+  "statement": "The SI system fixes base units: the metre (m) for length, the second (s) for time and the kilogram (kg) for mass. Every other unit is built from these. Examples are m s⁻¹ for speed, m s⁻² for acceleration, and the newton N = kg m s⁻² for force. An equation between physical quantities must have the same units on both sides. Convert quantities to base units before substituting.",
+  "symbols": [
+   "m s⁻¹: metres per second. s⁻¹ means 'per second', because a power of −1 means 1 divided by it",
+   "m s⁻²: metres per second per second",
+   "N: the newton, the force that gives 1 kg an acceleration of 1 m s⁻²"
+  ],
+  "chk": "assert 72*1000==72000 and 72000/3600==20 and 60*60==3600"
+ },
+ "F-EXAM": {
+  "title": "OCR exam conventions",
+  "intro": "These are rules about how answers are marked, not about what is mathematically true. They are kept separate, so that the reason for a mathematical step never depends on an exam rule. You still need them to collect every mark.",
+  "example": {
+   "question": "A calculation gives 12.3456. Give it to 3 significant figures, and say what 'exact' rules out.",
+   "lines": [
+    "Significant figures are counted from the first non-zero digit. Here the first three are 1, 2 and 3.",
+    "The next digit is 4, which is less than 5, so round down: 12.3.",
+    "If the question says 'exact', a decimal such as 1.414 is not accepted for √2. Leave √2, a fraction, π, e or ln in the answer."
+   ],
+   "answer": "12.3 to 3 significant figures."
+  },
+  "statement": "Give answers that are not exact to 3 significant figures unless told otherwise. Angles in degrees to 1 decimal place are also accepted. 'Exact' means surds, fractions, π, e or ln, not rounded decimals. Command words fix how much working is needed. 'Write down' or 'state': no working needed. 'Find' or 'calculate': show the method. 'Determine', 'show' or 'prove': full justification. 'Show detailed reasoning': full algebraic working, with no step done only on a calculator. Use g = 9.8 m s⁻² unless told otherwise.",
+  "symbols": [
+   "s.f.: significant figures, the digits counted from the first non-zero digit",
+   "surd: a root that cannot be written as a fraction, such as √2",
+   "exact: written with no rounding",
+   "command word: the verb at the start of a question, such as 'find' or 'show'"
+  ],
+  "chk": "assert round(12.3456,1)==12.3 and abs(float(sp.sqrt(2))-1.414)<0.001"
+ },
+ "N-NUM-times-zero": {
+  "intro": "You were told at school that anything times 0 is 0. This page shows that it is not an extra rule. It follows from the basic rules of arithmetic in four steps. It is the first example of how a new fact is built as a short chain of old ones, and every later algebra rule is built the same way.",
+  "example": {
+   "question": "Show that 5 × 0 = 0 using only the basic rules.",
+   "lines": [
+    "0 + 0 = 0, because adding 0 changes nothing.",
+    "Multiply both sides by 5: 5 × (0 + 0) = 5 × 0. Doing the same to both sides keeps an equation true.",
+    "Multiply out the bracket: 5 × 0 + 5 × 0 = 5 × 0. Multiplying a bracket means multiplying each term inside by the number outside.",
+    "Call the number 5 × 0 by the name z. The line says z + z = z.",
+    "Add −z to both sides: z = 0. So 5 × 0 = 0."
+   ],
+   "answer": "5 × 0 = 0."
+  },
+  "statement": "For every real number a, a × 0 = 0.",
+  "steps": [
+   "Start from 0 + 0 = 0, which is true because adding 0 to any number leaves it unchanged.",
+   "Multiply both sides by a. Doing the same thing to both sides of a true equation keeps it true.",
+   "Multiply out the bracket to get a × 0 + a × 0 = a × 0, because multiplying a bracket means multiplying each term inside by the number outside.",
+   "Add the negative of a × 0 to both sides. The left loses one a × 0 and the right becomes 0, leaving a × 0 = 0."
+  ],
+  "symbols": [
+   "−(a × 0): the negative of a × 0, the number that adds to a × 0 to give 0"
+  ],
+  "chk": "assert 5*0==0 and 0+0==0 and 5*(0+0)==5*0+5*0"
+ },
+ "N-NUM-zero-product": {
+  "intro": "If two numbers multiply to give 0, at least one of them must be 0. This is the reason factorising solves equations. Once one side is a product and the other side is 0, you can split the problem into simpler equations. It only works when the other side is 0.",
+  "example": {
+   "question": "Solve (x − 4)(x + 1) = 0.",
+   "lines": [
+    "The left side is a product of two numbers, x − 4 and x + 1, and the product is 0.",
+    "So x − 4 = 0 or x + 1 = 0, by the zero-product rule.",
+    "x − 4 = 0 gives x = 4. x + 1 = 0 gives x = −1.",
+    "Check: (4 − 4)(4 + 1) = 0 × 5 = 0, and (−1 − 4)(−1 + 1) = (−5) × 0 = 0.",
+    "Warning: (x − 4)(x + 1) = 6 does not mean x − 4 = 6 or x + 1 = 6. Try x = 10: (10 − 4)(10 + 1) = 66, not 6."
+   ],
+   "answer": "x = 4 or x = −1."
+  },
+  "statement": "For real numbers a and b, ab = 0 exactly when a = 0 or b = 0 (or both).",
+  "steps": [
+   "If a = 0 or b = 0, then ab = 0, because anything multiplied by 0 is 0.",
+   "For the other direction, suppose ab = 0 and a is not 0. Then a has a reciprocal 1/a, because every non-zero number has one.",
+   "Multiply both sides of ab = 0 by 1/a. This keeps the equation true, because you do the same to both sides.",
+   "Regroup the left side as (1/a × a) × b, which is 1 × b = b, because grouping in a product does not matter. The right side is 0, so b = 0.",
+   "So whenever ab = 0, either a = 0 or else b = 0. With the first step, ab = 0 if and only if a = 0 or b = 0."
+  ],
+  "symbols": [
+   "product: the result of multiplying",
+   "factor: one of the things multiplied together in a product. In (x − 4)(x + 1) the factors are x − 4 and x + 1",
+   "if and only if: each statement implies the other, written ⇔"
+  ],
+  "exam_plain": "Before you split into factors, make sure one side is 0. Writing (x − 4)(x + 1) = 6 ⇒ x − 4 = 6 is wrong.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve((x-4)*(x+1),x))=={4,-1} and (4-4)*(4+1)==0 and (-1-4)*(-1+1)==0 and (10-4)*(10+1)==66"
+ },
+ "N-NUM-neg-times-neg": {
+  "intro": "Why is (−2) × (−3) equal to +6? It is not a separate rule that someone chose. If it were anything else, the rule for multiplying out brackets would break. This page derives the sign rules for products from the basic rules of arithmetic.",
+  "example": {
+   "question": "Show that (−2) × (−3) = 6 using the distributive law.",
+   "lines": [
+    "3 + (−3) = 0, because −3 is the negative of 3.",
+    "Multiply both sides by −2 and multiply out: (−2) × 3 + (−2) × (−3) = (−2) × 0 = 0, because anything times 0 is 0.",
+    "(−2) × 3 = −6. Reason: 2 × 3 + (−2) × 3 = (2 + (−2)) × 3 = 0 × 3 = 0, so (−2) × 3 is the negative of 6.",
+    "So −6 + (−2) × (−3) = 0. The only number that adds to −6 to give 0 is 6.",
+    "Therefore (−2) × (−3) = 6."
+   ],
+   "answer": "(−2) × (−3) = 6."
+  },
+  "statement": "For all real a and b: (−a) × b = −(ab), and (−a) × (−b) = ab. In particular (−1) × (−1) = 1.",
+  "steps": [
+   "ab + (−a)b = (a + (−a))b, by multiplying out in reverse. That is 0 × b, which is 0 because anything times 0 is 0.",
+   "So (−a)b is a number that adds to ab to give 0. A number has only one negative, so (−a)b = −(ab). (Why only one: if x + y = 0 and x + z = 0, add z to both sides of the first. Since z + x = 0, you get y = z.)",
+   "Use this rule twice: (−a)(−b) = −(a × (−b)) = −(−(ab)).",
+   "The negative of a negative is the original number: −(−c) = c, because c + (−c) = 0 says c is the number that adds to −c to give 0."
+  ],
+  "symbols": [
+   "−(ab): the negative of the product ab"
+  ],
+  "chk": "assert 3+(-3)==0 and (-2)*3==-6 and 2*3+(-2)*3==0 and (-2)*(-3)==6 and -6+6==0 and (-1)*(-1)==1"
+ },
+ "N-NUM-no-division-by-zero": {
+  "intro": "Dividing by a number means multiplying by its reciprocal. 0 has no reciprocal, so dividing by 0 has no meaning at all. This matters in algebra. If you divide an equation by an expression that could be 0, you can lose solutions without noticing.",
+  "example": {
+   "question": "Solve x² = 3x. Compare dividing by x with factorising.",
+   "lines": [
+    "Dividing both sides by x gives x = 3. But this is only allowed if x is not 0.",
+    "Try x = 0 in the original: 0² = 0 and 3 × 0 = 0. So x = 0 is a solution, and dividing lost it.",
+    "Safer method: subtract 3x from both sides to get x² − 3x = 0.",
+    "Take out the common factor x: x(x − 3) = 0.",
+    "A product is 0 only when a factor is 0, so x = 0 or x = 3."
+   ],
+   "answer": "x = 0 or x = 3."
+  },
+  "statement": "a ÷ 0 has no value, because 0 has no reciprocal. Dividing both sides of an equation by an expression that might be 0 can lose solutions.",
+  "steps": [
+   "Suppose 0 did have a reciprocal r, so that 0 × r = 1.",
+   "But anything times 0 is 0, so 0 × r = 0.",
+   "Then 0 = 1, which contradicts the basic rule that 1 is not 0. So 0 has no reciprocal, and a ÷ 0, which means a × (1/0), has no meaning.",
+   "Dividing an equation by an expression E means multiplying by 1/E, which exists only when E is not 0. So the case E = 0 must be checked on its own.",
+   "The safer method is to move everything to one side, factorise, and use the rule that a product is 0 only when a factor is 0."
+  ],
+  "symbols": [
+   "÷: divided by. a ÷ b means a × (1/b)",
+   "contradiction: a statement that is false, such as 0 = 1. Reaching one shows an assumption was wrong",
+   "expression: numbers and letters joined by operations, with no = sign, such as x² − 3x"
+  ],
+  "exam_plain": "If you divide by something containing x, you must deal separately with the case where it is 0. Factorising instead avoids the problem.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve(x**2-3*x,x))=={0,3} and 0**2==0==3*0 and sp.expand(x*(x-3))==x**2-3*x"
+ },
+ "N-NUM-square-nonneg": {
+  "intro": "Squaring a number means multiplying it by itself. The result is never negative: 3² = 9 and (−3)² = 9. This fact drives finding the minimum of a quadratic, the discriminant test, and every 'show that this is always positive' question.",
+  "example": {
+   "question": "Show that x² + 4x + 7 is positive for every x.",
+   "lines": [
+    "Expanding (x + 2)² gives x² + 4x + 4. So x² + 4x = (x + 2)² − 4.",
+    "So x² + 4x + 7 = (x + 2)² − 4 + 7 = (x + 2)² + 3.",
+    "(x + 2)² is a square, so it is at least 0.",
+    "Add 3 to both sides: (x + 2)² + 3 ≥ 3, and 3 > 0."
+   ],
+   "answer": "x² + 4x + 7 = (x + 2)² + 3 ≥ 3 > 0 for every x."
+  },
+  "statement": "For every real x, x² ≥ 0, and x² = 0 only when x = 0. So (any square) + k is at least k.",
+  "steps": [
+   "If x is positive, multiply both sides of x > 0 by the positive number x. Multiplying by a positive keeps the order, so x² > 0.",
+   "If x is negative, then −x is positive, and (−x)² = x² because a negative times a negative is positive.",
+   "So x² = (−x)² > 0 by the first case. If x = 0, then x² = 0 × 0 = 0.",
+   "Adding k to both sides of x² ≥ 0 keeps the order, giving x² + k ≥ k."
+  ],
+  "symbols": [
+   "x²: x squared, meaning x × x",
+   "non-negative: zero or positive, written ≥ 0"
+  ],
+  "exam_plain": "In a 'show that … is always positive' question, write the completed-square form and state in words that the square is at least 0. That reason is the point of the question.",
+  "chk": "x=sp.symbols('x'); assert sp.expand((x+2)**2)==x**2+4*x+4 and sp.expand((x+2)**2+3-(x**2+4*x+7))==0 and -4+7==3 and 3**2==9 and (-3)**2==9"
+ },
+ "N-NUM-inequality-flip": {
+  "intro": "Start with 2 < 5 and multiply both sides by −1. You get −2 and −5, and −2 is the bigger one. So multiplying an inequality by a negative number reverses its direction. This page proves that from the order rules, so you know exactly when to flip and when not to.",
+  "example": {
+   "question": "Solve 4 − 2x > 10.",
+   "lines": [
+    "Subtract 4 from both sides: −2x > 6. Subtracting the same number keeps the direction.",
+    "Divide both sides by −2. Dividing by a negative reverses the sign: x < −3.",
+    "Check x = −4, which should work: 4 − 2 × (−4) = 12, and 12 > 10 is true.",
+    "Check x = 0, which should fail: 4 − 0 = 4, and 4 > 10 is false."
+   ],
+   "answer": "x < −3."
+  },
+  "statement": "If a < b and c is negative, then ac > bc. Adding or subtracting any number, or multiplying by a positive number, keeps the direction.",
+  "steps": [
+   "Start with a < b and c < 0. Adding −c to both sides of c < 0 gives 0 < −c, so −c is positive.",
+   "Multiply a < b by the positive number −c. Multiplying by a positive keeps the order, so −ca < −cb.",
+   "Add ca + cb to both sides, which keeps the order. The left becomes cb and the right becomes ca, so cb < ca. That is ac > bc.",
+   "Here −ca means −(ca), by the sign rule for products."
+  ],
+  "symbols": [
+   "inequality: a statement that one quantity is less than or greater than another, using <, >, ≤ or ≥"
+  ],
+  "exam_plain": "Never multiply or divide an inequality by an expression whose sign you do not know, such as x. Split into cases, or multiply by x², which is never negative.",
+  "chk": "x=sp.symbols('x'); assert sp.solve_univariate_inequality(4-2*x>10,x,relational=False)==sp.Interval.open(-sp.oo,-3) and 4-2*(-4)==12 and 12>10 and not (4-0>10) and -2>-5 and 10-4==6 and 6/-2==-3"
+ },
+ "N-NUM-fractions": {
+  "intro": "A fraction a/b means a × (1/b). The rules for adding fractions and for cancelling both come from that one definition. The key fact for algebra is this. You may cancel a factor that multiplies the whole top and the whole bottom, but never a term that is only added on.",
+  "example": {
+   "question": "Simplify (6x + 9)/3, and explain why (x + 3)/3 is not x + 1.",
+   "lines": [
+    "6x + 9 = 3(2x + 3), because 3 is a factor of both terms.",
+    "So (6x + 9)/3 = 3(2x + 3)/3 = 2x + 3. The 3 multiplies the whole top and is the whole bottom, so it cancels.",
+    "In (x + 3)/3, the 3 on top is only added to x. It is a term, not a factor of the whole top.",
+    "Test with x = 3: (3 + 3)/3 = 2, but x + 1 = 4. So that cancelling is wrong.",
+    "Adding fractions: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Each fraction is rewritten over the common bottom 6."
+   ],
+   "answer": "(6x + 9)/3 = 2x + 3. (x + 3)/3 cannot be simplified to x + 1."
+  },
+  "statement": "For b, d and k not 0: a/b + c/d = (ad + bc)/(bd), and (ka)/(kb) = a/b. Only a factor of the whole top and the whole bottom can be cancelled. A term that is added on can never be cancelled.",
+  "steps": [
+   "By definition, a/b means a × (1/b).",
+   "(ka)/(kb) = ka × 1/(kb) = a × (1/b) × k × (1/k). This uses 1/(kb) = (1/k)(1/b), true because kb × (1/k)(1/b) = 1, and order does not matter in a product. Since k × (1/k) = 1, the result is a/b.",
+   "To add, rewrite a/b as ad/(bd) and c/d as bc/(bd). Then ad/(bd) + bc/(bd) = (ad + bc) × 1/(bd), taking out the common factor 1/(bd).",
+   "A term is not a factor. In (x + 3)/3, the 3 on top is added to x, not multiplied by the whole top. Only a factor shared by the whole top and the whole bottom can be removed.",
+   "Cancelling a factor that can be 0 changes which x values are allowed, so state the values the original expression excluded."
+  ],
+  "symbols": [
+   "a/b: a divided by b, meaning a × (1/b). a is the numerator (top) and b the denominator (bottom)",
+   "term: a part of an expression separated from the rest by + or −. x + 3 has terms x and 3",
+   "factor: a part that multiplies the whole thing. 3(2x + 3) has factors 3 and 2x + 3",
+   "cancel: remove a common factor from the top and bottom of a fraction"
+  ],
+  "exam_plain": "To simplify an algebraic fraction, factorise the top and the bottom first, then cancel. A wrongly cancelled term spoils every later step that uses it.",
+  "chk": "x=sp.symbols('x'); assert sp.simplify((6*x+9)/3-(2*x+3))==0 and sp.expand(3*(2*x+3))==6*x+9 and (3+3)/3==2 and 3+1==4 and sp.Rational(1,2)+sp.Rational(1,3)==sp.Rational(5,6) and sp.Rational(3,6)==sp.Rational(1,2) and sp.Rational(2,6)==sp.Rational(1,3)"
+ },
+ "N-PROOF-integer-forms": {
+  "intro": "To prove something about every even number or every odd number, you need a way to write any such number with a letter. Every even number is 2 times a whole number. Every odd number is one more than an even number. These forms turn a statement about all integers into algebra.",
+  "example": {
+   "question": "Show that the sum of two odd numbers is even.",
+   "lines": [
+    "Write the first odd number as 2m + 1 and the second as 2n + 1, where m and n are integers. Use two letters, because the numbers may be different.",
+    "Add them: (2m + 1) + (2n + 1) = 2m + 2n + 2.",
+    "Take out the common factor 2: 2(m + n + 1).",
+    "m + n + 1 is an integer, because sums of integers are integers. So the sum is 2 × an integer, which is even.",
+    "Check with numbers: 3 + 7 = 10 = 2 × 5."
+   ],
+   "answer": "The sum is 2(m + n + 1), which is even."
+  },
+  "statement": "Every even integer can be written as 2n, and every odd integer as 2n + 1, where n is an integer. Consecutive integers are n, n + 1, n + 2, and so on. Different unknown integers need different letters.",
+  "steps": [
+   "Definition: a number is even if it equals 2n for some integer n, and odd if it equals 2n + 1. 'A multiple of k' means k times an integer.",
+   "Every integer is even or odd, because dividing by 2 leaves remainder 0 or 1.",
+   "A proof must cover every case, so use a letter standing for any integer, not a few examples.",
+   "Sums and products of integers are integers, so expressions like n + 1 or 2n² + 2n are integers. Say so in your conclusion."
+  ],
+  "symbols": [
+   "integer: a whole number, which may be positive, negative or zero (…, −2, −1, 0, 1, 2, …)",
+   "consecutive: following one after another with no gaps",
+   "multiple of k: k times an integer"
+  ],
+  "exam_plain": "The final mark needs a sentence such as 'm + n + 1 is an integer, so the sum is even'. Writing two different odd numbers both as 2n + 1 proves only the case where they are equal.",
+  "chk": "m,n=sp.symbols('m n'); assert sp.expand((2*m+1)+(2*n+1)-2*(m+n+1))==0 and 3+7==10==2*5"
+ },
+ "N-PROOF-deduction": {
+  "intro": "A proof by deduction starts from what you are given and reaches the claim through a chain of steps. Each step must follow from earlier lines by a stated rule. Checking examples is never enough, because a 'for all' claim covers infinitely many cases.",
+  "example": {
+   "question": "Prove that (n + 3)² − (n − 3)² is a multiple of 12 for every integer n.",
+   "lines": [
+    "Numbers first: n = 1 gives 4² − (−2)² = 16 − 4 = 12. n = 2 gives 5² − (−1)² = 25 − 1 = 24. Both are multiples of 12, but examples are not a proof.",
+    "Let n be any integer.",
+    "(n + 3)² = (n + 3)(n + 3) = n² + 6n + 9, multiplying each term of one bracket by each term of the other.",
+    "(n − 3)² = n² − 6n + 9, in the same way.",
+    "Subtract: (n² + 6n + 9) − (n² − 6n + 9) = 12n.",
+    "n is an integer, so 12n is a multiple of 12. This proves the claim for every integer n."
+   ],
+   "answer": "(n + 3)² − (n − 3)² = 12n, which is a multiple of 12."
+  },
+  "statement": "A proof by deduction starts from what is given. It makes a chain of steps, each justified by a definition, an earlier result or algebra. It ends with exactly the statement to be proved, followed by a conclusion sentence.",
+  "steps": [
+   "Translate the words into algebra, using 2n for even, 2n + 1 for odd, and n, n + 1, … for consecutive integers.",
+   "Each algebra step, such as expanding or collecting terms, is justified by the basic rules of arithmetic.",
+   "The chain only proves the claim if each line follows from the lines before it, so that each step is a ⇒.",
+   "Finish by stating in words what has been shown, because examiners give the final mark for that conclusion."
+  ],
+  "symbols": [
+   "deduction: reaching a conclusion by valid steps from given facts",
+   "proof: a chain of justified steps that ends in the claim"
+  ],
+  "exam_plain": "End every proof with a sentence that repeats the claim, such as 'so the difference is a multiple of 12'. The final mark is for that sentence.",
+  "chk": "n=sp.symbols('n'); assert sp.expand((n+3)**2-(n-3)**2)==12*n and 4**2-(-2)**2==12 and 5**2-(-1)**2==24 and sp.expand((n+3)**2)==n**2+6*n+9 and sp.expand((n-3)**2)==n**2-6*n+9"
+ },
+ "N-PROOF-connectives": {
+  "intro": "Mathematicians use three symbols to say how statements are connected: ⇒, ⇔ and ≡. They also separate an equation, which is true only for some values, from an identity, which is true for every value. The exam tests these meanings directly, and every proof relies on them.",
+  "example": {
+   "question": "Which arrow fits between 'x = 5' and 'x² = 25'? Is x² − 25 ≡ (x − 5)(x + 5) an identity?",
+   "lines": [
+    "If x = 5, then x² = 25. So 'x = 5 ⇒ x² = 25' is true.",
+    "If x² = 25, x could be −5, because (−5)² = 25. So the reverse direction fails, and ⇔ is wrong.",
+    "Multiply out (x − 5)(x + 5), each term by each term: x² + 5x − 5x − 25 = x² − 25.",
+    "That holds for every x, so x² − 25 ≡ (x − 5)(x + 5) is an identity.",
+    "By contrast, x² − 25 = 0 is an equation. It is true only for x = 5 and x = −5."
+   ],
+   "answer": "x = 5 ⇒ x² = 25 (not ⇔). The ≡ statement is an identity."
+  },
+  "statement": "P ⇒ Q: whenever P is true, Q is true. P ⇐ Q means Q ⇒ P. P ⇔ Q: both directions hold. A ≡ B means A and B are equal for every value of the letter (an identity), not only for some values (an equation).",
+  "steps": [
+   "The meanings of ⇒ and ⇔ are definitions of these logical words, agreed by mathematicians.",
+   "To show that P ⇔ Q is false, it is enough to show that one direction fails, and one counter-example does that.",
+   "Squaring cannot be undone (3 and −3 both square to 9), so 'square both sides' gives only ⇒, not ⇔."
+  ],
+  "symbols": [
+   "⇐: 'is implied by'. P ⇐ Q means Q ⇒ P",
+   "≡: 'is identically equal to', true for every value of the letter",
+   "identity: an equality that is true for every value of the letter",
+   "equation: an equality that is true only for certain values, its solutions"
+  ],
+  "exam_plain": "OCR asks you to put ⇒, ⇐ or ⇔ between two statements. Test each direction separately, and give a counter-example for any direction that fails.",
+  "chk": "x=sp.symbols('x'); assert 5**2==25 and (-5)**2==25 and sp.expand((x-5)*(x+5))==x**2-25 and set(sp.solve(x**2-25,x))=={5,-5} and (-3)**2==9==3**2"
+ },
+ "N-PROOF-exhaustion": {
+  "intro": "Sometimes the easiest proof splits the problem into cases. If the cases cover every possibility, and the claim is proved in each one, the claim is proved. 'Exhaustion' means you have used up every possible case.",
+  "example": {
+   "question": "Prove that n² − n is even for every integer n.",
+   "lines": [
+    "Every integer is even or odd, so these two cases cover everything.",
+    "Even case: n = 2k. Then n² − n = 4k² − 2k = 2(2k² − k), which is 2 × an integer.",
+    "Odd case: n = 2k + 1. Then n² = 4k² + 4k + 1, so n² − n = 4k² + 4k + 1 − 2k − 1 = 4k² + 2k = 2(2k² + k).",
+    "Both cases give 2 × an integer, and the cases cover every integer. So n² − n is always even."
+   ],
+   "answer": "n² − n is even for every integer n."
+  },
+  "statement": "If you list every possible case and prove the statement in each one, the statement is proved. The cases must together cover everything, such as 'n even' and 'n odd'.",
+  "steps": [
+   "Split into cases that together cover every possibility, such as n = 2k (even) and n = 2k + 1 (odd).",
+   "Prove the statement in each case separately, by a chain of algebra steps.",
+   "One of the cases is always true, and each case leads to the claim. So the claim is always true."
+  ],
+  "symbols": [
+   "case: one of the separate possibilities you check",
+   "k: a letter standing for any integer"
+  ],
+  "exam_plain": "Say at the start why your cases cover everything, such as 'every integer is even or odd'.",
+  "chk": "k=sp.symbols('k'); assert sp.expand((2*k)**2-2*k-2*(2*k**2-k))==0 and sp.expand((2*k+1)**2)==4*k**2+4*k+1 and sp.expand((2*k+1)**2-(2*k+1)-2*(2*k**2+k))==0 and all((n*n-n)%2==0 for n in range(-50,50))"
+ },
+ "N-PROOF-counterexample": {
+  "intro": "To show that a 'for all' claim is false, you need only one case where it fails. That single case is called a counter-example. You must show the calculation that makes it fail, and then say the claim is false.",
+  "example": {
+   "question": "Disprove: 'for every positive integer n, n² − n + 11 is prime.'",
+   "lines": [
+    "Try small values: n = 1 gives 11, n = 2 gives 13, n = 3 gives 17. All are prime, but that proves nothing.",
+    "Look for a value that makes the expression factorise. At n = 11 every term contains 11: 11² − 11 + 11.",
+    "11² − 11 + 11 = 121 = 11 × 11, which is not prime.",
+    "So n = 11 is a counter-example, and the statement is false."
+   ],
+   "answer": "False: n = 11 gives 121 = 11 × 11."
+  },
+  "statement": "A statement 'for all x, P(x)' is false if one value of x makes P(x) false. To disprove it, give that value, show the calculation that makes it fail, and state that the claim is false.",
+  "steps": [
+   "'For all n, P(n)' means P(n) is true for every n.",
+   "So one n for which P(n) is false makes the whole statement false.",
+   "Show the calculation and state the conclusion, such as 'so the statement is false', because the exam marks both."
+  ],
+  "symbols": [
+   "P(n): a statement about n that is true or false for each n",
+   "prime: a whole number greater than 1 whose only positive factors are 1 and itself"
+  ],
+  "exam_plain": "Give one specific value, show that it fails, and write 'so the statement is false'. Examples where the claim holds earn nothing.",
+  "chk": "assert [n*n-n+11 for n in (1,2,3)]==[11,13,17] and all(sp.isprime(n*n-n+11) for n in range(1,11)) and 11**2-11+11==121==11*11 and not sp.isprime(121)"
+ },
+ "N-IND-multiply": {
+  "intro": "When you multiply two powers of the same base, you add the indices. This is not a rule to memorise. It is counting: 3² × 3⁴ is two 3s times four 3s, which is six 3s.",
+  "example": {
+   "question": "Work out 3² × 3⁴ by counting factors, and check with numbers.",
+   "lines": [
+    "3² = 3 × 3 and 3⁴ = 3 × 3 × 3 × 3.",
+    "Put them side by side: (3 × 3) × (3 × 3 × 3 × 3). The brackets can go, because grouping in a product does not matter.",
+    "That is 2 + 4 = 6 threes multiplied together, which is 3⁶ by the definition of a power.",
+    "Check: 9 × 81 = 729 and 3⁶ = 729."
+   ],
+   "answer": "3² × 3⁴ = 3⁶ = 729."
+  },
+  "statement": "For whole numbers m and n of at least 1: aᵐ × aⁿ = aᵐ⁺ⁿ.",
+  "steps": [
+   "aᵐ means m factors of a multiplied together, and aⁿ means n factors.",
+   "Their product is m + n factors of a side by side. The brackets can be removed because grouping in a product does not matter.",
+   "By the definition of a power, m + n factors of a is aᵐ⁺ⁿ."
+  ],
+  "symbols": [
+   "aᵐ⁺ⁿ: a to the power m + n"
+  ],
+  "exam_plain": "The rule needs the same base. 2³ × 5² cannot be combined into one power.",
+  "chk": "assert 3**2*3**4==3**6==729 and 9*81==729 and 2+4==6"
+ },
+ "N-IND-divide": {
+  "intro": "Dividing powers of the same base subtracts the indices. Again it is counting. In 2⁷ ÷ 2³, the three 2s on the bottom cancel three of the seven 2s on top.",
+  "example": {
+   "question": "Simplify 2⁷ ÷ 2³ and check with numbers.",
+   "lines": [
+    "2⁷ ÷ 2³ = (2 × 2 × 2 × 2 × 2 × 2 × 2)/(2 × 2 × 2).",
+    "Each 2 on the bottom cancels one 2 on top, because it is a common factor.",
+    "7 − 3 = 4 twos are left, so the answer is 2⁴ = 16.",
+    "Check: 2⁷ = 128 and 2³ = 8, and 128 ÷ 8 = 16."
+   ],
+   "answer": "2⁷ ÷ 2³ = 2⁴ = 16."
+  },
+  "statement": "For a not 0, and whole numbers m > n: aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
+  "steps": [
+   "aᵐ = aᵐ⁻ⁿ × aⁿ, because multiplying powers adds the indices and (m − n) + n = m.",
+   "Divide both sides by aⁿ, which is allowed because a is not 0, so aⁿ is not 0. This cancels the common factor aⁿ, giving aᵐ ÷ aⁿ = aᵐ⁻ⁿ."
+  ],
+  "chk": "assert 2**7==128 and 2**3==8 and 128/8==16==2**4 and 7-3==4"
+ },
+ "N-IND-power-of-power": {
+  "intro": "A power of a power, such as (5²)³, means the inner power used as a repeated factor. Counting factors shows that the indices multiply. The same counting shows that a power spreads over a product: (2x)³ = 2³x³. A power does not spread over a sum.",
+  "example": {
+   "question": "Simplify (x³)² and (2x)³, and test whether (1 + 2)² equals 1² + 2².",
+   "lines": [
+    "(x³)² = x³ × x³ = x³⁺³ = x⁶, adding the indices. That is 3 × 2 = 6.",
+    "(2x)³ = 2x × 2x × 2x. Reorder the factors: (2 × 2 × 2)(x × x × x) = 8x³.",
+    "(1 + 2)² = 3² = 9, but 1² + 2² = 1 + 4 = 5.",
+    "So a power does not spread over a sum: (a + b)² is not a² + b²."
+   ],
+   "answer": "(x³)² = x⁶, (2x)³ = 8x³, and (1 + 2)² = 9 but 1² + 2² = 5."
+  },
+  "statement": "(aᵐ)ⁿ = aᵐⁿ, and (ab)ⁿ = aⁿbⁿ. Powers spread over products, but not over sums.",
+  "steps": [
+   "(aᵐ)ⁿ means n factors, each equal to aᵐ.",
+   "Multiplying them adds the indices n times: m + m + … + m = mn.",
+   "(ab)ⁿ = ab × ab × … × ab. Reorder the factors, which is allowed because order does not matter in a product, to get (a × … × a)(b × … × b) = aⁿbⁿ."
+  ],
+  "symbols": [
+   "(aᵐ)ⁿ: the power aᵐ raised to the power n",
+   "aᵐⁿ: a to the power m × n"
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.expand((x**3)**2)==x**6 and sp.expand((2*x)**3)==8*x**3 and 2*2*2==8 and (1+2)**2==9 and 1**2+2**2==5 and 3*2==6==3+3"
+ },
+ "N-IND-zero": {
+  "intro": "What should 7⁰ mean? 'Zero copies of 7 multiplied together' has no meaning, so a⁰ needs a definition. The only choice that keeps the rule 'multiplying adds the indices' working is a⁰ = 1. So that is the definition.",
+  "example": {
+   "question": "Use the rule aᵐ × aⁿ = aᵐ⁺ⁿ to find what 7⁰ must be.",
+   "lines": [
+    "If the rule still holds when n = 0, then 7² × 7⁰ = 7²⁺⁰ = 7².",
+    "7² = 49, so 49 × 7⁰ = 49.",
+    "Divide both sides by 49, which is not 0: 7⁰ = 1.",
+    "Second check: 7² ÷ 7² = 1, and the subtraction rule gives 7²⁻² = 7⁰. Both say 7⁰ = 1."
+   ],
+   "answer": "7⁰ = 1."
+  },
+  "statement": "For a not 0, a⁰ = 1. This is a definition. It is the only choice that keeps aᵐ × aⁿ = aᵐ⁺ⁿ true when n = 0.",
+  "steps": [
+   "aⁿ was only defined for n of at least 1, so a⁰ needs a new definition.",
+   "If the rule aᵐ × aⁿ = aᵐ⁺ⁿ is to keep working when n = 0, then aᵐ × a⁰ = aᵐ⁺⁰ = aᵐ.",
+   "Divide both sides by aᵐ, which is not 0 because a is not 0. This gives a⁰ = 1.",
+   "Check that it agrees with division: aⁿ ÷ aⁿ = 1, and subtracting the indices gives aⁿ⁻ⁿ = a⁰. Both give 1."
+  ],
+  "symbols": [
+   "a⁰: a to the power 0, defined as 1 when a is not 0"
+  ],
+  "chk": "assert 7**2==49 and 7**2*7**0==7**2 and 7**0==1 and 49/49==1"
+ },
+ "N-IND-negative": {
+  "intro": "A negative index means a reciprocal: 2⁻³ = 1/2³ = 1/8. Like a⁰, this is a definition. It is the only choice that keeps 'multiplying adds the indices' working for negative whole numbers. You use it constantly in calculus, where 1/x² must be written as x⁻².",
+  "example": {
+   "question": "Find 5⁻², and write 3/x² in the form kxⁿ.",
+   "lines": [
+    "If indices still add, 5⁻² × 5² = 5⁻²⁺² = 5⁰ = 1.",
+    "So 5⁻² is the number that multiplies 25 to give 1. That is 1/25.",
+    "In the same way, 1/x² = x⁻².",
+    "3/x² = 3 × (1/x²) = 3x⁻², so k = 3 and n = −2."
+   ],
+   "answer": "5⁻² = 1/25 = 0.04, and 3/x² = 3x⁻²."
+  },
+  "statement": "For a not 0 and a whole number n: a⁻ⁿ = 1/aⁿ. This is a definition, forced by keeping the index laws.",
+  "steps": [
+   "Keep the rule that multiplying adds indices: a⁻ⁿ × aⁿ = a⁻ⁿ⁺ⁿ = a⁰.",
+   "And a⁰ = 1, by the earlier definition.",
+   "So a⁻ⁿ is the number that multiplies aⁿ to give 1, which is the reciprocal 1/aⁿ."
+  ],
+  "symbols": [
+   "a⁻ⁿ: a to the power −n, defined as 1/aⁿ",
+   "reciprocal: the number that multiplies a given number to give 1. The reciprocal of 25 is 1/25"
+  ],
+  "exam_plain": "Before differentiating or integrating, rewrite every 1/xⁿ as x⁻ⁿ, because the calculus rules are written for powers of x.",
+  "chk": "x=sp.symbols('x',positive=True); assert sp.Integer(5)**-2==sp.Rational(1,25)==sp.Rational(4,100) and 5**2==25 and sp.simplify(3/x**2-3*x**-2)==0"
+ },
+ "N-IND-fractional": {
+  "intro": "A fractional index means a root: 9^(1/2) = √9 = 3 and 8^(1/3) = ³√8 = 2. This is again a definition chosen to keep the index laws working. It lets every root be written as a power, which is what calculus needs.",
+  "example": {
+   "question": "Evaluate 16^(3/4) and 25^(−1/2).",
+   "lines": [
+    "16^(1/4) must satisfy (16^(1/4))⁴ = 16¹, by multiplying the indices. The positive number whose 4th power is 16 is 2, since 2⁴ = 16.",
+    "16^(3/4) = (16^(1/4))³ = 2³ = 8.",
+    "25^(1/2) = √25 = 5, the positive number whose square is 25.",
+    "The minus sign makes a reciprocal: 25^(−1/2) = 1/5."
+   ],
+   "answer": "16^(3/4) = 8 and 25^(−1/2) = 1/5."
+  },
+  "statement": "For a > 0 and a whole number n of at least 1: a^(1/n) = ⁿ√a, the positive n-th root. And a^(m/n) = (ⁿ√a)ᵐ = ⁿ√(aᵐ).",
+  "steps": [
+   "Keep the power-of-a-power law: (a^(1/n))ⁿ = a^(n/n) = a¹ = a.",
+   "So a^(1/n) must be a number whose n-th power is a. For a > 0 there is exactly one positive such number, because the number line has no gaps. Choose that one, ⁿ√a.",
+   "By the same law, a^(m/n) = (a^(1/n))ᵐ = (ⁿ√a)ᵐ.",
+   "A negative fractional power combines this with the reciprocal rule for negative indices."
+  ],
+  "symbols": [
+   "a^(1/n): a to the power 1/n, the positive n-th root of a",
+   "√a: the square root of a, the non-negative number whose square is a",
+   "ⁿ√a: the n-th root of a, the positive number whose n-th power is a",
+   "a^(m/n): the n-th root of a, raised to the power m"
+  ],
+  "exam_plain": "Do the root first and then the power, so the numbers stay small. For 27^(2/3), find ³√27 = 3 and then 3² = 9.",
+  "chk": "assert sp.Integer(16)**sp.Rational(1,4)==2 and 2**4==16 and sp.Integer(16)**sp.Rational(3,4)==8==2**3 and sp.sqrt(25)==5 and sp.Integer(25)**sp.Rational(-1,2)==sp.Rational(1,5) and sp.cbrt(27)==3 and sp.Integer(27)**sp.Rational(2,3)==9==3**2 and sp.sqrt(9)==3 and sp.cbrt(8)==2"
+ },
+ "N-IND-rewrite-powers": {
+  "intro": "The rules of calculus work on terms of the form kxⁿ. So before you differentiate or integrate, rewrite every term as a number times a power of x. This page collects the rewriting rules for roots, reciprocals and fractions.",
+  "example": {
+   "question": "Write (2x³ + 5)/x² in the form ax^p + bx^q.",
+   "lines": [
+    "The bottom is a single term, so divide each term on top by it: 2x³/x² + 5/x².",
+    "2x³/x² = 2x³⁻² = 2x, subtracting the indices.",
+    "5/x² = 5x⁻², because 1/x² = x⁻².",
+    "So (2x³ + 5)/x² = 2x + 5x⁻². Check at x = 1: (2 + 5)/1 = 7 and 2 + 5 = 7."
+   ],
+   "answer": "2x + 5x⁻²."
+  },
+  "statement": "Before differentiating or integrating, write each term as kxⁿ. Use 1/xⁿ = x⁻ⁿ, √x = x^(1/2) and ⁿ√(xᵐ) = x^(m/n). Split a fraction whose bottom is a single term into one fraction for each term on top.",
+  "steps": [
+   "(p + q)/r = p/r + q/r. A fraction with one term on the bottom splits over the terms on top, because dividing by r means multiplying each term by 1/r.",
+   "Roots are fractional powers, such as √x = x^(1/2).",
+   "Reciprocals are negative powers, such as 1/x³ = x⁻³.",
+   "Dividing powers subtracts the indices. This works for all fractional and negative indices, because each new kind of power was defined to keep the index laws true."
+  ],
+  "symbols": [
+   "kxⁿ: a number k multiplied by a power of x"
+  ],
+  "exam_plain": "A fraction with a sum on the bottom, such as x²/(x + 1), cannot be split this way. Only split when the bottom is a single term.",
+  "chk": "x=sp.symbols('x',positive=True); assert sp.simplify((2*x**3+5)/x**2-(2*x+5*x**-2))==0 and (2+5)/1==7 and 3-2==1"
+ },
+ "N-SURD-product": {
+  "intro": "A surd is a root that is not a whole number or a fraction, such as √2. Roots can be multiplied: √a × √b = √(ab). But there is no rule for the root of a sum: √(a + b) is not √a + √b.",
+  "example": {
+   "question": "Show √2 × √8 = 4, and test whether √(9 + 16) = √9 + √16.",
+   "lines": [
+    "√2 × √8 = √(2 × 8) = √16 = 4, by the product rule.",
+    "Check: (√2 × √8)² = 2 × 8 = 16, and 4² = 16.",
+    "√(9 + 16) = √25 = 5.",
+    "√9 + √16 = 3 + 4 = 7, which is not 5. Roots do not split over sums."
+   ],
+   "answer": "√2 × √8 = 4. √(9 + 16) = 5, but √9 + √16 = 7."
+  },
+  "statement": "For a and b at least 0: √a × √b = √(ab). For b > 0: √a/√b = √(a/b). There is no rule for √(a + b).",
+  "steps": [
+   "√a means a^(1/2), the non-negative number whose square is a.",
+   "(√a × √b)² = (√a)² × (√b)² = ab, because a power spreads over a product.",
+   "√a × √b is non-negative, and the only non-negative number whose square is ab is √(ab). So √a × √b = √(ab)."
+  ],
+  "symbols": [
+   "surd: a root that cannot be written as a fraction, left in √ form, such as √2"
+  ],
+  "chk": "assert sp.sqrt(2)*sp.sqrt(8)==4 and 2*8==16 and 4**2==16 and sp.sqrt(16)==4 and sp.sqrt(9+16)==5 and sp.sqrt(9)+sp.sqrt(16)==7"
+ },
+ "N-SURD-simplify": {
+  "intro": "A surd is in its simplest form when the number under the root has no square factor left. √12 = √(4 × 3) = 2√3. Simplifying lets you collect surds together, and exact answers are expected in simplest form.",
+  "example": {
+   "question": "Simplify √12 + √27.",
+   "lines": [
+    "12 = 4 × 3, and 4 is a square. So √12 = √4 × √3 = 2√3.",
+    "27 = 9 × 3, and 9 is a square. So √27 = √9 × √3 = 3√3.",
+    "Both are multiples of √3, so collect them: 2√3 + 3√3 = (2 + 3)√3 = 5√3."
+   ],
+   "answer": "5√3."
+  },
+  "statement": "To simplify √n, write n = k²m where k² is the largest square factor. Then √n = k√m. Like surds add: p√m + q√m = (p + q)√m.",
+  "steps": [
+   "√(k²m) = √(k²) × √m = k√m for k at least 0, by the product rule for roots.",
+   "p√m + q√m = (p + q)√m by the distributive law, because √m is a common factor."
+  ],
+  "symbols": [
+   "square factor: a factor that is a perfect square, such as 4, 9, 16 or 25",
+   "like surds: multiples of the same root, such as 2√3 and 5√3"
+  ],
+  "exam_plain": "When a question says 'exact', leave the answer as a simplified surd such as 5√3, not a decimal.",
+  "chk": "assert sp.sqrt(12)==2*sp.sqrt(3) and sp.sqrt(27)==3*sp.sqrt(3) and sp.sqrt(12)+sp.sqrt(27)==5*sp.sqrt(3) and 4*3==12 and 9*3==27 and 2+3==5"
+ },
+ "N-SURD-rationalise": {
+  "intro": "Rationalising a denominator means rewriting a fraction so that no surd is left on the bottom. You do it by multiplying the top and bottom by the same carefully chosen number. This gives answers in a standard form, so they can be compared and checked.",
+  "example": {
+   "question": "Write 6/√3 and 2/(1 + √3) without a surd in the denominator.",
+   "lines": [
+    "6/√3: multiply top and bottom by √3. This multiplies the fraction by √3/√3 = 1, so its value is unchanged.",
+    "6√3/(√3 × √3) = 6√3/3 = 2√3.",
+    "2/(1 + √3): multiply top and bottom by 1 − √3, the same two terms with the sign between them changed.",
+    "Bottom: (1 + √3)(1 − √3) = 1 − √3 + √3 − 3 = 1 − 3 = −2. The √3 terms cancel.",
+    "Top: 2(1 − √3) = 2 − 2√3. Divide by −2 to get −1 + √3."
+   ],
+   "answer": "6/√3 = 2√3 and 2/(1 + √3) = √3 − 1."
+  },
+  "statement": "To remove the surd from the bottom of a/(b + c√d), multiply the top and bottom by b − c√d. The bottom becomes b² − c²d, which has no surd, because the √d terms cancel.",
+  "steps": [
+   "Multiplying the top and bottom by the same non-zero number does not change a fraction's value.",
+   "Multiply out (b − c√d)(b + c√d). The two middle terms, +bc√d and −bc√d, cancel, leaving b² − (c√d)². This pattern is called the difference of two squares.",
+   "(c√d)² = c² × (√d)² = c²d, because a power spreads over a product and (√d)² = d."
+  ],
+  "symbols": [
+   "denominator: the bottom of a fraction",
+   "rational number: a number that can be written as one integer divided by another",
+   "rationalise: rewrite a fraction so that its denominator is rational, with no surd",
+   "conjugate: for b + c√d, the expression b − c√d"
+  ],
+  "exam_plain": "Questions often ask for the form p + q√r. Multiply by the conjugate, expand the top and bottom separately, then divide.",
+  "chk": "assert sp.radsimp(6/sp.sqrt(3))==2*sp.sqrt(3) and sp.sqrt(3)*sp.sqrt(3)==3 and sp.expand((1+sp.sqrt(3))*(1-sp.sqrt(3)))==-2 and 1-3==-2 and sp.radsimp(2/(1+sp.sqrt(3)))==sp.sqrt(3)-1 and sp.expand((2-2*sp.sqrt(3))/(-2))==-1+sp.sqrt(3)"
+ },
+ "N-ALG-expand": {
+  "intro": "Expanding brackets means rewriting a product as a sum of terms. It is the distributive law used again and again: each term in one bracket multiplies each term in the other. You need it to simplify expressions, to compare them, and to solve equations.",
+  "example": {
+   "question": "Expand (x + 2)(x − 5).",
+   "lines": [
+    "Multiply each term of the second bracket by x: x × x + x × (−5) = x² − 5x.",
+    "Multiply each term of the second bracket by 2: 2 × x + 2 × (−5) = 2x − 10.",
+    "Add the two results: x² − 5x + 2x − 10.",
+    "Collect like terms: −5x + 2x = (−5 + 2)x = −3x.",
+    "So (x + 2)(x − 5) = x² − 3x − 10. Check with x = 1: (1 + 2)(1 − 5) = −12, and 1 − 3 − 10 = −12."
+   ],
+   "answer": "x² − 3x − 10."
+  },
+  "statement": "Multiplying out brackets is the distributive law used repeatedly: each term of one bracket multiplies each term of the other. (a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b².",
+  "steps": [
+   "(a + b)(c + d) = a(c + d) + b(c + d), treating (c + d) as one number and multiplying it by each term of the first bracket.",
+   "Multiply out again: a(c + d) + b(c + d) = ac + ad + bc + bd.",
+   "Watch the signs: (−3) × (4x) = −12x, because a negative times a positive is negative.",
+   "Like terms combine: 8x² − 3x² = (8 − 3)x² = 5x², by the distributive law used in reverse."
+  ],
+  "symbols": [
+   "expand: multiply out brackets",
+   "like terms: terms with exactly the same letters and powers, such as 8x² and −3x²",
+   "coefficient: the number multiplying the letters in a term, such as 8 in 8x²"
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.expand((x+2)*(x-5))==x**2-3*x-10 and (1+2)*(1-5)==-12==1-3-10 and -5+2==-3 and 8-3==5 and -3*4==-12 and 2*(-5)==-10"
+ },
+ "N-ALG-diff-squares": {
+  "intro": "a² − b² factorises as (a − b)(a + b). You can check it by multiplying out, because the middle terms cancel. It is one of the most used patterns in algebra, and it also gives quick mental arithmetic.",
+  "example": {
+   "question": "Factorise x² − 49, and work out 52 × 48 without a calculator.",
+   "lines": [
+    "x² − 49 = x² − 7², since 49 = 7².",
+    "So x² − 49 = (x − 7)(x + 7).",
+    "Check: (x − 7)(x + 7) = x² + 7x − 7x − 49 = x² − 49.",
+    "52 × 48 = (50 + 2)(50 − 2) = 50² − 2² = 2500 − 4 = 2496."
+   ],
+   "answer": "(x − 7)(x + 7), and 52 × 48 = 2496."
+  },
+  "statement": "a² − b² = (a − b)(a + b) for all a and b.",
+  "steps": [
+   "Multiply out (a − b)(a + b), each term by each term: a² + ab − ba − b².",
+   "ab − ba = 0, because order does not matter in a product (ab = ba). So the result is a² − b²."
+  ],
+  "symbols": [
+   "factorise: write an expression as a product of factors, the reverse of expanding"
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.factor(x**2-49)==(x-7)*(x+7) and 7**2==49 and 52*48==2496==50**2-2**2 and 2500-4==2496"
+ },
+ "N-ALG-factorise-quadratic": {
+  "intro": "A quadratic is an expression whose highest power of x is x², such as x² + 5x + 6. Factorising it means writing it as a product of two brackets, here (x + 2)(x + 3). That is the reverse of expanding. It matters because a product equal to 0 can be split into simpler equations.",
+  "example": {
+   "question": "Factorise x² + 5x + 6, and then 2x² + 7x + 3.",
+   "lines": [
+    "If x² + 5x + 6 = (x + p)(x + q), expanding gives x² + (p + q)x + pq. So you need p + q = 5 and pq = 6.",
+    "2 and 3 work: 2 + 3 = 5 and 2 × 3 = 6. So x² + 5x + 6 = (x + 2)(x + 3).",
+    "For 2x² + 7x + 3, work out a × c = 2 × 3 = 6. Find two numbers with product 6 and sum 7: 6 and 1.",
+    "Split 7x as 6x + x: 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3).",
+    "Both parts share the factor (x + 3), so the result is (2x + 1)(x + 3). Check: 2x² + 6x + x + 3 = 2x² + 7x + 3."
+   ],
+   "answer": "(x + 2)(x + 3) and (2x + 1)(x + 3)."
+  },
+  "statement": "x² + bx + c = (x + p)(x + q) exactly when p + q = b and pq = c. For ax² + bx + c, split bx into two terms whose coefficients multiply to ac, then factorise in pairs.",
+  "steps": [
+   "Multiply out: (x + p)(x + q) = x² + px + qx + pq = x² + (p + q)x + pq.",
+   "Two polynomials are equal for every x exactly when their matching coefficients are equal, so p + q = b and pq = c.",
+   "For (mx + p)(nx + q), the result has mn = a and pq = c. The two middle coefficients, mq and np, add to b and multiply to mnpq = ac. That is why you look for two numbers with product ac and sum b."
+  ],
+  "symbols": [
+   "quadratic: an expression ax² + bx + c with a not 0, so the highest power is 2",
+   "a, b, c: the coefficients of x² and x, and the constant term",
+   "constant term: the term with no x",
+   "polynomial: a sum of terms, each a number times a whole-number power of x"
+  ],
+  "exam_plain": "Many quadratics, such as x² − 2x − 1, do not factorise with whole numbers. If no pair of numbers works, use the quadratic formula or complete the square.",
+  "chk": "x=sp.symbols('x'); assert sp.expand((x+2)*(x+3))==x**2+5*x+6 and sp.expand((2*x+1)*(x+3))==2*x**2+7*x+3 and 2+3==5 and 2*3==6 and 6+1==7 and 6*1==6 and sp.factor(x**2-2*x-1)==x**2-2*x-1"
+ },
+ "N-QUAD-solve-factorise": {
+  "intro": "To solve a quadratic equation means to find every value of x that makes it true. These values are called roots. If you can factorise, the zero-product rule splits the problem into two easy linear equations.",
+  "example": {
+   "question": "Solve x² = x + 12.",
+   "lines": [
+    "Subtract x + 12 from both sides to get 0 on the right: x² − x − 12 = 0.",
+    "Find two numbers with product −12 and sum −1: −4 and 3. So (x − 4)(x + 3) = 0.",
+    "A product is 0 only if a factor is 0: x − 4 = 0 or x + 3 = 0.",
+    "So x = 4 or x = −3. Check: 4² = 16 = 4 + 12, and (−3)² = 9 = −3 + 12."
+   ],
+   "answer": "x = 4 or x = −3."
+  },
+  "statement": "Rearrange to ax² + bx + c = 0, factorise, then set each factor equal to 0.",
+  "steps": [
+   "Subtract the right-hand side from both sides to get 0 on one side. This step can be undone, so no solutions are gained or lost.",
+   "Factorise the quadratic into two brackets.",
+   "A product is 0 exactly when one of its factors is 0, so set each bracket equal to 0 and solve."
+  ],
+  "symbols": [
+   "root: a value of x that makes the equation true, also called a solution",
+   "linear equation: an equation where x appears only to the power 1, such as x − 4 = 0"
+  ],
+  "exam_plain": "Getting 0 on one side comes first. Splitting x(x − 1) = 12 into x = 12 or x − 1 = 12 is wrong.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve(x**2-x-12,x))=={4,-3} and (-4)*3==-12 and -4+3==-1 and 4**2==16==4+12 and (-3)**2==9==-3+12"
+ },
+ "N-QUAD-complete-square": {
+  "intro": "Completing the square rewrites a quadratic such as x² + 6x + 11 as (x + 3)² + 2. The new form shows the smallest value at a glance, because a square is never negative. It also leads to the quadratic formula and to the centre of a circle.",
+  "example": {
+   "question": "Write x² + 6x + 11 in the form (x + p)² + q.",
+   "lines": [
+    "Half of the x coefficient 6 is 3. Expand (x + 3)² = x² + 6x + 9.",
+    "That has the right x² and x terms, but an extra 9. So x² + 6x = (x + 3)² − 9.",
+    "Add the 11: x² + 6x + 11 = (x + 3)² − 9 + 11 = (x + 3)² + 2.",
+    "Check at x = 0: 0 + 0 + 11 = 11, and 3² + 2 = 11."
+   ],
+   "answer": "(x + 3)² + 2, so p = 3 and q = 2."
+  },
+  "statement": "x² + bx + c = (x + b/2)² − (b/2)² + c. When a is not 1: ax² + bx + c = a(x + b/(2a))² + c − b²/(4a).",
+  "steps": [
+   "Multiply out (x + k)² = x² + 2kx + k².",
+   "To match x² + bx you need 2k = b, so k = b/2. The expansion has an extra k², so subtract it: x² + bx = (x + b/2)² − b²/4.",
+   "When a is not 1, take a out as a factor of the x² and x terms first (the distributive law). Complete the square inside the bracket, then multiply back."
+  ],
+  "symbols": [
+   "completed square form: a(x + p)² + q",
+   "p, q: the numbers found by completing the square"
+  ],
+  "exam_plain": "When there is a number in front of x², take it out of the x² and x terms only, not the constant. Then remember to multiply the −(b/2)² term by it when you remove the bracket.",
+  "chk": "x=sp.symbols('x'); assert sp.expand((x+3)**2)==x**2+6*x+9 and sp.expand((x+3)**2+2-(x**2+6*x+11))==0 and -9+11==2 and 3**2+2==11 and 6/2==3"
+ },
+ "N-QUAD-vertex": {
+  "intro": "The vertex of a quadratic graph is its turning point: the lowest point of a ∪ shape or the highest point of a ∩ shape. The completed square form a(x + p)² + q shows it directly. This answers questions about the minimum or maximum value.",
+  "example": {
+   "question": "Find the minimum value of x² − 8x + 20 and where it happens.",
+   "lines": [
+    "Complete the square: x² − 8x = (x − 4)² − 16, so x² − 8x + 20 = (x − 4)² + 4.",
+    "(x − 4)² is a square, so it is at least 0, and it is 0 only when x = 4.",
+    "So (x − 4)² + 4 is at least 4, and equals 4 when x = 4.",
+    "Minimum value 4, at x = 4. The vertex is (4, 4)."
+   ],
+   "answer": "Minimum 4 at x = 4, so the vertex is (4, 4)."
+  },
+  "statement": "If y = a(x + p)² + q, the vertex is (−p, q) and the line of symmetry is x = −p. If a > 0, the vertex is a minimum with value q. If a < 0, it is a maximum with value q.",
+  "steps": [
+   "Write the quadratic in completed square form, a(x + p)² + q.",
+   "(x + p)² is at least 0, and equals 0 only when x = −p, because a square is never negative.",
+   "If a > 0, then a(x + p)² ≥ 0, so y ≥ q, with y = q at x = −p. If a < 0, multiplying by a negative reverses the inequality, so y ≤ q.",
+   "Two x values the same distance d either side of −p give equal (x + p)², because (−d)² = d². So the graph is symmetric about x = −p."
+  ],
+  "symbols": [
+   "vertex: the turning point of a parabola",
+   "line of symmetry: the vertical line x = −p. Points equally far either side of it have the same y value",
+   "minimum value, maximum value: the smallest and the largest value y can take"
+  ],
+  "exam_plain": "Watch the sign: (x − 4)² + 4 has its vertex at x = +4, not −4.",
+  "chk": "x=sp.symbols('x'); assert sp.expand((x-4)**2-16-(x**2-8*x))==0 and sp.expand((x-4)**2+4-(x**2-8*x+20))==0 and 4**2==16 and 20-16==4"
+ },
+ "N-QUAD-formula": {
+  "intro": "Every quadratic equation ax² + bx + c = 0 can be solved with one formula, even when it does not factorise. The formula is what completing the square gives for general a, b and c. This page derives it.",
+  "example": {
+   "question": "Solve x² + 2x − 4 = 0 by completing the square, then check with the formula.",
+   "lines": [
+    "x² + 2x = (x + 1)² − 1, so the equation is (x + 1)² − 1 − 4 = 0, which is (x + 1)² = 5.",
+    "The numbers whose square is 5 are √5 and −√5. So x + 1 = √5 or x + 1 = −√5.",
+    "x = −1 + √5 ≈ 1.236 or x = −1 − √5 ≈ −3.236.",
+    "Formula: a = 1, b = 2, c = −4. b² − 4ac = 4 + 16 = 20.",
+    "x = (−2 ± √20)/2 = (−2 ± 2√5)/2 = −1 ± √5. This is the same answer."
+   ],
+   "answer": "x = −1 ± √5."
+  },
+  "statement": "For a not 0, the solutions of ax² + bx + c = 0 are x = (−b ± √(b² − 4ac))/(2a), when b² − 4ac ≥ 0.",
+  "steps": [
+   "Divide every term by a, which is allowed because a is not 0: x² + (b/a)x + c/a = 0.",
+   "Complete the square and move the constant across: (x + b/(2a))² = b²/(4a²) − c/a = (b² − 4ac)/(4a²).",
+   "If b² − 4ac ≥ 0, the numbers whose square is (b² − 4ac)/(4a²) are +√(b² − 4ac)/(2a) and −√(b² − 4ac)/(2a). There are two signs because (−r)² = r².",
+   "Subtract b/(2a) from both sides: x = (−b ± √(b² − 4ac))/(2a)."
+  ],
+  "symbols": [
+   "±: 'plus or minus'. It gives two answers, one using + and one using −"
+  ],
+  "exam_plain": "When a question says 'exact', leave the surd in the answer, such as −1 ± √5. Write the formula with your numbers substituted, so the method is visible.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve(x**2+2*x-4,x))=={-1+sp.sqrt(5),-1-sp.sqrt(5)} and sp.expand((x+1)**2-1-(x**2+2*x))==0 and -1-4==-5 and 2**2-4*1*(-4)==20==4+16 and sp.sqrt(20)==2*sp.sqrt(5) and abs(float(-1+sp.sqrt(5))-1.236)<0.001 and abs(float(-1-sp.sqrt(5))+3.236)<0.001"
+ },
+ "N-QUAD-discriminant": {
+  "intro": "The discriminant is the number b² − 4ac. It is the part under the square root in the quadratic formula. Its sign tells you how many real roots the equation has, without solving it.",
+  "example": {
+   "question": "How many real roots does each have? (a) x² + 3x + 1 = 0 (b) x² + 2x + 1 = 0 (c) x² + x + 1 = 0.",
+   "lines": [
+    "(a) b² − 4ac = 9 − 4 = 5, which is positive: two different real roots.",
+    "(b) b² − 4ac = 4 − 4 = 0: one repeated root. Indeed x² + 2x + 1 = (x + 1)², with root −1.",
+    "(c) b² − 4ac = 1 − 4 = −3, which is negative: no real roots, because no real number squares to a negative number."
+   ],
+   "answer": "(a) two, (b) one repeated root, (c) none."
+  },
+  "statement": "For ax² + bx + c = 0, let Δ = b² − 4ac. If Δ > 0 there are two different real roots. If Δ = 0 there is one repeated root. If Δ < 0 there are no real roots.",
+  "steps": [
+   "The roots are (−b ± √Δ)/(2a), by the quadratic formula.",
+   "If Δ > 0, then √Δ > 0, so adding it and subtracting it give two different numbers.",
+   "If Δ = 0, both signs give −b/(2a), one repeated root. If Δ < 0, (x + b/(2a))² would have to equal a negative number, which is impossible because a real square is never negative."
+  ],
+  "symbols": [
+   "Δ: the Greek capital letter delta, standing for the discriminant b² − 4ac",
+   "discriminant: b² − 4ac, which decides how many real roots there are",
+   "real root: a root that is a real number, on the number line",
+   "repeated root: one root that counts twice, because the quadratic is a constant times a perfect square"
+  ],
+  "exam_plain": "'Real roots' allows Δ ≥ 0. 'Two distinct real roots' needs Δ > 0. Read the wording to choose between > and ≥.",
+  "chk": "x=sp.symbols('x'); assert 3**2-4*1*1==5 and 2**2-4*1*1==0 and 1**2-4*1*1==-3 and sp.expand((x+1)**2)==x**2+2*x+1"
+ },
+ "N-QUAD-hidden": {
+  "intro": "Some equations are quadratics in disguise. In x⁴ − 5x² + 4 = 0, the powers are x⁴ = (x²)² and x², so it is a quadratic in u = x². Spotting the hidden quadratic turns a hard-looking equation into a familiar one.",
+  "example": {
+   "question": "Solve x⁴ − 5x² + 4 = 0.",
+   "lines": [
+    "x⁴ = (x²)², so let u = x². The equation becomes u² − 5u + 4 = 0.",
+    "Factorise: (u − 1)(u − 4) = 0, so u = 1 or u = 4.",
+    "Go back to x: x² = 1 gives x = ±1, and x² = 4 gives x = ±2.",
+    "Check x = 2: 16 − 20 + 4 = 0. True."
+   ],
+   "answer": "x = −2, −1, 1 or 2."
+  },
+  "statement": "An equation a(f(x))² + b f(x) + c = 0 is a quadratic in u = f(x). Here f(x) might be x², √x, 2ˣ or 1/x, and later topics add eˣ and sin x. Solve for u, then solve u = f(x) for x. Reject any value of u that f cannot take.",
+  "steps": [
+   "Rewrite every term using the same expression u = f(x). For example, with u = √x, x = (x^(1/2))² = u².",
+   "Solve the quadratic in u, by factorising if possible.",
+   "Each solution u = k gives an equation f(x) = k. Some values are impossible, because √x is never negative and 2ˣ is always positive, so reject those."
+  ],
+  "symbols": [
+   "u: a new letter standing for a repeated expression, here u = x²",
+   "±1: both 1 and −1"
+  ],
+  "exam_plain": "State the substitution, such as 'let u = x²'. After solving for u, go back to x: an answer left in terms of u is incomplete.",
+  "chk": "x,u=sp.symbols('x u'); assert set(sp.solve(u**2-5*u+4,u))=={1,4} and set(sp.solve(x**4-5*x**2+4,x))=={-2,-1,1,2} and 2**4-5*2**2+4==0 and 16-20+4==0"
+ },
+ "N-QUAD-graph": {
+  "intro": "The graph of y = ax² + bx + c is a symmetric curve called a parabola. To sketch it you need four things: which way up it is, where it crosses the y-axis, where it crosses the x-axis, and its vertex. Each comes from algebra you already have.",
+  "example": {
+   "question": "Sketch y = x² − 2x − 3.",
+   "lines": [
+    "a = 1 > 0, so the curve is ∪-shaped.",
+    "y-intercept: put x = 0 to get y = −3. So it passes through (0, −3).",
+    "x-intercepts: x² − 2x − 3 = (x − 3)(x + 1) = 0, so x = 3 or x = −1.",
+    "Vertex: halfway between the roots, at x = 1. Then y = 1 − 2 − 3 = −4, so the minimum point is (1, −4).",
+    "Check with the completed square: x² − 2x − 3 = (x − 1)² − 4, with vertex (1, −4)."
+   ],
+   "answer": "A ∪-shape through (−1, 0), (3, 0) and (0, −3), with minimum point (1, −4)."
+  },
+  "statement": "y = ax² + bx + c is a parabola. It is ∪-shaped if a > 0 and ∩-shaped if a < 0. It crosses the y-axis at (0, c) and the x-axis at the real roots. It is symmetric about the line x = −b/(2a), where the vertex is.",
+  "steps": [
+   "The points on the graph are the points (x, f(x)), so the y-intercept is (0, f(0)) = (0, c).",
+   "The vertex, the line of symmetry and the maximum or minimum come from the completed square form.",
+   "The x-intercepts are where y = 0, which are the roots of the equation.",
+   "The number of x-intercepts is the number of real roots, which the discriminant tells you."
+  ],
+  "symbols": [
+   "parabola: the name of the curve y = ax² + bx + c",
+   "∪-shaped, ∩-shaped: opening upwards, opening downwards",
+   "intercept: a point where a graph crosses an axis",
+   "vertex: the turning point of the parabola",
+   "sketch: a graph with the correct shape and the key points labelled, not plotted to scale"
+  ],
+  "exam_plain": "Write the coordinates of each intercept and of the vertex on the sketch.",
+  "chk": "x=sp.symbols('x'); f=x**2-2*x-3; assert f.subs(x,0)==-3 and set(sp.solve(f,x))=={3,-1} and f.subs(x,1)==-4==1-2-3 and sp.expand((x-1)**2-4-f)==0 and (3+(-1))/2==1"
+ },
+ "N-ALG-simultaneous-linear": {
+  "intro": "Two linear equations in x and y can be solved together. Each one is a straight line on a graph, and the solution is the point where the lines cross. You remove one unknown by adding or subtracting the equations, or by substituting.",
+  "example": {
+   "question": "Solve x + y = 7 and 2x − y = 5.",
+   "lines": [
+    "Add the two equations. The y terms cancel, giving 3x = 12. Adding equal amounts to both sides keeps an equation true.",
+    "Divide by 3: x = 4.",
+    "Substitute into x + y = 7: 4 + y = 7, so y = 3.",
+    "Check in the second equation: 2 × 4 − 3 = 5. True."
+   ],
+   "answer": "x = 4, y = 3."
+  },
+  "statement": "Two linear equations in x and y can be solved by elimination or by substitution. Elimination adds or subtracts multiples of the equations to remove one unknown. Substitution makes one unknown the subject and puts it into the other equation. On a graph, the solution is where the two straight lines cross.",
+  "steps": [
+   "If A = B and C = D are both true, then A + C = B + D, because you are adding equal amounts to both sides. So equations can be added.",
+   "Multiplying an equation by a non-zero number gives an equation with exactly the same solutions, because the step can be undone.",
+   "A pair (x, y) satisfies both equations exactly when the point (x, y) lies on both graphs."
+  ],
+  "symbols": [
+   "unknown: a letter whose value you are trying to find",
+   "elimination: removing one unknown by adding or subtracting equations"
+  ],
+  "chk": "x,y=sp.symbols('x y'); assert sp.solve([x+y-7,2*x-y-5],[x,y])=={x:4,y:3} and 1+2==3 and 7+5==12 and 12/3==4 and 2*4-3==5"
+ },
+ "N-ALG-simultaneous-quadratic": {
+  "intro": "Simultaneous equations are two equations that must both be true at once. When one is linear (a straight line) and the other is quadratic (a curve), the solutions are the points where the line meets the curve. You substitute the linear one into the quadratic one.",
+  "example": {
+   "question": "Solve y = x + 1 and y = x² − 1 together.",
+   "lines": [
+    "Both equations give y, so their right-hand sides are equal: x² − 1 = x + 1.",
+    "Get 0 on one side: x² − x − 2 = 0.",
+    "Factorise: (x − 2)(x + 1) = 0, so x = 2 or x = −1.",
+    "Use the linear equation for y: x = 2 gives y = 3, and x = −1 gives y = 0.",
+    "Check in the quadratic: 2² − 1 = 3 and (−1)² − 1 = 0. Both pairs work."
+   ],
+   "answer": "(2, 3) and (−1, 0)."
+  },
+  "statement": "Make one unknown the subject of the linear equation and substitute into the quadratic one. Solve the resulting quadratic. Then find the matching value of the other unknown for each solution, and pair them.",
+  "steps": [
+   "Substitution replaces y by an expression equal to it, which is always allowed.",
+   "Multiplying out gives a quadratic equation in x alone.",
+   "Solve that quadratic, by factorising if possible.",
+   "Find y from the linear equation. Using the quadratic one can give extra, wrong pairs, because a square has two square roots and squaring cannot be undone."
+  ],
+  "symbols": [
+   "simultaneous equations: equations that must all be true for the same values of the unknowns",
+   "subject: the letter standing alone on one side, as y does in y = x + 1",
+   "substitute: replace a letter by an expression equal to it"
+  ],
+  "exam_plain": "Give the answers as matching pairs, such as x = 2, y = 3. An answer with x values but no matching y values is incomplete.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve(x**2-x-2,x))=={2,-1} and sp.expand((x-2)*(x+1))==x**2-x-2 and 2+1==3 and -1+1==0 and 2**2-1==3 and (-1)**2-1==0"
+ },
+ "N-QUAD-tangent-condition": {
+  "intro": "When you substitute a straight line into the equation of a quadratic curve, you get a quadratic equation. Each real root gives a meeting point. So the discriminant tells you whether the line crosses the curve twice, touches it once, or misses it.",
+  "example": {
+   "question": "Does y = 2x − 1 meet y = x²? How many times?",
+   "lines": [
+    "At a meeting point both equations hold, so x² = 2x − 1.",
+    "Get 0 on one side: x² − 2x + 1 = 0.",
+    "Discriminant: (−2)² − 4 × 1 × 1 = 4 − 4 = 0.",
+    "Δ = 0 means one repeated root, so the line meets the curve once. It is a tangent.",
+    "The root: (x − 1)² = 0 gives x = 1, and y = 2 × 1 − 1 = 1. So they touch at (1, 1)."
+   ],
+   "answer": "Once: the line is a tangent at (1, 1)."
+  },
+  "statement": "Substituting a line into a quadratic curve gives a quadratic equation. Its discriminant tells how many intersection points there are. Δ > 0: two. Δ = 0: one, and the line is a tangent. Δ < 0: none.",
+  "steps": [
+   "A meeting point satisfies both equations, so substitute the line into the curve.",
+   "The number of real solutions of the resulting quadratic is set by its discriminant.",
+   "One solution means the line meets the curve at exactly one point. For a quadratic curve and a line that is not vertical, that means the line touches the curve: it is a tangent."
+  ],
+  "symbols": [
+   "intersection point: a point that lies on both graphs",
+   "tangent: a straight line that touches a curve at a point and has the same gradient as the curve there"
+  ],
+  "exam_plain": "'Meets exactly once' means 'tangent' only for a line and a parabola or circle. A line can cross a cubic at one point without being a tangent.",
+  "chk": "x=sp.symbols('x'); assert (-2)**2-4*1*1==0 and sp.solve(x**2-2*x+1,x)==[1] and sp.expand((x-1)**2)==x**2-2*x+1 and 2*1-1==1==1**2"
+ },
+ "N-INEQ-linear": {
+  "intro": "A linear inequality, such as 3x + 1 < 10, is solved almost exactly like an equation. The one difference: multiplying or dividing by a negative number reverses the sign. The answer is a range of values, not a single number.",
+  "example": {
+   "question": "Solve 1 < 2x + 5 ≤ 11.",
+   "lines": [
+    "Subtract 5 from all three parts: −4 < 2x ≤ 6. Subtracting the same number keeps each inequality.",
+    "Divide all three parts by 2, which is positive: −2 < x ≤ 3.",
+    "Check x = 3: 2 × 3 + 5 = 11, and 1 < 11 ≤ 11 is true. Check x = −2: 2 × (−2) + 5 = 1, and 1 < 1 is false, so −2 is correctly left out."
+   ],
+   "answer": "−2 < x ≤ 3."
+  },
+  "statement": "Solve like an equation. You may add or subtract anything, and multiply or divide by a positive number. Multiplying or dividing by a negative number reverses the sign. A two-sided inequality is solved by doing the same thing to all three parts.",
+  "steps": [
+   "Adding the same number to all parts keeps each inequality true, by the order rules.",
+   "Dividing by a negative number reverses each inequality."
+  ],
+  "symbols": [
+   "a < x ≤ b: x is greater than a and at most b, both at once"
+  ],
+  "exam_plain": "Write the final answer with x on its own, in order from smallest to largest, such as −2 < x ≤ 3.",
+  "chk": "x=sp.symbols('x'); a=sp.solve_univariate_inequality(1<2*x+5,x,relational=False); b=sp.solve_univariate_inequality(2*x+5<=11,x,relational=False); assert a.intersect(b)==sp.Interval.Lopen(-2,3) and 1-5==-4 and 11-5==6 and 2*3+5==11 and 2*(-2)+5==1"
+ },
+ "N-INEQ-quadratic": {
+  "intro": "A quadratic inequality, such as x² − 4x + 3 < 0, asks for every x that makes the quadratic negative (or positive). The answer comes from the graph. Find where the parabola crosses the x-axis, then read off where it is below or above the axis. The crossing values are called critical values.",
+  "example": {
+   "question": "Solve x² − 4x + 3 < 0.",
+   "lines": [
+    "Critical values: x² − 4x + 3 = (x − 1)(x − 3) = 0, so x = 1 or x = 3.",
+    "The graph is ∪-shaped, because the x² coefficient is 1 > 0. It crosses the x-axis at 1 and 3.",
+    "A ∪-shape is below the axis between its roots.",
+    "So x² − 4x + 3 < 0 when 1 < x < 3. Check x = 2: 4 − 8 + 3 = −1, and −1 < 0. True."
+   ],
+   "answer": "1 < x < 3."
+  },
+  "statement": "To solve ax² + bx + c > 0 (or < 0), first find the roots, called the critical values. Then sketch the parabola and read off where the curve is above (or below) the x-axis. For a > 0 the quadratic is positive outside the roots and negative between them.",
+  "steps": [
+   "The roots split the number line into intervals. In each interval the sign stays the same, because a curve with no breaks can only change sign by passing through 0.",
+   "Find the roots by factorising or by the formula.",
+   "The shape of the parabola tells you the sign in each interval.",
+   "Another route: (x − 3)(x + 2) > 0 exactly when both factors have the same sign, by the sign rules for products."
+  ],
+  "symbols": [
+   "critical values: the values of x where the quadratic equals 0. They mark where its sign can change",
+   "interval: all the numbers between two values"
+  ],
+  "exam_plain": "Never square-root both sides of an inequality. x² > 9 gives x < −3 or x > 3, not only x > 3.",
+  "chk": "x=sp.symbols('x'); assert sp.solve_univariate_inequality(x**2-4*x+3<0,x,relational=False)==sp.Interval.open(1,3) and sp.expand((x-1)*(x-3))==x**2-4*x+3 and 2**2-4*2+3==-1 and sp.solve_univariate_inequality(x**2>9,x,relational=False)==sp.Union(sp.Interval.open(-sp.oo,-3),sp.Interval.open(3,sp.oo))"
+ },
+ "N-INEQ-notation": {
+  "intro": "The solution of an inequality is a set of numbers, and there are agreed ways to write it. One unbroken piece uses 'and' or a double inequality. Two separate pieces use 'or'. Set notation writes the same thing with curly brackets, and the exam sometimes asks for it.",
+  "example": {
+   "question": "Write the solution of x² − 1 > 0 in words and in set notation.",
+   "lines": [
+    "x² − 1 = (x − 1)(x + 1), so the critical values are −1 and 1.",
+    "The ∪-shaped graph is above the axis outside the roots: x < −1 or x > 1.",
+    "These are two separate pieces, so use 'or', not 'and'. No number is both less than −1 and greater than 1.",
+    "In set notation: {x : x < −1} ∪ {x : x > 1}."
+   ],
+   "answer": "x < −1 or x > 1, written {x : x < −1} ∪ {x : x > 1}."
+  },
+  "statement": "A solution in one piece is written with 'and' or as a double inequality: −2 < x < 3, or {x : −2 < x < 3}. Two separate pieces use 'or' or a union: x < −2 or x > 3, or {x : x < −2} ∪ {x : x > 3}. 'x < −2 and x > 3' describes no numbers at all.",
+  "steps": [
+   "'P and Q' is true only when both are true. 'P or Q' is true when at least one is true.",
+   "A double inequality a < x < b means a < x and x < b, both at once.",
+   "{x : P(x)} is the set of all x for which P(x) is true. ∪ joins two sets together, and ∩ keeps only their overlap."
+  ],
+  "symbols": [
+   "{x : …}: 'the set of all x such that …'",
+   "∪: union, everything that is in either set",
+   "∩: intersection, only what is in both sets",
+   "∈: 'is a member of'. For example 2 ∈ {x : x > 1}"
+  ],
+  "exam_plain": "When the question says 'use set notation', write the curly brackets and ∪ or ∩. An answer like '−1 > x > 1' is wrong, because it claims x is below −1 and above 1 at the same time.",
+  "chk": "x=sp.symbols('x'); assert sp.solve_univariate_inequality(x**2-1>0,x,relational=False)==sp.Union(sp.Interval.open(-sp.oo,-1),sp.Interval.open(1,sp.oo)) and sp.expand((x-1)*(x+1))==x**2-1 and 2>1"
+ },
+ "N-INEQ-region": {
+  "intro": "An inequality in x and y, such as y > x², describes a region of the plane, not a single line. Every point above the curve satisfies it. The boundary curve is drawn dashed if it is not included, and solid if it is.",
+  "example": {
+   "question": "Is (1, 3) in the region y > x² and y < 4? Is (1, 5)?",
+   "lines": [
+    "For (1, 3): 3 > 1² = 1 is true, and 3 < 4 is true. So (1, 3) is in the region.",
+    "For (1, 5): 5 > 1 is true, but 5 < 4 is false. So (1, 5) is not in the region.",
+    "The region lies above the parabola y = x² and below the line y = 4. Both boundaries are dashed, because the inequalities are strict."
+   ],
+   "answer": "(1, 3) is in the region and (1, 5) is not."
+  },
+  "statement": "y > f(x) is the set of points above the curve y = f(x), and y < f(x) is the set below. Draw the boundary dashed for < or >, and solid for ≤ or ≥. Several inequalities together give the overlap of their regions.",
+  "steps": [
+   "A point (x, y) is on the curve when y = f(x).",
+   "For a fixed x, every larger y gives a point higher up, so y > f(x) is the region above the curve.",
+   "'And' of two conditions is the overlap (the intersection) of their two regions."
+  ],
+  "symbols": [
+   "region: a set of points in the plane",
+   "strict inequality: < or >, where equality is not allowed",
+   "boundary: the line or curve at the edge of a region"
+  ],
+  "exam_plain": "Use dashed lines for < and >, solid lines for ≤ and ≥, and state which region is the answer.",
+  "chk": "assert (3>1**2) and (3<4) and (5>1**2) and not (5<4)"
+ },
+ "N-QUAD-discriminant-parameter": {
+  "intro": "Some questions put an unknown constant, such as k, into a quadratic. They ask for which values of k the equation has two roots, or no roots. The discriminant is then an expression in k, and the condition becomes an inequality to solve for k.",
+  "example": {
+   "question": "For which k does x² + 2x + k = 0 have two distinct real roots?",
+   "lines": [
+    "Two distinct real roots need Δ > 0, where Δ = b² − 4ac.",
+    "Here a = 1, b = 2 and c = k, so Δ = 4 − 4k.",
+    "4 − 4k > 0 gives 4 > 4k, so k < 1.",
+    "Check k = 0: x² + 2x = x(x + 2) = 0 has two roots, 0 and −2. Check k = 1: x² + 2x + 1 = (x + 1)² = 0 has only one root."
+   ],
+   "answer": "k < 1."
+  },
+  "statement": "To find the values of k for which a quadratic has two or no real roots, write Δ in terms of k. Then solve Δ > 0 or Δ < 0, which may be a quadratic inequality in k. 'Real roots' without 'distinct' means Δ ≥ 0.",
+  "steps": [
+   "No real roots happens exactly when Δ < 0, by the discriminant rule.",
+   "Δ is often itself a quadratic in k, so factorise it.",
+   "Solve the inequality in k, using the sign of that quadratic between and outside its roots."
+  ],
+  "symbols": [
+   "k: an unknown constant, a fixed number you are asked to find",
+   "distinct: different from each other"
+  ],
+  "exam_plain": "Write the condition first, with the correct sign, such as 'two distinct real roots, so b² − 4ac > 0'. Then solve.",
+  "chk": "x,k=sp.symbols('x k'); assert sp.expand(2**2-4*1*k)==4-4*k and sp.solve_univariate_inequality(4-4*k>0,k,relational=False)==sp.Interval.open(-sp.oo,1) and set(sp.solve(x**2+2*x,x))=={0,-2} and sp.solve(x**2+2*x+1,x)==[-1]"
+ },
+ "N-POLY-division": {
+  "intro": "Dividing a polynomial f(x) by (x − a) means writing f(x) = (x − a) × q(x) + r, where q(x) is another polynomial and r is a number. This lets you split a cubic into (x − a) times a quadratic. That is the main way to factorise and solve cubic equations at AS.",
+  "example": {
+   "question": "Divide x³ + 2x² − 5x − 6 by (x + 1).",
+   "lines": [
+    "Divide the leading terms: x³ ÷ x = x². Then x²(x + 1) = x³ + x². Subtract: (x³ + 2x² − 5x − 6) − (x³ + x²) = x² − 5x − 6.",
+    "Repeat: x² ÷ x = x. Then x(x + 1) = x² + x. Subtract: (x² − 5x − 6) − (x² + x) = −6x − 6.",
+    "Repeat: −6x ÷ x = −6. Then −6(x + 1) = −6x − 6. Subtract to get remainder 0.",
+    "So x³ + 2x² − 5x − 6 = (x + 1)(x² + x − 6) + 0.",
+    "Check by expanding: (x + 1)(x² + x − 6) = x³ + x² − 6x + x² + x − 6 = x³ + 2x² − 5x − 6."
+   ],
+   "answer": "Quotient x² + x − 6, remainder 0."
+  },
+  "statement": "Any polynomial f(x) can be written f(x) = (x − a)q(x) + r. Here q(x) has degree one less than f(x), and r is a number. Find q by long division or by matching coefficients.",
+  "steps": [
+   "Each step of the division removes the highest power: subtract a multiple of (x − a) chosen to cancel the leading term.",
+   "The degree drops by one at each step, so the process must stop, leaving a constant remainder r.",
+   "Matching coefficients gives the same q, because two polynomials that are equal for every x have equal coefficients."
+  ],
+  "symbols": [
+   "degree: the highest power of x in a polynomial. x³ + 2x² has degree 3",
+   "cubic: a polynomial of degree 3",
+   "leading term: the term with the highest power of x",
+   "quotient q(x): the polynomial you get from the division",
+   "remainder r: the number left over"
+  ],
+  "chk": "x=sp.symbols('x'); q,r=sp.div(x**3+2*x**2-5*x-6,x+1,x); assert q==x**2+x-6 and r==0 and sp.expand(x**3+2*x**2-5*x-6-(x**3+x**2))==x**2-5*x-6 and sp.expand(x**2-5*x-6-(x**2+x))==-6*x-6 and sp.expand((x+1)*(x**2+x-6))==x**3+2*x**2-5*x-6"
+ },
+ "N-POLY-factor-theorem": {
+  "intro": "The factor theorem says that (x − a) is a factor of a polynomial f(x) exactly when f(a) = 0. So to test whether a bracket divides a polynomial, you substitute one number, with no division needed. It is how you find the first factor of a cubic.",
+  "example": {
+   "question": "Is (x − 2) a factor of f(x) = x³ − 3x² + 4? Is (x − 1)?",
+   "lines": [
+    "(x − 2) is a factor exactly when f(2) = 0.",
+    "f(2) = 2³ − 3 × 2² + 4 = 8 − 12 + 4 = 0. So (x − 2) is a factor.",
+    "f(1) = 1 − 3 + 4 = 2, which is not 0. So (x − 1) is not a factor.",
+    "Indeed x³ − 3x² + 4 = (x − 2)(x² − x − 2) = (x − 2)(x − 2)(x + 1)."
+   ],
+   "answer": "(x − 2) is a factor and (x − 1) is not."
+  },
+  "statement": "For a polynomial f: (x − a) is a factor of f(x) if and only if f(a) = 0. More generally, (ax − b) is a factor if and only if f(b/a) = 0.",
+  "steps": [
+   "Write f(x) = (x − a)q(x) + r, by dividing by (x − a).",
+   "Substitute x = a: f(a) = 0 × q(a) + r = r, because anything times 0 is 0.",
+   "So r = 0, meaning (x − a) divides f exactly, happens exactly when f(a) = 0.",
+   "ax − b = a(x − b/a), so (ax − b) is a factor exactly when (x − b/a) is, which is exactly when f(b/a) = 0."
+  ],
+  "symbols": [
+   "f(a): the value of f(x) when x = a"
+  ],
+  "exam_plain": "Show the substitution with its value, such as f(2) = 8 − 12 + 4 = 0, then write 'so (x − 2) is a factor'.",
+  "chk": "x=sp.symbols('x'); f=x**3-3*x**2+4; assert f.subs(x,2)==0==8-12+4 and f.subs(x,1)==2==1-3+4 and sp.expand((x-2)*(x**2-x-2)-f)==0 and sp.expand((x-2)*(x-2)*(x+1)-f)==0"
+ },
+ "N-POLY-cubic-factorise": {
+  "intro": "A cubic equation has x³ as its highest power. To solve one at AS, you find one root by trial, use the factor theorem to get a bracket, divide, and then solve the quadratic that is left. This page explains why trying the factors of the constant term works.",
+  "example": {
+   "question": "Solve x³ − 6x² + 11x − 6 = 0.",
+   "lines": [
+    "The constant term is −6, so try the factors of 6: ±1, ±2, ±3, ±6.",
+    "x = 1: 1 − 6 + 11 − 6 = 0. So (x − 1) is a factor, by the factor theorem.",
+    "Divide: x³ − 6x² + 11x − 6 = (x − 1)(x² − 5x + 6).",
+    "Factorise the quadratic: x² − 5x + 6 = (x − 2)(x − 3).",
+    "So (x − 1)(x − 2)(x − 3) = 0, giving x = 1, 2 or 3."
+   ],
+   "answer": "x = 1, 2 or 3."
+  },
+  "statement": "Find one root a by trying the factors of the constant term (divided by factors of the leading coefficient). Divide by (x − a), then factorise or solve the quadratic that remains.",
+  "steps": [
+   "Suppose an integer a is a root of x³ + px² + qx + c with integer coefficients. Then a³ + pa² + qa = −c. Every term on the left is a multiple of a, so c is a multiple of a. Those factors are the values to try.",
+   "A root a gives a factor (x − a), by the factor theorem.",
+   "Divide by (x − a) to get the quadratic factor.",
+   "Solve the quadratic, then use the zero-product rule on all three factors."
+  ],
+  "symbols": [
+   "leading coefficient: the number multiplying the highest power of x"
+  ],
+  "exam_plain": "If the question says 'show detailed reasoning', roots read from a calculator are not enough. Show the substitution that gives 0, the division, and the full factorisation.",
+  "chk": "x=sp.symbols('x'); f=x**3-6*x**2+11*x-6; assert f.subs(x,1)==0==1-6+11-6 and sp.expand((x-1)*(x**2-5*x+6)-f)==0 and sp.expand((x-2)*(x-3))==x**2-5*x+6 and set(sp.solve(f,x))=={1,2,3}"
+ },
+ "N-GRAPH-polynomial-shape": {
+  "intro": "If a polynomial is written as a product of brackets, you can sketch its graph without plotting points. Each bracket tells you where the graph meets the x-axis, and whether it crosses or touches there. The highest power tells you what the two ends do.",
+  "example": {
+   "question": "Sketch y = x(x − 3)².",
+   "lines": [
+    "x-intercepts: y = 0 when x = 0 or x = 3. x = 0 comes from a single factor, and x = 3 from a squared factor.",
+    "y-intercept: x = 0 gives y = 0, so the curve passes through the origin.",
+    "Multiplied out, the highest power is x³ with coefficient 1. So the curve rises from bottom-left to top-right.",
+    "At x = 3 the factor (x − 3)² is never negative, so the curve touches the axis there. Test x = 4: y = 4 × 1 = 4 > 0. Test x = 2: y = 2 × 1 = 2 > 0.",
+    "At x = 0 the single factor x changes sign, so the curve crosses. Test x = −1: y = −1 × 16 = −16 < 0."
+   ],
+   "answer": "A cubic rising from bottom-left, crossing at (0, 0), turning at a maximum, coming down to touch the x-axis at (3, 0), then rising."
+  },
+  "statement": "For a polynomial in factorised form, each factor (x − a) gives an x-intercept at a. A single factor makes the curve cross the axis. A squared factor (x − a)² makes it touch. A cubed factor makes it cross with a flat point. The highest-power term decides the ends: for large positive or negative x, the graph behaves like that term.",
+  "steps": [
+   "An x-intercept is where y = 0, which happens exactly when one factor is 0.",
+   "The sign of y is the product of the signs of the factors. (x − a)² is never negative, so it does not change sign at a, and the curve touches without crossing.",
+   "A single factor (x − a) changes sign as x passes a, so by the sign rules for products the curve crosses there.",
+   "For large x, the highest power is much bigger than the other terms, which become a tiny fraction of it. So it decides what the ends of the graph do."
+  ],
+  "symbols": [
+   "(x − a)²: a squared factor, giving a repeated root at a",
+   "end behaviour: what the graph does far to the left and far to the right"
+  ],
+  "exam_plain": "Mark every intercept with its coordinates, and draw touching points so they look different from crossing points.",
+  "chk": "x=sp.symbols('x'); f=x*(x-3)**2; assert set(sp.solve(f,x))=={0,3} and f.subs(x,0)==0 and f.subs(x,4)==4 and f.subs(x,2)==2 and f.subs(x,-1)==-16 and sp.Poly(sp.expand(f),x).LC()==1 and sp.degree(f,x)==3"
+ },
+ "N-GRAPH-reciprocal": {
+  "intro": "The graphs y = a/x and y = a/x² come close to the axes but never touch them. A line that a curve gets closer and closer to, without ever reaching it, is called an asymptote. This page explains why each graph has its shape, from what division does.",
+  "example": {
+   "question": "For y = 2/x, find y when x = 0.01, 1, 100, −1 and −100.",
+   "lines": [
+    "x = 0.01: y = 2/0.01 = 200. Dividing by a small number gives a large result.",
+    "x = 1: y = 2. x = 100: y = 0.02, close to 0 but still positive.",
+    "x = −1: y = −2. x = −100: y = −0.02.",
+    "x = 0 is not allowed, because you cannot divide by 0.",
+    "So the curve has one branch in the top-right quadrant and one in the bottom-left. It approaches both axes but never meets them."
+   ],
+   "answer": "y = 200, 2, 0.02, −2 and −0.02. The asymptotes are x = 0 and y = 0."
+  },
+  "statement": "For a > 0, y = a/x has two branches, in the first and third quadrants. y = a/x² has both branches above the x-axis. Both have the vertical asymptote x = 0 and the horizontal asymptote y = 0.",
+  "steps": [
+   "a/x has no value at x = 0, because division by zero is undefined, so the graph has no point there.",
+   "Dividing a fixed a by a smaller and smaller positive number gives a larger and larger result. So the curve rises without limit near x = 0, which is a vertical asymptote.",
+   "a/x is never 0, because a × (1/x) = 0 would need a = 0. But it gets as close to 0 as you like when x is large, which is a horizontal asymptote.",
+   "x² = (−x)², so y = a/x² takes the same value at x and at −x. It is symmetric about the y-axis and always positive."
+  ],
+  "symbols": [
+   "asymptote: a straight line that a curve gets closer and closer to without reaching it",
+   "quadrant: one of the four quarters of the plane made by the axes. The first is top-right, and they are numbered anticlockwise",
+   "branch: one separate piece of a graph"
+  ],
+  "chk": "assert sp.Rational(2)/sp.Rational(1,100)==200 and 2/sp.Integer(1)==2 and sp.Rational(2,100)==sp.Rational(1,50) and abs(2/100-0.02)<1e-12 and 2/sp.Integer(-1)==-2 and abs(2/-100+0.02)<1e-12"
+ },
+ "N-GRAPH-intersections": {
+  "intro": "Where two graphs cross, both equations are true at once. So the solutions of f(x) = g(x) are the x-coordinates of the crossing points. This lets you count solutions from a sketch, without solving.",
+  "example": {
+   "question": "How many solutions does x² = x + 2 have? Use graphs, then check by algebra.",
+   "lines": [
+    "Sketch y = x², a ∪-shape through the origin, and the straight line y = x + 2.",
+    "The line crosses the parabola twice, so there are two solutions.",
+    "Algebra: x² − x − 2 = 0, so (x − 2)(x + 1) = 0, giving x = 2 or x = −1.",
+    "The crossing points are (2, 4) and (−1, 1). Both lie on both graphs: 2 + 2 = 4 = 2², and −1 + 2 = 1 = (−1)²."
+   ],
+   "answer": "Two solutions, x = 2 and x = −1."
+  },
+  "statement": "The real solutions of f(x) = g(x) are the x-coordinates of the points where y = f(x) and y = g(x) meet. The number of solutions of f(x) = k is the number of times the horizontal line y = k meets y = f(x).",
+  "steps": [
+   "A point lies on both graphs exactly when its coordinates satisfy both equations.",
+   "So f(x) = g(x) has a solution x₀ exactly when the two graphs share the point (x₀, f(x₀)).",
+   "The shape of the curve, such as the turning points of a cubic, fixes how many times a horizontal line can meet it."
+  ],
+  "symbols": [
+   "x₀: one particular value of x",
+   "turning point: a point where a curve changes from going up to going down, or the reverse"
+  ],
+  "exam_plain": "When asked for the number of solutions, give a reason from the sketch, such as 'the line meets the curve twice'.",
+  "chk": "x=sp.symbols('x'); assert set(sp.solve(x**2-x-2,x))=={2,-1} and 2+2==4==2**2 and -1+2==1==(-1)**2"
+ },
+ "N-GRAPH-proportion": {
+  "intro": "'y is proportional to x' means y equals a fixed number times x. That fixed number is called the constant of proportionality, usually written k. One known pair of values is enough to find k. Then the rule gives y for any x.",
+  "example": {
+   "question": "y is proportional to x², and y = 12 when x = 2. Find y when x = 5.",
+   "lines": [
+    "Write the rule with a constant: y = kx².",
+    "Substitute x = 2 and y = 12: 12 = k × 4, so k = 3.",
+    "Now y = 3x². When x = 5, y = 3 × 25 = 75."
+   ],
+   "answer": "y = 75."
+  },
+  "statement": "y ∝ x means y = kx for a constant k. Its graph is a straight line through the origin. y ∝ xⁿ means y = kxⁿ. y ∝ 1/x (inverse proportion) means y = k/x. Find k from one pair of values.",
+  "steps": [
+   "'Proportional to' is defined as 'equal to a constant times', which turns the words into a function rule.",
+   "One known pair of values gives a linear equation for k, which you solve.",
+   "y = kx is a straight line through (0, 0) with gradient k, and y = k/x has the shape of the reciprocal graph."
+  ],
+  "symbols": [
+   "∝: 'is proportional to'",
+   "k: the constant of proportionality, a fixed number",
+   "inverse proportion: y = k/x, so doubling x halves y"
+  ],
+  "exam_plain": "Write the equation with k first, such as y = kx². The rest of the working follows from it.",
+  "chk": "assert 2**2==4 and 12/4==3 and 3*5**2==75 and 5**2==25"
+ },
+ "N-TRANS-translate": {
+  "intro": "A translation moves every point of a graph the same distance in the same direction. Adding a number outside the function, f(x) + a, moves the graph up by a. Adding inside, f(x + a), moves it left by a. The reason the inside one goes the 'wrong' way is shown below.",
+  "example": {
+   "question": "y = x² has vertex (0, 0). Find the vertex of y = (x + 2)² and of y = x² − 5.",
+   "lines": [
+    "y = (x + 2)² is f(x + 2) with f(x) = x².",
+    "The new graph has y = 0 when x + 2 = 0, which is x = −2. That is where the old graph had its vertex, at input 0.",
+    "So every point moves 2 to the left, and the vertex is (−2, 0).",
+    "y = x² − 5 is f(x) − 5. Every y value is 5 less, so the vertex moves down to (0, −5)."
+   ],
+   "answer": "(−2, 0) and (0, −5)."
+  },
+  "statement": "y = f(x) + a is the graph of y = f(x) moved a units up: a translation by the vector (0, a). y = f(x + a) is the graph moved a units to the left: a translation by the vector (−a, 0).",
+  "steps": [
+   "If (p, q) is on y = f(x), then q = f(p).",
+   "For y = f(x) + a, the new y at x = p is q + a. So the point (p, q) moves to (p, q + a).",
+   "For y = f(x + a), the new y at x = p − a is f(p − a + a) = f(p) = q. So (p, q) moves to (p − a, q). The shift is opposite to the sign inside."
+  ],
+  "symbols": [
+   "translation: moving every point the same distance in the same direction",
+   "vector (p, q): a move of p units right and q units up, written as a column in the exam"
+  ],
+  "exam_plain": "Use the word 'translation' and give the vector, such as (−2, 0) written as a column.",
+  "chk": "x=sp.symbols('x'); assert ((x+2)**2).subs(x,-2)==0 and (x**2-5).subs(x,0)==-5"
+ },
+ "N-TRANS-stretch": {
+  "intro": "A stretch multiplies every distance from an axis by the same number, called the scale factor. Multiplying outside, af(x), stretches the graph vertically: every y value is multiplied by a. Multiplying inside, f(ax), stretches it horizontally by 1/a. This page shows why the inside one goes the 'other way'.",
+  "example": {
+   "question": "y = f(x) passes through (6, 2). Find the matching point on y = 4f(x) and on y = f(3x).",
+   "lines": [
+    "y = 4f(x): at x = 6, y = 4 × f(6) = 4 × 2 = 8. So (6, 2) moves to (6, 8).",
+    "y = f(3x): you need 3x = 6 to reach the old input 6. That is x = 2.",
+    "At x = 2, y = f(3 × 2) = f(6) = 2. So (6, 2) moves to (2, 2).",
+    "Every x value has been multiplied by 1/3: a stretch parallel to the x-axis with scale factor 1/3."
+   ],
+   "answer": "(6, 8) and (2, 2)."
+  },
+  "statement": "y = af(x) is a stretch parallel to the y-axis with scale factor a. y = f(ax) is a stretch parallel to the x-axis with scale factor 1/a.",
+  "steps": [
+   "A point (p, q) on y = f(x) means q = f(p).",
+   "y = af(x) at x = p is aq, so (p, q) moves to (p, aq).",
+   "y = f(ax) at x = p/a is f(a × p/a) = f(p) = q, so (p, q) moves to (p/a, q)."
+  ],
+  "symbols": [
+   "stretch: multiplying every distance from an axis by the same number",
+   "scale factor: the number every such distance is multiplied by",
+   "parallel to the y-axis: in the up-and-down direction"
+  ],
+  "exam_plain": "Give all three parts: the word 'stretch', the direction (such as 'parallel to the x-axis'), and the scale factor.",
+  "chk": "assert 4*2==8 and sp.Rational(6,3)==2 and 3*2==6"
+ },
+ "N-TRANS-reflect": {
+  "intro": "A reflection in an axis sends each point to the point the same distance away on the other side of that axis. y = −f(x) is a reflection in the x-axis: every y value changes sign. y = f(−x) is a reflection in the y-axis: every x value changes sign. Both are stretches with scale factor −1.",
+  "example": {
+   "question": "y = f(x) = x³ − x² passes through (2, 4). Find the matching point on y = −f(x) and on y = f(−x).",
+   "lines": [
+    "f(2) = 2³ − 2² = 8 − 4 = 4, so (2, 4) is on the graph.",
+    "y = −f(x): at x = 2, y = −4. So (2, 4) moves to (2, −4).",
+    "y = f(−x): at x = −2, y = f(−(−2)) = f(2) = 4. So (2, 4) moves to (−2, 4)."
+   ],
+   "answer": "(2, −4) and (−2, 4)."
+  },
+  "statement": "y = −f(x) is a reflection in the x-axis. y = f(−x) is a reflection in the y-axis.",
+  "steps": [
+   "y = −f(x) is the vertical stretch with a = −1, so (p, q) moves to (p, −q).",
+   "y = f(−x) is the horizontal stretch with factor 1/(−1) = −1, so (p, q) moves to (−p, q)."
+  ],
+  "symbols": [
+   "reflection: sending each point to the point the same distance away on the other side of a line"
+  ],
+  "exam_plain": "Name the axis: 'reflection in the y-axis'.",
+  "chk": "f=lambda x:x**3-x**2; assert f(2)==4==8-4 and -f(2)==-4 and f(-(-2))==4"
+ },
+ "N-TRANS-combined": {
+  "intro": "An exam question gives you the original equation and the new one, and asks you to describe the transformation fully. That means naming the type and giving every detail: the vector, or the direction and scale factor, or the axis. The OCR AS exam asks for one transformation at a time.",
+  "example": {
+   "question": "y = x² is transformed to y = x² + 4. Describe the transformation, and find the image of (3, 9).",
+   "lines": [
+    "The 4 is added outside the function, so every y value increases by 4.",
+    "That is a translation by the vector (0, 4).",
+    "(3, 9) moves to (3, 9 + 4) = (3, 13). Check: 3² + 4 = 13."
+   ],
+   "answer": "Translation by vector (0, 4). (3, 9) ↦ (3, 13)."
+  },
+  "statement": "Name the single transformation and give every detail. 'Translation by vector (p, q)'. 'Stretch parallel to the x-axis (or y-axis), scale factor k'. 'Reflection in the x-axis (or y-axis)'. To find an image, apply that one change to the point or the equation.",
+  "steps": [
+   "A change inside the function, f(x + a), is a horizontal translation by −a.",
+   "A multiplier, af(x) or f(ax), is a stretch, with a direction and a scale factor.",
+   "A minus sign, −f(x) or f(−x), is a reflection in a named axis."
+  ],
+  "symbols": [
+   "image: the point that a given point is sent to by the transformation",
+   "↦: 'is sent to'"
+  ],
+  "exam_plain": "Describe only one transformation when one is asked for. On the June 2018 OCR paper, describing two scored no marks for that part.",
+  "chk": "assert 9+4==13==3**2+4"
+ }
+}
