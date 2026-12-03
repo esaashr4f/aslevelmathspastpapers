@@ -16,6 +16,36 @@ N("N-EXP-function", "The exponential function aˣ and its graph", E, ["R-exp-gra
   tpl=["polynomial-in-disguise", "curve-sketching", "logic-connectives", "exponential-model-context"], kw=r"graph|sketch|asymptote|e\^|eˣ|2\^|positive",
   chk="assert [sp.Integer(2)**k for k in (-3,-1,0)]==[sp.Rational(1,8),sp.Rational(1,2),1] and sp.sqrt(2)==sp.Integer(2)**sp.Rational(1,2)")
 
+# The first two differentiation results are defined here, before e, so that the gradient of eˣ is built on them
+# (beginner review, Dec 2026: the eˣ page used limits and derivatives before they were taught).
+N("N-DIFF-chord-limit", "The gradient at a point as a limit of chord gradients", "Differentiation", ["F-first-principles", "R-power-rule-diff"], ["1.07a", "1.07b"],
+  "The gradient of y = f(x) at x = a is the limit of the gradients of chords from (a, f(a)) to nearby points (a + h, f(a + h)) as h → 0. This number is the gradient of the tangent at that point.",
+  ("For y = x², compute chord gradients from (3, 9) to x = 3.1, 3.01, 3.001 and guess the gradient at x = 3.",
+   "Chord gradient = (f(3 + h) − 9)/h.",
+   "h = 0.1: (9.61 − 9)/0.1 = 6.1. Continue with h = 0.01, 0.001.",
+   "6.01, 6.001 — the pattern is 6 + h.",
+   "6.1, 6.01, 6.001 → gradient 6 at x = 3."),
+  [("A straight line has a gradient; a curve's gradient at a point is defined as the limit of chord gradients.", "F-DERIVATIVE"),
+   ("Chord gradient through two points: rise/run.", "N-COORD-gradient"),
+   ("((3 + h)² − 9)/h = (6h + h²)/h = 6 + h for h ≠ 0, which tends to 6.", "N-ALG-expand")],
+  tpl=["first-principles", "gradient-function-graph"], kw=r"chord|limit|tends|h\s*→|δ",
+  chk="assert [((3+h)**2-9)/h for h in (sp.Rational(1,10),sp.Rational(1,100))]==[sp.Rational(61,10),sp.Rational(601,100)]")
+
+N("N-DIFF-first-principles", "Differentiation from first principles", "Differentiation", ["F-first-principles", "T-first-principles"], ["1.07g", "1.07b"],
+  "To differentiate f(x) from first principles: write [f(x + h) − f(x)]/h, expand and simplify, cancel the factor h (allowed since h ≠ 0), then let h → 0. For f(x) = x² this gives 2x; for x³, 3x².",
+  ("Differentiate f(x) = 2x³ from first principles.",
+   "f(x + h) = 2(x + h)³ = 2x³ + 6x²h + 6xh² + 2h³.",
+   "Subtract 2x³ and divide by h: 6x² + 6xh + 2h².",
+   "Let h → 0.",
+   "f′(x) = 6x²."),
+  [("Definition of the derivative as a limit.", "F-DERIVATIVE"),
+   ("Expand (x + h)ⁿ by the binomial theorem.", "N-BIN-theorem"),
+   ("Cancel h: h ≠ 0 during the limit, so dividing by h is allowed.", "N-NUM-no-division-by-zero"),
+   ("After cancelling, what is left is a polynomial in h, which has a value at h = 0. Its limit as h → 0 equals that value. (Putting h = 0 into the chord gradient before cancelling gives 0/0, which has no value.)", "F-DERIVATIVE")],
+  hist="Fermat (about 1636) found tangents by this method with a quantity E that he first divided by and then set to 0. Bishop Berkeley (The Analyst, 1734) mocked such 'ghosts of departed quantities'. The objection was only answered by Cauchy's and Weierstrass's precise definition of a limit (1820s–1860s): h is never 0; we ask what the expression approaches.",
+  tpl=["first-principles"],
+  extra_deps=["N-DIFF-chord-limit"], chk="x,h=sp.symbols('x h'); assert sp.limit((2*(x+h)**3-2*x**3)/h,h,0)==6*x**2")
+
 N("N-EXP-e-derivative", "The gradient of eˣ is eˣ", E, ["R-exp-derivative"], ["1.06b"],
   "d/dx(eˣ) = eˣ: at every point, the gradient of y = eˣ equals its height.",
   ("Use the definition of e (gradient 1 at x = 0) to show the gradient of eˣ at x = 2 is e².",
@@ -27,7 +57,7 @@ N("N-EXP-e-derivative", "The gradient of eˣ is eˣ", E, ["R-exp-derivative"], [
    ("e^(x+h) = eˣ × eʰ (index law).", "N-IND-multiply"),
    ("eˣ is a constant factor as h → 0, so it comes out of the limit.", "F-DERIVATIVE"),
    ("lim (eʰ − 1)/h = gradient of eˣ at 0 = 1, by the definition of e.", "F-E")],
-  hist="K", tpl=["tangent-normal-curve"], kw=r"e\^|eˣ|e[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]|exp",
+  hist="K", tpl=["tangent-normal-curve"], kw=r"e\^|eˣ|e[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]|exp", extra_deps=["N-DIFF-first-principles"],
   chk="x,h=sp.symbols('x h'); assert sp.limit((sp.exp(h)-1)/h,h,0)==1 and sp.diff(sp.exp(x),x).subs(x,2)==sp.exp(2)")
 
 N("N-EXP-ekx", "The gradient of e^(kx) is ke^(kx)", E, ["R-exp-derivative"], ["1.06b"],
@@ -64,7 +94,7 @@ N("N-LOG-definition", "What a logarithm is", E, ["R-log-definition"], ["1.06c"],
    "3 to what power is 1/9? Remember negative indices.",
    "10 to what power is 0.001 = 10⁻³?",
    "log₂ 32 = 5, log₃(1/9) = −2, log₁₀ 0.001 = −3."),
-  [("For a > 0, a ≠ 1, aˣ takes every positive value exactly once (it is strictly increasing or decreasing and has no gaps).", "N-EXP-function"),
+  [("For a > 0, a ≠ 1, aˣ takes every positive value exactly once (as x increases, aˣ always gets bigger when a > 1 and always gets smaller when 0 < a < 1, and its graph has no gaps).", "N-EXP-function"),
    ("So each x > 0 has exactly one exponent y with aʸ = x: that y is named log_a x. This is a definition.", "F-FUNCTION"),
    ("Reversing the roles of input and output reflects the graph in y = x.", "F-FUNCTION")],
   hist="K", tpl=["log-laws-equation", "exponential-equation", "logic-connectives"],

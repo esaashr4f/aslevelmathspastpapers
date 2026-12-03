@@ -38,7 +38,8 @@ N("N-ALG-factorise-quadratic", "Factorising a quadratic", A, ["T-expand-factoris
    "6x² − 9x + 8x − 12 = 3x(2x − 3) + 4(2x − 3).",
    "6x² − x − 12 = (3x + 4)(2x − 3)."),
   [("Expand (x + p)(x + q) = x² + (p + q)x + pq.", "N-ALG-expand"),
-   ("Two polynomials are equal for all x exactly when their coefficients match, so p + q = b and pq = c.", "F-EQUALITY"),
+   ("We want (x + p)(x + q) and x² + bx + c to be the same expression. The x² terms already match. Choose p and q with p + q = b and pq = c: then the x terms and the number terms match too.", "N-ALG-expand"),
+   ("Conversely, if x² + (p + q)x + pq = x² + bx + c for every x, put x = 0 to get pq = c. Put x = 1 to get 1 + (p + q) + pq = 1 + b + c, so p + q = b.", "F-EQUALITY"),
    ("For ax² + bx + c: (mx + p)(nx + q) has mn = a, pq = c, and the two middle products mq and np multiply to mnpq = ac and add to b. That is why we look for two numbers with product ac and sum b.", "F-ARITHMETIC")],
   beyond=["⚠ Most quadratics do not factorise with whole numbers, for example x² − 2x − 1. Then use the formula or completing the square."],
   tpl=["cubic-factor-theorem", "stationary-points-nature", "quadratic-inequality", "curve-sketching", "polynomial-in-disguise"],
@@ -127,7 +128,7 @@ N("N-QUAD-hidden", "Quadratics in disguise", Q, ["T-solve-quadratic", "R-indices
   chk="x=sp.symbols('x',positive=True); assert set(sp.solve(x-5*sp.sqrt(x)+6,x))=={4,9}")
 
 N("N-QUAD-graph", "The graph of a quadratic", Q, ["R-curve-shapes", "T-sketch-curve"], ["1.02d", "1.02n"],
-  "y = ax² + bx + c is a parabola: ∪-shaped if a > 0, ∩-shaped if a < 0. It crosses the y-axis at (0, c), the x-axis at the real roots, and is symmetric about x = −b/(2a), where the vertex is.",
+  "y = ax² + bx + c is a parabola: U-shaped if a > 0, upside-down U-shaped if a < 0. It crosses the y-axis at (0, c), the x-axis at the real roots, and is symmetric about x = −b/(2a), where the vertex is.",
   ("Sketch y = −x² + 2x + 8, labelling the intercepts and the vertex.",
    "a = −1 < 0: which way up? y-intercept: put x = 0.",
    "Roots: −x² + 2x + 8 = −(x − 4)(x + 2) = 0.",
@@ -163,7 +164,7 @@ N("N-ALG-simultaneous-quadratic", "One linear and one quadratic equation", A, ["
   [("Substitution replaces y by an equal expression.", "F-EQUALITY"),
    ("The result is a quadratic in x.", "N-ALG-expand"),
    ("Solve it.", "N-QUAD-solve-factorise"),
-   ("Use the linear equation to get y: the quadratic one would give extra (wrong) pairs, because squaring is not reversible.", "N-PROOF-connectives")],
+   ("Use the linear equation to get y. It gives exactly one y for each x, and that pair lies on both graphs. If the other equation contains y² (a circle, say), it gives two y values for each x, and one of them may not lie on the line.", "F-EQUALITY")],
   tpl=["simultaneous-line-curve", "line-meets-curve-discriminant", "circle-tangent-geometry", "graphical-solution-roots"],
   chk="x,y=sp.symbols('x y'); s=sp.solve([y-2*x+1,x**2+y**2-10],[x,y]); assert set(map(tuple,s))=={(-1,-3),(sp.Rational(9,5),sp.Rational(13,5))}")
 
@@ -197,7 +198,7 @@ N("N-INEQ-quadratic", "Solving quadratic inequalities", I, ["T-solve-inequality"
   "To solve ax² + bx + c > 0 (or < 0), first find the roots (the critical values). Sketch the parabola. Read off where the curve is above (or below) the x-axis. For a > 0: > 0 outside the roots, < 0 between them.",
   ("Solve x² − x − 6 > 0.",
    "Find the critical values: x² − x − 6 = (x − 3)(x + 2) = 0.",
-   "Sketch: ∪-shaped, crossing at −2 and 3. Where is it above the axis?",
+   "Sketch: U-shaped, crossing at −2 and 3. Where is it above the axis?",
    "Above the axis to the left of −2 and to the right of 3.",
    "x < −2 or x > 3."),
   [("The roots split the number line into intervals where the sign is constant (an unbroken curve can only change sign by passing through 0).", "F-COMPLETENESS"),
@@ -239,7 +240,7 @@ N("N-QUAD-discriminant-parameter", "Discriminant conditions with an unknown cons
   ("Find the set of values of k for which x² + kx + k + 3 = 0 has no real roots.",
    "Δ = k² − 4(k + 3).",
    "Solve k² − 4k − 12 < 0. Factorise: (k − 6)(k + 2) < 0.",
-   "A ∪-shaped parabola is negative between its roots.",
+   "A U-shaped parabola is negative between its roots.",
    "−2 < k < 6."),
   [("No real roots ⇔ Δ < 0.", "N-QUAD-discriminant"),
    ("Δ = k² − 4k − 12 is itself a quadratic in k; factorise it.", "N-ALG-factorise-quadratic"),

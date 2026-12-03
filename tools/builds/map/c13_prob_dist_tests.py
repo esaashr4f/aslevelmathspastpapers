@@ -39,7 +39,7 @@ N("N-PROB-independence", "Independent events: P(A ∩ B) = P(A)P(B)", P, ["R-pro
    "Mutually exclusive would need P(A ∩ B) = 0.",
    "Independent (0.15 = 0.3 × 0.5); not mutually exclusive (P(A ∩ B) ≠ 0)."),
   [("Independence is DEFINED by the product rule.", "F-PROBABILITY"),
-   ("With equally likely outcomes it matches intuition: of the outcomes in B, the fraction also in A equals the fraction of all outcomes in A.", "F-PROBABILITY"),
+   ("Why this definition: with equally likely outcomes, P(A ∩ B)/P(B) is the fraction of B's outcomes that are also in A. Independence means knowing B happened does not change the chance of A, so this fraction equals P(A). Multiply both sides by P(B): P(A ∩ B) = P(A)P(B).", "F-PROBABILITY"),
    ("Mutually exclusive events with non-zero probabilities can never be independent, since 0 ≠ P(A)P(B).", "N-NUM-zero-product")],
   tpl=["discrete-distribution-combined", "venn-two-way-conditional"], kw=r"independ|×|product|both",
   exam_kw=r"independ|\)²", chk="assert abs(0.3*0.5-0.15)<1e-12")
@@ -127,7 +127,7 @@ N("N-HT-hypotheses", "Null and alternative hypotheses", H, ["S-hypothesis-langua
    "H₀ is the old value.",
    "'Increased' makes H₁ one-tailed upwards.",
    "H₀: p = 0.3, H₁: p > 0.3, where p is the proportion of all customers who buy dessert."),
-  [("Testing starts by fixing H₀, H₁ and α before the data.", "F-SIGNIFICANCE"),
+  [("Testing starts by fixing H₀, H₁ and the significance level α (the cut-off probability, such as 5%) before the data.", "F-SIGNIFICANCE"),
    ("The hypotheses are about the population, not the sample, because the sample's value is already known.", "N-SAMP-inference")],
   tpl=["ht-binomial-test"], kw=r"H₀|H0|hypothes|p\s*=",
   chk="assert 30/100==0.3")

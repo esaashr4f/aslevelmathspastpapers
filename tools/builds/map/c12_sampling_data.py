@@ -76,7 +76,7 @@ N("N-DATA-median-quartiles", "Median, quartiles, percentiles, IQR", D, ["R-stats
   chk="d=[3,7,8,12,13,15,20,21,30]; assert d[4]==13 and (7+8)/2==7.5 and (20+21)/2==20.5")
 
 N("N-DATA-variance", "Variance and standard deviation", D, ["F-sd", "R-stats-measures", "T-stats-calc"], ["2.02f", "2.02g"],
-  "Variance = Σ(x − x̄)²/n = Σx²/n − x̄²; standard deviation = √variance (same units as the data). OCR AS uses divisor n.",
+  "Variance σ² = Σ(x − x̄)²/n = Σx²/n − x̄²; standard deviation σ = √variance (same units as the data). OCR AS uses divisor n.",
   ("Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9 using both forms.",
    "x̄ = 40/8 = 5.",
    "Σ(x − 5)² = 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32; Σx² = 232.",
@@ -85,7 +85,7 @@ N("N-DATA-variance", "Variance and standard deviation", D, ["F-sd", "R-stats-mea
   [("Variance is defined as the mean squared deviation from the mean.", "F-DATA"),
    ("Expand (x − x̄)² = x² − 2x̄x + x̄² and sum: Σx² − 2x̄Σx + nx̄².", "N-ALG-expand"),
    ("Σx = nx̄, so this is Σx² − nx̄², and dividing by n gives Σx²/n − x̄².", "N-DATA-mean")],
-  beyond=["⚠ Calculators and later courses also show the n − 1 version (sx, sₙ₋₁). OCR AS uses ÷ n (σx): in P1 June 2022 8(b) only the ÷ n value 7.93 scored; 8.36 (÷ (n − 1)) did not."],
+  beyond=["⚠ Your calculator shows two standard deviations. Use the one labelled σx, which divides by n. Ignore sx (also labelled sₙ₋₁), which divides by n − 1 and belongs to later courses. In P1 June 2022 8(b) only the ÷ n value 7.93 scored; 8.36 (÷ (n − 1)) did not."],
   hist=None, tpl=["summary-statistics", "proof-deduction-algebraic"], kw=r"standard deviation|variance|sd|σ|Σx²",
   chk="d=[2,4,4,4,5,5,7,9]; m=sp.Rational(sum(d),8); assert m==5 and sum((x-m)**2 for x in d)/8==4==sp.Rational(sum(x*x for x in d),8)-m**2")
 

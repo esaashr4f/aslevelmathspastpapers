@@ -36,8 +36,10 @@ W("WHY-plus-360", "Why do trig equations have extra solutions at +360° (and 180
 
 W("WHY-plus-c", "Why does an indefinite integral need + c?",
   [("Integration asks: which functions have derivative f?", "F-INTEGRAL"),
-   ("Adding a constant does not change a gradient: d/dx(F + c) = F′.", "N-DIFF-power-rule"),
-   ("Conversely any two answers differ by a constant (mean value theorem). So the complete answer is a family F + c, and an extra fact (a point on the curve) is needed to pick one.", "N-INT-plus-c")],
+   ("Adding a constant does not change a gradient: d/dx(F + c) = F′ + 0 = F′.", "N-DIFF-sum-multiple"),
+   ("Conversely, suppose G is another answer. Then D = G − F has derivative f − f = 0 at every x.", "N-DIFF-sum-multiple"),
+   ("A function whose gradient is 0 at every point of an interval is constant: if D(p) ≠ D(q), the graph would have to rise or fall somewhere between p and q, and there its gradient would not be 0. ⚠ Making this exact needs the mean value theorem, proved beyond AS; at AS it is taken as given.", "F-INTEGRAL"),
+   ("So G = F + c for some constant c. The complete answer is the family F + c, and one extra fact (a point on the curve) picks out c.", "F-EQUALITY")],
   ["N-INT-plus-c"])
 
 W("WHY-prob-le-1", "Why can a probability never exceed 1?",
@@ -47,8 +49,8 @@ W("WHY-prob-le-1", "Why can a probability never exceed 1?",
   ["N-PROB-bounds-complement"])
 
 W("WHY-fma-definition", "Is F = ma a law of nature or a definition?",
-  [("Partly a definition: the newton is DEFINED as the force that gives 1 kg an acceleration of 1 m s⁻². Masses are compared by their accelerations under the same force.", "F-SI"),
-   ("Partly empirical (found by experiment). Forces defined this way add as vectors. Two identical springs stretched by the same amount and pulling together give twice the acceleration of one. The same rule works for every body.", "F-NEWTON"),
+  [("Definition: the newton is DEFINED as the force that gives 1 kg an acceleration of 1 m s⁻². Mass is DEFINED by comparison: if the same force gives an object half the acceleration it gives 1 kg, that object has mass 2 kg.", "F-SI"),
+   ("Experiment: forces measured this way add as vectors. Two identical springs, stretched the same amount and pulling together, give twice the acceleration of one. The same rule works for every body.", "F-NEWTON"),
    ("The real content is that the resultant of ALL forces fixes the acceleration. Also, forces come from identifiable sources (weight, tension, contact). This is what makes problems solvable.", "N-FORCE-n2")],
   ["N-FORCE-n2"])
 
@@ -100,10 +102,13 @@ W("WHY-n-minus-one-excluded", "Why does ∫xⁿ dx = xⁿ⁺¹/(n + 1) fail for 
   ["N-INT-power-rule"])
 
 W("WHY-e-special", "What is special about e?",
-  [("Every exponential aˣ has derivative proportional to itself: d/dx(aˣ) = (gradient at 0) × aˣ.", "N-EXP-e-derivative"),
-   ("e is the one base for which that constant is 1, so d/dx(eˣ) = eˣ exactly.", "F-E"),
+  [("The chord gradient of y = aˣ from x to x + h is (a^(x+h) − aˣ)/h = aˣ × (aʰ − 1)/h, because a^(x+h) = aˣ × aʰ.", "N-IND-multiply"),
+   ("The factor (aʰ − 1)/h does not contain x. As h → 0 it tends to the gradient of aˣ at x = 0. So the gradient of aˣ at any x is (its gradient at 0) × aˣ.", "F-DERIVATIVE"),
+   ("Short chords at 0 (h = 0.0001) give gradient about 0.693 for a = 2 and about 1.099 for a = 3. For h > 0 a bigger base gives a bigger aʰ, so a bigger gradient at 0. So exactly one base between 2 and 3 gives gradient 1 at 0. ⚠ That the gradient at 0 changes without jumps as a changes is taken as given; its proof is beyond AS.", "F-COMPLETENESS"),
+   ("That base is called e. Trying a = 2.718 gives (2.718^0.0001 − 1)/0.0001 ≈ 1.000, so e ≈ 2.718. With gradient 1 at 0, the gradient of eˣ at any x is 1 × eˣ = eˣ.", "F-E"),
    ("Hence e^(kx) has derivative k e^(kx), the cleanest model for 'rate proportional to amount'.", "N-EXP-rate-proportional")],
-  ["N-EXP-e-derivative"])
+  ["F-E", "N-EXP-e-derivative"],
+  chk="f=lambda a:(a**0.0001-1)/0.0001\nassert abs(f(2)-0.693)<0.001 and abs(f(3)-1.099)<0.001 and abs(f(2.718)-1)<0.0005 and f(2)<1<f(3)")
 
 W("WHY-histogram-area", "Why do histograms use area, not height?",
   [("If classes have different widths, a wide class can collect many values only because it is wide.", "F-DATA"),
@@ -130,6 +135,6 @@ W("WHY-sqrt-sum", "Why is √(a + b) not √a + √b?",
 
 W("WHY-g-same", "Why do heavy and light objects fall with the same acceleration?",
   [("Weight is proportional to mass: W = mg.", "N-FORCE-weight"),
-   ("N2: mg = ma, and m cancels, so a = g whatever the mass (if air resistance is ignored).", "F-NEWTON"),
+   ("Newton's second law says resultant force = mass × acceleration, so mg = ma. Divide by m: a = g whatever the mass (if air resistance is ignored).", "F-NEWTON"),
    ("Air resistance does not scale with mass, which is why a feather falls slowly in air but not in a vacuum.", "F-MODEL")],
   ["N-FORCE-weight"])

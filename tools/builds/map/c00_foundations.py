@@ -117,7 +117,7 @@ F("F-DERIVATIVE",
 
 F("F-INTEGRAL",
   "(1) Definition: F is an antiderivative of f if F′(x) = f(x). The indefinite integral ∫f(x) dx means the whole family of antiderivatives. "
-  "(2) Taken as given: two functions with the same derivative on an interval differ by a constant (from the mean value theorem). "
+  "(2) Taken as given: two functions with the same derivative on an interval differ by a constant (this is proved beyond AS, at university). "
   "(3) Taken as given (the fundamental theorem of calculus): suppose f is continuous on [a, b] and F′ = f. "
   "Then the signed area between y = f(x) and the x-axis from x = a to x = b equals F(b) − F(a). This is written ∫ₐᵇ f(x) dx. "
   "'Signed' means area above the axis counts positive, and area below counts negative.",
@@ -218,7 +218,7 @@ F("F-EXAM",
   "These are the OCR H230 conventions, from the specification and mark schemes. "
   "Non-exact answers go to 3 significant figures unless told otherwise. Angles in degrees to 1 decimal place are also accepted. "
   "'Exact' means surds, fractions, π, e, ln, not rounded decimals. "
-  "Command words fix what working is needed. 'Write down' or 'state' needs no working. 'Find' or 'calculate' needs a method. "
+  "Command words fix what working is needed. 'Write down' or 'state' needs no working. 'Find' or 'calculate': a correct answer alone can score, but show a method, because a wrong answer with no working scores 0. "
   "'Determine', 'show' or 'prove' needs full justification. "
   "'Show detailed reasoning' needs algebraic working without calculator-only steps. "
   "Use g = 9.8 m s⁻² unless stated.",

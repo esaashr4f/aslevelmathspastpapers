@@ -2,7 +2,7 @@ from lib import N
 
 T = "Trigonometry"
 
-N("N-TRIG-right-triangle", "SOH CAH TOA is the unit-circle definition for acute angles", T, ["R-trig-exact"], ["1.05a"],
+N("N-TRIG-right-triangle", "SOH CAH TOA agrees with the unit-circle definition for angles between 0° and 90°", T, ["R-trig-exact"], ["1.05a"],
   "For 0° < θ < 90° in a right-angled triangle: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. These agree with the unit-circle definitions.",
   ("A ladder 5 m long makes 70° with the ground. How high up the wall does it reach? Explain why sin 70° is the right ratio using the unit circle.",
    "Shrink the triangle by a factor 5: hypotenuse 1.",

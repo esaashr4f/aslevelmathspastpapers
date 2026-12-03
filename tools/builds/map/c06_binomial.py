@@ -47,9 +47,9 @@ N("N-BIN-theorem", "The binomial theorem for positive whole n", B, ["F-binomial-
    "32 − 400x + 2000x²."),
   [("(a + b)ⁿ is n brackets multiplied; expanding picks a or b from each bracket in every way and adds the products.", "N-ALG-expand"),
    ("Picking b from exactly r brackets gives aⁿ⁻ʳbʳ, and there are ⁿCr ways to pick which r brackets.", "N-BIN-nCr"),
-   ("The b's commute with the a's, so all those products are equal and collect into ⁿCr aⁿ⁻ʳbʳ.", "F-ARITHMETIC"),
+   ("The order of multiplying does not change a product, so each of those products equals aⁿ⁻ʳbʳ. There are ⁿCr of them, and they collect into ⁿCr aⁿ⁻ʳbʳ.", "F-ARITHMETIC"),
    ("(−5x)ʳ = (−5)ʳxʳ: powers spread over products.", "N-IND-power-of-power")],
-  beyond=["⚠ For negative or fractional n (Year 2) the expansion never ends and only converges for small x (|bx/a| < 1)."],
+  beyond=["⚠ In the second year of A level, n can also be negative or a fraction. Then the expansion never ends: it has infinitely many terms. Adding them up gives a sensible value only when x is small enough, namely when bx/a lies between −1 and 1."],
   hist="K", tpl=["binomial-expansion"], kw=r"first|ascending|expand|terms",
   chk="x=sp.symbols('x'); e=sp.expand((2-5*x)**5); assert [e.coeff(x,k) for k in range(3)]==[32,-400,2000]")
 

@@ -84,21 +84,6 @@ N("N-IND-fractional", "Fractional indices are roots", A, ["R-indices", "R-surds"
   kw=r"\^|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻½]|√x|√\(a|power|index|indices",
   chk="assert sp.Integer(8)**sp.Rational(2,3)==4 and sp.Integer(27)**sp.Rational(-4,3)==sp.Rational(1,81)")
 
-N("N-IND-rewrite-powers", "Rewrite every term as a power of x before calculus", A, ["R-indices", "T-simplify-fractions"], ["1.02a", "1.07i", "1.08b"],
-  "Before differentiating or integrating, write each term as k xⁿ: 1/xⁿ = x⁻ⁿ, √x = x^(1/2), ⁿ√(xᵐ) = x^(m/n). Split a fraction with a single-term denominator (bottom) into one fraction per term.",
-  ("Write (3x² − 4√x)/x in the form ax^p + bx^q.",
-   "A single-term denominator divides each term on top separately.",
-   "3x²/x = 3x and 4√x/x = 4x^(1/2)/x¹.",
-   "Subtract the indices: 1/2 − 1 = −1/2.",
-   "(3x² − 4√x)/x = 3x − 4x^(−1/2)."),
-  [("(p + q)/r = p/r + q/r: a fraction with one denominator splits over the numerator's terms.", "N-NUM-fractions"),
-   ("Roots are fractional powers.", "N-IND-fractional"),
-   ("Reciprocals are negative powers.", "N-IND-negative"),
-   ("Dividing powers subtracts indices; the law extends to all rational indices because each new definition was chosen to keep the laws.", "N-IND-divide")],
-  beyond=["⚠ (x + 1)/x² splits, but x²/(x + 1) does not: you cannot split over a sum in the denominator."],
-  tpl=["differentiate-powers", "integrate-powers", "area-under-curve", "integral-condition-find-unknown", "curve-from-gradient", "stationary-points-nature", "optimisation-context", "tangent-normal-curve", "kinematics-calculus"],
-  chk="x=sp.symbols('x',positive=True); assert sp.simplify((3*x**2-4*sp.sqrt(x))/x-(3*x-4*x**sp.Rational(-1,2)))==0")
-
 N("N-SURD-product", "√a × √b = √(ab)", A, ["R-surds"], ["1.02b"],
   "For a, b ≥ 0: √a × √b = √(ab), and √a/√b = √(a/b) for b > 0. There is NO rule for √(a + b).",
   ("Show √3 × √12 = 6, and decide whether √9 + √16 equals √25.",
@@ -108,7 +93,7 @@ N("N-SURD-product", "√a × √b = √(ab)", A, ["R-surds"], ["1.02b"],
    "√3 × √12 = √36 = 6. √9 + √16 = 7 ≠ 5 = √25: roots do not split over sums."),
   [("√a means a^(1/2), the non-negative number whose square is a.", "N-IND-fractional"),
    ("(√a √b)² = (√a)²(√b)² = ab, because powers spread over products.", "N-IND-power-of-power"),
-   ("√a √b ≥ 0, and the only non-negative number whose square is ab is √(ab).", "F-COMPLETENESS")],
+   ("√a √b ≥ 0, and only one non-negative number has square ab. If u, v ≥ 0 and u² = v², then (u − v)(u + v) = 0, so u = v, or u + v = 0 which forces u = v = 0. So √a √b = √(ab).", "N-NUM-zero-product")],
   tpl=["indices-surds", "triangle-trig-rules", "vectors-coordinates", "circle-centre-radius", "discriminant-roots", "optimisation-context"],
   exam_kw=r"√\d+ ?[×·] ?√|√\(|√45|\d√\d|√\d+ = ", chk="assert sp.sqrt(3)*sp.sqrt(12)==6 and sp.sqrt(9)+sp.sqrt(16)==7 and sp.sqrt(25)==5")
 

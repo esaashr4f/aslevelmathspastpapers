@@ -80,7 +80,7 @@ I("IDEA-location-spread", "Data", "Summarise with one measure of location and on
   "Every comparison of distributions needs both, and the right pair depends on outliers and skew (median/IQR resist extremes; mean/sd use every value).",
   ["N-DATA-mean", "N-DATA-median-quartiles", "N-DATA-variance", "N-DATA-compare", "N-DATA-outliers", "N-DATA-coding"])
 I("IDEA-prob-axioms", "Probability", "Three axioms generate every probability rule",
-  "From P ≥ 0, P(S) = 1 and additivity come the complement rule, the addition rule, ΣP = 1 for distributions and the bound P ≤ 1.",
+  "From the three axioms (every probability is at least 0; the probability that some outcome happens is 1; probabilities of events that cannot happen together add) come the complement rule P(not A) = 1 − P(A), the addition rule, the probabilities in a distribution adding to 1, and the fact that no probability is above 1.",
   ["N-PROB-bounds-complement", "N-PROB-addition", "N-DIST-discrete", "N-PROB-diagrams"])
 I("IDEA-test-logic", "Hypothesis testing", "Assume H₀, measure surprise, decide by a fixed rule",
   "A test calculates the probability of data at least as extreme as observed if H₀ were true and compares it with a pre-set α.",

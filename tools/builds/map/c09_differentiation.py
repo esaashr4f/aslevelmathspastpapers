@@ -2,34 +2,6 @@ from lib import N
 
 D = "Differentiation"
 
-N("N-DIFF-chord-limit", "The gradient at a point as a limit of chord gradients", D, ["F-first-principles", "R-power-rule-diff"], ["1.07a", "1.07b"],
-  "The gradient of y = f(x) at x = a is the limit of the gradients of chords from (a, f(a)) to nearby points (a + h, f(a + h)) as h → 0. This number is the gradient of the tangent at that point.",
-  ("For y = x², compute chord gradients from (3, 9) to x = 3.1, 3.01, 3.001 and guess the gradient at x = 3.",
-   "Chord gradient = (f(3 + h) − 9)/h.",
-   "h = 0.1: (9.61 − 9)/0.1 = 6.1. Continue with h = 0.01, 0.001.",
-   "6.01, 6.001 — the pattern is 6 + h.",
-   "6.1, 6.01, 6.001 → gradient 6 at x = 3."),
-  [("A straight line has a gradient; a curve's gradient at a point is defined as the limit of chord gradients.", "F-DERIVATIVE"),
-   ("Chord gradient through two points: rise/run.", "N-COORD-gradient"),
-   ("((3 + h)² − 9)/h = (6h + h²)/h = 6 + h for h ≠ 0, which tends to 6.", "N-ALG-expand")],
-  tpl=["first-principles", "gradient-function-graph"], kw=r"chord|limit|tends|h\s*→|δ",
-  chk="assert [((3+h)**2-9)/h for h in (sp.Rational(1,10),sp.Rational(1,100))]==[sp.Rational(61,10),sp.Rational(601,100)]")
-
-N("N-DIFF-first-principles", "Differentiation from first principles", D, ["F-first-principles", "T-first-principles"], ["1.07g", "1.07b"],
-  "To differentiate f(x) from first principles: write [f(x + h) − f(x)]/h, expand and simplify, cancel the factor h (allowed since h ≠ 0), then let h → 0. For f(x) = x² this gives 2x; for x³, 3x².",
-  ("Differentiate f(x) = 2x³ from first principles.",
-   "f(x + h) = 2(x + h)³ = 2x³ + 6x²h + 6xh² + 2h³.",
-   "Subtract 2x³ and divide by h: 6x² + 6xh + 2h².",
-   "Let h → 0.",
-   "f′(x) = 6x²."),
-  [("Definition of the derivative as a limit.", "F-DERIVATIVE"),
-   ("Expand (x + h)ⁿ by the binomial theorem.", "N-BIN-theorem"),
-   ("Cancel h: h ≠ 0 during the limit, so dividing by h is allowed.", "N-NUM-no-division-by-zero"),
-   ("The limit of a polynomial in h as h → 0 is its value at h = 0.", "F-DERIVATIVE")],
-  hist="Fermat (about 1636) found tangents by this method with a quantity E that he first divided by and then set to 0. Bishop Berkeley (The Analyst, 1734) mocked such 'ghosts of departed quantities'. The objection was only answered by Cauchy's and Weierstrass's precise definition of a limit (1820s–1860s): h is never 0; we ask what the expression approaches.",
-  tpl=["first-principles"],
-  extra_deps=["N-DIFF-chord-limit"], chk="x,h=sp.symbols('x h'); assert sp.limit((2*(x+h)**3-2*x**3)/h,h,0)==6*x**2")
-
 N("N-DIFF-power-rule", "The power rule: d/dx(xⁿ) = nxⁿ⁻¹", D, ["R-power-rule-diff", "T-differentiate"], ["1.07i"],
   "For every rational n: d/dx(xⁿ) = nxⁿ⁻¹ (for x > 0 when n is fractional; x ≠ 0 when n is negative). The derivative of a constant is 0.",
   ("Prove d/dx(xⁿ) = nxⁿ⁻¹ for whole n ≥ 1, and use the rule to differentiate x^(−2) and √x.",
@@ -43,6 +15,23 @@ N("N-DIFF-power-rule", "The power rule: d/dx(xⁿ) = nxⁿ⁻¹", D, ["R-power-r
   beyond=["⚠ The proof above covers whole n. For negative and fractional n the rule is true, but the proof needs the chain rule or a different expansion (Year 2). At AS it is used for any fraction n as a stated result (spec 1.07i)."],
   hist="K", tpl=["differentiate-powers", "gradient-function-graph", "stationary-points-nature", "kinematics-calculus"],
   chk="x=sp.symbols('x',positive=True); assert sp.diff(x**-2,x)==-2*x**-3 and sp.diff(sp.sqrt(x),x)==x**sp.Rational(-1,2)/2")
+
+# Defined after the power rule so that its purpose (preparing terms for calculus) is already known (beginner review, Dec 2026).
+N("N-IND-rewrite-powers", "Rewrite every term as a power of x before calculus", "Indices and surds", ["R-indices", "T-simplify-fractions"], ["1.02a", "1.07i", "1.08b"],
+  "Before differentiating or integrating, write each term as k xⁿ: 1/xⁿ = x⁻ⁿ, √x = x^(1/2), ⁿ√(xᵐ) = x^(m/n). Split a fraction with a single-term denominator (bottom) into one fraction per term.",
+  ("Write (3x² − 4√x)/x in the form ax^p + bx^q.",
+   "A single-term denominator divides each term on top separately.",
+   "3x²/x = 3x and 4√x/x = 4x^(1/2)/x¹.",
+   "Subtract the indices: 1/2 − 1 = −1/2.",
+   "(3x² − 4√x)/x = 3x − 4x^(−1/2)."),
+  [("(p + q)/r = p/r + q/r: a fraction with one denominator splits over the numerator's terms.", "N-NUM-fractions"),
+   ("Roots are fractional powers.", "N-IND-fractional"),
+   ("Reciprocals are negative powers.", "N-IND-negative"),
+   ("Dividing powers subtracts indices; the law extends to all rational indices because each new definition was chosen to keep the laws.", "N-IND-divide")],
+  beyond=["⚠ (x + 1)/x² splits, but x²/(x + 1) does not: you cannot split over a sum in the denominator."],
+  tpl=["differentiate-powers", "integrate-powers", "area-under-curve", "integral-condition-find-unknown", "curve-from-gradient", "stationary-points-nature", "optimisation-context", "tangent-normal-curve", "kinematics-calculus"],
+  extra_deps=["N-DIFF-power-rule"],
+  chk="x=sp.symbols('x',positive=True); assert sp.simplify((3*x**2-4*sp.sqrt(x))/x-(3*x-4*x**sp.Rational(-1,2)))==0")
 
 N("N-DIFF-sum-multiple", "Differentiate term by term; constants come out", D, ["R-power-rule-diff", "T-differentiate"], ["1.07i"],
   "d/dx(af(x) + bg(x)) = af′(x) + bg′(x).",
@@ -75,8 +64,8 @@ N("N-DIFF-gradient-sketch", "Sketching the gradient function", D, ["R-power-rule
   ("y = f(x) is a positive cubic with a maximum at x = −1 and a minimum at x = 3. Sketch y = f′(x).",
    "f′(−1) = f′(3) = 0.",
    "f increases for x < −1 and x > 3, decreases between.",
-   "So f′ is a ∪-shaped quadratic, negative between −1 and 3.",
-   "f′ is a ∪-shaped parabola crossing the x-axis at −1 and 3, with its minimum at x = 1."),
+   "So f′ is a U-shaped quadratic, negative between −1 and 3.",
+   "f′ is a U-shaped parabola crossing the x-axis at −1 and 3, with its minimum at x = 1."),
   [("f′(x) is the gradient of y = f(x).", "F-DERIVATIVE"),
    ("Gradient 0 at turning points.", "N-DIFF-chord-limit"),
    ("The derivative of a cubic is a quadratic (power rule).", "N-DIFF-power-rule"),

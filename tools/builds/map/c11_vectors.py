@@ -48,7 +48,7 @@ N("N-VEC-position", "Position vectors and AB = b − a", V, ["R-vector-geometry"
    "(7 − 2)i + (−1 − 5)j.",
    "m = a + ½AB.",
    "AB = 5i − 6j; m = 4.5i + 2j."),
-  [("Going from A to B can be done via O: AB = AO + OB = −a + b.", "F-VECTOR"),
+  [("Going from A to B can be done via O: AB = AO + OB. AO is OA reversed, and reversing a movement changes the sign of each of its parts, so AO = −a. So AB = −a + b = b − a.", "F-VECTOR"),
    ("Halfway is half the displacement.", "N-COORD-midpoint")],
   tpl=["vectors-coordinates", "vectors-geometry-proof"], kw=r"position|→|AB|OA|O[A-Z]",
   chk="assert (7-2,-1-5)==(5,-6) and (2+2.5,5-3)==(4.5,2)")

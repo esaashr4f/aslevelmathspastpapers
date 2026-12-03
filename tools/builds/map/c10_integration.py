@@ -53,7 +53,7 @@ N("N-INT-definite", "Definite integrals: F(b) − F(a)", I, ["R-definite-area"],
   [("Fundamental theorem of calculus.", "F-INTEGRAL"),
    ("(F(b) + c) − (F(a) + c) = F(b) − F(a), so the constant does not matter.", "N-INT-plus-c"),
    ("Find F by the power rule.", "N-INT-power-rule")],
-  beyond=["⚠ The theorem needs f continuous on [a, b]. ∫₋₁¹ 1/x² dx is NOT [−1/x]₋₁¹ = −2: the integrand blows up at 0 (and is positive, so a negative answer is absurd)."],
+  beyond=["⚠ The theorem needs the graph of f to have no breaks anywhere from x = a to x = b. ∫₋₁¹ 1/x² dx is NOT [−1/x]₋₁¹ = −2. The expression being integrated, 1/x², has no value at x = 0 and grows without limit near it. It is also positive everywhere, so a negative answer is impossible."],
   tpl=["integral-condition-find-unknown", "area-under-curve", "kinematics-total-distance"],
   chk="x=sp.symbols('x'); assert sp.integrate(3*sp.sqrt(x)-1,(x,1,4))==11")
 

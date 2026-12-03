@@ -82,7 +82,7 @@ N("N-EXAM-detailed-reasoning", "'Show detailed reasoning' (DR)", X, ["V-detailed
   chk="x=sp.symbols('x'); assert set(sp.solve(3*x**2-5*x-1,x))=={(5+sp.sqrt(37))/6,(5-sp.sqrt(37))/6}")
 
 N("N-EXAM-command-words", "Command words: state, find, determine, show", X, ["V-determine", "V-logic"], ["1.01a"],
-  "'Write down' / 'state': no working needed. 'Find' / 'calculate': show a method. 'Determine': justify fully (values and reasons). 'Show that' / 'prove': every step. 'Sketch': shape and key features labelled, not to scale.",
+  "'Write down' / 'state': no working needed. 'Find' / 'calculate': a correct answer alone can score, but show a method, because a wrong answer with no working scores 0. 'Determine': justify fully (values and reasons). 'Show that' / 'prove': every step. 'Sketch': shape and key features labelled, not to scale.",
   ("A question says 'Determine the number of real roots of x² + 3x + 5 = 0.' What must be written?",
    "Answering '0' alone is not enough.",
    "Compute and show the discriminant.",

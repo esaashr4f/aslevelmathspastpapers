@@ -35,7 +35,7 @@ N("N-EXP-same-base", "Equations solved by matching the base", "Exponentials and 
    "Equate the indices.",
    "2x + 2 = 3x, so x = 2."),
   [("Power of a power.", "N-IND-power-of-power"),
-   ("aˣ is strictly increasing (or decreasing), so equal outputs need equal inputs.", "N-EXP-function"),
+   ("As x increases, aˣ always gets bigger (or, for 0 < a < 1, always smaller), so two different powers never give the same output. Equal outputs need equal inputs.", "N-EXP-function"),
    ("Equivalently take log₂ of both sides.", "N-LOG-special")],
   tpl=["exponential-equation", "indices-surds"], kw=r"\d\^|\dˣ|\d[⁽⁺]|base|index",
   chk="assert 4**3==8**2")

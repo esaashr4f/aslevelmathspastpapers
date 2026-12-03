@@ -88,6 +88,7 @@ h1{font:700 clamp(1.85rem,1.3rem + 1.6vw,2.55rem)/1.08 var(--f-display);font-str
 h2{font:650 1.36rem/1.2 var(--f-display);font-stretch:112%;letter-spacing:-.01em}
 h3{font:700 1.04rem/1.3 var(--f-body)}
 h4{font:650 .74rem/1.3 var(--f-display);font-stretch:108%;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h4.ttl{font:600 1rem/1.4 var(--f-write,inherit);letter-spacing:0;text-transform:none;color:var(--ink)}
 p{margin:0}
 main p,main li,main dd,main dt,.li .s{overflow-wrap:anywhere}
 ul,ol{margin:0;padding-left:1.25rem}
@@ -823,7 +824,7 @@ const SESS_SHORT = s => (s === 'specimen' ? 'Spec' : (s.startsWith('jun') ? 'Jun
 const qHash = pid => { const s = splitPid(pid); return s ? `q-p${s.paper}-${s.slug}-${hs(s.q)}` : 'prac-past'; };
 const qLabel = pid => { const s = splitPid(pid); return s ? `P${s.paper} ${SESS_SHORT(s.slug)} ${s.q}` : pid; };
 function qref(r, showDet) {
-  const pid = typeof r === 'string' ? r : r && r.pid;
+  const pid = typeof r === 'string' ? r : r && (r.pid || (r.slug && r.q && r.paper ? `p${String(r.paper).replace(/\D/g, '')}-${r.slug}-${r.q}` : null));
   if (!pid) { if (r && r.slug) return `<span class="qref">P${esc(r.paper)} ${esc(SESS_SHORT(r.slug))} ${esc(r.q)}</span>`; return ''; }
   const det = showDet && r.detail ? ` <span class="det">${fmt(r.detail)}</span>` : '';
   return `<a class="qref" href="#${qHash(pid)}">${esc(qLabel(pid))}</a>${det}`;
@@ -845,6 +846,7 @@ function fmt(s) {
   h = h.replace(/\{([a-z0-9-]+)\}/g, (m, id) => IX.tpl[id] ? `<a href="#exam-templates-${id}">${esc(IX.tpl[id].name)}</a>` : m);
   h = h.replace(/⚠/g, '<span class="wsign">⚠</span>');
   h = h.replace(/\bF-[A-Z]{1,14}\b/g, m => (typeof FNAME === 'object' && FNAME[m]) ? `“${FNAME[m]}”` : m); // never show a foundation id to the reader
+  h = h.replace(/(?<![\p{L}\p{N}_\/.-])(log|lim|sd|∫|\p{L})_(\{[^{}<>]{1,12}\}|\([^()<>]{1,12}\)|[\p{L}\p{N}]{1,10})(?![\p{L}\p{N}_\/])/gu, (m, b, x) => `${b}<sub>${/^[({]/.test(x) ? x.slice(1, -1) : x}</sub>`); // log_a x, T_AB, lim_(h→0): a real subscript, never a literal underscore
   h = h.replace(/\^\(([^()<>^]{1,14})\)/g, '<sup>$1</sup>').replace(/\^(−?-?[0-9]+(?:\.[0-9]+)?|[a-zA-Zθ])(?![\w(])/g, '<sup>$1</sup>');
   h = h.replace(/\n/g, '<br>');
   return h;
@@ -890,7 +892,7 @@ function titleOf(o) { for (const k of NAME_KEYS) if (typeof o[k] === 'string' &&
 function bookLines(lines, q, ans) {
   return `<div class="book">${q ? `<div class="bq">${fmt(q)}</div>` : ''}${lines.map(l => {
     const t = l.line ?? l.text ?? l.write ?? l.t ?? ''; const mk = l.mark || l.m || '';
-    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym ? `<span class="sym"><span>In symbols</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
+    return `<div class="bl"><span class="txt">${fmt(t)}</span>${mk ? `<span class="mk">${esc(mk)}</span>` : '<span></span>'}${l.sym && String(l.sym).trim() !== String(t).trim() ? `<span class="sym"><span>${esc(l.symLabel || 'Mark scheme wording')}</span>${fmt(l.sym)}</span>` : ''}${(l.why || l.evidence) ? `<span class="why">${fmt(l.why || '')}${l.evidence ? ` <span class="muted">${fmt(l.evidence)}</span>` : ''}</span>` : ''}</div>`;
   }).join('')}${ans ? `<div class="ans">${fmt(ans)}</div>` : ''}</div>`;
 }
 function auto(v, key = '', depth = 0) {
@@ -957,9 +959,9 @@ function glBuild(d) {
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const t of terms) {
     byId[String(t.id)] = t;
-    if (t.auto === false) continue;
+    if (t.auto === false && !arr(t.auto_aliases).length) continue;
     const strict = t.kind === 'symbol' || t.kind === 'mark-code';
-    for (const a0 of [t.term, ...arr(t.aliases)]) {
+    for (const a0 of (t.auto === false ? arr(t.auto_aliases) : [t.term, ...arr(t.aliases)])) {
       const a = String(a0 || '').trim(); if (a.length < 1 || (a.length < 2 && !strict)) continue;
       const caseSens = strict || !/[a-z]/.test(a);
       if (caseSens) { if (!cs.has(a)) cs.set(a, t); } else if (!ci.has(a.toLowerCase())) ci.set(a.toLowerCase(), t);
@@ -1228,7 +1230,7 @@ function pageStrip(main, p) {
   let cnt = ''; try { cnt = p.count ? String(p.count() || '') : ''; } catch (e) { cnt = ''; }
   const unit = p.id === 'learn-map' && D.core.counts.map_nodes ? 'nodes' : UNIT[p.id];
   const s = document.createElement('div'); s.className = 'pstrip'; s.style.setProperty('--c', g.c);
-  s.innerHTML = `<span class="code">H230</span><span class="sec">${esc(p.grp === 'plan' ? 'Planner' : g.t)}</span>${n > 0 && p.grp !== 'plan' ? `<span class="pg">${GCODE[p.grp]}${String(n).padStart(2, '0')} of ${ps.length}</span>` : `<span class="pg">AS Level Mathematics A</span>`}<span class="fill"></span>${cnt && unit ? `<span class="tot"><b>${esc(cnt)}</b><small>${esc(unit)}</small></span>` : ''}`;
+  s.innerHTML = `<span class="code">H230</span><span class="sec">${esc(p.grp === 'plan' ? 'Planner' : g.t)}</span>${n > 0 && p.grp !== 'plan' ? `<span class="pg">Page ${n} of ${ps.length}</span>` : `<span class="pg">AS Level Mathematics A</span>`}<span class="fill"></span>${cnt && unit ? `<span class="tot"><b>${esc(cnt)}</b><small>${esc(unit)}</small></span>` : ''}`;
   top.prepend(s); void hd;
 }
 
@@ -1576,7 +1578,7 @@ function mapModel(map, kn) {
     const rank = {}; M.order.forEach((id, i) => { rank[id] = i; });
     const nodes = M.N.slice().sort((a, b) => (rank[a.id] ?? 1e6) - (rank[b.id] ?? 1e6));
     const areas = [...new Set(nodes.map(n => n.area || 'Other'))];
-    const bands = areas.map(a => { const ns = nodes.filter(n => (n.area || 'Other') === a); return { id: 'a-' + a, title: human(a), sub: `${ns.length} nodes`, nodes: ns.map(n => ({ id: String(n.id), name: pTitle(n), cls: 'has', meta: n.marks ? n.marks + ' marks' : arr(n.spec).slice(0, 2).join(' ') })) }; });
+    const bands = areas.map(a => { const ns = nodes.filter(n => (n.area || 'Other') === a); return { id: 'a-' + a, title: human(a), sub: `${ns.length} nodes`, nodes: ns.map(n => ({ id: String(n.id), name: pTitle(n), cls: 'has', meta: n.marks ? n.marks + ' marks' : arr(n.spec).length ? 'Spec ' + arr(n.spec)[0] : '' })) }; });
     const edges = []; nodes.forEach(n => depsOf(n).forEach(d => { if (byId[d] || M.F.some(f => String(f.id) === d)) edges.push([d, String(n.id)]); }));
     return { bands: [...found, ...bands], edges, M };
   }
@@ -1670,7 +1672,7 @@ function knowNode(k, kn) {
   const w = k.w; const g = id => `var(--${id})`;
   const tryit = w && w.reasoning_checks && w.reasoning_checks.length ? w.reasoning_checks[0] : null;
   const prem = (w && w.premises) || [];
-  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip">${esc(KIND_LABEL[k.kind] || k.kind)}</span>${(k.spec || []).map(s => `<a class="chip" href="#ref-spec-${s}">${s}</a>`).join('')}<span class="copybtn">${mapToggle('map')}</span></div>
+  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip">${esc(KIND_LABEL[k.kind] || k.kind)}</span><span class="copybtn">${mapToggle('map')}</span></div>${specLine(k.spec)}
     <h1>${esc(k.name)}</h1>${stmt(k.text)}<p class="small muted">${k.marks} marks in ${k.n_parts} past-paper parts across ${k.sessions.length} sessions.</p></header>
   ${!w ? waitState('This node', `The premises, derivation, exam working and checks for <b>${esc(k.name)}</b> are still being written (${D.core.index.working.length} of ${D.core.counts.knowledge} nodes are done). The evidence layer below is already complete.`, 'data/knowledge-working-*.json') : ''}
   ${tryit ? `<section class="icard stack" aria-label="Try it first"><div class="term"><span class="gl" style="--c:var(--prac)">Try it first</span><br>${fmt(tryit.question)}</div>
@@ -1739,15 +1741,15 @@ function mapEntryPage(id, map, kn) {
     ${arr(P.symbols).length ? `<section class="stack" style="gap:6px" aria-label="Symbols on this page"><h4>Symbols on this page</h4><ul class="symlist">${arr(P.symbols).map(x => { const m = /^([^:]{1,40}):\s*(.*)$/s.exec(String(x)); return `<li>${m ? `<b>${fmt(m[1])}</b>${inl(m[2])}` : inl(x)}</li>`; }).join('')}</ul></section>` : ''}` : '';
   const psteps = P ? arr(P.steps) : [];
   const stepHtml = (s, i) => `<li><span>${psteps[i] ? `<span class="pstep">${inl(psteps[i])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}${s.b.map((b, j) => mapRef(String(b), ix, kn, (s.bt || [])[j])).join('')}</span></li>`;
-  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip c" style="--c:var(--learn);--ct:var(--learn-tint)" title="${esc(labTip)}">${lab}</span>${o.kind ? `<span class="pk ${esc(fk)}">${esc(o.kind)}</span>` : ''}${o.area ? `<span class="chip">${esc(human(o.area))}</span>` : ''}${arr(o.spec).map(s => `<a class="chip" href="#ref-spec-${esc(s)}" title="Specification point ${esc(s)}">${esc(s)}</a>`).join('')}<span class="copybtn">${mapToggle('map')}</span></div>
+  return `<header class="phead"><a href="#learn-map" class="back">The Map</a><div class="row"><span class="chip c" style="--c:var(--learn);--ct:var(--learn-tint)" title="${esc(labTip)}">${lab}</span>${o.kind ? `<span class="pk ${esc(fk)}">${esc(o.kind)}</span>` : ''}${o.area ? `<span class="chip">${esc(human(o.area))}</span>` : ''}<span class="copybtn">${mapToggle('map')}</span></div>${specLine(o.spec)}
     <h1>${fmt(title)}</h1>${P && title !== formalT && !idLike(formalT) && formalT !== o.statement ? `<p class="small muted">Also called: ${fmt(formalT)}</p>` : ''}${!P && formalStmt ? stmt(formalStmt) : ''}</header>
     ${plainTop}
     ${tf ? `<section class="icard stack" aria-label="Try it first"><div class="term"><span class="gl" style="--c:var(--prac)">Try it first</span><br>${fmt(tf.q)}</div><div class="stack" style="gap:4px;margin-top:6px">${tf.hints.map((x, i) => `<details><summary class="small" style="color:var(--learn);font-weight:700"><span class="disc">›</span> Hint ${i + 1}</summary><p class="small" style="margin:6px 0 4px 18px">${fmt(x)}</p></details>`).join('')}${tf.a ? `<details><summary class="small" style="color:var(--pen);font-weight:700"><span class="disc">›</span> Answer</summary>${bookLines([{ text: tf.a }])}</details>` : ''}</div></section>` : ''}
     ${simBlock(kids.flatMap(k => simsFor('knowledge', k)).filter((x, i, a) => a.indexOf(x) === i))}
-    <div class="layer3"><section style="--c:var(--learn)" aria-label="Truth"><div class="lay-h"><span class="k">1</span><h2>Truth</h2><span class="small muted">${kind === 'foundation' ? 'why this is a starting point' : 'each step names the rule that justifies it: follow “why?” back to a foundation'}</span></div><div class="stack lg">
+    <div class="layer3"><section style="--c:var(--learn)" aria-label="${kind === 'idea' && !steps.length ? 'What it explains' : 'Truth'}"><div class="lay-h"><span class="k">1</span><h2>${kind === 'idea' && !steps.length ? 'What it explains' : 'Truth'}</h2><span class="small muted">${kind === 'foundation' ? 'why this is a starting point' : kind === 'idea' && !steps.length ? 'the results this idea explains' : 'each step names the rule that justifies it: follow “why?” back to a foundation'}</span></div><div class="stack lg">
       ${o.why_this_is_a_starting_point ? `<p class="prose">${fmt(o.why_this_is_a_starting_point)}</p>` : ''}
       ${steps.length ? `<ol class="chain">${steps.map(stepHtml).join('')}</ol>` : ''}
-      ${kind === 'idea' && arr(o.consequences).length ? `<div class="stack" style="gap:6px"><h4>What follows from it</h4><div class="row">${arr(o.consequences).map(c => mapRef(String(c), ix, kn)).join(' ')}</div></div>` : ''}
+      ${kind === 'idea' && arr(o.consequences).length ? `<div class="stack" style="gap:6px"><h4>What follows from this idea</h4><div class="row">${arr(o.consequences).map(c => mapRef(String(c), ix, kn)).join(' ')}</div></div>` : ''}
       ${beyondBlock(o.beyond_as || o.beyond || tr.beyond_as)}${tr.notes ? `<p class="small muted">${fmt(tr.notes)}</p>` : ''}
       ${o.history || o.hist ? `<div class="stack" style="gap:6px"><h4>Where it came from</h4><p class="prose">${fmt(o.history || o.hist)}</p></div>` : ''}
       ${o.notes ? `<p class="small muted">${fmt(o.notes)}</p>` : ''}</div></section>
@@ -1776,7 +1778,7 @@ page('learn-map', 'learn', 'The Map', 'Every result as a node: why it is true, w
   if (k && view === 'map') { main.innerHTML = `<div class="page">${knowNode(k, kn)}</div>`; mountSims(main); return; }
   if (item && map && !k) { const h = mapEntryPage(item, map, kn); if (h) { main.innerHTML = `<div class="page">${h}</div>`; mountSims(main); return; } }
   const head = `<header class="phead"><div class="row" style="justify-content:space-between;align-items:flex-end"><h1>The Map</h1>${mapToggle(view)}</div>
-    <p class="lede">${view === 'map' ? 'Every result in the course as a node, laid out in the order the topics build on each other. Open a node for three separate layers: <b style="color:var(--learn)">Truth</b> (premises and derivation), <b style="color:var(--exam)">Exam</b> (what to write, mark by mark) and <b style="color:var(--ref)">Evidence</b> (every real question).' : `The ${kn.items.length} knowledge items exactly as originally planned: what each one is, the exam working, one worked example, the traps and every question. Use “Copy for a Claude chat” to study the understanding side elsewhere.`}</p></header>`;
+    <p class="lede">${view === 'map' ? 'Each box below is one result in the course, in the order the topics build on each other. Open a box to see three parts: <b style="color:var(--learn)">Truth</b> (what the result is built on, and the reasoning step by step), <b style="color:var(--exam)">Exam</b> (what to write for the marks) and <b style="color:var(--ref)">Evidence</b> (the real exam questions that used it). The small label on a box is the number of past-paper marks that use the result. A box with no marks shows its spec point instead: the line of OCR\'s official list of what can be examined.' : `The ${kn.items.length} knowledge items exactly as originally planned: what each one is, the exam working, one worked example, the traps and every question. Use “Copy for a Claude chat” to study the understanding side elsewhere.`}</p></header>`;
   if (view === 'list') {
     const kinds = Object.keys(KIND_LABEL).filter(kd => kn.items.some(x => x.kind === kd));
     main.innerHTML = `<div class="page">${head}
@@ -1791,7 +1793,7 @@ page('learn-map', 'learn', 'The Map', 'Every result as a node: why it is true, w
     <div class="mapkey" aria-hidden="true">${M.F.length ? '<span><i class="found"></i>foundation</span>' : ''}<span><i class="has"></i>${nodesBuilt ? 'node' : 'derivation written'}</span>${nodesBuilt ? '' : '<span><i></i>evidence only so far</span>'}<span>Pencil lines: “builds on”</span></div>
     <div class="mapwrap" id="mapwrap"></div>
     ${M.I.length ? `<section class="stack"><div class="sechead"><h2>Organising ideas</h2><span class="n">${M.I.length}</span></div><div class="fcards">${M.I.map(i => `<a class="icard" href="#learn-map-${esc(i.id)}"><div class="term">${fmt(pTitle(i))}</div><p>${fmt(String((PL(i) && PL(i).intro) || i.statement || '').slice(0, 160))}</p><p class="small muted mono">${arr(i.consequences).length} results follow</p></a>`).join('')}</div></section>` : ''}
-    ${M.W.length ? `<section class="stack"><div class="sechead"><h2>Why is it like that?</h2><span class="n">${M.W.length} rules that look arbitrary, proved</span></div><div class="whylist">${M.W.map(w => { const P = PL(w); const ps = P ? arr(P.steps) : []; return `<details id="it-${esc(w.id)}"><summary>${fmt(P && P.title || w.question || humanId(w.id))}</summary><div class="stack" style="margin:8px 0 0 34px">${P && P.intro ? `<p class="prose">${inl(P.intro)}</p>` : ''}<ol class="chain">${derSteps(w).map((s, j) => `<li><span>${ps[j] ? `<span class="pstep">${inl(ps[j])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}</span></li>`).join('')}</ol><a class="small" href="#learn-map-${esc(w.id)}">Open with its why-tree</a></div></details>`; }).join('')}</div></section>` : ''}
+    ${M.W.length ? `<section class="stack"><div class="sechead"><h2>Why is it like that?</h2><span class="n">${M.W.length} rules that look arbitrary, proved</span></div><div class="whylist">${M.W.map(w => { const P = PL(w); const ps = P ? arr(P.steps) : []; return `<details id="it-${esc(w.id)}"><summary><span>${fmt(P && P.title || w.question || humanId(w.id))}</span></summary><div class="stack" style="margin:8px 0 0 34px">${P && P.intro ? `<p class="prose">${inl(P.intro)}</p>` : ''}<ol class="chain">${derSteps(w).map((s, j) => `<li><span>${ps[j] ? `<span class="pstep">${inl(ps[j])}</span><span class="sym"><span>In symbols</span>${fmt(s.t)}</span>` : fmt(s.t)}</span></li>`).join('')}</ol><a class="small" href="#learn-map-${esc(w.id)}">Open with its why-tree</a></div></details>`; }).join('')}</div></section>` : ''}
     ${M.F.length ? `<section class="stack"><div class="sechead"><h2>Foundations</h2><span class="n">where every “why?” ends</span></div><div class="fcards">${M.F.map(f => `<a class="icard" href="#learn-map-${esc(f.id)}"><div class="term">${fmt(pTitle(f))} <span class="pk ${esc(FKIND[f.kind] || '')}">${esc(f.kind || '')}</span></div><p>${fmt(String((PL(f) && PL(f).intro) || f.statement || '').split(/(?<=[.:;])\s/)[0].slice(0, 170))}</p></a>`).join('')}</div></section>` : ''}
     </div>`;
   const wrap = $('#mapwrap');
@@ -2141,8 +2143,8 @@ page('exam-templates', 'exam', 'Templates', 'The 66 recurring set-ups with their
     return;
   }
   const nOld = old ? old.items.filter(o => o.template === t.id).length : 0;
-  main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-templates">Templates</a><span class="gl" style="--c:var(--exam)">${esc(SEC_LABEL[t.section] || t.section)} · ${t.spec.join(', ')}</span><h1>${esc(t.name)}</h1></header>
-    <div class="stats"><div class="stat"><b>${t.stats.marks}</b><span>marks</span></div><div class="stat"><b>${t.stats.parts}</b><span>parts</span></div><div class="stat"><b>${t.stats.n_sessions}</b><span>sessions</span></div><div class="stat"><b>${dots(t.stats.avg_difficulty)}</b><span>average difficulty ${t.stats.avg_difficulty}</span></div><div class="stat"><b>${Math.round(t.stats.poor_rate)}%</b><span>poorly answered</span></div></div>
+  main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#exam-templates">Templates</a><span class="gl" style="--c:var(--exam)">${esc(SEC_LABEL[t.section] || t.section)}</span><h1>${esc(t.name)}</h1>${specLine(t.spec)}</header>
+    <div class="stats"><div class="stat"><b>${t.stats.marks}</b><span>marks</span></div><div class="stat"><b>${t.stats.parts}</b><span>parts</span></div><div class="stat"><b>${t.stats.n_sessions}</b><span>sessions</span></div><div class="stat"><b>${dots(t.stats.avg_difficulty)}</b><span>average difficulty ${t.stats.avg_difficulty} on a 1 to 3 scale</span></div><div class="stat"><b>${Math.round(t.stats.poor_rate)}%</b><span>poorly answered</span></div></div>
     <section class="sheet stack"><h3>How to recognise it</h3><p>${fmt(t.recognise)}</p></section>
     ${simBlock(simsFor('templates', t.id))}
     <section class="stack" style="gap:6px"><h3>Route</h3>${bookLines(t.route.map(r => ({ text: r })))}</section>
@@ -2155,7 +2157,10 @@ page('exam-walk', 'exam', 'Every question, walked through', 'For each part: the 
 PG['exam-walk'].render = genericListPage('walk', 'exam-walk', 'Part', 'For every one of the 531 parts in the 19 papers: the numbered skills it needs in the order you use them, how to recognise from the wording that they apply, a mark-by-mark walkthrough tying each mark-scheme line to a skill, the traps, and links to the real question and mark scheme.', 'data/question-walkthroughs.json');
 
 /* ================= skills (data/skills.json) ================= */
-const AREA = { ALG: 'Algebra', PROOF: 'Proof', COORD: 'Coordinate geometry', TRIG: 'Trigonometry', EXPLOG: 'Exponentials and logs', CAL: 'Calculus', VEC: 'Vectors', STATS: 'Statistics and data', PROB: 'Probability', BIN: 'Binomial distribution', HT: 'Hypothesis tests', LDS: 'Large Data Set', MECH: 'Mechanics', CALC: 'Calculator', EXAM: 'Exam conventions' };
+const AREA = { ALG: 'Algebra', PROOF: 'Proof', COORD: 'Coordinate geometry', TRIG: 'Trigonometry', EXPLOG: 'Exponentials and logs', CAL: 'Calculus', VEC: 'Vectors', STATS: 'Statistics and data', PROB: 'Probability', BIN: 'Binomial expansion', HT: 'Hypothesis tests', LDS: 'Large Data Set', MECH: 'Mechanics', CALC: 'Calculator', EXAM: 'Exam conventions' };
+/** spec codes, always labelled: a bare "1.07i" means nothing to a beginner */
+function specLine(codes) { const c = arr(codes).map(String).filter(Boolean); return c.length ? `<p class="small muted speclin">${c.length === 1 ? 'Spec point' : 'Spec points'} (lines of OCR's official list of what the exam can test): ${c.map(x => `<a href="#ref-spec-${esc(x)}" title="Specification point ${esc(x)}">${esc(x)}</a>`).join(', ')}</p>` : ''; }
+const MARK_KEY = 'The code beside a line is the mark it earns. M is a method mark, A an accuracy mark (it needs the method mark before it), B a mark that stands on its own and E an explanation mark. The digit is how many marks.';
 const areaName = a => AREA[a] || human(String(a || 'Other').toLowerCase());
 function skillList(d) { const l = arr(d && (d.skills || d.items) || findList(d)).filter(o => o && typeof o === 'object'); return l.some(s => s.n != null) ? l.slice().sort((a, b) => (a.n ?? 1e6) - (b.n ?? 1e6)) : l; }
 function skillCoverage(d, list) {
@@ -2176,13 +2181,13 @@ function skillPage(s, list, kn, i) {
   const P = s.plain && typeof s.plain === 'object' ? s.plain : typeof s.plain === 'string' ? { plain: s.plain } : null;
   const done = new Set(['plain', 'key', 'id', 'n', 'area', 'statement', 'group', 'status', 'prereqs', 'prerequisites', 'requires', 'knowledge', 'k', 'spec', 'working', 'example', 'worked_example', 'parts', 'marks_weight', 'templates', 'combines_with']);
   const rest = Object.fromEntries(Object.entries(s).filter(([k]) => !done.has(k)));
-  return `<header class="phead"><a class="back" href="#learn-skills">Skills</a><div class="row"><span class="gl" style="--c:var(--learn)">Skill ${esc(s.n ?? i + 1)} · ${esc(areaName(s.area))}</span>${s.group && s.group !== 'examined' ? `<span class="chip c sev-medium">${esc(human(s.group))}</span>` : ''}${s.status ? `<span class="chip">${esc(s.status)}</span>` : ''}${arr(s.spec).map(c => `<a class="chip" href="#ref-spec-${esc(c)}" title="Specification point ${esc(c)}">${esc(c)}</a>`).join('')}</div><h1 style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">${fmt(s.statement || 'Skill ' + (s.n ?? i + 1))}</h1>
-    ${s.marks_weight != null ? `<p class="small muted">Worth ${esc(s.marks_weight)} marks across the 19 papers${arr(s.parts).length ? ` in ${arr(s.parts).length} parts` : ''}.</p>` : ''}</header>
+  return `<header class="phead"><a class="back" href="#learn-skills">Skills</a><div class="row"><span class="gl" style="--c:var(--learn)">Skill ${esc(s.n ?? i + 1)} · ${esc(areaName(s.area))}</span>${s.group && s.group !== 'examined' ? `<span class="chip c sev-medium">${esc(human(s.group))}</span>` : ''}${s.status ? `<span class="chip">${esc(s.status)}</span>` : ''}</div>${specLine(s.spec)}<h1 style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem)">${fmt(s.statement || 'Skill ' + (s.n ?? i + 1))}</h1>
+    ${s.marks_weight != null ? `<p class="small muted">Worth ${esc(s.marks_weight)} ${+s.marks_weight === 1 ? 'mark' : 'marks'} across the 19 papers${arr(s.parts).length ? ` in ${plural(arr(s.parts).length, 'part')}` : ''}.${String(s.marks_weight).includes('.') ? ' When several skills share one mark, each skill gets an equal share of it, so a total can be a fraction.' : ''}</p>` : ''}</header>
     ${s.status === 'outline only' ? `<div class="warnbox" style="--warn:var(--learn)"><b>Outline only</b><p class="small">This skill's prerequisites, working, example and questions are still being written. Its statement and area are final enough to plan with.</p></div>` : ''}
     ${pre.length || after.length ? `<div class="grid2">${pre.length ? `<section class="stack" style="gap:6px"><h4>Needs first</h4><div class="row">${pre.map(sl).join('')}</div></section>` : '<span></span>'}${after.length ? `<section class="stack" style="gap:6px"><h4>Leads to</h4><div class="row">${after.map(x => sl(String(x.id))).join('')}</div></section>` : ''}</div>` : ''}
-    ${arr(s.knowledge || s.k).length ? `<section class="stack" style="gap:6px"><h4>Why it works: in the Map</h4><div class="row">${arr(s.knowledge || s.k).map(k => `<a class="chip" href="#learn-map-${esc(k)}">${esc(kname(k))}</a>`).join('')}</div></section>` : ''}
+    ${arr(s.knowledge || s.k).length ? `<section class="stack" style="gap:6px"><h4>Where this rule comes from (pages in the Map that prove it)</h4><div class="row">${arr(s.knowledge || s.k).map(k => `<a class="chip" href="#learn-map-${esc(k)}">${esc(kname(k))}</a>`).join('')}</div></section>` : ''}
     ${P && (P.plain || P.why_works || P.when) ? `<section class="plainbox" aria-label="In plain words">${P.plain ? `<div class="stack" style="gap:4px"><h4>What this means</h4><p>${inl(P.plain)}</p></div>` : ''}${P.why_works ? `<div class="stack" style="gap:4px"><h4>Why it works</h4><p>${inl(P.why_works)}</p></div>` : ''}${P.when ? `<div class="stack" style="gap:4px"><h4>How you spot it</h4><p>${inl(P.when)}</p></div>` : ''}</section>` : ''}
-    ${workLines(work) ? `<section class="stack" style="gap:6px"><h4>The working, mark by mark</h4>${bookLines(workLines(work))}</section>` : work ? `<section class="stack" style="gap:6px"><h4>The working</h4>${auto(work)}</section>` : ''}
+    ${workLines(work) ? `<section class="stack" style="gap:6px"><h4>The working, mark by mark</h4><p class="small muted">${MARK_KEY}</p>${bookLines(workLines(work))}</section>` : work ? `<section class="stack" style="gap:6px"><h4>The working</h4>${auto(work)}</section>` : ''}
     ${ex ? `<section class="stack" style="gap:6px"><h4>Worked example</h4>${bookLines((workLines(ex.lines) || []), ex.question, ex.answer)}</section>` : ''}
     ${arr(s.combines_with).length ? `<section class="stack" style="gap:6px"><h4>Often combined with</h4><div class="row">${arr(s.combines_with).map(x => sl(String(typeof x === 'object' ? x.id : x))).join('')}</div></section>` : ''}
     ${arr(s.templates).length ? `<section class="stack" style="gap:6px"><h4>Templates</h4><div class="row">${arr(s.templates).map(t => `<a class="chip" href="#exam-templates-${esc(t)}">${esc((IX.tpl[t] || { name: t }).name)}</a>`).join('')}</div></section>` : ''}
@@ -2226,7 +2231,7 @@ PG['exam-walk'].render = async (item, main) => {
       ${skills.length ? `<section class="stack" style="gap:6px"><h4>Skills in the order you use them</h4><ol class="chain">${skills.map(s => `<li><span>${skById[s.id] ? `<a href="#learn-skills-${esc(s.id)}"><b class="mono">${esc(skById[s.id].n ?? s.id)}</b></a> ${fmt(skById[s.id].statement)}` : `<b>${fmt(s.statement || s.name || (idLike(s.id) ? 'A skill not yet in the skills list' : s.id) || '')}</b>`}${s.recognise || s.why ? `<br><span class="small muted">${fmt(s.recognise || s.why)}</span>` : ''}</span></li>`).join('')}</ol></section>` : ''}
       ${o.recognise ? `<section class="stack" style="gap:6px"><h4>How to recognise it</h4>${Array.isArray(o.recognise) ? `<ul>${o.recognise.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : `<p>${fmt(o.recognise)}</p>`}</section>` : ''}
       ${arr(o.plan).length ? `<section class="stack" style="gap:6px"><h4>The plan, before you write anything</h4><ol>${arr(o.plan).map(x => `<li>${fmt(x)}</li>`).join('')}</ol></section>` : ''}
-      ${marks.length ? `<section class="stack" style="gap:6px"><h4>Mark by mark${typeof o.marks === 'number' ? ` · ${o.marks} marks` : ''}</h4>${bookLines(marks, null, o.answer || null)}</section>` : ''}
+      ${marks.length ? `<section class="stack" style="gap:6px"><h4>Mark by mark${typeof o.marks === 'number' ? ` · ${plural(o.marks, 'mark')}` : ''}</h4>${bookLines(marks, null, o.answer || null)}</section>` : ''}
       ${arr(o.dont_lose).length ? `<div class="pen"><h4>How marks are lost on this part</h4><ul>${arr(o.dont_lose).map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>` : ''}
       ${o.check ? `<div class="tick"><h4>End-of-part check</h4><p>${fmt(o.check)}</p></div>` : ''}
       ${o.template && IX.tpl[o.template] ? `<p class="small">Template: <a href="#exam-templates-${esc(o.template)}">${esc(IX.tpl[o.template].name)}</a></p>` : ''}
@@ -2244,7 +2249,23 @@ PG['exam-walk'].render = async (item, main) => {
 /* ================= past questions ================= */
 const PID_RE = /^(p[12]-(?:specimen|(?:jun|nov)\d{4}))(?:-(\d+)(?:-(.+))?)?$/;
 const revealed = new Set();
+const MOVE_LABEL = { algebra: 'algebra', 'hence-use': 'use the previous part', 'interpret-context': 'interpret in context', substitute: 'substitute values', chain: 'chain several steps', 'sketch-reason': 'reason from a sketch', differentiate: 'differentiate', 'model-translate': 'turn words into a model', vectors: 'vectors', 'choose-method': 'choose a method', integrate: 'integrate', 'trig-identity': 'use a trig identity', logs: 'logarithms', probability: 'probability', 'stats-measure': 'averages and spread', accuracy: 'give the required accuracy', 'proof-structure': 'set out a proof', suvat: 'constant-acceleration (suvat) formulas', newton2: "Newton's second law (force = mass × acceleration)", 'binomial-expansion': 'binomial expansion', 'complete-square': 'complete the square', 'trig-rule': 'sine or cosine rule', 'calculator-dist': "use the calculator's probability functions", discriminant: 'discriminant', inference: 'draw a conclusion from data', sampling: 'sampling', 'factor-theorem': 'factor theorem', 'kin-graph': 'motion graphs', verify: 'check a given result', 'forces-resolve': 'split forces into parts', linearise: 'turn a curve into a straight line', units: 'units' };
+const moveName = m => MOVE_LABEL[m] || String(m).replace(/[-_]+/g, ' ');
+/** plain meaning of a mark-scheme code such as M1, A1f*, M1dep*, B1FT, dM1 */
+function codeMeaning(c) {
+  const x = String(c || '').trim(); const m = /^(d?)([MABE])(\d)\s*(.*)$/.exec(x); if (!m) return '';
+  const kind = { M: 'method mark', A: 'accuracy mark', B: 'mark that stands on its own', E: 'explanation mark' }[m[2]];
+  const n = +m[3]; let t = n === 1 ? `one ${kind}` : `${n} ${kind}s`; const f = m[4];
+  const bits = [];
+  if (/f/i.test(f)) bits.push('it can follow through: it can be earned using your own earlier wrong value');
+  if (m[1] || /dep/i.test(f)) bits.push('it is given only if the earlier starred (*) mark was given');
+  else if (/\*/.test(f)) bits.push('later marks marked “dep*” depend on it');
+  return t + (bits.length ? ': ' + bits.join('; ') : '');
+}
 const AO_TIP = { AO1: 'AO1: using standard methods accurately', AO2: 'AO2: reasoning, explaining and proving', AO3: 'AO3: solving problems and modelling real situations' };
+const AO_KEY = 'Each line gives the mark code, then the assessment objective (AO): the kind of skill the mark tests. AO1 is using routine methods, AO2 is reasoning and explaining, AO3 is solving problems and modelling. The figure after AO names a finer strand of that skill.';
+/** a plain key for the unusual codes in a list (anything beyond a bare M1, A1, B1, E1) */
+function codeKey(codes) { const u = [...new Set(arr(codes).map(c => String(c).trim()))].filter(c => !/^[MABE]1$/.test(c) && codeMeaning(c)); return u.length ? `<p class="small muted codekey">${u.map(c => `<b>${esc(c)}</b> means ${esc(codeMeaning(c))}.`).join(' ')}</p>` : ''; }
 function partNotes(p) {
   const N = [];
   const add = (k, v) => { if (v) N.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`); };
@@ -2254,7 +2275,7 @@ function partNotes(p) {
   if (p.tpl) add('Template', `<a href="#exam-templates-${esc(p.tpl)}">${esc(p.tplName || p.tpl)}</a>${p.tpl2 && IX.tpl[p.tpl2] ? `, <a href="#exam-templates-${esc(p.tpl2)}">${esc(IX.tpl[p.tpl2].name)}</a>` : ''}`);
   if (p.know) add('Knowledge needed', p.know.needs.map(id => `<a href="#learn-map-${esc(id)}">${esc((IX.know[id] || { name: id }).name)}</a>`).join(', ') + (p.know.assumed ? `<br><span class="muted small">${fmt(p.know.assumed)}</span>` : ''));
   if (p.know && p.know.given && p.know.given.length) add('Given in the question', p.know.given.map(fmt).join('; '));
-  add('Moves', p.moves.map(esc).join(', '));
+  add('Moves needed', p.moves.map(m => esc(moveName(m))).join(', '));
   add('Steps · difficulty', `${p.steps ?? '–'} steps · ${dots(p.diff)}${p.scaff ? ' · scaffolded' : ''}`);
   if (p.results && p.results.length) add('Results used', p.results.map(r => fmt(r) + (p.booklet.includes(r) ? ' <span class="chip">booklet</span>' : '')).join('<br>'));
   return `<dl class="notes">${N.join('')}</dl>`;
@@ -2267,7 +2288,7 @@ function partBody(p, pp, show) {
     <p class="small">${fmt(p.context)}</p>
     ${partNotes(p)}
     ${show ? `<div class="msbox">${cutout(pp.ms, p.ms.segs, { ms: true, cap: p.ms.exact ? 'Mark scheme' : 'Mark scheme (whole question)' })}
-      <div class="redpen stack"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Marking points · ${esc(p.q)} · ${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</div><div class="mp">${p.mp.map(m => `<span class="c">${esc(m.c)}</span><span class="ao" title="${esc(AO_TIP[String(m.ao).slice(0, 3)] || 'Assessment objective: the skill this mark tests')}">${esc(m.ao)}</span><span>${fmt(m.p)}</span>`).join('')}</div>
+      <div class="redpen stack"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Marking points · ${esc(p.q)} · ${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</div><p class="small muted">${AO_KEY}</p><div class="mp">${p.mp.map(m => `<span class="c" title="${esc(codeMeaning(m.c))}">${esc(m.c)}</span><span class="ao" title="${esc(AO_TIP['AO' + String(m.ao).charAt(0)] || 'Assessment objective: the skill this mark tests')}">${m.ao ? 'AO' + esc(m.ao) : ''}</span><span>${fmt(m.p)}</span>`).join('')}</div>${codeKey(p.mp.map(m => m.c))}
       <p class="ansline"><b>Answer</b>${fmt(p.answer)}</p>
       ${p.guidance && (p.guidance.allow || []).length ? `<div class="small"><b style="color:var(--tick)">Allowed:</b> ${p.guidance.allow.map(fmt).join('; ')}</div>` : ''}
       ${p.guidance && (p.guidance.reject || []).length ? `<div class="small"><b style="color:var(--pen)">Refused:</b> ${p.guidance.reject.map(fmt).join('; ')}</div>` : ''}
@@ -2289,7 +2310,7 @@ ACT.revealall = () => { $$('.partcard [data-act="reveal"]').forEach(b => ACT.rev
 function paperPicker(pid0, base, extra = '') {
   const core = D.core; const pp = IX.paper[pid0];
   return `<div class="stack"><div class="seg" role="group" aria-label="Paper">${[1, 2].map(n => `<button type="button" data-act="go" data-h="${base}-p${n}-${(core.papers.find(x => x.paper === n && x.slug === pp.slug) || core.papers.find(x => x.paper === n)).slug}" aria-pressed="${pp.paper === n}">Paper ${n}: ${n === 1 ? 'Pure & Statistics' : 'Pure & Mechanics'}</button>`).join('')}</div>
-    <div class="sessgrid">${core.papers.filter(x => x.paper === pp.paper).map(x => `<a class="sess" href="#${base}-${x.id}"${x.id === pid0 ? ' aria-current="true"' : ''}><b>${esc(x.session)}</b><small>${dots(x.avg_diff)} ${x.hard} hard marks${extra && extra(x) ? ' · ' + extra(x) : ''}</small></a>`).join('')}</div></div>`;
+    <div class="sessgrid">${core.papers.filter(x => x.paper === pp.paper).map(x => `<a class="sess" href="#${base}-${x.id}"${x.id === pid0 ? ' aria-current="true"' : ''}><b>${esc(x.session)}</b><small title="Dots: average difficulty, 1 to 3. Hard marks: marks on parts rated 3, the hardest level.">${dots(x.avg_diff)} ${x.hard} marks on hard parts${extra && extra(x) ? ' · ' + extra(x) : ''}</small></a>`).join('')}</div><p class="small muted">Dots show each paper's average difficulty on the app's 1 to 3 scale. “Marks on hard parts” counts the marks on parts rated 3, the hardest level.</p></div>`;
 }
 page('prac-past', 'prac', 'Past questions', 'Every question with the mark scheme hidden until you reveal it', async (item, main) => {
   await need('parts');
@@ -2339,7 +2360,7 @@ page('prac-mock', 'prac', 'Mock exam', '90 minutes per paper, self-marked, grade
     const pp = IX.paper[m[1]]; const gb = D.core.boundaries.sessions[pp.slug];
     main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#prac-mock">Mock exam</a><h1>Mock: ${esc(pp.label)}</h1><p class="lede">${pp.total} marks in 90 minutes, about 1.2 minutes per mark. Work on paper. When time is up, mark yourself against the real mark-scheme cut-outs, one marking point at a time.</p></header>
       ${liveM ? `<div class="warnbox small">You have another mock in progress (${esc(IX.paper[liveM.id].label)}). Starting this one discards it.</div>` : ''}
-      <div class="sheet stack"><dl class="kv"><dt>Questions</dt><dd>${pp.questions.length} (${pp.n_parts} parts)</dd><dt>Hard marks</dt><dd>${pp.hard} of ${pp.total}</dd><dt>Grade boundaries</dt><dd>${gb ? D.core.boundaries.grades.map((g, i) => `${g} ${gb['p' + pp.paper][i]}`).join(' · ') : 'none published for the specimen; the June 2024 boundaries are used as a guide'}</dd>
+      <div class="sheet stack"><dl class="kv"><dt>Questions</dt><dd>${pp.questions.length} (${pp.n_parts} parts)</dd><dt>Marks on hard parts</dt><dd>${pp.hard} of ${pp.total} (parts rated 3, the hardest level on the app's 1 to 3 difficulty scale)</dd><dt>Grade boundaries</dt><dd>${gb ? D.core.boundaries.grades.map((g, i) => `${g} ${gb['p' + pp.paper][i]}`).join(' · ') : 'none published for the specimen; the June 2024 boundaries are used as a guide'}</dd>
       <dt>Done before</dt><dd>${hist.filter(h => h.id === pp.id).map(h => `${h.score}/${h.max} (${h.grade}) on ${esc(h.date)}`).join('; ') || 'not yet'}</dd></dl>
       <div class="row"><button class="btn pri" type="button" data-act="mockstart" data-id="${pp.id}">Start the 90-minute timer</button></div></div></div>`;
     return;
@@ -2645,13 +2666,24 @@ function mmRender(k, v) {
   if (k === 'top_rules' && Array.isArray(v)) return `<ol class="chain">${v.map(r => `<li><span>${typeof r === 'string' ? fmt(r) : auto(r, '', 2)}</span></li>`).join('')}</ol>`;
   return mmAuto(v);
 }
+/** "0 or 1/2" -> "0 or 1 out of 2": a score, never a half mark */
+const scoreTxt = s => String(s ?? '').replace(/(\d+)\s*\/\s*(\d+)/g, '$1 out of $2');
+/** a heading for a marks-method list item: "Rule 3. …", or a real case as "P1 Jun 2018 7(b) · 4 marks · “Hence prove”" */
+function mmItemTitle(x) {
+  if (x.ref && isRef(x.ref)) return { html: `${qref(x.ref)}${x.marks != null ? ` · ${plural(x.marks, 'mark')}` : ''}${x.command_word ? ` · “${fmt(x.command_word)}”` : ''}${x.dr ? ' · detailed reasoning' : ''}`, drop: ['ref', 'marks', 'command_word', 'dr'] };
+  const t = titleOf(x); const drop = t ? Object.keys(x).filter(k => x[k] === t) : [];
+  if (typeof x.n === 'number' && Object.keys(x).length > 2) return { html: `<span class="mono">${x.n}.</span> ${t ? fmt(t) : ''}`, drop: [...drop, 'n'] };
+  return { html: t ? fmt(t) : '', drop };
+}
 function mmAuto(v) { // auto(), with example "loses"/"full" pairs drawn as exercise-book pages
-  if (v && typeof v === 'object' && !Array.isArray(v) && v.loses && v.full) {
-    const side = (o, cls, t) => `<div class="stack" style="gap:6px"><span class="small" style="color:var(--${cls})"><b>${t}</b> ${esc(o.score || '')}</span>${bookLines((o.lines || []).map(l => ({ text: l.write ?? l.line ?? l.text, mark: l.mark, why: l.why })))}</div>`;
-    return `<div class="stack">${v.question ? `<p class="small"><b>${fmt(v.question)}</b></p>` : ''}<div class="grid2">${side(v.loses, 'pen', 'Loses marks')}${side(v.full, 'tick', 'Full marks')}</div>${v.why ? `<p class="small muted">${fmt(v.why)}</p>` : ''}</div>`;
+  if (isRef(v)) return qrefs([v]);
+  if (v && typeof v === 'object' && !Array.isArray(v) && v.loses && (v.full || (v.scores && v.scores.lines))) {
+    if (!v.full) { const { scores, ...r } = v; v = { ...r, full: scores }; }
+    const side = (o, cls, t) => `<div class="stack" style="gap:6px"><span class="small" style="color:var(--${cls})"><b>${t}</b>${o.score ? ` · scores ${esc(scoreTxt(o.score))}` : ''}</span>${bookLines((o.lines || []).map(l => ({ text: l.write ?? l.line ?? l.text, mark: l.mark, why: l.why })))}</div>`;
+    return `<div class="stack">${v.kind ? `<span class="small muted">Example: ${fmt(v.kind)}</span>` : ''}${v.question ? `<p class="small"><b>${fmt(v.question)}</b></p>` : ''}<div class="grid2">${side(v.loses, 'pen', 'Loses marks')}${side(v.full, 'tick', 'Full marks')}</div>${v.why ? `<p class="small muted">${fmt(v.why)}</p>` : ''}${v.check ? `<p class="small muted"><b>Check:</b> ${fmt(v.check)}</p>` : ''}</div>`;
   }
-  if (Array.isArray(v)) return v.every(x => x && typeof x === 'object' && !Array.isArray(x) && !isRef(x) && !isLine(x)) && v.some(x => Object.values(x).some(y => y && typeof y === 'object')) ? `<div class="stack">${v.map(x => `<div class="sheet tight stack">${titleOf(x) ? `<h4>${fmt(titleOf(x))}</h4>` : ''}${mmAuto(Object.fromEntries(Object.entries(x).filter(([kk]) => x[kk] !== titleOf(x))))}</div>`).join('')}</div>` : auto(v, '', 1);
-  if (v && typeof v === 'object') return `<div class="stack">${Object.entries(v).map(([kk, x]) => { if (x == null || x === '' || kk === 'pid') return ''; const b = (x && typeof x === 'object') ? mmAuto(x) : auto(x, kk, 2); return b ? `<div class="stack" style="gap:6px"><h4>${esc(human(kk))}</h4>${/beyond|⚠/.test(kk) ? `<div class="warnbox">${b}</div>` : BAD_KEYS.has(kk) && !/class="pen"/.test(b) ? `<div class="pen">${b}</div>` : b}</div>` : ''; }).join('')}</div>`;
+  if (Array.isArray(v)) return v.every(x => x && typeof x === 'object' && !Array.isArray(x) && !isRef(x) && !isLine(x)) && v.some(x => Object.values(x).some(y => y && typeof y === 'object')) ? `<div class="stack">${v.map(x => { const T = mmItemTitle(x); return `<div class="sheet tight stack">${T.html ? `<h4 class="ttl">${T.html}</h4>` : ''}${mmAuto(Object.fromEntries(Object.entries(x).filter(([kk]) => !T.drop.includes(kk))))}</div>`; }).join('')}</div>` : auto(v, '', 1);
+  if (v && typeof v === 'object') return `<div class="stack">${Object.entries(v).map(([kk, x]) => { if (x == null || x === '' || kk === 'pid') return ''; const b = (x && typeof x === 'object') ? mmAuto(x) : kk === 'score' && typeof x === 'string' ? `<p>${esc(scoreTxt(x))}</p>` : auto(x, kk, 2); return b ? `<div class="stack" style="gap:6px"><h4>${esc(human(kk))}</h4>${/beyond|⚠/.test(kk) ? `<div class="warnbox">${b}</div>` : BAD_KEYS.has(kk) && !/class="pen"/.test(b) ? `<div class="pen">${b}</div>` : b}</div>` : ''; }).join('')}</div>`;
   return auto(v, '', 1);
 }
 function marksMethod(range, intro) {
