@@ -13,7 +13,7 @@ N("N-TRIG-right-triangle", "SOH CAH TOA is the unit-circle definition for acute 
    ("The triangle is similar to the one with hypotenuse 1 whose legs are cos θ and sin θ.", "F-EUCLID"),
    ("Similar triangles have equal side ratios, so opposite/hypotenuse = sin θ/1, etc.", "F-EUCLID")],
   tpl=["triangle-trig-rules"], kw=r"right|SOH|sin|cos|tan",
-  chk="assert abs(5*sp.sin(sp.rad(70)).evalf()-4.698)<0.001")
+  exam_kw=r"\b(?:sin|cos|tan)\b|SOH|opposite|adjacent|hypotenuse", chk="assert abs(5*sp.sin(sp.rad(70)).evalf()-4.698)<0.001")
 
 N("N-TRIG-tan", "tan θ = sin θ / cos θ", T, ["R-trig-identities"], ["1.05a", "1.05j"],
   "tan θ ≡ sin θ / cos θ for every θ with cos θ ≠ 0 (θ ≠ 90°, 270°, …). It is the gradient of the line from the origin at angle θ.",

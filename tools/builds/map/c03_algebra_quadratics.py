@@ -55,7 +55,7 @@ N("N-QUAD-solve-factorise", "Solving a quadratic by factorising", Q, ["T-solve-q
    ("Factorise the quadratic.", "N-ALG-factorise-quadratic"),
    ("A product is zero exactly when a factor is zero.", "N-NUM-zero-product")],
   tpl=["suvat-constant-acceleration", "integral-condition-find-unknown", "vectors-coordinates", "kinematics-calculus", "simultaneous-line-curve", "two-bodies-meet-overtake"],
-  chk="x=sp.symbols('x'); assert set(sp.solve(2*x**2-7*x-15,x))=={5,sp.Rational(-3,2)}")
+  exam_kw=r"factoris|⇒ [a-z] = −?\d+(?:/\d+)?,? (?:or )?−?\d|\broots?\b", chk="x=sp.symbols('x'); assert set(sp.solve(2*x**2-7*x-15,x))=={5,sp.Rational(-3,2)}")
 
 N("N-QUAD-complete-square", "Completing the square", Q, ["T-complete-square", "R-completed-square"], ["1.02e"],
   "x² + bx + c = (x + b/2)² − (b/2)² + c. For a ≠ 1: ax² + bx + c = a(x + b/(2a))² + c − b²/(4a).",

@@ -21,7 +21,7 @@ NEW = {
 # ---------------- R-kin-graphs ----------------
 ('R-kin-graphs','E',0): "Gradient written as a fraction of changes, for example (0 − 4)/(8 − 5). Acceleration is the rate of change of velocity, and on a v–t graph that is the gradient.",
 ('R-kin-graphs','E',1): "Areas split into standard shapes, each area shown. The area under a v–t graph is the displacement, because each thin strip has area velocity × time.",
-('R-kin-graphs','E',2): "Sketches with correct shape and labels (axes v, t; key values). The B1 for labels in nov2021 10(a) needed the correct shape and the values 6, 10, 25 and 150.",
+('R-kin-graphs','E',2): "Sketches with correct shape and labels (axes v, t; key values). The mark for labels in nov2021 10(a) needed the correct shape and the values 6, 10, 25 and 150.",
 ('R-kin-graphs','E',3): "Average speed as total distance over total time. That is the definition of average speed, and nov2021 10(d) gave its marks for the total distance divided by 150.",
 ('R-kin-graphs','A',0): "v = u + at for an acceleration instead of a gradient (specimen 9(a)). For a straight section the gradient is (v − u)/t, which is the same equation rearranged.",
 ('R-kin-graphs','A',1): "94/15 for 6.27 (nov2021 10(d)). 94/15 = 6.266…, so 6.27 is the same value to 3 s.f.",
@@ -53,7 +53,7 @@ NEW = {
 ('T-intersections','E',0): "The equation formed by equating or substituting, rearranged to '= 0'. At an intersection both equations hold for the same x and y, and the quadratic formula and discriminant need the form ax² + bx + c = 0.",
 ('T-intersections','E',1): "The discriminant written explicitly (b² − 4ac with values) and the condition (= 0, > 0, ≥ 0, < 0). The number of real roots depends only on the sign of b² − 4ac, so the condition is the argument.",
 ('T-intersections','E',2): "For graphical methods: the line identified algebraically, then drawn; readings consistent with the drawn line. The roots are the x-values where the curve meets that line, and jun2022 3(b) rejected answers not read from it.",
-('T-intersections','E',3): "For counting roots, write an explanation in words that links the equation to the curves. For example: 'x ln x − k = 0 is equivalent to ln x = k/x, and these curves cross once'. Each crossing is a solution, and nov2020 2(b) gave a separate B1 for that link.",
+('T-intersections','E',3): "For counting roots, write an explanation in words that links the equation to the curves. For example: 'x ln x − k = 0 is equivalent to ln x = k/x, and these curves cross once'. Each crossing is a solution, and nov2020 2(b) gave a separate mark for that link.",
 ('T-intersections','E',4): "Final answers in the requested form (inequalities for ranges of k; coordinates for points). The final mark checks the form, because a range is a set of values and a point needs both coordinates.",
 ('T-intersections','A',0): "Calculus route for a tangent from an external point: gradient 2x − 1 and tangent through (0, 2) (nov2021 Q9). A tangent touches where its gradient equals the curve's, so this finds the same line as the discriminant.",
 ('T-intersections','A',1): "Clear correct diagram for collinearity (nov2020 2(a)). The scheme allowed it for the method mark, because a correct diagram shows the same fact as the gradient working: the points lie on one line.",

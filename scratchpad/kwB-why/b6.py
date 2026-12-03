@@ -21,8 +21,8 @@ NEW = {
 # ---------------- T-area ----------------
 ('T-area','E',0): "Region boundaries justified (roots found with working under DR). DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing. The roots decide where each region starts and ends.",
 ('T-area','E',1): "Separate integrals for regions above and below the axis, with the negative one handled explicitly. A definite integral counts area below the axis as negative, so one integral across a root would cancel area.",
-('T-area','E',2): "Area of any straight-line piece by a standard formula (trapezium in nov2021 8(c)). Under a straight line the region is a trapezium or triangle, whose area is known exactly; nov2021 8(c) gave it a B1.",
-('T-area','E',3): "For an unknown limit: the equation in that limit, solving with working, explicit rejection of invalid roots, exact answer. An equation can give values outside the region, and jun2019 Q7 gave a B1 for rejecting one with a reason.",
+('T-area','E',2): "Area of any straight-line piece by a standard formula (trapezium in nov2021 8(c)). Under a straight line the region is a trapezium or triangle, whose area is known exactly; nov2021 8(c) gave it its own mark.",
+('T-area','E',3): "For an unknown limit: the equation in that limit, solving with working, explicit rejection of invalid roots, exact answer. An equation can give values outside the region, and jun2019 Q7 gave a mark for rejecting one with a reason.",
 ('T-area','A',0): "Symmetry for an odd function (jun2023 Q5). For an odd function the graph has rotational symmetry about the origin, so the two regions have equal area.",
 ('T-area','A',1): "BC solving of a cubic with inexact roots for the method mark, exact root still needed for the A mark (jun2025 7(b)). BC means \"by calculator\": the value may come straight from a calculator function, with no working shown. The A mark needs the exact value.",
 ('T-area','A',2): "Root x = 5 by symmetry or calculator (jun2025 7(b)). The parabola is symmetric about its minimum at x = 3, so the root 1 at distance 2 has a partner at 5.",

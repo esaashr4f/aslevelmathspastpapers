@@ -13,7 +13,7 @@ N("N-IND-multiply", "Multiplying powers adds the indices", A, ["R-indices"], ["1
    ("Their product is m + n factors of a written side by side; brackets can be removed because grouping in a product does not matter.", "F-ARITHMETIC"),
    ("By definition that product is aᵐ⁺ⁿ.", "F-POWER")],
   tpl=["indices-surds", "exponential-equation"],
-  chk="assert 2**5*2**3==2**8==256")
+  exam_kw=r"\bind(?:ex|ices)\b|power|[a-z0-9)][²³⁴⁵⁶⁷⁸⁹]", chk="assert 2**5*2**3==2**8==256")
 
 N("N-IND-divide", "Dividing powers subtracts the indices", A, ["R-indices"], ["1.02a"],
   "For a ≠ 0 and whole numbers m > n: aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
@@ -25,7 +25,7 @@ N("N-IND-divide", "Dividing powers subtracts the indices", A, ["R-indices"], ["1
   [("aᵐ = aᵐ⁻ⁿ × aⁿ because the indices add.", "N-IND-multiply"),
    ("Divide both sides by aⁿ (allowed as a ≠ 0, so aⁿ ≠ 0): aᵐ ÷ aⁿ = aᵐ⁻ⁿ.", "N-NUM-fractions")],
   tpl=["indices-surds"],
-  chk="x=sp.symbols('x',nonzero=True); assert sp.simplify(x**7/x**3-x**4)==0")
+  exam_kw=r"\bind(?:ex|ices)\b|power|[a-z0-9)][²³⁴⁵⁶⁷⁸⁹]", chk="x=sp.symbols('x',nonzero=True); assert sp.simplify(x**7/x**3-x**4)==0")
 
 N("N-IND-power-of-power", "A power of a power multiplies the indices", A, ["R-indices"], ["1.02a"],
   "(aᵐ)ⁿ = aᵐⁿ, and (ab)ⁿ = aⁿbⁿ.",
@@ -39,7 +39,7 @@ N("N-IND-power-of-power", "A power of a power multiplies the indices", A, ["R-in
    ("(ab)ⁿ = ab × ab × … × ab; reorder to (a×…×a)(b×…×b) = aⁿbⁿ.", "F-ARITHMETIC")],
   beyond=["⚠ (a + b)ⁿ is NOT aⁿ + bⁿ: powers spread over products, not over sums. (a + b)² = a² + 2ab + b²."],
   tpl=["indices-surds"], kw=r"\)\s*[²³⁴⁵⁶⁷⁸⁹]|power|\^",
-  chk="x=sp.symbols('x'); assert (2**3)**4==2**12==4096 and sp.expand((3*x**2)**3)==27*x**6")
+  exam_kw=r"\bind(?:ex|ices)\b|power|[a-z0-9)][²³⁴⁵⁶⁷⁸⁹]", chk="x=sp.symbols('x'); assert (2**3)**4==2**12==4096 and sp.expand((3*x**2)**3)==27*x**6")
 
 N("N-IND-zero", "Why a⁰ = 1", A, ["R-indices"], ["1.02a"],
   "For a ≠ 0, a⁰ = 1. This is a definition, and it is the only choice that keeps aᵐ × aⁿ = aᵐ⁺ⁿ true when n = 0.",

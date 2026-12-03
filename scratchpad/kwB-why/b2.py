@@ -20,10 +20,10 @@ NEW = {
 ('R-power-rule-diff','WE',0): "Rewrite every term as kxⁿ. This is often marked 'soi' (\"seen or implied\"): the mark is given if the rewrite is written, or if later correct work shows you had it.",
 # ---------------- R-tangent-normal ----------------
 ('R-tangent-normal','E',0): "dy/dx found and evaluated at the point (show the substitution). The derivative is the gradient of the curve at each x, and the tangent at a point has the curve's gradient there.",
-('R-tangent-normal','E',1): "The y-coordinate found from the curve if not given. A line needs a point as well as a gradient. The point lies on the curve, so its y comes from the curve's equation (nov2020 Q3 gave a B1 for it).",
+('R-tangent-normal','E',1): "The y-coordinate found from the curve if not given. A line needs a point as well as a gradient. The point lies on the curve, so its y comes from the curve's equation (nov2020 Q3 gave a separate mark for it).",
 ('R-tangent-normal','E',2): "Normal gradient stated as the negative reciprocal. The normal is perpendicular to the tangent, and two lines are perpendicular exactly when their gradients multiply to −1.",
 ('R-tangent-normal','E',3): "Line equation y − y₁ = m(x − x₁) with numbers substituted. This is the definition of gradient rearranged: every point (x, y) on the line satisfies (y − y₁)/(x − x₁) = m.",
-('R-tangent-normal','E',4): "Final answer in exactly the requested form; integer coefficients if stated; '= 0' if the form has '= 0'. The last A1 checks the form as well as the line (jun2023 7(a), nov2020 Q3).",
+('R-tangent-normal','E',4): "Final answer in exactly the requested form; integer coefficients if stated; '= 0' if the form has '= 0'. The last accuracy mark checks the form as well as the line (jun2023 7(a), nov2020 Q3).",
 ('R-tangent-normal','A',0): "y = mx + c method, substituting the point to find c (jun2023 7(a)). It describes the same line, since both forms say the gradient is m and the line passes through the point.",
 ('R-tangent-normal','A',1): "Any integer multiple of the correct equation, for example 2(x − 2y − 10) = 0 (nov2020 Q3). Multiplying both sides of an equation by 2 does not change which points satisfy it, so it is the same line.",
 ('R-tangent-normal','A',2): "Working with tangent gradients and showing the relation to the given normal direction (specimen Q8). Perpendicular gradients determine each other, so matching tangent gradients carries the same information.",

@@ -5,7 +5,7 @@ P={
 "working/what_examiners_expect/2":"Make a comparison, not two separate descriptions. The question asks how the two differ, and two separate descriptions leave that unsaid.",
 "working/what_examiners_expect/3":"When asked for 'one word' or to 'circle/label', do exactly that, with no wrong extras. A wrong extra contradicts the right answer, so the examiner cannot tell which one you mean.",
 "working/what_examiners_expect/4":"Plot points accurately (within half a small square) and draw a ruled line of best fit. The line is used to read off values later, so plotting errors carry into those values. A line of best fit follows the overall trend, so it is ruled, not joined dot to dot.",
-"working/mark_lines/0/why":"Value within 75 000 to 95 000 read from the radar diagram earns B1, an independent mark: it is given for a correct result on its own, with no method mark needed.",
+"working/mark_lines/0/why":"Value within 75 000 to 95 000 read from the radar diagram earns B1. B1 is an independent mark: it is given for a correct result on its own, with no method mark needed.",
 "working/mark_lines/1/why":"A valid comparison of proportions earns E1, an explanation mark: it is given for a reason or conclusion written in words. Comparing numbers is refused.",
 "working/mark_lines/5/why":"Accurate plotting, then a line within the windows. The line mark is FT (or ft), meaning \"follow-through\": you can earn the mark with correct work that uses your own wrong earlier answer.",
 "working/accepted_alternatives/0":"A range answer for a read value if within tolerance (June 2018 13(ii)). A reading from a diagram is an estimate, so a range that stays inside the tolerance is still correct.",

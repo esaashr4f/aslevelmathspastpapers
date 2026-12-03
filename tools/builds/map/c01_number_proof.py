@@ -30,7 +30,7 @@ N("N-NUM-zero-product", "If a product is zero, a factor is zero", A, ["T-solve-q
    ("So ab = 0 ⇒ a = 0 or b = 0, and the converse holds too: an 'if and only if'.", "F-LOGIC")],
   beyond=["⚠ This needs a field (every non-zero number has a reciprocal). In arithmetic of remainders mod 6, 2 × 3 = 0 although neither is 0; for matrices AB = 0 with A, B ≠ 0 is possible. So 'factorise and set each factor to 0' is a fact about real (and complex) numbers, not about all algebra."],
   tpl=["cubic-factor-theorem", "polynomial-in-disguise"],
-  chk="x=sp.symbols('x'); assert set(sp.solve((x-3)*(2*x+5),x))=={3,sp.Rational(-5,2)}")
+  exam_kw=r"factoris|\)\s*=\s*0|each factor", chk="x=sp.symbols('x'); assert set(sp.solve((x-3)*(2*x+5),x))=={3,sp.Rational(-5,2)}")
 
 N("N-NUM-neg-times-neg", "Negative times negative is positive", A, ["T-expand-factorise"], ["1.01a"],
   "For all real a and b: (−a)b = −(ab) and (−a)(−b) = ab. In particular (−1)(−1) = 1.",
@@ -123,7 +123,7 @@ N("N-PROOF-integer-forms", "Writing even, odd and consecutive integers", P, ["T-
    ("Sums and products of integers are integers, so expressions like n + 1 or 2n² + 2n are integers — say so in the conclusion.", "F-ARITHMETIC")],
   beyond=["⚠ Writing two different odd numbers as 2n + 1 and 2n + 1 proves only the case where they are equal; use 2m + 1 and 2n + 1."],
   tpl=["proof-deduction-algebraic"],
-  chk="n=sp.symbols('n'); assert sp.expand(n+(n+1)+(n+2)-3*(n+1))==0")
+  exam_kw=r"n \+ 1|n \+ 2|2k|3k|\bodd\b|\beven\b|consecutive|general (?:case|expressions)|same letter", chk="n=sp.symbols('n'); assert sp.expand(n+(n+1)+(n+2)-3*(n+1))==0")
 
 N("N-PROOF-deduction", "Proof by deduction", P, ["T-proof-deduction", "V-show-that", "V-logic"], ["1.01a"],
   "A proof by deduction starts from what is given. It makes a chain of steps, each justified by a definition, an earlier result or algebra. It ends with exactly the statement to be proved, followed by a conclusion sentence.",
@@ -137,7 +137,7 @@ N("N-PROOF-deduction", "Proof by deduction", P, ["T-proof-deduction", "V-show-th
    ("The chain only proves the claim if every step is an implication from the previous lines (⇒).", "F-LOGIC"),
    ("End by restating what has been shown in words: examiners give the final mark for the conclusion.", "F-EXAM")],
   tpl=["proof-deduction-algebraic", "vectors-geometry-proof", "trig-identity-proof"],
-  chk="n=sp.symbols('n'); assert sp.expand((2*n+3)**2-(2*n+1)**2)==8*n+8")
+  exam_kw=r"E1|conclu|reason|since|so never|structure|general argument|Numerical examples|same letter", chk="n=sp.symbols('n'); assert sp.expand((2*n+3)**2-(2*n+1)**2)==8*n+8")
 
 N("N-PROOF-connectives", "Implies, if and only if, identically equal", P, ["V-logic"], ["1.01b"],
   "P ⇒ Q: whenever P is true, Q is true. P ⇐ Q: Q ⇒ P. P ⇔ Q: both. A ≡ B: A and B are equal for every value of the variable (an identity), not only for some values (an equation).",
@@ -150,7 +150,7 @@ N("N-PROOF-connectives", "Implies, if and only if, identically equal", P, ["V-lo
    ("To show 'P ⇔ Q is false' it is enough to show one direction fails, with one counter-example.", "F-LOGIC"),
    ("Squaring is not reversible (both 3 and −3 square to 9), so 'square both sides' gives only ⇒.", "F-EQUALITY")],
   tpl=["logic-connectives", "disproof-counterexample", "proof-deduction-algebraic"],
-  chk="x=sp.symbols('x'); assert sp.expand((x-3)*(x+3))==x**2-9 and (-3)**2==9")
+  exam_kw=r"⇒|⇔|⇐|implies|if and only if|converse|≡|identically", chk="x=sp.symbols('x'); assert sp.expand((x-3)*(x+3))==x**2-9 and (-3)**2==9")
 
 N("N-PROOF-exhaustion", "Proof by exhaustion (checking every case)", P, ["T-proof-exhaustion"], ["1.01a"],
   "If every possible case is listed and the statement is proved in each one, the statement is proved. The cases must cover everything, for example n even or n odd.",

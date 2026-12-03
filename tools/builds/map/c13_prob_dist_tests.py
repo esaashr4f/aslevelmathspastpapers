@@ -42,7 +42,7 @@ N("N-PROB-independence", "Independent events: P(A ∩ B) = P(A)P(B)", P, ["R-pro
    ("With equally likely outcomes it matches intuition: of the outcomes in B, the fraction also in A equals the fraction of all outcomes in A.", "F-PROBABILITY"),
    ("Mutually exclusive events with non-zero probabilities can never be independent, since 0 ≠ P(A)P(B).", "N-NUM-zero-product")],
   tpl=["discrete-distribution-combined", "venn-two-way-conditional"], kw=r"independ|×|product|both",
-  chk="assert abs(0.3*0.5-0.15)<1e-12")
+  exam_kw=r"independ|\)²", chk="assert abs(0.3*0.5-0.15)<1e-12")
 
 N("N-PROB-diagrams", "Tree diagrams, Venn diagrams and two-way tables", P, ["T-probability", "R-prob-rules"], ["2.03b"],
   "Tree diagram: multiply along branches (each branch probability is for that stage given what happened before), add the results of different routes. Venn diagram / two-way table: fill the overlap first, then the rest, so the total is 1 (or the sample size).",

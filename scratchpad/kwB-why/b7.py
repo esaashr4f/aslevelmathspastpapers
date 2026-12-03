@@ -2,7 +2,7 @@ NEW = {
 # ---------------- T-equilibrium ----------------
 ('T-equilibrium','E',0): "A vector equation F₁ + F₂ + F₃ = 0 or component equations written down. Equilibrium means zero acceleration, so by F = ma the resultant force is zero, in each direction separately.",
 ('T-equilibrium','E',1): "Answers as vectors (i, j or column) when a force is asked. A force has a direction as well as a size, and a vector records both.",
-('T-equilibrium','E',2): "Explanations that refer to components of the resultant. Acceleration in each direction comes from the resultant's component in that direction, and the E1 in specimen 11(a) was for saying so.",
+('T-equilibrium','E',2): "Explanations that refer to components of the resultant. Acceleration in each direction comes from the resultant's component in that direction, and the explanation mark in specimen 11(a) was for saying so.",
 ('T-equilibrium','E',3): "Justifications that refer to the forces (tensions or weights) when a value is stated. jun2025 11(e) needed the reason from both tensions or the other weights, because a value with no reason could be a guess.",
 ('T-equilibrium','A',0): "−9i + j, or the column vector, for the force (jun2019 Q9: both earn B2). The two forms list the same components, so they are the same vector.",
 ('T-equilibrium','A',1): "Sign errors condoned for the M1 in jun2024 9(a); one correct component implies M1. To condone means the examiner lets that slip pass without losing the mark; the method mark checks that you set the sum of forces to zero.",
@@ -42,7 +42,7 @@ NEW = {
 # ---------------- T-variable-acceleration ----------------
 ('T-variable-acceleration','E',0): "v = 0 solved for rest times (calculator allowed unless DR). DR means \"detailed reasoning\": the question says you must show detailed reasoning, so an answer from a calculator alone scores nothing. 'At rest' means the velocity is zero at that instant.",
 ('T-variable-acceleration','E',1): "Separate integrals across each change of direction, values shown, then total. Where v < 0 the particle moves backwards and that integral is negative, so its size must be added, not subtracted.",
-('T-variable-acceleration','E',2): "Interpretation sentences in context. The E1 in specimen 10(a) was for saying what s = 0 means, that the boomerang is back at O.",
+('T-variable-acceleration','E',2): "Interpretation sentences in context. The explanation mark in specimen 10(a) was for saying what s = 0 means, that the boomerang is back at O.",
 ('T-variable-acceleration','E',3): "Constants found from stated conditions. Integration leaves an unknown constant, and only a given condition fixes its value.",
 ('T-variable-acceleration','A',0): "BC for definite integrals and roots (jun2023 10(b), (c)). BC means \"by calculator\": the value may come straight from a calculator function, with no working shown. Those parts did not demand detailed reasoning.",
 ('T-variable-acceleration','A',1): "SC B1 for correct integration or 28/3 when no other marks (nov2020 10(c)). SC means \"special case\": a fixed, reduced mark the mark scheme allows for one particular incomplete answer. 28/3 is the net displacement, which shows correct integration but not distance.",

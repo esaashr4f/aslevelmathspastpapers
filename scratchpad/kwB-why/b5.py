@@ -19,8 +19,8 @@ NEW = {
 ('T-differentiate','ML',1): "Two B1f marks: one for the constant vanishing, one for −60x⁻⁵. B1 is an independent mark, given for a correct result on its own with no method mark needed; the f means it can follow through.",
 # ---------------- T-first-principles ----------------
 ('T-first-principles','E',0): "A line with the full quotient: [f(x + h) − f(x)]/h written with the actual function. This is the definition of the derivative, so writing it first shows what you are calculating.",
-('T-first-principles','E',1): "Expanded and simplified numerator shown. The examiner checks each step of the algebra, and jun2022 8(a) gave an A1 for the numerator alone.",
-('T-first-principles','E',2): "Simplified quotient after division by h shown on its own line. Dividing is allowed only because h ≠ 0, and this line is what the limit is taken of; nov2021 Q4 gave it an A1.",
+('T-first-principles','E',1): "Expanded and simplified numerator shown. The examiner checks each step of the algebra, and jun2022 8(a) gave a mark for the numerator alone.",
+('T-first-principles','E',2): "Simplified quotient after division by h shown on its own line. Dividing is allowed only because h ≠ 0, and this line is what the limit is taken of; nov2021 Q4 gave it its own mark.",
 ('T-first-principles','E',3): "Limit notation 'lim h→0' and a statement that terms in h vanish. The derivative is defined as a limit, and the final mark checks that you took it.",
 ('T-first-principles','E',4): "For a point: either work at the point throughout (f(2 + h)) or at general x and substitute at the end. Both give the same number, because f′(x) at x = 2 is the limit at that point.",
 ('T-first-principles','A',0): "General-x route then substitute x = 2 (allowed in nov2021 Q4). f′(x) is a formula for every x, so putting in x = 2 gives the same value as working at the point.",

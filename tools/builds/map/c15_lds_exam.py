@@ -91,7 +91,7 @@ N("N-EXAM-command-words", "Command words: state, find, determine, show", X, ["V-
   [("Command words are conventions for the working required.", "F-EXAM"),
    ("The justification here is the discriminant.", "N-QUAD-discriminant")],
   tpl=None,
-  chk="assert 9-20==-11")
+  exam_kw=r"\bdetermine\b|\bstate\b|\bshow\b|\bfind\b|\bcalculate\b|command word|answer only|answers only|without working|bare answer|working (?:is )?required", chk="assert 9-20==-11")
 
 N("N-EXAM-context", "Answering in context", X, ["V-context"], ["2.05b", "2.02a"],
   "When a question has a context, the final answer must refer to it. Give units and say what the number means. In statistics, name the population and property in tentative language ('suggests').",
