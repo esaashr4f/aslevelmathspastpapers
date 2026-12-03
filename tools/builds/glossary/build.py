@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 import g_exam, g_symbols, g_pure, g_stats_mech  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from check_readability import sentences, word_count  # noqa: E402
 
 KINDS = {'word', 'symbol', 'mark-code', 'exam', 'stats', 'mechanics'}
 CASE_SENSITIVE = {'symbol', 'mark-code'}
@@ -40,8 +42,8 @@ for e in entries:
         t = e.get(f, '')
         if BANNED.search(t):
             errors.append(f"{e['id']}.{f}: banned word {BANNED.search(t).group(0)!r}")
-        for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z"(])', t):
-            n = len(sent.split())
+        for sent in sentences(t):
+            n = word_count(sent)
             if n > 30:
                 errors.append(f"{e['id']}.{f}: sentence of {n} words: {sent[:70]}…")
     if e.get('_chk'):
