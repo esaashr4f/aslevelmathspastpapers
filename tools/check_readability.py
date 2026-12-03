@@ -48,8 +48,8 @@ ABBREV = ['s.f.', 'd.p.', 's.d.', 'e.g.', 'i.e.', 'etc.', 'cf.', 'vs.', 'approx.
 def sentences(text):
     """Split text into sentences: at . ! ? followed by whitespace, ignoring common abbreviations and decimals."""
     t = text
-    for i, a in enumerate(ABBREV):
-        t = t.replace(a, a.replace('.', '\x00'))
+    for a in ABBREV:
+        t = re.sub(r'(?<![A-Za-z])' + re.escape(a), a.replace('.', '\x00'), t)
     parts = re.split(r'(?<=[.!?])["”’)]?\s+|\n+', t)
     return [p.replace('\x00', '.').strip() for p in parts if p and p.strip()]
 
