@@ -59,7 +59,7 @@ A leniency is a case where one year's scheme accepted something that another ref
 - The Nov 2020 report is brief: it lists challenging and well-done questions only. So its verdicts are coarser.
 
 ## Paper 2: the knowledge needed most (233 parts tagged)
-- Most needed, by marks: solving a quadratic 107, the detailed-reasoning convention 101, the show-that convention 91, the power rule for differentiating 87, the power rule for integrating 83, exact answers 83. Then suvat, kinematics (describing motion) and Newton's second law.
+- Most needed, by marks: solving a quadratic 107, the detailed-reasoning convention 101, the show-that convention 91. Next come the power rule for differentiating 87, the power rule for integrating 83, exact answers 83. Then suvat, kinematics (describing motion) and Newton's second law.
 - A labelling rule to keep consistent: the Paper 2 analysis used the "determine" tag ONLY for "describe fully" transformation parts. The same rule is applied to Paper 1.
 - Possible new learning items: sector area in degrees, surface area and volume of a prism, average speed, and trig models in context (their period and range).
 
@@ -86,9 +86,9 @@ Each part was given a difficulty from 1 (easy) to 3 (hard).
 - Each paper has Section A (pure) and Section B (statistics or mechanics). At 1.2 minutes per mark, Section A is about 60 minutes of marks and Section B about 30, on both papers.
 - Hard marks are rare at the start of a section. They cluster at the END of Section A (both papers) and the end of Paper 2 Section B.
 - Topics that appear together in hard parts: algebra with integration 68 marks, algebra with differentiation 32, kinematics with forces 29, algebra with coordinate geometry 26, differentiation with integration 26.
-- Marks compared with each topic's share of the spec (above 1 means examined more than its size suggests): kinematics 2.0×, integration 1.9×, hypothesis testing 1.7×, trig 1.6×, forces 0.54×, sampling 0.27×, units 0.
+- Marks compared with each topic's share of the spec: above 1 means examined more than its size suggests. The ratios are kinematics 2.0×, integration 1.9×, hypothesis testing 1.7×, trig 1.6×, forces 0.54×, sampling 0.27×, units 0.
 - Trends from 2018–21 to 2022–25: exponentials and logs 5.3% → 8.0%, proof 3.0% → 0.8%, algebra 19.7% → 16.5%, forces 5.8% → 7.3%.
-- Overdue outcomes, examined in at least 30% of sessions but not in the last 3 or more: 1.01c counter-example (last jun2022), 1.02o graphs of y = k/x and y = k/x² (nov2020), 1.07c tangents and normals (jun2023), 2.02d (jun2023). Never examined: 3.01b and 3.03g.
+- Overdue outcomes were examined in at least 30% of sessions but not in the last 3 or more. They are 1.01c counter-example (last jun2022) and 1.02o graphs of y = k/x and y = k/x² (nov2020). Also 1.07c tangents and normals (jun2023), 2.02d (jun2023). Never examined: 3.01b and 3.03g.
 
 ## The textbook (Student Book 1) compared with the exams
 - Knowledge: 98 items covered fully, 14 partly, 1 absent (the command words, such as "determine", are never explained). Model statements: 55 safe, 18 risky, 2 absent.
