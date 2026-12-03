@@ -124,6 +124,37 @@ def main():
             if m and m.group(1) not in {x[0] for x in core['index']['templates']}:
                 err(f"plan task {t['id']}: unknown template {m.group(1)}")
 
+    # glossary and start-here (plain-words layer, optional)
+    if os.path.exists(os.path.join(DATA, 'glossary.json')):
+        g = load('glossary.json')
+        terms = g.get('terms', []) if isinstance(g, dict) else g
+        ids = [t.get('id') for t in terms]
+        for d in sorted({i for i in ids if ids.count(i) > 1}):
+            err(f'glossary: duplicate id {d}')
+        known = set()
+        if os.path.exists(os.path.join(DATA, 'map.json')):
+            mp = load('map.json')
+            for k in ('foundations', 'nodes', 'ideas', 'why_like_that'):
+                known |= {str(o.get('id')) for o in mp.get(k) or [] if isinstance(o, dict)}
+        if os.path.exists(os.path.join(DATA, 'skills.json')):
+            known |= {str(s.get('id')) for s in load('skills.json').get('skills', [])}
+        known |= {x[0] for x in core['index']['knowledge']} | {str(i) for i in ids}
+        for t in terms:
+            if not t.get('term') or not t.get('plain'):
+                err(f"glossary {t.get('id')}: term and plain are required")
+            for s in t.get('see') or []:
+                if str(s) not in known:
+                    warn(f"glossary {t.get('id')}: see {s} matches no Map entry, skill or term")
+    if os.path.exists(os.path.join(DATA, 'start-here.json')):
+        st = load('start-here.json')
+        secs = st.get('sections', []) if isinstance(st, dict) else []
+        sids = {s.get('id') for s in secs}
+        pids = set(re.findall(r"page\('([a-z-]+)'", open(os.path.join(APP, 'index.html'), encoding='utf-8').read())) | {'learn', 'exam', 'prac', 'ref'}
+        for s in secs:
+            nx = str(s.get('next') or '').lstrip('#')
+            if nx and not (nx.startswith('q-') or nx[len('start-'):] in sids or any(nx == p or nx.startswith(p + '-') for p in pids)):
+                err(f"start-here {s.get('id')}: next #{nx} matches no page or section")
+
     # old-spec separation
     if os.path.exists(os.path.join(DATA, 'oldspec.json')):
         old = load('oldspec.json')

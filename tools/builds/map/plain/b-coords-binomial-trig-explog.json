@@ -1,0 +1,1398 @@
+{
+ "N-COORD-gradient": {
+  "intro": "The gradient of a straight line is the number of units it goes up for every 1 unit it goes across to the right. A negative gradient means the line goes down as you move right. You find it from any two points on the line: the change in y divided by the change in x. Gradients let you write equations of lines and test whether lines are parallel or at right angles.",
+  "example": {
+   "question": "Find the gradient of the line through (1, 2) and (4, 11).",
+   "lines": [
+    "Change in y: 11 − 2 = 9.",
+    "Change in x: 4 − 1 = 3.",
+    "Gradient = change in y ÷ change in x = 9 ÷ 3 = 3.",
+    "So for every 1 unit right, the line goes up 3 units.",
+    "Swapping the points gives (2 − 11) ÷ (1 − 4) = (−9) ÷ (−3) = 3, the same answer."
+   ],
+   "answer": "3."
+  },
+  "statement": "The gradient of the line through (x₁, y₁) and (x₂, y₂), with x₁ ≠ x₂, is m = (y₂ − y₁)/(x₂ − x₁). It is the same whichever two points of the line you use.",
+  "steps": [
+   "Join two points of the line with a horizontal and a vertical segment: this makes a right-angled triangle. Any two such triangles have the same angles, so they are similar.",
+   "Similar triangles have sides in the same ratio. So rise ÷ run is the same for every pair of points, and the gradient has one value.",
+   "Swapping the two points changes the sign of both differences. A negative divided by a negative is positive, so the gradient does not change."
+  ],
+  "symbols": [
+   "m: the usual letter for a gradient.",
+   "(x₁, y₁) and (x₂, y₂): two particular points. The small numbers are labels, not powers.",
+   "similar triangles: triangles with the same angles. One is a scaled copy of the other."
+  ],
+  "exam_plain": "Subtract in the same order on the top and the bottom of the fraction.",
+  "chk": "assert (11-2)/(4-1)==3 and (2-11)/(1-4)==3"
+ },
+ "N-COORD-line-equation": {
+  "intro": "The equation of a line is a rule that the coordinates (x, y) of every point on the line obey, and no other points obey. For a straight line, the rule is that the gradient from one fixed point of the line to (x, y) is always the same number. This gives y − y₁ = m(x − x₁), which you can rearrange into other forms.",
+  "example": {
+   "question": "Find the equation of the line with gradient 2 through (1, 5).",
+   "lines": [
+    "Use y − y₁ = m(x − x₁) with m = 2, x₁ = 1 and y₁ = 5.",
+    "y − 5 = 2(x − 1).",
+    "Expand the bracket: y − 5 = 2x − 2.",
+    "Add 5 to both sides: y = 2x + 3.",
+    "Move everything to one side: 2x − y + 3 = 0.",
+    "Check with (1, 5): 2 × 1 + 3 = 5. ✓"
+   ],
+   "answer": "y = 2x + 3, or 2x − y + 3 = 0."
+  },
+  "statement": "The line with gradient m through (x₁, y₁) is y − y₁ = m(x − x₁). Other forms are y = mx + c, where c is where it crosses the y-axis, and ax + by + c = 0.",
+  "steps": [
+   "A point (x, y) is on the line exactly when the gradient from (x₁, y₁) to (x, y) is m: (y − y₁)/(x − x₁) = m.",
+   "Multiply both sides by (x − x₁). This also includes the point (x₁, y₁) itself, where the fraction would mean dividing by zero.",
+   "Expanding the bracket and rearranging gives the forms y = mx + c and ax + by + c = 0."
+  ],
+  "symbols": [
+   "c (in y = mx + c): the y-intercept, the value of y where the line crosses the y-axis (where x = 0).",
+   "ax + by + c = 0: every term on one side. Questions often ask for a, b and c to be integers (whole numbers)."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.expand(5+2*(x-1))==2*x+3 and 2*1+3==5"
+ },
+ "N-COORD-distance": {
+  "intro": "The distance between two points is the length of the straight line joining them. Move horizontally and then vertically from one point to the other. Those two moves are the short sides of a right-angled triangle. Pythagoras' theorem then gives the length. You need this for lengths of segments and for the radius of a circle.",
+  "example": {
+   "question": "Find the distance between (1, 2) and (4, 6).",
+   "lines": [
+    "Horizontal change: 4 − 1 = 3.",
+    "Vertical change: 6 − 2 = 4.",
+    "These are the two shorter sides of a right-angled triangle. By Pythagoras, distance² = 3² + 4² = 9 + 16 = 25.",
+    "Distance = √25 = 5."
+   ],
+   "answer": "5."
+  },
+  "statement": "The distance from (x₁, y₁) to (x₂, y₂) is √((x₂ − x₁)² + (y₂ − y₁)²).",
+  "steps": [
+   "The axes are at right angles. So the horizontal move, the vertical move and the straight line between the points form a right-angled triangle.",
+   "Pythagoras' theorem gives the longest side: square the two short sides, add, and take the square root.",
+   "Simplify the square root where possible, for example √45 = √(9 × 5) = 3√5."
+  ],
+  "symbols": [
+   "exact: written with whole numbers, fractions or square roots, not rounded. 3√5 is exact; 6.71 is not."
+  ],
+  "chk": "import math; assert 3**2+4**2==25 and math.isqrt(25)==5 and sp.sqrt(45)==3*sp.sqrt(5)"
+ },
+ "N-COORD-midpoint": {
+  "intro": "The midpoint of a line segment is the point exactly halfway between its two ends. Its x-coordinate is halfway between the two x-coordinates, and the same for y. So you add each pair and halve, which is the mean of the coordinates. You use it to find the centre of a circle from a diameter, and to build perpendicular bisectors.",
+  "example": {
+   "question": "Find the midpoint of (2, 7) and (8, 1).",
+   "lines": [
+    "Halfway between x = 2 and x = 8: (2 + 8)/2 = 5.",
+    "Halfway between y = 7 and y = 1: (7 + 1)/2 = 4.",
+    "Check: from (2, 7) to (5, 4) is 3 right and 3 down. From (5, 4) to (8, 1) is also 3 right and 3 down."
+   ],
+   "answer": "(5, 4)."
+  },
+  "statement": "The midpoint of (x₁, y₁) and (x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+  "steps": [
+   "Halfway means half of each change: x₁ + ½(x₂ − x₁), which simplifies to (x₁ + x₂)/2. The same works for y.",
+   "The two halves of the segment form congruent triangles, so the midpoint is the same distance from both ends."
+  ],
+  "symbols": [
+   "segment: the part of a line between two end points.",
+   "congruent: exactly the same shape and size."
+  ],
+  "chk": "assert (2+8)/2==5 and (7+1)/2==4 and 2+0.5*(8-2)==5"
+ },
+ "N-COORD-parallel": {
+  "intro": "Parallel lines are lines in the same direction that never meet. Lines in the same direction rise by the same amount for each unit across, so parallel lines have equal gradients. To find a line parallel to a given one, read off its gradient and use it through your new point.",
+  "example": {
+   "question": "Find the line through (1, 4) parallel to y = 3x − 2.",
+   "lines": [
+    "y = 3x − 2 has gradient 3, the number multiplying x when y is on its own.",
+    "A parallel line also has gradient 3.",
+    "Through (1, 4): y − 4 = 3(x − 1).",
+    "Expand and add 4 to both sides: y = 3x + 1.",
+    "Check: 3 × 1 + 1 = 4. ✓"
+   ],
+   "answer": "y = 3x + 1."
+  },
+  "statement": "Two lines that are not vertical are parallel exactly when they have the same gradient.",
+  "steps": [
+   "Parallel lines make equal angles with the x-axis (corresponding angles are equal).",
+   "The gradient is rise ÷ run in a right-angled triangle with that angle. So equal angles give equal gradients, and equal gradients give equal angles.",
+   "Then use the point-and-gradient form y − y₁ = m(x − x₁)."
+  ],
+  "exam_plain": "To read a gradient from a form such as 3x + 2y = 7, first rearrange to y = … .",
+  "chk": "x=sp.symbols('x'); assert sp.expand(4+3*(x-1))==3*x+1 and 3*1+1==4"
+ },
+ "N-COORD-perpendicular": {
+  "intro": "Two lines are perpendicular when they meet at a right angle (90°). Their gradients are linked by a fixed rule: multiply them and you always get −1. So if one line has gradient m, a perpendicular line has gradient −1/m. You use this for tangents to circles, normals to curves and perpendicular bisectors.",
+  "example": {
+   "question": "A line has gradient 2. Find the gradient of a line perpendicular to it.",
+   "lines": [
+    "Gradient 2 means the step '1 right, 2 up' moves along the line.",
+    "Turn that step through 90° anticlockwise: it becomes '2 left, 1 up'.",
+    "That step has gradient 1 ÷ (−2) = −1/2.",
+    "Check the product: 2 × (−1/2) = −1."
+   ],
+   "answer": "−1/2."
+  },
+  "statement": "Two lines with gradients m₁ and m₂, neither vertical nor horizontal, are perpendicular exactly when m₁ × m₂ = −1. So m₂ = −1/m₁.",
+  "steps": [
+   "A line of gradient m contains the step (1, m): 1 across and m up.",
+   "Turning a right-angled triangle through 90° gives a triangle of the same size with its two short sides swapped. So the step (1, m) becomes (−m, 1).",
+   "The new gradient is 1 ÷ (−m) = −1/m, and m × (−1/m) = −1."
+  ],
+  "symbols": [
+   "⊥: 'is perpendicular to'.",
+   "m₁, m₂: the gradients of the first and second lines.",
+   "normal: the line through a point of a curve that is perpendicular to the tangent there."
+  ],
+  "exam_plain": "The perpendicular gradient is the negative reciprocal: turn the fraction upside down and change its sign. So 2/3 becomes −3/2.",
+  "chk": "assert 2*sp.Rational(-1,2)==-1 and sp.Rational(1,-2)==sp.Rational(-1,2) and sp.Rational(2,3)*sp.Rational(-3,2)==-1"
+ },
+ "N-COORD-perp-bisector": {
+  "intro": "The perpendicular bisector of a segment AB is the line that cuts AB in half at a right angle. Every point on it is the same distance from A as from B, and no other point is. That is why it is used to find the centre of a circle through given points.",
+  "example": {
+   "question": "Find the perpendicular bisector of A(2, 1) and B(6, 3).",
+   "lines": [
+    "Midpoint: ((2 + 6)/2, (1 + 3)/2) = (4, 2).",
+    "Gradient of AB: (3 − 1)/(6 − 2) = 2/4 = 1/2.",
+    "Perpendicular gradient: −1 ÷ (1/2) = −2.",
+    "Line through (4, 2) with gradient −2: y − 2 = −2(x − 4), so y = −2x + 10.",
+    "Check the point (5, 0), which is on it: distance² to A is 3² + 1² = 10, and to B is 1² + 3² = 10. Equal. ✓"
+   ],
+   "answer": "y = −2x + 10."
+  },
+  "statement": "The perpendicular bisector of AB passes through the midpoint of AB with gradient −1 ÷ (gradient of AB). Every point on it is the same distance from A and from B.",
+  "steps": [
+   "It passes through the midpoint of AB.",
+   "Its gradient is the perpendicular gradient, −1 ÷ (gradient of AB).",
+   "Writing 'distance to A = distance to B' with the distance formula and simplifying gives the same line. So 'equally far from A and B' and 'on the bisector' mean the same thing."
+  ],
+  "symbols": [
+   "bisect: cut into two equal parts.",
+   "perpendicular bisector: the line that cuts a segment in half at a right angle."
+  ],
+  "chk": "x,y=sp.symbols('x y'); assert ((2+6)/2,(1+3)/2)==(4,2) and sp.Rational(3-1,6-2)==sp.Rational(1,2) and -1/sp.Rational(1,2)==-2 and sp.expand(2-2*(x-4))==-2*x+10 and (5-2)**2+(0-1)**2==10==(5-6)**2+(0-3)**2 and -2*5+10==0"
+ },
+ "N-COORD-line-models": {
+  "intro": "A linear model uses a straight-line equation y = mx + c to describe a real situation. The gradient m is a constant rate: how much y changes for each 1 unit of x, in the units of the situation. The intercept c is the value of y when x = 0. A model is a simplified description, so you also ask where it stops being realistic.",
+  "example": {
+   "question": "A taxi fare is F = 2.5d + 3 pounds for a journey of d miles. Interpret 2.5 and 3, and find the fare for 8 miles.",
+   "lines": [
+    "2.5 is the gradient: the fare rises by £2.50 for each extra mile.",
+    "3 is the value when d = 0: a fixed charge of £3 before any distance.",
+    "For 8 miles: F = 2.5 × 8 + 3 = 20 + 3 = 23."
+   ],
+   "answer": "£2.50 per mile, a £3 fixed charge, and a fare of £23 for 8 miles."
+  },
+  "statement": "In a linear model y = mx + c, y changes at the constant rate m per unit of x and starts from c when x = 0. Interpret m and c in the units of the situation, and question whether a constant rate is realistic.",
+  "steps": [
+   "The gradient is the change in y for each 1 unit increase in x, so it is a rate in the situation's units.",
+   "The intercept c is the value of y when x = 0, the starting value.",
+   "A model is a simplification. Its assumption of a constant rate can be questioned, especially far outside the data it came from."
+  ],
+  "symbols": [
+   "model: an equation used to describe a real situation, built on simplifying assumptions.",
+   "extrapolation: using a model outside the range of the data it was built from."
+  ],
+  "exam_plain": "'Interpret in context' means give the units and say what the number means in the situation, such as 'the fare rises by £2.50 per mile', not 'the gradient is 2.5'.",
+  "chk": "assert 2.5*8+3==23"
+ },
+ "N-CIRC-equation": {
+  "intro": "A circle is the set of all points that are the same distance, the radius, from one fixed point, the centre. The equation of a circle is the condition a point (x, y) must meet to be on it: its distance from the centre equals the radius. Writing that distance with Pythagoras gives (x − a)² + (y − b)² = r².",
+  "example": {
+   "question": "Is the point (5, 1) on the circle with centre (2, −3) and radius 5?",
+   "lines": [
+    "Horizontal change from the centre: 5 − 2 = 3.",
+    "Vertical change: 1 − (−3) = 4.",
+    "Distance squared: 3² + 4² = 25.",
+    "The radius squared is 5² = 25, the same. So the point is on the circle.",
+    "The circle's equation is (x − 2)² + (y + 3)² = 25."
+   ],
+   "answer": "Yes. The circle is (x − 2)² + (y + 3)² = 25."
+  },
+  "statement": "The circle with centre (a, b) and radius r has equation (x − a)² + (y − b)² = r².",
+  "steps": [
+   "By definition, a circle is every point at distance r from the centre.",
+   "The distance from (x, y) to (a, b) is √((x − a)² + (y − b)²), by Pythagoras.",
+   "Square both sides to remove the square root. Both sides are positive or zero, so squaring loses no information."
+  ],
+  "symbols": [
+   "r: the radius.",
+   "(a, b): the coordinates of the centre.",
+   "x² + y² = r²: the circle of radius r centred at the origin (0, 0)."
+  ],
+  "exam_plain": "Watch the signs. Centre (2, −3) gives (y + 3), because y − (−3) = y + 3. The right-hand side is r², not r.",
+  "chk": "assert 5-2==3 and 1-(-3)==4 and 3**2+4**2==25==5**2"
+ },
+ "N-CIRC-centre-radius": {
+  "intro": "Circle equations are often given multiplied out, such as x² + y² − 4x + 6y − 3 = 0, which hides the centre and radius. Completing the square in x and in y separately puts it back into the form (x − a)² + (y − b)² = r². Completing the square means rewriting x² + px as (x + p/2)² − (p/2)². Then you read off the centre (a, b) and the radius r.",
+  "example": {
+   "question": "Find the centre and radius of x² + y² − 4x + 6y − 3 = 0.",
+   "lines": [
+    "Group the x terms and the y terms: (x² − 4x) + (y² + 6y) − 3 = 0.",
+    "Complete the square: x² − 4x = (x − 2)² − 4, and y² + 6y = (y + 3)² − 9.",
+    "Substitute: (x − 2)² − 4 + (y + 3)² − 9 − 3 = 0.",
+    "Move the numbers across: (x − 2)² + (y + 3)² = 16.",
+    "Compare with (x − a)² + (y − b)² = r²: a = 2, b = −3 and r² = 16."
+   ],
+   "answer": "Centre (2, −3), radius 4."
+  },
+  "statement": "x² + y² + 2gx + 2fy + c = 0 can be rewritten as (x + g)² + (y + f)² = g² + f² − c. The centre is (−g, −f) and the radius is √(g² + f² − c). It is a circle only when g² + f² − c > 0.",
+  "steps": [
+   "Complete the square for the x terms and, separately, for the y terms.",
+   "Compare with the standard circle equation to read off the centre and r².",
+   "r² must be positive. Squares are never negative, so a sum of squares equal to 0 is a single point, and equal to a negative number is no points at all."
+  ],
+  "symbols": [
+   "g, f, c: letters for the numbers in the multiplied-out form. 2g is the coefficient of x and 2f is the coefficient of y."
+  ],
+  "chk": "x,y=sp.symbols('x y'); assert sp.expand((x-2)**2+(y+3)**2-16-(x**2+y**2-4*x+6*y-3))==0 and sp.expand((x-2)**2-4)==x**2-4*x and sp.expand((y+3)**2-9)==y**2+6*y and 4+9+3==16 and sp.sqrt(16)==4"
+ },
+ "N-CIRC-semicircle": {
+  "intro": "If AB is a diameter of a circle and P is any other point on the circle, then angle APB is exactly 90°. The reverse is also true: if angle APB = 90°, then P lies on the circle with diameter AB. In coordinates, this lets you prove a right angle or find a circle from a right angle.",
+  "example": {
+   "question": "A(0, 0), B(10, 0) and P(2, 4). Show that angle APB = 90°, and that P is on the circle with diameter AB.",
+   "lines": [
+    "Gradient of AP: (4 − 0)/(2 − 0) = 2.",
+    "Gradient of BP: (4 − 0)/(2 − 10) = 4/(−8) = −1/2.",
+    "Product: 2 × (−1/2) = −1, so AP is perpendicular to BP.",
+    "The midpoint of AB is (5, 0). Its distance to P is √(3² + 4²) = 5.",
+    "AB = 10, so the radius is 5. P is 5 from the centre, so P is on the circle."
+   ],
+   "answer": "Angle APB = 90°, and P lies on the circle with diameter AB."
+  },
+  "statement": "If AB is a diameter and P is another point on the circle, angle APB = 90°. If angle APB = 90°, P is on the circle with diameter AB.",
+  "steps": [
+   "Call the centre O. OA, OP and OB are all radii, so triangles OAP and OBP each have two equal sides (they are isosceles).",
+   "Isosceles triangles have equal base angles: call them α in triangle OAP and β in triangle OBP. The angles of triangle APB are α, α + β and β, which add to 180°. So α + β = 90°, and that is angle APB.",
+   "In coordinates, a right angle at P shows up as the gradients of AP and BP multiplying to −1."
+  ],
+  "symbols": [
+   "diameter: a chord through the centre. Its length is twice the radius.",
+   "chord: a straight segment joining two points of a circle.",
+   "isosceles triangle: a triangle with two equal sides. The angles opposite them (the base angles) are equal.",
+   "α, β (alpha, beta): Greek letters used as names for angles."
+  ],
+  "chk": "assert sp.Rational(4,2)*sp.Rational(4,2-10)==-1 and sp.sqrt(3**2+4**2)==5 and (0+10)/2==5 and 10/2==5"
+ },
+ "N-CIRC-perp-chord": {
+  "intro": "A chord is a straight segment joining two points on a circle. The line from the centre that meets a chord at a right angle cuts the chord exactly in half. So the centre lies on the perpendicular bisector of every chord. Two chords give two such lines, and the centre is where they cross.",
+  "example": {
+   "question": "A circle passes through A(1, 1) and B(5, 1), and its centre is on the line y = x. Find the centre.",
+   "lines": [
+    "AB is horizontal (both points have y = 1), so its perpendicular bisector is a vertical line.",
+    "The midpoint of AB is (3, 1), so the bisector is the line x = 3.",
+    "The centre is on x = 3 and on y = x, so it is (3, 3).",
+    "Check: distance² to A is 2² + 2² = 8, and to B is 2² + 2² = 8. Equal. ✓"
+   ],
+   "answer": "(3, 3)."
+  },
+  "statement": "The perpendicular from the centre of a circle to a chord cuts the chord in half. So the centre lies on the perpendicular bisector of every chord.",
+  "steps": [
+   "A and B are both on the circle, so both are at distance r from the centre O. So O is equally far from A and B.",
+   "The points equally far from A and B are exactly the perpendicular bisector of AB, so O lies on it."
+  ],
+  "chk": "assert ((1+5)/2,1)==(3,1) and (3-1)**2+(3-1)**2==8==(3-5)**2+(3-1)**2"
+ },
+ "N-CIRC-tangent-radius": {
+  "intro": "A tangent to a circle is a straight line that touches the circle at exactly one point. At that point the tangent is perpendicular to the radius. So once you know the gradient of the radius, the tangent's gradient is −1 divided by it. This is the standard way to find the equation of a tangent to a circle.",
+  "example": {
+   "question": "Find the tangent to x² + y² = 25 at the point P(3, 4).",
+   "lines": [
+    "The centre is (0, 0). Check P is on the circle: 3² + 4² = 25. ✓",
+    "Gradient of the radius from (0, 0) to (3, 4): 4/3.",
+    "The tangent is perpendicular to it, so its gradient is −3/4.",
+    "Line through (3, 4) with gradient −3/4: y − 4 = −(3/4)(x − 3).",
+    "Multiply by 4: 4y − 16 = −3x + 9, so 3x + 4y − 25 = 0."
+   ],
+   "answer": "3x + 4y − 25 = 0."
+  },
+  "statement": "The tangent to a circle at a point P is perpendicular to the radius from the centre to P. So its gradient is −1 ÷ (gradient of the radius).",
+  "steps": [
+   "Every point of the tangent line except P is outside the circle, so further than r from the centre. So P is the closest point of the line to the centre.",
+   "The shortest segment from a point to a line is the perpendicular one. Any other segment is the hypotenuse of a right-angled triangle, so it is longer.",
+   "So the radius to P is perpendicular to the tangent, and the tangent's gradient is −1 ÷ (gradient of the radius).",
+   "Then write the line through P with that gradient."
+  ],
+  "chk": "x,y=sp.symbols('x y'); L=3*x+4*y-25; assert 3**2+4**2==25 and L.subs({x:3,y:4})==0 and sp.Rational(4,3)*sp.Rational(-3,4)==-1 and sp.expand(4*(y-4)+3*(x-3))==L and len(sp.solve([L,x**2+y**2-25],[x,y]))==1"
+ },
+ "N-CIRC-line-intersection": {
+  "intro": "A straight line and a circle can cross at two points, touch at one point, or miss each other. A meeting point has coordinates that make both equations true at once. Substituting the line into the circle's equation gives a quadratic equation. The discriminant of that quadratic tells you how many meeting points there are.",
+  "example": {
+   "question": "Where does the line y = x + 1 meet the circle x² + y² = 25?",
+   "lines": [
+    "x² + y² = 25 holds for exactly the points 5 units from (0, 0), by Pythagoras. So it is the circle of radius 5 centred at the origin.",
+    "Points on both have y = x + 1, so replace y: x² + (x + 1)² = 25.",
+    "Expand: x² + x² + 2x + 1 = 25, so 2x² + 2x − 24 = 0.",
+    "Divide by 2: x² + x − 12 = 0, which factorises as (x + 4)(x − 3) = 0.",
+    "x = 3 gives y = 4. x = −4 gives y = −3.",
+    "Check: 3² + 4² = 25 and (−4)² + (−3)² = 25."
+   ],
+   "answer": "(3, 4) and (−4, −3). Two meeting points, so the line cuts the circle."
+  },
+  "statement": "Substitute the line into the circle's equation to get a quadratic. Two different real roots: the line crosses the circle twice. One repeated root: the line touches it (a tangent). No real roots: they do not meet.",
+  "steps": [
+   "A meeting point lies on both graphs, so its coordinates solve both equations at once. Substituting one equation into the other finds them.",
+   "Each real root of the resulting quadratic gives one meeting point, so count the roots with the discriminant b² − 4ac."
+  ],
+  "symbols": [
+   "discriminant (Δ, the Greek letter delta): b² − 4ac for the quadratic ax² + bx + c = 0. Δ > 0 means two real roots, Δ = 0 one repeated root, Δ < 0 no real roots.",
+   "tangent: a line that touches a curve at a point without crossing it there.",
+   "⇔: 'exactly when'. Each side implies the other."
+  ],
+  "exam_plain": "To show a line is a tangent, show the discriminant is exactly 0. To find the k that makes a line a tangent, set the discriminant equal to 0 and solve for k.",
+  "chk": "x=sp.symbols('x'); assert sp.expand(x**2+(x+1)**2-25)==2*x**2+2*x-24 and set(sp.solve(x**2+x-12,x))=={3,-4} and 3**2+4**2==25 and (-4)**2+(-3)**2==25 and 1**2-4*1*(-12)>0"
+ },
+ "N-BIN-factorial": {
+  "intro": "n! (said 'n factorial') is the product of every whole number from n down to 1. So 4! = 4 × 3 × 2 × 1 = 24. It matters because n! is exactly the number of different orders you can put n different objects in. Factorials are the building blocks of the counting numbers used in binomial expansions.",
+  "example": {
+   "question": "How many different orders can 4 books A, B, C and D stand in on a shelf?",
+   "lines": [
+    "The first place can hold any of the 4 books: 4 choices.",
+    "Whichever book went first, 3 books are left for the second place: 3 choices.",
+    "Then 2 choices for the third place, and 1 book is left for the last place.",
+    "Every choice can follow every earlier choice, so the numbers of choices multiply: 4 × 3 × 2 × 1 = 24."
+   ],
+   "answer": "24 orders, which is 4!."
+  },
+  "statement": "For a whole number n ≥ 1, n! means n × (n − 1) × … × 2 × 1. It counts the orders of n different objects. 0! is defined to be 1.",
+  "steps": [
+   "To arrange n objects you have n choices for the first place, then n − 1 for the second, and so on. Choices made one after another multiply.",
+   "So n! counts the arrangements. Also n! = n × (n − 1)!, because after the first choice you arrange the n − 1 objects that are left.",
+   "Put n = 1 into n! = n × (n − 1)! to get 1 = 1 × 0!. So 0! must be 1 for the rule to keep working, and there is exactly one way to arrange nothing."
+  ],
+  "symbols": [
+   "n!: read 'n factorial'. It means n × (n − 1) × … × 2 × 1.",
+   "0!: defined as 1.",
+   "…: 'and so on', continuing the same pattern."
+  ],
+  "exam_plain": "Your calculator has an x! key. In the exam, factorials mostly appear inside the formula for ⁿCr.",
+  "chk": "import math; assert math.factorial(4)==24==4*3*2*1 and math.factorial(1)==1*math.factorial(0)==1"
+ },
+ "N-BIN-nCr": {
+  "intro": "ⁿCr (said 'n choose r') is the number of different groups of r objects you can pick from n different objects, when the order of picking does not matter. Picking Ann then Bob gives the same pair as Bob then Ann. These numbers turn out to be the coefficients in the expansion of (a + b)ⁿ. A coefficient is the number multiplying a term.",
+  "example": {
+   "question": "How many different pairs can be chosen from 4 people A, B, C and D?",
+   "lines": [
+    "Count ordered picks first: 4 choices for the first person, then 3 for the second, so 4 × 3 = 12.",
+    "Each pair was counted twice, once in each order (AB and BA). That is 2! = 2 times.",
+    "Divide out the repeats: 12 ÷ 2 = 6.",
+    "List them to check: AB, AC, AD, BC, BD, CD. That is 6.",
+    "The formula gives 4!/(2! × 2!) = 24/(2 × 2) = 6."
+   ],
+   "answer": "⁴C₂ = 6."
+  },
+  "statement": "The number of ways to choose r objects from n, ignoring order, is n! divided by r! × (n − r)!. Choosing which r to take is the same as choosing which n − r to leave, so ⁿCr = ⁿCₙ₋ᵣ.",
+  "steps": [
+   "Put all n objects in a row (n! ways) and call the first r of them 'chosen'.",
+   "Each group of r appears r! × (n − r)! times in that count. Shuffling the chosen ones among themselves, or the others among themselves, gives the same group. So divide n! by r!(n − r)!.",
+   "Picking which r to take decides which n − r you leave. So the two counts are equal: ⁿCr = ⁿCₙ₋ᵣ."
+  ],
+  "symbols": [
+   "ⁿCr: read 'n choose r'. The number of ways to choose r objects from n when order does not matter. It is also written as n above r inside tall round brackets, and as nCr on a calculator.",
+   "coefficient: the number multiplying a term. In 6x², the coefficient of x² is 6."
+  ],
+  "exam_plain": "Your calculator's nCr key gives these numbers directly.",
+  "chk": "import math; assert 4*3==12 and 12//2==6 and math.comb(4,2)==6==math.factorial(4)//(math.factorial(2)*math.factorial(2)) and math.factorial(4)==24"
+ },
+ "N-BIN-pascal": {
+  "intro": "Pascal's triangle is a triangle of numbers in which row n lists ⁿC₀, ⁿC₁, …, ⁿCₙ. Each row starts and ends with 1, and every other number is the sum of the two numbers above it. It gives you the coefficients of (a + b)ⁿ for small n without a calculator.",
+  "example": {
+   "question": "Build row 4 of the triangle from row 3, which is 1 3 3 1.",
+   "lines": [
+    "Start with 1, because there is one way to choose nothing.",
+    "Add neighbouring pairs of row 3: 1 + 3 = 4, 3 + 3 = 6, 3 + 1 = 4.",
+    "End with 1, because there is one way to choose everything.",
+    "Check one entry with the formula: ⁴C₂ = 6, which matches."
+   ],
+   "answer": "1 4 6 4 1."
+  },
+  "statement": "ⁿCr = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cr. In words: each entry of Pascal's triangle is the sum of the two entries above it.",
+  "steps": [
+   "Fix one object X. Groups that contain X: choose the other r − 1 from the n − 1 objects left. Groups without X: choose all r from the n − 1 objects left.",
+   "No group is in both cases and every group is in one of them, so the two counts add to give ⁿCr."
+  ],
+  "chk": "import math; assert [math.comb(4,r) for r in range(5)]==[1,4,6,4,1] and 1+3==4 and 3+3==6 and [math.comb(3,r) for r in range(4)]==[1,3,3,1]"
+ },
+ "N-BIN-theorem": {
+  "intro": "The binomial theorem tells you how to multiply out (a + b)ⁿ without doing it one bracket at a time. A binomial is an expression with two terms, such as a + b. The coefficient of each term in the answer is a choose number ⁿCr. This saves a lot of work: (2 − 5x)⁵ is five brackets multiplied together.",
+  "example": {
+   "question": "Expand (1 + x)³ fully.",
+   "lines": [
+    "(1 + x)³ means (1 + x)(1 + x)(1 + x).",
+    "Each term of the answer comes from picking 1 or x from each of the 3 brackets and multiplying.",
+    "Pick x from no brackets: ³C₀ = 1 way, giving 1.",
+    "Pick x from exactly 1 bracket: ³C₁ = 3 ways, giving 3x.",
+    "Pick x from exactly 2 brackets: ³C₂ = 3 ways, giving 3x².",
+    "Pick x from all 3 brackets: ³C₃ = 1 way, giving x³."
+   ],
+   "answer": "(1 + x)³ = 1 + 3x + 3x² + x³."
+  },
+  "statement": "For a positive whole number n, (a + b)ⁿ = aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + … + bⁿ. There are n + 1 terms. In each term the powers of a and b add up to n.",
+  "steps": [
+   "(a + b)ⁿ is n copies of the bracket multiplied together. Multiplying out picks a or b from every bracket, in every possible way, and adds the products.",
+   "If you pick b from exactly r of the brackets, the product is aⁿ⁻ʳbʳ. There are ⁿCr ways to choose which r brackets.",
+   "The order of multiplying does not change a product, so all those ⁿCr products are equal. They collect into one term, ⁿCr aⁿ⁻ʳbʳ.",
+   "When b contains a number, such as −5x, the power applies to both parts: (−5x)ʳ = (−5)ʳ × xʳ."
+  ],
+  "symbols": [
+   "binomial: an expression with two terms, such as a + b or 2 − 5x.",
+   "Σ: 'add up'. Σ ⁿCr aⁿ⁻ʳbʳ (r = 0 to n) means: work out ⁿCr aⁿ⁻ʳbʳ for r = 0, 1, 2, …, n and add the results.",
+   "ascending powers of x: the terms in the order x⁰, x¹, x², and so on."
+  ],
+  "exam_plain": "Put the second term in a bracket with its sign, such as (−5x), before raising it to a power. 'First three terms in ascending powers of x' means the term with no x, then the x term, then the x² term.",
+  "chk": "x=sp.symbols('x'); assert sp.expand((1+x)**3)==1+3*x+3*x**2+x**3 and [sp.binomial(3,r) for r in range(4)]==[1,3,3,1]"
+ },
+ "N-BIN-general-term": {
+  "intro": "Often a question wants one term of an expansion, not all of them. Every term of (a + b)ⁿ has the same shape, ⁿCr aⁿ⁻ʳbʳ. So you write that general term and pick the r that gives the power of x you want. The coefficient of xᵏ is the number multiplying xᵏ in that term.",
+  "example": {
+   "question": "Find the coefficient of x² in (3 + 2x)⁵.",
+   "lines": [
+    "Here a = 3, b = 2x and n = 5. The x² term needs b picked twice, so r = 2.",
+    "The term is ⁵C₂ × 3³ × (2x)².",
+    "⁵C₂ = 10, 3³ = 27 and (2x)² = 4x².",
+    "Multiply the numbers: 10 × 27 × 4 = 1080."
+   ],
+   "answer": "1080. The term is 1080x²."
+  },
+  "statement": "The term containing xᵏ in (a + bx)ⁿ is ⁿCk aⁿ⁻ᵏ(bx)ᵏ. If x appears in both parts of the bracket, as in (x + 2/x)ⁿ, write the general term, collect the powers of x, and solve for r.",
+  "steps": [
+   "Every term of the expansion has the form ⁿCr aⁿ⁻ʳbʳ, by the binomial theorem.",
+   "Collect the powers of x by adding them, using the index law for multiplying: x⁶⁻ʳ × x⁻ʳ = x⁶⁻²ʳ.",
+   "Write 1/x as x⁻¹, so a power of 1/x becomes a negative power of x.",
+   "Set the collected power equal to the power you want. This gives a simple equation for r."
+  ],
+  "symbols": [
+   "general term: the formula ⁿCr aⁿ⁻ʳbʳ that gives any one term once you choose r.",
+   "term independent of x (constant term): the term with no x in it, which means x⁰."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.binomial(5,2)==10 and 3**3==27 and 10*27*4==1080 and sp.expand((3+2*x)**5).coeff(x,2)==1080"
+ },
+ "N-BIN-find-unknown": {
+  "intro": "Sometimes a question gives you a coefficient and hides a number in the bracket as a letter, such as k. You write the coefficient with k still in it, set it equal to the given value, and solve. This is the general-term method run backwards.",
+  "example": {
+   "question": "The coefficient of x in (1 + kx)⁶ is 18. Find k.",
+   "lines": [
+    "The x term is ⁶C₁ × 1⁵ × (kx)¹.",
+    "⁶C₁ = 6, so the term is 6kx.",
+    "Set the coefficient equal to the given value: 6k = 18.",
+    "Divide both sides by 6: k = 3."
+   ],
+   "answer": "k = 3."
+  },
+  "statement": "Write the required term with the unknown kept in. Set its coefficient equal to the given number, and solve. Two choose numbers ⁿCr and ⁿCs with r ≠ s are equal exactly when r + s = n.",
+  "steps": [
+   "Write the term you need with the unknown kept in, using the general term.",
+   "Set its coefficient equal to the value given, and solve that equation.",
+   "If the equation becomes k² = 9, both k = 3 and k = −3 work, because a negative times a negative is positive.",
+   "Choosing r to take is the same as choosing n − r to leave, so ⁿCr = ⁿCₙ₋ᵣ. That is why equal coefficients come in pairs whose r values add to n."
+  ],
+  "chk": "k=sp.symbols('k'); assert sp.binomial(6,1)==6 and sp.solve(6*k-18,k)==[3] and set(sp.solve(k**2-9,k))=={3,-3}"
+ },
+ "N-BIN-product-of-brackets": {
+  "intro": "Some questions multiply a binomial expansion by another short bracket, such as (1 + 2x)(3 − x)⁴, and ask for one coefficient. You do not need the whole product. Only a few pairs of terms multiply to give the power of x you want.",
+  "example": {
+   "question": "Find the coefficient of x in (2 + x)(1 + 3x)⁴.",
+   "lines": [
+    "Expand (1 + 3x)⁴ as far as the x term: 1 + ⁴C₁(3x) + … = 1 + 12x + …",
+    "An x term in the product comes from 2 × 12x or from x × 1.",
+    "2 × 12x = 24x and x × 1 = x.",
+    "Add them: 24x + x = 25x."
+   ],
+   "answer": "25."
+  },
+  "statement": "For the coefficient of xᵏ in (c + dx)(a + bx)ⁿ, take c times the coefficient of xᵏ in the expansion, plus d times the coefficient of xᵏ⁻¹. Only those two pairings produce xᵏ.",
+  "steps": [
+   "Expand the binomial only as far as the powers you need.",
+   "Multiplying out (c + dx)(…) multiplies every term of the expansion by c and, separately, by dx.",
+   "x × xᵏ⁻¹ = xᵏ, so only the xᵏ and xᵏ⁻¹ terms of the expansion can produce xᵏ."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.binomial(4,1)*3==12 and 2*12+1==25 and sp.expand((2+x)*(1+3*x)**4).coeff(x,1)==25"
+ },
+ "N-TRIG-right-triangle": {
+  "intro": "Sine and cosine are defined using the unit circle, the circle of radius 1 centred at the origin. Turn a line from the positive x-axis anticlockwise through an angle θ; it meets the circle at a point P. cos θ is defined as the x-coordinate of P, and sin θ as its y-coordinate. For angles between 0° and 90°, these definitions give the same values as the right-angled triangle ratios from GCSE (SOH CAH TOA).",
+  "example": {
+   "question": "A ramp is 4 m long and rises at 30° to the ground. How high does it rise? Use sin 30° = 0.5.",
+   "lines": [
+    "In the unit circle, the point at 30° is (cos 30°, sin 30°). So the right-angled triangle with hypotenuse 1 has height sin 30°.",
+    "The ramp's triangle has the same angles, so it is that triangle scaled up by a factor of 4.",
+    "Every length scales by 4, so the height is 4 × sin 30° = 4 × 0.5 = 2.",
+    "This matches opposite = hypotenuse × sin θ."
+   ],
+   "answer": "2 m."
+  },
+  "statement": "For an angle θ between 0° and 90° in a right-angled triangle: sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse, tan θ = opposite ÷ adjacent. These agree with the unit-circle definitions.",
+  "steps": [
+   "Place the triangle with the angle θ at the origin and the hypotenuse along the line at angle θ from the positive x-axis.",
+   "It has the same angles as the triangle with hypotenuse 1 inside the unit circle, whose other sides are cos θ (across) and sin θ (up). So the two triangles are similar.",
+   "Similar triangles have equal ratios of sides. So opposite ÷ hypotenuse = sin θ ÷ 1 = sin θ, and the same holds for cos and tan."
+  ],
+  "symbols": [
+   "θ (theta): a Greek letter used as the name of an angle.",
+   "unit circle: the circle of radius 1 centred at the origin (0, 0).",
+   "sin θ: the y-coordinate of the point on the unit circle at angle θ.",
+   "cos θ: the x-coordinate of that point.",
+   "tan θ: sin θ ÷ cos θ.",
+   "hypotenuse: the longest side of a right-angled triangle, opposite the right angle.",
+   "opposite, adjacent: the side across from the angle θ, and the shorter side next to it."
+  ],
+  "chk": "assert sp.sin(sp.pi/6)==sp.Rational(1,2) and 4*sp.Rational(1,2)==2"
+ },
+ "N-TRIG-tan": {
+  "intro": "tan θ is defined as sin θ divided by cos θ. On the unit circle that is the y-coordinate of P divided by its x-coordinate, which is the gradient of the line from the origin to P. When cos θ = 0 that line is vertical, and tan θ does not exist, because you cannot divide by zero.",
+  "example": {
+   "question": "The point P on the unit circle at angle θ is (0.6, 0.8). Find tan θ.",
+   "lines": [
+    "By definition, cos θ = 0.6 and sin θ = 0.8.",
+    "tan θ = 0.8 ÷ 0.6 = 4/3.",
+    "The line from the origin to P goes up 0.8 for 0.6 across, so its gradient is also 4/3.",
+    "At 90°, P = (0, 1), so tan 90° would be 1 ÷ 0, which does not exist."
+   ],
+   "answer": "tan θ = 4/3."
+  },
+  "statement": "tan θ = sin θ ÷ cos θ for every θ where cos θ ≠ 0, so θ is not 90°, 270°, and so on. It equals the gradient of the line from the origin at angle θ.",
+  "steps": [
+   "tan θ is defined as sin θ ÷ cos θ whenever cos θ ≠ 0. For angles between 0° and 90° this equals opposite ÷ adjacent.",
+   "sin θ and cos θ are the y and x of P, so tan θ = y ÷ x. That is the gradient of the line from the origin to P.",
+   "Division by 0 has no answer, so tan θ is undefined wherever cos θ = 0."
+  ],
+  "symbols": [
+   "≡: 'is identically equal to'. It marks an identity, an equation true for every allowed value of the letter, not only some values.",
+   "undefined: has no value."
+  ],
+  "chk": "assert sp.Rational(6,10)**2+sp.Rational(8,10)**2==1 and sp.Rational(8,10)/sp.Rational(6,10)==sp.Rational(4,3) and sp.cos(sp.pi/2)==0"
+ },
+ "N-TRIG-pythagorean": {
+  "intro": "For every angle θ, sin²θ + cos²θ = 1. This is Pythagoras' theorem on the unit circle: P = (cos θ, sin θ) is 1 unit from the origin. It is an identity, true for every θ. So you can always replace sin²θ by 1 − cos²θ, and the other way round.",
+  "example": {
+   "question": "sin θ = 0.6 and θ is between 0° and 90°. Find cos θ.",
+   "lines": [
+    "cos²θ = 1 − sin²θ = 1 − 0.36 = 0.64.",
+    "So cos θ = 0.8 or cos θ = −0.8.",
+    "For an angle between 0° and 90°, P is in the top-right quarter, where x is positive.",
+    "So cos θ = 0.8."
+   ],
+   "answer": "cos θ = 0.8."
+  },
+  "statement": "sin²θ + cos²θ ≡ 1 for every angle θ. Here sin²θ means (sin θ)².",
+  "steps": [
+   "P = (cos θ, sin θ) lies on the unit circle, by the definition of sin and cos.",
+   "Every point on the unit circle satisfies x² + y² = 1, because its distance from the origin is 1.",
+   "Put x = cos θ and y = sin θ into x² + y² = 1."
+  ],
+  "symbols": [
+   "sin²θ: (sin θ)², the sine of θ, squared. It does not mean sin(θ²)."
+  ],
+  "chk": "assert 1-sp.Rational(6,10)**2==sp.Rational(64,100) and sp.sqrt(sp.Rational(64,100))==sp.Rational(8,10) and sp.Rational(6,10)**2==sp.Rational(36,100)"
+ },
+ "N-TRIG-exact-45": {
+  "intro": "sin 45°, cos 45° and tan 45° have exact values. You find them from a right-angled triangle whose two shorter sides are equal. Because those two sides are equal, sin 45° and cos 45° are equal too.",
+  "example": {
+   "question": "Find sin 45°, cos 45° and tan 45° from a right-angled triangle whose two shorter sides are both 1.",
+   "lines": [
+    "The two shorter sides are equal, so the two other angles are equal. They add to 90°, so each is 45°.",
+    "Hypotenuse by Pythagoras: √(1² + 1²) = √2.",
+    "sin 45° = opposite ÷ hypotenuse = 1/√2, and cos 45° = adjacent ÷ hypotenuse = 1/√2.",
+    "Multiply top and bottom by √2: 1/√2 = √2/2 ≈ 0.707.",
+    "tan 45° = 1 ÷ 1 = 1."
+   ],
+   "answer": "sin 45° = cos 45° = √2/2; tan 45° = 1."
+  },
+  "statement": "sin 45° = cos 45° = 1/√2 = √2/2, and tan 45° = 1.",
+  "steps": [
+   "A right-angled triangle with two equal sides has two equal angles that add to 90°, so both are 45°.",
+   "Pythagoras gives the hypotenuse: √(1 + 1) = √2.",
+   "Read off the ratios from the triangle.",
+   "1/√2 = √2/2, by multiplying top and bottom by √2 (rationalising the denominator)."
+  ],
+  "symbols": [
+   "rationalise the denominator: rewrite a fraction so there is no square root on the bottom."
+  ],
+  "chk": "assert sp.sqrt(1**2+1**2)==sp.sqrt(2) and 1/sp.sqrt(2)==sp.sqrt(2)/2 and sp.sin(sp.pi/4)==sp.sqrt(2)/2==sp.cos(sp.pi/4) and round(float(sp.sqrt(2)/2),3)==0.707 and sp.tan(sp.pi/4)==1"
+ },
+ "N-TRIG-exact-30-60": {
+  "intro": "sin, cos and tan of 30° and 60° have exact values involving √3. You can derive them by cutting an equilateral triangle in half. Exact means written with fractions and square roots, not a rounded decimal. When a question says 'give the exact value', a calculator decimal will not do.",
+  "example": {
+   "question": "Find sin 60°, cos 60° and tan 30° from an equilateral triangle with sides of length 2.",
+   "lines": [
+    "Cut it from one corner to the middle of the opposite side. This makes a right-angled triangle with angles 30°, 60° and 90°.",
+    "Its hypotenuse is 2 and its shortest side is half of 2, which is 1.",
+    "The third side, by Pythagoras: √(2² − 1²) = √3.",
+    "sin 60° = opposite ÷ hypotenuse = √3/2, and cos 60° = 1/2.",
+    "tan 30° = opposite ÷ adjacent = 1/√3."
+   ],
+   "answer": "sin 60° = √3/2, cos 60° = 1/2, tan 30° = 1/√3."
+  },
+  "statement": "sin 30° = 1/2, cos 30° = √3/2, tan 30° = 1/√3. sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3.",
+  "steps": [
+   "An equilateral triangle has three 60° angles. The line from a corner to the midpoint of the opposite side cuts that angle in half (30°) and meets the side at 90°.",
+   "Pythagoras gives the third side: √(4 − 1) = √3.",
+   "Read off the ratios of opposite, adjacent and hypotenuse."
+  ],
+  "symbols": [
+   "exact value: a value written with fractions and roots, such as √3/2, not a rounded decimal.",
+   "equilateral triangle: a triangle with all three sides equal, so all three angles are 60°."
+  ],
+  "chk": "assert sp.sqrt(2**2-1**2)==sp.sqrt(3) and sp.sin(sp.pi/3)==sp.sqrt(3)/2 and sp.cos(sp.pi/3)==sp.Rational(1,2) and sp.tan(sp.pi/6)==1/sp.sqrt(3)"
+ },
+ "N-TRIG-axes": {
+  "intro": "At 0°, 90°, 180° and 270°, the point P on the unit circle sits on an axis, so its coordinates are 0, 1 or −1. You can read sin and cos straight off these points instead of memorising a table.",
+  "example": {
+   "question": "Find sin 90°, cos 90°, sin 180° and cos 180°.",
+   "lines": [
+    "At 90°, P is straight up at (0, 1). So cos 90° = 0 and sin 90° = 1.",
+    "At 180°, P is on the left at (−1, 0). So cos 180° = −1 and sin 180° = 0.",
+    "tan 180° = 0 ÷ (−1) = 0, but tan 90° = 1 ÷ 0 is undefined."
+   ],
+   "answer": "sin 90° = 1, cos 90° = 0, sin 180° = 0, cos 180° = −1."
+  },
+  "statement": "sin 0° = 0, sin 90° = 1, sin 180° = 0, sin 270° = −1. cos 0° = 1, cos 90° = 0, cos 180° = −1, cos 270° = 0. tan 0° = tan 180° = 0, and tan 90° and tan 270° are undefined.",
+  "steps": [
+   "Read the coordinates of P at each quarter turn: (1, 0), (0, 1), (−1, 0) and (0, −1).",
+   "tan = sin ÷ cos, which is undefined where cos = 0, at 90° and 270°."
+  ],
+  "chk": "assert (sp.cos(sp.pi/2),sp.sin(sp.pi/2))==(0,1) and (sp.cos(sp.pi),sp.sin(sp.pi))==(-1,0) and sp.tan(sp.pi)==0"
+ },
+ "N-TRIG-range": {
+  "intro": "sin θ and cos θ are coordinates of a point on a circle of radius 1. So they can never be bigger than 1 or smaller than −1. That means an equation such as cos x = −3 has no solutions. tan θ is a gradient, and it can be any number.",
+  "example": {
+   "question": "Solve (cos x − 2)(2cos x − 1) = 0 for 0° ≤ x < 360°.",
+   "lines": [
+    "A product is zero only when one of its factors is zero. So cos x = 2 or cos x = 0.5.",
+    "cos x = 2 is impossible, because cos x is never more than 1.",
+    "cos x = 0.5 gives x = 60° and x = 360° − 60° = 300°."
+   ],
+   "answer": "x = 60° or x = 300°."
+  },
+  "statement": "For every θ, −1 ≤ sin θ ≤ 1 and −1 ≤ cos θ ≤ 1. So equations such as sin x = 1.5 have no solutions. tan θ can take any value.",
+  "steps": [
+   "sin θ and cos θ are the coordinates of a point on the circle of radius 1.",
+   "x² + y² = 1 and y² is never negative, so x² is at most 1. That means −1 ≤ x ≤ 1, and the same argument works for y.",
+   "tan θ is the gradient of the line from the origin to P. As θ turns, this line takes every possible gradient."
+  ],
+  "symbols": [
+   "≤: 'less than or equal to'. −1 ≤ sin θ ≤ 1 means sin θ is between −1 and 1, including both."
+  ],
+  "chk": "assert sp.cos(sp.pi/3)==sp.Rational(1,2)==sp.cos(sp.rad(300)) and 360-60==300"
+ },
+ "N-TRIG-symmetry": {
+  "intro": "Several angles share the same sine or cosine, because the unit circle is symmetric. Reflecting P in the y-axis keeps its height, so θ and 180° − θ have the same sine. Reflecting P in the x-axis keeps its x-coordinate, so θ and −θ have the same cosine. These facts are how you find the second solution of a trig equation.",
+  "example": {
+   "question": "sin 30° = 0.5. Find another angle between 0° and 360° with sine 0.5, and another with the same cosine as 30°.",
+   "lines": [
+    "P at 30° has height 0.5.",
+    "Reflect P in the y-axis: same height, at angle 180° − 30° = 150°. So sin 150° = 0.5.",
+    "Reflect P in the x-axis: same x-coordinate, at angle −30° (30° clockwise).",
+    "Turning −30° ends at the same place as turning 360° − 30° = 330°. So cos 330° = cos 30°."
+   ],
+   "answer": "sin 150° = 0.5, and cos 330° = cos 30°."
+  },
+  "statement": "sin(180° − θ) = sin θ. cos(−θ) = cos θ, so cos(360° − θ) = cos θ. tan(180° + θ) = tan θ. From 0° to 90° all three are positive. From 90° to 180° only sin is positive, from 180° to 270° only tan, and from 270° to 360° only cos.",
+  "steps": [
+   "Reflecting P(cos θ, sin θ) in the y-axis gives (−cos θ, sin θ), the point at angle 180° − θ. So sin(180° − θ) = sin θ.",
+   "Reflecting in the x-axis gives (cos θ, −sin θ), the point at angle −θ. So cos(−θ) = cos θ.",
+   "Turning P through 180° gives (−cos θ, −sin θ). Both coordinates change sign, so tan = sin ÷ cos does not change.",
+   "A horizontal line y = k with −1 < k < 1 meets the circle at exactly two points. So these are the only two solutions in one full turn."
+  ],
+  "symbols": [
+   "quadrant: one of the four quarters of the plane made by the axes, numbered anticlockwise starting from the top right.",
+   "−θ: the angle θ measured clockwise instead of anticlockwise."
+  ],
+  "chk": "assert sp.sin(sp.pi/6)==sp.Rational(1,2)==sp.sin(sp.rad(150)) and sp.cos(sp.rad(330))==sp.cos(sp.pi/6) and 180-30==150 and 360-30==330"
+ },
+ "N-TRIG-period": {
+  "intro": "A function is periodic if its values repeat after a fixed step, called the period. Turning a further 360° brings P back to the same point, so sin and cos repeat every 360°. tan repeats every 180°. This is why a trig equation has infinitely many solutions, and why questions give an interval to search in.",
+  "example": {
+   "question": "Find every x with −360° ≤ x < 360° and sin x = sin 30°, using symmetry and the period.",
+   "lines": [
+    "Symmetry gives two angles in one turn: 30° and 180° − 30° = 150°.",
+    "Subtract 360° from each: −330° and −210°. Both are in the interval.",
+    "Adding 360° would give 390° and 510°, which are outside the interval."
+   ],
+   "answer": "x = −330°, −210°, 30°, 150°."
+  },
+  "statement": "sin(θ + 360°) = sin θ and cos(θ + 360°) = cos θ, so their period is 360°. tan(θ + 180°) = tan θ, so its period is 180°. Adding or subtracting whole periods to one solution gives all the others.",
+  "steps": [
+   "Turning a further 360° brings P back to exactly the same point.",
+   "So the coordinates of P, which are cos θ and sin θ, repeat every 360°.",
+   "A half-turn changes the sign of both coordinates, which leaves tan unchanged. So tan repeats every 180°."
+  ],
+  "symbols": [
+   "period: the length of the smallest step after which a function's values repeat.",
+   "interval: a range of values, such as 0° ≤ x < 360°, meaning from 0° up to but not including 360°."
+  ],
+  "chk": "assert all(sp.sin(sp.rad(a))==sp.Rational(1,2) for a in (30,150,-330,-210)) and 30-360==-330 and 150-360==-210 and 180-30==150"
+ },
+ "N-TRIG-graphs": {
+  "intro": "The graph of y = sin x plots the height of P as the angle x turns. It is a wave: 0 at 0°, up to 1 at 90°, back to 0 at 180°, down to −1 at 270°, and 0 again at 360°. Then it repeats. y = cos x plots the x-coordinate of P, which is the same wave shifted 90° to the left. y = tan x has vertical asymptotes where cos x = 0.",
+  "example": {
+   "question": "Use the graph of y = sin x to find how many solutions sin x = 0.3 has for 0° ≤ x ≤ 720°.",
+   "lines": [
+    "Between 0° and 180°, the wave rises above 0.3 and comes back down, crossing the height 0.3 twice.",
+    "Between 180° and 360°, the wave is below 0, so it never reaches 0.3.",
+    "The graph repeats from 360° to 720°, giving 2 more crossings.",
+    "Total: 4 solutions (about 17.5°, 162.5°, 377.5° and 522.5°)."
+   ],
+   "answer": "4 solutions."
+  },
+  "statement": "y = sin x is a wave through (0, 0), with maximum 1 at 90°, minimum −1 at 270° and period 360°. y = cos x is the same wave shifted 90° left, starting at (0, 1). y = tan x passes through (0, 0), has period 180°, and has vertical asymptotes at x = 90°, 270°, and so on.",
+  "steps": [
+   "Plot the y-coordinate of P (for sin) or the x-coordinate (for cos) as θ turns.",
+   "Draw one turn using the symmetries, then repeat it every period.",
+   "tan x = sin x ÷ cos x, so it has vertical asymptotes where cos x = 0."
+  ],
+  "symbols": [
+   "asymptote: a line that a graph gets closer and closer to but never reaches."
+  ],
+  "chk": "import math; a=math.degrees(math.asin(0.3)); sols=[a,180-a,a+360,540-a]; assert all(0<=s<=720 and abs(math.sin(math.radians(s))-0.3)<1e-12 for s in sols) and len(sols)==4 and [round(s,1) for s in sols]==[17.5,162.5,377.5,522.5]"
+ },
+ "N-TRIG-solve-basic": {
+  "intro": "To solve sin x = k means to find every angle x in the given interval whose sine is k. The calculator's sin⁻¹ key gives only one of these, called the principal value. You find the rest with the symmetry of the circle and the period.",
+  "example": {
+   "question": "Solve cos x = 0.5 for 0° ≤ x < 360°.",
+   "lines": [
+    "cos⁻¹(0.5) = 60°. This is the principal value.",
+    "The same x-coordinate comes from reflecting in the x-axis, so the other angle is 360° − 60° = 300°.",
+    "Adding or subtracting 360° to 60° or 300° goes outside the interval.",
+    "Check: cos 300° = 0.5."
+   ],
+   "answer": "x = 60° or x = 300°."
+  },
+  "statement": "Find the principal value α from the calculator. Then sin x = k gives x = α or 180° − α. cos x = k gives x = α or 360° − α. tan x = k gives x = α + 180° × any whole number. Add or subtract 360° (180° for tan) until every solution in the interval is found.",
+  "steps": [
+   "The calculator gives one angle, from a fixed range: −90° to 90° for sin⁻¹ and tan⁻¹, and 0° to 180° for cos⁻¹.",
+   "The symmetry of the circle gives the second solution in each full turn.",
+   "Adding or subtracting the period gives all the other solutions."
+  ],
+  "symbols": [
+   "sin⁻¹ k: the angle between −90° and 90° whose sine is k (also called arcsin). It does not mean 1 ÷ sin k.",
+   "cos⁻¹ k: the angle between 0° and 180° whose cosine is k.",
+   "tan⁻¹ k: the angle between −90° and 90° whose tangent is k.",
+   "principal value: the one angle the calculator gives."
+  ],
+  "exam_plain": "Give every solution in the interval, and none outside it. Answers that are not exact go to 3 significant figures; for angles in degrees, 1 decimal place is also accepted.",
+  "chk": "assert sp.acos(sp.Rational(1,2))==sp.pi/3 and sp.cos(sp.rad(300))==sp.Rational(1,2) and 360-60==300"
+ },
+ "N-TRIG-multiple-angle": {
+  "intro": "Equations such as sin 2x = 0.5 involve the sine of a multiple of x. As x runs from 0° to 360°, 2x runs from 0° to 720°, which is two full turns, so there are twice as many solutions. The safe method is to call u = 2x, change the interval to match, solve for u, then convert back to x.",
+  "example": {
+   "question": "Solve sin 2x = 0.5 for 0° ≤ x < 360°.",
+   "lines": [
+    "Let u = 2x. Since 0° ≤ x < 360°, the interval for u is 0° ≤ u < 720°.",
+    "sin u = 0.5: the principal value is 30°, and symmetry gives 180° − 30° = 150°.",
+    "Add 360° to each, staying below 720°: 390° and 510°.",
+    "Halve each value of u to get x: 15°, 75°, 195°, 255°."
+   ],
+   "answer": "x = 15°, 75°, 195°, 255°."
+  },
+  "statement": "To solve sin 2x = k for 0° ≤ x < 360°, let u = 2x, so 0° ≤ u < 720°. Find every u, then halve. For sin(x + 30°) = k, let u = x + 30°, so 30° ≤ u < 390°. Find every u, then subtract 30°.",
+  "steps": [
+   "Writing u = 2x turns the equation into a basic one in u.",
+   "If 0 ≤ x < 360, multiplying by 2 gives 0 ≤ 2x < 720. Multiplying by a positive number keeps the order.",
+   "Solve the basic equation over this wider interval, then convert each u back to x."
+  ],
+  "chk": "assert all(abs(float(sp.sin(sp.rad(2*a)))-0.5)<1e-12 for a in (15,75,195,255)) and [u/2 for u in (30,150,390,510)]==[15,75,195,255] and 30+360==390 and 150+360==510"
+ },
+ "N-TRIG-identity-quadratic": {
+  "intro": "Some trig equations mix sin and cos, such as 2sin²x + cos x − 1 = 0. Using sin²x = 1 − cos²x, you rewrite everything in terms of cos x alone. The result is a quadratic equation in cos x, which you solve and then turn back into angles.",
+  "example": {
+   "question": "Solve 2sin²x + cos x − 1 = 0 for 0° ≤ x < 360°.",
+   "lines": [
+    "Replace sin²x with 1 − cos²x: 2(1 − cos²x) + cos x − 1 = 0.",
+    "Expand and tidy: 2 − 2cos²x + cos x − 1 = 0, so 2cos²x − cos x − 1 = 0.",
+    "Factorise, treating cos x as one unknown: (2cos x + 1)(cos x − 1) = 0.",
+    "cos x = −1/2 or cos x = 1. Both lie between −1 and 1, so both are possible.",
+    "cos x = 1 gives x = 0°. cos x = −1/2 gives x = 120° and 360° − 120° = 240°."
+   ],
+   "answer": "x = 0°, 120°, 240°."
+  },
+  "statement": "If an equation contains sin²x and cos x (or cos²x and sin x), replace the square using sin²x = 1 − cos²x (or cos²x = 1 − sin²x). This gives a quadratic in one trig function. Solve it, reject values outside −1 to 1, then solve each basic equation.",
+  "steps": [
+   "cos²x = 1 − sin²x is true for every x, so substituting it does not change the solutions.",
+   "The equation is now a quadratic in one unknown, s = sin x.",
+   "Reject any value of s outside −1 to 1, because sin x can never take it.",
+   "Solve each remaining equation of the form sin x = k."
+  ],
+  "chk": "c=sp.symbols('c'); assert sp.expand(2*(1-c**2)+c-1)==-2*c**2+c+1 and set(sp.solve(2*c**2-c-1,c))=={sp.Rational(-1,2),1} and all(abs(float(2*sp.sin(sp.rad(a))**2+sp.cos(sp.rad(a))-1))<1e-12 for a in (0,120,240)) and 360-120==240"
+ },
+ "N-TRIG-tan-form": {
+  "intro": "An equation such as 3 sin x = 4 cos x has sin and cos but no squares. Dividing both sides by cos x turns it into tan x = a number, because sin x ÷ cos x = tan x. That division is safe here, because no solution has cos x = 0.",
+  "example": {
+   "question": "Solve sin x = cos x for 0° ≤ x < 360°.",
+   "lines": [
+    "Divide both sides by cos x: tan x = 1.",
+    "tan⁻¹(1) = 45°.",
+    "tan repeats every 180°: 45° + 180° = 225°.",
+    "Check that cos x = 0 gives no solution: then sin x = 1 or −1, and the equation would say ±1 = 0, which is false."
+   ],
+   "answer": "x = 45° or x = 225°."
+  },
+  "statement": "If a sin x = b cos x with a ≠ 0, divide by a cos x to get tan x = b/a. Dividing by cos x is safe, because cos x = 0 would force sin x = 0 too, which never happens.",
+  "steps": [
+   "sin x ÷ cos x = tan x.",
+   "If cos x = 0, then sin x = 1 or −1. In 3 sin x = 4 cos x that would read ±3 = 0, which is false. So no solution is lost by dividing by cos x.",
+   "Solve tan x = b/a as a basic equation."
+  ],
+  "chk": "assert sp.atan(1)==sp.pi/4 and sp.tan(sp.rad(225))==1 and 45+180==225"
+ },
+ "N-TRIG-identity-proof": {
+  "intro": "An identity is an equation that is true for every allowed value of the letter, such as sin²x + cos²x ≡ 1. To prove one, start with one side and change it, one justified step at a time, until it becomes the other side. You may not start by assuming the two sides are equal.",
+  "example": {
+   "question": "Prove that sin x tan x + cos x ≡ 1/cos x.",
+   "lines": [
+    "Start with the left-hand side (LHS): sin x tan x + cos x.",
+    "Replace tan x with sin x/cos x: sin²x/cos x + cos x.",
+    "Write cos x as cos²x/cos x so both parts have the same bottom: (sin²x + cos²x)/cos x.",
+    "sin²x + cos²x = 1, so this is 1/cos x, which is the right-hand side (RHS)."
+   ],
+   "answer": "LHS ≡ RHS, for every x with cos x ≠ 0."
+  },
+  "statement": "To prove A ≡ B, start from one side, usually the more complicated one. Change it step by step, using known identities and algebra, until it becomes the other side. Do not work on both sides at once.",
+  "steps": [
+   "A proof is a chain of equal expressions from the left-hand side to the right-hand side, with each step justified.",
+   "Replace 1 − cos²x with sin²x, using sin²x + cos²x = 1.",
+   "Cancel only factors that multiply the whole top and the whole bottom of a fraction.",
+   "Replace sin x ÷ cos x with tan x."
+  ],
+  "symbols": [
+   "LHS, RHS: the left-hand side and the right-hand side of the identity.",
+   "proof: a chain of statements, each following from earlier ones or known results, ending at what you wanted to show."
+  ],
+  "exam_plain": "Write each line as LHS = … and finish with = RHS. Working on both sides at once and reaching something true, such as 0 = 0, is not a valid proof unless every step can be reversed.",
+  "chk": "x=sp.symbols('x'); assert sp.simplify(sp.sin(x)*sp.tan(x)+sp.cos(x)-1/sp.cos(x))==0"
+ },
+ "N-TRIG-sine-rule": {
+  "intro": "The sine rule says that in any triangle, each side divided by the sine of the opposite angle gives the same number. You use it when you know two angles and a side, or two sides and an angle that is not between them.",
+  "example": {
+   "question": "In triangle ABC, a = 4, b = 6 and angle A = 30°. Find sin B, and B if B is acute. Use sin 30° = 0.5.",
+   "lines": [
+    "Sine rule: b/sin B = a/sin A.",
+    "a/sin A = 4 ÷ 0.5 = 8, so 6/sin B = 8.",
+    "So sin B = 6 ÷ 8 = 0.75.",
+    "B = sin⁻¹(0.75) ≈ 48.6°."
+   ],
+   "answer": "sin B = 0.75; B ≈ 48.6°. (B ≈ 131.4° is also possible here: see the ambiguous case.)"
+  },
+  "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C.",
+  "steps": [
+   "Drop a perpendicular of height h from C to the line AB. The two right-angled triangles give h = b sin A and h = a sin B.",
+   "If B is obtuse, h = a sin(180° − B), which equals a sin B. So the same equation holds.",
+   "So b sin A = a sin B. Divide both sides by sin A × sin B to get a/sin A = b/sin B. A perpendicular from A gives the third ratio the same way."
+  ],
+  "symbols": [
+   "acute angle: an angle between 0° and 90°."
+  ],
+  "chk": "B=float(sp.deg(sp.asin(sp.Rational(3,4)))); assert 4/sp.Rational(1,2)==8 and sp.Rational(6,8)==sp.Rational(3,4) and round(B,1)==48.6 and round(180-B,1)==131.4"
+ },
+ "N-TRIG-sine-rule-ambiguous": {
+  "intro": "When the sine rule gives you sin B, there are usually two angles between 0° and 180° with that sine: one angle and 180° minus it. If both still fit in the triangle, whose angles must add to 180°, then two different triangles match the information. This is called the ambiguous case.",
+  "example": {
+   "question": "In triangle ABC, a = 4, b = 6 and A = 30°. Find the possible values of B. Use sin 30° = 0.5.",
+   "lines": [
+    "Sine rule: sin B = b sin A ÷ a = 6 × 0.5 ÷ 4 = 0.75.",
+    "sin⁻¹(0.75) ≈ 48.6°.",
+    "The other angle with the same sine is 180° − 48.6° = 131.4°.",
+    "Check there is room: 30° + 131.4° = 161.4°, which is less than 180°. So this triangle exists too."
+   ],
+   "answer": "B ≈ 48.6° or B ≈ 131.4°: two different triangles."
+  },
+  "statement": "When the sine rule gives sin B = k with 0 < k < 1, B could be α or 180° − α. Both are valid if the angles still add to less than 180°, and then two different triangles fit the data.",
+  "steps": [
+   "The sine rule gives sin B.",
+   "sin B = k (with 0 < k < 1) has two solutions between 0° and 180°: α and 180° − α.",
+   "A triangle's angles add to 180°, so keep a solution only if A + B < 180°."
+  ],
+  "symbols": [
+   "ambiguous: having more than one possible meaning or answer."
+  ],
+  "chk": "B=float(sp.deg(sp.asin(sp.Rational(3,4)))); assert 6*sp.Rational(1,2)/4==sp.Rational(3,4) and round(B,1)==48.6 and round(180-B,1)==131.4 and 30+(180-B)<180 and round(30+180-B,1)==161.4"
+ },
+ "N-TRIG-cosine-rule": {
+  "intro": "The cosine rule links the three sides of any triangle, not only right-angled ones, with one of its angles. It is Pythagoras' theorem with a correction term for when the angle is not 90°. You use it when you know two sides and the angle between them, or all three sides.",
+  "example": {
+   "question": "A triangle has sides b = 3 and c = 5, and the angle A between them is 60°. Find side a. Use cos 60° = 0.5.",
+   "lines": [
+    "Cosine rule: a² = b² + c² − 2bc cos A.",
+    "a² = 3² + 5² − 2 × 3 × 5 × 0.5.",
+    "a² = 9 + 25 − 15 = 19.",
+    "a = √19 ≈ 4.36."
+   ],
+   "answer": "a = √19 ≈ 4.36."
+  },
+  "statement": "a² = b² + c² − 2bc cos A. Rearranged to find an angle: cos A = (b² + c² − a²) ÷ (2bc). When A = 90°, cos A = 0 and the rule becomes Pythagoras' theorem.",
+  "steps": [
+   "Put A at the origin and C at (b, 0). B is at distance c along the line at angle A, so B = (c cos A, c sin A).",
+   "Side a is the distance from B to C. By the distance formula, a² = (c cos A − b)² + (c sin A)².",
+   "Expanding gives c²cos²A − 2bc cos A + b² + c²sin²A, which is b² + c²(sin²A + cos²A) − 2bc cos A.",
+   "sin²A + cos²A = 1, so a² = b² + c² − 2bc cos A. This holds for any angle A, whether it is less or more than 90°."
+  ],
+  "symbols": [
+   "a, b, c and A, B, C: the usual labels in a triangle. Side a is opposite angle A, b is opposite B, and c is opposite C.",
+   "obtuse angle: an angle between 90° and 180°."
+  ],
+  "exam_plain": "To find an angle, use cos A = (b² + c² − a²) ÷ (2bc), then cos⁻¹. A negative cosine means the angle is obtuse.",
+  "chk": "assert 3**2+5**2-2*3*5*sp.Rational(1,2)==19 and 9+25-15==19 and round(float(sp.sqrt(19)),2)==4.36 and sp.cos(sp.pi/3)==sp.Rational(1,2)"
+ },
+ "N-TRIG-area": {
+  "intro": "The area of a triangle is ½ × base × perpendicular height. If you know two sides and the angle between them, the height is one side times the sine of that angle. That gives area = ½ab sin C, with no need to find the height separately.",
+  "example": {
+   "question": "Find the area of a triangle with sides 4 cm and 10 cm and the angle between them 30°. Use sin 30° = 0.5.",
+   "lines": [
+    "Area = ½ × 4 × 10 × sin 30°.",
+    "= ½ × 4 × 10 × 0.5.",
+    "= 10."
+   ],
+   "answer": "10 cm²."
+  },
+  "statement": "The area of a triangle with sides a and b and the angle C between them is ½ab sin C.",
+  "steps": [
+   "The area of a triangle is ½ × base × perpendicular height.",
+   "Take side a as the base. The height from the opposite corner is b sin C, by the right-angled triangle meaning of sine.",
+   "If C is obtuse, the height is b sin(180° − C), which equals b sin C. So the same formula works."
+  ],
+  "symbols": [
+   "included angle: the angle between the two given sides."
+  ],
+  "chk": "assert sp.Rational(1,2)*4*10*sp.sin(sp.pi/6)==10"
+ },
+ "N-TRIG-triangle-strategy": {
+  "intro": "Three tools find missing sides, angles and areas in any triangle: the sine rule, the cosine rule and ½ab sin C. Each one needs a particular set of known facts. Choosing the right one means matching it to what you know.",
+  "example": {
+   "question": "A triangle has sides 3 and 8 with an angle of 60° between them. Find the third side and the area. Use cos 60° = 1/2 and sin 60° = √3/2.",
+   "lines": [
+    "You know two sides and the angle between them, so use the cosine rule for the third side.",
+    "Third side² = 3² + 8² − 2 × 3 × 8 × cos 60° = 9 + 64 − 24 = 49.",
+    "Third side = √49 = 7.",
+    "Area = ½ × 3 × 8 × sin 60° = 12 × √3/2 = 6√3 ≈ 10.4."
+   ],
+   "answer": "Third side 7; area 6√3 ≈ 10.4."
+  },
+  "statement": "Two angles and a side, or two sides and an angle not between them: sine rule. Two sides and the angle between them, or three sides: cosine rule. Area from two sides and the angle between them: ½ab sin C. Keep unrounded values for later steps.",
+  "steps": [
+   "Each rule needs specific known values. The sine rule needs a side together with the angle opposite it.",
+   "The cosine rule works with two sides and the included angle, or with all three sides.",
+   "The area formula needs two sides and the included angle.",
+   "Rounding early changes later answers. So keep full calculator values and round only at the end, to 3 significant figures unless told otherwise."
+  ],
+  "symbols": [
+   "SAS: two sides and the included angle are known.",
+   "SSS: all three sides are known."
+  ],
+  "chk": "assert 3**2+8**2-2*3*8*sp.cos(sp.pi/3)==49 and 9+64-24==49 and sp.sqrt(49)==7 and sp.Rational(1,2)*3*8*sp.sin(sp.pi/3)==6*sp.sqrt(3) and round(float(6*sp.sqrt(3)),1)==10.4"
+ },
+ "N-TRIG-models": {
+  "intro": "A trigonometric model uses a sine or cosine to describe something that rises and falls in a repeating cycle, such as the depth of a tide. In h = p + q sin(kt)°, the sine swings between −1 and 1, so h swings between p − q and p + q. The period, the time one full cycle takes, is 360 ÷ k.",
+  "example": {
+   "question": "The temperature T (°C) in a room t hours after noon is modelled by T = 20 + 4 sin(15t)°. Find the greatest and least temperatures, when the greatest first happens, and the period.",
+   "lines": [
+    "sin(15t)° is at most 1, so the greatest T is 20 + 4 × 1 = 24.",
+    "sin u = 1 first when u = 90°, so 15t = 90 and t = 6.",
+    "sin repeats when its angle grows by 360°. 15t grows by 360 when t grows by 360 ÷ 15 = 24.",
+    "sin(15t)° is at least −1, so the least T is 20 − 4 = 16."
+   ],
+   "answer": "Greatest 24 °C, first at t = 6 (6 pm). Least 16 °C. Period 24 hours."
+  },
+  "statement": "A model h = p + q sin(kt)° swings between p − q and p + q, with period 360/k. The maximum is where sin(kt)° = 1 and the minimum where sin(kt)° = −1. 'When does h equal a value?' means solving a trig equation.",
+  "steps": [
+   "−1 ≤ sin ≤ 1, so the model stays between p − q and p + q.",
+   "sin u = 1 first at u = 90°.",
+   "sin(kt) repeats when kt increases by 360°, which is when t increases by 360/k.",
+   "To find when h takes a given value, solve a trig equation in kt over the widened interval.",
+   "A model is a simplification, so check whether a perfectly repeating cycle is realistic."
+  ],
+  "chk": "assert 20+4*sp.sin(sp.rad(15*6))==24 and sp.Rational(360,15)==24 and 20-4==16 and 15*6==90"
+ },
+ "N-EXP-function": {
+  "intro": "An exponential function is a function of the form y = aˣ, where the base a is a fixed positive number and the variable x is the power. For positive whole x, aˣ means x copies of a multiplied together. Negative and fractional powers are defined by the index laws you met earlier. aˣ is always positive, and every such graph passes through (0, 1). Exponential functions describe quantities that multiply by the same factor in each equal step of x.",
+  "example": {
+   "question": "Make a table of 2ˣ for x = −2, −1, 0, 1, 2, 3.",
+   "lines": [
+    "2⁻² = 1/2² = 1/4, because a negative power means the reciprocal (1 divided by it).",
+    "2⁻¹ = 1/2.",
+    "2⁰ = 1, because any non-zero number to the power 0 is 1.",
+    "2¹ = 2, 2² = 4 and 2³ = 8.",
+    "Each step of 1 in x doubles y, and y never reaches 0."
+   ],
+   "answer": "0.25, 0.5, 1, 2, 4, 8."
+  },
+  "statement": "For a > 0, aˣ is defined for every real x. aˣ > 0 always. a⁰ = 1, so the graph passes through (0, 1). For a > 1 it increases; for 0 < a < 1 it decreases. The x-axis is an asymptote.",
+  "steps": [
+   "Fractional powers are defined by the index laws, so that a^(1/2) = √a, and so on.",
+   "Irrational powers such as 2^√2 are filled in as the limit of nearby fractional powers. This works because the number line has no gaps.",
+   "a⁰ = 1, so every graph y = aˣ passes through (0, 1).",
+   "a⁻ˣ = 1/aˣ. So for large negative x the values are tiny but still positive: the graph gets ever closer to the x-axis (y = 0) without touching it."
+  ],
+  "symbols": [
+   "aˣ: a raised to the power x. a is the base and x is the index (power or exponent).",
+   "exponential function: a function y = aˣ with a fixed positive base and the variable in the power.",
+   "asymptote: a line that a graph gets closer and closer to but never reaches.",
+   "x → −∞: x becomes more and more negative without any limit."
+  ],
+  "chk": "assert [sp.Integer(2)**k for k in (-2,-1,0,1,2,3)]==[sp.Rational(1,4),sp.Rational(1,2),1,2,4,8]"
+ },
+ "N-EXP-e-derivative": {
+  "intro": "The gradient of a curve at a point is defined as the limit of the gradients of chords from that point, as the chord's length shrinks to zero. This is called the derivative. The number e was chosen so that y = eˣ has gradient exactly 1 at x = 0. From that one choice it follows that the gradient of eˣ at every point equals its height, eˣ. That is why e is the base used in calculus and in growth models.",
+  "example": {
+   "question": "Estimate the gradient of y = eˣ at x = 1 with a short chord, and compare it with e¹.",
+   "lines": [
+    "Chord from x = 1 to x = 1.001: gradient = (e^1.001 − e¹) ÷ 0.001.",
+    "Calculator: e^1.001 ≈ 2.721001 and e¹ ≈ 2.718282.",
+    "Gradient ≈ 0.0027196 ÷ 0.001 ≈ 2.720.",
+    "That is close to e ≈ 2.718, the height of the curve at x = 1. Shorter chords get closer still."
+   ],
+   "answer": "About 2.720, close to e ≈ 2.718."
+  },
+  "statement": "The derivative of eˣ is eˣ: at every point on y = eˣ, the gradient equals the height.",
+  "steps": [
+   "The derivative is defined as the limit of the chord gradients (e^(x+h) − eˣ)/h as h shrinks to 0.",
+   "e^(x+h) = eˣ × eʰ, by the index law for multiplying.",
+   "So the chord gradient is eˣ × (eʰ − 1)/h. eˣ does not depend on h, so it comes outside the limit.",
+   "(eʰ − 1)/h is the chord gradient of eˣ at x = 0, and its limit is 1 by the definition of e. So the gradient is eˣ × 1 = eˣ."
+  ],
+  "symbols": [
+   "chord: a straight segment joining two points on a curve.",
+   "h → 0: h gets closer and closer to 0 without being 0.",
+   "lim: limit, the single value a quantity settles towards.",
+   "derivative: the gradient of a curve at a point, defined as the limit of chord gradients.",
+   "d/dx: 'the derivative with respect to x'. dy/dx is the gradient of y as x changes."
+  ],
+  "chk": "import math; g=(math.exp(1.001)-math.exp(1))/0.001; assert abs(math.exp(1.001)-2.721001)<1e-6 and abs(math.exp(1)-2.718282)<1e-6 and abs(g-2.7196)<1e-4 and round(g,3)==2.720 and abs((math.exp(1.001)-math.exp(1))-0.0027196)<1e-7"
+ },
+ "N-EXP-ekx": {
+  "intro": "For y = e^(kx), where k is a fixed number, the gradient is k times e^(kx). The k comes out in front because x is multiplied by k inside the power, so the power changes k times as fast as x does. This covers growth (k > 0) and decay (k < 0).",
+  "example": {
+   "question": "Find the gradient of y = e^(3x) at x = 0, and of y = 5e^(−x) at x = 0.",
+   "lines": [
+    "For e^(3x), k = 3, so dy/dx = 3e^(3x). At x = 0: 3e⁰ = 3 × 1 = 3.",
+    "For 5e^(−x), k = −1, so dy/dx = 5 × (−1)e^(−x) = −5e^(−x).",
+    "At x = 0: −5 × e⁰ = −5 × 1 = −5."
+   ],
+   "answer": "3 and −5."
+  },
+  "statement": "d/dx(e^(kx)) = k e^(kx) for any constant k.",
+  "steps": [
+   "The chord gradient is (e^(k(x+h)) − e^(kx))/h, which factorises as e^(kx)(e^(kh) − 1)/h.",
+   "Write (e^(kh) − 1)/h as k × (e^(kh) − 1)/(kh). As h shrinks to 0 so does kh, so the limit is k × 1.",
+   "So the derivative of e^(kx) is k e^(kx)."
+  ],
+  "symbols": [
+   "constant: a fixed number that does not change as x changes."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.diff(sp.exp(3*x),x).subs(x,0)==3 and sp.diff(5*sp.exp(-x),x).subs(x,0)==-5"
+ },
+ "N-EXP-rate-proportional": {
+  "intro": "Two quantities are proportional when one is always the same fixed number times the other. For y = Ae^(kt), the rate of change dy/dt equals k × y, so the rate is proportional to the amount present. So any quantity that grows or shrinks at a rate proportional to its size follows an exponential model.",
+  "example": {
+   "question": "A culture has N = 500e^(0.2t) bacteria after t hours. Find the growth rate when N = 2000.",
+   "lines": [
+    "dN/dt = 500 × 0.2e^(0.2t) = 0.2 × 500e^(0.2t).",
+    "500e^(0.2t) is N, so dN/dt = 0.2N.",
+    "When N = 2000: dN/dt = 0.2 × 2000 = 400.",
+    "So at that moment the culture is growing by 400 bacteria per hour."
+   ],
+   "answer": "400 bacteria per hour."
+  },
+  "statement": "If y = Ae^(kt) then dy/dt = ky: the rate of change is proportional to the amount present. So any quantity whose rate of growth or decay is proportional to its size is modelled by an exponential.",
+  "steps": [
+   "Differentiate Ae^(kt): the derivative of e^(kt) is k e^(kt).",
+   "A constant multiple A stays in front when you differentiate, because it multiplies every chord gradient.",
+   "So dy/dt = kAe^(kt) = ky, and 'equal to a constant times' is what proportional means."
+  ],
+  "symbols": [
+   "dy/dt: the rate of change of y as time t changes.",
+   "proportional: always equal to a fixed number times the other quantity."
+  ],
+  "chk": "t=sp.symbols('t'); N=500*sp.exp(sp.Rational(1,5)*t); assert sp.simplify(sp.diff(N,t)-sp.Rational(1,5)*N)==0 and sp.Rational(1,5)*2000==400"
+ },
+ "N-LOG-definition": {
+  "intro": "A logarithm answers one question: what power do I need? log₂ 8 asks 'what power of 2 gives 8?' The answer is 3, because 2³ = 8. Logarithms let you solve equations where the unknown is in the power, such as 2ˣ = 20.",
+  "example": {
+   "question": "Find log₂ 16, log₁₀ 1000 and log₃(1/3).",
+   "lines": [
+    "2⁴ = 16, so log₂ 16 = 4.",
+    "10³ = 1000, so log₁₀ 1000 = 3.",
+    "3⁻¹ = 1/3, because a negative power means the reciprocal. So log₃(1/3) = −1."
+   ],
+   "answer": "log₂ 16 = 4, log₁₀ 1000 = 3, log₃(1/3) = −1."
+  },
+  "statement": "For a > 0, a ≠ 1 and x > 0: log_a x is the power you raise a to, to get x. So y = log_a x means exactly the same as aʸ = x.",
+  "steps": [
+   "For a positive base a other than 1, aˣ takes every positive value exactly once. It always rises (or always falls) and has no gaps.",
+   "So each positive x has exactly one power y with aʸ = x. That y is given the name log_a x. This is a definition.",
+   "log_a undoes aˣ by swapping inputs and outputs. So its graph is the graph of aˣ reflected in the line y = x."
+  ],
+  "symbols": [
+   "log_a x: read 'log base a of x'. The power you raise a to, to get x.",
+   "base: the number being raised to a power (a in aˣ and in log_a x).",
+   "inverse function: the function that undoes another one, sending each output back to the input it came from.",
+   "log x with no base written: usually base 10, the calculator's 'log' key."
+  ],
+  "exam_plain": "If a question asks for an exact answer, leave it as a log, such as log₂ 20, rather than a decimal.",
+  "chk": "assert sp.log(16,2)==4 and sp.log(1000,10)==3 and sp.log(sp.Rational(1,3),3)==-1 and 2**4==16 and 10**3==1000"
+ },
+ "N-LOG-domain": {
+  "intro": "log_a x only exists when x is positive. The reason: log_a x is the power that turns a into x, and every power of a positive base is positive. So no power gives 0 or a negative number. When you solve a log equation, reject any answer that would put zero or a negative number inside a log.",
+  "example": {
+   "question": "Solve log₂ x + log₂(x − 2) = 3.",
+   "lines": [
+    "Product law: log₂(x(x − 2)) = 3, so x(x − 2) = 2³ = 8.",
+    "x² − 2x − 8 = 0 factorises as (x − 4)(x + 2) = 0, so x = 4 or x = −2.",
+    "x = −2 would need log₂(−2), which does not exist. Reject it.",
+    "Check x = 4: log₂ 4 + log₂ 2 = 2 + 1 = 3. ✓"
+   ],
+   "answer": "x = 4 only."
+  },
+  "statement": "log_a x exists only for x > 0, because aʸ is always positive. When a > 1: log_a x < 0 for 0 < x < 1, log_a 1 = 0, and log_a x > 0 for x > 1.",
+  "steps": [
+   "aʸ is positive for every y.",
+   "log_a x is defined as the y with aʸ = x. So when x ≤ 0 there is no such y.",
+   "Combining logs can widen the set of allowed x and create false solutions. So check each answer in the original equation."
+  ],
+  "symbols": [
+   "domain: the set of inputs a function accepts. The domain of log_a x is x > 0.",
+   "argument: the expression inside the log."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.expand(x*(x-2))==x**2-2*x and set(sp.solve(x**2-2*x-8,x))=={4,-2} and sp.log(4,2)+sp.log(2,2)==3 and 2**3==8"
+ },
+ "N-LOG-special": {
+  "intro": "A few log values follow straight from the definition. log_a 1 = 0 because a⁰ = 1, and log_a a = 1 because a¹ = a. Also, 'raise a to a power' and 'take log base a' undo each other. These let you simplify expressions such as e^(ln 5) = 5.",
+  "example": {
+   "question": "Simplify log₅ 1, log₅ 5, log₃(3⁷) and 10^(log₁₀ 6).",
+   "lines": [
+    "5⁰ = 1, so log₅ 1 = 0.",
+    "5¹ = 5, so log₅ 5 = 1.",
+    "log₃(3⁷) asks 'what power of 3 gives 3⁷?' The answer is 7.",
+    "log₁₀ 6 is the power of 10 that gives 6. Raising 10 to that power gives 6."
+   ],
+   "answer": "0, 1, 7 and 6."
+  },
+  "statement": "log_a 1 = 0 and log_a a = 1. log_a(aˣ) = x for every x, and a^(log_a x) = x for x > 0. In particular ln(eˣ) = x and e^(ln x) = x.",
+  "steps": [
+   "a⁰ = 1 and a¹ = a, so the powers needed are 0 and 1.",
+   "log_a(aˣ) asks which power of a gives aˣ, and the answer is x. a^(log_a x) is a raised to the power that gives x, so it equals x.",
+   "(e^u)³ = e^(3u), by the law for a power of a power."
+  ],
+  "symbols": [
+   "e: a fixed number, about 2.71828. It is defined as the base for which the graph y = eˣ has gradient exactly 1 where it crosses the y-axis.",
+   "ln x: the natural logarithm, which is log base e of x. It is the calculator's 'ln' key.",
+   "e^(…): e raised to the power written in the bracket."
+  ],
+  "chk": "assert sp.log(1,5)==0 and sp.log(5,5)==1 and sp.log(3**7,3)==7 and sp.simplify(10**sp.log(6,10))==6 and sp.exp(sp.log(5))==5"
+ },
+ "N-LOG-product": {
+  "intro": "The product law says the log of a multiplication is the sum of the logs. It holds because when you multiply powers of the same base, you add the powers. This is why logarithms were invented: they turn multiplication into addition.",
+  "example": {
+   "question": "Check that log₁₀ 100 + log₁₀ 1000 = log₁₀ 100000.",
+   "lines": [
+    "log₁₀ 100 = 2, because 10² = 100.",
+    "log₁₀ 1000 = 3, because 10³ = 1000.",
+    "100 × 1000 = 100000 = 10⁵, so log₁₀ 100000 = 5.",
+    "2 + 3 = 5, because 10² × 10³ = 10²⁺³."
+   ],
+   "answer": "Both sides equal 5."
+  },
+  "statement": "For x, y > 0: log_a(xy) = log_a x + log_a y.",
+  "steps": [
+   "Let p = log_a x and q = log_a y, so x = aᵖ and y = a^q.",
+   "xy = aᵖ × a^q = a^(p + q), by the index law for multiplying.",
+   "So log_a(xy) = p + q, by the definition of a log."
+  ],
+  "exam_plain": "There is no rule for the log of a sum: log(x + y) is not log x + log y.",
+  "chk": "assert sp.log(100,10)==2 and sp.log(1000,10)==3 and 100*1000==10**5 and sp.log(10**5,10)==5"
+ },
+ "N-LOG-quotient": {
+  "intro": "The quotient law says the log of a division is the difference of the logs. It holds because logs are powers, and dividing powers of the same base subtracts the powers. It lets you combine several logs into one, or split one into several.",
+  "example": {
+   "question": "Check that log₂ 32 − log₂ 4 = log₂ 8.",
+   "lines": [
+    "log₂ 32 = 5, because 2⁵ = 32.",
+    "log₂ 4 = 2, because 2² = 4.",
+    "5 − 2 = 3.",
+    "32 ÷ 4 = 8 and log₂ 8 = 3. They agree.",
+    "This is the index law 2⁵ ÷ 2² = 2⁵⁻² = 2³."
+   ],
+   "answer": "Both sides equal 3."
+  },
+  "statement": "For x, y > 0: log_a(x/y) = log_a x − log_a y. In particular log_a(1/y) = −log_a y.",
+  "steps": [
+   "Name the logs: let p = log_a x and q = log_a y, so x = aᵖ and y = a^q.",
+   "x/y = aᵖ ÷ a^q = a^(p − q), by the index law for dividing.",
+   "So log_a(x/y) = p − q, by the definition of a log. The index laws hold for every real power, so this works for all positive x and y."
+  ],
+  "symbols": [
+   "quotient: the result of a division."
+  ],
+  "chk": "assert sp.log(32,2)==5 and sp.log(4,2)==2 and 32//4==8 and sp.log(8,2)==3 and 5-2==3"
+ },
+ "N-LOG-power": {
+  "intro": "The power law says log_a(xᵏ) = k log_a x: a power inside a log can come out in front as a multiplier. It holds because raising a power to another power multiplies the powers. It is the law that brings an unknown power down so you can solve for it.",
+  "example": {
+   "question": "Check that log₂(4³) = 3 log₂ 4.",
+   "lines": [
+    "4³ = 64 and 2⁶ = 64, so log₂(4³) = 6.",
+    "log₂ 4 = 2, so 3 log₂ 4 = 3 × 2 = 6.",
+    "They agree, because (2²)³ = 2²ˣ³ = 2⁶."
+   ],
+   "answer": "Both sides equal 6."
+  },
+  "statement": "For x > 0 and any real number k: log_a(xᵏ) = k log_a x.",
+  "steps": [
+   "Let p = log_a x, so x = aᵖ. Then xᵏ = (aᵖ)ᵏ = a^(kp), by the law for a power of a power.",
+   "So log_a(xᵏ) = kp = k log_a x, by the definition of a log.",
+   "Combine this with the product and quotient laws to write several logs as one."
+  ],
+  "chk": "assert 4**3==64==2**6 and sp.log(64,2)==6 and 3*sp.log(4,2)==6"
+ },
+ "N-LOG-ln": {
+  "intro": "ln x is the logarithm with base e: the power you raise e to, to get x. Its graph is the graph of y = eˣ reflected in the line y = x, because ln undoes eˣ. So it passes through (1, 0), exists only for x > 0, always increases, and gets ever closer to the y-axis without touching it.",
+  "example": {
+   "question": "Where does y = ln(x + 3) cross the x-axis? Give its asymptote.",
+   "lines": [
+    "ln u = 0 exactly when u = 1, because e⁰ = 1.",
+    "So x + 3 = 1, which gives x = −2.",
+    "y = ln(x + 3) is y = ln x moved 3 units left, so the asymptote x = 0 moves to x = −3."
+   ],
+   "answer": "It crosses at (−2, 0). The asymptote is x = −3."
+  },
+  "statement": "ln x = log_e x undoes eˣ. Its graph is the reflection of y = eˣ in y = x. It passes through (1, 0), is defined only for x > 0, increases, and has the y-axis as an asymptote.",
+  "steps": [
+   "ln is log to base e.",
+   "Inverse functions have graphs that are reflections in y = x: a point (p, q) on y = eˣ gives (q, p) on y = ln x.",
+   "So (0, 1) on eˣ becomes (1, 0) on ln x, and the asymptote y = 0 of eˣ becomes the asymptote x = 0.",
+   "Replacing x by x − 2 moves a graph 2 units to the right."
+  ],
+  "symbols": [
+   "reflection in y = x: swapping the x- and y-coordinates of every point."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.solve(sp.log(x+3),x)==[-2] and sp.exp(0)==1"
+ },
+ "N-LOG-solve-ax-b": {
+  "intro": "When the unknown is in the power, as in 3ˣ = 20, ordinary algebra cannot get it out. Taking the log of both sides brings the power down, by the power law. Then the equation is an ordinary linear one.",
+  "example": {
+   "question": "Solve 3ˣ = 20, giving x to 3 significant figures.",
+   "lines": [
+    "Take ln of both sides: ln(3ˣ) = ln 20.",
+    "Power law: x ln 3 = ln 20.",
+    "Divide both sides by ln 3: x = ln 20 ÷ ln 3.",
+    "x ≈ 2.9957 ÷ 1.0986 ≈ 2.7268, which is 2.73 to 3 significant figures.",
+    "Check: 3^2.7268 ≈ 20."
+   ],
+   "answer": "x ≈ 2.73."
+  },
+  "statement": "aˣ = b (with a, b > 0) has the solution x = log_a b = ln b ÷ ln a. For equations such as 3^(2x + 1) = 5ˣ, take logs of both sides and collect the x terms.",
+  "steps": [
+   "ln gives different outputs for different inputs, so taking ln of both sides gives an equation with the same solutions.",
+   "Power law: ln(aᵘ) = u ln a, which brings the unknown down from the power.",
+   "The equation is now linear in x, so collect the x terms and divide."
+  ],
+  "exam_plain": "For an exact answer, leave it as ln 20 ÷ ln 3, or as log₃ 20.",
+  "chk": "x=sp.log(20)/sp.log(3); assert abs(float(x)-2.7268)<1e-4 and round(float(x),2)==2.73 and abs(float(sp.Integer(3)**x)-20)<1e-9 and abs(float(sp.log(20))-2.9957)<1e-4 and abs(float(sp.log(3))-1.0986)<1e-4"
+ },
+ "N-LOG-equations": {
+  "intro": "To solve an equation with logs in it, first combine the logs into one log. Then use the definition to remove it: log_a X = c means X = a^c. Solve the ordinary equation that is left. Finally, check that every log in the original equation has a positive number inside.",
+  "example": {
+   "question": "Solve log₃(x + 5) − log₃(x − 1) = 1.",
+   "lines": [
+    "Quotient law: log₃((x + 5)/(x − 1)) = 1.",
+    "Definition of a log: (x + 5)/(x − 1) = 3¹ = 3.",
+    "Multiply both sides by (x − 1): x + 5 = 3x − 3.",
+    "Rearrange: 8 = 2x, so x = 4.",
+    "Check: log₃ 9 − log₃ 3 = 2 − 1 = 1, and both insides are positive. ✓"
+   ],
+   "answer": "x = 4."
+  },
+  "statement": "Combine all the logs into one log (or one log on each side). Remove the log with the definition: log_a X = c means X = a^c. Check every answer makes every original log's inside positive.",
+  "steps": [
+   "Combine the logs into one with the quotient (or product) law.",
+   "Remove the log with the definition: log_a X = c means X = a^c.",
+   "Check that every answer makes the inside of every original log positive."
+  ],
+  "chk": "x=sp.symbols('x'); assert sp.solve(x+5-3*(x-1),x)==[4] and sp.log(9,3)-sp.log(3,3)==1 and 4+5==9 and 4-1==3"
+ },
+ "N-LOG-hidden-quadratic": {
+  "intro": "Some exponential equations are quadratic equations in disguise. Since 4ˣ = (2²)ˣ = (2ˣ)², the equation 4ˣ − 3 × 2ˣ − 4 = 0 is a quadratic in the single unknown u = 2ˣ. You solve for u, reject any u that is not positive (because 2ˣ > 0), then find x.",
+  "example": {
+   "question": "Solve 4ˣ − 3 × 2ˣ − 4 = 0.",
+   "lines": [
+    "4ˣ = (2ˣ)², so let u = 2ˣ: u² − 3u − 4 = 0.",
+    "Factorise: (u − 4)(u + 1) = 0, so u = 4 or u = −1.",
+    "2ˣ is always positive, so 2ˣ = −1 is impossible. Reject it.",
+    "2ˣ = 4 = 2², so x = 2."
+   ],
+   "answer": "x = 2."
+  },
+  "statement": "4ˣ = (2ˣ)², 9ˣ = (3ˣ)² and e^(2x) = (eˣ)². So an equation in 4ˣ and 2ˣ is a quadratic in u = 2ˣ. Solve for u, reject u ≤ 0 (since aˣ > 0), then take logs.",
+  "steps": [
+   "e^(2x) = (eˣ)², by the law for a power of a power.",
+   "With u = eˣ, the equation is a quadratic in u.",
+   "eˣ is always positive, so reject any value of u that is negative or zero.",
+   "Take ln to find x from eˣ = u."
+  ],
+  "chk": "u=sp.symbols('u'); assert set(sp.solve(u**2-3*u-4,u))=={4,-1} and 4**2-3*2**2-4==0 and 2**2==4"
+ },
+ "N-EXP-models": {
+  "intro": "An exponential model N = Ae^(kt) describes a quantity that grows (k > 0) or decays (k < 0) at a rate proportional to its size. A is the starting value, because e⁰ = 1. You find A and k from data, use the model to predict, then judge whether its assumptions are realistic.",
+  "example": {
+   "question": "A radioactive sample has mass M = 80e^(−0.05t) grams after t days. Find the starting mass, the mass after 10 days, and the half-life.",
+   "lines": [
+    "At t = 0: M = 80e⁰ = 80 × 1 = 80 g.",
+    "At t = 10: M = 80e^(−0.5) ≈ 80 × 0.60653 ≈ 48.5 g.",
+    "Half-life: solve 80e^(−0.05t) = 40, so e^(−0.05t) = 0.5.",
+    "Take ln: −0.05t = ln 0.5 = −ln 2, so t = ln 2 ÷ 0.05 ≈ 13.9 days."
+   ],
+   "answer": "80 g at the start, about 48.5 g after 10 days, half-life about 13.9 days."
+  },
+  "statement": "In N = Ae^(kt), A is the value at t = 0. k > 0 means growth and k < 0 decay. Find A from t = 0 and k from a second data point by taking ln. The half-life T solves e^(kT) = 1/2, so T = ln 2 ÷ (−k). Ask whether the model allows impossible values.",
+  "steps": [
+   "A is the value at t = 0, since e⁰ = 1.",
+   "Solve for t by taking logs of both sides.",
+   "Exponential models fit when the rate of change is proportional to the amount present.",
+   "Any model is a simplification, so check its assumptions. Unlimited growth, or non-whole counts of objects, may be impossible."
+  ],
+  "symbols": [
+   "half-life: the time for a decaying quantity to fall to half its value."
+  ],
+  "chk": "import math; assert abs(80*math.exp(-0.5)-48.52)<0.01 and abs(math.exp(-0.5)-0.60653)<1e-5 and round(math.log(2)/0.05,1)==13.9 and math.isclose(math.log(0.5),-math.log(2)) and 80/2==40"
+ },
+ "N-LOG-linear-power": {
+  "intro": "If data follow y = axⁿ, plotting log y against log x gives a straight line. Taking logs gives log y = n log x + log a. The gradient of that line is the power n, and the intercept is log a. This is how a power law is found from experimental data.",
+  "example": {
+   "question": "A graph of log₁₀ y against log₁₀ x is a straight line through (0, 0.7) and (2, 4.7). Find a and n in y = axⁿ.",
+   "lines": [
+    "Gradient = (4.7 − 0.7) ÷ (2 − 0) = 4 ÷ 2 = 2, so n = 2.",
+    "Intercept: log₁₀ a = 0.7.",
+    "a = 10^0.7 ≈ 5.01."
+   ],
+   "answer": "y ≈ 5.01x²."
+  },
+  "statement": "If y = axⁿ then log y = n log x + log a. Plotting log y against log x gives a straight line with gradient n and intercept log a.",
+  "steps": [
+   "Take logs of both sides: log y = log(axⁿ).",
+   "log(axⁿ) = log a + log(xⁿ) = log a + n log x, using the power law.",
+   "The product law is what splits log(a × xⁿ) into log a + log(xⁿ).",
+   "This is a straight line Y = mX + c, with Y = log y and X = log x."
+  ],
+  "exam_plain": "Check what goes on the horizontal axis: log x for y = axⁿ, but x itself for y = kbˣ.",
+  "chk": "import math; assert (sp.Rational(47,10)-sp.Rational(7,10))/(2-0)==2 and abs(10**0.7-5.012)<0.001 and round(10**0.7,2)==5.01"
+ },
+ "N-LOG-linear-exp": {
+  "intro": "If data follow y = kbˣ, the graph of y against x is a curve, which is hard to fit by eye. Taking logs gives log y = x log b + log k. That is a straight line when you plot log y against x. From the line's gradient and intercept you recover b and k.",
+  "example": {
+   "question": "A graph of log₁₀ y against x is a straight line with gradient 0.3 and intercept 0.5. Find b and k in y = kbˣ.",
+   "lines": [
+    "Compare log y = (log b)x + log k with the straight line Y = mX + c.",
+    "Gradient: log₁₀ b = 0.3, so b = 10^0.3 ≈ 2.00.",
+    "Intercept: log₁₀ k = 0.5, so k = 10^0.5 ≈ 3.16."
+   ],
+   "answer": "y ≈ 3.16 × 2.00ˣ."
+  },
+  "statement": "If y = kbˣ then log y = x log b + log k. Plotting log y against x (not log x) gives a straight line with gradient log b and intercept log k.",
+  "steps": [
+   "log(bˣ) = x log b, by the power law.",
+   "The product law splits log(k × bˣ) into log k + log(bˣ).",
+   "Read the gradient and intercept from the straight line Y = mX + c, with Y = log y and X = x.",
+   "Undo each log with the definition: if log₁₀ b = 0.3 then b = 10^0.3."
+  ],
+  "symbols": [
+   "intercept: the value where a line crosses the vertical axis."
+  ],
+  "chk": "import math; assert abs(10**0.3-1.995)<0.001 and round(10**0.3,2)==2.0 and abs(10**0.5-3.162)<0.001 and round(10**0.5,2)==3.16"
+ }
+}
