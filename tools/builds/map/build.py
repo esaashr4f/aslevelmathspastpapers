@@ -103,28 +103,113 @@ for n in NODES:
             USED_BY[d].append(n['id'])
 
 # ---------- exam layer ----------
-def exam_layer(n, parts):
+# Topics a marking line can need, and the node where each is taught. A line that needs a topic taught LATER in
+# the learning order than the node it would sit on is not shown there (beginner review, Dec 2026): it is shown on
+# a later node instead, and the early node says where.
+TOPICS = [
+    (r'\bsurds?\b', ['N-SURD-product']),
+    (r'rationalis|conjugate', ['N-SURD-rationalise']),
+    (r'⁻[¹²³⁴⁵⁶⁷⁸⁹½]|\^\((?:−|-)\s*[0-9½]|negative ind', ['N-IND-negative']),
+    (r'\^\((?:−|-)?\s*\d+/\d+\)|\^\((?:−|-)?½\)|[⁰¹²³⁴⁵⁶⁷⁸⁹]ᐟ|fractional ind|quadratic in √', ['N-IND-fractional']),
+    (r'complet\w* (?:the )?square', ['N-QUAD-complete-square']),
+    (r'quadratic formula', ['N-QUAD-formula']),
+    (r'discriminant|b² ?[−-] ?4ac|b\^2 ?[−-] ?4ac', ['N-QUAD-discriminant']),
+    (r'factor theorem|remainder theorem', ['N-POLY-factor-theorem']),
+    (r'disguise|quadratic in (?:y|u|√|x\^|x[²³]|eˣ|2ˣ|sin|cos|tan)|substitution', ['N-QUAD-hidden']),
+    (r'[∪∩]|set notation|\{x ?:', ['N-INEQ-notation']),
+    (r'asymptote', ['N-GRAPH-reciprocal']),
+    (r'translat|stretch|reflect(?:ion|ed in)', ['N-TRANS-translate']),
+    (r'\bgradient|perpendicular|midpoint', ['N-COORD-gradient']),
+    (r'\bcircle|\bradius|\bcentre', ['N-CIRC-line-intersection', 'N-CIRC-equation']),
+    (r'\b(?:sin|cos|tan)\b|θ|sine rule|cosine rule', ['N-TRIG-right-triangle']),
+    (r'\be\^|\be[ˣʸᵏ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]|\d\^\(\d*\s*[a-z]|\d[ˣʸ]|exponential', ['N-EXP-function']),
+    (r'\bln\b|\blog|logarithm', ['N-LOG-definition']),
+    (r'd[a-z]/d[a-z]|differentiat|derivative|f′|first principles|stationary|∫|integra|\+ ?c\b', ['N-DIFF-chord-limit']),
+    (r'\bvectors?\b|\d?i ?[+−-] ?\d*j\b', ['N-VEC-operations']),
+    (r'\bsampl', ['N-SAMP-terms']),
+    (r'probabilit|\bP\(', ['N-PROB-addition']),
+    (r'hypothes|H₀|H₁|\bH0\b|\bH1\b|significance|p-value|critical (?:region|value)', ['N-HT-hypotheses']),
+    (r'\bB\(\d|binomial distribution|\bX ?~', ['N-DIST-binomial-formula']),
+    (r'\bmedian|quartile|standard deviation|variance|histogram|\bthe mean\b|\bmean of\b', ['N-DATA-mean']),
+    (r'correlation', ['N-DATA-correlation']),
+    (r'Large Data Set|\bLDS\b', ['N-LDS-structure']),
+    (r'velocity|accelerat|mechanics|\bforces?\b|m s⁻|suvat|\bparticle|friction|tension|newton|displacement|pulley|\bspeed', ['N-MECH-units']),
+]
+TOPICS = [(re.compile(rx, re.I), ids) for rx, ids in TOPICS]
+
+
+def item_text(s):
+    if isinstance(s, str):
+        return s
+    if isinstance(s, dict):
+        return ' '.join(str(s.get(k) or '') for k in ('line', 'why', 'text', 'write', 'action'))
+    return json.dumps(s, ensure_ascii=False)
+
+
+def needs_pos(txt, pos):
+    """Learning position of the latest-taught topic this text needs (0 if none)."""
+    need = 0
+    for rx, ids in TOPICS:
+        if rx.search(txt):
+            ps = [pos[i] for i in ids if i in pos]
+            if ps:
+                need = max(need, min(ps))
+    return need
+
+
+def exam_candidates(n, parts):
+    """Every exam-layer line attached to n's evidence parts, before the relevance filter."""
     keys = {pkey(p) for p in parts}
     keys3 = {(a, b, c) for a, b, c in keys}
-    ml, wt, alt, ref, dr = [], [], [], [], []
+    c = {'mark_lines': [], 'what_to_write': [], 'accepted_alternatives': [], 'refused': [], 'detailed_reasoning': []}
     for k in n['k']:
         w = WORK.get(k, {}).get('working', {})
         for m in w.get('mark_lines', []):
             e = m.get('evidence') or {}
-            if (e.get('paper'), e.get('slug'), str(e.get('q'))) in keys and m not in ml:
-                ml.append(dict(m, knowledge=k))
-        for src, dst in (('what_examiners_expect', wt), ('accepted_alternatives', alt), ('refused', ref)):
+            if (e.get('paper'), e.get('slug'), str(e.get('q'))) in keys:
+                mm = dict(m, knowledge=k)
+                if mm not in c['mark_lines']:
+                    c['mark_lines'].append(mm)
+        for src, dst in (('what_examiners_expect', 'what_to_write'), ('accepted_alternatives', 'accepted_alternatives'),
+                         ('refused', 'refused')):
             for s in w.get(src, []):
-                txt = s if isinstance(s, str) else json.dumps(s, ensure_ascii=False)
-                if refs_in(txt) & keys3 and s not in dst:
-                    dst.append(s)
+                if refs_in(item_text(s)) & keys3 and s not in c[dst]:
+                    c[dst].append(s)
         d = w.get('dr')
         if d and keys3 and isinstance(d, (str, list)):
-            items = d if isinstance(d, list) else [d]
-            for s in items:
-                txt = s if isinstance(s, str) else json.dumps(s, ensure_ascii=False)
-                if refs_in(txt) & keys3 and s not in dr:
-                    dr.append(s)
+            for s in (d if isinstance(d, list) else [d]):
+                if refs_in(item_text(s)) & keys3 and s not in c['detailed_reasoning']:
+                    c['detailed_reasoning'].append(s)
+    return c
+
+
+def ikey(s):
+    s = dict(s) if isinstance(s, dict) else s
+    if isinstance(s, dict):
+        s.pop('knowledge', None)
+    return json.dumps(s, ensure_ascii=False, sort_keys=True)
+
+
+def exam_filter(n, cand, pos):
+    """Keep lines relevant to this node: on its own rule (exam_kw) and needing nothing taught later."""
+    p = pos[n['id']]
+    kw = re.compile(n['exam_kw'], re.I) if n.get('exam_kw') else None
+    kept, dropped = {}, []
+    for k, items in cand.items():
+        kept[k] = []
+        for s in items:
+            t = item_text(s)
+            if kw and not kw.search(t):
+                dropped.append((s, 'off'))
+            elif needs_pos(t, pos) > p:
+                dropped.append((s, 'later'))
+            else:
+                kept[k].append(s)
+    return kept, dropped
+
+
+def exam_layer(n, parts, kept, later):
+    keys = {pkey(p) for p in parts}
     tpls = []
     for p in parts:
         t = p['template']
@@ -132,17 +217,24 @@ def exam_layer(n, parts):
             tpls.append({'id': t, 'name': TPL.get(t, {}).get('name', t)})
     techs = [l['id'] for l in TECH if {pkey(dict(q, q=str(q['q']))) for q in l.get('practice', [])} & keys]
     out = {
-        'what_to_write': list(n['what']) + wt,
-        'mark_lines': ml,
-        'accepted_alternatives': alt,
-        'refused': ref,
-        'detailed_reasoning': dr,
+        'what_to_write': list(n['what']) + kept['what_to_write'],
+        'mark_lines': kept['mark_lines'],
+        'accepted_alternatives': kept['accepted_alternatives'],
+        'refused': kept['refused'],
+        'detailed_reasoning': kept['detailed_reasoning'],
         'templates': tpls,
         'techniques': techs,
     }
+    if later:
+        titles = '; '.join(NODE_BY[i]['title'] for i in later)
+        out['later'] = [{'id': i, 'title': NODE_BY[i]['title']} for i in later]
+        out['later_note'] = ('The past-paper questions that use this rule also need topics you meet later. '
+                             'Their marking is shown on: ' + titles + '.')
     if not parts:
         out['note'] = ('Not examined on its own. It is a step inside: ' +
                        ', '.join(NODE_BY[u]['title'] for u in USED_BY[n['id']][:8]) + '.') if USED_BY[n['id']] else 'Not examined on its own.'
+    elif not any(out[k] for k in ('what_to_write', 'mark_lines', 'accepted_alternatives', 'refused', 'detailed_reasoning')):
+        out['note'] = out.get('later_note') or 'No marking detail is recorded for this rule on its own.'
     return out
 
 
@@ -179,7 +271,7 @@ for n in NODES:
                        for s, b in n['der']],
         'statement': n['statement'],
         'truth': {'statement': n['statement'], 'beyond_as': beyond, 'notes': n['notes'] or None},
-        'exam': exam_layer(n, parts),
+        'exam': None,
         'evidence': [{k: p.get(k) for k in ('paper', 'slug', 'q', 'marks', 'difficulty', 'template', 'context', 'detail', 'role', 'knowledge')} for p in parts],
         'marks': sum(p.get('marks') or 0 for p in parts),
         'history': hist(n),
@@ -219,6 +311,28 @@ while ready:
         indeg[u] -= 1
         if indeg[u] == 0:
             ready.append(u)
+# ---------- exam layers, now that the learning order is known ----------
+POS = {i: k + 1 for k, i in enumerate(order)}
+CAND = {n['id']: exam_candidates(n, EVID[n['id']]) for n in NODES}
+KEPT, DROP = {}, {}
+for n in NODES:
+    KEPT[n['id']], DROP[n['id']] = exam_filter(n, CAND[n['id']], POS)
+SHOWN_ON = defaultdict(set)
+for i, kp in KEPT.items():
+    for items in kp.values():
+        for s in items:
+            SHOWN_ON[ikey(s)].add(i)
+for n in NODES:
+    later = []
+    for s, why in DROP[n['id']]:
+        if why != 'later':
+            continue
+        hosts = sorted((h for h in SHOWN_ON[ikey(s)] if POS[h] > POS[n['id']]), key=POS.get)
+        if hosts and hosts[0] not in later:
+            later.append(hosts[0])
+    later.sort(key=POS.get)
+    OUT[n['id']]['exam'] = exam_layer(n, EVID[n['id']], KEPT[n['id']], later[:4])
+
 order_out = [{'pos': k + 1, 'id': i, 'title': OUT[i]['title'], 'area': OUT[i]['area'], 'layer': OUT[i]['layer'],
               'marks_here': OUT[i]['marks'], 'marks_downstream': weight[i]} for k, i in enumerate(order)]
 
