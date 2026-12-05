@@ -1,0 +1,163 @@
+{
+  "paper": "claude-paper/source/p2-claude.json",
+  "reviewed": "2026-12-05",
+  "method": "Built with tools/claude-paper/build.py to scratch; every QP and MS page rendered at 110 dpi and inspected. All answers, MS values, awrt values and working numbers recomputed in sympy/numpy from the question text alone (1a-11c). Spec checked against spec/outcomes.json and text/spec.txt. Trap evidence checked against text/p*-er.txt and text/p*-ms.txt; contexts compared with analysis/p*-*.json.",
+  "findings": [
+    {
+      "q": "7(c)",
+      "severity": "important",
+      "issue": "The scheme's main method is the integral of (line minus curve). Area between two curves is A-level content. The H230 AS outcome 1.08e covers only the area between a curve and the x-axis. The AS route is the trapezium under y = x minus the area under the curve, and the scheme does not name it. An examiner following this scheme could refuse it under DR.",
+      "evidence": "spec/outcomes.json 1.08e: 'area between a curve and the x-axis ... enclosed by a curve, the x-axis and two ordinates'. AS route checked in sympy: trapezium (2+4)/2 x 2 = 6, integral from 2 to 4 of x(x-3)^2 dx = 2, area = 6 - 2 = 4. Real AS precedent: p2-nov2021 8(c) MS uses B1 for the trapezium area plus integration under the curve.",
+      "fix": "Make the trapezium-minus-area-under-curve method the main scheme, e.g. M1 limits (factorised), B1 trapezium = 6, M1 integral of x(x-3)^2 from 2 to 4 with correct substitution = 2, A1 area = 4. Then add 'Alt: integral of (x - curve) from 2 to 4, same marks'."
+    },
+    {
+      "q": "7(b)",
+      "severity": "important",
+      "issue": "The scheme accepts only x >= 2 (or 2 <= x <= 4) for the third inequality. Any condition that removes the x < 0 part without cutting R is equally correct, for example x > 0 or x >= 1. These would wrongly score B0.",
+      "evidence": "curve - line = x(x-2)(x-4): it is positive on (0,2), so no point there satisfies both y-inequalities. So y <= x, y >= x(x-3)^2, x > 0 defines exactly R. (x >= 0 adds only the single point (0,0).)",
+      "fix": "Guidance for the second B1: 'x >= 2, or any lower bound in (0, 2], e.g. x > 0. Allow 2 <= x <= 4.'"
+    },
+    {
+      "q": "7(a)/7(b)",
+      "severity": "important",
+      "issue": "The stem of 7(b) states C has equation y = x(x - 3)^2 = x^3 - 6x^2 + 9x. This gives away q = 9, which 7(a) asks the candidate to find (A1 'both'). With p already given (AG), the last mark of 7(a) can be read off the next part.",
+      "evidence": "Expanding x(x-3)^2 gives x^3 - 6x^2 + 9x, so q = 9 is visible on the same page as the figure label.",
+      "fix": "Make 7(a) 'show that p = -12 and q = 9' (both AG), and change the final A1 guidance to 'AG, both values from correct working'. Or rebalance the marks if the AG makes the part too generous."
+    },
+    {
+      "q": "4(a)/4(b)",
+      "severity": "important",
+      "issue": "Too close to a real H230 question. P1 June 2025 Q4 is 'Show cos θ/(1 - sin θ) - 1/cos θ ≡ tan θ' then 'Hence solve cos 3x/(1 - sin 3x) - 1/cos 3x = 1'. This question has the same first fraction, the same answer shape (a multiple of tan θ) and the same 'hence solve with a multiple angle' follow-up. Also, unlike the real question, the identity has no domain restriction: it fails where sin θ = ±1.",
+      "evidence": "text/p1-jun2025-qp.txt lines 127-131. The real version adds '(where θ ≠ 90n° for any odd integer n)'.",
+      "fix": "Use a different identity, e.g. one built from (1 + cos θ)(1 - cos θ) or from tan θ + 1/tan θ, and a different 'hence' equation. If the identity stays, add 'where sin θ ≠ ±1' (OCR style: θ ≠ 90n° for odd n)."
+    },
+    {
+      "q": "2",
+      "severity": "important",
+      "issue": "The circle x^2 + y^2 - 6x + 4y - 12 = 0 is exactly the circle in P2 June 2022 Q4: x^2 + y^2 - 6x + 4y + k = 0 with radius 5 gives k = -12. Centre (3, -2) is also the centre in P2 Nov 2020 Q6. A student who has practised those papers already knows the centre and radius.",
+      "evidence": "analysis/p2-jun2022.json Q4 context: 'Find k given the circle x² + y² − 6x + 4y + k = 0 has radius 5'. sympy: 25 = 9 + 4 - k gives k = -12.",
+      "fix": "Change the circle, e.g. x^2 + y^2 - 4x + 6y - 12 = 0 (centre (2, -3), radius 5) with A(5, 1) on it. Recompute 2(b): radius gradient 4/3, tangent 3x + 4y = 19. Redraw fig/p2-claude/q2.svg."
+    },
+    {
+      "q": "3(b)",
+      "severity": "important",
+      "issue": "The trap says calculator-quoted factors 'scored no method mark', citing Nov 2020 Q4(b). That question was DR. Here 3(b) is not DR. Under this scheme's own general instruction (i), a correct answer with no working gets full marks unless DR, 'Show' or 'Determine' applies. The MS line for the M1 does not say what an answer-only response scores.",
+      "evidence": "text/p2-nov2020-er.txt line 147: 'Part (b) - DR so evidence for the factorisation was required.' MS page 7, instruction i.",
+      "fix": "Either add DR to 3(b), or rewrite the trap to drop the calculator claim and add to the MS: 'Correct answer with no working scores 2/2'."
+    },
+    {
+      "q": "traps (several)",
+      "severity": "minor",
+      "issue": "Many traps put a paraphrase of an examiners' report inside quotation marks, so the reader takes it as the report's wording. The substance is supported each time, but the quotes are not verbatim.",
+      "evidence": "1(b): 'discriminant applied to the unrearranged equation' (report: 'applied b2 − 4ac to the left-hand side of the given equation'); 'was strictly marked' (report: 'we were quite strict in what we allowed'). 2(a): 'confusion between 5 and 5² for the radius' (report: 'confusion about whether to use 5 or 5²'). 3(a): 'gained no credit as the factor theorem was required' (report: 'gained no credit because of the instruction ‘Use the factor theorem’'). 3(c): 'only strong candidates understood what was required' (report: 'Only candidates who did well on this paper seemed to understand what was required'). 4(a): 'a great deal of invalid cancelling of individual terms' (report: 'a great deal of incorrect ‘cancelling’ by simply crossing out a pair of terms'). 5: 'needed proper justification' (report: 'We expected a valid reason'). 6: 'the correct result often appearing after faulty working' (report: 'the correct result often appeared, but the preceding algebra is not accurate'). 7(a): 'needlessly set the second derivative to zero' (report: 'unnecessarily found the second derivative ... set it to zero'). 7(b): 'only an x interval', 'reversed or strict inequalities' (report: 'just gave −7.785 ≤ x ≤ −0.214', 'the wrong way round and/or strict'). 7(c): 'calculator solution', 'no integration' (Jun 2023 Q8 report: 'without integrating at all'; quadratic 'by calculator'). 8(b): 'magnitude = 2.5a with no vector equation' (report: '√(6²+4²) = 2.5a, with no vector equation'). 9(b): 'in equations for the crate' (report: '885 appearing in equations with R'). 10(a): '... with no acceleration' (report: 'with no mention of a'). 10(b): 'did not realise Q's acceleration changes' (report: 'not understanding that the acceleration of Q changed').",
+      "fix": "Remove the quotation marks and keep these as plain paraphrase, or replace each with the exact wording above."
+    },
+    {
+      "q": "5",
+      "severity": "minor",
+      "issue": "The trap says a calculator-solved quadratic under DR loses 'the A1' (citing June 2023 Q8). That report says those candidates lost the last method mark. In this question's MS the mark at risk is indeed an A1, so the trap is right about this paper but wrong about what the cited report says.",
+      "evidence": "text/p2-jun2023-er.txt Q8: 'those who did it by calculator without showing working lost the last method mark'.",
+      "fix": "Say 'lose the mark for solving the quadratic (June 2023 report, Q8)'."
+    },
+    {
+      "q": "4(b)",
+      "severity": "minor",
+      "issue": "The guidance on the final A1 reads 'All three values 24.1°, 90°, 155.9° and no others in range for full marks'. But x = 90° already has its own A1 (third mark). A candidate who divides by sin 2x would lose the second M1, the A1 for 90°, and possibly this A1 too: a double penalty. The answer column also prints 2x = 48.18…°, but arccos(2/3) = 48.1897° (the working says 48.19°).",
+      "evidence": "numpy scan of the original equation on (0°,180°): roots 24.0948°, 90°, 155.9052° only. arccos(2/3) = 48.18969°.",
+      "fix": "Final A1 guidance: 'awrt 24.1° and 155.9°; A0 if extra values in range'. Answer column: '2x = 48.19° or 311.81°'."
+    },
+    {
+      "q": "10(b)",
+      "severity": "minor",
+      "issue": "Three marks for a four-step problem: speed at impact, new deceleration from N2L, stopping distance, comparison. The second M1 packs N2L and the suvat step into one mark. Real H230 'does P reach the pulley' parts carry more marks (Jun 2023 11(c) [6]).",
+      "evidence": "Recomputed: v^2 = 8.82, a2 = -49/30, s = 2.7, 1.5 + 2.7 = 4.2 < 4.5. text/p2-jun2023-qp.txt Q11(c) is [6].",
+      "fix": "Make it [4]: M1 v^2 = 2(2.94)(1.5); B1 deceleration 49/30 (1.63) from -4.9 = 3a; M1 0 = 8.82 - 2(49/30)s; A1 4.2 < 4.5 with conclusion. Take the extra mark from elsewhere in Section B, e.g. 11(c)."
+    },
+    {
+      "q": "10",
+      "severity": "minor",
+      "issue": "The set-up repeats P2 June 2019 Q11 closely: 3 kg and 2 kg particles, rough horizontal surface, a constant frictional force given as a magnitude, a string over a pulley at the edge, and a hanging particle a set height above the floor. It also has the same 'does it reach the pulley' ending as June 2023 Q11(c). This is a common genre, but the masses are identical.",
+      "evidence": "text/p2-jun2019-qp.txt Q11: 'masses 3 kg and 2 kg ... rough horizontal surface ... constant frictional force'.",
+      "fix": "Change the masses (e.g. A 4 kg, B 3 kg) and recompute. Friction given as a force is in scope (outcome 3.03r, and real AS papers do it)."
+    },
+    {
+      "q": "3",
+      "severity": "minor",
+      "issue": "The structure follows P2 Nov 2020 Q4 step for step: factor theorem to find a coefficient, then factorise completely, then 'hence solve' an exponential equation that is the cubic in disguise. Only the base changes, from e^(-t) to 2^y. Part (d) is new.",
+      "evidence": "analysis/p2-nov2020.json Q4(a)-(c) contexts.",
+      "fix": "Acceptable as a genre. To make it more original, replace (c) with a different 'hence', e.g. solve f(x) > 0 or a log equation."
+    },
+    {
+      "q": "10(c)",
+      "severity": "minor",
+      "issue": "The AO code differs from the real scheme for the same skill. June 2024 10(d) ('if the string were not inextensible ... accelerations not of equal magnitude') is coded 3.5a, not 3.5b. The answer wording itself matches the real scheme and its appendix.",
+      "evidence": "text/p2-jun2024-ms.txt line 627: B1 3.5a.",
+      "fix": "Use AO 3.5a, or keep 3.5b and treat this as a judgement call."
+    },
+    {
+      "q": "mark scheme (general)",
+      "severity": "minor",
+      "issue": "No dependent marks (M1*/M1dep*) are used anywhere, unlike real H230 schemes. For example, the solving M1 in 1(b) and the second M1 in 10(b) can be earned after an invalid first step. The 6 MS also puts a B1 before the M1, where the real first-principles schemes give M1 for 'considers f(x+h) and attempts to expand'.",
+      "evidence": "text/p2-jun2022-ms.txt 8(a): M1 2.1, A1, A1, A1 2.2a. The 7(a) and 7(c) equivalents in real schemes use M1* and M1dep* (e.g. p2-nov2021 8(c)).",
+      "fix": "Add dep* where a later method needs an earlier one (1(b) M2 dep M1; 7(a) solving M1 dep on both integrations; 7(c) substitution dep on integration; 10(b) M2 dep M1). In Q6 use M1 (expand f(x+h)) A1 A1 A1."
+    },
+    {
+      "q": "7(c)",
+      "severity": "minor",
+      "issue": "The other enclosed region, between x = 0 and x = 2, also has area 4. A candidate who uses the wrong region still gets the correct final answer, so the A1 does not tell them apart.",
+      "evidence": "sympy: integral from 0 to 2 of (x(x-3)^2 - x) dx = 4; integral from 2 to 4 of (x - x(x-3)^2) dx = 4.",
+      "fix": "Optional. It can stay as it is, because the M1 already requires limits 2 and 4. To make the A1 tell the regions apart, change the curve or line so the two enclosed areas differ."
+    },
+    {
+      "q": "7 (figure)",
+      "severity": "minor",
+      "issue": "In the Q7 figure the label O sits on top of the curve and the line where they cross at the origin, so it is hard to read. The figure is otherwise to scale: max (1,4), meets y = x at (2,2) and (4,4), min (3,0), shading between x = 2 and 4.",
+      "evidence": "Rendered qp page 5.",
+      "fix": "Move the O label left and down, clear of both graphs."
+    },
+    {
+      "q": "8(b)",
+      "severity": "minor",
+      "issue": "One transfer is weak. p2-specimen 11(a) ('Explain why the ship keeps moving due east') is not a resultant-force-and-acceleration part. The stem wording 'The unit vectors i and j are horizontal and perpendicular' is also unlike OCR, which says 'In this question the unit vectors i and j are in the directions east and north respectively' (Jun 2018 Q9, specimen Q11).",
+      "evidence": "analysis/p2-specimen.json 11(a) context; text/p2-jun2018-qp.txt line 228.",
+      "fix": "Replace the transfer with p2-specimen 11(b) or p2-jun2018 9. Use the OCR wording for i and j."
+    },
+    {
+      "q": "11(c) working; 4(b) trap",
+      "severity": "minor",
+      "issue": "Plain-writing slips. The 11(c) working uses 'suvat equation' without explaining it. The 4(b) trap says 'six sessions' (meaning six exam sessions) without saying so.",
+      "evidence": "docs/plain-writing.md rule 3 (every technical word explained the first time).",
+      "fix": "'Use a constant-acceleration formula (one of the five on the formulae page): s = ut + ½at².' Also 'records this in six exam series'."
+    }
+  ],
+  "verified": [
+    "1(a): 2(x-2)^2 + 3 (expands back exactly); MS B1 B1 B1 = 3",
+    "1(b): discriminant k(k+16) < 0 gives {k : -16 < k < 0}; marks 4 = M1 M1 A1 A1; set-notation guidance matches Jun 2024 3(b) report",
+    "2(a): centre (3,-2), radius 5; A(6,2) lies on circle; figure to scale (circle meets y-axis at y = 2 and -6)",
+    "2(b): normal vector (6,8) at A gives 3x + 4y = 26; marks 3",
+    "3(a): f(3) = 27 + 9a = 0 gives a = -3; long division M0 matches Nov 2020 4(a) report",
+    "3(b): f(x) = (x-3)(2x-1)(x+2)",
+    "3(c): 2u^3 - 3u^2 - 11u + 6 with u = 2^y; y = log2 3 and y = -1 only (u = -2 rejected); both satisfy the original equation",
+    "3(d): f(x-2) = x(2x-5)(x-5); points (0,0), (5/2,0), (5,0); f(-2) = 0",
+    "4(a): identity verified symbolically; proof route and marks consistent",
+    "4(b): roots in 0 < x < 180: 24.0948, 90, 155.9052 only (numeric scan of the original equation); x = 45, 135 make the LHS undefined, so no extra roots",
+    "5: x(x-2) = 4(x+1) gives x = 3 ± √13; 3 - √13 = -0.606 rejected; 3 + √13 satisfies the original; DR requirements appropriate",
+    "6: difference quotient 6x^2 + 6xh + 2h^2 - 5, limit 6x^2 - 5; lim-notation requirement matches Jun 2022 8(a) and Nov 2021 4",
+    "7(a): ∫0^3 y dx = 81/4 + 9(p+q)/2; with 27 + 3p + q = 0 gives p = -12, q = 9, y = x(x-3)^2; marks 6",
+    "7(b): intersections x = 0, 2, 4; line above curve on (2,4); both y-inequalities also hold for x < 0, so an x-bound is needed (as the trap says)",
+    "7(c): area 4 (∫2^4 (-x^3 + 6x^2 - 8x) dx; values 0 and -4 at the limits correct)",
+    "8(a): p = -4, q = 8",
+    "8(b): a = 2i + 3j, |a| = √13 = 3.61, angle with i = 56.3°",
+    "9(a): 3.6 + 2.4T + 4.8 = 30 gives T = 9; v-t figure labels (3, 3+T, 7+T, 2.4) correct",
+    "9(b): R = 25(9.8) - 25(0.6) = 230 N; Newton's third law used; sign handling correct (deceleration while moving up)",
+    "10(a): a = 14.7/5 = 2.94, T = 13.72 (also satisfies T - 4.9 = 3a); g = 9.8 used; friction as a given force is in AS scope (3.03r; Jun 2019 Q11, Jun 2023 Q11)",
+    "10(b): v^2 = 8.82, deceleration 49/30, s = 2.7, total 4.2 < 4.5 so A stops 0.3 m short",
+    "10(c): answer matches Jun 2024 10(d) scheme and appendix (equal magnitude of acceleration)",
+    "11(a): v = (t-3)^2 - 1, minimum -1 at t = 3",
+    "11(b): s(2) = 20/3, s(4) = 16/3, s(5) = 20/3; distance 28/3 = 9.33 (agrees with ∫0^5 |v| dt)",
+    "11(c): t^3/3 - 3t^2 + 8t = t^2/3 gives t = 0, 4, 6; t = 4, 6",
+    "Totals: Section A 50, Section B 25, paper 75 (matches the real H230/02 split); every part's mark codes sum to its marks",
+    "Spec scope: no F = μR, no inclined planes, no moments; all spec codes in tags exist in spec/outcomes.json (except the 7(c) method noted above)",
+    "Trap evidence that exists as cited: Jun 2024 Q1(a), Q3(a), Q3(b), Q4(b), Q6, Q1(b), Q9(b), Q10(a), Q10(d), Q11(a); Nov 2020 Q4(a)-(c), Q9(c), Q10(c), Q11(a); Jun 2022 Q4, Q8(a), Q9, Q11(a), Q11(c), Q12(c); Jun 2023 Q8, Q9(c), Q10(c), Q11(c); Jun 2019 Q8(b); Jun 2018 Q7(ii); P1 Nov 2020 Q3(b); P2 Jun 2025 Q1 MS form; near-miss guide 'missing-solutions' has sessions = 6"
+  ]
+}
