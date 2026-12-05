@@ -1,0 +1,174 @@
+{
+ "file": "claude-paper/source/p1-combo-b.json",
+ "findings": [
+  {
+   "id": "B1",
+   "severity": "important",
+   "where": "9(a) mark scheme A1 and working",
+   "what": "The scheme's A1 answer says 'there are no other outliers' and the working ends 'So the only outlier is brand Q's maximum of 9.4 hours'. A box plot shows only the five summary values. Brand Q may have several values between 9.0 and 9.4, so 'only one outlier' cannot be deduced. The correct conclusion is that brand Q has at least one outlier (its maximum) at the top end, none at the bottom end, and brand P has none. The 'answer' field is worded correctly; the scheme and working are not.",
+   "fix": "A1 answer: 'Brand Q's maximum, 9.4, is above 9.0, so brand Q has at least one outlier; Q's minimum 3.0 > 2.6 and P's 4.6, 7.0 lie inside 4.2 to 7.4, so P has none.' Change the last working line to 'So brand Q has at least one outlier at the top end; brand P has none.'"
+  },
+  {
+   "id": "B2",
+   "severity": "important",
+   "where": "9(a) B1 guidance 'allow ±0.1 on each quartile'",
+   "what": "The tolerance can reverse the decision. Q's upper fence is 2.5·Q3 − 1.5·Q1, so ±0.1 on each quartile moves it by up to ±0.4. Reading Q1 = 4.9 and Q3 = 6.7 (both inside the tolerance) gives IQR 1.8 and fence 6.7 + 2.7 = 9.4, so 9.4 is not 'more than' the fence and is not an outlier. The scheme then has no answer for a candidate it has allowed to read the plot that way. The figure was checked: 42.5 px per hour, minor ticks every 0.2, and every plotted value sits exactly on a tick, so exact reading is reasonable.",
+   "fix": "Require exact readings ('values lie on the 0.2 gridlines; no tolerance'), or move Q's maximum to 9.8 so that the conclusion survives any allowed misreading. Then 9(b)'s answer and the trap still hold."
+  },
+  {
+   "id": "B3",
+   "severity": "important",
+   "where": "Q5 (both parts): AS scope",
+   "what": "f(x) = (2x+1)/(x−3) has to be rewritten as 2 + 7/(x−3). That is division of a rational expression by a linear expression, which the H230 specification does not contain. 1.02j covers only 'simple algebraic division' of polynomials with the factor theorem, and 1.02o covers sketching y = a/x and y = a/x² with their asymptotes. Simplifying rational expressions by algebraic division is H240 (A level) content. No real H230 paper sets a linear-over-linear function; the nearest are p2-jun2018 2(i), y = 2/(3+x), and p2-nov2020 5(b). The 5(a) guidance also allows a limit argument, (2 + 1/x)/(1 − 3/x) → 2, which is beyond AS. Seven marks depend on this step.",
+   "fix": "Keep the transformation idea in AS terms. Define f(x) = 7/(x − 3) + 2: it is still a translated reciprocal, and the candidate must still read off the asymptotes and find the intercepts (2x + 1 = 0 comes from putting it over one denominator, which is GCSE algebra). 5(b)'s 'single fraction' step stays. Alternatively, keep the current form and add 'You are given that 2x + 1 ≡ 2(x − 3) + 7', and tag the part scaffolded."
+  },
+  {
+   "id": "B4",
+   "severity": "important",
+   "where": "Section A order (Q1)",
+   "what": "COMBO.md's predicted profile, which every Combination Paper 'must follow', says Paper 1 Section A 'opens with algebra or differentiation'. Q1 is a cosine-rule and area question. Its primary spec code is 1.05b (trig), and its template is triangle-trig-rules. (BRIEF.md allows trig as an opener, but COMBO.md narrows the rule for these papers.)",
+   "fix": "Open with an algebra question: e.g. swap Q1 and Q2 (binomial plus solving for k is algebra-led), or move Q3 (logs) to the front. Triangle trig can sit second or third."
+  },
+  {
+   "id": "B5",
+   "severity": "important",
+   "where": "Q4 A1 ('AB = BC = √52 and AC = √104')",
+   "what": "The E1 guidance accepts the perpendicular-gradients route (−3/2 × 2/3 = −1), but the A1 demands AC = √104. A strong candidate who shows AB = BC = √52 and proves the right angle at B by gradients never needs AC. That candidate would lose the A1 for a correct and complete method. The same candidate may also skip the B1's 'two vectors between the posts' by working with coordinate differences.",
+   "fix": "A1: 'AB = BC = √52 (oe), plus either AC = √104 or the gradients −3/2 and 2/3'. B1: allow the differences of coordinates written as vectors or as steps."
+  },
+  {
+   "id": "B6",
+   "severity": "important",
+   "where": "10(b): originality",
+   "what": "The set-up is the cohort comparison from the real paper p1-nov2021 Q11: 2001 ages 8 to 9 against 2011 ages 18 to 19, with universities as the explanation. data/lds-guide.json's worked example of a cohort uses the same two age groups (Cambridge, 1955 → 6714). p1-claude 9(f) is another age-cohort-and-students item. Esa will recognise it rather than have to decode it. COMBO rule 1 asks for new set-ups, not only new place names.",
+   "fix": "Use a different cohort with a different mechanism, still from the LDS. Examples: 2001 'Age 65 to 74' against 2011 'Age 75 to 84', where deaths and moves into care homes dominate. Or 2001 'Age 10 to 14' against 2011 'Age 20 to 24', where graduates leave and job-seekers arrive. Take the 2001 figures from the 'Age Structure by LA 2001' sheet and recompute them with openpyxl."
+  },
+  {
+   "id": "B7",
+   "severity": "minor",
+   "where": "11(a): originality against p1-supplement 7(c)",
+   "what": "The supplement already has X ~ B(10, p) with a relation between two adjacent terms (P(X = 8) = P(X = 9)) solved for p. 11(a) is the same n, the same adjacent-term ratio and the same cancelling of p^9, with a factor 2.5. The settings differ (seeds and free throws), but the equation set-up is near-identical. The 11 stem also gives away the decode ('the probabilities P(X = r) … are the terms of the expansion of (q + p)^10'). Real papers ask the candidate to state that link (p1-nov2021 12(a), p1-jun2022 9(a)(ii)).",
+   "fix": "Use non-adjacent terms or a different n, so that the equation is not linear after cancelling, e.g. P(X = 8) = k·P(X = 10) with n = 10, which gives a quadratic in q/p. Or drop the sentence about the expansion from the stem and let the candidate supply the link."
+  },
+  {
+   "id": "B8",
+   "severity": "minor",
+   "where": "11(b) A1 guidance",
+   "what": "'Allow 0.484 from using 0.678 (gives 0.4835)' is wrong. With 0.678, P(Y ≥ 4) = 0.48348, which is still awrt 0.483. 0.484 does not come from any reasonable premature rounding: 0.68 gives 0.4875.",
+   "fix": "Delete the 0.484 allowance, or replace it with 'Allow 0.487 from using 0.68 for M1M1A0'."
+  },
+  {
+   "id": "B9",
+   "severity": "minor",
+   "where": "9(c) wording and 9(b) give-away",
+   "what": "'Likely to last at least 5 hours' is met by both brands: about 75% of Q and more than 75% of P last at least 5 h. A candidate could therefore agree that brand Q is 'likely' to last 5 h and still be reasoning correctly, yet the E1 requires 'Disagree' and 'P is the better choice'. Separately, Ffion's sentence 'Brand Q has the higher median' gives away the location half of 9(b) to anyone who reads ahead.",
+   "fix": "Reword: 'Ffion wants the brand that gives her the greater chance of a pair lasting at least 5 hours.' Drop the median from her quoted claim, e.g. 'Brand Q's batteries last longer on average, so I should choose brand Q.'"
+  },
+  {
+   "id": "B10",
+   "severity": "minor",
+   "where": "9(b) B1 (spread) guidance",
+   "what": "'Must use the IQR (not the range…)'. A comparison by range ('Q's battery lives vary more: range 6.4 h against 2.4 h') is a true statement that reaches the same conclusion. OCR schemes usually accept any appropriate measure of spread for 'compare'. Refusing it is harsher than OCR practice.",
+   "fix": "Accept IQR or range for B1 when it is in context, and add 'IQR preferred because Q has an outlier' as guidance, not as a condition."
+  },
+  {
+   "id": "B11",
+   "severity": "minor",
+   "where": "6(b) mark scheme: alternative route",
+   "what": "A trigonometric route is valid and short, but no mark is set out for it. The tangent at S has gradient 3/4, so the strut makes angle θ with the vertical, where tan θ = 3/4. Its length is then 1/cos θ = 5/4. The second M1 requires the normal's gradient and equation, so this route would score M1A1 at most unless an examiner escalates it.",
+   "fix": "Add an alternative: 'angle of the tangent, tan θ = 3/4; strut length = 1 ÷ cos θ' for M1, then 1.25 m for A1A1."
+  },
+  {
+   "id": "B12",
+   "severity": "minor",
+   "where": "Non-DR answer-form penalties: 6(b) 'Units needed'; Q4 '(7, 11) only scores B0'",
+   "what": "Neither part is DR. OCR rarely withholds an accuracy mark for missing units on a numerical length. A coordinate pair when a position vector was asked for is penalised in some real schemes, but jun2023 2(c), which the trap cites, does not say so.",
+   "fix": "Drop 'Units needed'. For Q4, use 'Allow (7, 11) if a position vector is implied elsewhere', or keep B0 and cite the real scheme that does this."
+  },
+  {
+   "id": "B13",
+   "severity": "minor",
+   "where": "Hard-mark tagging",
+   "what": "Hard marks are 30/75 = 40.0%, exactly at the ceiling. At least two tags are generous: 1(b) (the area found two ways, which is routine once 7 and √29 are known) and 11(b) (a binomial-of-a-binomial, the same structure as p1-jun2018 11(iii)). Re-tagging them as difficulty 2 gives 24/75 = 32%, below the 35% floor. A fair re-tag of Q4 (the square decision) as 3 would bring it back to 39%.",
+   "fix": "Re-tag honestly (1(b) → 2, 11(b) → 2, Q4 → 3) and confirm the paper lands at 35–40%. If it does not, harden one Section B part."
+  },
+  {
+   "id": "B14",
+   "severity": "minor",
+   "where": "Q12: no built-in decision; Section B fragmented",
+   "what": "COMBO rule 5 asks every structured question for a deliberate decision. Q12 has none: no irrelevant data, no choice of method that matters, no split information. 12(c) is a routine re-run at 10%. More widely, Section B has 11 parts for 25 marks, and 9 parts in the paper are worth at most 2 marks. That works against COMBO rule 2, 'fewer, longer parts'.",
+   "fix": "Give Q12 a decision, e.g. put irrelevant data in the stem (last year's mean delay), or have 12(c) ask for the smallest significance level at which 3 late buses would be significant (a choice between P(X ≤ 3) and the critical-region approach). Merge 9(b) and 9(c), or 10(a) and 10(b), into single longer parts."
+  },
+  {
+   "id": "B15",
+   "severity": "minor",
+   "where": "Traps whose cited report describes a different error",
+   "what": "4: the trap names the wrong corner order and 'square from AB = BC alone', but the citation (jun2023 2(c)) is about coordinates instead of position vectors. 5(a): the trap names a missing or y = 0 horizontal asymptote; p2-jun2019 3(a) is about neatness and drawing y = x^(−1). 6(a): the trap names using only the height condition; the jun2024 overview is about omitted steps generally. 9(c): the trap names using the median; p1-jun2025 9(e) is about outliers in bivariate data. 10(b): the trap names comparing the same age group across years; p1-jun2022 10(c) is about the lengths of the age ranges. 1(a): 'very few made progress with exact values' paraphrases 'very few proceeded correctly beyond this point'.",
+   "fix": "Cite reports that describe the named error, or name the error the report describes. For 10(b), p1-nov2021 11(a)'s purpose (why compare 8–9 with 18–19) fits better. For 3, p1-jun2024 Q1 (x = 0 not excluded) supports the rejection trap directly."
+  },
+  {
+   "id": "B16",
+   "severity": "minor",
+   "where": "Weak transfers",
+   "what": "Several transfers do not share the part's core. 1(a) and 1(b) list p1-jun2024 9 (an index simplification). 1(b) lists p1-jun2019 6(b) (angles in a semicircle). 6(b) lists p1-jun2019 7(a) and 7(b) (the gradient of e^(kx) and the tangent to it). None of 9(b)'s three transfers compares location and spread for two data sets: they are median-versus-mean, the spread of dice scores and age proportions. 9(c) lists p1-jun2025 9(e) (outliers in a scatter diagram).",
+   "fix": "Replace each weak transfer with a real part that shares the core and check that it exists. For 6(b), keep p2-specimen 8 (a normal at a point) and add a real part that finds where a gradient is greatest or uses the normal. For 9(b), use a real 'compare the two distributions' part (location and spread, in context). Drop p1-jun2024 9 from Q1."
+  },
+  {
+   "id": "B17",
+   "severity": "minor",
+   "where": "Q2 trap value; Q8(a) trap versus scheme",
+   "what": "Q2 trap: 80k = 20k^3 gives k² = 4, so k = ±2, not 'k = 2'. Q8(a): the trap says writing n = 2k + 1 without saying k is an integer 'leaves the argument incomplete'. The M1 guidance condones that same omission.",
+   "fix": "Q2: 'gives k = ±2'. Q8(a): make the two agree, either by condoning it in both places or by withholding the E1 when 'k an integer' is never stated."
+  },
+  {
+   "id": "B18",
+   "severity": "minor",
+   "where": "Repetition of proof devices within the practice set",
+   "what": "8(b) repeats the ⇔-about-multiples structure of p1-combo-a 7(b). 8(a)'s key device, (n − 1)n(n + 1) containing a multiple of 3, is the device p1-claude 8(b) names in its text. The settings are not contexts, so this is a family overlap, not a copy.",
+   "fix": "Optional: make 8(b) test a different connective, e.g. state '⇐' or '⇒' with a reason, or ask for the converse and decide whether it is true."
+  },
+  {
+   "id": "B19",
+   "severity": "minor",
+   "where": "Wording",
+   "what": "11(a): 'she scores with exactly 9 throws' is awkward; 'she scores exactly 9 of her 10 throws' is clearer. Q12: 'a random sample of 40 buses' should be 40 bus journeys. Lateness of journeys on the same day is unlikely to be independent, which matters for B(40, 0.18).",
+   "fix": "Reword as above. In Q12, say 'a random sample of 40 journeys made on different days'."
+  },
+  {
+   "id": "B20",
+   "severity": "minor",
+   "where": "Tags: 'hence'",
+   "what": "12(b) is tagged hence: true, but its text says 'Complete the test' with no 'Hence'. No part in the paper uses 'Hence', where BRIEF.md expects 4–5 per paper. COMBO's low-scaffolding aim may justify having none, but the tag should match the text.",
+   "fix": "Set hence: false on 12(b), or reword 12(b) to 'Hence complete the test'. Note in the validation report that no 'Hence' parts were set, on purpose."
+  },
+  {
+   "id": "B21",
+   "severity": "minor",
+   "where": "Typesetting",
+   "what": "In the QP, 'x ≠ 3' in Q5 renders as an '=' with a displaced slash (seen at 150 dpi on page 3). In Q11's stem, '(q + p)^{10}' breaks across a line after '(q +'.",
+   "fix": "Use \\neq (or check the renderer's \\ne glyph), and keep the bracket unbroken with $(q + p)^{10}$ inside a non-breaking span, or reflow the sentence."
+  }
+ ],
+ "verified": [
+  "Marks: Section A 50 (Q1 6, Q2 5, Q3 5, Q4 5, Q5 7, Q6 9, Q7 6, Q8 7), Section B 25 (Q9 6, Q10 6, Q11 5, Q12 8), total 75; 8 + 4 questions, as in the profile.",
+  "Every part's mark codes sum to its marks, and each alternative method sums separately (1(b), 5(b), 6(a)).",
+  "Q1: BC² = 29, perimeter 6 + √29 (11.39); area 7√3/4; AD = 7√87/58 ≈ 1.126 (sympy). Trap cos 120° = +½ gives BC² = 15. Foot D lies on BC, since angles B and C are acute.",
+  "Q2: 80k² = 20k³ gives k = 4, and the x³ term of (2 + 4x)⁵ is 2560x³.",
+  "Q3: unique solution x = 6, y = 12; x = −3, y = 3 rejected because log₃(−3) is undefined.",
+  "Q4: AB = BC = √52, AC = √104, AB·BC = 0, D = 7i + 11j. B is the only vertex with a right angle, so D is unique.",
+  "Q5: asymptotes x = 3 and y = 2, intercepts (−½, 0) and (0, −⅓); g(x) = 7x/(x − 1), translation (−2, 5).",
+  "Q6: p = 3/8, q = −1/16; steepest at x = 2, S(2, 1), gradient 3/4; normal meets y = 0 at 2.75; strut length 1.25 m.",
+  "Q7: turning points (0, 0) and (2, 8); c = 0 and c = 8 each give 2 distinct roots (factorisations checked); 0 < c < 8 gives 3; otherwise 1.",
+  "Q8: n³ − n ≡ 0 mod 24 for all odd n < 1000; the even n that satisfy it are exactly the multiples of 8, so the counter-example list 8, 16, 24, … is right.",
+  "Q9 figure (svg coordinates): P 4.6/5.4/5.8/6.2/7.0, Q 3.0/5.0/6.0/6.6/9.4; fences P 4.2–7.4 and Q 2.6–9.0.",
+  "Q10: every table figure matches the LDS 'Age structure by LA 2011' sheet. The 75+ counts are the sums of the 75–84, 85–89 and 90+ columns: 22 847, 7287, 14 196, 4465. Proportions 6.6%, 9.6%, 12.3%, 7.6%. 2001 ages 8 to 9: Ceredigion 1760 and Conwy 2650 (match). Ratios 2.42 and 0.902. The '115 in 2011' age cap matches the xlsx Information sheet and lds-guide.json; '0 to 4 has width 5' matches the guide.",
+  "Q11: p = 0.8 (ratio 10q/p = 2.5), trap p = 2/7; P(X ≥ 8) = 0.6778; P(Y ≥ 4) = 0.4831 (P(Y = 4) = 0.3400, P(Y = 5) = 0.1431).",
+  "Q12: B(40, 0.18): P(X ≤ 2) = 0.0169, P(X ≤ 3) = 0.0542, P(X ≤ 4) = 0.1299, P(X = 3) = 0.0373. CR X ≤ 2 at 5% and X ≤ 3 at 10%. Hypotheses use p, defined in context; the conclusion is non-definite and in context.",
+  "Every transfer id exists in analysis/p*-*.json. Every decode.family and every template/templates id is in data/templates.json. covcheck reports no unknown ids.",
+  "Validation targets: scaffolded 6/75 = 8% (6(a) 4 + 12(b) 2). Moves average 3.39 per part over 23 parts (still ≥ 2.8 after trimming the inflated tags on 1–2 mark parts). Hard 30/75 = 40% as tagged (see B13). A decode on every part. Two DR questions (Q1, Q3).",
+  "Real ER quotes checked in text/*-er.txt and present: jun2024 Q3 (cos for sin, omitting ½, inexact calculator values), jun2022 Q1 (did not cube the 2, coefficient only), jun2024 Q1 (mixing log rules), jun2025 Q6(a) (base slips), jun2022 P2 5(c) ((x − 2)), nov2020 P2 5(b) (translation poorly done), jun2019 7(b) (negative reciprocal used for the tangent), jun2019 4(b) (vertical translation not seen, inequalities combined), jun2018 Q5 ('where k is an integer', numerical checks score 0), jun2019 5(a), jun2025 9(d), jun2019 10(a), jun2019 8(a) (width 4), jun2018 11(iii), jun2019 11(b), jun2025 12(b).",
+  "Originality: no 'ramp'/'steepest', earbuds, free-throw or late-bus setting appears in real papers or other practice papers. Q7's cubic and its all-cases demand differ from p1-jun2019 4. Q8's 24 | n³ − n is not in any real paper.",
+  "Build: build.py --pab ran cleanly (QP 8, MS 18, PAB 20 pages). Every page was viewed as PNG; the figures match the data (Fig. 6 strut runs down the normal on the far side of S; Fig. 9 values on 0.2 ticks).",
+  "covcheck on the pair (with p2-combo-b as it stands): 83.2%, at least 80%."
+ ]
+}
