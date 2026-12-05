@@ -115,5 +115,6 @@ pages (at least two, total a multiple of 4).
 `typeset.js` renders every block (question opening, part, MS row) into HTML at its final column
 width in Chromium, places the `[n]` marks, measures heights, then paginates in Node (keep-with-next
 chains: opening + first part; MS header + first part rows; MS parts may break between rows only if
-taller than a page), writes absolutely positioned A4 pages, prints with `page.pdf()` (named
+taller than a page; a page that starts mid-question reserves the repeated header row, and every
+table ends by y = 531, as on the real June 2024 mark schemes, 14 pt above the page number), writes absolutely positioned A4 pages, prints with `page.pdf()` (named
 `@page` sizes give portrait + landscape in one MS) and derives the regions from the placements.
