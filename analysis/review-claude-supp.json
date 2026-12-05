@@ -1,0 +1,155 @@
+{
+ "paper": "p1-supplement",
+ "reviewer": "independent adversarial review",
+ "findings": [
+  {
+   "q": "5(b)",
+   "severity": "error",
+   "issue": "The A1 guidance quotes the wrong with-replacement figure. It says 2098/6400 = 0.328, but with replacement the sum is 25^2 + 32^2 + 23^2 = 2178, so the figure is 2178/6400 = 0.340. 2098 is the without-replacement numerator put over 6400, which is not anything a candidate would write.",
+   "evidence": "Python: 25**2+32**2+23**2 = 2178; 2178/6400 = 0.3403. MS row 2 guidance: 'With-replacement answer $\\frac{2098}{6400} = 0.328$ scores M0A0'.",
+   "fix": "Change to 'With-replacement answer $\\frac{2178}{6400} = 0.340$ scores M0A0'."
+  },
+  {
+   "q": "3(c)",
+   "severity": "important",
+   "issue": "The guidance on the exact-sine M1 says 'Decimal angle from a calculator scores M0 (exact answer required)'. The question has no DR statement and no 'Show'/'Determine', so marking instruction (i) in this mark scheme allows full marks for correct calculator work. A calculator angle of 163.74° gives sin = 0.28 exactly and area 3.5, which is the exact answer. The cited precedent (June 2022 Paper 2 Q7(a)) was a given-answer question that needed exact working, which is not the case here.",
+   "evidence": "QP 3(c): 'Find the exact area of triangle ACB.' (no DR). MS instruction i: 'Allow full marks for correct answers, provided that there is nothing in the wording of the question specifying that analytical methods are required such as ... DR ... \"Show\" or \"Determine\"'. analysis/examiners/p2-jun2022.json 7(a): 'Used decimal angles rather than exact working to show the given exact result.' Python: 0.5*25*sin(acos(-24/25)) = 3.5000.",
+   "fix": "Either make 3(c) DR (then M0 for a calculator angle is justified and the trap stands), or replace the guidance with 'A calculator angle (163.7°) leading to exactly 3.5 or 7/2 scores full marks; a rounded area such as 3.50 from a rounded angle scores M1M1A0'."
+  },
+  {
+   "q": "2(a)",
+   "severity": "important",
+   "issue": "The trap misstates the cited mark scheme. The November 2021 Paper 2 mark scheme Q3(a) gives M1* for 'Using a linear model to set up two equations with the values given' (or a correct attempt to find the gradient), then M1dep* for solving, then A1. It does not give the method mark 'only for a gradient found as change in V over change in t'.",
+   "evidence": "text/p2-nov2021-ms.txt lines 223-229: '3 (a) V = at + b ... M1* 3.3 Using a linear model to set up two equations with the values given | Or: correct attempt to find gradient ... M1dep* 3.1a Solving their two equations ...'",
+   "fix": "Reword: 'The November 2021 Paper 2 mark scheme (Q3(a)) gives the method mark for setting up two equations from the two given points, or for a correct attempt at the gradient (change in V over change in t).'"
+  },
+  {
+   "q": "4(b)",
+   "severity": "important",
+   "issue": "The marking rows contradict each other. The M1 needs 'Both critical angles' (120 and 240), but the A1 guidance says 8 hours 'from only one value of t (e.g. 2 x (12 - 8)) is fine if justified by symmetry'. A candidate who uses one angle and symmetry would get M0 by the first row and A1 by the second, which is M0A1 (not allowed: 'M0 A1 cannot ever be awarded').",
+   "evidence": "MS 4(b) row 1 guidance 'Using their k. Both critical angles needed for M1'; row 2 guidance 'cao. 8 hours from only one value of t ... is fine if justified by symmetry'.",
+   "fix": "Change the M1 guidance to 'Both critical angles, or one critical angle (15t = 120, t = 8) with a symmetry argument about t = 12' so the method mark covers the symmetry route."
+  },
+  {
+   "q": "8(c)",
+   "severity": "important",
+   "issue": "2 marks under-credits the work. The candidate must integrate, use x = 0 at t = 0, see the change of direction at t = 8, find two displacements, combine them into a distance and divide by 10. The single M1 covers all of that, so a candidate who integrates correctly but uses the displacement 100/3 gets 0. The cited real question (November 2021 Paper 2 Q10(d), areas under a straight-line graph only) is worth 3 marks with two method marks.",
+   "evidence": "MS 8(c): M1 'Integrate v and deal with the change of direction at t = 8 ... ∫0^10 v dt = 100/3 scores M0'; A1. text/p2-nov2021-ms.txt 493-501: M1*, M1dep*, A1 [3].",
+   "fix": "Make 8(c) 3 or 4 marks (e.g. M1 integrate v, M1 split at t = 8 or use both displacements, M1 total distance / 10, A1 5.2), and rebalance elsewhere to keep 46. If the total must stay, at least give a mark for a correct integration so that 100/3 / 10 earns M1A0."
+  },
+  {
+   "q": "1(e)",
+   "severity": "important",
+   "issue": "The trap misreads the cited report. In June 2023 Paper 1 Q3(a) the function was quadratic, so the correct gradient graph was a straight line and 'curved' answers were wrong. In this question the correct gradient graph is a parabola, so 'curved' is the right answer. The phrase 'curved the wrong way' is not in the report.",
+   "evidence": "analysis/examiners/p1-jun2023.json 3(a): 'sketches were often curved, modulus-shaped, wrongly signed, or did not reach the y-axis'; common errors 'non-straight or modulus-like graph'. text/p1-jun2023-er.txt line 310: 'Some candidates gave a non-straight line or a ‘modulus-like’ graph'.",
+   "fix": "Reword: 'The June 2023 Paper 1 examiners' report (Q3(a)) says many gradient-function sketches were modulus-shaped or had the wrong sign, which shows a weak link between a curve and its derivative.' Drop 'curved the wrong way'."
+  },
+  {
+   "q": "1(c)",
+   "severity": "minor",
+   "issue": "The guidance calls 'stretch parallel to the x-axis, scale factor 2' an SC (special case), but it is a fully correct answer: 4/x^2 = 1/(x/2)^2. In OCR mark schemes SC is for partial credit; a correct alternative is listed as 'Or ...' or 'oe'.",
+   "evidence": "MS 1(c) row 2 guidance: 'SC: allow B1B1 for stretch parallel to the x-axis, scale factor 2'. Python: simplify(4/x**2 - 1/(x/2)**2) = 0.",
+   "fix": "Write 'Or: stretch parallel to the x-axis, scale factor 2 (since 4/x^2 = 1/(x/2)^2) scores B1B1'."
+  },
+  {
+   "q": "2(b)",
+   "severity": "minor",
+   "issue": "The single M1 bundles three steps: the derivative 20e^{0.08t}, equating to 30, and taking logs. A candidate with the correct derivative and a log slip scores 0. Real H230 schemes for similar work usually give the derivative its own mark (e.g. June 2024 Paper 2 Q5(a), cited in the trap, separates the derivative from the log work).",
+   "evidence": "MS 2(b) M1: 'Correct derivative of model A equated to the gradient of model B, then logs taken correctly.'",
+   "fix": "Either make 2(b) 3 marks (B1 derivative, M1 equate and take logs, A1), or allow M1 for the correct derivative equated to 30 and let the A1 cover the log step."
+  },
+  {
+   "q": "1(d)",
+   "severity": "minor",
+   "issue": "The M1 guidance does not mention that dividing by x^2 needs x not equal to 0. The working covers it (x = 0 gives -4), but the scheme does not ask for it.",
+   "evidence": "MS 1(d) M1 guidance: 'Must show the equation is equivalent to f(x) = 4/x^2'. Python: x^5 - 3x^4 + 4x^2 - 4 at x = 0 is -4; one real root 2.4416.",
+   "fix": "Optional: add 'condone no comment on x = 0'."
+  },
+  {
+   "q": "7(b)",
+   "severity": "minor",
+   "issue": "The guidance 'Whole system alone gives only a' is unclear about whether the whole-system equation 0.6g - 0.4g = 1.0a together with one particle equation earns the M1. That is a standard valid route.",
+   "evidence": "MS 7(b) M1 guidance: 'N2L for each particle, correct number of terms, solved for T (via a = 0.2g = 1.96). Whole system alone gives only a'.",
+   "fix": "Add 'Or whole-system equation 0.2g = 1.0a with one particle equation'."
+  },
+  {
+   "q": "1(a)",
+   "severity": "minor",
+   "issue": "Trap citations are loose. The June 2018 Paper 1 report's 'careless' remark is about the reciprocal sketch in Q6(i); for the cubic, Q6(ii) says the curve was drawn touching the x-axis at the wrong root. The November 2020 Paper 1 scheme Q5(b) gives one B1 for all three x-intercepts and one B1 for the y-intercept, not 'a separate mark for each intercept'.",
+   "evidence": "text/p1-jun2018-er.txt 289 (6(i)) and 299-301 (6(ii): 'drew the curve touching the x-axis at x = 0 instead of x = 3'). text/p1-nov2020-ms.txt 316-317.",
+   "fix": "Cite Q6(ii) and its touching-point error; say 'one mark for the x-intercepts and a separate mark for the y-intercept'."
+  },
+  {
+   "q": "1(f)",
+   "severity": "minor",
+   "issue": "The trap cites 'June 2018 Paper 1 ... (Q4(a)(ii))'. The analysis label is 4(a)(ii) but the printed question number is 4(i)(b), which is what a student would find in the real report.",
+   "evidence": "analysis/examiners/p1-jun2018.json 4(a)(ii): 'printed': '4(i)(b)'; text/p1-jun2018-er.txt 236 'Question 4(i)(b)'.",
+   "fix": "Write 'Q4(i)(b)' in the trap text (keep the transfer id as it is)."
+  },
+  {
+   "q": "5(a)",
+   "severity": "minor",
+   "issue": "The trap overstates the report: it says 'the main error was using the wrong denominator', but the report says most were correct and 'a few used the wrong denominator'.",
+   "evidence": "analysis/examiners/p1-jun2024.json 10(b): 'Most correct; a few used the wrong denominator.'",
+   "fix": "Write 'The June 2024 Paper 1 examiners' report (Q10(b)) says the errors that were made came from using the wrong denominator.'"
+  },
+  {
+   "q": "3(c)",
+   "severity": "minor",
+   "issue": "The trap's second citation 'the June 2024 report (Q2(b))' does not say which paper. It is Paper 2; June 2024 Paper 1 Q2(b) is a vectors question.",
+   "evidence": "analysis/examiners/p2-jun2024.json 2(b) (cosine rule misremembered); p1-jun2024.json 2(b) is about vectors.",
+   "fix": "Write 'the June 2024 Paper 2 report (Q2(b))'."
+  },
+  {
+   "q": "4",
+   "severity": "minor",
+   "issue": "Question 4 copies the structure of June 2023 Paper 2 Q3 closely: h = 15 - 14cos(kt)°, find k from the first time at an extreme, then how long the value is at or above a threshold. Numbers and context are new, and the exact cos = -1/2 makes it easier, so it is a fair transfer, but it is the least original question in the paper.",
+   "evidence": "text/p2-jun2023-qp.txt 117-129.",
+   "fix": "Acceptable as a transfer. To make it more original, change the threshold so it does not give a standard exact angle, or ask for the time of day the windows first close."
+  },
+  {
+   "q": "7(b), 8(c), 2(b) / whole paper",
+   "severity": "minor",
+   "issue": "Mark density is high for the time. Real H230 gives 90 minutes for 75 marks (1.2 min per mark), so 46 marks fits 55 minutes, not 50. Several parts also carry fewer marks than the same work earns in real schemes (7(b) a and T for 2 marks, 8(c) for 2 marks, 2(b) for 2 marks).",
+   "evidence": "Paper: total_marks 46, time '50 minutes'. 46 x 90/75 = 55.2.",
+   "fix": "Either set time to 55 minutes or lift the marks on 8(c) (and maybe 7(b)) and trim elsewhere."
+  },
+  {
+   "q": "paper",
+   "severity": "minor",
+   "issue": "The paper is labelled H230/01 throughout (cover, footer, MS running head) but has a Mechanics section. In the real qualification Mechanics is only on H230/02. The schema allows a three-section short paper, so this is a labelling point only.",
+   "evidence": "QP cover 'H230/01 Pure Mathematics, Statistics and Mechanics'; Section C Mechanics on page 6.",
+   "fix": "No change needed if this is intended. Otherwise say on the cover that the supplement combines content from both papers."
+  },
+  {
+   "q": "7(a), 8(b), 1(a)/(b)/(e)",
+   "severity": "minor",
+   "issue": "The Printed Answer Booklet gives only ruled lines for the sketch and diagram parts. Real H230 booklets usually reprint the diagram for force-diagram questions and often give axes for sketches.",
+   "evidence": "PAB pages 2, 3, 10 and 11 (rendered at 70 dpi): 1(a), 1(b), 1(e), 7(a), 8(b) are plain ruled boxes.",
+   "fix": "Optional: use the part's 'pab.figure' to reprint the pulley diagram for 7(a) and give blank axes for 8(b)."
+  },
+  {
+   "q": "7(b), 8(c), 3(c), 5(a) working",
+   "severity": "minor",
+   "issue": "Plain-writing gaps. 'Inextensible' (7(b)), 'displacement' (8(c)), 'obtuse' (3(c)) and 'conditional probability' (5(a)) are used with no plain-words explanation. 8(c) working line 2 and the 3(c) trap use semicolons, which docs/plain-writing.md rule 5 forbids.",
+   "evidence": "docs/plain-writing.md rules 3 and 5. 7(b) w2 'The string is inextensible, so both have...'; 8(c) w1 'Displacement $x$ is found...; the $+c$...'; 3(c) w4 'the angle is obtuse'.",
+   "fix": "Add short glosses: inextensible = 'does not stretch'; displacement = 'distance from O, with a sign for the direction'; obtuse = 'more than 90°'; conditional probability = 'a probability worked out using only the members in the given group'. Split the two semicolon sentences."
+  }
+ ],
+ "verified": [
+  "Every answer re-solved from the question text in Python (sympy/scipy): 1(a) intercepts (-1,0),(2,0) touching, (0,4); 1(b) y = 4/x^2; 1(c) stretch sf 4 parallel to y (or sf 2 parallel to x); 1(d) x^5-3x^4+4x^2-4 = x^2 f(x) - 4, exactly one real root (2.4416); 1(e) f'(x) = 3x(x-2), minimum (1,-3); 1(f) {x : 0 < x < 2}",
+  "2(a) N = 250 + 30t; 2(b) t = 12.5 ln 1.5 = 5.068; 2(c) the models meet once for t > 0, at t = 9.534 (brentq), after 5.07, so the argument is consistent",
+  "3(a) (x-3)^2 + (y+1)^2 = 25; 3(b) B(7,-4); 3(c) area 7/2 by cosine rule (cos = -24/25, sin = 7/25), by midpoint height and by shoelace",
+  "4(a) k = 15 ('first' correctly rules out k = 45, 75, ...); 4(b) cos(15t) <= -1/2 for 8 <= t <= 16, 8 hours; 4(c) cos = -7/6 impossible, maximum 24 °C",
+  "5(a) 18/44 = 9/22 = 0.409; 5(b) without replacement 2098/6320 = 1049/3160 = 0.332",
+  "6(a) 37, 05, 19, 44; 6(b) ((1-p)+p)^10; 6(c) p = 9/11 (p = 0, 1 rejected)",
+  "7(b) a = 1.96, T = 4.704 = 0.48g; 7(c) 2T = 9.408",
+  "8(a) p = 4, q = -1/2; 8(b) max v = 8 at t = 4, zero at t = 8, v(10) = -10; 8(c) x(8) = 128/3, x(10) = 100/3, distance 52, average speed 5.2",
+  "Mark totals: every part's codes before the first alt row add to its marks; the 3(c) alternative also adds to 3; paper total 46 = 28 Pure + 8 Statistics + 10 Mechanics; build.py --check passes",
+  "AS scope: every spec code used (1.02h,m,n,o,p,q,r,w; 1.03a,c,d; 1.04b; 1.05b,c,f,j,o; 1.06b,g; 1.07c,i,o; 1.08b; 2.01c; 2.02e; 2.03a,b; 2.04b,c; 3.02a,b,f; 3.03a,c,f,j,k) is in spec/outcomes.json. No area between curves, F = μR, inclined planes or other A-level-only content",
+  "Originality: no numbers or set-ups match text/*-qp.txt or analysis/p*-*.json (searched for the masses, models, circle, curve, velocity law and contexts). Masses 0.4/0.6 kg appear in June 2023 Paper 2 Q11, but that is a different set-up (rough table and three balls). Q4 is a close structural transfer of June 2023 Paper 2 Q3 (listed as a finding)",
+  "Trap citations checked against analysis/examiners/*.json and text/: verified as real and accurate for 1(b) (p2-jun2019 3(a) x^-1), 1(c) (p2-jun2023 5(a)), 1(d)/2(c) (p2-nov2020 2(b) 'no link to the curves sketched'), 2(b) (p2-jun2018 6(iii), p2-jun2024 5(a), p1-jun2019 7(a)), 2(c) (p1-jun2019 7(c)), 3(a) (p2-jun2023 6(e)), 3(b) (p2-nov2020 6), 3(c) first part (p2-jun2022 7(a)), 4(a) (p2-jun2023 3(b)), 4(b) (p2-jun2023 3(c)), 4(c) (p1-jun2019 MS 3(b) 'sin θ = –3 gives no solution'), 5(b) (p1-jun2024 10(c)), 6(a) (specimen MS 8(b) '965 must be discarded ... do not accept a repeat of 156'), 6(b) (p1-jun2022 9(a)(ii)), 6(c) (specimen MS 10(c)), 6(d) (p1-jun2025 overview and 9(b)), 7(a) (p2-jun2025 11(d), p2-nov2020 overview), 7(b) (p2-jun2018 10(i)), 7(c) (p2-jun2022 12(b) 'force on pulley given as T'), 7(d) (p2-jun2019 11(f) 'stronger string or higher pulley', p2-jun2022 12(d)), 8(a) (p2-jun2019 10(a)), 8(b) (p2-jun2023 9(b)), 8(c) (p2-jun2019 10(b), p2-nov2021 MS 10(d))",
+  "Pages rendered as PNG (QP 8, MS 16, PAB 16) and viewed: maths renders correctly, MS figures for 1(a)/(b), 1(e), 7(a) and 8(b) match the answers (D meets C once, to the right of x = 2), no text overlaps, every MS table ends above the page number (after the typesetter fix in this commit), and the PAB has a box for every part with correct section headings",
+  "Plain writing: no banned words (simply/obviously/clearly/just/i.e./e.g.) and no sentence over 30 words in any working or trap; only the points listed as findings"
+ ]
+}
