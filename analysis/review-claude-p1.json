@@ -1,0 +1,161 @@
+{
+  "paper": "claude-paper/source/p1-claude.json",
+  "reviewed": "2026-12-05",
+  "method": "Built with tools/claude-paper/build.py (qp 8 pages, ms 17 pages), rendered at 110 dpi and every page viewed. All answers recomputed in Python (sympy/scipy). Every LDS figure checked against resources/large-data-set-h230-h240.xlsx. Every trap citation checked against analysis/examiners/*.json and text/*-ms.txt / *-qp.txt.",
+  "findings": [
+    {
+      "q": "10(b)",
+      "severity": "important",
+      "issue": "The mark scheme line and the working evaluate the variance with the rounded mean 31.32, but the stated results (92.98 and 9.64) only come from the unrounded mean. As written, the expression gives 9.65, which the scheme's 'awrt 9.64' would then reject. A candidate who carries 31.3 gets 9.72 and also loses the mark, and the scheme says nothing about premature rounding.",
+      "evidence": "164343.75/153 = 1074.142. With mean 31.32: 1074.142 - 31.32^2 = 93.20, sqrt = 9.654. With mean 4792.5/153 = 31.3235: variance 92.98, sd 9.6425. With mean 31.3: sd 9.719.",
+      "fix": "Write the line as sqrt(164343.75/153 - (4792.5/153)^2) = 9.64 (or use 31.3235^2), and change the working's 92.98 line the same way. Add guidance such as 'Allow 9.64 to 9.66; premature rounding of the mean to 31.3 giving 9.72 scores A0'."
+    },
+    {
+      "q": "6(d)",
+      "severity": "important",
+      "issue": "The trap misstates two of its sources. (1) Paper 2 June 2018 Q6(v) asks how the cooling equation changes if the heat is switched off below 100 °C. It is not about reliability, extrapolation or growth levelling off. (2) The June 2022 report for Q6(a)(ii) records a division slip (e^t = 900 from 100e^t = 9000), not 'not taking logs correctly'. The transfer list cites p2-jun2018 6(iv), but the trap text cites 6(v).",
+      "evidence": "text/p2-jun2018-qp.txt line 175: '(v) A second pan of water is heated, but the heat is turned off when the water is at a temperature of less than 100 °C. Suggest how the equation ... would be modified'. analysis/examiners/p1-jun2022.json 6(a)(ii): 'a few divided incorrectly when isolating the exponential', common_errors ['writing e^t = 900 from 100e^t = 9000'].",
+      "fix": "Cite Paper 2 specimen Q5(c) ('Explain why this answer may not be reliable') for the reliability point and drop Paper 2 June 2018 Q6(v). Describe June 2022 Q6(a)(ii) as an error in isolating the exponential before taking logs."
+    },
+    {
+      "q": "7(a)",
+      "severity": "important",
+      "issue": "The trap says 'the Nov 2021 scheme gives the A mark only with the substitution seen'. The Nov 2021 H230/01 paper has no show-that or answer-given volume question, and its scheme has no such A mark, so this evidence does not exist.",
+      "evidence": "grep of text/p1-nov2021-ms.txt: the only 'AG' is in the abbreviations table, and 'substitut' appears only in the general instructions and Q2 (t = 5). The Nov 2021 questions are triangle, population model, ..., Q5 fuel model, ..., Q11 LDS, Q12 to Q13 statistics.",
+      "fix": "Delete the Nov 2021 clause, or replace it with a real AG optimisation scheme, such as June 2026 Q6(a) (already in transfers) after checking its guidance."
+    },
+    {
+      "q": "8(b)",
+      "severity": "important",
+      "issue": "The mark scheme is stricter and narrower than the real H230 scheme for the same proof. (1) M1 needs 'both forms', but June 2018 Q5 gives M1 for 'one of these'. (2) The E1 has no dependency, but the real E1 is 'Dep on M1M1A1A1'. (3) A valid alternative has no route to credit: n^2 + 2 = (n - 1)(n + 1) + 3, and one of n - 1, n, n + 1 is a multiple of 3 but n is not. Applied literally, 'Both forms needed' gives that proof M0. A 6k ± 1 approach also needs a note that n = 2 must be treated separately. The part also closely follows June 2018 Q5 (N not a multiple of 3, so N^2 = 3p + 1), with a prime wrapper.",
+      "evidence": "text/p1-jun2018-ms.txt lines 250-264: 'N = 3k + 1 or N = 3k + 2 M1 One of these', 'E1 ... Dep on M1M1A1A1'. Check: (n-1)(n+1)+3 = n^2+2. For every prime n other than 3 below 1000, (n^2+2) mod 3 = 0.",
+      "fix": "Change M1 to 'Use of n = 3k + 1 or 3k + 2 (or 3k - 1), k an integer stated'. Make the E1 'dep on M1A1A1'. Add an alternative method box for (n-1)(n+1) + 3 (M1 for the factorisation and the three-consecutive-integers argument, A1, A1, E1). Note that a 6k ± 1 method must also deal with n = 2."
+    },
+    {
+      "q": "3(a)",
+      "severity": "important",
+      "issue": "This part reproduces Paper 2 June 2018 Q1(i) with new numbers. Both use triangle ABC with AB and AC given and angle B given, and both ask for 'the two possible values' of angle C. Only the numbers have changed (20, 16, 45° there; 9, 7, 40° here).",
+      "evidence": "text/p2-jun2018-qp.txt line 103: 'In triangle ABC, AB = 20 cm and angle B = 45°. (i) Given that AC = 16 cm, find the two possible values for angle C'.",
+      "fix": "Make the ambiguous case appear differently. For example, give a bearings or navigation context, or ask for the two possible lengths of BC, or do not say 'two' and let the candidate find the second value."
+    },
+    {
+      "q": "9(d)",
+      "severity": "important",
+      "issue": "This is a near-copy of June 2019 Q8(b) ('State why she cannot draw a histogram' for method-of-travel data, [1]), with 'and suggest a suitable diagram' added. The 1-mark B1 now covers two tasks, and the guidance does not say whether the diagram is required for the mark. The answer line's 'no scale or class width' is a reason the real scheme explicitly rejects on its own ('NOT No class widths').",
+      "evidence": "text/p1-jun2019-qp.txt Q8(b). text/p1-jun2019-ms.txt line 359-363: 'Non-numerical data oe B1 1.2 ... NOT \"No class boundaries\", \"No class widths\"'. The real AO is 1.2; this paper uses 2.4.",
+      "fix": "Either make it [2] (B1 categorical/non-numerical reason, B1 suitable comparative diagram such as pie charts or a percentage bar chart), or drop the 'suggest' demand. Add 'No class widths alone scores B0'. Consider AO 1.2 for the reason."
+    },
+    {
+      "q": "10(c)",
+      "severity": "minor",
+      "issue": "One B1 requires two separate ideas: mean - 2sd as the outlier test, AND that the value is impossible or an error. The question only says 'Use your answers to part (b) to explain...', so a candidate who correctly shows 4 < 12.0 gets nothing. The demand is fair statistically but is not signalled by the mark or the wording.",
+      "evidence": "Mean - 2sd = 31.32 - 2(9.64) = 12.04 (4 < 12.0). The MS guidance says 'Must use mean - 2sd ... AND say the value is impossible or an error'. Real June 2023 Q10(c) gives separate marks for the method and for the conclusion.",
+      "fix": "Make it [2] (B1 mean - 2sd comparison, B1 impossible time, so an error), or reword to 'Explain why it was reasonable to remove this value. You should refer to your answers to part (b).'"
+    },
+    {
+      "q": "11(b)",
+      "severity": "minor",
+      "issue": "The two M1 marks have inconsistent thresholds. P(total 4) needs only 'at least two outcomes correct', but P(total 5) needs 'all four ordered outcomes'. The scheme also has no M or FT route for a candidate who lists outcomes in a grid. The answers are right: 46/196 against 44/196.",
+      "evidence": "Recomputed: P(4) = (2*15 + 16)/196 = 46/196 = 0.2347. P(5) = (2*10 + 2*12)/196 = 44/196 = 0.2245.",
+      "fix": "Use the same rule for both: 'M1 for at least 2 correct products of their probabilities summed' for each total, and 'A1 both correct with conclusion'."
+    },
+    {
+      "q": "1",
+      "severity": "minor",
+      "issue": "The second M1 only describes rationalising with the conjugate. Writing x = a + b√3 and equating rational and irrational parts (6b - 3a = -5, 2a - 3b = 1) is a valid DR method that gives a = -3, b = -7/3, but the scheme does not cover it. None of the M marks are made dependent, although the conjugate M1 should depend on the first M1.",
+      "evidence": "sympy: x = -3 - 7√3/3 ≈ -7.0415. The coefficient-comparison method gives a = -3, b = -7/3.",
+      "fix": "Add 'Alternative: x = a + b√3 substituted and rational and irrational parts equated, M1; solve, M1' and mark the conjugate M1 as dep."
+    },
+    {
+      "q": "9(e)",
+      "severity": "minor",
+      "issue": "The trap says Nov 2020 Q9(a) tests 'whether students know how the data were defined'. That part is about the table leaving out London LAs, not about category definitions. Specimen Q13(a) (Driving vs Passenger categories) is the real match. The transfer to p1-specimen 11(b) (subgroups in paired data) is not similar.",
+      "evidence": "text/p1-nov2020-qp.txt Q9(a): 'Explain why these LAs are not necessarily the 15 LAs with the largest decreases...'. The MS answer is 'does not include London LAs'. The LDS 'longest part, by distance' fact itself is correct (xlsx Information sheet).",
+      "fix": "Cite specimen Q13(a) and drop or demote Nov 2020 Q9(a) and specimen 11(b)."
+    },
+    {
+      "q": "3(b)",
+      "severity": "minor",
+      "issue": "The trap says choosing the included angle is 'the one tested in ... Nov 2020 (Paper 2) Q1(b)'. That question is the area of a circular segment, where the included angle is the given sector angle. Nov 2021 Q1(a) also gives the included angle directly (AB, BC, angle ABC). Neither tests choosing the right angle.",
+      "evidence": "text/p2-nov2020-qp.txt line 112-117 (sector AOB, 'Find the area of the segment'). text/p1-nov2021-qp.txt line 101 (AB = 3, BC = 4, angle ABC = 30°).",
+      "fix": "Say only that these parts use 1/2 ab sin C. Do not claim they test choosing the included angle. Paper 2 June 2018 Q1(ii) is a closer transfer."
+    },
+    {
+      "q": "9(f)",
+      "severity": "minor",
+      "issue": "The trap says the June 2024 Q12 scheme needs 'the age group to be followed through time' and 'reference to both columns'. June 2024 Q12 is about percentage increases in the 0-9 and 10-19 groups for planning provision. Its 'both columns' means the two age groups, not one cohort followed ten years. Nov 2021 Q11 is the real cohort-tracking match. The LDS figures in the table are all correct.",
+      "evidence": "text/p1-jun2024-ms.txt lines 580-595 (12(c)(i)/(ii) 'Must refer to both columns'). xlsx: Exeter 10-14 (2001) 6136, 20-24 (2011) 14155; East Devon 6989, 5517.",
+      "fix": "Cite Nov 2021 Q11(a)/(b) only, or describe June 2024 Q12 accurately."
+    },
+    {
+      "q": "7(b)",
+      "severity": "minor",
+      "issue": "The trap says the June 2024 report (Q5(b)) and the June 2023 report (Q6(c)) 'both say' the quoted phrase 'required an explicit sign statement'. Only June 2023 uses those words. June 2024 says 'no explicit sign consideration'.",
+      "evidence": "analysis/examiners/p1-jun2023.json 6(c) summary: 'credit required an explicit sign statement'. p1-jun2024.json 5(b) common_errors: 'no explicit sign consideration'.",
+      "fix": "Attribute the quote to June 2023 only, and paraphrase June 2024."
+    },
+    {
+      "q": "2(a)",
+      "severity": "minor",
+      "issue": "The trap cites the June 2019 report Q1(c) for 'negative index errors'. That part is integration (the main error was omitting + c), not rewriting before differentiating. The claim that this knowledge item 'is tested in nearly every session' has no source. The trap is also over 30 words in one sentence.",
+      "evidence": "analysis/examiners/p1-jun2019.json 1(c): 'the most common error was omitting + c, with some index slips'.",
+      "fix": "Say 'index slips when rewriting powers (June 2019 Q1(c), an integration question)', drop 'nearly every session', and split the sentence."
+    },
+    {
+      "q": "6(c)",
+      "severity": "minor",
+      "issue": "The trap says Paper 2 June 2018 Q6(ii) needs 'the quantity and the time unit named'. That part asks what the constant 25 represents (room temperature), so no time unit is involved.",
+      "evidence": "text/p2-jun2018-qp.txt line 167. analysis/examiners/p2-jun2018.json 6(ii): 'some gave a geometric interpretation rather than one in the context'.",
+      "fix": "Say that it needs an interpretation in context rather than a geometric one."
+    },
+    {
+      "q": "general",
+      "severity": "minor",
+      "issue": "Plain-writing rule breaches in trap text. Sentences over 30 words in 2(a), 3(b), 7(a), 8(b) and 9(e). The banned word 'just' appears in 7(c) and 12(c). The 4(c) trap says Nov 2021 Q4(b) asked for two pairs 'for exactly this reason', which is speculation about the setter's intent.",
+      "evidence": "python3 tools/check_readability.py claude-paper/source/p1-claude.json, plus a word count of each trap sentence.",
+      "fix": "Split the long sentences, remove 'just', and say only that Nov 2021 Q4(b) also had two solutions from a magnitude equation."
+    },
+    {
+      "q": "layout (ms p12)",
+      "severity": "minor",
+      "issue": "On mark scheme page 12, the 7(b) table runs into the footer, and the page number '12' is printed inside the table's bottom row.",
+      "evidence": "Rendered ms-12.png: the page number sits at the bottom of the 7(b) [4] row.",
+      "fix": "Force 7(b) or 7 onto the next page, or keep the table above the footer margin."
+    }
+  ],
+  "lds_check": "All Q9 LDS content matches resources/large-data-set-h230-h240.xlsx. There are 37 South West LAs (12 E06, 25 E07). All 37 scatter points equal 100*Driving/All-in-employment and 100*(Bicycle + On foot)/All-in-employment to 2 d.p. P = Isles of Scilly (18.76, 40.20). Wiltshire 239216 / 6638 and Exeter 57139 / 3542 are exact. Exeter 45.08% and Bristol 47.47% driving are correct. Exeter 6136 to 14155 and East Devon 6989 to 5517 are exact. Scilly has 1311 people in employment. 'Longest part, by distance' is stated on the Information sheet. r (excluding P) = -0.879, so 'strong negative' is justified.",
+  "verified": [
+    "1 (x = -3 - 7√3/3; answer and DR working correct)",
+    "2(a) (dy/dx = 3/4 x^(1/2) - 2x^(-3/2))",
+    "2(b) (gradient 5/4, A(-0.8, 0), B(11.5, 0), AB = 12.3)",
+    "3(a) answers (55.73°, 124.27°; cosine-rule alternative a = 2.953 or 10.836 also correct)",
+    "3(b) (angle A = 15.73°, area 8.54; 8.52 from 15.7°)",
+    "4(a) (AB = 3i + 4j, magnitude 5, 53.1°)",
+    "4(b) (AC = 3AB, common point A)",
+    "4(c) (k = 2 or 8)",
+    "5(a) (32 - 240x + 720x^2)",
+    "5(b) (k = 3)",
+    "6(a)",
+    "6(b) (ln A values match the table; line through (0, 0.74) and (8, 3.70) is consistent with least squares (0.736, 0.370); k = 2.10, b = 1.45)",
+    "6(c)",
+    "6(d) answer (t = 10.9 by both routes; comment acceptable)",
+    "7(a) (4x^2 + 6xh = 300, V = 100x - 4/3 x^3)",
+    "7(b) answer (x = 5, V = 1000/3, V'' = -40)",
+    "7(c) (0 < x < 5√3 ≈ 8.66)",
+    "8(a) (n = 3 is the only prime counter-example; checked to 200)",
+    "8(b) proof content (both cases factorise correctly)",
+    "9(a)", "9(b)", "9(c) (2.77% against 6.20%; ratio 4.19)", "9(e)", "9(f)",
+    "10(a) (3 runners per square; frequencies 12, 30, 45, 42, 24; total 153; 79.8)",
+    "10(b) answers (mean 31.32, sd 9.64 with divisor n; 9.67 with n - 1)",
+    "11(a) (k = 1/14)",
+    "11(b) answers (46/196 against 44/196)",
+    "12(a)",
+    "12(b) (P(X≤6) = 0.0238, P(X≤7) = 0.0553, P(X≥19) = 0.0148, P(X≥18) = 0.0320; CR X≤6 or X≥19; actual significance 0.0385)",
+    "12(c)",
+    "12(d)",
+    "Total marks 75 (Section A 49, Section B 26); every part's mark codes sum to its marks (3(a) main and alternative each 3)",
+    "All spec codes exist in spec/outcomes.json and are AS content (ambiguous case is in the 1.05b guidance; mean ± 2sd outliers in 2.02j)",
+    "Every transfer id exists in analysis/p*-*.json",
+    "Trap quotations verified verbatim: 1, 2(b), 4(a), 4(b), 5(a), 6(a), 6(b), 7(a) June 2024 clause, 8(a), 8(b), 9(a), 9(c), 9(d), 10(a), 10(c), 11(b), 12(a), 12(b), 12(c), 12(d), and 3(a) (June 2024 Q3 has a separate A1 for the negative cos value)"
+  ]
+}
