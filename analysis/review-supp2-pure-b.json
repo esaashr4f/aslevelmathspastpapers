@@ -1,0 +1,110 @@
+{
+ "file": "claude-paper/source/p2-supp2-pure-b.json",
+ "findings": [
+  {
+   "id": "R1",
+   "severity": "error",
+   "where": "1(b) trap",
+   "what": "The trap says 'With −0.8 in place of −0.9 the answer would be 3'. That is false. For −180° ≤ x ≤ 180°, x + 30° runs over [−150°, 210°]; cos(x + 30°) = −0.8 gives x + 30° = ±143.13° only (216.87° is outside), so x = 113.1° and x = −173.1°: 2 solutions. The curve rises from −0.866 at the left end through −0.8 once, falls through it once, and never climbs back to −0.8 on the right. So the claim that 'the end values decide it' is shown with a wrong example.",
+   "fix": "Use a value above 1 or between the end value and the maximum that really changes the count, e.g. 'with −0.85 the count is still 2; with 0.9 it is 2; with −0.866… exactly the left end x = −180° becomes a solution, giving 3', or 'with −1 it would be 1'. Check the new example in Python first."
+  },
+  {
+   "id": "R2",
+   "severity": "important",
+   "where": "5(b) mark scheme",
+   "what": "A correct and very common route is refused. A candidate who writes log₃(x + 2) = ½log₃(x + 14), then 2log₃(x + 2) = log₃(x + 14), so (x + 2)² = x + 14, never forms 'log₃(…) = 0' and never uses log₃1 = 0. The first M1 requires 'combines into a single log … with y = 0' and the second M1 says 'Removes the log using log₃1 = 0. Must be seen (DR)', so this fully valid DR solution can lose both method marks. (It is the route the June 2022 P2 Q6 mark scheme credits for 2log₂x = log₂(…) + 3.)",
+   "fix": "Add an Alternative method block: M1 'log₃(x + 2)² = log₃(x + 14) (power law, logs on each side single)'; M1 'equates arguments since log₃ is one-to-one: (x + 2)² = x + 14'; then the same A1 A1. Reword the second main-scheme M1 as 'removes logs correctly (e.g. using log₃1 = 0 or equating arguments)'."
+  },
+  {
+   "id": "R3",
+   "severity": "important",
+   "where": "4(c) mark scheme",
+   "what": "A valid shorter route is not credited. Dividing by 3^x first gives (1/2)^x / 3^x = 3, i.e. (1/6)^x = 3, so x = ln 3 / ln(1/6) = −ln 3/ln 6. This route takes logs of one side only and never writes ln(1/2) = −ln 2, so it fails the M1 ('uses the power law on both sides'), the B1 (ln ½ = −ln 2) and the M1 ('collects the x terms and factorises') as written. Also the requested form −ln a/ln b is not unique (a = 9, b = 36 or a = 27, b = 216 are also integers that work), yet the final A1 is 'cao. Must use ln 2 + ln 3 = ln 6'.",
+   "fix": "Add an Alternative method: M1 (1/6)^x = 3 (or 6^{−x} = 3) by index laws; M1 takes logs, x ln(1/6) = ln 3; B1 ln(1/6) = −ln 6; A1 −ln3/ln6. Either say 'where a and b are integers with b < 10' / 'in its simplest form', or accept any equivalent integer pair in the A1 guidance (isw after a correct form)."
+  },
+  {
+   "id": "R4",
+   "severity": "minor",
+   "where": "7(a) working",
+   "what": "'(2, 5.94) is 2 small squares below 6.04 on the t = 2 line' is wrong for the printed grid. In q7.svg one small square is 0.05 vertically (major lines every 0.2, four small squares each) and 0.25 horizontally; 6.04 is not a grid line. 5.94 is 1.2 small squares below the 6.00 line. A student following the working would plot at 5.94 only by accident.",
+   "fix": "'(2, 5.94): on the t = 2 line, a little more than one small square (0.06) below the 6.0 line, since each small square is 0.05.'"
+  },
+  {
+   "id": "R5",
+   "severity": "minor",
+   "where": "7(a)/(b) mark scheme",
+   "what": "Tolerances do not match each other. The line limits allow an intercept down to 6.14, but e^6.14 = 464, outside the A0 range 'Allow 465 to 495'. The limits give k between 0.110 and 0.123, so the k range 0.110–0.126 is wider at the top than any allowed line. Also 7(a) B1 guidance says 'FT their (a)' inside part (a) itself, which is meaningless.",
+   "fix": "A0 range 460 to 495 (or 'e^(their intercept), intercept 6.14–6.20'); k range 0.110 to 0.123 or 'from their line'; delete 'FT their (a)' from 7(a)."
+  },
+  {
+   "id": "R6",
+   "severity": "minor",
+   "where": "5(b) trap",
+   "what": "The second quotation is misapplied. 'We expected x = 2 to be chosen as the required answer' (June 2022 P2 Q6(c)) is about choosing between two valid roots (x = 2 and x = 6) using the diagram, not about rejecting a root that makes a log undefined. Quote is verbatim, but it does not show the near miss claimed (keeping x = −5).",
+   "fix": "Drop that sentence, or say plainly that the domain-rejection error is argued from first principles; the June 2019 P2 Q7 report ('a clear explanation for the rejection of the negative root') is closer if a citation is wanted."
+  },
+  {
+   "id": "R7",
+   "severity": "minor",
+   "where": "3(a) trap",
+   "what": "'Using 105° gives BG = 8.86 km': √(6.4² + 4.7² − 2·6.4·4.7·cos105°) = 8.8668, which is 8.87 km to 3 s.f.",
+   "fix": "Change 8.86 to 8.87."
+  },
+  {
+   "id": "R8",
+   "severity": "minor",
+   "where": "6(b) wording",
+   "what": "Lender B's debt is a step function (constant during a year, jumping at each year end), while A grows continuously. A actually overtakes B at t ≈ 5.27 years, falls behind when B's interest is added at t = 6, and overtakes for good at t ≈ 6.08. 'The first whole number of years after which the debt with A is greater' is answerable (7) but a careful candidate may be unsure whether to compare only at whole years, or answer 6 ('A is greater during year 6').",
+   "fix": "Word as 'Find the least whole number n such that, immediately after the interest is added at the end of year n, the debt with lender A is greater than the debt with lender B.'"
+  },
+  {
+   "id": "R9",
+   "severity": "minor",
+   "where": "1(a) decode.family and tags.template",
+   "what": "A sketch of a translated cosine graph is given decode family 'trig-equation-basic'. No equation is solved in 1(a); the real families that fit are 'graph-transformations' (already in tags) or 'curve-sketching'.",
+   "fix": "decode.family = 'graph-transformations'; drop 'trig-equation-basic' from 1(a) template tags."
+  },
+  {
+   "id": "R10",
+   "severity": "minor",
+   "where": "3(b) mark scheme",
+   "what": "A candidate who finds angle BGF first (cosine or sine rule, 63.8°) and then FBG = 180° − 75° − 63.8°, or who works with the back bearing from G (343° − 63.8° = 279.2°, minus 180°), is only covered by 'Sine rule (or cosine rule) for angle FBG'.",
+   "fix": "Add to the M1 guidance: 'or any valid route to angle FBG, e.g. via angle BGF and the angle sum, or via the bearing of B from G'."
+  },
+  {
+   "id": "R11",
+   "severity": "minor",
+   "where": "QP and PAB cover pages",
+   "what": "The paper title 'H230/02 Pure Mathematics B: Trigonometry, Exponentials and Logarithms, Calculus' overruns its box and is cut off at 'Calculu' on both the QP and the Printed Answer Booklet covers (it fits on the MS cover).",
+   "fix": "Shorten the title (e.g. 'Pure Mathematics B: Trig, Exponentials and Logs, Calculus') or let the cover title wrap."
+  },
+  {
+   "id": "R12",
+   "severity": "minor",
+   "where": "gap bullets 1.06c, 1.08e",
+   "what": "Both bullets are only partly reached. 1.06c names log_a a = 1 and log_a 1 = 0; only log₃1 = 0 is used (5(b)). 1.08e names areas 'partly below and partly above the x-axis, or entirely below'; Q9 tests partly above and partly below only (R2 is not asked on its own as a stand-alone area wholly below the axis).",
+   "fix": "Optional: in 9(a) ask first for the area of R₂ alone (entirely below), and in Q5 use log₃3 = 1 somewhere (e.g. find where y = 1/2 ... or a point with log₃(x+2) = 1)."
+  },
+  {
+   "id": "R13",
+   "severity": "minor",
+   "where": "7(d) working",
+   "what": "'This is why the model has no dependence on when the sample was made' is a vague, unsupported claim that does not follow from dA/dt = −kA as stated, and the working step mixes interpretation into a calculation line.",
+   "fix": "Replace with: 'So k = (rate of decrease) ÷ (activity), which does not need A₀ or the time t; that is why the second sample, with unknown A₀ and t, still gives k.'"
+  }
+ ],
+ "verified": [
+  "All answers re-solved in Python/sympy and correct: 1(a) max (−30°,1), min (150°,−1), zeros −120°, 60°, y-intercept √3/2, ends −√3/2; 1(b) 2 solutions (124.2°, 175.8°); 2(b) ±48.2°, ±120° (checked in the original equation, tan defined); 2(c) 0°, ±37.8°, ±142.2°; 3(a) BG = 6.8905 km (BG² = 47.479); 3(b) FBG = 41.21°, bearing 099.2°; 3(c) inside; 3(d) 29.932 − 23.022 = 6.910 km²; 4(b) (2, 1/4); 4(c) −ln3/ln6; 5(a) log₃(2/√14); 5(b) (2,0), x = −5 rejected; 6(a) (50/3)ln2 = 11.55; 6(b) n > 6.4515, so 7 (A 5733/6088, B 5762/6051); 7 ln A values match the table to 2 d.p., least-squares ln A = 6.172 − 0.1183t, A₀ ≈ 479; 7(c) 5.87 h; 7(d) k = 0.12; 8 chord gradients 16, 9.61, 9.0601, 9.006001 = 9 + 6h + h²; 9(a) 7/12 + 45/4 = 71/6; 9(b) a = (10 + 2√7)/3 ≈ 5.097, ∫₄^a = 32/3.",
+  "Q3 drawn by coordinates: F = (5.428, 3.391), G = (6.802, −1.103) east/north of B; angle BFG = 75° from the back bearing 238°; the whole route B→F→G stays within 6.89 km and between bearings 058° and 099°, so it is consistent with region R; G lies beyond the road (its distance along the bisector 6.28 > 7cos35° = 5.73), consistent with 3(d) being separate.",
+  "Mark-scheme codes sum to each part's marks in every main scheme and every alternative block (checked by script); totals 75; section/question marks correct; build.py --check passes.",
+  "Q7 grid (q7.svg) has major lines every 0.2 and small squares 0.05 (vertical) and 0.25 h (horizontal); the four pre-plotted crosses sit at (0, 6.17), (4, 5.70), (6, 5.48), (10, 5.00) exactly; the line limits in the MS span about one small square, which is readable.",
+  "AS scope: no radians, no A-level calculus; 1.08e area is between a curve and the x-axis only; sector area is in degrees (GCSE prior knowledge, as in Nov 2020 P2 Q1).",
+  "DR parts 4(c), 5(b), 9(a) print the DR sentence in the QP and 'DR' in the MS and say what must be seen; no DR rule is applied to a non-DR part (2(b) allows BC).",
+  "No stem gives away an earlier answer; 8(c) states 9 only as the thing to be explained; 9(b) 'a > 4' is needed to fix one root.",
+  "All trap quotations checked verbatim against text/*-er.txt and text/p1-jun2026-ms.txt (June 2018 P2 Q7(i), June 2023 P1 Q1(b) x2, Nov 2020 P2 Q1, June 2025 P1 Q1(c) and Q6(a), June 2023 P2 Q5(b), June 2022 P2 Q6(b)/(c) and Q8(a), June 2024 P2 Q5(a), June 2026 P1 MS 'After22years', June 2022 P1 Q6(b)(ii)/(iii), June 2018 P2 Q6(iii), June 2023 P1 Q5, June 2019 P2 Q7). Claim that no real H230 trig interval includes negative angles holds (grep of all QPs). Never-examined bullets say so plainly instead of inventing citations.",
+  "All transfers exist in analysis/p*-*.json and match in core; all decode families and template tags are real ids in data/templates.json; covcheck over the seven papers plus this file shows no S-TRIG/S-EXPLOG/S-CAL skill missing (S-TRIG-030 and S-EXPLOG-023 are real data/skills.json ids flagged only as never examined).",
+  "Gap bullets: 1.05b → Q3; 1.05f → 1(a)(b); 1.05o → 2(b), 2(c); 1.06a → 4(a); 1.06b → 7(d); 1.06c → 5(b) (log 1 = 0 only); 1.06f → 4(c), 5(a), 7(c); 1.06g → 4(b), 4(c), 6(b); 1.06i compound interest → 6, half-life/doubling → 6(a), 7(c); 1.07b → 8; 1.08e → 9.",
+  "Originality: settings (drone bearings with a sector, loan with continuous vs annual interest, radioactive activity, y = x³ − 5x² + 4x, y = x³ − 3x chords) do not reuse any real paper context or another practice paper (combo-a's drone is a mechanics kinematics question; Nov 2020 P1 Q5 cubic is different).",
+  "Built with --pab into scratch; all 8 QP, 17 MS and 20 PAB pages viewed as PNG; figures (Q1 axes, Q4 axes, Q7 grid, Q9 curve) render correctly; working/decode text is plain with no analogies."
+ ]
+}
