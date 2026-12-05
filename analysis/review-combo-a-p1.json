@@ -1,15 +1,83 @@
-{"status":"in progress (early checkpoint)","findings":[],
-"verified":[
-"1(a) a=2,b=8 (y'=a/(2sqrt x)-b/x^2=0 at x=4 gives b=4a; 3a=6)",
-"1(b) decreasing 0<x<4",
-"2(a) t^2-3t-10=0, t=5 or -2; t=-2 collinear rejected; c=5i+5j",
-"2(b) area 7/2",
-"3(a) centre (4,1), r=5, P,Q on circle, T(3,8)",
-"4 intersections x=0,3; R1=9/2; 2k^3-9k^2-108=0=(k-6)(2k^2+3k+18), k=6",
-"5(a) t=ln6, M=23.3 mg; 5(b) t=5ln8=10.4 h",
-"6(a) AC=9.029, AD=9.58 (other root -6.84); 6(b) area 32.1 m^2",
-"7(a),(b) 2^n mod 7 cycles 2,4,1: results true",
-"9(a) mean 1002.03, Sxx about 1000 = 1349.6, sd 3.06 (3.08 with n-1); 9(b) 995<995.9 outlier either divisor",
-"10(a) p=0.6, P=0.2784; 10(b) B(12,0.16) P(Y>2)=0.299",
-"11 B(40,0.15) P(X>=10)=0.0672>0.05 do not reject"
-]}
+{
+ "paper": "claude-paper/source/p1-combo-a.json",
+ "findings": [
+  {
+   "q": "3(a)/3(b)",
+   "severity": "important",
+   "issue": "Part (b) tells the candidate that MPTQ is a square. Anyone who reads (b) before answering (a) gets T straight away from T = P + Q - M, or OT = OQ + MP. That takes two lines, and the scheme's own Alternative method gives full 6/6 for it. The 6-mark tangent-intersection task in (a) is undercut by the stem of the later part.",
+   "evidence": "3(b) text: 'Show that the quadrilateral MPTQ is a square.' The 3(a) alternative scheme gives M1 for 'Tangents are perpendicular to the radii and MP = MQ = 5, so MPTQ is a square' and M1 for 'OT = OQ + MP', 6 marks in total. Check: P + Q - M = (0,4) + (7,5) - (4,1) = (3,8).",
+   "fix": "Reorder the parts: (a) show that MPTQ is a square (about 3 marks), then (b) 'Hence find T' (about 3 marks). Or reword (b) so it does not name the shape, e.g. 'Determine the exact area of quadrilateral MPTQ', and keep the alternative scheme only for candidates who prove the right angle at M themselves."
+  },
+  {
+   "q": "8(c)",
+   "severity": "important",
+   "issue": "'The demand for travel to work by train increased the most' is ambiguous. It could mean the absolute increase, the percentage-point change in share, or the relative (%) growth. The scheme accepts only the absolute increase ('Must use the increase in number (not proportion)'). Under percentage-point change St Albans also wins (+3.4 against +2.1 for Southend), so a correct St Albans answer justified that way would score B0. Under relative growth Southend-on-Sea wins (+34.0% against +33.4%), so the question does not have one clear answer. The trap text says switching to proportions is the near miss, but for this data proportions give the same LA.",
+   "evidence": "From the LDS: Southend 9288 -> 12445 (+3157, x1.340, share 13.2% -> 15.3%); St Albans 9784 -> 13052 (+3268, x1.334, share 14.9% -> 18.3%).",
+   "fix": "Make the wording point to numbers, e.g. 'in which the number of people travelling to work by train increased the most'. Or keep the capacity context and say in the guidance that a proportion-based St Albans answer scores B0 only if the reason does not use numbers of people. Rewrite the trap so it no longer claims that proportions give a different answer."
+  },
+  {
+   "q": "9(a)",
+   "severity": "minor",
+   "issue": "The guidance allows 3.06 (divisor n) and 3.08 (divisor 99 overall). A candidate who reads A's 'standard deviation 2.5' as the n-1 value rebuilds Σ(x-1000)^2 for A as 39(2.5^2) + 40(3.2^2) = 653.35, which gives 3.05. The scheme does not allow this.",
+   "evidence": "sqrt((653.35+690)/100 - 2.03^2) = 3.052",
+   "fix": "Add 'Allow 3.05 (A's sd taken as s with divisor 39)'. The 9(b) conclusion does not change (limit 995.93)."
+  },
+  {
+   "q": "4",
+   "severity": "minor",
+   "issue": "The guidance contradicts itself. M1dep* requires 'finds a root by the factor theorem (must show the substitution: DR)', yet the final A1 guidance says 'k = 6 from a calculator equation solver with no factor work scores M1A0'. If there is no substitution, the M1 has not been earned under its own definition. Separately, the M1 lines 'Allow ∫((x+3)-(x^2-2x+3))dx' credit the A-level integral of a difference. Crediting a valid method is fine, but the main route in the scheme and in the decode is the AS route (trapezium minus integral), so this is acceptable.",
+   "evidence": "4 ms rows 6 and 7",
+   "fix": "Split it: M1 for forming 2k^3 - 9k^2 - 108 = 0; then for k = 6 by calculator with no substitution and no quadratic factor, say 'M1A0'."
+  },
+  {
+   "q": "5(a)",
+   "severity": "minor",
+   "issue": "The A1 row that follows M1* has an empty answer cell. The derivative appears only in the M1 row, so the table reads oddly.",
+   "evidence": "5(a) ms row 2 answer ''",
+   "fix": "Move the full derivative 40(-0.2e^{-0.2t} + 1.2e^{-1.2t}) into the A1 row and use 'Attempt to differentiate' as the M1 row."
+  },
+  {
+   "q": "7(a)",
+   "severity": "minor",
+   "issue": "The cases are written as n = 3k with k ≥ 0, which includes n = 0, although the question is about positive n. This is harmless but loose.",
+   "evidence": "7(a) ms M1: 'where k is an integer, k ≥ 0'",
+   "fix": "Write n = 3k (k ≥ 1), n = 3k+1, n = 3k+2 (k ≥ 0), or just 'k a non-negative integer, n ≥ 1'."
+  },
+  {
+   "q": "2(b), 7(b)",
+   "severity": "minor",
+   "issue": "The decode family is not the same as tags.template (2(b): triangle-trig-rules against vectors-coordinates; 7(b): logic-connectives against proof-deduction-algebraic). Both ids are real ids in app/data/templates.json, but the two fields disagree.",
+   "evidence": "p1-combo-a.json decode.family / tags.template",
+   "fix": "Make them agree, or confirm that the difference is intended."
+  },
+  {
+   "q": "8",
+   "severity": "minor",
+   "issue": "Originality: Nov 2020 Paper 1 also used 2001-2011 changes in travel-to-work modes, including St Albans' train share (+3.4). The set-up here is different (raw counts, stratified sample, Basildon exception), so this is acceptable, but the St Albans train-share theme repeats.",
+   "evidence": "text/p1-nov2020-qp.txt line 240: 'St Albans 2.3 0.3 3.4 ...'",
+   "fix": "Optional: swap St Albans for another commuter LA (e.g. Hertsmere or Brentwood) if more distance from real papers is wanted."
+  }
+ ],
+ "verified": [
+  "1(a) a=2, b=8 (y' = a/(2√x) - b/x^2 = 0 at x=4 gives b=4a; y(4)=3a=6); 1(b) 0<x<4 (x^{3/2}<8); scheme sums 4+2",
+  "2(a) (t-1)^2+(t-2)^2=25 gives t=5 or -2; t=-2 gives C(-2,-2), collinear with A and B, correctly rejected because of 'ABC is a triangle'; c = 5i+5j",
+  "2(b) area = 1/2|3·3 - 4·4| = 7/2; decode route (midpoint height 7/√2, base √2) correct",
+  "3(a) centre (4,1), r=5; P, Q on circle; tangents y=4x/3+4 and 3x+4y=41 meet at T(3,8); main and alternative schemes each total 6",
+  "3(b) MP·MQ = 0 and MP = MQ = 5, so square; B1E1 = 2",
+  "4 meets at x=0,3; R1=9/2; R2 = k^3/3 - 3k^2/2 + 9/2; 2k^3-9k^2-108 = (k-6)(2k^2+3k+18), discriminant -135, so k=6 only; scheme 7 marks; main route is AS (trapezium minus integral); trap's single-integral value k≈-3.24 confirmed",
+  "5(a) dM/dt=0 gives e^t=6, t=ln6, M=40(6^-0.2 - 6^-1.2)=23.29 mg; 50 mg is a distractor",
+  "5(b) t=5ln8=10.397 so 10.4 h; 3 marks",
+  "6(a) AC^2=81.52, AC=9.029; CAD=24.6° (acute because CD<AC), ACD=85.4°, AD=9.577 so 9.58; cosine-rule quadratic roots 9.577 and -6.841; both schemes total 5",
+  "6(b) area = 15 sin110° + 2(9.577) sin70° = 32.09 so 32.1 m^2",
+  "7(a) 2^n mod 7 cycles 2,4,1 so 2^n+1 ≡ 3,5,2, never 0; 7(b) both directions true; schemes 4 and 3",
+  "8 LDS: East of England has 47 LAs, 6 E06 and 41 E07 in both 2001 and 2011 sheets; every table figure (all usual residents, people in employment, train, for 2001 and 2011) for Southend-on-Sea, Basildon, Great Yarmouth and St Albans matches resources/large-data-set-h230-h240.xlsx exactly; Southend is E06 and the others E07, consistent with a stratified sample containing 1 E06",
+  "8(a) 6/47 × 6 = 0.77, so 1; 8(b) Basildon 16.27% -> 16.17% (down), Southend 13.2 -> 15.3, St Albans 14.9 -> 18.3, Great Yarmouth 0.68 -> 0.60; dividing by residents gives Basildon 7.64 -> 7.69 as stated; 8(c) increases 3157, 770, -6, 3268",
+  "9(a) Σ(x-1000): 128+75=203, mean 1002.03; Σ(x-1000)^2 = 659.6+690 = 1349.6; sd 3.062 (n), 3.077 (n-1); 9(b) limit 995.9, so 995 is an outlier under either divisor",
+  "10(a) (1-p)^2=0.16, p=0.6; distribution 0.6, 0.24, 0.16; P(first>second) = 0.2784 (equals (1-Σp^2)/2); 10(b) B(12,0.16) P(Y≥3) = 0.2990",
+  "11 B(40,0.15): P(X≥10)=0.06722 > 0.05, do not reject; CR X≤2 (0.0486) or X≥11 (0.0299); P(X≤3)=0.1302; hypotheses in p with p defined, two-tailed, conclusion non-definite and in context; schemes 7 each",
+  "Mark totals: every part's codes sum to its marks (3(a), 6(a), 11 counted per method)",
+  "Trap quotes checked verbatim (allowing for line breaks): jun2023-er circle centre (-3,-2), jun2023-er negative areas, p2-jun2018-er 'was not well understood' and 'related obtuse angle', jun2022-er, jun2018-er proof cases and 'numbers ... proportions' and 'Giving a definite conclusion', jun2019-er, jun2025-er 'how many trains', jun2024-er sd formula, jun2023-ms 'Attempting 𝜇 ± 2𝜎', jun2026-ms 'Two-tail test with incorrect significance level ... B1B1M1A1A0M1A0' (elided across lines)",
+  "All decode families are real template ids in app/data/templates.json",
+  "Originality: no real H230 paper or other claude-paper source has these set-ups ('8^k', kiln, drug model, flower bed, tangents meeting at T, |AC|=|AB|)"
+ ]
+}
