@@ -850,12 +850,18 @@ async function buildMS(page, paper, questions, opts) {
 
   // --- tables ---
   const atoms = msAtoms(questions);
-  const heights = await measure(page, css, atoms);
+  const probe = msHeaderAtom('hprobe');
+  const heights = await measure(page, css, [...atoms, probe]);
+  // A page that starts mid-question gets the header row repeated above its first
+  // row, so reserve that height when paginating; the last row's bottom rule
+  // (.pgend, 0.75 pt) is drawn outside the measured box, so reserve it too.
+  const contHead = heights[probe.id];
   let hid = 0;
   const extraHeads = [];
   const pages = paginate(atoms, heights, {
-    top: () => MS.top,
-    bottom: MS.bottom,
+    top: (pg) => MS.top + (pg.heading === 'cont' ? contHead : 0),
+    bottom: MS.bottom - 1,
+    continueHeading: (a) => (a.kind === 'mshead' ? null : 'cont'),
     onNewPage: () => {},
   });
   // repeat the header row on pages that start mid-question
@@ -881,6 +887,7 @@ async function buildMS(page, paper, questions, opts) {
       const g = i === 0 ? 0 : x.atom.gapBefore;
       x.y = y + g; y = x.y + heights[x.atom.id]; x.h = heights[x.atom.id];
     });
+    if (y > MS.bottom) console.warn(`warning: mark scheme table runs to ${y.toFixed(1)}pt, below ${MS.bottom}pt (page footer)`);
   }
   const firstTablePage = pno;
   for (const pg of pages) {
