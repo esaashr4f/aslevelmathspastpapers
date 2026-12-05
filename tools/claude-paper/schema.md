@@ -14,11 +14,18 @@ validates it and builds everything.
   "series": "Claude Paper",            // printed on the cover, MS cover, running heads and footers
                                        // e.g. "Combination Paper A" (slug "combo-a")
   "title": "Pure Mathematics and Statistics",   // or "Pure Mathematics and Mechanics"
+  "total_marks": 45,                   // optional, short papers only (default 75)
+  "time": "50 minutes",                // optional, short papers only (default "1 hour 30 minutes")
   "sections": [ Section, Section ]
 }
 ```
 
-Total of all part marks must be **75**. Time allowed is always 1 hour 30 minutes.
+Total of all part marks must be **75** and the time allowed is 1 hour 30 minutes, as in a real
+H230 paper. A short paper (for example a supplement that fills coverage gaps) sets `total_marks`
+(the part marks must add up to it) and `time`; both are printed on the covers of the question paper and the Printed Answer Booklet ("Time
+allowed" and the INFORMATION line) and copied into `data/coverage.json`. The
+formulae sheet (page 2) is the full H230 sheet in every paper, so it needs no option. A short
+paper may use three sections, `A` Pure Mathematics, `B` Statistics, `C` Mechanics.
 
 ## Section
 
@@ -159,7 +166,7 @@ the next unit (part leads belong to the following part); MS units are the table 
 
 ```json
 {"papers": [{"paper": 1, "slug": "claude", "id": "p1-claude", "series": "Claude Paper",
-             "title": "...", "qp": "app/pdf/p1-claude-qp.pdf", "ms": "...", "pab": null}],
+             "title": "...", "total_marks": 75, "time": "1 hour 30 minutes", "qp": "app/pdf/p1-claude-qp.pdf", "ms": "...", "pab": null}],
  "parts": [{"id": "p1-claude", "paper": 1, "slug": "claude", "series": "...", "q": "3(b)", "qn": "3",
             "section": "A", "marks": 3, "type": ..., "command_word": ..., "spec": [...], ...all tag keys...,
             "answer": ..., "working": [...], "trap": ..., "transfers": [...], "decode": ...,

@@ -523,6 +523,10 @@ function qpFooter(pno, turnOver, code) {
   if (turnOver) h += `<div class="abs b" style="right:${pt(A4.w - 545.9)};top:${pt(QP.turnOverY + CAL.times12 - 0.6)};font-size:11pt">Turn over</div>`;
   return h;
 }
+// A full H230 paper is 75 marks in 1 hour 30 minutes; a short paper (e.g. a supplement) sets
+// "total_marks" and "time" in its JSON (build.py checks the marks add up to total_marks).
+function paperTotal(meta) { return meta.total_marks || 75; }
+function paperTime(meta) { return meta.time || '1 hour 30 minutes'; }
 function shortSeries(s) { return s.replace(/^Claude Paper$/i, 'Claude Paper'); }
 
 function qpCover(meta, nPages) {
@@ -537,7 +541,7 @@ function qpCover(meta, nPages) {
     'The acceleration due to gravity is denoted by <i>g</i>&#8202;m&#8202;s<sup class="cv">–2</sup>. When a numerical value is needed use <i>g</i> = 9.8 unless a different value is specified in the question.',
     'Do <b>not</b> send this Question Paper for marking. Keep it in the centre or recycle it.',
   ];
-  const info = ['The total mark for this paper is <b>75</b>.', 'The marks for each question are shown in brackets <b>[ ]</b>.', `This document has <b>${nPages}</b> pages.`];
+  const info = [`The total mark for this paper is <b>${paperTotal(meta)}</b>.`, 'The marks for each question are shown in brackets <b>[ ]</b>.', `This document has <b>${nPages}</b> pages.`];
   return coverCommon(meta, {
     series, code: 'QP', mustHave: ['the Printed Answer Booklet', 'a scientific or graphical calculator'],
     ins, info, advice: ['Read each question carefully before you start your answer.'], insTop: 362.6,
@@ -550,7 +554,7 @@ function coverCommon(meta, o) {
   h += sans(95.0, 162.1 + 2, 13.5, `<b>H230/0${meta.paper}</b>&nbsp; ${esc(meta.title)}`);
   let yy = 186.2;
   if (o.sub) { h += sans(95.0, yy + 1.5, 14, esc(o.sub)); yy += 24; }
-  h += sans(95.0, yy + 2, 11, 'Time allowed: 1 hour 30 minutes', { bold: true });
+  h += sans(95.0, yy + 2, 11, `Time allowed: ${esc(paperTime(meta))}`, { bold: true });
   const boxTop = o.boxTop || 221; const boxH = o.boxH || 119;
   h += `<div class="abs" style="left:95pt;top:${pt(boxTop)};width:224pt;height:${pt(boxH)};border:0.75pt solid #000;border-radius:7pt"></div>`;
   h += sans(101.1, boxTop + 5.2, 9, 'You must have:', { bold: true });
@@ -976,7 +980,7 @@ async function buildPAB(page, paper, questions, opts) {
       'Give non-exact numerical answers correct to <b>3</b> significant figures unless a different degree of accuracy is specified in the question.',
       'The acceleration due to gravity is denoted by <i>g</i>&#8202;m&#8202;s<sup class="cv">–2</sup>. When a numerical value is needed use <i>g</i> = 9.8 unless a different value is specified in the question.',
     ],
-    info: ['The total mark for this paper is <b>75</b>.', 'The marks for each question are shown in brackets <b>[ ]</b>.', `This document has <b>${total}</b> pages.`],
+    info: [`The total mark for this paper is <b>${paperTotal(paper)}</b>.`, 'The marks for each question are shown in brackets <b>[ ]</b>.', `This document has <b>${total}</b> pages.`],
     advice: ['Read each question carefully before you start your answer.'],
     insTop: 470,
     extra: (() => {

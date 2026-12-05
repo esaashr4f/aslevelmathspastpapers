@@ -42,7 +42,8 @@ node tools/claude-paper/preview.js fig.svg fig.png          # or: a.svg b.svg --
 python3 tools/claude-paper/svgkit.py /tmp/demo              # writes demo figures of every kind
 ```
 
-`build.py` refuses to write anything if validation fails (75 marks in total, mark-scheme codes
+`build.py` refuses to write anything if validation fails (75 marks in total, or the paper's
+`total_marks` for a short paper such as the supplement, which also sets `time`; mark-scheme codes
 summing to each part's marks, consecutive question numbers, unique labels, `transfers` that
 exist in `analysis/p*-*.json`). It only reads the real-paper analysis files.
 

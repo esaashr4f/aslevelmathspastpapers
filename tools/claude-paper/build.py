@@ -12,7 +12,8 @@ writes data/coverage.json.  Real-paper analysis files are only read, never writt
                                                         # explicit files (even "_" ones); never in coverage
 
 Validation (any error aborts before anything is written):
-  * leaf-part marks over all sections sum to 75;
+  * leaf-part marks over all sections sum to 75, or to the paper's optional "total_marks"
+    (short papers such as a supplement; they also set "time", e.g. "50 minutes");
   * each part's mark-scheme codes (M1, A1, B2, E1, M1A1, A1FT, M1dep* ...) before the first
     {"alt": ...} row sum to the part's marks (each alternative block is checked too: warning);
   * questions numbered 1, 2, 3, ... consecutively across sections;
@@ -36,7 +37,9 @@ TOOL = os.path.join(ROOT, 'tools', 'claude-paper')
 SOURCE = os.path.join(ROOT, 'claude-paper', 'source')
 PDF_DIR = os.path.join(ROOT, 'app', 'pdf')
 COVERAGE = os.path.join(ROOT, 'data', 'coverage.json')
-TOTAL = 75
+TOTAL = 75                      # default total marks (a full H230 paper); a paper may set "total_marks"
+TIME = '1 hour 30 minutes'      # default time allowed; a paper may set "time"
+SHORT_SECTIONS = ['Pure Mathematics', 'Statistics', 'Mechanics']   # headings a short paper may use, in order
 
 TAG_KEYS = ['type', 'command_word', 'spec', 'moves', 'skills', 'knowledge', 'template', 'difficulty', 'dr', 'exact',
             'hence', 'lds', 'scaffolded', 'steps']
@@ -90,9 +93,16 @@ def validate(paper: dict, fname: str, analysis: dict) -> tuple[list[str], list[s
         E('"paper" must be 1 or 2')
     if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', str(paper['slug'])):
         E(f'bad slug {paper["slug"]!r} (lower-case letters, digits, hyphens)')
+    want_total = paper.get('total_marks', TOTAL)
+    if not isinstance(want_total, int) or not 1 <= want_total <= TOTAL:
+        E(f'"total_marks" must be a whole number from 1 to {TOTAL}')
+        want_total = TOTAL
+    if 'time' in paper and not (isinstance(paper['time'], str) and paper['time'].strip()):
+        E('"time" must be a non-empty string such as "50 minutes"')
     want_sections = {1: ['Pure Mathematics', 'Statistics'], 2: ['Pure Mathematics', 'Mechanics']}.get(paper['paper'])
     heads = [s.get('heading') for s in paper['sections']]
-    if want_sections and heads != want_sections:
+    short_ok = 'total_marks' in paper and [h for h in SHORT_SECTIONS if h in heads] == heads
+    if want_sections and heads != want_sections and not short_ok:
         W(f'section headings {heads} (OCR H230/0{paper["paper"]} uses {want_sections})')
     total = 0
     expect_n = 1
@@ -166,8 +176,8 @@ def validate(paper: dict, fname: str, analysis: dict) -> tuple[list[str], list[s
                 if d is not None and d not in (1, 2, 3):
                     E(f'{lab}: tags.difficulty must be 1, 2 or 3')
         total += smarks
-    if total != TOTAL:
-        E(f'total marks {total}, must be {TOTAL}')
+    if total != want_total:
+        E(f'total marks {total}, must be {want_total}' + ('' if 'total_marks' in paper else ' (or set "total_marks")'))
     return errs, warns
 
 
@@ -266,6 +276,7 @@ def main():
             continue
         cov['papers'].append({'paper': paper['paper'], 'slug': paper['slug'], 'id': pid,
                               'series': paper.get('series', 'Claude Paper'), 'title': paper['title'],
+                              'total_marks': paper.get('total_marks', TOTAL), 'time': paper.get('time', TIME),
                               'qp': regions['qp']['file'], 'ms': regions['ms']['file'],
                               'pab': os.path.relpath(os.path.join(out_dir, f'{pid}-pab.pdf'), ROOT) if a.pab else None})
         cov['parts'] += coverage_parts(paper)
