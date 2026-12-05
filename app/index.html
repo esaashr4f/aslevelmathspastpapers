@@ -369,6 +369,26 @@ dialog.zoom::backdrop{background:var(--overlay)}
 .sess[aria-current="true"] b{background:linear-gradient(transparent 55%,var(--prac-hl) 55%)}
 @media (hover:hover){a.sess:hover{background:var(--sheet)}}
 .sess small{color:var(--muted);font-size:.76rem}
+/* original practice papers: dashed, never mistaken for a real session */
+.sess.cp{border:1.5px dashed var(--prac);margin:4px;background:transparent}
+.sess.cp[aria-current="true"]{background:var(--sheet)}
+.cpnote{font-size:.84rem;color:var(--muted);border-left:2px dashed var(--prac);padding:2px 0 2px 10px;margin:0}
+.cpx>summary b{font-weight:700}
+.cpx .cpxb{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.cpx .cpxb ol,.cpx .cpxb ul{margin:0;padding-left:1.4em}
+.cpwork li{font:400 1.02rem/1.55 var(--f-write);padding:2px 0}
+.cpplan{border-left:3px dashed var(--prac)}
+/* TeX-style maths from the practice-paper files, drawn without a maths library */
+.tx{font-family:var(--f-write);white-space:normal}
+.tx i{font-style:italic}
+.txd{display:block;margin:4px 0 4px 1em;font-family:var(--f-write)}
+.tx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;margin:0 2px}
+.tx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.tx .rt{border-top:1px solid currentColor;padding:0 1px}
+.tx .cv{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;border-left:1px solid currentColor;border-right:1px solid currentColor;border-radius:6px;padding:0 4px}
+.tx .vec{position:relative;display:inline-block;padding-top:.25em}
+.tx .vec::before{content:"→";position:absolute;left:0;right:0;top:-.55em;font-size:.7em;text-align:center;font-style:normal}
+.tx .up{font-style:normal}
 .qnav{display:flex;flex-direction:column;gap:0}
 .qnav a{display:flex;gap:8px;align-items:baseline;padding:7px 8px;text-decoration:none;color:var(--ink-2);font-size:.88rem;min-height:34px;border-bottom:1px solid var(--line-soft)}
 .qnav a b{font:700 .84rem var(--f-mono);min-width:24px;color:var(--ink)}
@@ -953,7 +973,7 @@ function findList(o) {
 const GL_KIND = { word: 'Words', symbol: 'Symbols', 'mark-code': 'Mark codes', exam: 'Exam words', stats: 'Statistics', mechanics: 'Mechanics' };
 const GL_KIND1 = { word: 'word', symbol: 'symbol', 'mark-code': 'mark code', exam: 'exam word', stats: 'statistics', mechanics: 'mechanics' };
 /* never underline inside links, buttons, code, headings, labels, figures, page furniture or a closed fold */
-const GL_SKIP = 'a,button,code,kbd,pre,h1,h2,h3,h4,summary,label,select,option,textarea,input,svg,script,style,nav,thead,.pstrip,.chip,.kindtag,.qref,.gl,.seg,.rail,.because,.stats,.badge,.pk,.cut,.mapwrap,.glpop,.palres,.simmount,.simbox,.katex,[data-nogl],[hidden],details:not([open])>:not(summary)';
+const GL_SKIP = 'a,button,code,kbd,pre,h1,h2,h3,h4,summary,label,select,option,textarea,input,svg,script,style,nav,thead,.pstrip,.chip,.kindtag,.qref,.gl,.seg,.rail,.because,.stats,.badge,.pk,.cut,.mapwrap,.glpop,.palres,.simmount,.simbox,.katex,.tx,.txd,[data-nogl],[hidden],details:not([open])>:not(summary)';
 let GL = null; let GL_SEEN = new Set(); let glP = null;
 const glTerms = d => arr(d && typeof d === 'object' && !Array.isArray(d) ? (d.terms || d.items) : d).filter(t => t && typeof t === 'object' && t.id != null && (t.term || t.id));
 function glBuild(d) {
@@ -1082,7 +1102,7 @@ function pdflib() {
 }
 function getDoc(file) { return DOCS[file] || (DOCS[file] = pdflib().then(L => L.getDocument({ url: 'pdf/' + file, isEvalSupported: false }).promise)); }
 function pageSize(file, page) {
-  for (const p of (D.core ? D.core.papers : [])) for (const k of ['qp', 'ms']) if (p[k] === file && p.sizes && p.sizes[k] && p.sizes[k][page]) return p.sizes[k][page];
+  for (const p of [...(D.core ? D.core.papers : []), ...(typeof CP === 'object' ? CP.list : [])]) for (const k of ['qp', 'ms']) if (p[k] === file && p.sizes && p.sizes[k] && p.sizes[k][page]) return p.sizes[k][page];
   return [595.3, 841.9];
 }
 /** Crop blank paper off a rendered region: footers ('Turn over') and blank space at the bottom, blank side margins. k = canvas px per PDF pt. */
@@ -1294,6 +1314,9 @@ async function buildIndex() {
   PAGES.filter(p => !p.hub).forEach(p => add('Pages', p.title, p.desc || GROUPS[p.grp].t, p.id, GROUPS[p.grp].t));
   parts.parts.forEach(p => add('Questions', `P${p.paper} ${SESS(p.slug)} · ${p.q}`, `${p.topic} — ${p.context}`, qHash(p.id),
     `p${p.paper} paper${p.paper} ${p.slug} ${p.slug.slice(3)} q${p.qn} ${p.qn} ${p.q} ${p.spec.join(' ')} ${p.type} ${p.tpl || ''}`));
+  await cpReady(); // original practice papers, labelled with their series
+  Object.values(CP.parts).forEach(p => add('Questions', `P${p.paper} ${cpShort(p.series)} · ${p.q}`, `Practice paper · ${p.topic} — ${texPlain([p.lead, p.text].filter(Boolean).length ? [p.lead, p.text] : p.stem).slice(0, 160)}`, cpHash(p),
+    `p${p.paper} paper${p.paper} ${p.slug} ${p.series} practice original q${p.qn} ${p.qn} ${p.q} ${arr(p.spec).join(' ')} ${p.type || ''}`));
   know.items.forEach(k => add('Map and knowledge', k.name, KIND_LABEL[k.kind] + ' · ' + k.text, 'learn-map-' + k.id, k.id + ' ' + (k.spec || []).join(' ')));
   tpls.templates.forEach(t => add('Templates', t.name, `${t.stats.parts} parts · ${t.stats.marks} marks`, 'exam-templates-' + t.id, t.id + ' ' + t.spec.join(' ') + ' ' + t.recognise));
   stm.items.forEach(s => add('Wording drill', s.term, s.model, 'learn-wording-' + s.id, s.group));
@@ -2336,21 +2359,25 @@ function partBody(p, pp, show) {
 function stepper(id, v, max) { return `<span class="stepper" data-max="${max}"><button type="button" data-act="step" data-d="-1" aria-label="One mark fewer">−</button><output id="${esc(id)}" data-v="${v}">${v} / ${max}</output><button type="button" data-act="step" data-d="1" aria-label="One mark more">+</button></span>`; }
 ACT.step = el => { const s = el.closest('.stepper'); const o = $('output', s); const max = +s.dataset.max; const v = Math.max(0, Math.min(max, +o.dataset.v + (+el.dataset.d))); o.dataset.v = v; o.textContent = `${v} / ${max}`; s.dispatchEvent(new Event('change', { bubbles: true })); };
 ACT.pqsave = el => { const o = $('#' + CSS.escape('pq-' + el.dataset.pid)); const s = store.get('pq', {}); s[el.dataset.pid] = +o.dataset.v; store.set('pq', s); toast('Saved'); };
-ACT.reveal = el => { revealed.add(el.dataset.pid); const card = el.closest('.partcard'); const p = IX.parts[el.dataset.pid]; const pp = IX.paper[`p${p.paper}-${p.slug}`]; const tmp = document.createElement('div'); tmp.innerHTML = partBody(p, pp, true); card.replaceWith(tmp.firstElementChild); hydrate($('#main')); };
+ACT.reveal = el => { revealed.add(el.dataset.pid); const card = el.closest('.partcard'); const p = IX.parts[el.dataset.pid] || CP.parts[el.dataset.pid]; if (!p) return; const pp = PAPER(p.practice ? p.paperId : `p${p.paper}-${p.slug}`); const tmp = document.createElement('div'); tmp.innerHTML = p.practice ? cpPartBody(p, pp, true) : partBody(p, pp, true); card.replaceWith(tmp.firstElementChild); hydrate($('#main')); };
 ACT.revealall = () => { $$('.partcard [data-act="reveal"]').forEach(b => ACT.reveal(b)); };
 function paperPicker(pid0, base, extra = '') {
-  const core = D.core; const pp = IX.paper[pid0];
-  return `<div class="stack"><div class="seg" role="group" aria-label="Paper">${[1, 2].map(n => `<button type="button" data-act="go" data-h="${base}-p${n}-${(core.papers.find(x => x.paper === n && x.slug === pp.slug) || core.papers.find(x => x.paper === n)).slug}" aria-pressed="${pp.paper === n}">Paper ${n}: ${n === 1 ? 'Pure & Statistics' : 'Pure & Mechanics'}</button>`).join('')}</div>
-    <div class="sessgrid">${core.papers.filter(x => x.paper === pp.paper).map(x => `<a class="sess" href="#${base}-${x.id}"${x.id === pid0 ? ' aria-current="true"' : ''}><b>${esc(x.session)}</b><small title="Dots: average difficulty, 1 to 3. Hard marks: marks on parts rated 3, the hardest level.">${dots(x.avg_diff)} ${x.hard} marks on hard parts${extra && extra(x) ? ' · ' + extra(x) : ''}</small></a>`).join('')}</div><p class="small muted">Dots show each paper's average difficulty on the app's 1 to 3 scale. “Marks on hard parts” counts the marks on parts rated 3, the hardest level.</p></div>`;
+  const core = D.core; const pp = PAPER(pid0);
+  // the other paper number: the same series if it has one, else the same real session, else the first real session
+  const other = n => (pp.practice && CP.list.find(x => x.paper === n && x.series === pp.series)) || core.papers.find(x => x.paper === n && x.slug === pp.slug) || core.papers.find(x => x.paper === n);
+  const cps = CP.list.filter(x => x.paper === pp.paper);
+  return `<div class="stack"><div class="seg" role="group" aria-label="Paper">${[1, 2].map(n => `<button type="button" data-act="go" data-h="${base}-${other(n).id}" aria-pressed="${pp.paper === n}">Paper ${n}: ${n === 1 ? 'Pure & Statistics' : 'Pure & Mechanics'}</button>`).join('')}</div>
+    <div class="sessgrid">${core.papers.filter(x => x.paper === pp.paper).map(x => `<a class="sess" href="#${base}-${x.id}"${x.id === pid0 ? ' aria-current="true"' : ''}><b>${esc(x.session)}</b><small title="Dots: average difficulty, 1 to 3. Hard marks: marks on parts rated 3, the hardest level.">${dots(x.avg_diff)} ${x.hard} marks on hard parts${extra && extra(x) ? ' · ' + extra(x) : ''}</small></a>`).join('')}${cps.map(x => `<a class="sess cp" data-cp="${esc(x.id)}" href="#${base}-${x.id}"${x.id === pid0 ? ' aria-current="true"' : ''}><b>${esc(x.session)}</b><small>${dots(x.avg_diff)} practice paper</small></a>`).join('')}</div><p class="small muted">Dots show each paper's average difficulty on the app's 1 to 3 scale. “Marks on hard parts” counts the marks on parts rated 3, the hardest level.</p>${cps.length ? `<p class="cpnote" data-nogl>${CP_NOTE}</p>` : ''}</div>`;
 }
 page('prac-past', 'prac', 'Past questions', 'Every question with the mark scheme hidden until you reveal it', async (item, main) => {
-  await need('parts');
-  const sel = store.get('sel', { id: 'p1-jun2024', q: '1' });
-  let m = PID_RE.exec(item || '') || PID_RE.exec(sel.id + '-' + sel.q);
-  const pid0 = IX.paper[m[1]] ? m[1] : 'p1-jun2024'; const pp = IX.paper[pid0];
-  const parts = IX.byPaper[pid0] || [];
-  const qn = m[2] && pp.questions.includes(m[2]) ? m[2] : (item && !m[2] ? pp.questions[0] : (sel.id === pid0 ? sel.q : pp.questions[0]));
-  const target = m[3] || null;
+  await need('parts'); await cpReady();
+  const sel = store.get('sel', { id: 'p1-jun2024', q: '1' }) || {};
+  const m = qItem(item) || qItem(`${sel.id}-${sel.q}`) || qItem(String(sel.id || '')) || { id: 'p1-jun2024', q: null, t: null };
+  const pid0 = PAPER(m.id) ? m.id : 'p1-jun2024'; const pp = PAPER(pid0);
+  const parts = (pp.practice ? CP.byPaper[pid0] : IX.byPaper[pid0]) || [];
+  let qn = m.q && pp.questions.includes(m.q) ? m.q : (item && !m.q ? pp.questions[0] : (sel.id === pid0 ? sel.q : pp.questions[0]));
+  if (!pp.questions.includes(qn)) qn = pp.questions[0]; // clamp: a question number from another paper or series never reaches the view
+  const target = m.t || null;
   store.set('sel', { id: pid0, q: qn });
   const qparts = parts.filter(p => p.qn === qn);
   const qi = pp.questions.indexOf(qn);
@@ -2362,16 +2389,201 @@ page('prac-past', 'prac', 'Past questions', 'Every question with the mark scheme
     <div class="qhead"><div><span class="gl" style="--c:var(--prac)">${esc(pp.label)}</span><h1>Question ${esc(qn)}<span class="qm">${qmarks}<small>marks</small></span></h1></div>
       <div class="row"><a class="btn" href="#q-${pid0}-${pp.questions[qi - 1] || ''}" aria-label="Previous question"${qi <= 0 ? ' hidden' : ''}>←</a><a class="btn" href="#q-${pid0}-${pp.questions[qi + 1] || ''}" aria-label="Next question"${qi >= pp.questions.length - 1 ? ' hidden' : ''}>→</a><button class="btn" type="button" data-act="revealall">Show all mark schemes</button></div></div>
     ${cutout(pp.qp, pp.qregions[qn].segs, { cap: `Question paper · ${pp.label} · Q${qn}` })}
-    ${qparts.map(p => partBody(p, pp, revealed.has(p.id))).join('')}
+    ${pp.practice ? `<p class="cpnote" data-nogl>${esc(pp.series)}: an original practice paper written for this course, not a real OCR paper. Its marks are kept apart from your real-question statistics.</p>` : ''}
+    ${qparts.map(p => (pp.practice ? cpPartBody : partBody)(p, pp, revealed.has(p.id))).join('')}
     <p class="small muted">Tap a cut-out to enlarge it. Swipe left or right (or press ← →) to move between questions. <a href="#ref-papers-${pid0}">Open the whole paper</a>.</p></article>`;
   main.innerHTML = `<div class="page wide"><div class="navonly-desk">${paperPicker(pid0, 'q')}</div><div class="pq">${left}${view}</div></div>`;
   onSwipe($('#qview'), d => { const n = pp.questions[qi + d]; if (n) location.hash = `q-${pid0}-${n}`; });
-  if (target) setTimeout(() => { const a = document.getElementById('it-' + target); if (a) a.scrollIntoView({ block: 'start' }); }, 0);
+  if (target) setTimeout(() => { const a = document.getElementById('it-' + target) || document.getElementById(`it-${qn}-${target}`); if (a) a.scrollIntoView({ block: 'start' }); }, 0);
 }, { count: () => D.core.counts.parts });
-function qlist(pp, parts, qn) {
-  return `<nav class="qnav sheet tight" aria-label="Questions">${pp.questions.map(q => { const ps = parts.filter(p => p.qn === q); const mk = ps.reduce((a, p) => a + p.marks, 0); const done = ps.every(p => store.get('pq', {})[p.id] != null); return `<a href="#q-${pp.id}-${q}"${q === qn ? ' aria-current="true"' : ''}><b>${q}</b><span>${esc(ps[0] ? ps[0].topic : '')}</span><i>${done ? '✓ ' : ''}${mk}</i></a>`; }).join('')}</nav>`;
+/** "p1-jun2024-9-a" or "p2-claude-3-b" -> { id, q, t }: a real session first, then the practice papers (longest id wins) */
+function qItem(s) {
+  if (!s) return null;
+  const m = PID_RE.exec(s); if (m && IX.paper[m[1]]) return { id: m[1], q: m[2] || null, t: m[3] || null };
+  let best = null; for (const id of Object.keys(CP.paper)) if ((s === id || s.startsWith(id + '-')) && (!best || id.length > best.length)) best = id;
+  if (!best) return null;
+  const r = /^(\d+)(?:-(.+))?$/.exec(s.slice(best.length + 1));
+  return { id: best, q: r ? r[1] : null, t: r ? r[2] || null : null };
 }
-KEYS['prac-past'] = e => { const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return; const s = store.get('sel'); const pp = IX.paper[s.id]; const q = pp.questions[pp.questions.indexOf(s.q) + n]; if (q) location.hash = `q-${s.id}-${q}`; };
+function qlist(pp, parts, qn) {
+  const S = store.get(pp.practice ? 'cpq' : 'pq', {});
+  return `<nav class="qnav sheet tight" aria-label="Questions">${pp.questions.map(q => { const ps = parts.filter(p => p.qn === q); const mk = ps.reduce((a, p) => a + p.marks, 0); const done = ps.every(p => S[p.id] != null); return `<a href="#q-${pp.id}-${q}"${q === qn ? ' aria-current="true"' : ''}><b>${q}</b><span>${esc(ps[0] ? ps[0].topic : '')}</span><i>${done ? '✓ ' : ''}${mk}</i></a>`; }).join('')}</nav>`;
+}
+KEYS['prac-past'] = e => { const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return; const s = store.get('sel'); const pp = s && PAPER(s.id); if (!pp) return; const q = pp.questions[pp.questions.indexOf(s.q) + n]; if (q) location.hash = `q-${s.id}-${q}`; };
+
+/* ================= original practice papers (data/coverage.json) =================
+   Claude Papers, Claude Supplement and Combination Papers: written for this course, not by OCR.
+   They live only in CP and are read only by Past questions, Full papers, Mock exam and search.
+   Nothing here enters IX.parts, IX.byPaper, D.core counts, statistics, the Map, skills or
+   progress by topic; their self-marks and mocks are stored under their own keys (cpq, cpmocks). */
+const CP = { paper: {}, byPaper: {}, parts: {}, list: [], ready: null };
+const PAPER = id => (id && (IX.paper[id] || CP.paper[id])) || null;
+const cpFile = f => (f ? String(f).split('/').pop() : null);
+const cpShort = s => String(s || 'Claude Paper').replace(/^Combination Papers?\s+/i, 'Combination ');
+const cpMarkCount = c => (String(c || '').replace(/\s/g, '').match(/[MABE](\d+)/g) || []).reduce((a, x) => a + +x.slice(1), 0);
+const cpHash = p => `q-${p.paperId}-${hs(p.q)}`;
+function cpReady() {
+  if (CP.ready) return CP.ready;
+  if (!live('coverage')) return (CP.ready = Promise.resolve(CP));
+  CP.ready = fetch('data/coverage.json').then(r => (r.ok ? r.json() : null)).then(j => { cpIndex(j); return CP; })
+    .catch(e => { console.warn('practice papers not loaded:', e); return CP; });
+  return CP.ready;
+}
+function cpIndex(j) {
+  if (!j || !Array.isArray(j.papers)) return;
+  for (const p0 of j.papers) {
+    try {
+      const id = p0.id || `p${p0.paper}-${p0.slug}`; const rg = j.regions && j.regions[id];
+      if (!rg || !rg.qp || !rg.ms || IX.paper[id] || CP.paper[id] || ![1, 2].includes(+p0.paper)) continue;
+      const U = k => { const m = {}; (rg[k].units || []).forEach(u => { if (u && u.label) m[u.label] = u.segs || []; }); return m; };
+      const uq = U('qp'), um = U('ms');
+      const raw = (j.parts || []).filter(p => p && p.id === id && p.q && p.marks > 0);
+      if (!raw.length) continue;
+      const series = String(p0.series || 'Claude Paper');
+      const parts = raw.map(p => {
+        const qn = String(p.qn || (/^\d+/.exec(p.q) || [''])[0]);
+        const rows = arr(p.ms); const cut = rows.findIndex(r => r && 'alt' in r);
+        const mp = (cut < 0 ? rows : rows.slice(0, cut)).filter(r => r && r.mark).map(r => ({ c: String(r.mark), ao: r.ao || '', p: [r.answer, r.guidance].filter(Boolean).join(' — '), v: cpMarkCount(r.mark) }));
+        return { ...p, id: `${id}-${p.q}`, paperId: id, practice: true, series, qn, paper: +p0.paper,
+          topic: [...new Set([p.command_word, TYPE_LABEL[p.type] || (p.type ? human(String(p.type).replace(/-/g, ' ')) : '')].filter(Boolean).map(String))].filter((x, k, L) => L.findIndex(y => y.toLowerCase() === x.toLowerCase()) === k).join(' · ') || 'Practice question',
+          mp, qp: { segs: uq[p.q] || [] }, ms: { segs: um[p.q] || [] }, working: arr(p.working), transfers: arr(p.transfers) };
+      });
+      const questions = [...new Set(parts.map(p => p.qn))];
+      const qregions = {}; questions.forEach(q => { qregions[q] = { segs: uq[q] || [] }; });
+      const diffs = parts.map(p => +p.difficulty).filter(d => d >= 1 && d <= 3);
+      const rec = { id, paper: +p0.paper, slug: p0.slug, series, practice: true, combo: /^combination/i.test(series) || /^combo/.test(String(p0.slug)),
+        label: `Paper ${p0.paper}, ${cpShort(series)}`, session: cpShort(series), title: p0.title || '',
+        qp: cpFile(p0.qp || rg.qp.file), ms: cpFile(p0.ms || rg.ms.file), pab: cpFile(p0.pab), er: null, combined: false,
+        questions, qregions, sizes: { qp: rg.qp.pageSize || {}, ms: rg.ms.pageSize || {} }, overview: [], afl: [], mbox: [],
+        total: parts.reduce((a, p) => a + p.marks, 0), n_parts: parts.length, hard: parts.filter(p => +p.difficulty === 3).reduce((a, p) => a + p.marks, 0),
+        avg_diff: diffs.length ? diffs.reduce((a, d) => a + d, 0) / diffs.length : 2 };
+      CP.paper[id] = rec; CP.byPaper[id] = parts; CP.list.push(rec); parts.forEach(p => { CP.parts[p.id] = p; });
+    } catch (e) { console.warn('practice paper skipped:', p0 && p0.id, e); }
+  }
+}
+/** which real part a "transfers" entry ("p2-jun2024 5(a)") names, as a link */
+function cpTransfer(t) {
+  const m = /^(p[12]-\S+)\s+(\S+)$/.exec(String(t || '').trim()); if (!m) return `<li>${esc(t)}</li>`;
+  const rid = `${m[1]}-${m[2]}`; const rp = IX.parts[rid] || (IX.byPaper[m[1]] || []).find(x => x.q.startsWith(m[2] + '('));
+  return `<li><a class="qref" data-transfer="${esc(rid)}" href="#${qHash(rid)}">${esc(qLabel(rid))}</a>${rp ? ` <span class="small muted">${esc(rp.topic)}</span>` : ''}</li>`;
+}
+const DECODE_LABEL = { really: 'What the question really asks', cues: 'Words that point to the method', route: 'The plan, step by step', family: 'The kind of question this is' };
+function cpDecode(d) {
+  if (d == null || d === '') return '';
+  if (typeof d !== 'object') return `<p>${tex(d)}</p>`;
+  if (Array.isArray(d)) return `<ul>${d.map(x => `<li>${tex(x)}</li>`).join('')}</ul>`;
+  const keys = [...Object.keys(DECODE_LABEL).filter(k => k in d), ...Object.keys(d).filter(k => !(k in DECODE_LABEL))];
+  return keys.filter(k => d[k] != null && d[k] !== '' && !(Array.isArray(d[k]) && !d[k].length)).map(k => {
+    const v = d[k]; const h = `<b>${esc(DECODE_LABEL[k] || human(k))}</b>`;
+    if (Array.isArray(v)) return `<div>${h}<${k === 'route' ? 'ol' : 'ul'}>${v.map(x => `<li>${tex(typeof x === 'object' ? JSON.stringify(x) : x)}</li>`).join('')}</${k === 'route' ? 'ol' : 'ul'}></div>`;
+    return `<p>${h}: ${tex(typeof v === 'object' ? JSON.stringify(v) : v)}</p>`;
+  }).join('');
+}
+function cpPanels(p) {
+  const det = (k, title, body) => `<details class="sheet tight cpx" data-panel="${k}"><summary class="row"><span class="disc">›</span><b>${title}</b></summary><div class="cpxb">${body}</div></details>`;
+  const P = [];
+  if (p.working.length) P.push(det('working', 'Worked solution', `<ol class="cpwork">${p.working.map(l => `<li>${tex(l)}</li>`).join('')}</ol>`));
+  if (p.trap) P.push(det('trap', 'Trap built into this part', `<p>${tex(p.trap)}</p>`));
+  if (p.transfers.length) P.push(det('transfers', 'Transfers to these real questions', `<p class="small muted">The same idea is tested in these real exam parts. Open one to try it.</p><ul>${p.transfers.map(cpTransfer).join('')}</ul>`));
+  const dc = cpDecode(p.decode); if (dc) P.push(det('decode', 'Decode', `<p class="small muted">How to read this question and plan it before you write anything.</p>${dc}`));
+  return P.join('');
+}
+function cpPartBody(p, pp, show) {
+  const self = store.get('cpq', {})[p.id];
+  return `<div class="partcard cpcard" id="it-${esc(hs(p.q))}" data-pid="${esc(p.id)}">
+    <div class="parthead"><span class="lab">${esc(p.q)}</span><span class="tp">${esc(p.topic)}</span><span class="pm">[${p.marks}]</span>${p.dr ? ' <span class="chip c sev-high" title="Detailed reasoning: you must show every step; an answer with no working scores nothing">DR</span>' : ''}</div>
+    ${show ? `<div class="msbox">${cutout(pp.ms, p.ms.segs, { ms: true, cap: 'Mark scheme' })}
+      <div class="redpen stack"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> ${esc(p.q)} · ${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</div>
+      <p class="ansline"><b>Answer</b>${tex(p.answer)}</p>${codeKey(p.mp.map(m => m.c))}</div>
+      <div class="stack" style="gap:0">${cpPanels(p)}</div>
+      <div class="selfmark"><span>I scored</span>${stepper('cpq-' + p.id, self ?? 0, p.marks)}<button class="btn sm" type="button" data-act="cpqsave" data-pid="${esc(p.id)}">Save</button>${self != null ? `<span class="small muted">saved ${self}/${p.marks}</span>` : ''}</div></div>`
+      : `<button class="revealbar" type="button" data-act="reveal" data-pid="${esc(p.id)}"><span>Show the mark scheme for ${esc(p.q)}</span><span class="mono small">${p.mp.map(m => esc(m.c)).join(' ')}</span></button>`}
+  </div>`;
+}
+ACT.cpqsave = el => { const o = $('#' + CSS.escape('cpq-' + el.dataset.pid)); const s = store.get('cpq', {}); s[el.dataset.pid] = +o.dataset.v; store.set('cpq', s); toast('Saved'); };
+const CP_NOTE = 'Dashed boxes are original practice papers written for this course. They copy the style of the real exam, but OCR (the exam board) did not set them. They are never counted in the statistics or in your progress by topic.';
+/** grade boundaries for a practice paper: the mean of every real session's boundaries for that paper number */
+function cpBounds(pp) {
+  const B = D.core.boundaries || {}; const rows = Object.values(B.sessions || {}).map(s => s && s['p' + pp.paper]).filter(r => Array.isArray(r) && r.length);
+  if (!rows.length) return null;
+  const max = (B.max && B.max['p' + pp.paper]) || 75; const k = pp.total / max;
+  return { n: rows.length, row: rows[0].map((_, i) => Math.round(k * rows.reduce((a, r) => a + r[i], 0) / rows.length)) };
+}
+const cpMinutes = pp => (pp.total === 75 ? 90 : Math.round(1.2 * pp.total));
+function gradeRow(row, score) { const g = D.core.boundaries.grades; for (let i = 0; i < row.length; i++) if (score >= row[i]) return g[i]; return 'U'; }
+/** a question's plan rating block (Combination Papers, while self-marking a mock) */
+function cpPlanBlock(pp, qn, L) {
+  const ps = (CP.byPaper[pp.id] || []).filter(p => p.qn === qn); const v = (L.plan || {})[qn];
+  const dec = ps.filter(p => cpDecode(p.decode)).map(p => `<div class="stack" style="gap:4px">${ps.length > 1 ? `<b class="small">${esc(p.q)}</b>` : ''}${cpDecode(p.decode)}</div>`).join('');
+  return `<section class="sheet stack cpplan" data-plan="${esc(qn)}"><h3>Question ${esc(qn)}: was your plan right?</h3><p class="small muted">Think back to the plan you made before you started writing. Compare it with the plan below.</p>
+    <div class="seg" role="group" aria-label="Was your plan right for question ${esc(qn)}?">${[['right', 'Right'], ['partly', 'Partly'], ['wrong', 'Wrong']].map(([k, t]) => `<button type="button" data-act="cpplan" data-q="${esc(qn)}" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</div>
+    ${dec ? `<details class="sheet tight cpx" data-panel="decode" open><summary class="row"><span class="disc">›</span><b>Decode</b></summary><div class="cpxb">${dec}</div></details>` : '<p class="small muted">No decode is written for this question.</p>'}</section>`;
+}
+ACT.cpplan = el => { const L = store.get('mocklive'); if (!L) return; L.plan = L.plan || {}; L.plan[el.dataset.q] = el.dataset.v; store.set('mocklive', L); $$(`[data-act="cpplan"][data-q="${CSS.escape(el.dataset.q)}"]`).forEach(b => b.setAttribute('aria-pressed', b === el)); };
+function cpPlanSummary(list) {
+  const t = { right: 0, partly: 0, wrong: 0 }; list.forEach(m => Object.values(m.plan || {}).forEach(v => { if (v in t) t[v]++; }));
+  return { ...t, n: t.right + t.partly + t.wrong };
+}
+
+/* TeX in the practice-paper files ($...$, $$...$$) drawn as HTML: fractions, roots, powers, Greek, vectors */
+const TX_SYM = { times: '×', div: '÷', pm: '±', mp: '∓', le: '⩽', leq: '⩽', leqslant: '⩽', ge: '⩾', geq: '⩾', geqslant: '⩾', ne: '≠', neq: '≠', approx: '≈', equiv: '≡', infty: '∞', cdot: '·', cdots: '⋯', ldots: '…', dots: '…', to: '→', rightarrow: '→', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', leftarrow: '←', in: '∈', notin: '∉', cup: '∪', cap: '∩', subset: '⊂', emptyset: '∅', circ: '∘', degree: '°', prime: '′', int: '∫', sum: 'Σ', prod: 'Π', partial: '∂', therefore: '∴', because: '∵', propto: '∝', lt: '<', gt: '>', angle: '∠', perp: '⊥', parallel: '∥', mid: '|', lvert: '|', rvert: '|', vert: '|', langle: '⟨', rangle: '⟩', neg: '¬', forall: '∀', exists: '∃', triangle: '△', star: '*', ast: '*', '%': '%', '{': '{', '}': '}', '$': '$', '#': '#', '&': '&', _: '_', ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', quad: ' ', qquad: '  ', displaystyle: '', textstyle: '', left: '', right: '', big: '', Big: '', bigg: '', Bigg: '', limits: '', nolimits: '' };
+const TX_GREEK = 'alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho sigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega'.split(' ');
+const TX_GCH = 'αβγδεεζηθϑικλμνξπϖρστυφφχψωΓΔΘΛΞΠΣΦΨΩ';
+const TX_FN = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'csc', 'cot', 'arcsin', 'arccos', 'arctan', 'ln', 'log', 'exp', 'lim', 'max', 'min', 'sinh', 'cosh', 'tanh', 'det']);
+const TX_MAC = { d: 'd', e: 'e', P: 'P', E: 'E', Var: 'Var', B: 'B', f: 'f', g: 'g', N: 'N', R: 'ℝ', Z: 'ℤ' };
+function texMath(src) {
+  let i = 0; const s = String(src);
+  const group = () => { while (s[i] === ' ') i++; if (s[i] === '{') { let d = 1, j = i + 1; while (j < s.length && d) { if (s[j] === '\\') { j += 2; continue; } if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } const g = s.slice(i + 1, j - 1); i = j; return g; } if (s[i] === '\\') { const m = /^\\([a-zA-Z]+|.)/.exec(s.slice(i)); i += m ? m[0].length : 1; return m ? m[0] : ''; } return s[i++] || ''; };
+  const opt = () => { if (s[i] !== '[') return null; const j = s.indexOf(']', i); if (j < 0) return null; const o = s.slice(i + 1, j); i = j + 1; return o; };
+  let out = '';
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '\\') {
+      const m = /^\\([a-zA-Z]+|.)/.exec(s.slice(i)); i += m[0].length; const n = m[1];
+      if (n === 'frac' || n === 'dfrac' || n === 'tfrac') { const a = group(), b = group(); out += `<span class="fr"><span>${texMath(a)}</span><span>${texMath(b)}</span></span>`; }
+      else if (n === 'sqrt') { const o = opt(); const a = group(); out += `${o ? `<sup>${texMath(o)}</sup>` : ''}√<span class="rt">${texMath(a)}</span>`; }
+      else if (['text', 'textrm', 'mathrm', 'operatorname', 'textup', 'mbox', 'rm'].includes(n)) out += `<span class="up">${esc(group().replace(/\\,/g, ' ').replace(/\\/g, ''))}</span>`;
+      else if (['mathbf', 'textbf', 'boldsymbol', 'bm', 'mathbfit'].includes(n)) out += `<b>${texMath(group())}</b>`;
+      else if (['mathit', 'textit', 'emph'].includes(n)) out += `<i>${esc(group())}</i>`;
+      else if (n === 'vect' || n === 'overrightarrow') out += `<span class="vec">${texMath(group())}</span>`;
+      else if (n === 'cvec') { const a = group(), b = group(); out += `<span class="cv"><span>${texMath(a)}</span><span>${texMath(b)}</span></span>`; }
+      else if (n === 'hat' || n === 'bar' || n === 'overline' || n === 'tilde' || n === 'dot') { const a = texMath(group()); out += a + ({ hat: '̂', bar: '̄', overline: '̅', tilde: '̃', dot: '̇' })[n]; }
+      else if (n === 'iv' || n === 'jv' || n === 'kv') out += `<b class="up">${n[0]}</b>`;
+      else if (n === 'ms') out += '<span class="up">m s<sup>−1</sup></span>';
+      else if (n === 'mss') out += '<span class="up">m s<sup>−2</sup></span>';
+      else if (n === 'begin' || n === 'end') group();
+      else if (TX_FN.has(n)) out += `<span class="up">${n}</span> `;
+      else if (n in TX_MAC) out += `<span class="up">${TX_MAC[n]}</span>`;
+      else if (TX_GREEK.includes(n)) out += `<i>${TX_GCH[TX_GREEK.indexOf(n)]}</i>`;
+      else if (n in TX_SYM) out += esc(TX_SYM[n]);
+      else if (n === '\\') out += '<br>';
+      else out += esc(n);
+    } else if (c === '^' || c === '_') { i++; const a = group(); const t = c === '^' ? 'sup' : 'sub'; out += `<${t}>${texMath(a)}</${t}>`; }
+    else if (c === '{' ) { out += texMath(group()); }
+    else if (c === '}') i++;
+    else if (c === '&') { out += ' '; i++; }
+    else if (/[A-Za-z]/.test(c)) { out += `<i>${c}</i>`; i++; }
+    else if (c === '-' || c === '+' || c === '=' || c === '<' || c === '>') { // binary operators get space round them; a leading sign does not
+      const prev = out.replace(/<[^>]*>/g, '').trim().slice(-1); const sym = c === '-' ? '−' : esc(c);
+      out += prev && !/[(\[{=+−×÷,<>⩽⩾≠≈±:]/.test(prev) ? ` ${sym} ` : sym; i++;
+    }
+    else if (c === ' ' || c === '\n' || c === '\t') i++; // spaces in maths mode come from the commands, as in TeX
+    else if (c === '~') { out += ' '; i++; }
+    else { out += esc(c); i++; }
+  }
+  return out;
+}
+/** practice-paper markup: $maths$, $$display$$, **bold**, line breaks; plain text otherwise */
+function tex(v) {
+  if (v == null) return '';
+  if (Array.isArray(v)) return v.map(tex).join(' ');
+  if (typeof v === 'object') return v.t != null ? tex(v.t) : '';
+  const s = String(v); let out = ''; const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g; let last = 0, m;
+  const txt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  while ((m = re.exec(s))) { out += txt(s.slice(last, m.index)); out += m[1] != null ? `<span class="txd tx">${texMath(m[1])}</span>` : `<span class="tx">${texMath(m[2])}</span>`; last = re.lastIndex; }
+  return out + txt(s.slice(last));
+}
+const texPlain = v => { const d = document.createElement('div'); d.innerHTML = tex(v); return d.textContent.replace(/\s+/g, ' ').trim(); };
 
 /* ================= mock exam ================= */
 function gradeFor(slug, paper, score) {
@@ -2382,46 +2594,66 @@ function gradeFor(slug, paper, score) {
 }
 let mockTimer = null;
 page('prac-mock', 'prac', 'Mock exam', '90 minutes per paper, self-marked, graded with that session\'s boundaries', async (item, main) => {
-  await need('parts');
+  await need('parts'); await cpReady();
   clearInterval(mockTimer);
-  const liveM = store.get('mocklive', null); const hist = store.get('mocks', []);
-  const m = PID_RE.exec(item || '');
-  if (liveM && (!item || (m && m[1] === liveM.id))) return liveM.phase === 'mark' ? mockMark(main, liveM) : mockRun(main, liveM);
-  if (m && IX.paper[m[1]]) {
-    const pp = IX.paper[m[1]]; const gb = D.core.boundaries.sessions[pp.slug];
+  let liveM = store.get('mocklive', null); const hist = store.get('mocks', []); const cph = store.get('cpmocks', []);
+  if (liveM && !PAPER(liveM.id)) { liveM = null; store.set('mocklive', null); } // its paper is no longer in the data
+  const mi = qItem(item || ''); const m = mi && !mi.q ? mi : null;
+  if (liveM && (!item || (m && m.id === liveM.id))) return liveM.phase === 'mark' ? mockMark(main, liveM) : mockRun(main, liveM);
+  if (m && CP.paper[m.id]) {
+    const pp = CP.paper[m.id]; const gb = cpBounds(pp); const mins = cpMinutes(pp);
+    main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#prac-mock">Mock exam</a><h1>Mock: ${esc(pp.label)}</h1><p class="lede">${pp.total} marks in ${mins} minutes. Work on paper. When time is up, mark yourself against the mark-scheme cut-outs, one marking point at a time.</p></header>
+      <p class="cpnote" data-nogl>${esc(pp.series)} is an original practice paper written for this course, not a real OCR paper. Your result is kept apart from your real-question statistics.</p>
+      ${liveM ? `<div class="warnbox small">You have another mock in progress (${esc(PAPER(liveM.id).label)}). Starting this one discards it.</div>` : ''}
+      <div class="sheet stack"><dl class="kv"><dt>Questions</dt><dd>${pp.questions.length} (${pp.n_parts} parts)</dd><dt>Time</dt><dd>${mins} minutes${pp.total === 75 ? ', the same as the real exam' : ' (1.2 minutes per mark)'}</dd>
+      <dt>Grade boundaries</dt><dd>${gb ? `${D.core.boundaries.grades.map((g, i) => `${g} ${gb.row[i]}`).join(' · ')}<br><span class="small muted">A grade boundary is the lowest mark that gets that grade. These are the average of the real boundaries for Paper ${pp.paper} over ${gb.n} exam sessions, rounded to whole marks.</span>` : 'none available'}</dd>
+      ${pp.combo ? '<dt>Planning check</dt><dd>When you mark it, you say for each question whether your plan was right. My progress collects your answers.</dd>' : ''}
+      <dt>Done before</dt><dd>${cph.filter(h => h.id === pp.id).map(h => `${h.score}/${h.max} (${h.grade}) on ${esc(h.date)}`).join('; ') || 'not yet'}</dd></dl>
+      <div class="row"><button class="btn pri" type="button" data-act="mockstart" data-id="${pp.id}">Start the ${mins}-minute timer</button></div></div></div>`;
+    return;
+  }
+  if (m && IX.paper[m.id]) {
+    const pp = IX.paper[m.id]; const gb = D.core.boundaries.sessions[pp.slug];
     main.innerHTML = `<div class="page"><header class="phead"><a class="back" href="#prac-mock">Mock exam</a><h1>Mock: ${esc(pp.label)}</h1><p class="lede">${pp.total} marks in 90 minutes, about 1.2 minutes per mark. Work on paper. When time is up, mark yourself against the real mark-scheme cut-outs, one marking point at a time.</p></header>
-      ${liveM ? `<div class="warnbox small">You have another mock in progress (${esc(IX.paper[liveM.id].label)}). Starting this one discards it.</div>` : ''}
+      ${liveM ? `<div class="warnbox small">You have another mock in progress (${esc(PAPER(liveM.id).label)}). Starting this one discards it.</div>` : ''}
       <div class="sheet stack"><dl class="kv"><dt>Questions</dt><dd>${pp.questions.length} (${pp.n_parts} parts)</dd><dt>Marks on hard parts</dt><dd>${pp.hard} of ${pp.total} (parts rated 3, the hardest level on the app's 1 to 3 difficulty scale)</dd><dt>Grade boundaries</dt><dd>${gb ? D.core.boundaries.grades.map((g, i) => `${g} ${gb['p' + pp.paper][i]}`).join(' · ') : 'none published for the specimen; the June 2024 boundaries are used as a guide'}</dd>
       <dt>Done before</dt><dd>${hist.filter(h => h.id === pp.id).map(h => `${h.score}/${h.max} (${h.grade}) on ${esc(h.date)}`).join('; ') || 'not yet'}</dd></dl>
       <div class="row"><button class="btn pri" type="button" data-act="mockstart" data-id="${pp.id}">Start the 90-minute timer</button></div></div></div>`;
     return;
   }
   main.innerHTML = `<div class="page"><header class="phead"><h1>Mock exam</h1><p class="lede">Pick a paper you have not practised. The timer survives a reload; the result is graded with that session's real boundaries and feeds My progress.</p></header>
-    ${liveM ? `<div class="sheet row" style="justify-content:space-between"><span><b>In progress:</b> ${esc(IX.paper[liveM.id].label)}</span><a class="btn pri" href="#prac-mock-${liveM.id}">Return to it</a></div>` : ''}
-    ${[1, 2].map(n => `<section class="stack"><h2>Paper ${n}: ${n === 1 ? 'Pure Mathematics and Statistics' : 'Pure Mathematics and Mechanics'}</h2><div class="sessgrid">${D.core.papers.filter(x => x.paper === n).map(x => { const h = hist.filter(y => y.id === x.id).pop(); return `<a class="sess" href="#prac-mock-${x.id}"><b>${esc(x.session)}</b><small>${dots(x.avg_diff)} ${h ? `last: ${h.score}/${h.max}, ${h.grade}` : 'not taken'}</small></a>`; }).join('')}</div></section>`).join('')}
-    <section class="stack"><h2>History</h2>${hist.length ? `<div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paper</th><th class="num">Score</th><th class="num">%</th><th>Grade</th><th class="num">Minutes</th></tr></thead><tbody>${hist.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(IX.paper[h.id] ? IX.paper[h.id].label : h.id)}</td><td class="num">${h.score}/${h.max}</td><td class="num">${pct(h.score, h.max)}</td><td><b>${esc(h.grade)}</b></td><td class="num">${h.minutes ?? ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No mocks yet. Your first result appears here and in My progress.</p>'}</section></div>`;
+    ${liveM ? `<div class="sheet row" style="justify-content:space-between"><span><b>In progress:</b> ${esc(PAPER(liveM.id).label)}</span><a class="btn pri" href="#prac-mock-${liveM.id}">Return to it</a></div>` : ''}
+    ${[1, 2].map(n => `<section class="stack"><h2>Paper ${n}: ${n === 1 ? 'Pure Mathematics and Statistics' : 'Pure Mathematics and Mechanics'}</h2><div class="sessgrid">${D.core.papers.filter(x => x.paper === n).map(x => { const h = hist.filter(y => y.id === x.id).pop(); return `<a class="sess" href="#prac-mock-${x.id}"><b>${esc(x.session)}</b><small>${dots(x.avg_diff)} ${h ? `last: ${h.score}/${h.max}, ${h.grade}` : 'not taken'}</small></a>`; }).join('')}${CP.list.filter(x => x.paper === n).map(x => { const h = cph.filter(y => y.id === x.id).pop(); return `<a class="sess cp" data-cp="${esc(x.id)}" href="#prac-mock-${x.id}"><b>${esc(x.session)}</b><small>${dots(x.avg_diff)} ${h ? `last: ${h.score}/${h.max}, ${h.grade}` : 'practice paper'}</small></a>`; }).join('')}</div></section>`).join('')}
+    ${CP.list.length ? `<p class="cpnote" data-nogl>${CP_NOTE}</p>` : ''}
+    <section class="stack"><h2>History</h2>${hist.length ? `<div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paper</th><th class="num">Score</th><th class="num">%</th><th>Grade</th><th class="num">Minutes</th></tr></thead><tbody>${hist.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(IX.paper[h.id] ? IX.paper[h.id].label : h.id)}</td><td class="num">${h.score}/${h.max}</td><td class="num">${pct(h.score, h.max)}</td><td><b>${esc(h.grade)}</b></td><td class="num">${h.minutes ?? ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No mocks yet. Your first result appears here and in My progress.</p>'}</section>
+    ${cph.length ? `<section class="stack"><h2>Practice-paper mocks</h2><p class="cpnote" data-nogl>Original practice papers, kept apart from the real papers above.</p>${cpMockTable(cph)}</section>` : ''}</div>`;
 }, { count: () => String(store.get('mocks', []).length || '') });
-ACT.mockstart = el => { store.set('mocklive', { id: el.dataset.id, start: Date.now(), phase: 'run' }); location.hash = 'prac-mock-' + el.dataset.id; route(); };
+function cpMockTable(list) {
+  return `<div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paper</th><th class="num">Score</th><th class="num">%</th><th>Grade</th><th class="num">Minutes</th></tr></thead><tbody>${list.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(PAPER(h.id) ? PAPER(h.id).label : h.label || h.id)}</td><td class="num">${h.score}/${h.max}</td><td class="num">${pct(h.score, h.max)}</td><td><b>${esc(h.grade)}</b></td><td class="num">${h.minutes ?? ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+ACT.mockstart = el => { const pp = PAPER(el.dataset.id); store.set('mocklive', { id: el.dataset.id, start: Date.now(), phase: 'run', limit: pp && pp.practice ? cpMinutes(pp) : 90 }); location.hash = 'prac-mock-' + el.dataset.id; route(); };
+const mockParts = pp => ((pp.practice ? CP.byPaper[pp.id] : IX.byPaper[pp.id]) || []).filter(p => !p.withdrawn);
 function mockRun(main, L) {
-  const pp = IX.paper[L.id];
-  main.innerHTML = `<div class="page"><div class="mockbar"><b style="flex:1;min-width:0">${esc(pp.label)}</b><span class="timer" id="timer" aria-live="off">90:00</span><button class="btn pri" type="button" data-act="mockfinish">Finish and mark</button><button class="btn sm red" type="button" data-act="mockquit">Abandon</button></div>
+  const pp = PAPER(L.id); const lim = L.limit || 90;
+  main.innerHTML = `<div class="page"><div class="mockbar"><b style="flex:1;min-width:0">${esc(pp.label)}</b><span class="timer" id="timer" aria-live="off">${lim}:00</span><button class="btn pri" type="button" data-act="mockfinish">Finish and mark</button><button class="btn sm red" type="button" data-act="mockquit">Abandon</button></div>
     <p class="small muted">Write your answers on paper. The mark scheme stays hidden until you finish.</p>
-    ${pp.questions.map(q => `<section class="stack" style="gap:8px"><h2>Question ${esc(q)} <span class="small muted mono">${(IX.byPaper[pp.id] || []).filter(p => p.qn === q).reduce((a, p) => a + p.marks, 0)} marks</span></h2>${cutout(pp.qp, pp.qregions[q].segs)}</section>`).join('')}
+    ${pp.questions.map(q => `<section class="stack" style="gap:8px"><h2>Question ${esc(q)} <span class="small muted mono">${mockParts(pp).filter(p => p.qn === q).reduce((a, p) => a + p.marks, 0)} marks</span></h2>${cutout(pp.qp, pp.qregions[q].segs)}</section>`).join('')}
     <div class="row"><button class="btn pri" type="button" data-act="mockfinish">Finish and mark</button></div></div>`;
-  const tick = () => { const left = 90 * 60 - Math.floor((Date.now() - L.start) / 1000); const t = $('#timer'); if (!t) { clearInterval(mockTimer); return; } const a = Math.abs(left); t.textContent = `${left < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; t.classList.toggle('low', left < 600); };
+  const tick = () => { const left = lim * 60 - Math.floor((Date.now() - L.start) / 1000); const t = $('#timer'); if (!t) { clearInterval(mockTimer); return; } const a = Math.abs(left); t.textContent = `${left < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; t.classList.toggle('low', left < 600); };
   tick(); mockTimer = setInterval(tick, 1000);
 }
 ACT.mockquit = el => { if (el.dataset.sure) { store.set('mocklive', null); clearInterval(mockTimer); location.hash = 'prac-mock'; route(); } else { el.dataset.sure = '1'; el.textContent = 'Tap again to abandon'; } };
 ACT.mockfinish = () => { const L = store.get('mocklive'); L.phase = 'mark'; L.minutes = Math.round((Date.now() - L.start) / 60000); L.got = {}; store.set('mocklive', L); clearInterval(mockTimer); route(); };
 function mockMark(main, L) {
-  const pp = IX.paper[L.id]; const parts = (IX.byPaper[pp.id] || []).filter(p => !p.withdrawn);
-  main.innerHTML = `<div class="page"><header class="phead"><h1>Mark your mock</h1><p class="lede">${esc(pp.label)} · ${L.minutes} minutes. Tick each marking point you earned. Be strict: an A mark needs the M mark before it unless the scheme says otherwise.</p></header>
+  const pp = PAPER(L.id); const parts = mockParts(pp);
+  const lastOfQ = p => { const ps = parts.filter(x => x.qn === p.qn); return ps[ps.length - 1] === p; };
+  main.innerHTML = `<div class="page"><header class="phead"><h1>Mark your mock</h1><p class="lede">${esc(pp.label)} · ${L.minutes} minutes. Tick each marking point you earned. Be strict: an A mark needs the M mark before it unless the scheme says otherwise.</p>${pp.combo ? '<p class="small">After each question you also say whether your plan for it was right, and see how the question can be read and planned.</p>' : ''}</header>
     <div class="mockbar"><b style="flex:1">Running total</b><span class="timer" id="mocktotal">0 / ${pp.total}</span><button class="btn pri" type="button" data-act="mocksave">Save result</button></div>
     ${parts.map(p => { const sum = p.mp.reduce((a, x) => a + x.v, 0); const useCk = sum === p.marks;
       return `<section class="partcard" data-mpid="${esc(p.id)}"><div class="parthead"><span class="lab">${esc(p.q)}</span><span class="chip">${p.marks} marks</span><span class="small muted">${esc(p.topic)}</span></div>
       ${cutout(pp.ms, p.ms.segs, { ms: true, cap: 'Mark scheme' })}
-      <div class="redpen stack" style="gap:2px"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Tick what you earned</div>${useCk ? p.mp.map((x, i) => `<label class="ck small"><input type="checkbox" data-act="mockck" data-v="${x.v}" id="mk-${esc(hs(p.id))}-${i}"><span><span class="mono" style="color:var(--pen)">${esc(x.c)}</span> ${fmt(x.p)}</span></label>`).join('') : `<div class="mp">${p.mp.map(x => `<span class="c">${esc(x.c)}</span><span class="ao">${esc(x.ao)}</span><span>${fmt(x.p)}</span>`).join('')}</div><div class="selfmark">Marks earned ${stepper('mk-' + hs(p.id), 0, p.marks)}</div>`}
-      <p class="ansline" style="margin-top:8px"><b>Answer</b>${fmt(p.answer)}</p></div></section>`; }).join('')}
+      <div class="redpen stack" style="gap:2px"><div class="rp-h"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 16.5l.8-3.6 8.9-9.1c.9-.8 2-.8 2.8.1.8.8.8 1.9 0 2.7l-9 9.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Tick what you earned</div>${useCk ? p.mp.map((x, i) => `<label class="ck small"><input type="checkbox" data-act="mockck" data-v="${x.v}" id="mk-${esc(hs(p.id))}-${i}"><span><span class="mono" style="color:var(--pen)">${esc(x.c)}</span> ${pp.practice ? tex(x.p) : fmt(x.p)}</span></label>`).join('') : `<div class="mp">${p.mp.map(x => `<span class="c">${esc(x.c)}</span><span class="ao">${esc(x.ao)}</span><span>${pp.practice ? tex(x.p) : fmt(x.p)}</span>`).join('')}</div><div class="selfmark">Marks earned ${stepper('mk-' + hs(p.id), 0, p.marks)}</div>`}
+      <p class="ansline" style="margin-top:8px"><b>Answer</b>${pp.practice ? tex(p.answer) : fmt(p.answer)}</p></div></section>${pp.combo && lastOfQ(p) ? cpPlanBlock(pp, p.qn, L) : ''}`; }).join('')}
     <div class="row"><button class="btn pri" type="button" data-act="mocksave">Save result</button></div></div>`;
   const upd = () => { const t = mockTally(parts); $('#mocktotal').textContent = `${t.score} / ${pp.total}`; };
   const pg = main.firstElementChild; pg.addEventListener('change', upd); pg.addEventListener('click', e => { if (e.target.closest('.stepper')) setTimeout(upd, 0); });
@@ -2437,7 +2669,8 @@ function mockTally(parts) {
 }
 ACT.mockck = () => {};
 ACT.mocksave = () => {
-  const L = store.get('mocklive'); const pp = IX.paper[L.id]; const parts = (IX.byPaper[pp.id] || []).filter(p => !p.withdrawn);
+  const L = store.get('mocklive'); const pp = PAPER(L.id); const parts = mockParts(pp);
+  if (pp.practice) return cpMockSave(L, pp, parts);
   const { got, score } = mockTally(parts);
   const gr = gradeFor(pp.slug, pp.paper, score) || gradeFor('jun2024', pp.paper, score);
   const rec = { id: pp.id, date: new Date().toISOString().slice(0, 10), score, max: pp.total, grade: gr ? gr.grade : '?', minutes: L.minutes, got };
@@ -2448,6 +2681,21 @@ ACT.mocksave = () => {
     <section class="stack"><h2>Marks lost by part</h2><div class="sheet tight"><div class="list">${parts.filter(p => got[p.id] < p.marks).map(p => `<a class="li" href="#${qHash(p.id)}"><span class="m"><b>${esc(p.q)} · ${esc(p.topic)}</b><span class="s">${esc(p.tplName || '')}</span></span><span class="r">${got[p.id]}/${p.marks}</span></a>`).join('') || '<p class="empty">Full marks.</p>'}</div></div></section>
     <div class="row"><a class="btn pri" href="#prac-progress">See My progress</a><a class="btn" href="#prac-mock">Another mock</a></div></div>`;
 };
+
+/** a practice-paper mock: graded with the averaged real boundaries, stored apart (cpmocks), never in topic statistics */
+function cpMockSave(L, pp, parts) {
+  const { got, score } = mockTally(parts); const gb = cpBounds(pp);
+  const rec = { id: pp.id, series: pp.series, label: pp.label, practice: true, date: new Date().toISOString().slice(0, 10), score, max: pp.total, grade: gb ? gradeRow(gb.row, score) : '?', bounds: gb ? gb.row : null, minutes: L.minutes, got };
+  if (pp.combo) rec.plan = L.plan || {};
+  const h = store.get('cpmocks', []); h.push(rec); store.set('cpmocks', h); store.set('mocklive', null);
+  const pl = pp.combo ? cpPlanSummary([rec]) : null;
+  $('#main').innerHTML = `<div class="page"><header class="phead"><h1>Result: ${esc(pp.label)}</h1></header>
+    <div class="sheet row" style="gap:28px;align-items:center"><span class="grade">${esc(rec.grade)}</span><div class="stack" style="gap:4px"><b style="font-size:1.3rem">${score} / ${pp.total} (${pct(score, pp.total)}%)</b><span class="small muted" id="cpbounds">${gb ? `Average of the real Paper ${pp.paper} boundaries over ${gb.n} sessions: ${D.core.boundaries.grades.map((g, i) => `${g} ${gb.row[i]}`).join(' · ')}` : ''}</span><span class="small muted">${rec.minutes} minutes</span></div></div>
+    <p class="cpnote" data-nogl>This was an original practice paper. The result is kept apart from your real-question statistics.</p>
+    ${pl ? `<section class="stack"><h2>Your plans</h2><p>Right ${pl.right} · Partly ${pl.partly} · Wrong ${pl.wrong}${pl.n < pp.questions.length ? ` · not rated ${pp.questions.length - pl.n}` : ''}</p></section>` : ''}
+    <section class="stack"><h2>Marks lost by part</h2><div class="sheet tight"><div class="list">${parts.filter(p => got[p.id] < p.marks).map(p => `<a class="li" href="#${cpHash(p)}"><span class="m"><b>${esc(p.q)} · ${esc(p.topic)}</b></span><span class="r">${got[p.id]}/${p.marks}</span></a>`).join('') || '<p class="empty">Full marks.</p>'}</div></div></section>
+    <div class="row"><a class="btn pri" href="#prac-progress">See My progress</a><a class="btn" href="#prac-mock">Another mock</a></div></div>`;
+}
 
 /* ================= practice set, diagnostic ================= */
 page('prac-set', 'prac', 'Practice set', 'Original questions with schemes, graded up to exam level', null, { src: ['practice'] });
@@ -2513,7 +2761,7 @@ page('prac-old', 'prac', 'Extra practice: old spec', 'Pre-2017 questions judged 
 
 /* ================= my progress ================= */
 page('prac-progress', 'prac', 'My progress', 'Weakest templates, types and topics from your marking; next steps', async (item, main) => {
-  await need('parts');
+  await need('parts'); await cpReady();
   const mocks = store.get('mocks', []); const pq = store.get('pq', {});
   const got = {}; // pid -> [got, max] latest
   Object.entries(pq).forEach(([pid, g]) => { const p = IX.parts[pid]; if (p) got[pid] = [g, p.marks]; });
@@ -2534,20 +2782,44 @@ page('prac-progress', 'prac', 'My progress', 'Weakest templates, types and topic
     <section class="stack"><h2>Weakest question types</h2>${tbl(Ty, k => TYPE_LABEL[k] || k, k => 'exam-guide-' + k)}</section>
     <section class="stack"><h2>Weakest spec sections</h2>${tbl(Sp, k => k + ' ' + (D.core.spec_sections[k] || ''), k => 'ref-spec-' + k)}</section>
     <section class="stack"><h2>Weakest knowledge</h2>${tbl(K, k => (IX.know[k] || { name: k }).name, k => 'learn-map-' + k)}</section></div>`}
-    ${mocks.length ? `<section class="stack"><h2>Mocks</h2><div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paper</th><th class="num">Score</th><th>Grade</th></tr></thead><tbody>${mocks.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(IX.paper[h.id] ? IX.paper[h.id].label : h.id)}</td><td class="num">${h.score}/${h.max}</td><td><b>${esc(h.grade)}</b></td></tr>`).join('')}</tbody></table></div></section>` : ''}</div>`;
+    ${mocks.length ? `<section class="stack"><h2>Mocks</h2><div class="tw"><table class="t"><thead><tr><th>Date</th><th>Paper</th><th class="num">Score</th><th>Grade</th></tr></thead><tbody>${mocks.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(IX.paper[h.id] ? IX.paper[h.id].label : h.id)}</td><td class="num">${h.score}/${h.max}</td><td><b>${esc(h.grade)}</b></td></tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${cpProgress()}</div>`;
 });
+/** My progress: practice-paper mocks and the planning panel, in their own sections (never in the topic tables above) */
+function cpProgress() {
+  const cph = store.get('cpmocks', []); const combos = CP.list.filter(x => x.combo);
+  const rated = cph.filter(m => m.plan && Object.keys(m.plan).length);
+  let out = cph.length ? `<section class="stack"><h2>Practice-paper mocks</h2><p class="cpnote" data-nogl>Original practice papers. These results are kept apart: they do not change the tables above.</p>${cpMockTable(cph)}</section>` : '';
+  if (!combos.length && !rated.length) return out;
+  const t = cpPlanSummary(rated);
+  const bar = (k, label, c) => `<div class="marksrow"><span>${label}</span><span class="bar" style="--c:${c}"><i style="width:${t.n ? Math.round(100 * t[k] / t.n) : 0}%"></i></span><span>${t[k]}</span></div>`;
+  const misses = []; // questions whose plan was wrong or partly right, latest attempt per paper
+  const latest = {}; rated.forEach(m => { latest[m.id] = m; });
+  Object.values(latest).forEach(m => Object.entries(m.plan).forEach(([q, v]) => { if (v !== 'right') misses.push({ id: m.id, q, v }); }));
+  out += `<section class="stack" id="cpplanning"><h2>Planning on Combination Papers</h2>
+    <p class="small muted">After each question of a Combination Paper mock, you said whether the plan you made before writing was right. This panel shows how often your first plan works.</p>
+    ${t.n ? `<div class="stats"><div class="stat"><b>${pct(t.right, t.n)}%</b><span>plans right</span></div><div class="stat"><b>${t.n}</b><span>questions rated</span></div><div class="stat"><b>${rated.length}</b><span>${rated.length === 1 ? 'attempt' : 'attempts'}</span></div></div>
+    <div class="sheet tight">${bar('right', 'Right', 'var(--tick)')}${bar('partly', 'Partly', 'var(--prac)')}${bar('wrong', 'Wrong', 'var(--pen)')}</div>
+    ${misses.length ? `<h3>Plan again</h3><p class="small muted">Questions where your plan was not fully right, from your latest attempt at each paper. Open one and read its Decode.</p><div class="sheet tight"><div class="list">${misses.map(x => `<a class="li" href="#q-${esc(x.id)}-${esc(x.q)}"><span class="m"><b>${esc(PAPER(x.id) ? PAPER(x.id).label : x.id)} · Question ${esc(x.q)}</b></span><span class="r">${x.v === 'wrong' ? 'Wrong' : 'Partly'}</span></a>`).join('')}</div></div>` : ''}`
+    : `<p class="empty">No ratings yet. Take a Combination Paper as a mock. When you mark it, rate your plan for each question.</p>${combos.length ? `<p>${combos.map(x => `<a class="btn sm" href="#prac-mock-${esc(x.id)}">${esc(x.label)}</a>`).join(' ')}</p>` : ''}`}</section>`;
+  return out;
+}
 
 /* ================= reference ================= */
 page('ref-papers', 'ref', 'Full papers', 'Question paper and mark scheme side by side; examiners\' report', async (item, main) => {
-  await need('parts');
-  const pid0 = IX.paper[item] ? item : store.get('fullsel', 'p1-jun2024'); store.set('fullsel', pid0);
-  const pp = IX.paper[pid0]; const showEr = store.get('fullEr', false) && pp.er;
+  await need('parts'); await cpReady();
+  const f0 = store.get('fullsel', 'p1-jun2024');
+  const pid0 = PAPER(item) ? item : PAPER(f0) ? f0 : 'p1-jun2024'; store.set('fullsel', pid0);
+  const pp = PAPER(pid0);
+  const third = pp.er ? { file: pp.er, pane: "Examiners' report", tab: 'Report', btn: "Examiners' report pane" } : pp.pab ? { file: pp.pab, pane: 'Answer booklet', tab: 'Answer booklet', btn: 'Answer booklet pane' } : null;
+  const showEr = store.get('fullEr', false) && third;
   const mob = store.get('fullTab', 'qp');
   main.innerHTML = `<div class="page wide"><header class="phead" style="max-width:none"><h1>Full papers</h1></header>${paperPicker(pid0, 'ref-papers')}
-    <div class="row" style="justify-content:space-between"><b>${esc(pp.label)}</b><div class="row">${pp.er ? `<button class="btn sm navonly-desk" type="button" data-act="fullEr" aria-pressed="${!!showEr}">Examiners' report pane</button>` : '<span class="small muted">No examiners\' report for this session.</span>'}
-    <div class="seg phoneonly">${[['qp', 'Question paper'], ['ms', 'Mark scheme'], ...(pp.er ? [['er', 'Report']] : [])].map(([k, t]) => `<button type="button" data-act="fullTab" data-v="${k}" aria-pressed="${mob === k}">${t}</button>`).join('')}</div></div></div>
+    <div class="row" style="justify-content:space-between"><b>${esc(pp.label)}</b><div class="row">${third ? `<button class="btn sm navonly-desk" type="button" data-act="fullEr" aria-pressed="${!!showEr}">${third.btn}</button>` : `<span class="small muted">No examiners\' report for this ${pp.practice ? 'paper' : 'session'}.</span>`}
+    <div class="seg phoneonly">${[['qp', 'Question paper'], ['ms', 'Mark scheme'], ...(third ? [['er', third.tab]] : [])].map(([k, t]) => `<button type="button" data-act="fullTab" data-v="${k}" aria-pressed="${mob === k}">${t}</button>`).join('')}</div></div></div>
+    ${pp.practice ? `<p class="cpnote" data-nogl>${esc(pp.series)}: an original practice paper written for this course, not a real OCR paper. Download: ${[['qp', 'question paper'], ['ms', 'mark scheme'], ['pab', 'answer booklet']].filter(([k]) => pp[k]).map(([k, t]) => `<a href="pdf/${esc(pp[k])}" target="_blank" rel="noopener" data-pdf="${k}">${t}</a>`).join(' · ')}.</p>` : ''}
     ${pp.overview.length ? `<details class="sheet tight"><summary class="row"><span class="disc">›</span><b>Examiners' overview of this paper</b></summary><ul class="small" style="margin-top:8px">${pp.overview.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>${pp.afl.length ? `<h4 style="margin-top:10px">Advice for learning</h4><ul class="small">${pp.afl.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}${pp.mbox.length ? `<h4 style="margin-top:10px">Misconceptions</h4><ul class="small">${pp.mbox.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</details>` : ''}
-    <div class="papers${showEr ? ' er3' : ''}" id="papers"><div class="pane${mob !== 'qp' ? ' hid' : ''}" data-file="${esc(pp.qp)}"><h4>Question paper</h4></div><div class="divider" role="separator" aria-label="Resize panes" tabindex="0"></div><div class="pane${mob !== 'ms' ? ' hid' : ''}" data-file="${esc(pp.ms)}"${pp.combined ? ' data-skip="1"' : ''}><h4>Mark scheme${pp.combined ? ' (in the same PDF as the questions, after them)' : ''}</h4></div>${showEr || (isPhone() && pp.er) ? `<div class="divider navonly-desk"></div><div class="pane${mob !== 'er' ? ' hid' : ''}" data-file="${esc(pp.er)}"><h4>Examiners' report</h4></div>` : ''}</div></div>`;
+    <div class="papers${showEr ? ' er3' : ''}" id="papers"><div class="pane${mob !== 'qp' ? ' hid' : ''}" data-file="${esc(pp.qp)}"><h4>Question paper</h4></div><div class="divider" role="separator" aria-label="Resize panes" tabindex="0"></div><div class="pane${mob !== 'ms' ? ' hid' : ''}" data-file="${esc(pp.ms)}"${pp.combined ? ' data-skip="1"' : ''}><h4>Mark scheme${pp.combined ? ' (in the same PDF as the questions, after them)' : ''}</h4></div>${showEr || (isPhone() && third) ? `<div class="divider navonly-desk"></div><div class="pane${mob !== 'er' ? ' hid' : ''}" data-file="${esc(third.file)}"><h4>${third.pane}</h4></div>` : ''}</div></div>`;
   $$('#papers .pane').forEach(pane => fullPane(pane, pane.dataset.file, pane.dataset.skip ? 'ms' : null, pp));
   const dv = $('#papers .divider'); const box = $('#papers');
   dv.addEventListener('pointerdown', e => { dv.setPointerCapture(e.pointerId); const r = box.getBoundingClientRect(); const mv = ev => { const f = Math.max(.2, Math.min(.8, (ev.clientX - r.left) / r.width)); box.style.setProperty('--l', f + 'fr'); box.style.setProperty('--r2', (1 - f) + 'fr'); }; const up = () => { dv.removeEventListener('pointermove', mv); dv.removeEventListener('pointerup', up); }; dv.addEventListener('pointermove', mv); dv.addEventListener('pointerup', up); });

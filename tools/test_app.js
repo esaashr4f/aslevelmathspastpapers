@@ -8,16 +8,25 @@
  * Plain-words layer: first visit lands on #start; glossary page; a glossary pop-over opens and closes;
  * a Map node, a skill and a walkthrough with a plain layer (test fixtures injected into the loaded data
  * when the real plain data are not written yet). --plain-shots DIR saves screenshots of these.
+ * Original practice papers (Claude Papers, Combination Papers): a fixture built from
+ * claude-paper/source/_test.json by tools/cp_fixture.py is served in place of data/coverage.json and its
+ * PDFs (--cp-fixture DIR to reuse one; --cp-shots DIR for screenshots; --cp-only to run just these):
+ * series chips, cut-outs and extra panels, transfers link, question-index clamp, mock with averaged
+ * boundaries and plan ratings, progress panel, full papers, search, and a missing or empty coverage.json.
  */
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const BASE = arg('--base', 'http://localhost:8765/');
 const SHOTS = arg('--shots', null);
 const QUICK = args.includes('--quick');
 const PSHOTS = arg('--plain-shots', null);
+const CPSHOTS = arg('--cp-shots', null);
+if (CPSHOTS) fs.mkdirSync(CPSHOTS, { recursive: true });
 if (PSHOTS) fs.mkdirSync(PSHOTS, { recursive: true });
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -281,14 +290,176 @@ async function plainFlows(browser) {
   }
 }
 
+
+/* ---------- original practice papers ---------- */
+function cpFixture() {
+  const dir = arg('--cp-fixture', null) || fs.mkdtempSync(path.join(os.tmpdir(), 'cp-fixture-'));
+  if (!fs.existsSync(path.join(dir, 'coverage.json'))) execFileSync('python3', [path.join(__dirname, 'cp_fixture.py'), dir], { stdio: 'inherit' });
+  return dir;
+}
+/** serve the practice data: mode 'fixture' (the fixture), '404' (core says present, file missing), 'empty' ({}) */
+async function cpRoutes(ctx, mode, dir) {
+  await ctx.route(/\/data\/core\.json(\?.*)?$/, async route => {
+    const r = await route.fetch(); const j = await r.json();
+    j.sources.coverage = { present: true, file: 'data/coverage.json' };
+    await route.fulfill({ response: r, body: JSON.stringify(j), headers: { 'content-type': 'application/json' } });
+  });
+  await ctx.route(/\/data\/coverage\.json(\?.*)?$/, route => mode === 'fixture' ? route.fulfill({ path: path.join(dir, 'coverage.json'), contentType: 'application/json' })
+    : mode === 'empty' ? route.fulfill({ body: '{}', contentType: 'application/json' }) : route.fulfill({ status: 404, body: 'not found' }));
+  if (dir) await ctx.route(/\/pdf\/p2-test[^/]*\.pdf$/, route => route.fulfill({ path: path.join(dir, 'pdf', route.request().url().split('/').pop()), contentType: 'application/pdf' }));
+}
+const realErrs = page => page.errors.filter(e => !/favicon|fonts\.g|Failed to load resource/.test(e));
+
+async function practiceFlows(browser) {
+  const dir = cpFixture();
+  const { ctx, page } = await newCtx(browser, 'desktop', 'light');
+  await cpRoutes(ctx, 'fixture', dir);
+  await page.goto(BASE + '#q-p2-test-1'); await settle(page, 1500);
+  // isolation: nothing from coverage.json in the real-question indexes or counts
+  const iso = await page.evaluate(() => ({ cp: Object.keys(CP.paper), ixParts: Object.keys(IX.parts).filter(k => k.includes('test')).length, ixPaper: Object.keys(IX.paper).filter(k => k.includes('test')).length,
+    byPaper: Object.keys(IX.byPaper).filter(k => k.includes('test')).length, counts: D.core.counts.parts, papers: D.core.papers.length, parts: D.parts.parts.length }));
+  ok('practice: fixture papers loaded', iso.cp.join() === 'p2-test,p2-test-combo-a', iso.cp.join());
+  ok('practice: never in the real-question indexes', !iso.ixParts && !iso.ixPaper && !iso.byPaper, JSON.stringify(iso));
+  ok('practice: real counts unchanged', iso.counts === iso.parts && iso.papers === 19, JSON.stringify(iso));
+  // chips: one per series, dashed, after the real sessions, only for the paper the series exists for
+  const chips = await page.$$eval('.navonly-desk .sessgrid .sess.cp', l => l.map(a => [a.textContent.trim(), getComputedStyle(a).borderTopStyle, !!a.previousElementSibling]));
+  ok('practice: series chips on Paper 2', chips.length === 2 && /^Claude Paper/.test(chips[0][0]) && /^Combination A/.test(chips[1][0]), JSON.stringify(chips));
+  ok('practice: chips are dashed and come after the real sessions', chips.every(c => c[1] === 'dashed' && c[2]), JSON.stringify(chips));
+  ok('practice: chip note says these are not real OCR papers', /not set them|did not set/.test(await page.textContent('.navonly-desk .cpnote')));
+  ok('practice: current chip marked', await page.locator('.navonly-desk .sess.cp[data-cp="p2-test"][aria-current="true"]').count() === 1);
+  // a practice part: question cut-out, then mark-scheme cut-out and the extra panels
+  ok('practice: question cut-out renders a canvas', await page.locator('#qview > .cut:not(.ms) canvas').count() > 0);
+  if (CPSHOTS) await page.screenshot({ path: path.join(CPSHOTS, 'desktop-practice-top.png') });
+  await page.locator('.cpcard [data-act="reveal"]').first().click(); await page.waitForTimeout(1500);
+  const card = page.locator('.cpcard').first();
+  ok('practice: mark-scheme cut-out renders a canvas', await card.locator('.cut.ms canvas').count() > 0);
+  const panels = await card.locator('[data-panel]').evaluateAll(l => l.map(d => d.dataset.panel));
+  ok('practice: worked solution, trap and transfers panels', ['working', 'trap', 'transfers'].every(k => panels.includes(k)), panels.join());
+  ok('practice: no decode panel on a Claude Paper part without one', !panels.includes('decode'));
+  await card.locator('[data-panel="working"] summary').click();
+  ok('practice: worked solution draws the maths', await card.locator('[data-panel="working"] .tx sup').count() > 0);
+  await page.locator('[data-act="step"][data-d="1"]').first().click(); await page.locator('[data-act="cpqsave"]').first().click();
+  const store1 = await page.evaluate(() => ({ pqKeys: Object.keys(store.get('pq', {})).filter(k => k.includes('test')).length, cpq2: store.get('cpq', {}) }));
+  ok('practice: self-mark stored apart from real parts', store1.cpq2['p2-test-1(a)'] === 1 && store1.pqKeys === 0, JSON.stringify(store1));
+  if (CPSHOTS) { await card.locator('[data-panel="trap"] summary').click(); await card.locator('[data-panel="transfers"] summary').click(); await page.waitForTimeout(300); await card.screenshot({ path: path.join(CPSHOTS, 'desktop-practice-part.png') }); await page.screenshot({ path: path.join(CPSHOTS, 'desktop-practice-viewer.png') }); }
+  // transfers link jumps to the real part
+  if (!(await card.locator('[data-panel="transfers"]').evaluate(d => d.open))) await card.locator('[data-panel="transfers"] summary').click();
+  await card.locator('[data-transfer="p2-jun2024-5(a)"]').click(); await settle(page, 600);
+  ok('practice: transfers link jumps to the real question', (await page.evaluate(() => location.hash)) === '#q-p2-jun2024-5-a' && /Question 5/.test(await page.textContent('#qview h1')), await page.evaluate(() => location.hash));
+  ok('practice: real question shows no practice note', await page.locator('#qview .cpnote').count() === 0);
+  // decode on a Combination Paper part
+  await page.goto(BASE + '#q-p2-test-combo-a-2'); await settle(page, 800);
+  ok('practice: Combination chip opens its paper', /Question 2/.test(await page.textContent('#qview h1')));
+  await page.locator('.cpcard [data-act="reveal"]').first().click(); await page.waitForTimeout(300);
+  const dc = page.locator('.cpcard').first().locator('[data-panel="decode"]');
+  ok('practice: decode panel on a Combination Paper part', await dc.count() === 1);
+  await dc.locator('summary').click();
+  ok('practice: decode shows really, cues, route and family', (await dc.locator('.cpxb b').allTextContents()).length === 4 && await dc.locator('ol li').count() === 2);
+  // clamp: a late real question, then a practice paper with fewer questions
+  await page.goto(BASE + '#q-p2-jun2024-11'); await settle(page, 400);
+  page.errors.length = 0;
+  await page.locator('.navonly-desk .sess.cp[data-cp="p2-test"]').click(); await settle(page, 600);
+  ok('practice: switching from Q11 to a 2-question paper shows Q1', /Question 1/.test(await page.textContent('#qview h1')) && !realErrs(page).length, realErrs(page).join(' | '));
+  await page.evaluate(() => { store.set('sel', { id: 'p2-test', q: '9' }); location.hash = 'prac-past'; }); await settle(page, 400);
+  ok('practice: a stored question number beyond the paper is clamped', /Question 1/.test(await page.textContent('#qview h1')));
+  await page.click('.navonly-desk [data-act="go"][data-h^="q-p1-"]'); await settle(page, 400);
+  ok('practice: Paper 1 button from a Paper 2 series goes to a real session', /^#q-p1-(specimen|jun|nov)\d*/.test(await page.evaluate(() => location.hash)) && !realErrs(page).length, await page.evaluate(() => location.hash));
+  ok('practice: no chips on Paper 1 (no Paper 1 series)', await page.locator('.sess.cp').count() === 0);
+  await page.goto(BASE + '#q-p2-test-combo-a-2'); await settle(page, 300);
+  await page.keyboard.press('ArrowLeft'); await settle(page, 300);
+  ok('practice: arrow keys move within a practice paper', (await page.evaluate(() => location.hash)) === '#q-p2-test-combo-a-1');
+  // full papers
+  await page.goto(BASE + '#ref-papers-p2-test'); await settle(page, 1500);
+  ok('practice: full papers chips', await page.locator('.sess.cp').count() === 2);
+  ok('practice: full papers panes render the practice PDFs', await page.locator('#papers .pane[data-file="p2-test-qp.pdf"] canvas').count() > 0 && await page.locator('#papers .pane[data-file="p2-test-ms.pdf"] canvas').count() > 0);
+  ok('practice: answer booklet available', await page.locator('[data-act="fullEr"]').count() === 1 && await page.locator('[data-pdf="pab"]').count() === 1);
+  await page.click('[data-act="fullEr"]'); await settle(page, 1000);
+  ok('practice: answer booklet pane', await page.locator('#papers .pane[data-file="p2-test-pab.pdf"] canvas').count() > 0);
+  await page.click('[data-act="fullEr"]'); await settle(page, 200);
+  // search
+  await page.keyboard.press('Control+k'); await page.waitForTimeout(300);
+  await page.fill('#palq', 'combination 1(b)'); await page.waitForTimeout(2500); await page.fill('#palq', 'combination 1(b) '); await page.waitForTimeout(300);
+  const hit = await page.$$eval('.palit', l => l.map(a => [a.getAttribute('href'), a.textContent]));
+  ok('practice: search finds practice parts labelled with their series', hit.some(([h, t]) => h === '#q-p2-test-combo-a-1-b' && /Combination A/.test(t)), JSON.stringify(hit.slice(0, 3)));
+  await page.keyboard.press('Escape');
+  // mock on a Combination Paper: time limit, plan ratings, averaged boundaries
+  const before = await page.evaluate(() => ({ mocks: store.get('mocks', []).length }));
+  await page.goto(BASE + '#prac-mock'); await settle(page, 300);
+  ok('practice: mock list shows practice papers', await page.locator('.sess.cp[href="#prac-mock-p2-test-combo-a"]').count() === 1);
+  await page.goto(BASE + '#prac-mock-p2-test-combo-a'); await settle(page, 300);
+  await page.click('[data-act="mockstart"]'); await settle(page, 600);
+  const exp = await page.evaluate(() => { const pp = CP.paper['p2-test-combo-a']; return { total: pp.total, mins: pp.total === 75 ? 90 : Math.round(1.2 * pp.total) }; });
+  const tm = await page.textContent('#timer');
+  ok('practice: mock timer uses 1.2 minutes per mark (90 for 75 marks)', new RegExp(`^(${exp.mins}:00|${exp.mins - 1}:5\\d)$`).test(tm), `${tm} vs ${exp.mins}`);
+  await page.locator('[data-act="mockfinish"]').first().click(); await settle(page, 600);
+  ok('practice: mark-scheme cut-outs while marking', await page.locator('[data-mpid] .cut.ms').count() === 9);
+  ok('practice: a plan question after each question', await page.locator('.cpplan').count() === 2 && await page.locator('.cpplan [data-panel="decode"]').count() === 2);
+  const boxes = page.locator('[data-mpid] input[type=checkbox]'); const nb = await boxes.count();
+  for (let i = 0; i < nb; i += 2) await boxes.nth(i).check();
+  await page.click('[data-act="cpplan"][data-q="1"][data-v="right"]'); await page.click('[data-act="cpplan"][data-q="2"][data-v="wrong"]');
+  ok('practice: plan rating shows as pressed', await page.locator('[data-act="cpplan"][aria-pressed="true"]').count() === 2);
+  if (CPSHOTS) await page.locator('.cpplan').first().screenshot({ path: path.join(CPSHOTS, 'desktop-plan-rating.png') });
+  const score = +(await page.textContent('#mocktotal')).split('/')[0];
+  await page.locator('[data-act="mocksave"]').first().click(); await page.waitForTimeout(400);
+  const want = await page.evaluate(([total, score]) => { // independent: mean of every real session's Paper 2 boundaries
+    const B = D.core.boundaries; const rows = Object.values(B.sessions).map(s => s.p2).filter(Boolean);
+    const row = rows[0].map((_, i) => Math.round(total / B.max.p2 * rows.reduce((a, r) => a + r[i], 0) / rows.length));
+    const gi = row.findIndex(b => score >= b); return { row, grade: gi < 0 ? 'U' : B.grades[gi] };
+  }, [exp.total, score]);
+  const grade = (await page.textContent('.grade')).trim();
+  ok('practice: mock graded with the averaged real boundaries', grade === want.grade && (await page.textContent('#cpbounds')).includes(want.row.map((b, i) => `${['A', 'B', 'C', 'D', 'E'][i]} ${b}`).join(' · ')), `${grade} vs ${JSON.stringify(want)} score ${score}`);
+  const after = await page.evaluate(() => ({ mocks: store.get('mocks', []).length, cp: store.get('cpmocks', []) }));
+  ok('practice: attempt stored apart with its plan ratings', after.mocks === before.mocks && after.cp.length === 1 && after.cp[0].plan['1'] === 'right' && after.cp[0].plan['2'] === 'wrong' && after.cp[0].score === score, JSON.stringify(after).slice(0, 300));
+  await page.goto(BASE + '#prac-progress'); await settle(page, 300);
+  ok('practice: My progress has the planning panel', await page.locator('#cpplanning').count() === 1 && /50%/.test(await page.textContent('#cpplanning')));
+  ok('practice: planning panel lists the wrong plan', await page.locator('#cpplanning a.li[href="#q-p2-test-combo-a-2"]').count() === 1);
+  ok('practice: mock not in the real progress tables', !(await page.locator('table').first().textContent().catch(() => '')).includes('Combination') || await page.locator('section:has(h2:text-is("Mocks"))').count() === 0);
+  if (CPSHOTS) await page.locator('#cpplanning').screenshot({ path: path.join(CPSHOTS, 'desktop-planning-panel.png') });
+  const o = await overflow(page); ok('practice: no horizontal overflow', !o, o || '');
+  ok('practice: no console errors', !realErrs(page).length, realErrs(page).slice(0, 3).join(' || '));
+  await ctx.close();
+
+  // phone
+  const ph = await newCtx(browser, 'phone', 'light');
+  await cpRoutes(ph.ctx, 'fixture', dir);
+  await ph.page.goto(BASE + '#q-p2-test-1'); await settle(ph.page, 1200);
+  await ph.page.locator('.cpcard [data-act="reveal"]').first().click(); await ph.page.waitForTimeout(1200);
+  for (const k of ['working', 'trap', 'transfers']) await ph.page.locator(`.cpcard [data-panel="${k}"] summary`).first().click();
+  await ph.page.waitForTimeout(300);
+  const po = await overflow(ph.page); ok('practice phone: no horizontal overflow', !po, po || '');
+  ok('practice phone: chips in the Change panel', await ph.page.locator('details.phoneonly .sess.cp').count() === 2);
+  if (CPSHOTS) { await ph.page.screenshot({ path: path.join(CPSHOTS, 'phone-practice-viewer.png') }); await ph.page.locator('.cpcard').first().screenshot({ path: path.join(CPSHOTS, 'phone-practice-part.png') }); }
+  ok('practice phone: no console errors', !realErrs(ph.page).length, realErrs(ph.page).slice(0, 3).join(' || '));
+  await ph.ctx.close();
+
+  // missing (404) or empty coverage.json: everything works as before, with no chips
+  for (const mode of ['404', 'empty']) {
+    const m = await newCtx(browser, 'desktop', 'light');
+    await cpRoutes(m.ctx, mode, null);
+    await m.page.goto(BASE + '#plan'); await settle(m.page, 400);
+    await m.page.evaluate(() => { store.set('sel', { id: 'p2-test-combo-a', q: '2' }); store.set('fullsel', 'p2-test'); store.set('mocklive', { id: 'p2-test', start: Date.now(), phase: 'run', limit: 28 }); });
+    for (const h of ['prac-past', 'q-p2-jun2024-11', 'q-p2-test-1', 'ref-papers', 'prac-mock', 'prac-progress']) {
+      await m.page.goto(BASE + '#' + h); await settle(m.page, 400);
+      const failed = await m.page.evaluate(() => !!document.querySelector('#main .wait-state h3') && document.querySelector('#main .wait-state h3').textContent.includes('could not load'));
+      ok(`practice ${mode} coverage: #${h} renders`, !failed);
+    }
+    ok(`practice ${mode} coverage: no chips`, await m.page.locator('.sess.cp').count() === 0);
+    await m.page.goto(BASE + '#q-p2-jun2024-3'); await settle(m.page, 600);
+    ok(`practice ${mode} coverage: real question still renders`, /Question 3/.test(await m.page.textContent('#qview h1')) && await m.page.locator('.sess.cp').count() === 0);
+    ok(`practice ${mode} coverage: no page errors`, !realErrs(m.page).length, realErrs(m.page).slice(0, 3).join(' || '));
+    await m.ctx.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
-    if (!args.includes('--plain-only')) {
+    if (!args.includes('--plain-only') && !args.includes('--cp-only')) {
       for (const kind of ['desktop', 'phone']) for (const scheme of ['light', 'dark']) { console.log('sweep', kind, scheme); await sweep(browser, kind, scheme); }
       console.log('flows'); await flows(browser);
     }
-    console.log('plain flows'); await plainFlows(browser);
+    if (!args.includes('--cp-only')) { console.log('plain flows'); await plainFlows(browser); }
+    if (!args.includes('--plain-only')) { console.log('practice papers'); await practiceFlows(browser); }
   } finally { await browser.close(); }
   console.log(`\n${results.pass} passed, ${results.fail} failed`);
   if (results.fail) { console.log(results.failures.join('\n')); process.exit(1); }

@@ -371,6 +371,31 @@ def md_section(path, heading):
     return m.group(1).strip() if m else ''
 
 
+def coverage_for_app(cov):
+    """data/coverage.json (tools/claude-paper/build.py) -> app/data/coverage.json, or None when empty.
+    PDF paths become bare file names under app/pdf; papers without parts or regions are dropped."""
+    if not isinstance(cov, dict) or not cov.get('papers'):
+        return None
+    base = lambda f: os.path.basename(f) if isinstance(f, str) and f else None  # noqa: E731
+    regions = {}
+    for pid, r in (cov.get('regions') or {}).items():
+        if isinstance(r, dict) and r.get('qp') and r.get('ms'):
+            regions[pid] = {k: dict(r[k], file=base(r[k].get('file'))) for k in ('qp', 'ms')}
+    papers = []
+    for p in cov['papers']:
+        pid = p.get('id') or f"p{p.get('paper')}-{p.get('slug')}"
+        if pid not in regions or not any(x.get('id') == pid for x in cov.get('parts') or []):
+            print(f'coverage: {pid} has no regions or parts; left out')
+            continue
+        papers.append({**p, 'id': pid, 'qp': base(p.get('qp')) or regions[pid]['qp']['file'],
+                       'ms': base(p.get('ms')) or regions[pid]['ms']['file'], 'pab': base(p.get('pab'))})
+    keep = {p['id'] for p in papers}
+    if not keep:
+        return None
+    return {'papers': papers, 'regions': {k: v for k, v in regions.items() if k in keep},
+            'parts': [x for x in cov.get('parts') or [] if x.get('id') in keep]}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     parts, papers, unresolved_regions = build_parts()
@@ -409,6 +434,18 @@ def main():
         if key == 'glossary':
             sources[key]['count'] = len(d.get('terms', []) if isinstance(d, dict) else d)
         sizes[dst] = write(dst, d, 'terms' if key == 'glossary' and isinstance(d, dict) else None)
+
+    # original practice papers (Claude Papers, Combination Papers): copied as they are, kept apart.
+    # The app reads them only in Past questions, Full papers, Mock exam and search, never into the
+    # real-question data, statistics, counts or progress by topic.
+    cov = coverage_for_app(load(P('data', 'coverage.json')))
+    cov_path = os.path.join(OUT, 'coverage.json')
+    sources['coverage'] = {'present': bool(cov), 'file': 'data/coverage.json', 'label': 'Original practice papers',
+                           'count': len(cov['papers']) if cov else 0}
+    if cov:
+        sizes['coverage.json'] = write('coverage.json', cov, 'parts')
+    elif os.path.exists(cov_path):
+        os.remove(cov_path)
 
     # template instances -> part ids, part -> template annotation is from templates-assign
     tpls = loaded.get('templates', {}).get('templates', [])

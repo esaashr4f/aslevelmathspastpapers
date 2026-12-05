@@ -43,6 +43,53 @@ def walk(o, fn, path=''):
             walk(v, fn, f'{path}[{i}]')
 
 
+def check_coverage(core, pid, papers):
+    path = os.path.join(DATA, 'coverage.json')
+    src = (core.get('sources') or {}).get('coverage') or {}
+    if not os.path.exists(path):
+        if src.get('present'):
+            err('core.json says coverage is present but app/data/coverage.json is missing')
+        return
+    cov = load('coverage.json')
+    if not src.get('present'):
+        warn('app/data/coverage.json exists but core.json sources.coverage is not present (the app ignores it)')
+    regions = cov.get('regions') or {}
+    for pp in cov.get('papers') or []:
+        cid = pp.get('id')
+        if cid in papers:
+            err(f'coverage: practice paper id {cid} clashes with a real paper')
+        if not pp.get('series'):
+            err(f'coverage: {cid} has no series')
+        r = regions.get(cid)
+        if not r:
+            err(f'coverage: {cid} has no regions')
+            continue
+        units = {k: {u['label']: u for u in r[k].get('units', [])} for k in ('qp', 'ms')}
+        cparts = [p for p in cov.get('parts', []) if p.get('id') == cid]
+        if not cparts:
+            err(f'coverage: {cid} has no parts')
+        for p in cparts:
+            lab = f"{cid} {p.get('q')}"
+            if p.get('qn') not in units['qp']:
+                err(f'coverage: {lab}: no question-paper unit for Q{p.get("qn")}')
+            if p.get('q') not in units['ms']:
+                err(f'coverage: {lab}: no mark-scheme unit')
+            for k in ('qp', 'ms'):
+                sizes = r[k].get('pageSize') or {}
+                for u in (units[k].get(p.get('q')) or {}).get('segs', []):
+                    if sizes and str(u[0]) not in sizes:
+                        err(f'coverage: {lab}: {k} region on page {u[0]} not in the PDF page list')
+            for t in p.get('transfers') or []:
+                m = re.match(r'^(p[12]-\S+)\s+(\S+)$', str(t))
+                if not m or not any(x == f'{m[1]}-{m[2]}' or x.startswith(f'{m[1]}-{m[2]}(') for x in pid):
+                    warn(f'coverage: {lab}: transfer {t!r} matches no real part')
+        for k in ('qp', 'ms', 'pab'):
+            f = pp.get(k)
+            if f and not os.path.exists(os.path.join(APP, 'pdf', f)):
+                warn(f'coverage: {cid} {k} PDF {f} not in app/pdf')
+    print(f"practice papers {len(cov.get('papers') or [])}  parts {len(cov.get('parts') or [])}")
+
+
 def main():
     core = load('core.json')
     parts = load('parts.json')['parts']
@@ -83,7 +130,7 @@ def main():
     # every reference resolves
     for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
         name = os.path.basename(f)
-        if name in ('parts.json', 'core.json', '_report.json', 'oldspec.json'):
+        if name in ('parts.json', 'core.json', '_report.json', 'oldspec.json', 'coverage.json'):
             continue
         d = load(name)
         bad = []
@@ -99,6 +146,9 @@ def main():
             err(f'{name}: unresolved reference {b}')
         if len(bad) > 10:
             err(f'{name}: {len(bad) - 10} more unresolved references')
+
+    # original practice papers (coverage.json): kept apart from the real-question data
+    check_coverage(core, pid, papers)
 
     # knowledge parts
     kn = load('knowledge.json')
