@@ -812,7 +812,7 @@ async function copyText(text) {
 /* ================= data ================= */
 const D = {};
 const loading = {};
-const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here', route: 'grade-route' };
+const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here', route: 'grade-route', mguide: 'marks-guide' };
 function need(...names) {
   return Promise.all(names.map(n => {
     if (D[n] !== undefined) return D[n];
@@ -3026,15 +3026,34 @@ function marksMethod(range, intro) {
     let secs = main11.slice(range[0], range[1] + 1);
     if (range[0] === 0 && all.find(([k]) => k === 'top_rules')) secs = [all.find(([k]) => k === 'top_rules'), ...secs];
     if (range[0] > 0 && all.find(([k]) => k === 'beyond_AS_flags')) secs = [...secs, all.find(([k]) => k === 'beyond_AS_flags')];
-    const sel = secs.find(([k]) => k === item);
-    const rail = `<nav class="rail sheet tight" aria-label="Sections">${secs.map(([k, , t]) => `<a class="li" href="#${P0.id}-${esc(k)}" style="--c:var(--exam)"${(sel ? sel[0] : secs[0][0]) === k ? ' aria-current="true"' : ''}><span class="m">${esc(t)}</span></a>`).join('')}${range[0] === 0 ? `<a class="li" href="#exam-writing"><span class="m muted">Continue: show that, proofs… →</span></a>` : `<a class="li" href="#exam-marks"><span class="m muted">← How marks work</span></a>`}</nav>`;
+    const sel = secs.find(([k]) => k === item); const pre = P0.id === 'exam-marks' ? 'exam-marks-ref' : P0.id;
+    const rail = `<nav class="rail sheet tight" aria-label="Sections">${secs.map(([k, , t]) => `<a class="li" href="#${pre}-${esc(k)}" style="--c:var(--exam)"${(sel ? sel[0] : secs[0][0]) === k ? ' aria-current="true"' : ''}><span class="m">${esc(t)}</span></a>`).join('')}${range[0] === 0 ? `<a class="li" href="#exam-marks"><span class="m muted">← Back to the guide</span></a><a class="li" href="#exam-writing"><span class="m muted">Continue: show that, proofs… →</span></a>` : `<a class="li" href="#exam-marks"><span class="m muted">← How marks work</span></a>`}</nav>`;
     const [k, v, t] = sel || secs[0];
     const head = range[0] === 0 && !sel ? `<div class="sheet stack"><h2>${fmt(d.title || '')}</h2><p>${fmt(d.about || '')}</p>${d.how_to_use ? `<ul class="small">${d.how_to_use.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</div>` : '';
     main.innerHTML = `<div class="page wide"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header><div class="split">${rail}<div class="stack lg" style="min-width:0">${head}<section class="sheet stack" id="it-${esc(k)}"><h2>${esc(t)}</h2>${mmRender(k, v)}</section>
-      <div class="row">${(() => { const i = secs.findIndex(s => s[0] === k); return `${i > 0 ? `<a class="btn" href="#${P0.id}-${esc(secs[i - 1][0])}">← ${esc(secs[i - 1][2])}</a>` : ''}${i < secs.length - 1 ? `<a class="btn" href="#${P0.id}-${esc(secs[i + 1][0])}">${esc(secs[i + 1][2])} →</a>` : ''}`; })()}</div></div></div></div>`;
+      <div class="row">${(() => { const i = secs.findIndex(s => s[0] === k); return `${i > 0 ? `<a class="btn" href="#${pre}-${esc(secs[i - 1][0])}">← ${esc(secs[i - 1][2])}</a>` : ''}${i < secs.length - 1 ? `<a class="btn" href="#${pre}-${esc(secs[i + 1][0])}">${esc(secs[i + 1][2])} →</a>` : ''}`; })()}</div></div></div></div>`;
   };
 }
-PG['exam-marks'].render = marksMethod([0, 4], 'How OCR awards M, A, B and E marks, dependent marks, follow-through and “isw”, and how to set out working so every method mark is visible.');
+PG['exam-marks'].render = (() => {
+  const ref = marksMethod([0, 4], 'How OCR awards M, A, B and E marks, dependent marks, follow-through and “isw”, and how to set out working so every method mark is visible.');
+  return async (item, main, ctx) => {
+    const g = await opt('mguide');
+    if (!g || (item && item.startsWith('ref'))) return ref(item ? item.replace(/^ref-?/, '') || null : null, main, ctx);
+    const secs = arr(g.sections);
+    const table = t => t ? `<div class="tw"><table class="t"><thead><tr>${t.head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${rlink(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const paras = a => arr(a).length ? `<div class="prose stack" style="gap:10px">${arr(a).map(x => `<p>${rlink(x)}</p>`).join('')}</div>` : '';
+    const list = a => arr(a).length ? `<ol class="chain">${arr(a).map(x => `<li><span>${rlink(x)}</span></li>`).join('')}</ol>` : '';
+    const ex = s => arr(s.lines).length ? `<div class="stack" style="gap:6px">${s.example_title ? `<h4>${esc(s.example_title)}</h4>` : ''}${bookLines(s.lines, s.example_question || '')}</div>` : '';
+    main.innerHTML = `<div class="page">
+    <header class="phead"><h1>${esc(g.title)}</h1><p class="lede">${rlink(g.intro)}</p></header>
+    <nav class="sheet tight" aria-label="Contents"><ol>${secs.map(s => `<li><a href="#exam-marks-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></nav>
+    ${secs.map((s, i) => `<article class="sheet stack startsec" id="it-${esc(s.id)}"><div class="qrow"><span class="qno">${i + 1}</span><h2>${esc(s.title)}</h2></div>
+      ${paras(s.body)}${s.id === 'setting-out' ? list(s.list) + ex(s) : ex(s) + list(s.list)}${table(s.table)}${paras(s.after)}</article>`).join('')}
+    <section class="sheet stack"><h2>Reference: the full evidence</h2><p>Every OCR marking rule with the real mark-scheme references, all 14 mark codes in detail, and a glossary of 70 marking words. You do not need to read this to use the guide above.</p>
+    <div class="row"><a class="btn" href="#exam-marks-ref-how_marking_works">Marking rules</a><a class="btn" href="#exam-marks-ref-mark_types">Every mark code</a><a class="btn" href="#exam-marks-ref-setting_out_working">Working: real cases</a><a class="btn" href="#exam-marks-ref-glossary">Glossary</a></div></section>
+    </div>`;
+  };
+})();
 PG['exam-writing'].render = marksMethod([5, 10], 'How to write “show that” answers, proofs, explanations and interpretations; incomplete solutions; misconceptions; the end-of-part check.');
 
 /* ================= practice set ================= */
