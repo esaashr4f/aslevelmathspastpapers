@@ -812,7 +812,7 @@ async function copyText(text) {
 /* ================= data ================= */
 const D = {};
 const loading = {};
-const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here' };
+const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here', route: 'grade-route' };
 function need(...names) {
   return Promise.all(names.map(n => {
     if (D[n] !== undefined) return D[n];
@@ -1220,7 +1220,7 @@ function buildSide() {
   const plan = PG.plan;
   let h = `<a class="brand" href="#plan"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="2" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><path d="M1 8.2h36M1 15.4h36M1 22.6h36M1 29.8h36M8.2 1v36M15.4 1v36M22.6 1v36M29.8 1v36" stroke="var(--grid)" stroke-width="1"/><path d="M6.2 1v36" stroke="var(--margin-rule)" stroke-width="1.4"/><path d="M9 29c3.6-.6 5.4-16 11.2-16 4.6 0 4.4 9 9.6 3.4" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round"/><path d="M22.4 29.4l2.2 2.4 5-6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>AS Maths</b><small>OCR H230 · AS LEVEL</small></span></a>
   <button class="side-search" type="button" data-act="search"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-  <div class="navgrp"><a class="navlink top" href="#start" data-page="start" style="--c:var(--pen)">${icon('start', 18)} Start here${live('start') ? '' : '<span class="wait">soon</span>'}</a><a class="navlink top" href="#plan" data-page="plan" style="--c:${GROUPS.plan.c}">${icon('plan', 18)} Study plan</a></div>`;
+  <div class="navgrp"><a class="navlink top" href="#start" data-page="start" style="--c:var(--pen)">${icon('start', 18)} Start here${live('start') ? '' : '<span class="wait">soon</span>'}</a><a class="navlink top" href="#plan" data-page="plan" style="--c:${GROUPS.plan.c}">${icon('plan', 18)} Study plan</a>${live('route') ? `<a class="navlink" href="#plan-route" data-page="plan-route" style="--c:${GROUPS.plan.c}">B-then-A route</a>` : ''}</div>`;
   for (const g of groups) {
     h += `<div class="navgrp" role="group" aria-label="${esc(GROUPS[g].t)}"><div class="navgrp-h" style="--c:${GROUPS[g].c}"><span class="dot"></span>${esc(GROUPS[g].t)}</div>`;
     for (const p of PAGES.filter(p => p.grp === g && !p.hidden)) {
@@ -1483,6 +1483,7 @@ page('plan', 'plan', 'Study plan', 'Stages in learning order with tickable tasks
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   main.innerHTML = `<div class="page wide">
   <a class="startlink phoneonly" href="#start">${icon('start', 22)}<span style="flex:1;min-width:0"><b>Start here</b><small>New to AS Maths? Read this first: what the exam is and how to use this course.</small></span><span aria-hidden="true">›</span></a>
+  ${live('route') ? `<a class="startlink" href="#plan-route" style="border-left-color:var(--prac)"><span style="flex:1;min-width:0"><b>Short on time? The B-then-A route</b><small>The fewest steps to a B, then to an A, ordered by how many marks each step is worth. Written for someone starting from nothing.</small></span><span aria-hidden="true">›</span></a>` : ''}
   <header class="phead"><h1>Study plan</h1><p class="lede">Learn the topics in the order they build on each other, the biggest mark-earners first within each stage. Exam technique and timed mocks come after the maths; the rarely examined items come last.</p>
   <p class="small muted">${esc(today)} · ${done.size} of ${totalTasks} tasks ticked${provisional ? ` · order follows the topic layers until the Map is complete (algebra first: ${core.stats.sections['1.02']}% of all marks are algebra and every other topic uses it)` : ''}</p>
   ${dg ? `<p class="small"><b>Reordered by your diagnostic test:</b> stages where you scored under 50% come first (after algebra). <a href="#prac-diag">See the result</a>.</p>` : ''}</header>
@@ -1507,6 +1508,33 @@ page('plan', 'plan', 'Study plan', 'Stages in learning order with tickable tasks
   ${secs.map(([c, v]) => `<a class="marksrow" href="#ref-spec-${c}" title="${esc(c + ' ' + (core.spec_sections[c] || ''))}"><span><span class="mono muted">${esc(c)}</span> ${esc(core.spec_sections[c] || '')}</span><span class="bar" style="--c:${c[0] === '1' ? 'var(--learn)' : c[0] === '2' ? 'var(--prac)' : 'var(--ref)'}"><i style="width:${(100 * v / maxs).toFixed(1)}%"></i></span><span>${v}%</span></a>`).join('')}</section>
   </aside></div></div>`;
 });
+/* ================= the B-then-A route ================= */
+const rlink = s => inl(s).replace(/\[([^\]]+)\]\((#[a-z0-9-]+)\)/g, '<a href="$2">$1</a>');
+page('plan-route', 'plan', 'The B-then-A route', 'The shortest route to a B, then an A, from zero', async (item, main) => {
+  const d = await opt('route');
+  if (!d) { main.innerHTML = `<div class="page">${waitState('The B-then-A route', 'The shortest route to a B, then to an A, for someone starting from nothing.', 'data/grade-route.json')}</div>`; return; }
+  const done = new Set(store.get('route', []));
+  const secs = arr(d.sections);
+  const all = secs.flatMap(s => arr(s.steps));
+  const nxt = all.find(t => !done.has(t.id));
+  const table = t => t ? `<div class="tw"><table class="t"><thead><tr>${t.head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  const steps = st => st.length ? `<div class="tasks">${st.map(t => `<div class="task${done.has(t.id) ? ' done' : ''}"><input type="checkbox" id="rt-${esc(t.id)}" data-act="rtick" data-id="${esc(t.id)}"${done.has(t.id) ? ' checked' : ''} aria-label="Done: ${esc(t.t)}"><a href="#${esc(t.go)}">${fmt(t.t)}${t.marks ? `<small>${t.marks} marks in past papers</small>` : ''}</a><span class="kindtag ${esc(t.kind)}" title="${esc(TASK_KIND[t.kind] ? TASK_KIND[t.kind][1] : '')}">${esc(TASK_KIND[t.kind] ? TASK_KIND[t.kind][0] : t.kind)}</span></div>`).join('')}</div>` : '';
+  main.innerHTML = `<div class="page">
+  <header class="phead"><h1>${esc(d.title)}</h1><p class="lede">${rlink(d.intro)}</p>
+  <p class="small muted"><span id="rcount">${done.size}</span> of ${all.length} steps ticked · ${esc(d.note || '')} <a href="#plan">Back to the full study plan</a></p></header>
+  ${nxt ? `<section class="upnext" aria-label="Next step"><div class="stack" style="gap:6px;min-width:0"><span class="gl" style="--c:var(--prac)">Next step</span><h2><span>${fmt(nxt.t)}</span></h2></div><a class="btn pri" href="#${esc(nxt.go)}">Open</a></section>` : ''}
+  <nav class="sheet tight" aria-label="Contents"><ol>${secs.map(s => `<li><a href="#plan-route-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></nav>
+  ${secs.map((s, i) => `<article class="sheet stack startsec" id="it-${esc(s.id)}"><div class="qrow"><span class="qno">${i + 1}</span><h2>${esc(s.title)}</h2></div>
+    <div class="prose stack" style="gap:10px">${arr(s.body).map(x => `<p>${rlink(x)}</p>`).join('')}</div>
+    ${table(s.table)}${steps(arr(s.steps))}
+    ${arr(s.after).length ? `<div class="prose stack" style="gap:10px">${arr(s.after).map(x => `<p>${rlink(x)}</p>`).join('')}</div>` : ''}</article>`).join('')}
+  </div>`;
+});
+ACT.rtick = el => {
+  const s = new Set(store.get('route', [])); if (el.checked) s.add(el.dataset.id); else s.delete(el.dataset.id); store.set('route', [...s]);
+  el.closest('.task').classList.toggle('done', el.checked);
+  const c = $('#rcount'); if (c) c.textContent = s.size;
+};
 /* ================= start here: the front cover of the course ================= */
 const inl = s => fmt(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 /** the title of the page (or start section) a hash points to */
