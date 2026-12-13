@@ -50,11 +50,15 @@ GB = {  # grade-boundaries/ (whole-qualification documents; H230 rows are extrac
  'jun2026': '760861-as-and-a-level-grade-boundaries-june-2026.pdf'}
 
 # Not yet on OCR's public site; mirrored (re-exported via Canva) by exampaperspractice.co.uk.
-# Content checked: OCR cover, 'Thursday 14 May 2026', H230/01, 75 marks. Paper 2 (H230/02) June 2026 not found anywhere.
+# Content checked: OCR cover, 'Thursday 14 May 2026', H230/01, 75 marks; 'Friday 22 May 2026', H230/02, 75 marks.
+# Both dates match OCR's official June 2026 timetable; Paper 2 answers match a student's Reddit post of 24 May 2026.
 EPP = 'https://www.exampaperspractice.co.uk/wp-content/uploads/'
 THIRD = {'paper-1-pure-statistics/p1-jun2026-qp.pdf': EPP + 'Question-paper_-June-2026-H230_01.pdf.pdf',
          'paper-1-pure-statistics/p1-jun2026-ms.pdf': EPP + 'Mark-scheme_-June-2026-H230_01.pdf.pdf',
-         'paper-1-pure-statistics/p1-jun2026-ab.pdf': EPP + 'Printed-answer-booklet_-June-2026-H230_01.pdf.pdf'}
+         'paper-1-pure-statistics/p1-jun2026-ab.pdf': EPP + 'Printed-answer-booklet_-June-2026-H230_01.pdf.pdf',
+         'paper-2-pure-mechanics/p2-jun2026-qp.pdf': EPP + 'Question-paper_-June-2026-H230_02.pdf.pdf',
+         'paper-2-pure-mechanics/p2-jun2026-ms.pdf': EPP + 'Mark-scheme_-June-2026-H230_02.pdf.pdf',
+         'paper-2-pure-mechanics/p2-jun2026-ab.pdf': EPP + 'Printed-answer-booklet_-June-2026-H230_02.pdf.pdf'}
 
 OLD = ['c1-ocr', 'c2-ocr', 'm1-ocr', 's1-ocr', 's2-ocr', 'c1-solomon', 'c2-solomon', 'c1-delphis', 'c2-delphis', 'm1-delphis', 's1-delphis']
 
