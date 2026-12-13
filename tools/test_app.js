@@ -228,7 +228,7 @@ async function plainFlows(browser) {
     if (PSHOTS) await page.screenshot({ path: path.join(PSHOTS, `plain-${kind}-${scheme}-start.png`) });
     await page.goto(BASE + '?again'); await settle(page, 600);
     ok(`${tag} later visits open the study plan`, (await page.evaluate(() => location.hash)) !== '#start');
-    ok(`${tag} Start here is in the navigation`, await page.locator(kind === 'phone' ? '.startlink[href="#start"]' : '#side a[href="#start"]').count() === 1);
+    ok(`${tag} Start here is in the navigation`, await page.locator(kind === 'phone' ? '.startlink[href="#start"]' : '.topbtn[href="#start"]').count() === 1);
     const fx = await injectFixtures(page);
     // Map node with a plain layer
     await page.evaluate(n => { location.hash = 'learn-map-' + n; }, NODE); await settle(page, 600);
@@ -322,13 +322,13 @@ async function practiceFlows(browser) {
   ok('practice: never in the real-question indexes', !iso.ixParts && !iso.ixPaper && !iso.byPaper, JSON.stringify(iso));
   ok('practice: real counts unchanged', iso.counts === iso.parts && iso.papers === 19, JSON.stringify(iso));
   // chips: one per series, dashed, after the real sessions, only for the paper the series exists for
-  const chips = await page.$$eval('.navonly-desk .sessgrid .sess.cp', l => l.map(a => [a.textContent.trim(), getComputedStyle(a).borderTopStyle, !!a.previousElementSibling]));
+  const chips = await page.$$eval('.navonly-desk .chips .sess.cp', l => l.map(a => [a.title, getComputedStyle(a).borderTopStyle, !!a.previousElementSibling]));
   ok('practice: series chips on Paper 2', chips.length === 2 && /^Claude Paper/.test(chips[0][0]) && /^Combination A/.test(chips[1][0]), JSON.stringify(chips));
   ok('practice: chips are dashed and come after the real sessions', chips.every(c => c[1] === 'dashed' && c[2]), JSON.stringify(chips));
-  ok('practice: chip note says these are not real OCR papers', /not set them|did not set/.test(await page.textContent('.navonly-desk .cpnote')));
+  ok('practice: chip note says these are not real OCR papers', /not set by OCR|did not set/.test(await page.textContent('#qview .cpnote')));
   ok('practice: current chip marked', await page.locator('.navonly-desk .sess.cp[data-cp="p2-test"][aria-current="true"]').count() === 1);
   // a practice part: question cut-out, then mark-scheme cut-out and the extra panels
-  ok('practice: question cut-out renders a canvas', await page.locator('#qview > .cut:not(.ms) canvas').count() > 0);
+  ok('practice: question cut-out renders a canvas', await page.locator('#qview .qpaper > .cut:not(.ms) canvas').count() > 0);
   if (CPSHOTS) await page.screenshot({ path: path.join(CPSHOTS, 'desktop-practice-top.png') });
   await page.locator('.cpcard [data-act="reveal"]').first().click(); await page.waitForTimeout(1500);
   const card = page.locator('.cpcard').first();
