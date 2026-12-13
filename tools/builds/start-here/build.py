@@ -49,7 +49,7 @@ sections = [
    "A **question paper** is the printed paper of questions. Each question is split into **parts** such as 4(a) and 4(b). The number in square brackets after a part, such as [3], is how many marks it is worth. You write your answers in a separate **Printed Answer Booklet**.",
    "A **mark scheme** is the document examiners use to mark a paper. For every part it lists each mark, exactly what earns it, other methods that are allowed, and answers to accept or refuse. OCR publishes it after the exam, so you can see precisely how marks are won and lost.",
    "An **examiners' report** is written by the lead examiner after marking. It says what students actually wrote and why they lost marks.",
-   "This app uses 19 real papers: the specimen (a practice paper OCR wrote before the first exam) and the sessions from June 2018 to June 2026. Paper 2 for June 2026 is not available yet. Together they hold 531 parts worth 1,425 marks."],
+   "This app uses 20 real papers: the specimen (a practice paper OCR wrote before the first exam) and the sessions from June 2018 to June 2026. Together they hold 560 parts worth 1,500 marks."],
   "next": "#ref-papers"},
  {"id": "marks", "title": "How marks are given: M, A, B and E",
   "body": [
@@ -96,7 +96,7 @@ sections = [
    "1. **Study plan.** Stages in learning order with tasks to tick. Start with the 40-minute diagnostic test: it reorders the plan around what you already know.",
    "2. **The Map.** Every result in the course, built up from first principles: what it means, why it is true, and which earlier results it rests on. Learn a topic here first.",
    "3. **Skills.** Each small exam skill as a concrete action, with a worked example where every line is labelled with the mark it earns.",
-   "4. **Past questions.** Every real part from the 19 papers, sorted by topic. Try each one yourself before looking at anything else.",
+   "4. **Past questions.** Every real part from the 20 papers, sorted by topic. Try each one yourself before looking at anything else.",
    "5. **Walkthroughs.** Every past question solved line by line: what it is asking, the plan, each line with its mark and why, and the traps that cost students marks.",
    "6. **Mock exams.** A full paper in 90 minutes with no notes, then self-marked against the real mark scheme and graded with that session's boundaries.",
    "Alongside these: **How marks work** and **Near misses** explain the marking rules; **Large Data Set** prepares the Paper 1 data question; **Calculator** shows the key presses you need."],

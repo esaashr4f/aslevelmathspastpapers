@@ -320,7 +320,7 @@ async function practiceFlows(browser) {
     byPaper: Object.keys(IX.byPaper).filter(k => k.includes('test')).length, counts: D.core.counts.parts, papers: D.core.papers.length, parts: D.parts.parts.length }));
   ok('practice: fixture papers loaded', iso.cp.join() === 'p2-test,p2-test-combo-a', iso.cp.join());
   ok('practice: never in the real-question indexes', !iso.ixParts && !iso.ixPaper && !iso.byPaper, JSON.stringify(iso));
-  ok('practice: real counts unchanged', iso.counts === iso.parts && iso.papers === 19, JSON.stringify(iso));
+  ok('practice: real counts unchanged', iso.counts === iso.parts && iso.papers === 20, JSON.stringify(iso));
   // chips: one per series, dashed, after the real sessions, only for the paper the series exists for
   const chips = await page.$$eval('.navonly-desk .chips .sess.cp', l => l.map(a => [a.title, getComputedStyle(a).borderTopStyle, !!a.previousElementSibling]));
   ok('practice: series chips on Paper 2', chips.length === 2 && /^Claude Paper/.test(chips[0][0]) && /^Combination A/.test(chips[1][0]), JSON.stringify(chips));

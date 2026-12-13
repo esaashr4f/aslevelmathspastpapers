@@ -40,7 +40,7 @@ E('formulae-booklet', 'formulae booklet (formulae list)', 'exam', ['formulae boo
   'The circle equation, the laws of logs and the quadratic formula are not in it.'),
 E('question-part', 'question part', 'exam', ['question part', 'question parts', 'sub-part'],
   'The smallest separately marked piece of a question, such as 4(b) or 11(a)(ii). Each part has its own marks in square brackets.',
-  'The 19 papers in this app contain 531 parts worth 1,425 marks in total.'),
+  'The 20 papers in this app contain 560 parts worth 1,500 marks in total.'),
 E('session', 'session (exam series)', 'exam', ['exam session', 'session', 'sessions', 'exam series'],
   'One sitting of the exam, named by month and year, such as June 2024. This app uses the specimen paper and nine real sessions, June 2018 to June 2026.',
   'November 2020 and November 2021 were extra autumn sessions.', auto=False,

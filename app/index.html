@@ -1209,6 +1209,8 @@ function pdflib() {
   });
   return pdfInit;
 }
+const COPY_NOTE = 'This June 2026 copy comes from a reseller, not OCR, and some maths symbols in its pages came out garbled (for example ⇒ printed as &, > as 2, θ as i). Each part’s typed-out question in Past questions gives the maths correctly.';
+const copyNote = pid => /jun2026$/.test(pid) ? `<p class="cpnote" data-nogl>${COPY_NOTE}</p>` : '';
 function getDoc(file) { return DOCS[file] || (DOCS[file] = pdflib().then(L => L.getDocument({ url: 'pdf/' + file, isEvalSupported: false }).promise)); }
 function pageSize(file, page) {
   for (const p of [...(D.core ? D.core.papers : []), ...(typeof CP === 'object' ? CP.list : [])]) for (const k of ['qp', 'ms']) if (p[k] === file && p.sizes && p.sizes[k] && p.sizes[k][page]) return p.sizes[k][page];
@@ -2381,7 +2383,7 @@ page('exam-templates', 'exam', 'Templates', 'The 66 recurring set-ups with their
     ${nOld ? `<p class="small muted">After every instance above, ${nOld} extra old-specification questions use this set-up: <a href="#prac-old-${t.id}">extra practice (old spec)</a>.</p>` : ''}</div>`;
 }, { count: () => '66' });
 page('exam-walk', 'exam', 'Every question, walked through', 'For each part: the skills in order, how to recognise them, mark by mark', null, { src: ['walk'] });
-PG['exam-walk'].render = genericListPage('walk', 'exam-walk', 'Part', 'For every one of the 531 parts in the 19 papers: the numbered skills it needs in the order you use them, how to recognise from the wording that they apply, a mark-by-mark walkthrough tying each mark-scheme line to a skill, the traps, and links to the real question and mark scheme.', 'data/question-walkthroughs.json');
+PG['exam-walk'].render = genericListPage('walk', 'exam-walk', 'Part', 'For every one of the 560 parts in the 20 papers: the numbered skills it needs in the order you use them, how to recognise from the wording that they apply, a mark-by-mark walkthrough tying each mark-scheme line to a skill, the traps, and links to the real question and mark scheme.', 'data/question-walkthroughs.json');
 
 /* ================= skills (data/skills.json) ================= */
 const AREA = { ALG: 'Algebra', PROOF: 'Proof', COORD: 'Coordinate geometry', TRIG: 'Trigonometry', EXPLOG: 'Exponentials and logs', CAL: 'Calculus', VEC: 'Vectors', STATS: 'Statistics and data', PROB: 'Probability', BIN: 'Binomial expansion', HT: 'Hypothesis tests', LDS: 'Large Data Set', MECH: 'Mechanics', CALC: 'Calculator', EXAM: 'Exam conventions' };
@@ -2442,7 +2444,7 @@ PG['learn-skills'].count = () => '';
 function walkPid(o) { if (!o) return null; if (typeof o.pid === 'string') return o.pid; if (typeof o.part === 'string') return o.part; if (o.part && o.part.pid) return o.part.pid; if (typeof o.part_id === 'string') return o.part_id; if (o.paper && (o.slug || o.session) && o.q) return `p${String(o.paper).replace(/\D/g, '')}-${o.slug || o.session}-${o.q}`; if (typeof o.id === 'string' && IX.parts[o.id]) return o.id; return null; }
 PG['exam-walk'].render = async (item, main) => {
   const d = await opt('walk'); const P0 = PG['exam-walk'];
-  if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState(P0.title, 'For every one of the 531 parts in the 19 papers: the numbered skills it needs in the order you use them, how to recognise from the wording that they apply, a mark-by-mark walkthrough tying each mark-scheme line to a skill, the traps, and links to the real question and mark scheme.', 'data/question-walkthroughs.json')}</div>`; return; }
+  if (!d) { main.innerHTML = `<div class="page"><header class="phead"><h1>${esc(P0.title)}</h1><p class="lede">${esc(P0.desc)}</p></header>${waitState(P0.title, 'For every one of the 560 parts in the 20 papers: the numbered skills it needs in the order you use them, how to recognise from the wording that they apply, a mark-by-mark walkthrough tying each mark-scheme line to a skill, the traps, and links to the real question and mark scheme.', 'data/question-walkthroughs.json')}</div>`; return; }
   await need('parts'); const sk = await opt('skills'); const skl = sk ? skillList(sk) : []; const skById = Object.fromEntries(skl.map(s => [String(s.id), s]));
   const list = findList(d).filter(o => o && typeof o === 'object');
   const idOf = (o, i) => String(o.id != null ? o.id : i);
@@ -2586,7 +2588,7 @@ page('prac-past', 'prac', 'Past questions', 'Every question with the mark scheme
     <div class="qhead"><div><span class="gl" style="--c:var(--prac)">${esc(pp.label)}</span><h1>Question ${esc(qn)}<span class="qm">${qmarks}<small>marks</small></span></h1></div>
       <div class="row"><a class="btn" href="#q-${pid0}-${pp.questions[qi - 1] || ''}" aria-label="Previous question"${qi <= 0 ? ' hidden' : ''}>←</a><a class="btn" href="#q-${pid0}-${pp.questions[qi + 1] || ''}" aria-label="Next question"${qi >= pp.questions.length - 1 ? ' hidden' : ''}>→</a><button class="btn" type="button" data-act="revealall">Show all mark schemes</button></div></div>
     <div class="qbody"><div class="qpaper stack">${cutout(pp.qp, pp.qregions[qn].segs, { cap: `Question paper · ${pp.label} · Q${qn}` })}
-    ${pp.practice ? `<p class="cpnote" data-nogl>${esc(pp.series)}: an original practice paper written for this course, not set by OCR. Its marks are kept apart from your real-question statistics.</p>` : ''}</div>
+    ${pp.practice ? `<p class="cpnote" data-nogl>${esc(pp.series)}: an original practice paper written for this course, not set by OCR. Its marks are kept apart from your real-question statistics.</p>` : ''}${copyNote(pid0)}</div>
     <div class="qparts stack">${qparts.map(p => (pp.practice ? cpPartBody : partBody)(p, pp, revealed.has(p.id))).join('')}</div></div>
     <p class="small muted">Tap a cut-out to enlarge it. Swipe left or right (or press ← →) to move between questions. <a href="#ref-papers-${pid0}">Open the whole paper</a>.</p></article>`;
   main.innerHTML = `<div class="page wide"><div class="navonly-desk">${paperPicker(pid0, 'q')}</div><div class="pq">${left}${view}</div></div>`;
@@ -3014,6 +3016,7 @@ page('ref-papers', 'ref', 'Full papers', 'Question paper and mark scheme side by
   main.innerHTML = `<div class="page wide"><header class="phead" style="max-width:none"><h1>Full papers</h1></header>${paperPicker(pid0, 'ref-papers')}
     <div class="row" style="justify-content:space-between"><b>${esc(pp.label)}</b><div class="row">${third ? `<button class="btn sm navonly-desk" type="button" data-act="fullEr" aria-pressed="${!!showEr}">${third.btn}</button>` : `<span class="small muted">No examiners\' report for this ${pp.practice ? 'paper' : 'session'}.</span>`}
     <div class="seg phoneonly">${[['qp', 'Question paper'], ['ms', 'Mark scheme'], ...(third ? [['er', third.tab]] : [])].map(([k, t]) => `<button type="button" data-act="fullTab" data-v="${k}" aria-pressed="${mob === k}">${t}</button>`).join('')}</div></div></div>
+    ${copyNote(pid0)}
     ${pp.practice ? `<p class="cpnote" data-nogl>${esc(pp.series)}: an original practice paper written for this course, not a real OCR paper. Download: ${[['qp', 'question paper'], ['ms', 'mark scheme'], ['pab', 'answer booklet']].filter(([k]) => pp[k]).map(([k, t]) => `<a href="pdf/${esc(pp[k])}" target="_blank" rel="noopener" data-pdf="${k}">${t}</a>`).join(' · ')}.</p>` : ''}
     ${pp.overview.length ? `<details class="sheet tight"><summary class="row"><span class="disc">›</span><b>Examiners' overview of this paper</b></summary><ul class="small" style="margin-top:8px">${pp.overview.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>${pp.afl.length ? `<h4 style="margin-top:10px">Advice for learning</h4><ul class="small">${pp.afl.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}${pp.mbox.length ? `<h4 style="margin-top:10px">Misconceptions</h4><ul class="small">${pp.mbox.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</details>` : ''}
     <div class="papers${showEr ? ' er3' : ''}" id="papers"><div class="pane${mob !== 'qp' ? ' hid' : ''}" data-file="${esc(pp.qp)}"><h4>Question paper</h4></div><div class="divider" role="separator" aria-label="Resize panes" tabindex="0"></div><div class="pane${mob !== 'ms' ? ' hid' : ''}" data-file="${esc(pp.ms)}"${pp.combined ? ' data-skip="1"' : ''}><h4>Mark scheme${pp.combined ? ' (in the same PDF as the questions, after them)' : ''}</h4></div>${showEr || (isPhone() && third) ? `<div class="divider navonly-desk"></div><div class="pane${mob !== 'er' ? ' hid' : ''}" data-file="${esc(third.file)}"><h4>${third.pane}</h4></div>` : ''}</div></div>`;
