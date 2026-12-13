@@ -857,6 +857,7 @@ table.t thead th{border-bottom-width:1px!important;border-bottom-color:var(--lin
 .sess{background:var(--sheet)}
 .sess[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--learn)}
 .sess.cp{border-radius:8px}
+.bitem>summary{display:flex;align-items:center;gap:10px}.bitem>summary b{flex:1;font-weight:600}
 @media (max-width:899px){.topbtn{display:none}.stage{padding-left:0}.stage.cur{padding-left:0}.stage::before{display:none}
   .stage .num{position:static;display:inline-flex;margin-right:8px;width:26px;height:26px;vertical-align:middle}.stage>summary .sb{display:inline}
   .planner aside{position:static}}
@@ -920,7 +921,7 @@ async function copyText(text) {
 /* ================= data ================= */
 const D = {};
 const loading = {};
-const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here', route: 'grade-route', mguide: 'marks-guide', wguide: 'writing-guide' };
+const OPT_FILES = { marks: 'marks-method', extra: 'extra-lessons', techniques: 'techniques', practice: 'practice', map: 'map', skills: 'skills', walk: 'walkthroughs', glossary: 'glossary', start: 'start-here', route: 'grade-route', mguide: 'marks-guide', wguide: 'writing-guide', base: 'base' };
 function need(...names) {
   return Promise.all(names.map(n => {
     if (D[n] !== undefined) return D[n];
@@ -1320,6 +1321,7 @@ const icon = (g, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"
 /* one plain line icon per sidebar page (20x20, stroked) */
 const PS = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
 const PIC = {
+  'learn-base': PS('M3 16.5h14M5 16.5v-4h10v4M7 12.5v-4h6v4M9 8.5V4.5h2v4'),
   'learn-map': PS('M5 5.5h0M15 4.5h0M10 10h0M4.5 15h0M15.5 15h0') + '<g fill="currentColor"><circle cx="5" cy="5.5" r="1.9"/><circle cx="15" cy="4.5" r="1.9"/><circle cx="10" cy="10" r="1.9"/><circle cx="4.5" cy="15" r="1.9"/><circle cx="15.5" cy="15" r="1.9"/></g>' + PS('M6.5 6.8 8.6 8.7M13.6 5.8 11.4 8.6M8.6 11.4 6 13.6M11.4 11.4l2.7 2.3'),
   'learn-sims': '<path d="M3 16.6c4.6-.1 6.3-12.9 10.4-12.9 2 0 3 2.3 3.6 4.6M2.6 3.2v13.6H17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   'learn-skills': PS('M10 3.2a6.8 6.8 0 1 0 0 13.6 6.8 6.8 0 1 0 0-13.6zM10 6.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8z') + '<circle cx="10" cy="10" r="1.2" fill="currentColor"/>',
@@ -1976,6 +1978,24 @@ function mapEntryPage(id, map, kn) {
       ${ideasWith.length ? `<div class="stack" style="gap:6px"><h4>Organising ideas</h4><div class="row">${ideasWith.map(i => mapRef(String(i.id), ix, kn)).join(' ')}</div></div>` : ''}
       ${kids.length ? `<div class="stack" style="gap:6px"><h4>Knowledge items</h4><div class="row">${kids.map(k => mapRef(k, ix, kn)).join(' ')}</div></div>` : ''}</div></section></div>`;
 }
+/* ================= the base: every building block, with how and one example ================= */
+page('learn-base', 'learn', 'The base', 'Every building block you must do from a blank page: what it is, how, and one example', async (item, main) => {
+  const d = await opt('base');
+  if (!d) { main.innerHTML = `<div class="page">${waitState('The base', 'Every building block, with how it is done and one example.', 'data/base.json')}</div>`; return; }
+  const secs = arr(d.sections); const n = secs.reduce((a, s) => a + arr(s.items).length, 0);
+  const one = it => `<details class="sheet bitem" id="it-${esc(it.id)}"${item === it.id ? ' open' : ''}><summary><b>${fmt(it.t)}</b>${it.diag ? `<span class="chip">${esc(it.diag)}</span>` : ''}</summary>
+    <div class="stack" style="gap:12px;margin-top:10px">
+      <div><h4>What it is</h4><p>${inl(it.what)}</p></div>
+      <div><h4>How it is done</h4><ol>${arr(it.how).map(x => `<li>${inl(x)}</li>`).join('')}</ol></div>
+      <div class="stack" style="gap:6px"><h4>Done once</h4>${bookLines(arr(it.lines), it.q, it.ans ? 'Answer: ' + it.ans : '')}</div>
+      ${it.tpl || it.diag ? `<p class="small">${it.tpl ? `<a href="#exam-templates-${esc(it.tpl)}">Its set-up and real past questions</a>` : ''}${it.tpl && it.diag ? ' · ' : ''}${it.diag ? `<a href="#prac-diag">Diagnostic question ${esc(it.diag)}</a>` : ''}</p>` : ''}
+    </div></details>`;
+  main.innerHTML = `<div class="page">
+  <header class="phead"><h1>${esc(d.title)}</h1><p class="lede">${inl(d.intro)}</p><p class="small muted">${n} items in ${secs.length} sections. Open one to see it done.</p></header>
+  <nav class="ptabs" aria-label="Sections" style="flex-wrap:wrap">${secs.map(s => `<a href="#learn-base-${esc(arr(s.items)[0].id)}" data-sec="${esc(s.id)}">${esc(s.title)}</a>`).join('')}</nav>
+  ${secs.map(s => `<section class="stack" style="gap:8px" id="sec-${esc(s.id)}"><div class="sechead" style="border:0"><h2>${esc(s.title)}</h2><span class="n">${arr(s.items).length} items</span></div>${s.note ? `<p class="small muted">${inl(s.note)}</p>` : ''}${arr(s.items).map(one).join('')}</section>`).join('')}
+  </div>`;
+}, { src: ['base'], count: () => 58 });
 page('learn-map', 'learn', 'The Map', 'Every result as a node: why it is true, what to write, every question', async (item, main) => {
   const [kn] = await need('knowledge');
   const map = await opt('map');

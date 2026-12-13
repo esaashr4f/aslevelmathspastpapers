@@ -351,6 +351,7 @@ OPTIONAL = [  # (key, source glob/file, app file, label)
     ('route', 'data/grade-route.json', 'grade-route.json', 'The B-then-A route'),
     ('mguide', 'data/marks-guide.json', 'marks-guide.json', 'How marks work (guide)'),
     ('wguide', 'data/writing-guide.json', 'writing-guide.json', 'Show that, proofs, explanations (guide)'),
+    ('base', 'data/base.json', 'base.json', 'The base'),
 ]
 PASS = [  # always-present sources passed through with refs annotated
     ('guide', 'data/guide.json', 'guide.json'),
