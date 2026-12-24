@@ -1,0 +1,2730 @@
+{
+ "id": "intmethods",
+ "title": "Integration methods",
+ "intro": "There is no single rule that integrates everything. There are five or six methods, and each one undoes a differentiation rule you know. This page teaches each method, then how to tell which one a question needs.",
+ "before": [
+  {
+   "topic": "int",
+   "what": "$\\int x^n\\,\\mathrm{d}x$, limits, and areas."
+  },
+  {
+   "topic": "diffrules",
+   "what": "The chain rule, the product rule, and the derivatives of $\\mathrm{e}^{kx}$, $\\ln x$ and the trig functions."
+  },
+  {
+   "topic": "trigid",
+   "what": "$\\sin^2x+\\cos^2x=1$, $\\sec^2x=1+\\tan^2x$ and the double angle formulae."
+  },
+  {
+   "topic": "fractions",
+   "what": "Partial fractions, and dividing a top-heavy fraction."
+  },
+  {
+   "topic": "logs",
+   "what": "The log laws."
+  }
+ ],
+ "sections": [
+  {
+   "id": "standard",
+   "title": "Standard integrals",
+   "codes": [
+    "1.08c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An integral is a derivative read backwards. So every derivative you know gives you an integral. Take $\\sin5x$. Its derivative is $5\\cos5x$. You want $\\cos5x$ on its own, so divide by 5. This gives $\\int\\cos5x\\,\\mathrm{d}x=\\frac15\\sin5x+c$."
+    },
+    {
+     "k": "text",
+     "t": "The chain rule multiplies by $k$ when you differentiate. So you divide by $k$ when you integrate."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Function",
+      "Integral (add $c$)",
+      "Where it is"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{e}^{kx}$",
+       "$\\dfrac1k\\mathrm{e}^{kx}$",
+       "Learn"
+      ],
+      [
+       "$\\dfrac1x$",
+       "$\\ln|x|$",
+       "Learn"
+      ],
+      [
+       "$\\cos kx$",
+       "$\\dfrac1k\\sin kx$",
+       "Learn"
+      ],
+      [
+       "$\\sin kx$",
+       "$-\\dfrac1k\\cos kx$",
+       "Learn"
+      ],
+      [
+       "$\\sec^2kx$",
+       "$\\dfrac1k\\tan kx$",
+       "Booklet, as a derivative"
+      ],
+      [
+       "$\\sec x\\tan x$",
+       "$\\sec x$",
+       "Booklet, as a derivative"
+      ],
+      [
+       "$\\operatorname{cosec}^2x$",
+       "$-\\cot x$",
+       "Booklet, as a derivative"
+      ],
+      [
+       "$\\operatorname{cosec}x\\cot x$",
+       "$-\\operatorname{cosec}x$",
+       "Booklet, as a derivative"
+      ],
+      [
+       "$a^{kx}$",
+       "$\\dfrac{a^{kx}}{k\\ln a}$",
+       "From $a^{kx}=\\mathrm{e}^{kx\\ln a}$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "“Booklet, as a derivative” means the formulae booklet lists it as a derivative. Read that line from right to left. For all trig integrals, angles are in radians."
+    },
+    {
+     "k": "derive",
+     "title": "Why $\\ln|x|$ and not $\\ln x$",
+     "lines": [
+      {
+       "w": "x>0:\\ \\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x)=\\dfrac1x",
+       "kind": "math",
+       "why": "You know this one already."
+      },
+      {
+       "w": "x<0:\\ \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\ln(-x)\\big)=\\dfrac1{-x}\\times(-1)=\\dfrac1x",
+       "kind": "math",
+       "why": "$-x$ is positive here, so $\\ln(-x)$ exists. The chain rule gives the $-1$."
+      },
+      {
+       "w": "\\int\\dfrac1x\\,\\mathrm{d}x=\\ln|x|+c",
+       "kind": "math",
+       "why": "$|x|$ means $x$ when $x$ is positive and $-x$ when it is negative. So one formula covers both."
+      }
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "The gradient of $\\ln|x|$ is $\\frac1x$ on both sides",
+     "t": "Drag the point to a negative $x$. The left-hand curve slopes down, and $\\frac1x$ is negative there too. That is why the modulus sign is needed.",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": -3.5,
+       "max": 3.5,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "ln(abs(x))"
+      },
+      {
+       "y": "ln(abs(a))+(x-a)/a",
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "ln(abs(a))",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient, 1/x",
+       "value": "1/a"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Three standard terms",
+     "q": "Find $\\displaystyle\\int\\left(4\\mathrm{e}^{3x}-\\frac5x+6\\sin2x\\right)\\,\\mathrm{d}x$.",
+     "start": "Each term is a number times a standard function. Do them one at a time.",
+     "lines": [
+      {
+       "w": "\\int4\\mathrm{e}^{3x}\\,\\mathrm{d}x=\\tfrac43\\mathrm{e}^{3x}",
+       "kind": "math",
+       "why": "Divide by 3."
+      },
+      {
+       "w": "\\int\\dfrac5x\\,\\mathrm{d}x=5\\ln|x|",
+       "kind": "math",
+       "why": "The 5 stays outside. You cannot use the power rule here."
+      },
+      {
+       "w": "\\int6\\sin2x\\,\\mathrm{d}x=-3\\cos2x",
+       "kind": "math",
+       "why": "Sine integrates to minus cosine. Divide 6 by 2."
+      },
+      {
+       "w": "\\tfrac43\\mathrm{e}^{3x}-5\\ln|x|-3\\cos2x+c",
+       "kind": "math",
+       "why": "Put them together, with one $c$."
+      }
+     ],
+     "answer": "$\\frac43\\mathrm{e}^{3x}-5\\ln|x|-3\\cos2x+c$",
+     "check": "Differentiate: $4\\mathrm{e}^{3x}-\\frac5x+6\\sin2x$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int\\sin2x\\,\\mathrm{d}x=2\\cos2x+c$",
+     "right": "$\\int\\sin2x\\,\\mathrm{d}x=-\\frac12\\cos2x+c$",
+     "why": "This mixes up the two directions. $\\cos$ differentiates to $-\\sin$, so $\\sin$ integrates to $-\\cos$. And you divide by 2, not multiply."
+    },
+    {
+     "k": "example",
+     "title": "Exact limits with e",
+     "q": "Find the exact value of $\\displaystyle\\int_0^{\\ln3}\\mathrm{e}^{-2x}\\,\\mathrm{d}x$.",
+     "start": "Here $k=-2$, so divide by $-2$. Then use $\\mathrm{e}^{\\ln a}=a$.",
+     "lines": [
+      {
+       "w": "\\left[-\\tfrac12\\mathrm{e}^{-2x}\\right]_0^{\\ln3}",
+       "kind": "math",
+       "why": "Divide by $-2$."
+      },
+      {
+       "w": "\\mathrm{e}^{-2\\ln3}=\\mathrm{e}^{\\ln3^{-2}}=3^{-2}=\\tfrac19",
+       "kind": "math",
+       "why": "The $-2$ goes up as a power before $\\mathrm{e}$ and $\\ln$ undo each other."
+      },
+      {
+       "w": "=-\\tfrac12\\times\\tfrac19-\\left(-\\tfrac12\\times1\\right)",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0=1$, so the bottom limit is not 0."
+      },
+      {
+       "w": "=-\\tfrac1{18}+\\tfrac9{18}=\\tfrac49",
+       "kind": "math",
+       "why": "Subtract."
+      }
+     ],
+     "answer": "$\\dfrac49$",
+     "check": "About 0.44. The curve falls from 1 to $\\frac19$ over a width of 1.1, so this fits."
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "title": "A straight-line expression inside",
+   "codes": [
+    "1.08c",
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "What if $x$ is replaced by something like $3x+2$? Differentiate $(3x+2)^5$. You get $5(3x+2)^4\\times3$. The extra 3 is the gradient of $3x+2$. It is a fixed number, so you can divide by it at the start."
+    },
+    {
+     "k": "result",
+     "name": "Replacing $x$ by $ax+b$",
+     "tex": "\\int\\mathrm{f}(ax+b)\\,\\mathrm{d}x=\\frac1a\\mathrm{F}(ax+b)+c",
+     "t": "$\\mathrm{F}$ is the integral of $\\mathrm{f}$. Integrate as if the bracket were $x$, then divide by $a$. It works because $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\mathrm{F}(ax+b)\\big)=a\\mathrm{f}(ax+b)$, by the chain rule.",
+     "status": "learn"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Integral",
+      "Answer (add $c$)",
+      "What was divided"
+     ],
+     "rows": [
+      [
+       "$\\int(5x-2)^4\\,\\mathrm{d}x$",
+       "$\\dfrac{(5x-2)^5}{25}$",
+       "by 5 for the power, by 5 for $5x$"
+      ],
+      [
+       "$\\int\\sqrt{4x+1}\\,\\mathrm{d}x$",
+       "$\\dfrac{(4x+1)^{\\frac32}}6$",
+       "by $\\frac32$, then by 4"
+      ],
+      [
+       "$\\int\\dfrac6{3-2x}\\,\\mathrm{d}x$",
+       "$-3\\ln|3-2x|$",
+       "by $-2$"
+      ],
+      [
+       "$\\int\\mathrm{e}^{1-4x}\\,\\mathrm{d}x$",
+       "$-\\dfrac14\\mathrm{e}^{1-4x}$",
+       "by $-4$"
+      ],
+      [
+       "$\\int\\sec^2\\left(\\frac x2\\right)\\,\\mathrm{d}x$",
+       "$2\\tan\\left(\\frac x2\\right)$",
+       "by $\\frac12$, which doubles"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Why you divide",
+     "t": "The blue curve is $y=\\cos kx$, shaded up to where it first meets the axis. Drag $k$. The curve is squashed to $\\frac1k$ of its width, so the area is $\\frac1k$ of what it was.",
+     "x": [
+      -0.2,
+      1.8
+     ],
+     "y": [
+      -0.4,
+      1.3
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": 1,
+       "max": 6,
+       "step": 0.5,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "cos(x)",
+       "dash": true
+      },
+      {
+       "y": "cos(k*x)",
+       "fill": [
+        "0",
+        "pi/(2*k)"
+       ],
+       "color": "blue"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "area, 1/k",
+       "value": "1/k"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A power on the bottom",
+     "q": "Evaluate $\\displaystyle\\int_0^2\\frac3{(2x+1)^2}\\,\\mathrm{d}x$.",
+     "start": "It is a bracket to a power, so write that power as a negative number.",
+     "lines": [
+      {
+       "w": "\\int_0^23(2x+1)^{-2}\\,\\mathrm{d}x=\\left[\\dfrac{3(2x+1)^{-1}}{-1\\times2}\\right]_0^2",
+       "kind": "math",
+       "why": "Add 1 to the power. Divide by the new power, $-1$, and by the gradient, 2."
+      },
+      {
+       "w": "=\\left[-\\dfrac3{2(2x+1)}\\right]_0^2",
+       "kind": "math",
+       "why": "Tidy up before using the limits."
+      },
+      {
+       "w": "=-\\tfrac3{10}-\\left(-\\tfrac32\\right)=\\tfrac65",
+       "kind": "math",
+       "why": "At 2 the bracket is 5. At 0 it is 1."
+      }
+     ],
+     "answer": "$\\dfrac65$",
+     "check": "The curve falls from 3 to 0.12 over a width of 2, so an area near 1 is sensible."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int\\dfrac1{(x+3)^2}\\,\\mathrm{d}x=\\ln(x+3)^2+c$",
+     "right": "$\\int(x+3)^{-2}\\,\\mathrm{d}x=-\\dfrac1{x+3}+c$",
+     "why": "You get a log only when the whole bottom is a bracket to the power 1. Any other power uses the power rule."
+    },
+    {
+     "k": "example",
+     "title": "A log with limits",
+     "q": "Show that $\\displaystyle\\int_1^4\\frac1{2x+1}\\,\\mathrm{d}x=\\frac12\\ln3$.",
+     "start": "The bottom is a bracket to the power 1, so the answer is a log.",
+     "lines": [
+      {
+       "w": "=\\left[\\tfrac12\\ln|2x+1|\\right]_1^4",
+       "kind": "math",
+       "why": "Divide by the gradient, 2."
+      },
+      {
+       "w": "=\\tfrac12\\ln9-\\tfrac12\\ln3",
+       "kind": "math",
+       "why": "Put in the limits. Both brackets are positive."
+      },
+      {
+       "w": "=\\tfrac12\\ln\\tfrac93=\\tfrac12\\ln3",
+       "kind": "math",
+       "why": "$\\ln a-\\ln b=\\ln\\frac ab$. Show this step, because the answer is printed."
+      }
+     ],
+     "answer": "As printed",
+     "check": "$\\frac12\\ln3\\approx0.549$, and the heights are between $\\frac19$ and $\\frac13$ over a width of 3."
+    },
+    {
+     "k": "example",
+     "title": "With an unknown limit",
+     "q": "Find $\\displaystyle\\int_0^a\\frac4{(x+2)^2}\\,\\mathrm{d}x$ as a single fraction, where $a>0$.",
+     "start": "Use the power rule on the bracket, then keep $a$ as it is.",
+     "lines": [
+      {
+       "w": "\\left[-\\dfrac4{x+2}\\right]_0^a=-\\dfrac4{a+2}+2",
+       "kind": "math",
+       "why": "$4(x+2)^{-1}\\div(-1)$, then subtract $-\\frac42$."
+      },
+      {
+       "w": "=\\dfrac{2(a+2)-4}{a+2}=\\dfrac{2a}{a+2}",
+       "kind": "math",
+       "why": "Put 2 over the same bottom and combine."
+      }
+     ],
+     "answer": "$\\dfrac{2a}{a+2}$",
+     "check": "At $a=2$ this is 1. The heights go from 1 to $\\frac14$ over a width of 2."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int(x^2+1)^3\\,\\mathrm{d}x=\\dfrac{(x^2+1)^4}{4\\times2x}+c$",
+     "right": "Expand: $\\int(x^6+3x^4+3x^2+1)\\,\\mathrm{d}x$",
+     "why": "Dividing by the gradient works only when the gradient is a number. Dividing by $2x$ is not undone by differentiating, because $2x$ changes too."
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "title": "When the derivative of the inside is there",
+   "codes": [
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The chain rule always leaves something behind: the derivative of the inside. So look for a function whose derivative is also there, multiplied. If you find it, the chain rule is what made this expression, and you can undo it in one step."
+    },
+    {
+     "k": "result",
+     "name": "Reversing the chain rule",
+     "tex": "\\int\\mathrm{f}'(\\mathrm{g}(x))\\,\\mathrm{g}'(x)\\,\\mathrm{d}x=\\mathrm{f}(\\mathrm{g}(x))+c",
+     "t": "This is the chain rule read backwards. $\\mathrm{g}$ is the inside, and $\\mathrm{g}'(x)$ must be there as a multiplier.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Two cases come up so often that the booklet gives them. For each, the inside is called $\\mathrm{f}(x)$."
+    },
+    {
+     "k": "result",
+     "name": "A power, with the derivative of its inside",
+     "tex": "\\int\\mathrm{f}'(x)\\big(\\mathrm{f}(x)\\big)^n\\,\\mathrm{d}x=\\dfrac{\\big(\\mathrm{f}(x)\\big)^{n+1}}{n+1}+c",
+     "t": "For $n\\ne-1$.",
+     "status": "given"
+    },
+    {
+     "k": "result",
+     "name": "A fraction whose top is the derivative of its bottom",
+     "tex": "\\int\\dfrac{\\mathrm{f}'(x)}{\\mathrm{f}(x)}\\,\\mathrm{d}x=\\ln|\\mathrm{f}(x)|+c",
+     "t": "The case $n=-1$.",
+     "status": "given"
+    },
+    {
+     "k": "steps",
+     "title": "Guess, differentiate, adjust",
+     "items": [
+      "Name the inside. Check that its derivative is there, except perhaps for a number.",
+      "Guess the answer without worrying about numbers.",
+      "Differentiate your guess.",
+      "Divide by the number that is extra. You may adjust by a number, but never by $x$."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A power",
+     "q": "Find $\\displaystyle\\int x(x^2+5)^6\\,\\mathrm{d}x$.",
+     "start": "The inside is $x^2+5$ and its derivative is $2x$. There is an $x$ outside, so only a number is missing.",
+     "lines": [
+      {
+       "w": "\\text{Guess }(x^2+5)^7",
+       "kind": "math",
+       "why": "One power higher than 6."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(x^2+5)^7=7(x^2+5)^6\\times2x=14x(x^2+5)^6",
+       "kind": "math",
+       "why": "Chain rule."
+      },
+      {
+       "w": "\\int x(x^2+5)^6\\,\\mathrm{d}x=\\tfrac1{14}(x^2+5)^7+c",
+       "kind": "math",
+       "why": "The guess is 14 times too big, so divide by 14."
+      }
+     ],
+     "answer": "$\\frac1{14}(x^2+5)^7+c$",
+     "check": "The third step came from differentiating, so it is already checked."
+    },
+    {
+     "k": "example",
+     "title": "A fraction",
+     "q": "Find $\\displaystyle\\int\\frac{x+3}{x^2+6x+2}\\,\\mathrm{d}x$.",
+     "start": "Differentiate the bottom first, whenever you see a fraction. Here it gives $2x+6$, which is twice the top.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac{x+3}{x^2+6x+2}\\,\\mathrm{d}x=\\tfrac12\\int\\dfrac{2x+6}{x^2+6x+2}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Multiply the top by 2, and put $\\frac12$ in front to balance it."
+      },
+      {
+       "w": "=\\tfrac12\\ln|x^2+6x+2|+c",
+       "kind": "math",
+       "why": "Now the top is exactly the derivative of the bottom."
+      }
+     ],
+     "answer": "$\\frac12\\ln|x^2+6x+2|+c$",
+     "check": "Differentiate: $\\frac12\\times\\dfrac{2x+6}{x^2+6x+2}$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Integral",
+      "Inside, and its derivative",
+      "Answer (add $c$)"
+     ],
+     "rows": [
+      [
+       "$\\int\\sin x\\cos^4x\\,\\mathrm{d}x$",
+       "$\\cos x$, $-\\sin x$",
+       "$-\\frac15\\cos^5x$"
+      ],
+      [
+       "$\\int x\\mathrm{e}^{-x^2}\\,\\mathrm{d}x$",
+       "$-x^2$, $-2x$",
+       "$-\\frac12\\mathrm{e}^{-x^2}$"
+      ],
+      [
+       "$\\int\\dfrac{\\ln x}x\\,\\mathrm{d}x$",
+       "$\\ln x$, $\\dfrac1x$",
+       "$\\frac12(\\ln x)^2$"
+      ],
+      [
+       "$\\int\\dfrac{\\mathrm{e}^x}{\\mathrm{e}^x+4}\\,\\mathrm{d}x$",
+       "$\\mathrm{e}^x+4$, $\\mathrm{e}^x$",
+       "$\\ln(\\mathrm{e}^x+4)$"
+      ],
+      [
+       "$\\int\\dfrac x{\\sqrt{x^2+1}}\\,\\mathrm{d}x$",
+       "$x^2+1$, $2x$",
+       "$\\sqrt{x^2+1}$"
+      ]
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "The integral of $\\tan x$",
+     "lines": [
+      {
+       "w": "\\int\\tan x\\,\\mathrm{d}x=\\int\\dfrac{\\sin x}{\\cos x}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Write tan as a fraction."
+      },
+      {
+       "w": "=-\\int\\dfrac{-\\sin x}{\\cos x}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The derivative of $\\cos x$ is $-\\sin x$. Two minus signs keep it balanced."
+      },
+      {
+       "w": "=-\\ln|\\cos x|+c",
+       "kind": "math",
+       "why": "The top is now the derivative of the bottom."
+      },
+      {
+       "w": "=\\ln|\\sec x|+c",
+       "kind": "math",
+       "why": "$-\\ln a=\\ln\\frac1a$, and $\\frac1{\\cos x}=\\sec x$."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In the same way, $\\int\\cot x\\,\\mathrm{d}x=\\ln|\\sin x|+c$."
+    },
+    {
+     "k": "example",
+     "title": "With exact limits",
+     "q": "Show that $\\displaystyle\\int_0^{\\frac\\pi4}\\frac{\\sin2x}{3-\\cos2x}\\,\\mathrm{d}x=\\frac12\\ln\\frac32$.",
+     "start": "Differentiate the bottom: $-(-2\\sin2x)=2\\sin2x$. That is twice the top.",
+     "lines": [
+      {
+       "w": "=\\left[\\tfrac12\\ln|3-\\cos2x|\\right]_0^{\\frac\\pi4}",
+       "kind": "math",
+       "why": "Half, because the derivative is twice the top.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "=\\tfrac12\\ln3-\\tfrac12\\ln2",
+       "kind": "math",
+       "why": "$\\cos\\frac\\pi2=0$ and $\\cos0=1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac12\\ln\\tfrac32",
+       "kind": "math",
+       "why": "Combine with the log law.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "About 0.203. A calculator in radians agrees."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int\\dfrac{x+3}{x^2+6x+2}\\,\\mathrm{d}x=\\int\\dfrac{x+3}{x^2}\\,\\mathrm{d}x+\\int\\dfrac{x+3}{6x}\\,\\mathrm{d}x+\\dots$",
+     "right": "Never split up the bottom of a fraction",
+     "why": "You can split the top: $\\frac{a+b}c=\\frac ac+\\frac bc$. You cannot split the bottom. Try $\\frac1{1+1}$ and $\\frac11+\\frac11$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int(x^2+5)^6\\,\\mathrm{d}x=\\frac1{2x}\\int2x(x^2+5)^6\\,\\mathrm{d}x$",
+     "right": "There is no $x$ outside, so this method does not apply",
+     "why": "A number can move through an integral sign. Something containing $x$ cannot."
+    }
+   ]
+  },
+  {
+   "id": "identities",
+   "title": "Rewriting with a trig identity",
+   "codes": [
+    "1.08c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some trig functions are not the derivative of anything you know. $\\cos^2x$ is one. But $\\cos2x$ and a number are easy to integrate. An identity changes the first kind into the second."
+    },
+    {
+     "k": "derive",
+     "title": "Making $\\cos^2x$ and $\\sin^2x$ easy",
+     "lines": [
+      {
+       "w": "\\cos2x=2\\cos^2x-1",
+       "kind": "math",
+       "why": "Double angle formula. The booklet gives $\\cos(A\\pm B)$, and $A=B=x$ leads to this."
+      },
+      {
+       "w": "\\cos^2x=\\tfrac12(1+\\cos2x)",
+       "kind": "math",
+       "why": "Make $\\cos^2x$ the subject."
+      },
+      {
+       "w": "\\cos2x=1-2\\sin^2x",
+       "kind": "math",
+       "why": "The other form."
+      },
+      {
+       "w": "\\sin^2x=\\tfrac12(1-\\cos2x)",
+       "kind": "math",
+       "why": "Make $\\sin^2x$ the subject."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "Change it to",
+      "Because"
+     ],
+     "rows": [
+      [
+       "$\\cos^2kx$",
+       "$\\frac12(1+\\cos2kx)$",
+       "double angle"
+      ],
+      [
+       "$\\sin^2kx$",
+       "$\\frac12(1-\\cos2kx)$",
+       "double angle"
+      ],
+      [
+       "$\\sin kx\\cos kx$",
+       "$\\frac12\\sin2kx$",
+       "$\\sin2A=2\\sin A\\cos A$"
+      ],
+      [
+       "$\\tan^2kx$",
+       "$\\sec^2kx-1$",
+       "$\\sec^2A=1+\\tan^2A$"
+      ],
+      [
+       "$\\cot^2x$",
+       "$\\operatorname{cosec}^2x-1$",
+       "$\\operatorname{cosec}^2A=1+\\cot^2A$"
+      ],
+      [
+       "$\\cos^3x$",
+       "$\\cos x(1-\\sin^2x)$",
+       "then reverse the chain rule"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A squared sine",
+     "q": "Find $\\displaystyle\\int\\sin^23x\\,\\mathrm{d}x$.",
+     "start": "Double the angle that is there: $3x$ becomes $6x$.",
+     "lines": [
+      {
+       "w": "\\sin^23x=\\tfrac12(1-\\cos6x)",
+       "kind": "math",
+       "why": "Use $\\sin^2A=\\frac12(1-\\cos2A)$ with $A=3x$."
+      },
+      {
+       "w": "\\int\\left(\\tfrac12-\\tfrac12\\cos6x\\right)\\,\\mathrm{d}x=\\tfrac12x-\\tfrac1{12}\\sin6x+c",
+       "kind": "math",
+       "why": "Dividing by 6 turns $\\frac12$ into $\\frac1{12}$."
+      }
+     ],
+     "answer": "$\\frac12x-\\frac1{12}\\sin6x+c$",
+     "check": "Differentiate: $\\frac12-\\frac12\\cos6x$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int\\sin^2x\\,\\mathrm{d}x=\\frac13\\sin^3x+c$",
+     "right": "$\\int\\sin^2x\\,\\mathrm{d}x=\\frac12x-\\frac14\\sin2x+c$",
+     "why": "Differentiate the wrong one: $\\sin^2x\\cos x$. The chain rule brings in a $\\cos x$ that is not in the question."
+    },
+    {
+     "k": "example",
+     "title": "A squared tangent",
+     "q": "Find the exact value of $\\displaystyle\\int_0^{\\frac\\pi4}\\tan^2x\\,\\mathrm{d}x$.",
+     "start": "You cannot integrate $\\tan^2x$ directly, but $\\sec^2x$ is a standard integral.",
+     "lines": [
+      {
+       "w": "\\int_0^{\\frac\\pi4}(\\sec^2x-1)\\,\\mathrm{d}x=\\Big[\\tan x-x\\Big]_0^{\\frac\\pi4}",
+       "kind": "math",
+       "why": "$\\tan^2x=\\sec^2x-1$."
+      },
+      {
+       "w": "=1-\\tfrac\\pi4",
+       "kind": "math",
+       "why": "$\\tan\\frac\\pi4=1$, and both terms are 0 at 0."
+      }
+     ],
+     "answer": "$1-\\dfrac\\pi4$",
+     "check": "About 0.215. The curve goes from 0 to 1 and stays low, so this fits."
+    },
+    {
+     "k": "text",
+     "t": "In a long expression, treat each term as its own small question. Different terms may need different methods."
+    },
+    {
+     "k": "example",
+     "title": "Term by term",
+     "q": "Show that $\\displaystyle\\int_0^\\pi(3\\sin^2t+\\cos^2t\\sin t)\\,\\mathrm{d}t=\\frac{3\\pi}2+\\frac23$.",
+     "start": "The first term needs a double angle. The second is a power of $\\cos t$ with its derivative beside it.",
+     "lines": [
+      {
+       "w": "3\\sin^2t=\\tfrac32-\\tfrac32\\cos2t",
+       "kind": "math",
+       "why": "Identity for the first term."
+      },
+      {
+       "w": "\\int3\\sin^2t\\,\\mathrm{d}t=\\tfrac32t-\\tfrac34\\sin2t",
+       "kind": "math",
+       "why": "Integrate both parts."
+      },
+      {
+       "w": "\\int\\cos^2t\\sin t\\,\\mathrm{d}t=-\\tfrac13\\cos^3t",
+       "kind": "math",
+       "why": "The inside is $\\cos t$, and its derivative is $-\\sin t$. That gives the minus sign."
+      },
+      {
+       "w": "\\Big[\\tfrac32t-\\tfrac34\\sin2t-\\tfrac13\\cos^3t\\Big]_0^\\pi",
+       "kind": "math",
+       "why": "Put everything in one bracket."
+      },
+      {
+       "w": "=\\left(\\tfrac{3\\pi}2+\\tfrac13\\right)-\\left(-\\tfrac13\\right)",
+       "kind": "math",
+       "why": "$\\cos^3\\pi=-1$ and $\\cos^30=1$."
+      },
+      {
+       "w": "=\\tfrac{3\\pi}2+\\tfrac23",
+       "kind": "math",
+       "why": "The bottom limit is not 0 here."
+      }
+     ],
+     "answer": "As printed",
+     "check": "About 5.38. A calculator in radians agrees."
+    },
+    {
+     "k": "text",
+     "t": "An odd power is different. For $\\cos^3x$, keep one $\\cos x$ and change the rest: $\\cos x(1-\\sin^2x)$. Now $\\cos x$ is the derivative of $\\sin x$. So the integral is $\\sin x-\\frac13\\sin^3x+c$."
+    },
+    {
+     "k": "text",
+     "t": "A product of different angles, such as $2\\sin3x\\cos x$, comes from adding two compound angle formulae. $\\sin(3x+x)+\\sin(3x-x)=2\\sin3x\\cos x$. So it equals $\\sin4x+\\sin2x$, and each part is standard."
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "title": "Fractions you can take apart",
+   "codes": [
+    "1.08c",
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take $\\dfrac x{x+4}$. The top is not the derivative of the bottom, which is 1. But the top is almost the same as the bottom. Write it as the bottom plus a correction."
+    },
+    {
+     "k": "example",
+     "title": "Top and bottom of the same degree",
+     "q": "Find $\\displaystyle\\int\\frac{6x}{2x-1}\\,\\mathrm{d}x$.",
+     "start": "Make copies of $2x-1$ on the top. Three of them give the $6x$.",
+     "lines": [
+      {
+       "w": "6x=3(2x-1)+3",
+       "kind": "math",
+       "why": "$3(2x-1)=6x-3$, so add 3 back."
+      },
+      {
+       "w": "\\dfrac{6x}{2x-1}=3+\\dfrac3{2x-1}",
+       "kind": "math",
+       "why": "Divide each part of the top by $2x-1$."
+      },
+      {
+       "w": "\\int\\left(3+\\dfrac3{2x-1}\\right)\\,\\mathrm{d}x=3x+\\tfrac32\\ln|2x-1|+c",
+       "kind": "math",
+       "why": "The second part has a linear bottom, so divide by 2."
+      }
+     ],
+     "answer": "$3x+\\frac32\\ln|2x-1|+c$",
+     "check": "Differentiate: $3+\\dfrac3{2x-1}$."
+    },
+    {
+     "k": "example",
+     "title": "With a minus sign on the bottom",
+     "q": "Find $\\displaystyle\\int\\frac x{5-x}\\,\\mathrm{d}x$.",
+     "start": "The same idea. The copy of the bottom has to be negative.",
+     "lines": [
+      {
+       "w": "x=-(5-x)+5",
+       "kind": "math",
+       "why": "$-(5-x)=x-5$, so add 5."
+      },
+      {
+       "w": "\\dfrac x{5-x}=-1+\\dfrac5{5-x}",
+       "kind": "math",
+       "why": "Divide each part by $5-x$."
+      },
+      {
+       "w": "\\int\\left(-1+\\dfrac5{5-x}\\right)\\,\\mathrm{d}x=-x-5\\ln|5-x|+c",
+       "kind": "math",
+       "why": "Dividing by the gradient, $-1$, makes the log term negative."
+      }
+     ],
+     "answer": "$-x-5\\ln|5-x|+c$",
+     "check": "Differentiate: $-1-5\\times\\dfrac{-1}{5-x}=-1+\\dfrac5{5-x}$."
+    },
+    {
+     "k": "text",
+     "t": "If the degree of the top is equal to or bigger than the degree of the bottom, the fraction is called top-heavy, or improper. Always divide first. If the bottom is one term, such as $x^2$, divide each term on the top by it. If the bottom factorises, you may then need partial fractions, which come later on this page."
+    }
+   ]
+  },
+  {
+   "id": "substitution",
+   "title": "Substitution",
+   "codes": [
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Substitution changes the variable from $x$ to $u$ so that the integral becomes one you know. It is the chain rule read backwards, written out in full."
+    },
+    {
+     "k": "derive",
+     "title": "Why it works",
+     "lines": [
+      {
+       "w": "Let $y=\\int\\mathrm{f}(x)\\,\\mathrm{d}x$, so $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{f}(x)$.",
+       "kind": "text",
+       "why": "This is what an integral means."
+      },
+      {
+       "w": "Suppose $x$ depends on $u$.",
+       "kind": "text",
+       "why": "That is what a substitution says."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\times\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}=\\mathrm{f}(x)\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}",
+       "kind": "math",
+       "why": "Chain rule."
+      },
+      {
+       "w": "y=\\int\\mathrm{f}(x)\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Integrate with respect to $u$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Changing the variable",
+     "tex": "\\int\\mathrm{f}(x)\\,\\mathrm{d}x=\\int\\mathrm{f}(x)\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}\\,\\mathrm{d}u",
+     "t": "In practice, $\\mathrm{d}x$ is replaced by $\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}\\,\\mathrm{d}u$. Everything after that must be written in $u$.",
+     "status": "derive"
+    },
+    {
+     "k": "steps",
+     "title": "Three things change",
+     "items": [
+      "The $\\mathrm{d}x$. Differentiate the substitution to replace it.",
+      "The function. Write every $x$ in terms of $u$.",
+      "The limits, if there are any.",
+      "Integrate. With no limits, change back to $x$ at the end."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A bracket to a power",
+     "q": "Use $u=3x-1$ to find $\\displaystyle\\int\\frac{6x+1}{(3x-1)^4}\\,\\mathrm{d}x$.",
+     "start": "The substitution makes the bottom $u^4$. The top must be changed too.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=3\\ \\Rightarrow\\ \\mathrm dx=\\tfrac13\\,\\mathrm du",
+       "kind": "math",
+       "why": "Never swap $\\mathrm{d}x$ for $\\mathrm{d}u$ without this step.",
+       "mark": "M1"
+      },
+      {
+       "w": "3x=u+1\\ \\Rightarrow\\ 6x+1=2u+3",
+       "kind": "math",
+       "why": "Double, then add 1.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\int\\dfrac{2u+3}{u^4}\\times\\tfrac13\\,\\mathrm{d}u=\\tfrac13\\int(2u^{-3}+3u^{-4})\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Divide each term by $u^4$.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\tfrac13\\left(-u^{-2}-u^{-3}\\right)+c",
+       "kind": "math",
+       "why": "$2\\div(-2)$ and $3\\div(-3)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=-\\dfrac1{3(3x-1)^2}-\\dfrac1{3(3x-1)^3}+c",
+       "kind": "math",
+       "why": "Change back to $x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-\\dfrac1{3(3x-1)^2}-\\dfrac1{3(3x-1)^3}+c$",
+     "check": "At $x=1$ the derivative should be $\\frac7{16}$. It is $\\frac2{8}+\\frac3{16}=\\frac7{16}$."
+    },
+    {
+     "k": "text",
+     "t": "If the substitution is a root, get rid of the root first. For $u=\\sqrt{x-2}$, write $u^2=x-2$, so $x=u^2+2$ and $\\mathrm{d}x=2u\\,\\mathrm{d}u$. That is easier than differentiating the root."
+    },
+    {
+     "k": "example",
+     "title": "Removing a square root",
+     "q": "Use $u^2=x-2$ to show that $\\displaystyle\\int x\\sqrt{x-2}\\,\\mathrm{d}x=\\frac2{15}(x-2)^{\\frac32}(3x+4)+c$.",
+     "start": "Make $x$ the subject, then differentiate with respect to $u$.",
+     "lines": [
+      {
+       "w": "x=u^2+2,\\qquad \\mathrm dx=2u\\,\\mathrm du",
+       "kind": "math",
+       "why": "From $\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}=2u$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\int(u^2+2)\\times u\\times2u\\,\\mathrm{d}u=\\int(2u^4+4u^2)\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "$\\sqrt{x-2}=u$. Expand to get powers.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "=\\tfrac25u^5+\\tfrac43u^3+c",
+       "kind": "math",
+       "why": "Integrate.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\tfrac2{15}u^3(3u^2+10)+c",
+       "kind": "math",
+       "why": "The target has $\\frac2{15}$ and $(x-2)^{\\frac32}=u^3$ outside, so take them out. $\\frac25=\\frac2{15}\\times3$ and $\\frac43=\\frac2{15}\\times10$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac2{15}(x-2)^{\\frac32}(3(x-2)+10)+c=\\tfrac2{15}(x-2)^{\\frac32}(3x+4)+c",
+       "kind": "math",
+       "why": "Put $u^2=x-2$ back, then expand the bracket.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "To match a printed form, factorise while the working is still in $u$."
+    },
+    {
+     "k": "example",
+     "title": "An exponential",
+     "q": "Use $u=\\mathrm{e}^x+1$ to find $\\displaystyle\\int\\frac{\\mathrm{e}^{2x}}{\\mathrm{e}^x+1}\\,\\mathrm{d}x$.",
+     "start": "$\\mathrm{e}^x=u-1$ will replace both the top and part of the $\\mathrm{d}x$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\mathrm{e}^x\\ \\Rightarrow\\ \\mathrm{e}^x\\,\\mathrm{d}x=\\mathrm du",
+       "kind": "math",
+       "why": "Keep $\\mathrm{e}^x\\,\\mathrm{d}x$ together as one piece."
+      },
+      {
+       "w": "\\int\\dfrac{\\mathrm{e}^x}{\\mathrm{e}^x+1}\\times\\mathrm{e}^x\\,\\mathrm{d}x=\\int\\dfrac{u-1}u\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{2x}=\\mathrm{e}^x\\times\\mathrm{e}^x$. One goes with $\\mathrm{d}x$ and the other becomes $u-1$."
+      },
+      {
+       "w": "=\\int\\left(1-\\dfrac1u\\right)\\,\\mathrm{d}u=u-\\ln|u|+c",
+       "kind": "math",
+       "why": "Divide each term by $u$."
+      },
+      {
+       "w": "=\\mathrm{e}^x-\\ln(\\mathrm{e}^x+1)+c",
+       "kind": "math",
+       "why": "$u=\\mathrm{e}^x+1$. The extra $+1$ is a constant, so it joins $c$. No modulus is needed because $\\mathrm{e}^x+1>0$."
+      }
+     ],
+     "answer": "$\\mathrm{e}^x-\\ln(\\mathrm{e}^x+1)+c$",
+     "check": "Differentiate: $\\mathrm{e}^x-\\dfrac{\\mathrm{e}^x}{\\mathrm{e}^x+1}=\\dfrac{\\mathrm{e}^{2x}}{\\mathrm{e}^x+1}$."
+    },
+    {
+     "k": "text",
+     "t": "If there is no spare $\\mathrm{e}^x$, use $\\mathrm{d}x=\\dfrac1{\\mathrm{e}^x}\\,\\mathrm{d}u$ and write that $\\mathrm{e}^x$ in terms of $u$ as well."
+    },
+    {
+     "k": "example",
+     "title": "A trig function",
+     "q": "Use $u=\\sin x$ to find $\\displaystyle\\int\\frac{\\cos^3x}{1+\\sin x}\\,\\mathrm{d}x$.",
+     "start": "$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\cos x$. So one $\\cos x$ goes with $\\mathrm{d}x$ and the other two must become $u$.",
+     "lines": [
+      {
+       "w": "\\cos x\\,\\mathrm{d}x=\\mathrm du",
+       "kind": "math",
+       "why": "Differentiate the substitution."
+      },
+      {
+       "w": "\\int\\dfrac{\\cos^2x}{1+\\sin x}\\cos x\\,\\mathrm{d}x=\\int\\dfrac{1-u^2}{1+u}\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "$\\cos^2x=1-\\sin^2x=1-u^2$."
+      },
+      {
+       "w": "=\\int\\dfrac{(1-u)(1+u)}{1+u}\\,\\mathrm{d}u=\\int(1-u)\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Difference of two squares, then cancel."
+      },
+      {
+       "w": "=u-\\tfrac12u^2+c=\\sin x-\\tfrac12\\sin^2x+c",
+       "kind": "math",
+       "why": "Integrate and change back."
+      }
+     ],
+     "answer": "$\\sin x-\\frac12\\sin^2x+c$",
+     "check": "Differentiate: $\\cos x-\\sin x\\cos x=\\cos x(1-\\sin x)$. Multiply top and bottom by $1+\\sin x$ to get the question back."
+    },
+    {
+     "k": "trap",
+     "wrong": "Leaving an $x$ in a $u$ integral, or integrating with $u$ and $\\mathrm{d}x$ together",
+     "right": "Before you integrate, check that no $x$ is left anywhere",
+     "why": "$\\int xu\\,\\mathrm{d}u$ means nothing here, because $x$ is not a constant. It changes as $u$ changes."
+    }
+   ]
+  },
+  {
+   "id": "sublimits",
+   "title": "Substitution with limits",
+   "codes": [
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The limits on $\\int_1^9\\dots\\,\\mathrm{d}x$ are values of $x$. Once the integral is in $u$, use values of $u$. Then you never have to change back."
+    },
+    {
+     "k": "example",
+     "title": "New limits",
+     "q": "Use $x=u^2$, with $u\\ge0$, to show that $\\displaystyle\\int_1^9\\frac{\\sqrt x}{1+\\sqrt x}\\,\\mathrm{d}x=4+2\\ln2$.",
+     "start": "Change three things: $\\mathrm{d}x$, the function, the limits.",
+     "lines": [
+      {
+       "w": "\\mathrm dx=2u\\,\\mathrm du",
+       "kind": "math",
+       "why": "From $\\dfrac{\\mathrm{d}x}{\\mathrm{d}u}=2u$.",
+       "mark": "B1"
+      },
+      {
+       "w": "x=1:\\ u=1\\qquad x=9:\\ u=3",
+       "kind": "math",
+       "why": "$u=\\sqrt x$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\int_1^3\\dfrac u{1+u}\\times2u\\,\\mathrm{d}u=\\int_1^3\\dfrac{2u^2}{u+1}\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Everything is in $u$ now.",
+       "mark": "M1"
+      },
+      {
+       "w": "2u^2=2u(u+1)-2u=2u(u+1)-2(u+1)+2",
+       "kind": "math",
+       "why": "The fraction is top-heavy, so build copies of $u+1$ on the top.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\int_1^3\\left(2u-2+\\dfrac2{u+1}\\right)\\,\\mathrm{d}u=\\Big[u^2-2u+2\\ln|u+1|\\Big]_1^3",
+       "kind": "math",
+       "why": "Divide by $u+1$, then integrate.",
+       "mark": "A1"
+      },
+      {
+       "w": "=(3+2\\ln4)-(-1+2\\ln2)",
+       "kind": "math",
+       "why": "$9-6=3$ and $1-2=-1$."
+      },
+      {
+       "w": "=4+2\\ln\\tfrac42=4+2\\ln2",
+       "kind": "math",
+       "why": "$2\\ln4-2\\ln2=2\\ln\\frac42$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "About 5.39. The heights go from 0.5 to 0.75 over a width of 8, so between 4 and 6."
+    },
+    {
+     "k": "text",
+     "t": "The expression $\\sqrt{a^2-x^2}$ suggests $x=a\\sin\\theta$. The reason is $a^2-a^2\\sin^2\\theta=a^2\\cos^2\\theta$, which is a perfect square. In the same way, $a^2+x^2$ suggests $x=a\\tan\\theta$, because $1+\\tan^2\\theta=\\sec^2\\theta$."
+    },
+    {
+     "k": "example",
+     "title": "A trig substitution",
+     "q": "Use $x=3\\sin\\theta$ to find the exact value of $\\displaystyle\\int_0^{\\frac32}\\sqrt{9-x^2}\\,\\mathrm{d}x$.",
+     "start": "Choose $\\theta$ between $0$ and $\\frac\\pi2$, so that $\\cos\\theta$ is positive.",
+     "lines": [
+      {
+       "w": "\\mathrm dx=3\\cos\\theta\\,\\mathrm d\\theta",
+       "kind": "math",
+       "why": "Differentiate $3\\sin\\theta$."
+      },
+      {
+       "w": "x=0:\\ \\theta=0\\qquad x=\\tfrac32:\\ \\sin\\theta=\\tfrac12,\\ \\theta=\\tfrac\\pi6",
+       "kind": "math",
+       "why": "New limits, in radians."
+      },
+      {
+       "w": "\\sqrt{9-9\\sin^2\\theta}=\\sqrt{9\\cos^2\\theta}=3\\cos\\theta",
+       "kind": "math",
+       "why": "Take out the 9 and use the identity before you square root."
+      },
+      {
+       "w": "\\int_0^{\\frac\\pi6}9\\cos^2\\theta\\,\\mathrm{d}\\theta=\\int_0^{\\frac\\pi6}\\tfrac92(1+\\cos2\\theta)\\,\\mathrm{d}\\theta",
+       "kind": "math",
+       "why": "Multiply the two $3\\cos\\theta$ pieces, then use the double angle."
+      },
+      {
+       "w": "=\\left[\\tfrac92\\theta+\\tfrac94\\sin2\\theta\\right]_0^{\\frac\\pi6}=\\tfrac{3\\pi}4+\\tfrac{9\\sqrt3}8",
+       "kind": "math",
+       "why": "$\\sin\\frac\\pi3=\\frac{\\sqrt3}2$."
+      }
+     ],
+     "answer": "$\\dfrac{3\\pi}4+\\dfrac{9\\sqrt3}8$",
+     "check": "It is an area inside a circle of radius 3. The sector is $\\frac12\\times9\\times\\frac\\pi6=\\frac{3\\pi}4$, and the triangle is $\\frac12\\times\\frac32\\times\\frac{3\\sqrt3}2=\\frac{9\\sqrt3}8$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\sqrt{9-9\\sin^2\\theta}=3-3\\sin\\theta$",
+     "right": "$\\sqrt{9-9\\sin^2\\theta}=3\\cos\\theta$",
+     "why": "A root does not split over a subtraction. $\\sqrt{25-9}$ is 4, not $5-3$."
+    },
+    {
+     "k": "example",
+     "title": "A tangent substitution",
+     "q": "Use $x=2\\tan\\theta$ to find $\\displaystyle\\int_0^2\\frac1{4+x^2}\\,\\mathrm{d}x$.",
+     "start": "The bottom becomes $4+4\\tan^2\\theta=4\\sec^2\\theta$.",
+     "lines": [
+      {
+       "w": "\\mathrm dx=2\\sec^2\\theta\\,\\mathrm d\\theta",
+       "kind": "math",
+       "why": "Differentiate $2\\tan\\theta$."
+      },
+      {
+       "w": "x=0:\\ \\theta=0\\qquad x=2:\\ \\tan\\theta=1,\\ \\theta=\\tfrac\\pi4",
+       "kind": "math",
+       "why": "New limits."
+      },
+      {
+       "w": "\\int_0^{\\frac\\pi4}\\dfrac{2\\sec^2\\theta}{4\\sec^2\\theta}\\,\\mathrm{d}\\theta=\\int_0^{\\frac\\pi4}\\tfrac12\\,\\mathrm{d}\\theta=\\tfrac\\pi8",
+       "kind": "math",
+       "why": "The $\\sec^2\\theta$ cancels."
+      }
+     ],
+     "answer": "$\\dfrac\\pi8$",
+     "check": "About 0.393. The heights go from $\\frac14$ to $\\frac18$ over a width of 2."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the new limits come out in reverse order. For $u=5-x$, $x=0$ gives $u=5$ and $x=2$ gives $u=3$. Write $\\int_5^3$, with the limits in the order they come. There is also a minus sign from $\\mathrm{d}x=-\\mathrm{d}u$. Swapping the limits uses up that minus sign."
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Choosing the substitution yourself",
+   "codes": [
+    "1.08h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If a question says “use a suitable substitution”, look for the part that is stopping you. That is usually an inside: something in a bracket, under a root, or on the bottom. Call it $u$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "Try",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$(ax+b)^n$ times something in $x$",
+       "$u=ax+b$",
+       "The bracket becomes a single power"
+      ],
+      [
+       "$\\sqrt{ax+b}$",
+       "$u^2=ax+b$",
+       "The root disappears"
+      ],
+      [
+       "$\\dfrac1{a+\\sqrt x}$",
+       "$x=u^2$, or $u=a+\\sqrt x$",
+       "Either removes the root"
+      ],
+      [
+       "Several $\\mathrm{e}^x$ terms",
+       "$u=\\mathrm{e}^x$, or the whole bottom",
+       "It becomes a fraction in $u$"
+      ],
+      [
+       "$x^3$, $x^5$ or similar with $x^2+a$",
+       "$u=x^2+a$",
+       "$\\mathrm{d}u$ takes one $x$, and the rest is a power of $x^2$"
+      ],
+      [
+       "$\\sqrt{a^2-x^2}$",
+       "$x=a\\sin\\theta$",
+       "It becomes a perfect square"
+      ],
+      [
+       "Powers of $\\sin x$ with one $\\cos x$",
+       "$u=\\sin x$",
+       "$\\cos x\\,\\mathrm{d}x$ is $\\mathrm{d}u$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Before you start the algebra, do a ten-second test. Differentiate $u$. Can its derivative be found in the question? Can everything left over be written in $u$? If both answers are yes, go on."
+    },
+    {
+     "k": "example",
+     "title": "Finding u",
+     "q": "Use a suitable substitution to find $\\displaystyle\\int\\frac{x^5}{(x^3+1)^2}\\,\\mathrm{d}x$.",
+     "start": "The bottom is the hard part. Try $u=x^3+1$. Its derivative is $3x^2$, and $x^5=x^2\\times x^3$ contains an $x^2$. What is left is $x^3=u-1$. So it works.",
+     "lines": [
+      {
+       "w": "\\mathrm du=3x^2\\,\\mathrm dx\\ \\Rightarrow\\ x^2\\,\\mathrm{d}x=\\tfrac13\\,\\mathrm du",
+       "kind": "math",
+       "why": "Differentiate."
+      },
+      {
+       "w": "\\int\\dfrac{x^3}{(x^3+1)^2}\\times x^2\\,\\mathrm{d}x=\\int\\dfrac{u-1}{u^2}\\times\\tfrac13\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Split $x^5$ into the part for $\\mathrm{d}u$ and the rest."
+      },
+      {
+       "w": "=\\tfrac13\\int\\left(\\dfrac1u-u^{-2}\\right)\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "Divide each term by $u^2$."
+      },
+      {
+       "w": "=\\tfrac13\\left(\\ln|u|+\\dfrac1u\\right)+c",
+       "kind": "math",
+       "why": "$-u^{-2}$ integrates to $+u^{-1}$."
+      },
+      {
+       "w": "=\\tfrac13\\ln|x^3+1|+\\dfrac1{3(x^3+1)}+c",
+       "kind": "math",
+       "why": "Change back."
+      }
+     ],
+     "answer": "$\\frac13\\ln|x^3+1|+\\dfrac1{3(x^3+1)}+c$",
+     "check": "At $x=1$ the derivative should be $\\frac14$. It is $\\frac{x^2}{x^3+1}-\\frac{x^2}{(x^3+1)^2}=\\frac12-\\frac14$."
+    },
+    {
+     "k": "text",
+     "t": "More than one choice can work. If yours makes the integral longer, stop and try the next inside. If the first choice leaves an $x$ you cannot replace, that choice is wrong."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "Integration by parts",
+   "codes": [
+    "1.08i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Integration by parts is for a product of two different kinds of function, such as $x\\cos2x$. It undoes the product rule."
+    },
+    {
+     "k": "derive",
+     "title": "From the product rule",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(uv)=u\\,\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}+v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "The product rule, for $u$ and $v$ that depend on $x$."
+      },
+      {
+       "w": "uv=\\int u\\,\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x+\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Integrate both sides."
+      },
+      {
+       "w": "\\int u\\,\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x=uv-\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Rearrange."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Integration by parts",
+     "tex": "\\int u\\,\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x=uv-\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x",
+     "t": "You exchange one integral for another. It is worth doing only if the new one, $\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$, is easier.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "So one part gets differentiated and the other gets integrated. Which should be $u$? Pick $u$ so that it gets simpler when you differentiate it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Choose $u$ in this order",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$\\ln$ of anything",
+       "You cannot integrate it on sight, but its derivative is an ordinary fraction"
+      ],
+      [
+       "a power of $x$",
+       "Differentiating lowers the power, and $x$ becomes 1"
+      ],
+      [
+       "$\\mathrm{e}^{kx}$, $\\sin kx$, $\\cos kx$",
+       "These never get simpler, so they are usually the part you integrate"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A power of x with a trig function",
+     "q": "Find $\\displaystyle\\int x\\cos2x\\,\\mathrm{d}x$.",
+     "start": "$x$ becomes 1 when differentiated, so $u=x$. Write all four pieces before using the formula.",
+     "lines": [
+      {
+       "w": "u=x\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\cos2x",
+       "kind": "math",
+       "why": "$u$ is differentiated, the other is integrated."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1\\qquad v=\\tfrac12\\sin2x",
+       "kind": "math",
+       "why": "No $c$ is needed for $v$. One goes in at the end.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac12x\\sin2x-\\int\\tfrac12\\sin2x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Put them in the formula: $uv-\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\tfrac12x\\sin2x+\\tfrac14\\cos2x+c",
+       "kind": "math",
+       "why": "$\\int\\frac12\\sin2x\\,\\mathrm{d}x=-\\frac14\\cos2x$, and minus a minus is plus.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\frac12x\\sin2x+\\frac14\\cos2x+c$",
+     "check": "Differentiate: $\\frac12\\sin2x+x\\cos2x-\\frac12\\sin2x=x\\cos2x$."
+    },
+    {
+     "k": "text",
+     "t": "What goes wrong if you choose the other way? Then $u=\\cos2x$ and $v=\\frac12x^2$. The new integral contains $x^2\\sin2x$, which is worse than the one you started with. That is your sign to swap."
+    },
+    {
+     "k": "example",
+     "title": "With limits",
+     "q": "Find the exact value of $\\displaystyle\\int_0^2x\\mathrm{e}^{-\\frac x2}\\,\\mathrm{d}x$.",
+     "start": "$u=x$ again. The limits apply to the $uv$ part as well as to the integral.",
+     "lines": [
+      {
+       "w": "u=x,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\mathrm{e}^{-\\frac x2},\\quad v=-2\\mathrm{e}^{-\\frac x2}",
+       "kind": "math",
+       "why": "Dividing by $-\\frac12$ is multiplying by $-2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\Big[-2x\\mathrm{e}^{-\\frac x2}\\Big]_0^2+\\int_0^22\\mathrm{e}^{-\\frac x2}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The two minus signs make a plus.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\Big[-2x\\mathrm{e}^{-\\frac x2}-4\\mathrm{e}^{-\\frac x2}\\Big]_0^2",
+       "kind": "math",
+       "why": "Integrate again.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\left(-4\\mathrm{e}^{-1}-4\\mathrm{e}^{-1}\\right)-(0-4)",
+       "kind": "math",
+       "why": "At 0 the first term is 0, but $-4\\mathrm{e}^0=-4$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=4-8\\mathrm{e}^{-1}",
+       "kind": "math",
+       "why": "Exact, so leave $\\mathrm{e}$ in.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$4-\\dfrac8{\\mathrm{e}}$",
+     "check": "About 1.06. The curve starts at 0 and reaches about 0.74, over a width of 2."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The lower limit is 0, so it gives 0”",
+     "right": "Work out the value: $\\mathrm{e}^0=1$ and $\\cos0=1$",
+     "why": "This is the most common lost mark in these questions. Only the terms with a factor $x$ vanish."
+    },
+    {
+     "k": "example",
+     "title": "Identity first, then parts",
+     "q": "Find $\\displaystyle\\int x\\sin^2x\\,\\mathrm{d}x$.",
+     "start": "$x$ is $u$, but you cannot integrate $\\sin^2x$ as it stands. Use the identity first.",
+     "lines": [
+      {
+       "w": "\\int x\\sin^2x\\,\\mathrm{d}x=\\int\\left(\\tfrac12x-\\tfrac12x\\cos2x\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$\\sin^2x=\\frac12(1-\\cos2x)$, then multiply by $x$."
+      },
+      {
+       "w": "\\int x\\cos2x\\,\\mathrm{d}x=\\tfrac12x\\sin2x+\\tfrac14\\cos2x",
+       "kind": "math",
+       "why": "By parts, as in the first example."
+      },
+      {
+       "w": "=\\tfrac14x^2-\\tfrac14x\\sin2x-\\tfrac18\\cos2x+c",
+       "kind": "math",
+       "why": "Multiply that by $-\\frac12$ and add $\\int\\frac12x\\,\\mathrm{d}x$."
+      }
+     ],
+     "answer": "$\\frac14x^2-\\frac14x\\sin2x-\\frac18\\cos2x+c$",
+     "check": "Differentiate: $\\frac12x-\\frac14\\sin2x-\\frac12x\\cos2x+\\frac14\\sin2x$."
+    },
+    {
+     "k": "example",
+     "title": "When v brings a log",
+     "q": "Find $\\displaystyle\\int x\\sec^2x\\,\\mathrm{d}x$.",
+     "start": "$u=x$, and $\\sec^2x$ is a standard integral.",
+     "lines": [
+      {
+       "w": "u=x,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\sec^2x,\\quad v=\\tan x",
+       "kind": "math",
+       "why": "Both pieces are standard."
+      },
+      {
+       "w": "=x\\tan x-\\int\\tan x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Put them in the formula."
+      },
+      {
+       "w": "=x\\tan x+\\ln|\\cos x|+c",
+       "kind": "math",
+       "why": "$\\int\\tan x\\,\\mathrm{d}x=-\\ln|\\cos x|$."
+      }
+     ],
+     "answer": "$x\\tan x+\\ln|\\cos x|+c$",
+     "check": "Differentiate: $\\tan x+x\\sec^2x-\\tan x$."
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "Integrating a logarithm",
+   "codes": [
+    "1.08i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\ln x$ is not the derivative of anything in your list. It does not look like a product either. The trick is to write it as $\\ln x\\times1$. Then use parts with $u=\\ln x$, because $\\ln x$ is easy to differentiate."
+    },
+    {
+     "k": "example",
+     "title": "The integral of ln x",
+     "q": "Find $\\displaystyle\\int\\ln x\\,\\mathrm{d}x$.",
+     "start": "The second part is 1, which integrates to $x$.",
+     "lines": [
+      {
+       "w": "u=\\ln x,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\dfrac1x,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=1,\\quad v=x",
+       "kind": "math",
+       "why": "Write the four pieces.",
+       "mark": "M1"
+      },
+      {
+       "w": "=x\\ln x-\\int x\\times\\dfrac1x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The formula.",
+       "mark": "A1"
+      },
+      {
+       "w": "=x\\ln x-\\int1\\,\\mathrm{d}x=x\\ln x-x+c",
+       "kind": "math",
+       "why": "The $x$ cancels, which is why this works.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x\\ln x-x+c$",
+     "check": "Differentiate: $\\ln x+1-1=\\ln x$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int\\ln x\\,\\mathrm{d}x=\\dfrac1x+c$",
+     "right": "$\\int\\ln x\\,\\mathrm{d}x=x\\ln x-x+c$",
+     "why": "$\\frac1x$ is the derivative of $\\ln x$, not its integral."
+    },
+    {
+     "k": "example",
+     "title": "A linear expression inside",
+     "q": "Find $\\displaystyle\\int\\ln(2x+5)\\,\\mathrm{d}x$ for $x>0$.",
+     "start": "The same trick. The new integral is a fraction you can take apart.",
+     "lines": [
+      {
+       "w": "u=\\ln(2x+5),\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\dfrac2{2x+5},\\qquad v=x",
+       "kind": "math",
+       "why": "The chain rule gives the 2 on top."
+      },
+      {
+       "w": "=x\\ln(2x+5)-\\int\\dfrac{2x}{2x+5}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The formula."
+      },
+      {
+       "w": "\\dfrac{2x}{2x+5}=\\dfrac{(2x+5)-5}{2x+5}=1-\\dfrac5{2x+5}",
+       "kind": "math",
+       "why": "Make a copy of the bottom on the top."
+      },
+      {
+       "w": "=x\\ln(2x+5)-x+\\tfrac52\\ln(2x+5)+c",
+       "kind": "math",
+       "why": "$\\int\\frac5{2x+5}\\,\\mathrm{d}x=\\frac52\\ln(2x+5)$. Subtracting $-\\frac52\\ln$ gives a plus."
+      }
+     ],
+     "answer": "$x\\ln(2x+5)-x+\\frac52\\ln(2x+5)+c$",
+     "check": "Differentiate: $\\ln(2x+5)+\\dfrac{2x}{2x+5}-1+\\dfrac5{2x+5}=\\ln(2x+5)$."
+    },
+    {
+     "k": "text",
+     "t": "If a question gives you $\\ln$ of a product or power, such as $\\ln(x^3)$, use a log law first. $\\ln(x^3)=3\\ln x$."
+    },
+    {
+     "k": "example",
+     "title": "A power times ln x",
+     "q": "Show that $\\displaystyle\\int_1^{\\mathrm{e}}x^2\\ln x\\,\\mathrm{d}x=\\frac{2\\mathrm{e}^3+1}9$.",
+     "start": "There are two kinds of function here. The rule says the $\\ln$ is $u$, not the power of $x$.",
+     "lines": [
+      {
+       "w": "u=\\ln x,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\dfrac1x,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=x^2,\\quad v=\\tfrac13x^3",
+       "kind": "math",
+       "why": "The power is integrated this time.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\left[\\tfrac13x^3\\ln x\\right]_1^{\\mathrm{e}}-\\int_1^{\\mathrm{e}}\\tfrac13x^3\\times\\dfrac1x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The formula.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\left[\\tfrac13x^3\\ln x-\\tfrac19x^3\\right]_1^{\\mathrm{e}}",
+       "kind": "math",
+       "why": "Simplify to $\\frac13x^2$ before you integrate.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\left(\\tfrac13\\mathrm{e}^3-\\tfrac19\\mathrm{e}^3\\right)-\\left(0-\\tfrac19\\right)",
+       "kind": "math",
+       "why": "$\\ln\\mathrm{e}=1$ and $\\ln1=0$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac29\\mathrm{e}^3+\\tfrac19=\\dfrac{2\\mathrm{e}^3+1}9",
+       "kind": "math",
+       "why": "Common denominator.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "About 4.57."
+    }
+   ]
+  },
+  {
+   "id": "twice",
+   "title": "Parts twice, and parts that go round",
+   "codes": [
+    "1.08i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "With $x^2$, one use of parts leaves an $x$. So use parts again. Each use lowers the power by 1."
+    },
+    {
+     "k": "example",
+     "title": "Twice",
+     "q": "Find $\\displaystyle\\int x^2\\sin x\\,\\mathrm{d}x$.",
+     "start": "$u=x^2$ first, then $u=2x$.",
+     "lines": [
+      {
+       "w": "u=x^2,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2x,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\sin x,\\quad v=-\\cos x",
+       "kind": "math",
+       "why": "First use."
+      },
+      {
+       "w": "=-x^2\\cos x+\\int2x\\cos x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Minus a minus is plus."
+      },
+      {
+       "w": "\\int2x\\cos x\\,\\mathrm{d}x=2x\\sin x-\\int2\\sin x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Second use, with $u=2x$ and $v=\\sin x$."
+      },
+      {
+       "w": "=2x\\sin x+2\\cos x",
+       "kind": "math",
+       "why": "$\\int2\\sin x\\,\\mathrm{d}x=-2\\cos x$."
+      },
+      {
+       "w": "-x^2\\cos x+2x\\sin x+2\\cos x+c",
+       "kind": "math",
+       "why": "Put the second result into the first."
+      }
+     ],
+     "answer": "$-x^2\\cos x+2x\\sin x+2\\cos x+c$",
+     "check": "Differentiate: $-2x\\cos x+x^2\\sin x+2\\sin x+2x\\cos x-2\\sin x=x^2\\sin x$."
+    },
+    {
+     "k": "text",
+     "t": "What about $\\mathrm{e}^x\\cos2x$? Neither part ever becomes simpler. But after two uses the integral you started with comes back. Call it $I$. Then you have an equation, and you can solve it."
+    },
+    {
+     "k": "example",
+     "title": "Going round",
+     "q": "Find $\\displaystyle I=\\int\\mathrm{e}^x\\cos2x\\,\\mathrm{d}x$.",
+     "start": "Take $u$ as the trig function both times.",
+     "lines": [
+      {
+       "w": "u=\\cos2x,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=-2\\sin2x,\\qquad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\mathrm{e}^x,\\quad v=\\mathrm{e}^x",
+       "kind": "math",
+       "why": "First use."
+      },
+      {
+       "w": "I=\\mathrm{e}^x\\cos2x+2\\int\\mathrm{e}^x\\sin2x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "The formula, with the 2 taken outside."
+      },
+      {
+       "w": "\\int\\mathrm{e}^x\\sin2x\\,\\mathrm{d}x=\\mathrm{e}^x\\sin2x-2\\int\\mathrm{e}^x\\cos2x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Second use, now with $u=\\sin2x$."
+      },
+      {
+       "w": "I=\\mathrm{e}^x\\cos2x+2\\mathrm{e}^x\\sin2x-4I",
+       "kind": "math",
+       "why": "The last integral is $I$ again. Multiply everything by the 2."
+      },
+      {
+       "w": "5I=\\mathrm{e}^x(\\cos2x+2\\sin2x)",
+       "kind": "math",
+       "why": "Add $4I$ to both sides."
+      },
+      {
+       "w": "I=\\tfrac15\\mathrm{e}^x(\\cos2x+2\\sin2x)+c",
+       "kind": "math",
+       "why": "Divide by 5 and add $c$."
+      }
+     ],
+     "answer": "$\\frac15\\mathrm{e}^x(\\cos2x+2\\sin2x)+c$",
+     "check": "Differentiate: $\\frac15\\mathrm{e}^x(\\cos2x+2\\sin2x-2\\sin2x+4\\cos2x)=\\mathrm{e}^x\\cos2x$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Choosing $u$ as the trig function first, then as the exponential",
+     "right": "Keep the same choice both times",
+     "why": "Swapping undoes your first step. You get $I=I$, which tells you nothing."
+    },
+    {
+     "k": "text",
+     "t": "Put the whole second result in a bracket before you multiply. Most errors here are a sign or a factor that did not reach every term."
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "title": "Integrating with partial fractions",
+   "codes": [
+    "1.08j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\dfrac{x+7}{(x-1)(x+3)}$ is not standard, and the top is not a multiple of the derivative of the bottom. But the bottom factorises. So split it into two fractions, each with a linear bottom. Each of those is a log."
+    },
+    {
+     "k": "example",
+     "title": "Two linear factors",
+     "q": "In this question you must show detailed reasoning. Show that $\\displaystyle\\int_2^5\\frac{x+7}{(x-1)(x+3)}\\,\\mathrm{d}x=\\ln10$.",
+     "start": "Split it first. Put in values of $x$ that make a bracket 0.",
+     "lines": [
+      {
+       "w": "x+7=A(x+3)+B(x-1)",
+       "kind": "math",
+       "why": "Multiply $\\frac A{x-1}+\\frac B{x+3}$ by the whole bottom.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=1:\\ 8=4A,\\ A=2\\qquad x=-3:\\ 4=-4B,\\ B=-1",
+       "kind": "math",
+       "why": "One bracket vanishes each time.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\int_2^5\\left(\\dfrac2{x-1}-\\dfrac1{x+3}\\right)\\,\\mathrm{d}x=\\Big[2\\ln|x-1|-\\ln|x+3|\\Big]_2^5",
+       "kind": "math",
+       "why": "Both bottoms have gradient 1.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "=(2\\ln4-\\ln8)-(2\\ln1-\\ln5)",
+       "kind": "math",
+       "why": "Show every value, even $\\ln1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\ln\\dfrac{16\\times5}8=\\ln10",
+       "kind": "math",
+       "why": "$2\\ln4=\\ln16$, $\\ln1=0$, and $-(-\\ln5)=\\ln5$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "About 2.30. The heights go from 1.8 to 0.375 over a width of 3."
+    },
+    {
+     "k": "text",
+     "t": "Watch the gradient of each bottom. $\\int\\dfrac3{2x+1}\\,\\mathrm{d}x=\\dfrac32\\ln|2x+1|$, and $\\int\\dfrac3{1-x}\\,\\mathrm{d}x=-3\\ln|1-x|$."
+    },
+    {
+     "k": "example",
+     "title": "A repeated factor",
+     "q": "Given that $\\dfrac{2x^2+17x+17}{(2x+1)(x+2)^2}=\\dfrac4{2x+1}-\\dfrac1{x+2}+\\dfrac3{(x+2)^2}$, find the exact value of $\\displaystyle\\int_0^1\\frac{2x^2+17x+17}{(2x+1)(x+2)^2}\\,\\mathrm{d}x$.",
+     "start": "Three terms: two logs and one power.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac4{2x+1}\\,\\mathrm{d}x=2\\ln|2x+1|",
+       "kind": "math",
+       "why": "$4\\div2$."
+      },
+      {
+       "w": "\\int3(x+2)^{-2}\\,\\mathrm{d}x=-\\dfrac3{x+2}",
+       "kind": "math",
+       "why": "Power $-2$, so this one is not a log."
+      },
+      {
+       "w": "\\left[2\\ln|2x+1|-\\ln|x+2|-\\dfrac3{x+2}\\right]_0^1",
+       "kind": "math",
+       "why": "All three together."
+      },
+      {
+       "w": "=(2\\ln3-\\ln3-1)-\\left(0-\\ln2-\\tfrac32\\right)",
+       "kind": "math",
+       "why": "Top limit, then bottom limit, in brackets."
+      },
+      {
+       "w": "=\\ln3+\\ln2+\\tfrac12=\\tfrac12+\\ln6",
+       "kind": "math",
+       "why": "Combine the logs."
+      }
+     ],
+     "answer": "$\\frac12+\\ln6$",
+     "check": "About 2.29. The heights go from 4.25 to $\\frac{36}{27}$, so this fits."
+    },
+    {
+     "k": "text",
+     "t": "If the bottom is not factorised, factorise it. For a cubic, find one root by the factor theorem, divide, then factorise the quadratic. If the fraction is top-heavy, divide first."
+    },
+    {
+     "k": "example",
+     "title": "Substitution, then partial fractions",
+     "q": "Use $u=\\mathrm{e}^x$ to find the exact value of $\\displaystyle\\int_0^{\\ln3}\\frac3{\\mathrm{e}^x+3}\\,\\mathrm{d}x$.",
+     "start": "After the substitution, look at what you have as a new question.",
+     "lines": [
+      {
+       "w": "\\mathrm du=\\mathrm{e}^x\\,\\mathrm{d}x=u\\,\\mathrm{d}x\\ \\Rightarrow\\ \\mathrm dx=\\dfrac1u\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "There is no spare $\\mathrm{e}^x$, so write it as $u$."
+      },
+      {
+       "w": "x=0:\\ u=1\\qquad x=\\ln3:\\ u=3",
+       "kind": "math",
+       "why": "New limits."
+      },
+      {
+       "w": "\\int_1^3\\dfrac3{u(u+3)}\\,\\mathrm{d}u",
+       "kind": "math",
+       "why": "The bottom is a product, which points to partial fractions."
+      },
+      {
+       "w": "\\dfrac3{u(u+3)}=\\dfrac1u-\\dfrac1{u+3}",
+       "kind": "math",
+       "why": "$3=A(u+3)+Bu$. $u=0$ gives $A=1$ and $u=-3$ gives $B=-1$."
+      },
+      {
+       "w": "\\Big[\\ln|u|-\\ln|u+3|\\Big]_1^3=(\\ln3-\\ln6)-(0-\\ln4)",
+       "kind": "math",
+       "why": "Integrate and put in the limits."
+      },
+      {
+       "w": "=\\ln\\dfrac{3\\times4}6=\\ln2",
+       "kind": "math",
+       "why": "Combine."
+      }
+     ],
+     "answer": "$\\ln2$",
+     "check": "About 0.693. The heights go from $\\frac34$ to $\\frac12$ over a width of 1.1."
+    },
+    {
+     "k": "text",
+     "t": "If you are asked for one logarithm, move numbers up as powers first, then combine. $2\\ln a+\\ln b-3\\ln d=\\ln\\dfrac{a^2b}{d^3}$."
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "title": "Choosing the method",
+   "codes": [
+    "1.08c",
+    "1.08h",
+    "1.08i",
+    "1.08j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Most students can carry out these methods. The hard part is knowing which one. So do not start with a method. Start with a question, and ask these in order. The quick ones come first."
+    },
+    {
+     "k": "steps",
+     "title": "Ask in this order",
+     "items": [
+      "Is it standard, perhaps with $ax+b$ in place of $x$? Then write the answer and divide by $a$.",
+      "Is the derivative of an inside there, apart from a number? For a fraction, differentiate the bottom and compare it with the top. Then reverse the chain rule.",
+      "Can algebra or an identity turn it into a sum of easy terms? Expand, divide a top-heavy fraction, use partial fractions, or change $\\sin^2$, $\\cos^2$ and $\\tan^2$.",
+      "Is it a product of two different kinds of function, or a $\\ln$ on its own? Then use parts.",
+      "Is a bracket or root still in the way? Then substitute for it.",
+      "After any step, start the list again with the new integral."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If the question names a method, use that one. The word “hence” means use the part before. The order above is for when nothing is named."
+    },
+    {
+     "k": "text",
+     "t": "Small changes in an integral can change the method completely. Cover the right-hand columns of these tables and try to name the method yourself."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Fraction",
+      "What you notice",
+      "Answer (add $c$)"
+     ],
+     "rows": [
+      [
+       "$\\dfrac1{x+4}$",
+       "Standard, linear bottom",
+       "$\\ln|x+4|$"
+      ],
+      [
+       "$\\dfrac1{(x+4)^2}$",
+       "Bracket to the power $-2$",
+       "$-\\dfrac1{x+4}$"
+      ],
+      [
+       "$\\dfrac x{x+4}$",
+       "Top-heavy, so take it apart",
+       "$x-4\\ln|x+4|$"
+      ],
+      [
+       "$\\dfrac x{x^2+4}$",
+       "Top is half the derivative of the bottom",
+       "$\\frac12\\ln(x^2+4)$"
+      ],
+      [
+       "$\\dfrac x{(x^2+4)^2}$",
+       "Derivative of the inside, with a power",
+       "$-\\dfrac1{2(x^2+4)}$"
+      ],
+      [
+       "$\\dfrac1{x^2-4}$",
+       "Bottom factorises: partial fractions",
+       "$\\frac14\\ln\\left|\\dfrac{x-2}{x+2}\\right|$"
+      ],
+      [
+       "$\\dfrac1{x^2+4}$",
+       "Does not factorise: $x=2\\tan\\theta$",
+       "$\\frac12\\theta$, where $\\tan\\theta=\\frac x2$"
+      ],
+      [
+       "$\\dfrac{x^3}{x^2+4}$",
+       "Top-heavy, so divide",
+       "$\\frac12x^2-2\\ln(x^2+4)$"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Product or function",
+      "What you notice",
+      "Answer (add $c$)"
+     ],
+     "rows": [
+      [
+       "$x\\mathrm{e}^x$",
+       "Two kinds, no inside: parts",
+       "$x\\mathrm{e}^x-\\mathrm{e}^x$"
+      ],
+      [
+       "$x\\mathrm{e}^{x^2}$",
+       "Derivative of $x^2$ is there",
+       "$\\frac12\\mathrm{e}^{x^2}$"
+      ],
+      [
+       "$\\ln x$",
+       "A $\\ln$ alone: parts with 1",
+       "$x\\ln x-x$"
+      ],
+      [
+       "$\\dfrac{\\ln x}x$",
+       "$\\frac1x$ is the derivative of $\\ln x$",
+       "$\\frac12(\\ln x)^2$"
+      ],
+      [
+       "$x\\ln x$",
+       "Two kinds: parts, $u=\\ln x$",
+       "$\\frac12x^2\\ln x-\\frac14x^2$"
+      ],
+      [
+       "$\\sin^2x$",
+       "No $\\cos x$ beside it: identity",
+       "$\\frac12x-\\frac14\\sin2x$"
+      ],
+      [
+       "$\\sin^2x\\cos x$",
+       "Derivative of $\\sin x$ is there",
+       "$\\frac13\\sin^3x$"
+      ],
+      [
+       "$x\\sin x$",
+       "Two kinds: parts",
+       "$-x\\cos x+\\sin x$"
+      ],
+      [
+       "$x\\sqrt{9-x^2}$",
+       "Derivative of $9-x^2$ is there",
+       "$-\\frac13(9-x^2)^{\\frac32}$"
+      ],
+      [
+       "$\\sqrt{9-x^2}$",
+       "No $x$ outside: $x=3\\sin\\theta$",
+       "needs the identity too"
+      ],
+      [
+       "$x\\sqrt{x+4}$",
+       "Linear inside, extra $x$: $u^2=x+4$",
+       "$\\frac25(x+4)^{\\frac52}-\\frac83(x+4)^{\\frac32}$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The most useful pair to study is $x\\mathrm{e}^x$ and $x\\mathrm{e}^{x^2}$. In both, $x$ is multiplied by an exponential. In the second, the $x$ is there because the chain rule put it there. In the first, it is not. So before you use parts, always check whether one factor is the derivative of an inside in the other."
+    },
+    {
+     "k": "example",
+     "title": "Thinking it through",
+     "q": "Find $\\displaystyle\\int\\frac{x^2+3x+4}{x^2+4}\\,\\mathrm{d}x$.",
+     "start": "Nothing is named. Go through the questions in order.",
+     "lines": [
+      {
+       "w": "Standard? No. Is the top a number times $2x$? No.",
+       "kind": "text",
+       "why": "Questions 1 and 2."
+      },
+      {
+       "w": "Can algebra help? Yes. The top and bottom have the same degree, so it is top-heavy.",
+       "kind": "text",
+       "why": "Question 3."
+      },
+      {
+       "w": "\\dfrac{(x^2+4)+3x}{x^2+4}=1+\\dfrac{3x}{x^2+4}",
+       "kind": "math",
+       "why": "Copy the bottom on the top. What is left is $3x$."
+      },
+      {
+       "w": "Now start again with $\\dfrac{3x}{x^2+4}$. The derivative of the bottom is $2x$.",
+       "kind": "text",
+       "why": "Question 2 now says yes."
+      },
+      {
+       "w": "\\int\\left(1+\\tfrac32\\times\\dfrac{2x}{x^2+4}\\right)\\,\\mathrm{d}x=x+\\tfrac32\\ln(x^2+4)+c",
+       "kind": "math",
+       "why": "No modulus is needed, because $x^2+4$ is always positive."
+      }
+     ],
+     "answer": "$x+\\frac32\\ln(x^2+4)+c$",
+     "check": "Differentiate: $1+\\dfrac{3x}{x^2+4}$."
+    },
+    {
+     "k": "text",
+     "t": "If you are stuck, do something you can check. Differentiate the inside, or the bottom. Multiply out. Write $\\tan$, $\\sec$ and $\\cot$ in terms of $\\sin$ and $\\cos$. Then look again. A change that makes the integral longer is a sign to go back."
+    },
+    {
+     "k": "text",
+     "t": "Then always check. Differentiate your answer, and you should get the question back. For a definite integral, use your calculator in radians. No other topic lets you check this easily."
+    },
+    {
+     "k": "beyond",
+     "t": "Some functions have no integral that can be written with the functions you know. $\\mathrm{e}^{-x^2}$ and $\\dfrac{\\sin x}x$ are two. They still have areas, and those can be estimated with numbers. The exam will not ask you to integrate one exactly."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "A named substitution, no limits",
+    "asked": "“Use the substitution $u=\\dots$ to find…”",
+    "do": [
+     "Differentiate to replace $\\mathrm{d}x$.",
+     "Write everything in $u$ and check that no $x$ is left.",
+     "Tidy up into powers of $u$, or split the fraction.",
+     "Integrate, change back to $x$, and write $+c$."
+    ],
+    "refs": [
+     "p2-jun2019 1(b)",
+     "p1-nov2021 11(a)",
+     "p3-jun2025 5(a)",
+     "p1-jun2023 12(a)",
+     "p1-nov2020 10(b)(i)"
+    ]
+   },
+   {
+    "name": "A substitution with limits",
+    "asked": "“Use the substitution… to find the exact value of…”",
+    "do": [
+     "Replace $\\mathrm{d}x$, the function and both limits.",
+     "Use an identity or divide before you integrate.",
+     "Put in the new limits and keep the answer exact."
+    ],
+    "refs": [
+     "p1-jun2022 9",
+     "p3-jun2018 5(ii)"
+    ]
+   },
+   {
+    "name": "A substitution you choose",
+    "asked": "“Use a suitable substitution”, or no hint and an awkward bracket.",
+    "do": [
+     "Call the awkward inside $u$.",
+     "Check that its derivative is there, and that the rest can be written in $u$.",
+     "Then carry on as usual."
+    ],
+    "refs": [
+     "p3-specimen 7(a)",
+     "p1-jun2024 12(b)"
+    ]
+   },
+   {
+    "name": "A reversed chain rule in one or two marks",
+    "asked": "“Find $\\int\\dots$”, for a few marks, with an inside and its derivative.",
+    "do": [
+     "For a fraction, differentiate the bottom.",
+     "Adjust by a number.",
+     "For limits, write the log at both ends, then combine."
+    ],
+    "refs": [
+     "p2-jun2019 1(c)",
+     "p2-jun2022 3(c)",
+     "p2-jun2023 3",
+     "p2-nov2020 1(b)",
+     "p2-jun2022 3(b)(i)"
+    ]
+   },
+   {
+    "name": "By parts, perhaps in disguise",
+    "asked": "$x$ times an exponential or trig function, or a $\\ln$. Often “hence” or “find the exact area”.",
+    "do": [
+     "Choose $u$: the $\\ln$ first, then the power of $x$.",
+     "Write the four pieces, then the formula.",
+     "Do the second integral, watching signs.",
+     "Show both limits, and work out the bottom one."
+    ],
+    "refs": [
+     "p2-jun2024 4(c)",
+     "p2-jun2025 8",
+     "p1-jun2019 11(a)",
+     "p3-jun2024 5(b)",
+     "p3-nov2020 5(c)",
+     "p3-nov2021 8(b)",
+     "p1-nov2020 10(b)(ii)",
+     "p3-specimen 7(b)"
+    ]
+   },
+   {
+    "name": "Partial fractions, then integrate",
+    "asked": "A fraction with a product on the bottom, or “hence”.",
+    "do": [
+     "Split into partial fractions, with a term for each power of a repeated factor.",
+     "Integrate linear bottoms to logs and squared ones by the power rule.",
+     "Combine the logs into the form asked for."
+    ],
+    "refs": [
+     "p2-specimen 4(b)",
+     "p1-jun2023 12(b)",
+     "p3-jun2019 6"
+    ]
+   },
+   {
+    "name": "Trig powers",
+    "asked": "“Show that” an integral of squares and products of sines and cosines has a given value.",
+    "do": [
+     "Take one term at a time.",
+     "Even powers need a double angle. A power with the derivative of its inside is a reversed chain rule.",
+     "Work out both limits in radians."
+    ],
+    "refs": [
+     "p3-jun2023 5(b)"
+    ]
+   },
+   {
+    "name": "An integral inside a longer question",
+    "asked": "The area under a curve, or one side of a differential equation.",
+    "do": [
+     "Write the integral you need on its own line.",
+     "Choose the method with the ordered questions.",
+     "Then go back to the longer question."
+    ],
+    "refs": [
+     "p1-jun2018 12",
+     "p1-jun2025 10(d)",
+     "p2-specimen 5(b)",
+     "p3-jun2022 6",
+     "p1-jun2022 11(a)",
+     "p1-nov2020 12",
+     "p1-jun2025 12(b)"
+    ]
+   },
+   {
+    "name": "A value from the calculator",
+    "asked": "“Evaluate”, for one mark, with no request for working.",
+    "do": [
+     "Set the calculator to radians.",
+     "Type the integral and its limits."
+    ],
+    "refs": [
+     "p3-jun2019 4(d)(i)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a modulus sign can be left out",
+    "write": "$1-\\cos x\\ge0$ for all $x$, so $\\ln|1-\\cos x|=\\ln(1-\\cos x)$.",
+    "why": "It gives the reason that the expression is not negative. Then the printed answer without a modulus follows."
+   },
+   {
+    "for": "Why a constant from the substitution disappears",
+    "write": "$\\mathrm{e}^x+1+c$ is the same as $\\mathrm{e}^x+k$, where $k$ is a new constant.",
+    "why": "It explains why your answer and the printed one can look different."
+   },
+   {
+    "for": "Showing the limits in “detailed reasoning”",
+    "write": "$\\left[2\\ln|x-1|\\right]_2^5=2\\ln4-2\\ln1=2\\ln4$",
+    "why": "The marker sees the integrated expression, both values, and then the answer. A calculator value alone gets no method marks."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Replacing $\\mathrm{d}x$ with $\\mathrm{d}u$",
+    "fix": "Differentiate the substitution and write the replacement on its own line.",
+    "refs": [
+     "p2-jun2019 1(b)",
+     "p1-jun2024 12(b)",
+     "p3-specimen 7(a)"
+    ]
+   },
+   {
+    "slip": "Keeping the old limits after a substitution",
+    "fix": "Work out both new limits before you integrate.",
+    "refs": [
+     "p1-jun2022 9",
+     "p3-jun2018 5(ii)",
+     "p1-jun2024 12(b)"
+    ]
+   },
+   {
+    "slip": "Taking the bottom limit as 0 after parts",
+    "fix": "Put in 0 and write the value. $\\mathrm{e}^0=1$ and $\\cos0=1$.",
+    "refs": [
+     "p2-jun2024 4(c)",
+     "p1-nov2020 10(b)(ii)",
+     "p3-nov2021 8(b)"
+    ]
+   },
+   {
+    "slip": "Multiplying by $k$ when you should divide",
+    "fix": "Differentiate your answer to see which way it goes.",
+    "refs": [
+     "p2-nov2020 1(b)",
+     "p2-jun2024 4(c)",
+     "p3-nov2020 5(c)"
+    ]
+   },
+   {
+    "slip": "A minus sign lost in the second half of parts",
+    "fix": "Write $uv-\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$ with brackets round the integral, then simplify.",
+    "refs": [
+     "p3-nov2020 5(c)",
+     "p2-jun2025 8"
+    ]
+   },
+   {
+    "slip": "Integrating $\\ln$ as $\\frac1x$, or choosing it as the part to integrate",
+    "fix": "$\\ln$ is always $u$.",
+    "refs": [
+     "p1-jun2019 11(a)",
+     "p2-jun2025 8",
+     "p3-jun2024 5(b)"
+    ]
+   },
+   {
+    "slip": "Turning a squared bracket on the bottom into a log",
+    "fix": "Write it with power $-2$, and use the power rule.",
+    "refs": [
+     "p1-jun2023 12(b)",
+     "p3-jun2019 6",
+     "p2-jun2022 3(b)(i)"
+    ]
+   },
+   {
+    "slip": "Working back from a printed answer",
+    "fix": "Every line must follow from the one above. If you do not reach it, look for your slip.",
+    "refs": [
+     "p3-jun2025 5(a)",
+     "p1-nov2021 11(a)"
+    ]
+   },
+   {
+    "slip": "Missing out $+c$ or the modulus signs in a log",
+    "fix": "Write both every time. Drop the modulus only with a reason.",
+    "refs": [
+     "p2-jun2019 1(c)",
+     "p1-jun2019 11(a)"
+    ]
+   },
+   {
+    "slip": "Decimals in an exact answer",
+    "fix": "Leave $\\mathrm{e}$, $\\pi$, surds and logs in.",
+    "refs": [
+     "p2-jun2023 3",
+     "p2-jun2022 3(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "$\\displaystyle\\int\\frac{x+2}{x^2+4x+7}\\,\\mathrm{d}x$",
+   "options": [
+    "Use partial fractions",
+    "Compare the top with the derivative of the bottom",
+    "Use parts with $u=x+2$",
+    "Write it as $\\int\\frac{x+2}{x^2}\\,\\mathrm{d}x+\\int\\frac{x+2}{4x+7}\\,\\mathrm{d}x$"
+   ],
+   "right": 1,
+   "why": "The bottom differentiates to $2x+4$, which is twice the top. So it is half a log.",
+   "wrong": {
+    "0": "The bottom does not factorise with real numbers.",
+    "2": "It is a fraction, and the new integral would be harder.",
+    "3": "You can never split the bottom of a fraction."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int x\\mathrm{e}^{4x}\\,\\mathrm{d}x$",
+   "options": [
+    "Guess $\\mathrm{e}^{4x^2}$ and adjust",
+    "Substitute $u=4x$",
+    "Integrate each factor: $\\frac12x^2\\times\\frac14\\mathrm{e}^{4x}$",
+    "Use parts with $u=x$"
+   ],
+   "right": 3,
+   "why": "Two different kinds of function, and $x$ is not the derivative of $4x$. $x$ becomes 1 when differentiated.",
+   "wrong": {
+    "0": "That would need $x\\mathrm{e}^{4x^2}$, with $x^2$ in the power.",
+    "1": "It leaves $\\frac1{16}\\int u\\mathrm{e}^u\\,\\mathrm{d}u$, which still needs parts.",
+    "2": "The integral of a product is not the product of the integrals."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int x\\mathrm{e}^{-3x^2}\\,\\mathrm{d}x$",
+   "options": [
+    "Differentiate $\\mathrm{e}^{-3x^2}$ and compare",
+    "Use parts with $u=x$",
+    "Use parts with $u=\\mathrm{e}^{-3x^2}$",
+    "Write $\\frac{\\mathrm{e}^{-3x^2}}{-6x}$"
+   ],
+   "right": 0,
+   "why": "Its derivative is $-6x\\mathrm{e}^{-3x^2}$. Only the number $-6$ is extra.",
+   "wrong": {
+    "1": "You would need $\\int\\mathrm{e}^{-3x^2}\\,\\mathrm{d}x$, which cannot be written down.",
+    "2": "The new integral has $x^3$ in it, which is worse.",
+    "3": "You cannot divide by $-6x$, because it is not a constant."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\cos^25x\\,\\mathrm{d}x$",
+   "options": [
+    "Write $\\frac13\\cos^35x$",
+    "Substitute $u=\\cos5x$",
+    "Write it as $\\frac12(1+\\cos10x)$",
+    "Write it as $1-\\sin^25x$"
+   ],
+   "right": 2,
+   "why": "A square of a sine or cosine needs the double angle formula.",
+   "wrong": {
+    "0": "Differentiate that and you get an extra $\\sin5x$.",
+    "1": "There is no $\\sin5x$ to go with $\\mathrm{d}x$.",
+    "3": "That is true, but it leaves you with another square."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\sin^3x\\cos x\\,\\mathrm{d}x$",
+   "options": [
+    "Use the double angle formula",
+    "Write down $\\frac14\\sin^4x$, then check it",
+    "Use parts",
+    "Expand $\\sin^3x$"
+   ],
+   "right": 1,
+   "why": "$\\cos x$ is the derivative of $\\sin x$, so this is a reversed chain rule.",
+   "wrong": {
+    "0": "That makes the expression longer.",
+    "2": "The inside and its derivative are both there, so parts is not needed.",
+    "3": "There is nothing to expand."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\ln(3x)\\,\\mathrm{d}x$",
+   "options": [
+    "Write down $\\frac1x$",
+    "Write down $\\frac13\\ln(3x)$",
+    "Write down $\\frac1{3x}$",
+    "Use parts with $u=\\ln(3x)$ and $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=1$"
+   ],
+   "right": 3,
+   "why": "A $\\ln$ on its own is done by parts, with a hidden 1.",
+   "wrong": {
+    "0": "That is its derivative.",
+    "1": "This only makes the function smaller. Differentiate it and you do not get $\\ln(3x)$.",
+    "2": "That is neither the derivative nor the integral."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\frac{5x-4}{(x-2)(x+1)}\\,\\mathrm{d}x$",
+   "options": [
+    "Split it into partial fractions",
+    "Write $\\ln|(x-2)(x+1)|$",
+    "Substitute $u=x-2$ in the bottom only",
+    "Write $(5x-4)\\ln|(x-2)(x+1)|$"
+   ],
+   "right": 0,
+   "why": "The bottom is a product of linear factors, so it splits into two logs.",
+   "wrong": {
+    "1": "That needs the top to be $2x-1$, the derivative of the bottom.",
+    "2": "A substitution must change every $x$, including the top.",
+    "3": "You cannot take $5x-4$ outside, because it is not a constant."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\frac{x^2}{x^2-9}\\,\\mathrm{d}x$",
+   "options": [
+    "Split it into partial fractions straight away",
+    "Write $\\ln|x^2-9|$",
+    "Write the top as $(x^2-9)+9$",
+    "Write $1-\\frac{x^2}9$"
+   ],
+   "right": 2,
+   "why": "The fraction is top-heavy. This gives $1+\\frac9{x^2-9}$, and then partial fractions.",
+   "wrong": {
+    "0": "$\\frac A{x-3}+\\frac B{x+3}$ cannot equal a top-heavy fraction. The 1 would be missing.",
+    "1": "The derivative of the bottom is $2x$, not $x^2$.",
+    "3": "That splits the bottom, which is never allowed."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int_0^5\\sqrt{25-x^2}\\,\\mathrm{d}x$, with $x=5\\sin\\theta$. What is the first line?",
+   "options": [
+    "$\\int_0^{\\frac\\pi2}5\\cos\\theta\\times5\\cos\\theta\\,\\mathrm{d}\\theta$",
+    "$\\int_0^55\\cos\\theta\\times5\\cos\\theta\\,\\mathrm{d}\\theta$",
+    "$\\int_0^{\\frac\\pi2}5\\cos\\theta\\,\\mathrm{d}\\theta$",
+    "$\\int_0^{\\frac\\pi2}(5-5\\sin\\theta)\\,5\\cos\\theta\\,\\mathrm{d}\\theta$"
+   ],
+   "right": 0,
+   "why": "The root becomes $5\\cos\\theta$, $\\mathrm{d}x$ becomes $5\\cos\\theta\\,\\mathrm{d}\\theta$, and $x=5$ gives $\\theta=\\frac\\pi2$.",
+   "wrong": {
+    "1": "The limits are still values of $x$.",
+    "2": "$\\mathrm{d}x$ has been left out.",
+    "3": "A root does not split over a subtraction."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\frac{x}{\\sqrt{x+6}}\\,\\mathrm{d}x$",
+   "options": [
+    "Write $\\ln\\sqrt{x+6}$",
+    "Write $2x\\sqrt{x+6}$",
+    "Split it as $\\frac x{\\sqrt x}+\\frac x{\\sqrt6}$",
+    "Substitute $u^2=x+6$"
+   ],
+   "right": 3,
+   "why": "The root is what is in the way. With $u$, it becomes powers of $u$.",
+   "wrong": {
+    "0": "The top is not the derivative of the bottom.",
+    "1": "$x$ is not a constant, so it cannot sit still while the rest is integrated.",
+    "2": "A root does not split, and neither does the bottom of a fraction."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int x^2\\ln x\\,\\mathrm{d}x$. How do you start parts?",
+   "options": [
+    "$u=x^2$, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=\\ln x$",
+    "$u=\\ln x$, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=x^2$",
+    "$u=x\\ln x$, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=x$",
+    "$u=x^2\\ln x$, $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=1$"
+   ],
+   "right": 1,
+   "why": "$\\ln x$ becomes $\\frac1x$, which cancels with the powers of $x$.",
+   "wrong": {
+    "0": "You would have to integrate $\\ln x$ first, and the next integral is longer.",
+    "2": "The $\\ln$ does not disappear when you differentiate that product.",
+    "3": "The new integral contains $x^2\\ln x$ again."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int\\frac4{(3x+1)^3}\\,\\mathrm{d}x$",
+   "options": [
+    "Write $4\\ln|3x+1|^3$",
+    "Use partial fractions",
+    "Write it as $4(3x+1)^{-3}$",
+    "Write $\\frac43\\ln|(3x+1)^3|$"
+   ],
+   "right": 2,
+   "why": "It is a linear bracket to a power. Add 1 to the power, divide by $-2$ and by 3.",
+   "wrong": {
+    "0": "A log needs the bottom to be to the power 1.",
+    "1": "It is already a single partial fraction.",
+    "3": "The power is 3, so this is not a log."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$\\displaystyle\\int\\cos kx\\,\\mathrm{d}x$ and $\\displaystyle\\int\\sin kx\\,\\mathrm{d}x$",
+   "back": "$\\frac1k\\sin kx+c$ and $-\\frac1k\\cos kx+c$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\displaystyle\\int\\mathrm{e}^{kx}\\,\\mathrm{d}x$ and $\\displaystyle\\int\\frac1x\\,\\mathrm{d}x$",
+   "back": "$\\frac1k\\mathrm{e}^{kx}+c$ and $\\ln|x|+c$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\displaystyle\\int\\mathrm{f}(ax+b)\\,\\mathrm{d}x$",
+   "back": "$\\frac1a\\mathrm{F}(ax+b)+c$. Only for a straight-line inside.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\displaystyle\\int\\frac{\\mathrm{f}'(x)}{\\mathrm{f}(x)}\\,\\mathrm{d}x$",
+   "back": "$\\ln|\\mathrm{f}(x)|+c$. Differentiate the bottom to spot it.",
+   "status": "given"
+  },
+  {
+   "front": "$\\displaystyle\\int\\mathrm{f}'(x)(\\mathrm{f}(x))^n\\,\\mathrm{d}x$",
+   "back": "$\\dfrac{(\\mathrm{f}(x))^{n+1}}{n+1}+c$, for $n\\ne-1$",
+   "status": "given"
+  },
+  {
+   "front": "How do you integrate $\\sin^2x$ or $\\cos^2x$?",
+   "back": "Use $\\sin^2x=\\frac12(1-\\cos2x)$ or $\\cos^2x=\\frac12(1+\\cos2x)$.",
+   "status": "derive"
+  },
+  {
+   "front": "How do you integrate $\\tan^2x$?",
+   "back": "Write it as $\\sec^2x-1$. The integral is $\\tan x-x+c$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\displaystyle\\int\\tan x\\,\\mathrm{d}x$",
+   "back": "$-\\ln|\\cos x|+c$, which is $\\ln|\\sec x|+c$",
+   "status": "derive"
+  },
+  {
+   "front": "What three things change in a substitution?",
+   "back": "The $\\mathrm{d}x$, the function, and the limits.",
+   "status": "learn"
+  },
+  {
+   "front": "Integration by parts",
+   "back": "$\\displaystyle\\int u\\,\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x=uv-\\int v\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$",
+   "status": "given"
+  },
+  {
+   "front": "How do you choose $u$ for parts?",
+   "back": "$\\ln$ first, then a power of $x$. The exponential or trig function is integrated.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\displaystyle\\int\\ln x\\,\\mathrm{d}x$",
+   "back": "$x\\ln x-x+c$, by parts with $\\ln x\\times1$",
+   "status": "derive"
+  },
+  {
+   "front": "What are the five questions for choosing a method?",
+   "back": "Standard? Derivative of an inside there? Can I rewrite it? Two kinds of function, or a $\\ln$? Is a bracket or root still in the way?",
+   "status": "learn"
+  },
+  {
+   "front": "Which comes first: parts, or looking for the derivative of an inside?",
+   "back": "Look for the derivative of an inside. $x\\mathrm{e}^{x^2}$ is not a parts question.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 12": [
+   "patterns",
+   "choose"
+  ],
+  "p1-jun2018 13(ii)": [
+   "standard"
+  ],
+  "p1-jun2019 11(a)": [
+   "logs",
+   "split"
+  ],
+  "p1-jun2022 9": [
+   "sublimits",
+   "identities"
+  ],
+  "p1-jun2022 11(a)": [
+   "logs",
+   "standard"
+  ],
+  "p1-jun2023 12(a)": [
+   "substitution",
+   "partial"
+  ],
+  "p1-jun2023 12(b)": [
+   "partial",
+   "sublimits"
+  ],
+  "p1-jun2024 12(b)": [
+   "own",
+   "substitution",
+   "sublimits"
+  ],
+  "p1-jun2025 10(d)": [
+   "linear"
+  ],
+  "p1-jun2025 12(b)": [
+   "partial",
+   "patterns"
+  ],
+  "p1-jun2026 12": [
+   "twice"
+  ],
+  "p1-nov2020 10(b)(i)": [
+   "substitution"
+  ],
+  "p1-nov2020 10(b)(ii)": [
+   "parts",
+   "sublimits"
+  ],
+  "p1-nov2020 12": [
+   "partial"
+  ],
+  "p1-nov2021 11(a)": [
+   "substitution"
+  ],
+  "p1-nov2021 12(b)(ii)": [
+   "linear"
+  ],
+  "p1-specimen 14(a)": [
+   "partial"
+  ],
+  "p2-jun2019 1(b)": [
+   "substitution"
+  ],
+  "p2-jun2019 1(c)": [
+   "patterns"
+  ],
+  "p2-jun2022 3(b)(i)": [
+   "linear"
+  ],
+  "p2-jun2022 3(c)": [
+   "patterns"
+  ],
+  "p2-jun2023 3": [
+   "linear"
+  ],
+  "p2-jun2024 4(c)": [
+   "parts",
+   "linear"
+  ],
+  "p2-jun2025 8": [
+   "logs",
+   "split"
+  ],
+  "p2-nov2020 1(b)": [
+   "standard"
+  ],
+  "p2-nov2020 8(a)": [
+   "linear"
+  ],
+  "p2-specimen 4(b)": [
+   "partial"
+  ],
+  "p2-specimen 5(b)": [
+   "choose"
+  ],
+  "p3-jun2018 5(ii)": [
+   "sublimits",
+   "split"
+  ],
+  "p3-jun2018 7": [
+   "linear"
+  ],
+  "p3-jun2019 4(d)(i)": [
+   "parts"
+  ],
+  "p3-jun2019 6": [
+   "partial"
+  ],
+  "p3-jun2022 6": [
+   "linear",
+   "standard"
+  ],
+  "p3-jun2023 5(b)": [
+   "identities"
+  ],
+  "p3-jun2023 7(b)": [
+   "patterns"
+  ],
+  "p3-jun2024 5(b)": [
+   "logs"
+  ],
+  "p3-jun2025 5(a)": [
+   "substitution"
+  ],
+  "p3-nov2020 5(b)": [
+   "sublimits"
+  ],
+  "p3-nov2020 5(c)": [
+   "parts"
+  ],
+  "p3-nov2021 7(b)": [
+   "linear"
+  ],
+  "p3-nov2021 8(b)": [
+   "parts"
+  ],
+  "p3-specimen 7(a)": [
+   "own"
+  ],
+  "p3-specimen 7(b)": [
+   "parts",
+   "identities"
+  ]
+ }
+}

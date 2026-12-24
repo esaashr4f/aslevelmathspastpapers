@@ -1,0 +1,2119 @@
+{
+ "id": "proof",
+ "title": "Proof",
+ "intro": "A proof shows that a statement must be true in every case, with no gaps. This page shows how to write one, how to show that a claim is false, and how to say it so that every mark is earned.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Expanding brackets, factorising, the difference of two squares, surds and the laws of indices."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Solving a quadratic by factorising, and what a negative discriminant means."
+  }
+ ],
+ "sections": [
+  {
+   "id": "words",
+   "title": "The numbers that proofs are about",
+   "codes": [
+    "1.01c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A proof is only as exact as its words. Each word below is a definition, so a proof is allowed to use it at any step."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "Meaning",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Integer",
+       "A whole number: positive, negative or 0",
+       "$-3,\\ 0,\\ 12$"
+      ],
+      [
+       "Real number",
+       "Any number on the number line",
+       "$-2,\\ \\frac13,\\ \\sqrt2,\\ \\pi$"
+      ],
+      [
+       "Rational number",
+       "A number that can be written $\\dfrac ab$, where $a$ and $b$ are integers and $b\\ne0$",
+       "$\\frac34,\\ -5=\\frac{-5}{1},\\ 0.2=\\frac15$"
+      ],
+      [
+       "Irrational number",
+       "A real number that is not rational",
+       "$\\sqrt2,\\ \\pi$"
+      ],
+      [
+       "Multiple of 5",
+       "5 times an integer: $5k$",
+       "$-10,\\ 0,\\ 35$"
+      ],
+      [
+       "Factor of $N$",
+       "An integer that divides $N$ exactly",
+       "4 is a factor of 12"
+      ],
+      [
+       "Prime number",
+       "An integer greater than 1 whose only positive factors are 1 and itself",
+       "$2,\\ 3,\\ 5,\\ 7,\\ 11$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Three details decide marks. The number 1 is not prime. The number 2 is prime, and it is the only even prime. The number 0 is an integer and a multiple of everything, but it is not positive."
+    },
+    {
+     "k": "text",
+     "t": "The definitions also turn words into algebra. “$N$ is even” means $N=2k$ for some integer $k$. “$N$ is odd” means $N=2k+1$ for some integer $k$. Always say what $k$ is."
+    },
+    {
+     "k": "trap",
+     "wrong": "Rational means $\\dfrac ab$ where $a$ and $b$ are integers",
+     "right": "$a$ and $b$ are integers and $b\\ne0$",
+     "why": "You cannot divide by 0, so the condition on $b$ is part of the definition."
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "What a proof is",
+   "codes": [
+    "1.01a"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Proof",
+     "t": "A chain of statements that starts from what you are given or already know. Each statement follows from the ones before, and the last one is what you wanted."
+    },
+    {
+     "k": "text",
+     "t": "Why not test some values? Take the claim “$n^2+n+41$ is prime for every positive integer $n$”. It is true for $n=1$, $n=2$, and every value up to $n=39$. At $n=40$ it gives $1681=41\\times41$, which is not prime. Thirty-nine correct examples did not make the claim true."
+    },
+    {
+     "k": "text",
+     "t": "So an example can never prove a statement about every number. A letter can, because the letter stands for all of them at once."
+    },
+    {
+     "k": "example",
+     "title": "Proof by deduction",
+     "q": "Prove that $(3n+2)^2-(3n-2)^2$ is a multiple of 24 for every integer $n$.",
+     "start": "“Prove … for every integer” means keep the letter. A multiple of 24 is $24\\times$ an integer, so aim for $24(\\dots)$.",
+     "lines": [
+      {
+       "w": "(3n+2)^2-(3n-2)^2=(9n^2+12n+4)-(9n^2-12n+4)",
+       "kind": "math",
+       "why": "Expand each bracket. Keep the second expansion in brackets, because all of it is subtracted."
+      },
+      {
+       "w": "=9n^2+12n+4-9n^2+12n-4",
+       "kind": "math",
+       "why": "The minus sign changes every sign in the second bracket."
+      },
+      {
+       "w": "=24n",
+       "kind": "math",
+       "why": "Collect like terms."
+      },
+      {
+       "w": "$n$ is an integer, so $24n$ is 24 times an integer. So the expression is a multiple of 24 for every integer $n$.",
+       "kind": "text",
+       "why": "The algebra is not the end. This sentence says why the algebra proves the claim."
+      }
+     ],
+     "answer": "$(3n+2)^2-(3n-2)^2=24n$, a multiple of 24",
+     "check": "$n=1$: $25-1=24$. $n=2$: $64-16=48$. Both fit."
+    },
+    {
+     "k": "steps",
+     "title": "The shape of every proof",
+     "items": [
+      "Say what each letter stands for.",
+      "Start from what is given, not from what you want.",
+      "Make one change at a time, each with a reason you could defend.",
+      "Finish with a sentence that states what has been proved."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This method, going from known facts to the result by logic, is called proof by deduction. The other methods on this page are ways of organising the same thing."
+    }
+   ]
+  },
+  {
+   "id": "connectives",
+   "title": "“If … then”, “if and only if”, and their symbols",
+   "codes": [
+    "1.01b"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "$P\\Rightarrow Q$",
+     "t": "If $P$ is true then $Q$ is true. Read it as “$P$ implies $Q$”. It does not claim that $P$ is true, and it says nothing about what happens when $P$ is false."
+    },
+    {
+     "k": "def",
+     "term": "$P\\Leftarrow Q$",
+     "t": "The same idea in the other direction: if $Q$ is true then $P$ is true."
+    },
+    {
+     "k": "def",
+     "term": "$P\\Leftrightarrow Q$",
+     "t": "Both directions hold. $P$ is true exactly when $Q$ is true. Read it as “if and only if”."
+    },
+    {
+     "k": "text",
+     "t": "Take $x=4$ and $x^2=16$. If $x=4$, then $x^2=16$. So $x=4\\Rightarrow x^2=16$. But $x^2=16$ does not force $x=4$, because $x$ could be $-4$. So the arrow only goes one way."
+    },
+    {
+     "k": "def",
+     "term": "Converse",
+     "t": "The converse of $P\\Rightarrow Q$ is $Q\\Rightarrow P$. One can be true while the other is false, so a proof of one is not a proof of the other."
+    },
+    {
+     "k": "steps",
+     "title": "To choose the symbol",
+     "items": [
+      "Suppose the left statement is true. Must the right one be true? If so, there is an arrow to the right.",
+      "Suppose the right statement is true. Must the left one be true? If so, there is an arrow to the left.",
+      "If both work, write $\\Leftrightarrow$. To rule a direction out, name one value that breaks it."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Choose the symbol",
+     "q": "Put $\\Rightarrow$, $\\Leftarrow$ or $\\Leftrightarrow$ between each pair, where $x$ is real. (i) $x^2=7x$ and $x=7$. (ii) $x>5$ and $x^2>25$. (iii) $x^3=8$ and $x=2$.",
+     "start": "Test both directions every time. Solve the equations fully before you decide.",
+     "lines": [
+      {
+       "w": "x^2=7x\\ \\Leftrightarrow\\ x(x-7)=0\\ \\Leftrightarrow\\ x=0\\text{ or }x=7",
+       "kind": "math",
+       "why": "(i) The left side has two solutions, so it does not force $x=7$."
+      },
+      {
+       "w": "x^2=7x\\ \\Leftarrow\\ x=7",
+       "kind": "math",
+       "why": "But if $x=7$, both sides are 49. Only this direction works."
+      },
+      {
+       "w": "x>5\\ \\Rightarrow\\ x^2>25",
+       "kind": "math",
+       "why": "(ii) Squaring a number bigger than 5 gives more than 25. The other way fails: $x=-6$ has $x^2=36$, and $-6$ is not greater than 5."
+      },
+      {
+       "w": "x^3=8\\ \\Leftrightarrow\\ x=2",
+       "kind": "math",
+       "why": "(iii) A bigger number always has a bigger cube, even for negative numbers. So only $x=2$ has the cube 8, and both directions hold."
+      }
+     ],
+     "answer": "(i) $\\Leftarrow$ (ii) $\\Rightarrow$ (iii) $\\Leftrightarrow$",
+     "check": "The value that breaks (i) is $x=0$, and the value that breaks (ii) is $x=-6$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Dividing $x^2=7x$ by $x$ to get $x=7$, then writing $\\Leftrightarrow$",
+     "right": "Factorise, and keep $x=0$",
+     "why": "You can divide only by something that is not 0. Dividing by $x$ throws away the case $x=0$."
+    },
+    {
+     "k": "text",
+     "t": "Trigonometry gives more one-way arrows, because many angles share the same sine. $x=30^\\circ\\Rightarrow\\sin x=\\frac12$ is true. The reverse is not, because $\\sin150^\\circ=\\frac12$ as well. If you are asked why $\\Leftrightarrow$ is wrong, name a value like this one. “There are other values” is too vague."
+    },
+    {
+     "k": "text",
+     "t": "To correct a false $\\Leftrightarrow$, you can keep only the direction that is true. Or you can change one side until both directions hold, such as $x^2=16\\Leftrightarrow x=4\\text{ or }x=-4$. Then the list has to be complete."
+    },
+    {
+     "k": "def",
+     "term": "$\\equiv$",
+     "t": "“Is identically equal to”, also called congruence. $\\mathrm{f}(x)\\equiv\\mathrm{g}(x)$ means the two sides are equal for every value of $x$. An equation such as $x^2=16$ is true only for some values."
+    },
+    {
+     "k": "text",
+     "t": "So $(x+3)^2\\equiv x^2+6x+9$ is an identity. $(x+3)^2=x^2+9$ is only an equation, true when $x=0$ and at no other value."
+    }
+   ]
+  },
+  {
+   "id": "identities",
+   "title": "Proving that two expressions are always equal",
+   "codes": [
+    "1.01a",
+    "1.01b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To prove an identity, start with one side. Change it one step at a time until it becomes the other side. Usually start with the more complicated side, because it is easier to simplify than to complicate."
+    },
+    {
+     "k": "example",
+     "title": "A fact about right-angled triangles",
+     "q": "Prove that $(m^2-n^2)^2+(2mn)^2\\equiv(m^2+n^2)^2$. Hence give a right-angled triangle with integer sides by using $m=5$, $n=2$.",
+     "start": "The left side has two terms to expand and combine, so start there. Aim for a perfect square.",
+     "lines": [
+      {
+       "w": "(m^2-n^2)^2+(2mn)^2=m^4-2m^2n^2+n^4+4m^2n^2",
+       "kind": "math",
+       "why": "Square each bracket. The first one has a middle term, $-2m^2n^2$."
+      },
+      {
+       "w": "=m^4+2m^2n^2+n^4",
+       "kind": "math",
+       "why": "$-2m^2n^2+4m^2n^2=2m^2n^2$."
+      },
+      {
+       "w": "=(m^2+n^2)^2",
+       "kind": "math",
+       "why": "This is the pattern $a^2+2ab+b^2=(a+b)^2$, with $a=m^2$ and $b=n^2$."
+      },
+      {
+       "w": "m=5,\\ n=2:\\ \\ 21^2+20^2=29^2",
+       "kind": "math",
+       "why": "$25-4=21$, $2\\times5\\times2=20$ and $25+4=29$. By Pythagoras’ theorem, sides 20, 21 and 29 make a right angle."
+      }
+     ],
+     "answer": "The two sides are equal for all $m$ and $n$. The triangle has sides 20, 21 and 29",
+     "check": "$441+400=841=29^2$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing the identity at the top, then changing both sides until you reach $0=0$",
+     "right": "Work down from one side only, and stop when you reach the other",
+     "why": "If you start by writing the result, you are assuming it. False statements can also lead to true ones: $1=-1$ is false, but squaring both sides gives $1=1$."
+    },
+    {
+     "k": "text",
+     "t": "If both sides are complicated, there is a safe way. Simplify the left side on its own, then the right side on its own, and show that both reach the same expression."
+    },
+    {
+     "k": "text",
+     "t": "Trigonometric identities are proved in the same way. You start from one side and use known identities to reach the other. The logic is all here, and the identities come later."
+    }
+   ]
+  },
+  {
+   "id": "whole-numbers",
+   "title": "Proving facts about all whole numbers",
+   "codes": [
+    "1.01a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Most proof questions are about types of integer. First write the type in algebra. Then rearrange until the result has the form you want."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To say",
+      "Write, with $n$ an integer"
+     ],
+     "rows": [
+      [
+       "An even number",
+       "$2n$"
+      ],
+      [
+       "An odd number",
+       "$2n+1$"
+      ],
+      [
+       "Three consecutive integers",
+       "$n,\\ n+1,\\ n+2$"
+      ],
+      [
+       "Three consecutive even numbers",
+       "$2n,\\ 2n+2,\\ 2n+4$"
+      ],
+      [
+       "Three consecutive multiples of 7",
+       "$7n,\\ 7n+7,\\ 7n+14$"
+      ],
+      [
+       "Any two odd numbers",
+       "$2m+1$ and $2n+1$, with $m$ and $n$ integers"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "At the end, use the same definitions backwards. To show that a result is a multiple of 6, take out a factor of 6 and say that the bracket is an integer."
+    },
+    {
+     "k": "example",
+     "title": "Always one thing, never another",
+     "q": "Prove that the sum of any four consecutive even numbers is a multiple of 4, but never a multiple of 8.",
+     "start": "Write the four numbers with one letter. For “never a multiple of 8”, show that there is always something left over.",
+     "lines": [
+      {
+       "w": "Let the numbers be $2n$, $2n+2$, $2n+4$ and $2n+6$, where $n$ is an integer.",
+       "kind": "text",
+       "why": "Consecutive even numbers go up in 2s."
+      },
+      {
+       "w": "2n+(2n+2)+(2n+4)+(2n+6)=8n+12",
+       "kind": "math",
+       "why": "Add them. $2+4+6=12$."
+      },
+      {
+       "w": "=4(2n+3)",
+       "kind": "math",
+       "why": "Take out 4. $2n+3$ is an integer, so the sum is a multiple of 4."
+      },
+      {
+       "w": "8n+12=8(n+1)+4",
+       "kind": "math",
+       "why": "To test for 8, split off as many 8s as possible."
+      },
+      {
+       "w": "$8(n+1)$ is a multiple of 8, so the sum is always 4 more than a multiple of 8. So it is never a multiple of 8.",
+       "kind": "text",
+       "why": "The sentence about the 4 left over is needed. The algebra alone does not say it."
+      }
+     ],
+     "answer": "The sum is $4(2n+3)$, and it leaves remainder 4 when divided by 8",
+     "check": "$2+4+6+8=20=4\\times5$, and $20=2\\times8+4$."
+    },
+    {
+     "k": "example",
+     "title": "“Any two” needs two letters",
+     "q": "Prove that the difference between the squares of any two odd numbers is a multiple of 4.",
+     "start": "The two odd numbers are not connected, so they need different letters.",
+     "lines": [
+      {
+       "w": "Let the odd numbers be $2m+1$ and $2n+1$, where $m$ and $n$ are integers.",
+       "kind": "text",
+       "why": "If you used $2n+1$ and $2n+3$, you would prove it only for odd numbers next to each other."
+      },
+      {
+       "w": "(2m+1)^2-(2n+1)^2=(4m^2+4m+1)-(4n^2+4n+1)",
+       "kind": "math",
+       "why": "Expand both squares, with their middle terms."
+      },
+      {
+       "w": "=4m^2+4m-4n^2-4n",
+       "kind": "math",
+       "why": "$1-1=0$."
+      },
+      {
+       "w": "=4(m^2+m-n^2-n)",
+       "kind": "math",
+       "why": "Take out 4."
+      },
+      {
+       "w": "$m^2+m-n^2-n$ is an integer, so the difference is a multiple of 4.",
+       "kind": "text",
+       "why": "Adding, subtracting and multiplying integers always gives an integer."
+      }
+     ],
+     "answer": "The difference is $4(m^2+m-n^2-n)$",
+     "check": "$9^2-3^2=81-9=72=4\\times18$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Consecutive multiples of 7 are $7n,\\ 7n+1,\\ 7n+2$",
+     "right": "$7n,\\ 7n+7,\\ 7n+14$",
+     "why": "The next multiple of 7 is 7 further on, not 1."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$=2(3k^2+k)+1$, so it is odd”",
+     "right": "“$3k^2+k$ is an integer, so $2(3k^2+k)$ is even, and one more than an even number is odd”",
+     "why": "The reason is what the mark is for. Without it, you have only repeated the claim."
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": "Proof by exhaustion: checking every case",
+   "codes": [
+    "1.01a"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Proof by exhaustion",
+     "t": "Split all the possibilities into a list of cases that leaves nothing out. Then prove the statement in each case."
+    },
+    {
+     "k": "text",
+     "t": "It is a real proof only if the list is complete. If there are finitely many numbers, you can check each one."
+    },
+    {
+     "k": "example",
+     "title": "A short list",
+     "q": "Prove that $n^2+n+11$ is prime for every integer $n$ with $1\\le n\\le5$.",
+     "start": "There are only five values, so test them all.",
+     "lines": [
+      {
+       "w": "n=1:\\ 13\\qquad n=2:\\ 17\\qquad n=3:\\ 23",
+       "kind": "math",
+       "why": "Work out $n^2+n+11$ each time."
+      },
+      {
+       "w": "n=4:\\ 31\\qquad n=5:\\ 41",
+       "kind": "math",
+       "why": "All five values must be shown."
+      },
+      {
+       "w": "$13$, $17$, $23$, $31$ and $41$ are all prime. These are all the possible values of $n$, so the statement is true.",
+       "kind": "text",
+       "why": "Say that every case has been covered, and state the result."
+      }
+     ],
+     "answer": "Five cases, all prime",
+     "check": "At $n=10$ the expression is $121=11^2$. So the limits on $n$ matter."
+    },
+    {
+     "k": "text",
+     "t": "For all integers you cannot list values, but you can list types. Every integer is even or odd, so $n=2k$ and $n=2k+1$ cover everything. Every integer also has remainder 0, 1 or 2 when divided by 3. So $3k$, $3k+1$ and $3k+2$ cover everything too."
+    },
+    {
+     "k": "example",
+     "title": "Even and odd cases",
+     "q": "Prove that $n^2+5n+3$ is odd for every integer $n$.",
+     "start": "The claim is about odd and even, so split $n$ into even and odd.",
+     "lines": [
+      {
+       "w": "Case 1: $n$ is even, so $n=2k$ for some integer $k$.",
+       "kind": "text",
+       "why": "Say what $2k$ stands for.",
+       "mark": "E1"
+      },
+      {
+       "w": "(2k)^2+5(2k)+3=4k^2+10k+3=2(2k^2+5k+1)+1",
+       "kind": "math",
+       "why": "Split the 3 into $2+1$, so that a factor of 2 comes out."
+      },
+      {
+       "w": "$2k^2+5k+1$ is an integer, so this is one more than an even number. It is odd.",
+       "kind": "text",
+       "why": "The reason, not only the word “odd”.",
+       "mark": "E1"
+      },
+      {
+       "w": "Case 2: $n$ is odd, so $n=2k+1$ for some integer $k$.",
+       "kind": "text",
+       "why": "The only other possibility.",
+       "mark": "E1"
+      },
+      {
+       "w": "(2k+1)^2+5(2k+1)+3=4k^2+4k+1+10k+5+3",
+       "kind": "math",
+       "why": "Expand each part."
+      },
+      {
+       "w": "=4k^2+14k+9=2(2k^2+7k+4)+1",
+       "kind": "math",
+       "why": "$9=8+1$, and $8=2\\times4$."
+      },
+      {
+       "w": "$2k^2+7k+4$ is an integer, so this is odd too. Every integer is even or odd, so $n^2+5n+3$ is always odd.",
+       "kind": "text",
+       "why": "Close the case, then close the whole proof.",
+       "mark": "E1"
+      }
+     ],
+     "answer": "Both cases have the form $2\\times$ integer $+1$",
+     "check": "$n=1$ gives 9 and $n=2$ gives 17, both odd."
+    },
+    {
+     "k": "example",
+     "title": "Three cases",
+     "q": "Prove that $n^2+1$ is never a multiple of 3 when $n$ is an integer.",
+     "start": "The claim is about multiples of 3, so split $n$ by its remainder when divided by 3. Even and odd cases would not help.",
+     "lines": [
+      {
+       "w": "Every integer $n$ is $3k$, $3k+1$ or $3k+2$, for some integer $k$.",
+       "kind": "text",
+       "why": "These are the only remainders, so the list is complete."
+      },
+      {
+       "w": "(3k)^2+1=9k^2+1=3(3k^2)+1",
+       "kind": "math",
+       "why": "Remainder 1."
+      },
+      {
+       "w": "(3k+1)^2+1=9k^2+6k+2=3(3k^2+2k)+2",
+       "kind": "math",
+       "why": "Remainder 2."
+      },
+      {
+       "w": "(3k+2)^2+1=9k^2+12k+5=3(3k^2+4k+1)+2",
+       "kind": "math",
+       "why": "$5=3+2$. Remainder 2 again."
+      },
+      {
+       "w": "In every case the remainder on division by 3 is 1 or 2, never 0. So $n^2+1$ is never a multiple of 3.",
+       "kind": "text",
+       "why": "One sentence that covers all three cases."
+      }
+     ],
+     "answer": "The remainder is always 1 or 2",
+     "check": "$n=1,2,3,4$ give $2,5,10,17$, and none is a multiple of 3."
+    },
+    {
+     "k": "trap",
+     "wrong": "Testing $n=1$ to $n=20$ and calling it proof by exhaustion",
+     "right": "Use cases that cover every integer",
+     "why": "Exhaustion means no possibility is left. Twenty values out of infinitely many leaves almost all of them."
+    }
+   ]
+  },
+  {
+   "id": "counterexample",
+   "title": "Showing that a statement is false",
+   "codes": [
+    "1.01c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A statement about every number is false as soon as one number breaks it. That one number is called a counter-example."
+    },
+    {
+     "k": "def",
+     "term": "Counter-example",
+     "t": "For a statement “if $P$ then $Q$”, one case where $P$ is true and $Q$ is false."
+    },
+    {
+     "k": "text",
+     "t": "Both halves matter. If your case does not satisfy $P$, the statement never said anything about it, so it proves nothing."
+    },
+    {
+     "k": "example",
+     "title": "Show it, then say it",
+     "q": "Disprove the statement: if $a<b$, then $\\dfrac1a>\\dfrac1b$, for non-zero real numbers $a$ and $b$.",
+     "start": "It is true for positive numbers, so look at negative ones.",
+     "lines": [
+      {
+       "w": "a=-1,\\ b=2",
+       "kind": "math",
+       "why": "One negative and one positive number."
+      },
+      {
+       "w": "-1<2,\\ \\text{ so }a<b\\text{ is true}",
+       "kind": "math",
+       "why": "Check the “if” part first."
+      },
+      {
+       "w": "\\tfrac1a=-1\\ \\text{ and }\\ \\tfrac1b=\\tfrac12",
+       "kind": "math",
+       "why": "Work out both sides of the “then” part."
+      },
+      {
+       "w": "$-1<\\frac12$, so $\\frac1a>\\frac1b$ is false. The statement is false.",
+       "kind": "text",
+       "why": "Do not stop at the numbers. Say which part fails."
+      }
+     ],
+     "answer": "$a=-1$, $b=2$ is a counter-example",
+     "check": "Any negative $a$ with any positive $b$ works."
+    },
+    {
+     "k": "table",
+     "head": [
+      "If the statement is about",
+      "Try"
+     ],
+     "rows": [
+      [
+       "Squares or inequalities",
+       "Negative numbers, 0, and fractions between 0 and 1"
+      ],
+      [
+       "Primes",
+       "2, because it is even. Then larger primes one at a time"
+      ],
+      [
+       "Integers",
+       "0, 1 and negative integers"
+      ],
+      [
+       "Irrational numbers",
+       "$\\sqrt2$ with $-\\sqrt2$, or $\\sqrt2$ with itself"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Irrational numbers",
+     "q": "Is the sum of two irrational numbers always irrational? Justify your answer.",
+     "start": "Try to make the irrational parts cancel.",
+     "lines": [
+      {
+       "w": "\\sqrt2\\ \\text{ and }\\ 3-\\sqrt2\\ \\text{ are both irrational}",
+       "kind": "math",
+       "why": "If $3-\\sqrt2$ were rational, then taking it from 3 would give a rational number. But that gives $\\sqrt2$."
+      },
+      {
+       "w": "\\sqrt2+(3-\\sqrt2)=3",
+       "kind": "math",
+       "why": "The $\\sqrt2$ parts cancel."
+      },
+      {
+       "w": "3 is rational, so the sum of two irrational numbers is not always irrational.",
+       "kind": "text",
+       "why": "Finish by answering the question."
+      }
+     ],
+     "answer": "No. $\\sqrt2+(3-\\sqrt2)=3$",
+     "check": "$\\sqrt2\\times\\sqrt2=2$ does the same job for products."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$3\\times2=6$” with nothing else, to disprove “the product of two primes is odd”",
+     "right": "“$3$ and $2$ are prime and $3\\times2=6$, which is even. So the statement is false”",
+     "why": "The calculation shows a number. You must say why that number breaks the claim."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using 1 as a prime number",
+     "right": "Start from 2",
+     "why": "1 has only one positive factor, so it does not fit the definition."
+    },
+    {
+     "k": "beyond",
+     "t": "One counter-example disproves a statement about every case. The reverse is not true: failing to find a counter-example proves nothing."
+    }
+   ]
+  },
+  {
+   "id": "factors",
+   "title": "Primes, factors and conditions on integers",
+   "codes": [
+    "1.01a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A number is not prime when it is a product of two integers that are both greater than 1. Both conditions are needed. Every prime $p$ is also a product, $1\\times p$, so “it factorises” is not enough."
+    },
+    {
+     "k": "example",
+     "title": "Prove that it is not prime",
+     "q": "Prove that $9^n-4$ is not prime for any integer $n\\ge2$.",
+     "start": "$9^n=(3^n)^2$, so this is a difference of two squares. That gives two factors to examine.",
+     "lines": [
+      {
+       "w": "9^n-4=(3^n)^2-2^2",
+       "kind": "math",
+       "why": "$9^n=(3^2)^n=3^{2n}=(3^n)^2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=(3^n-2)(3^n+2)",
+       "kind": "math",
+       "why": "$a^2-b^2=(a-b)(a+b)$.",
+       "mark": "A1"
+      },
+      {
+       "w": "n\\ge2\\ \\Rightarrow\\ 3^n\\ge9\\ \\Rightarrow\\ 3^n-2\\ge7\\text{ and }3^n+2\\ge11",
+       "kind": "math",
+       "why": "This is where the condition on $n$ is used. Neither factor is 1.",
+       "mark": "M1"
+      },
+      {
+       "w": "So $9^n-4$ is a product of two integers that are both greater than 1. So it is not prime.",
+       "kind": "text",
+       "why": "Both facts go in the conclusion.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$9^n-4=(3^n-2)(3^n+2)$, with both factors greater than 1",
+     "check": "$n=2$: $77=7\\times11$. For $n=1$, $5=1\\times5$ is prime, which is why the question says $n\\ge2$."
+    },
+    {
+     "k": "text",
+     "t": "If a question asks for two distinct factors, distinct means different from each other. To show that two expressions are never equal, set them equal and see which values that needs."
+    },
+    {
+     "k": "example",
+     "title": "Two different factors",
+     "q": "$N=(3n+1)(n^2+3)$, where $n$ is an integer and $n>2$. Prove that $N$ has at least two distinct factors other than 1 and $N$.",
+     "start": "The two brackets are the factors. Show that neither is 1 or $N$, and that they are not equal.",
+     "lines": [
+      {
+       "w": "$n$ is an integer, so $3n+1$ and $n^2+3$ are integers. So both are factors of $N$.",
+       "kind": "text",
+       "why": "Say that they are factors. The product alone does not say it."
+      },
+      {
+       "w": "n>2\\ \\Rightarrow\\ 3n+1>7\\ \\text{ and }\\ n^2+3>7",
+       "kind": "math",
+       "why": "So neither factor is 1. Since they multiply to $N$, neither can be $N$ either."
+      },
+      {
+       "w": "n^2+3=3n+1\\ \\Rightarrow\\ n^2-3n+2=0",
+       "kind": "math",
+       "why": "Suppose that they are equal."
+      },
+      {
+       "w": "(n-1)(n-2)=0\\ \\Rightarrow\\ n=1\\text{ or }n=2",
+       "kind": "math",
+       "why": "These are the only values where they match."
+      },
+      {
+       "w": "Both values are impossible, because $n>2$. So the factors are different.",
+       "kind": "text",
+       "why": "The condition $n>2$ removes both."
+      }
+     ],
+     "answer": "$3n+1$ and $n^2+3$ are two distinct factors",
+     "check": "$n=3$: $10\\times12=120$. $n=2$: $7\\times7=49$, where the factors are the same."
+    },
+    {
+     "k": "text",
+     "t": "The definition also works in reverse. If a prime is written as a product of two positive integers, one of them must be 1. That turns one equation into two."
+    },
+    {
+     "k": "example",
+     "title": "Use the fact that a number is prime",
+     "q": "$m$ and $n$ are positive integers and $m^2-n^2=29$. Find $m$ and $n$.",
+     "start": "Factorise the left side. 29 is prime, so there is only one way to split it.",
+     "lines": [
+      {
+       "w": "(m-n)(m+n)=29",
+       "kind": "math",
+       "why": "Difference of two squares."
+      },
+      {
+       "w": "m-n=1,\\quad m+n=29",
+       "kind": "math",
+       "why": "29 is prime, so the factors are 1 and 29. $m+n$ is the larger one, because $n$ is positive."
+      },
+      {
+       "w": "2m=30\\ \\Rightarrow\\ m=15,\\ n=14",
+       "kind": "math",
+       "why": "Add the equations, then subtract from 29."
+      }
+     ],
+     "answer": "$m=15$, $n=14$",
+     "check": "$225-196=29$."
+    },
+    {
+     "k": "text",
+     "t": "Some questions ask which integers are allowed. Write down each condition hidden in the words, and use them one at a time."
+    },
+    {
+     "k": "example",
+     "title": "Whole and positive",
+     "q": "For which positive integers $n$ is $\\dfrac12\\left(\\dfrac{30}{n}-3\\right)$ a positive integer?",
+     "start": "“Positive integer” is two conditions: the value is whole, and it is greater than 0.",
+     "lines": [
+      {
+       "w": "For the value to be whole, $\\dfrac{30}{n}-3$ must be an even integer. So $\\dfrac{30}{n}$ must be an odd integer.",
+       "kind": "text",
+       "why": "Half of a number is whole only when the number is even. Even plus 3 is odd."
+      },
+      {
+       "w": "\\tfrac{30}{n}=1,\\ 3,\\ 5\\text{ or }15\\ \\Rightarrow\\ n=30,\\ 10,\\ 6\\text{ or }2",
+       "kind": "math",
+       "why": "These are the odd factors of 30."
+      },
+      {
+       "w": "\\text{values: }\\ -1,\\ 0,\\ 1,\\ 6",
+       "kind": "math",
+       "why": "Substitute each: for example $\\frac12(1-3)=-1$ and $\\frac12(3-3)=0$."
+      },
+      {
+       "w": "n=6\\ \\text{ or }\\ n=2",
+       "kind": "math",
+       "why": "0 and $-1$ are integers but they are not positive."
+      }
+     ],
+     "answer": "$n=2$ or $n=6$",
+     "check": "$n=2$: $\\frac12(15-3)=6$. $n=6$: $\\frac12(5-3)=1$."
+    }
+   ]
+  },
+  {
+   "id": "pictures",
+   "title": "Proofs from a picture",
+   "codes": [
+    "1.01a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some proofs use lengths and areas in place of integers. Two facts do nearly all the work. If a shape is cut into pieces, its area is the sum of their areas. If one shape fits inside another, its area is smaller."
+    },
+    {
+     "k": "example",
+     "title": "One area, found in two ways",
+     "q": "A square has side $a+b$. Four identical right-angled triangles, each with short sides $a$ and $b$ and longest side $c$, fit in its corners. They leave a tilted square of side $c$ in the middle. Prove that $a^2+b^2=c^2$.",
+     "start": "Find the area of the big square in two ways, then set them equal.",
+     "lines": [
+      {
+       "w": "\\text{whole square}=(a+b)^2",
+       "kind": "math",
+       "why": "Side squared."
+      },
+      {
+       "w": "\\text{sum of pieces}=c^2+4\\times\\tfrac12ab=c^2+2ab",
+       "kind": "math",
+       "why": "The middle square and four triangles. The middle shape has equal sides, and its angles are $90^\\circ$ because the other two angles at each corner add to $90^\\circ$."
+      },
+      {
+       "w": "(a+b)^2=c^2+2ab",
+       "kind": "math",
+       "why": "It is the same area, so the two expressions are equal."
+      },
+      {
+       "w": "a^2+2ab+b^2=c^2+2ab",
+       "kind": "math",
+       "why": "Expand the bracket."
+      },
+      {
+       "w": "a^2+b^2=c^2",
+       "kind": "math",
+       "why": "Subtract $2ab$ from both sides."
+      }
+     ],
+     "answer": "This is Pythagoras’ theorem",
+     "check": "With $a=3$, $b=4$, $c=5$: $49=25+24$."
+    },
+    {
+     "k": "example",
+     "title": "One shape inside another",
+     "q": "A circle of radius $r$ is drawn. A square with its corners on the circle fits inside it. A square with sides that touch the circle fits around it. Use areas to prove that $2<\\pi<4$.",
+     "start": "Put the three areas in order of size, then remove what they share.",
+     "lines": [
+      {
+       "w": "\\text{inner square}=4\\times\\tfrac12\\times r\\times r=2r^2",
+       "kind": "math",
+       "why": "Its diagonals cut it into four right-angled triangles with short sides $r$."
+      },
+      {
+       "w": "\\text{outer square}=(2r)^2=4r^2",
+       "kind": "math",
+       "why": "Its side is the diameter."
+      },
+      {
+       "w": "2r^2<\\pi r^2<4r^2",
+       "kind": "math",
+       "why": "The inner square is inside the circle, and the circle is inside the outer square."
+      },
+      {
+       "w": "2<\\pi<4",
+       "kind": "math",
+       "why": "Divide by $r^2$. It is positive, so the signs keep their direction. Say this."
+      }
+     ],
+     "answer": "As required",
+     "check": "$\\pi\\approx3.14$."
+    },
+    {
+     "k": "text",
+     "t": "To reach a printed result, compare what you have with what you want and ask what is different. Here it was a common factor. Then do that one thing to every part of the line."
+    }
+   ]
+  },
+  {
+   "id": "contradiction",
+   "title": "Proof by contradiction",
+   "codes": [
+    "1.01d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some statements say that something does not exist or never happens. You cannot search everywhere. So suppose that it does happen, and see what follows."
+    },
+    {
+     "k": "text",
+     "t": "Every statement is either true or false. If assuming that it is false leads, by correct steps, to something impossible, then it cannot be false. So it is true."
+    },
+    {
+     "k": "steps",
+     "title": "The four parts",
+     "items": [
+      "Assume the opposite of what you want to prove. Write “Assume that …”.",
+      "Reason correctly from that assumption.",
+      "Reach something impossible, and say what it contradicts.",
+      "Conclude that the assumption is false, so the original statement is true."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The first line must be the exact opposite. These are the common ones."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To prove",
+      "Assume"
+     ],
+     "rows": [
+      [
+       "There is no greatest even number",
+       "There is a greatest even number, $N$"
+      ],
+      [
+       "$x$ is irrational",
+       "$x$ is rational"
+      ],
+      [
+       "$\\mathrm{f}(x)\\ge2$ for every $x$",
+       "$\\mathrm{f}(x)<2$ for at least one $x$"
+      ],
+      [
+       "If $P$ then $Q$",
+       "$P$ is true and $Q$ is false"
+      ],
+      [
+       "No integers fit the equation",
+       "There are integers that fit it"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "There is no smallest one",
+     "q": "Prove by contradiction that there is no smallest positive rational number.",
+     "start": "Assume that there is one and give it a name. Then build a smaller one of the same kind.",
+     "lines": [
+      {
+       "w": "Assume that there is a smallest positive rational number. Call it $q$, so $q=\\dfrac ab$ where $a$ and $b$ are positive integers.",
+       "kind": "text",
+       "why": "The opposite of “there is no …” is “there is …”.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac q2=\\dfrac{a}{2b}",
+       "kind": "math",
+       "why": "Halving gives something smaller.",
+       "mark": "M1"
+      },
+      {
+       "w": "$a$ and $2b$ are positive integers, so $\\dfrac q2$ is a positive rational number.",
+       "kind": "text",
+       "why": "It must be the same kind of number, or there is no contradiction."
+      },
+      {
+       "w": "Also $\\dfrac q2<q$, because $q$ is positive.",
+       "kind": "text",
+       "why": "And it must be smaller."
+      },
+      {
+       "w": "This contradicts the assumption that $q$ is the smallest. So there is no smallest positive rational number.",
+       "kind": "text",
+       "why": "Name the contradiction, then state the result.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Halving any candidate gives a smaller one",
+     "check": "Read it back and look for four things: assumption, new number, why it breaks the assumption, conclusion."
+    },
+    {
+     "k": "text",
+     "t": "A question about a greatest number works the same way, but you add. If $N=7k$ were the greatest multiple of 7, then $N+7=7(k+1)$ would be a greater one."
+    },
+    {
+     "k": "example",
+     "title": "If a square is even",
+     "q": "Prove that if $n^2$ is even, then $n$ is even, where $n$ is an integer.",
+     "start": "Starting from $n^2=2k$ does not help, because you cannot take the square root neatly. So assume that $n$ is not even.",
+     "lines": [
+      {
+       "w": "Assume that $n^2$ is even and $n$ is odd, so $n=2k+1$ for some integer $k$.",
+       "kind": "text",
+       "why": "An integer that is not even is odd."
+      },
+      {
+       "w": "n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1",
+       "kind": "math",
+       "why": "Expand and take out a 2."
+      },
+      {
+       "w": "$2k^2+2k$ is an integer, so $n^2$ is odd. This contradicts the assumption that $n^2$ is even.",
+       "kind": "text",
+       "why": "No integer is both even and odd."
+      },
+      {
+       "w": "So if $n^2$ is even, then $n$ is even.",
+       "kind": "text",
+       "why": "You need this result for $\\sqrt2$."
+      }
+     ],
+     "answer": "Proved",
+     "check": "$n^2=36$ and $n=6$ are both even."
+    },
+    {
+     "k": "trap",
+     "wrong": "To prove “if $n^2$ is even then $n$ is even”, start with “let $n=2k$”",
+     "right": "Start from what is given, that $n^2$ is even",
+     "why": "Starting with $n=2k$ assumes the thing you want. It proves the converse, which is a different statement."
+    },
+    {
+     "k": "example",
+     "title": "No integers fit",
+     "q": "Prove that there are no positive integers $x$ and $y$ with $x^2-y^2=10$.",
+     "start": "Assume that there are some. The left side factorises, and 10 has only a few pairs of factors.",
+     "lines": [
+      {
+       "w": "Assume that there are positive integers $x$ and $y$ with $x^2-y^2=10$.",
+       "kind": "text",
+       "why": "The opposite of “there are no …”."
+      },
+      {
+       "w": "(x-y)(x+y)=10",
+       "kind": "math",
+       "why": "Both brackets are integers, and $x+y$ is the larger."
+      },
+      {
+       "w": "x-y=1,\\ x+y=10\\quad\\text{or}\\quad x-y=2,\\ x+y=5",
+       "kind": "math",
+       "why": "The only factor pairs of 10 are $1\\times10$ and $2\\times5$."
+      },
+      {
+       "w": "2x=11\\quad\\text{or}\\quad2x=7",
+       "kind": "math",
+       "why": "Add the two equations in each case."
+      },
+      {
+       "w": "But $2x$ is even, because $x$ is an integer, and 11 and 7 are odd. This is a contradiction, so no such integers exist.",
+       "kind": "text",
+       "why": "Both cases fail, so the assumption is false."
+      }
+     ],
+     "answer": "Proved",
+     "check": "The gaps between squares are $3,5,7,\\dots$ and sums of these in order. $16-9=7$ and $16-4=12$, so 10 is missed."
+    },
+    {
+     "k": "text",
+     "t": "Often the quickest contradiction comes from common factors. If $15a+10b=3$ with $a$ and $b$ integers, then $5(3a+2b)=3$. The left side is a multiple of 5 and 3 is not. If two integers in a question are not connected, give them different letters all the way through."
+    },
+    {
+     "k": "example",
+     "title": "An inequality",
+     "q": "Prove by contradiction that $x+\\dfrac1x\\ge2$ for every positive real number $x$.",
+     "start": "The opposite of “$\\ge2$ for every $x$” is “$<2$ for some $x$”.",
+     "lines": [
+      {
+       "w": "Assume that there is a positive real number $x$ with $x+\\dfrac1x<2$.",
+       "kind": "text",
+       "why": "State the opposite."
+      },
+      {
+       "w": "x^2+1<2x",
+       "kind": "math",
+       "why": "Multiply by $x$. It is positive, so the sign keeps its direction."
+      },
+      {
+       "w": "x^2-2x+1<0",
+       "kind": "math",
+       "why": "Subtract $2x$."
+      },
+      {
+       "w": "(x-1)^2<0",
+       "kind": "math",
+       "why": "The left side is a perfect square."
+      },
+      {
+       "w": "The square of a real number is never negative. This is a contradiction, so $x+\\dfrac1x\\ge2$ for every positive real $x$.",
+       "kind": "text",
+       "why": "State the fact that is broken."
+      }
+     ],
+     "answer": "Proved",
+     "check": "$x=1$ gives exactly 2, and $x=2$ gives $2.5$."
+    },
+    {
+     "k": "text",
+     "t": "The same plan shows that a curve has no point with some property. Suppose that there is such a point, use the equations, and reach something impossible. A negative square, such as $y^2=-3$, or a quadratic with a negative discriminant will do."
+    }
+   ]
+  },
+  {
+   "id": "irrational",
+   "title": "Proving that a root is irrational",
+   "codes": [
+    "1.01d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You are expected to know this proof and to adapt it. It rests on two facts. A fraction can always be cancelled until its top and bottom have no common factor. And if $a^2$ is even, then $a$ is even, which was proved in the last section."
+    },
+    {
+     "k": "derive",
+     "title": "$\\sqrt2$ is irrational",
+     "lines": [
+      {
+       "w": "Assume that $\\sqrt2$ is rational. Then $\\sqrt2=\\dfrac ab$, where $a$ and $b$ are positive integers with no common factor other than 1.",
+       "kind": "text",
+       "why": "The opposite of irrational is rational. “No common factor” means the fraction is fully cancelled. It looks minor, but it is what gets contradicted."
+      },
+      {
+       "w": "2=\\dfrac{a^2}{b^2}\\ \\Rightarrow\\ a^2=2b^2",
+       "kind": "math",
+       "why": "Square both sides, then multiply by $b^2$."
+      },
+      {
+       "w": "$b^2$ is an integer, so $a^2$ is even. So $a$ is even.",
+       "kind": "text",
+       "why": "$a^2$ is 2 times an integer, and an even square has an even root."
+      },
+      {
+       "w": "So $a=2k$ for some integer $k$.",
+       "kind": "text",
+       "why": "This is the definition of even."
+      },
+      {
+       "w": "(2k)^2=2b^2\\ \\Rightarrow\\ 4k^2=2b^2\\ \\Rightarrow\\ b^2=2k^2",
+       "kind": "math",
+       "why": "Substitute into $a^2=2b^2$, then divide by 2. The 2 is squared as well as the $k$."
+      },
+      {
+       "w": "So $b^2$ is even, and so $b$ is even.",
+       "kind": "text",
+       "why": "The same reasoning again."
+      },
+      {
+       "w": "$a$ and $b$ are both even, so they have a common factor of 2. This contradicts the assumption that they have no common factor other than 1.",
+       "kind": "text",
+       "why": "Name both sides of the contradiction."
+      },
+      {
+       "w": "So $\\sqrt2$ is irrational.",
+       "kind": "text",
+       "why": "State the conclusion."
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "$(2k)^2=2k^2$",
+     "right": "$(2k)^2=4k^2$",
+     "why": "The square applies to everything in the bracket. This slip stops the proof from working."
+    },
+    {
+     "k": "text",
+     "t": "For another prime, such as 7, every step is the same except one. In place of “even” you need this: if $a^2$ is a multiple of 7, then $a$ is a multiple of 7."
+    },
+    {
+     "k": "result",
+     "name": "Primes and squares",
+     "tex": "p\\text{ prime and }a^2\\text{ a multiple of }p\\ \\Rightarrow\\ a\\text{ is a multiple of }p",
+     "t": "$a^2$ is $a\\times a$. So the prime factors of $a^2$ are the prime factors of $a$, each used twice. No new prime appears. So if $p$ is a prime factor of $a^2$, it was already a prime factor of $a$.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "The word prime matters. $6^2=36$ is a multiple of 4, but 6 is not a multiple of 4. That is why the same argument does not “prove” that $\\sqrt4$ is irrational."
+    },
+    {
+     "k": "example",
+     "title": "The same proof for another prime",
+     "q": "Prove that $\\sqrt7$ is irrational.",
+     "start": "Copy the structure for $\\sqrt2$, and give the reason about primes where it is needed.",
+     "lines": [
+      {
+       "w": "Assume that $\\sqrt7=\\dfrac ab$, where $a$ and $b$ are positive integers with no common factor other than 1.",
+       "kind": "text",
+       "why": "Both conditions are needed: positive integers, and no common factor."
+      },
+      {
+       "w": "a^2=7b^2",
+       "kind": "math",
+       "why": "Square, then multiply by $b^2$."
+      },
+      {
+       "w": "$b^2$ is an integer, so $a^2$ is a multiple of 7. 7 is prime and is a factor of $a\\times a$, so it is a factor of $a$.",
+       "kind": "text",
+       "why": "Say that $a^2$ is a multiple of 7 first. Then give the reason why $a$ must be."
+      },
+      {
+       "w": "a=7k\\ \\Rightarrow\\ 49k^2=7b^2\\ \\Rightarrow\\ b^2=7k^2",
+       "kind": "math",
+       "why": "$k$ is an integer. Square the whole of $7k$, then divide by 7."
+      },
+      {
+       "w": "So $b^2$ is a multiple of 7, and by the same reasoning so is $b$.",
+       "kind": "text",
+       "why": "You can refer back. You do not need to write the reason out again."
+      },
+      {
+       "w": "So $a$ and $b$ have a common factor of 7. This contradicts the assumption, so $\\sqrt7$ is irrational.",
+       "kind": "text",
+       "why": "Three points: common factor, contradiction, conclusion."
+      }
+     ],
+     "answer": "Proved",
+     "check": "Do not mention even and odd here. They belong to $\\sqrt2$ only."
+    },
+    {
+     "k": "example",
+     "title": "Use one irrational number to get another",
+     "q": "Given that $\\sqrt2$ is irrational, prove that $5+3\\sqrt2$ is irrational.",
+     "start": "Assume that it is rational, then rearrange for $\\sqrt2$.",
+     "lines": [
+      {
+       "w": "Assume that $5+3\\sqrt2=\\dfrac ab$, where $a$ and $b$ are integers and $b\\ne0$.",
+       "kind": "text",
+       "why": "No common factor condition is needed this time."
+      },
+      {
+       "w": "3\\sqrt2=\\dfrac ab-5=\\dfrac{a-5b}{b}",
+       "kind": "math",
+       "why": "Subtract 5, over a common bottom."
+      },
+      {
+       "w": "\\sqrt2=\\dfrac{a-5b}{3b}",
+       "kind": "math",
+       "why": "Divide by 3."
+      },
+      {
+       "w": "$a-5b$ and $3b$ are integers and $3b\\ne0$, so $\\sqrt2$ is rational. This contradicts the given fact, so $5+3\\sqrt2$ is irrational.",
+       "kind": "text",
+       "why": "An integer over a non-zero integer is what rational means."
+      }
+     ],
+     "answer": "Proved",
+     "check": "The contradiction is with a fact you were given, so quote it."
+    }
+   ]
+  },
+  {
+   "id": "primes",
+   "title": "Proving that there are infinitely many primes",
+   "codes": [
+    "1.01d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The primes start $2,3,5,7,11,13,\\dots$ and get rarer. Do they ever stop? Euclid proved around 300 BC that they do not. You are expected to know his argument."
+    },
+    {
+     "k": "text",
+     "t": "It rests on one fact: every integer greater than 1 has at least one prime factor. If the integer is prime, that factor is itself. If not, split it into smaller factors and keep splitting. The factors get smaller each time, so this must stop, and it stops at primes."
+    },
+    {
+     "k": "text",
+     "t": "Try the main step with a short list. Suppose that someone says that 2, 3 and 5 are the only primes. Work out $2\\times3\\times5+1=31$. Dividing 31 by 2, by 3 or by 5 leaves remainder 1. So 31 has a prime factor that is not on their list."
+    },
+    {
+     "k": "derive",
+     "title": "There are infinitely many primes",
+     "lines": [
+      {
+       "w": "Assume that there are only finitely many primes. List them all: $p_1,p_2,\\dots,p_n$.",
+       "kind": "text",
+       "why": "The opposite of infinitely many is finitely many. A finite list can be written out in full."
+      },
+      {
+       "w": "N=p_1p_2\\cdots p_n+1",
+       "kind": "math",
+       "why": "Multiply every prime on the list, then add 1."
+      },
+      {
+       "w": "Dividing $N$ by any prime on the list leaves remainder 1.",
+       "kind": "text",
+       "why": "$p_1p_2\\cdots p_n$ is a multiple of each of them, and there is 1 left over."
+      },
+      {
+       "w": "So no prime on the list is a factor of $N$.",
+       "kind": "text",
+       "why": "A factor leaves remainder 0."
+      },
+      {
+       "w": "But $N>1$, so $N$ has a prime factor. That prime is not on the list.",
+       "kind": "text",
+       "why": "This uses the fact above."
+      },
+      {
+       "w": "This contradicts the assumption that the list contains every prime. So there are infinitely many primes.",
+       "kind": "text",
+       "why": "Name the contradiction and conclude."
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "“$N$ is a new prime number”",
+     "right": "“$N$ has a prime factor that is not on the list”",
+     "why": "$N$ does not have to be prime. $2\\times3\\times5\\times7\\times11\\times13+1=30031=59\\times509$. The new primes here are 59 and 509."
+    },
+    {
+     "k": "text",
+     "t": "The proof does not give a formula for primes. It shows that any finite list you write down is incomplete."
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Finding the mistake in an argument",
+   "codes": [
+    "1.01a",
+    "1.01c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions show a faulty proof and ask what is wrong. Read one line at a time. For each line ask whether it must follow from the lines before it. If the final claim is false, put a counter-example through the argument and find the first line where it fails."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the argument does",
+      "Why it fails"
+     ],
+     "rows": [
+      [
+       "Checks some examples and says “always”",
+       "The untested cases could be different"
+      ],
+      [
+       "Divides by an expression that could be 0",
+       "It loses a solution, or it proves nonsense"
+      ],
+      [
+       "Squares both sides, then trusts every answer",
+       "Squaring only gives $\\Rightarrow$. False answers can appear"
+      ],
+      [
+       "Starts from the thing to be proved",
+       "It proves the converse, or nothing"
+      ],
+      [
+       "Uses one letter for two unrelated integers",
+       "It covers only special pairs"
+      ],
+      [
+       "Says “it is a product, so it is not prime”",
+       "One factor could be 1"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find the error",
+     "q": "Sam writes: “$n^2-1=(n-1)(n+1)$. This is a product of two integers. So $n^2-1$ is never prime for any integer $n>1$.” Explain the error, and say when Sam is right.",
+     "start": "The first line is correct algebra. So test the step from “product” to “never prime”.",
+     "lines": [
+      {
+       "w": "n=2:\\ 2^2-1=3",
+       "kind": "math",
+       "why": "Put a small value through. 3 is prime, so the claim is false."
+      },
+      {
+       "w": "3=1\\times3",
+       "kind": "math",
+       "why": "Look at the factors for this value. One of them is 1."
+      },
+      {
+       "w": "The error is that one factor could be 1. When $n-1=1$, the product is $1\\times(n+1)$, which can be prime.",
+       "kind": "text",
+       "why": "Point to the exact step, and say what was not considered."
+      },
+      {
+       "w": "If $n>2$, both factors are greater than 1, so $n^2-1$ is not prime.",
+       "kind": "text",
+       "why": "This repairs the argument."
+      }
+     ],
+     "answer": "Sam did not consider $n-1=1$. The claim is true for $n>2$",
+     "check": "$n=3$ gives $8=2\\times4$ and $n=4$ gives $15=3\\times5$."
+    },
+    {
+     "k": "example",
+     "title": "An answer that should not be there",
+     "q": "Solve $\\sqrt{x+6}=x$, and explain why one of the values you find is not a solution.",
+     "start": "To remove the root you must square. That step goes one way only, so check at the end.",
+     "lines": [
+      {
+       "w": "\\sqrt{x+6}=x\\ \\Rightarrow\\ x+6=x^2",
+       "kind": "math",
+       "why": "Equal numbers have equal squares. But equal squares do not mean equal numbers, so this is $\\Rightarrow$ and not $\\Leftrightarrow$."
+      },
+      {
+       "w": "x^2-x-6=0\\ \\Rightarrow\\ (x-3)(x+2)=0",
+       "kind": "math",
+       "why": "Rearrange and factorise."
+      },
+      {
+       "w": "x=3:\\ \\sqrt9=3\\qquad x=-2:\\ \\sqrt4=2\\ne-2",
+       "kind": "math",
+       "why": "Test both in the original equation."
+      },
+      {
+       "w": "$x=3$ only. $x=-2$ solves the squared equation, but not the original one, because $\\sqrt{\\phantom x}$ is never negative.",
+       "kind": "text",
+       "why": "Give the reason, not only the rejection."
+      }
+     ],
+     "answer": "$x=3$",
+     "check": "$x=-2$ solves $-\\sqrt{x+6}=x$, which has the same square."
+    },
+    {
+     "k": "trap",
+     "wrong": "Saying that a proof by contradiction is wrong because it starts with something false",
+     "right": "Look for a wrong step later on",
+     "why": "Assuming the opposite is how the method works. The assumption is meant to turn out false."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Prove a fact about integers",
+    "asked": "“Prove that the sum of … is always a multiple of …”",
+    "do": [
+     "Write the numbers in algebra, and say that the letters are integers. Unconnected numbers get different letters.",
+     "Expand and collect.",
+     "Take out the factor you want. For “never a multiple”, show what is left over.",
+     "Say why the bracket is an integer, and state the result."
+    ],
+    "refs": [
+     "p1-jun2022 2(c)",
+     "p1-jun2024 3(c)"
+    ]
+   },
+   {
+    "name": "Prove by cases",
+    "asked": "“Prove that … is odd for all positive integers”, “prove by exhaustion”, or a hint about remainders.",
+    "do": [
+     "Choose cases that match the claim: even and odd, or remainders on division by 3.",
+     "Say what each case is, then substitute.",
+     "Write each result as a multiple plus a remainder, and explain it.",
+     "Say that all the cases are covered."
+    ],
+    "refs": [
+     "p1-jun2018 4",
+     "p2-jun2022 7(a)"
+    ]
+   },
+   {
+    "name": "Prove that it is not prime, or find its factors",
+    "asked": "“Prove that $K$ is not prime”, “prove that $K$ has two distinct factors”, or “find $S$, given that … is prime.”",
+    "do": [
+     "Factorise, often as a difference of two squares.",
+     "Use the condition on $n$ to show that each factor is greater than 1.",
+     "For distinct factors, set them equal and reject the solutions.",
+     "If the number is prime, put one factor equal to 1."
+    ],
+    "refs": [
+     "p2-jun2019 6",
+     "p2-nov2021 8(b)",
+     "p2-jun2018 5(iii)"
+    ]
+   },
+   {
+    "name": "Disprove with a counter-example",
+    "asked": "“Find a counter-example”, or “give an example to show that this is not true.”",
+    "do": [
+     "Pick a value that fits the “if” part.",
+     "Work out the “then” part.",
+     "Say in words that it is false."
+    ],
+    "refs": [
+     "p1-jun2022 2(a)",
+     "p1-jun2024 3(a)",
+     "p2-jun2018 5(i)"
+    ]
+   },
+   {
+    "name": "Choose or correct a symbol",
+    "asked": "“Write one of the symbols $\\Rightarrow$, $\\Leftarrow$, $\\Leftrightarrow$ in each box”, or “explain why this statement is wrong.”",
+    "do": [
+     "Solve each statement fully.",
+     "Test each direction on its own.",
+     "To explain, name one value that breaks a direction."
+    ],
+    "refs": [
+     "p1-jun2022 2(b)(i)",
+     "p1-jun2022 2(b)(ii)",
+     "p1-jun2024 3(b)(i)",
+     "p1-jun2024 3(b)(ii)",
+     "p1-jun2024 3(b)(iii)"
+    ]
+   },
+   {
+    "name": "Prove by contradiction",
+    "asked": "“Prove by contradiction that there is no greatest …”, or “prove that … is never equal to …”",
+    "do": [
+     "Write “Assume that …” with the exact opposite.",
+     "Use any earlier part, and give unconnected integers different letters.",
+     "Reach something impossible and say what it contradicts.",
+     "State the original result."
+    ],
+    "refs": [
+     "p1-nov2020 4",
+     "p1-specimen 6",
+     "p2-jun2023 7(b)"
+    ]
+   },
+   {
+    "name": "Irrationality of a root",
+    "asked": "“State the conditions on $a$ and $b$”, “explain why $a$ is a multiple of 5”, or “complete the proof.”",
+    "do": [
+     "Positive integers, with no common factor other than 1.",
+     "Say that $a^2$ is a multiple first. Then use the fact that the number is prime.",
+     "Substitute $a=5k$, with the 5 squared, to show the same for $b$.",
+     "Common factor, contradiction, irrational: write all three."
+    ],
+    "refs": [
+     "p1-jun2025 11(a)",
+     "p1-jun2025 11(b)",
+     "p1-jun2025 11(c)"
+    ]
+   },
+   {
+    "name": "Prove an implication or find conditions",
+    "asked": "“Prove that $a^2-4b=2\\Rightarrow a$ is even”, or “determine the values of $n$ for which …”",
+    "do": [
+     "Start from the left-hand statement.",
+     "List each condition in the words, such as whole and positive.",
+     "Deal with them one at a time, with a reason for each.",
+     "Check the smallest value, because it is often the exception."
+    ],
+    "refs": [
+     "p2-jun2023 7(a)",
+     "p2-nov2020 5(a)",
+     "p2-jun2024 7(b)"
+    ]
+   },
+   {
+    "name": "Prove an identity or a geometric result",
+    "asked": "“Prove that … $=$ …”, “show that these are the sides of a right-angled triangle”, or “by considering areas, show that …”",
+    "do": [
+     "Start from one side, or write one area in two ways.",
+     "Change one thing at a time towards the printed form.",
+     "For an inequality, say why the thing you divide by is positive.",
+     "Finish with the statement you were asked for."
+    ],
+    "refs": [
+     "p2-nov2020 5(b)",
+     "p1-nov2021 10(a)(iii)",
+     "p2-jun2018 4",
+     "p3-jun2019 5(a)",
+     "p3-jun2025 6(b)"
+    ]
+   },
+   {
+    "name": "Show that there is no such point",
+    "asked": "“Show that there are no points on the curve where …”",
+    "do": [
+     "Suppose that there is one, and write both equations it must satisfy.",
+     "Treat every case, including a value of 0.",
+     "End each case with a negative square or a negative discriminant, and then conclude."
+    ],
+    "refs": [
+     "p1-jun2022 7"
+    ]
+   },
+   {
+    "name": "Find the error in a proof",
+    "asked": "“Explain the error in this proof.”",
+    "do": [
+     "Put a known example through each line.",
+     "Name the first step that does not have to be true.",
+     "Say what was not considered."
+    ],
+    "refs": [
+     "p2-jun2018 5(ii)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Setting up odd and even",
+    "write": "$n$ is odd, so $n=2k+1$ where $k$ is an integer.",
+    "why": "It says which case this is and what the letter means. Using $2k+1$ with no explanation has cost marks."
+   },
+   {
+    "for": "Why a result is a multiple",
+    "write": "$2n+3$ is an integer, so $8(2n+3)$ is a multiple of 8.",
+    "why": "The factor alone is not enough. The bracket must be an integer."
+   },
+   {
+    "for": "Why a result is never a multiple",
+    "write": "$4(m^2+n)+2$ is always 2 more than a multiple of 4, so it is never a multiple of 4.",
+    "why": "It says what the 2 left over means."
+   },
+   {
+    "for": "Finishing a counter-example",
+    "write": "$2$ and $5$ are prime, but $2\\times5=10$ is even. So the statement is false.",
+    "why": "It shows that the “if” part holds, that the “then” part fails, and what follows."
+   },
+   {
+    "for": "Why two statements are not equivalent",
+    "write": "$x=0$ also satisfies $x^2=5x$, so $x^2=5x$ does not imply $x=5$.",
+    "why": "It names the value that breaks the arrow."
+   },
+   {
+    "for": "Closing a proof by exhaustion",
+    "write": "Every integer is even or odd, so the result is true for all integers.",
+    "why": "It says that no case is missing."
+   },
+   {
+    "for": "The conditions on $a$ and $b$",
+    "write": "$a$ and $b$ are positive integers with no common factor other than 1.",
+    "why": "“Integers” alone leaves out $b\\ne0$. The condition is on the two numbers, not on the fraction."
+   },
+   {
+    "for": "Why $a$ is a multiple of $p$",
+    "write": "$a^2=11b^2$ and $b^2$ is an integer, so $a^2$ is a multiple of 11. 11 is prime, so it must be a factor of $a$.",
+    "why": "It gives both steps and uses the word prime."
+   },
+   {
+    "for": "Ending a contradiction",
+    "write": "$N+3$ is a multiple of 3 and is greater than $N$. This contradicts the assumption that $N$ is the greatest multiple of 3. So there is no greatest multiple of 3.",
+    "why": "It says why it is the right kind of number, why it is greater, what is contradicted, and the result."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Testing values and calling it a proof",
+    "fix": "Use a letter, or cases that cover every integer.",
+    "refs": [
+     "p2-jun2019 6",
+     "p2-jun2022 7(a)",
+     "p2-nov2021 8(b)",
+     "p1-nov2020 4"
+    ]
+   },
+   {
+    "slip": "Using $2k$ and $2k+1$ without saying what they stand for",
+    "fix": "Write “$n$ is even, so $n=2k$ where $k$ is an integer”.",
+    "refs": [
+     "p1-jun2018 4"
+    ]
+   },
+   {
+    "slip": "Using one letter, or consecutive numbers, for “any two” integers",
+    "fix": "Use $2m+1$ and $2n+1$.",
+    "refs": [
+     "p1-jun2024 3(c)",
+     "p2-jun2023 7(b)"
+    ]
+   },
+   {
+    "slip": "Consecutive multiples written 1 apart",
+    "fix": "Multiples of 4 go up in 4s: $4n,\\ 4n+4,\\ 4n+8$.",
+    "refs": [
+     "p1-jun2022 2(c)"
+    ]
+   },
+   {
+    "slip": "Writing a counter-example and stopping",
+    "fix": "Say which part of the statement is false.",
+    "refs": [
+     "p1-jun2022 2(a)",
+     "p1-jun2024 3(a)"
+    ]
+   },
+   {
+    "slip": "Treating 1 as a prime",
+    "fix": "The smallest prime is 2.",
+    "refs": [
+     "p1-jun2024 3(a)"
+    ]
+   },
+   {
+    "slip": "Losing $x=0$ when choosing an arrow",
+    "fix": "Factorise. Never divide by something that could be 0.",
+    "refs": [
+     "p1-jun2024 3(b)(i)"
+    ]
+   },
+   {
+    "slip": "Proving the converse, by starting from what you want",
+    "fix": "Start from the statement at the tail of the arrow.",
+    "refs": [
+     "p2-jun2023 7(a)"
+    ]
+   },
+   {
+    "slip": "Factorising and stopping",
+    "fix": "Show that both factors are greater than 1. If the question says distinct, show that they are different.",
+    "refs": [
+     "p2-jun2019 6",
+     "p2-nov2021 8(b)"
+    ]
+   },
+   {
+    "slip": "Forgetting that 0 is not positive",
+    "fix": "Test the smallest value. For example, $n=1$ makes $n^2-1$ equal to 0.",
+    "refs": [
+     "p2-nov2020 5(a)"
+    ]
+   },
+   {
+    "slip": "Saying “$a^2$ is a multiple of 5, so $a$ is too” with no reason",
+    "fix": "Say that 5 is prime.",
+    "refs": [
+     "p1-jun2025 11(b)"
+    ]
+   },
+   {
+    "slip": "Writing $(5k)^2$ as $5k^2$",
+    "fix": "$(5k)^2=25k^2$.",
+    "refs": [
+     "p1-jun2025 11(c)"
+    ]
+   },
+   {
+    "slip": "Leaving out the opening assumption or the closing contradiction",
+    "fix": "Check for all four parts before you move on.",
+    "refs": [
+     "p1-nov2020 4",
+     "p1-specimen 6",
+     "p1-jun2025 11(c)"
+    ]
+   },
+   {
+    "slip": "Calling the opening assumption the mistake",
+    "fix": "Assuming the opposite is allowed. Look at the later steps.",
+    "refs": [
+     "p2-jun2018 5(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Prove that the product of any two odd numbers is odd. What do you write first?",
+   "options": [
+    "$3\\times5=15$, which is odd",
+    "Let the numbers be $2m+1$ and $2n+1$, where $m$ and $n$ are integers",
+    "Let the numbers be $2n+1$ and $2n+3$, where $n$ is an integer",
+    "Let the product be $2k+1$, where $k$ is an integer"
+   ],
+   "right": 1,
+   "why": "“Any two” means that they are unconnected, so they need two letters.",
+   "wrong": {
+    "0": "One example cannot prove a claim about all odd numbers.",
+    "2": "This covers only consecutive odd numbers.",
+    "3": "This assumes the result."
+   }
+  },
+  {
+   "q": "Prove that $n^2$ is never of the form $5k+2$. Which cases should you use?",
+   "options": [
+    "$n$ even and $n$ odd",
+    "$n=1,2,3,4,5$",
+    "$n=5m,\\ 5m+1,\\ 5m+2,\\ 5m+3,\\ 5m+4$",
+    "$n$ prime and $n$ not prime"
+   ],
+   "right": 2,
+   "why": "The claim is about remainders on division by 5, so split $n$ by that remainder. The five cases cover every integer.",
+   "wrong": {
+    "0": "The cases are complete, but they say nothing about division by 5.",
+    "1": "This leaves out every integer above 5.",
+    "3": "This does not give you an expression to square."
+   }
+  },
+  {
+   "q": "Prove by contradiction that there is no greatest odd number. What is the first line?",
+   "options": [
+    "Assume that there is no greatest odd number",
+    "Assume that there is a greatest odd number, $N$",
+    "Assume that $N$ is even",
+    "Let $N=99$, then $N+2=101$"
+   ],
+   "right": 1,
+   "why": "Assume the exact opposite, and name the number so that you can use it.",
+   "wrong": {
+    "0": "This is what you want to prove.",
+    "2": "This is not the opposite of the claim.",
+    "3": "One numerical example says nothing about every odd number."
+   }
+  },
+  {
+   "q": "Which symbol goes between $x^2=2x$ and $x=2$? What do you do first?",
+   "options": [
+    "Divide both sides by $x$",
+    "Write $\\Leftrightarrow$, because $2^2=2\\times2$",
+    "Take the square root of both sides",
+    "Solve $x^2-2x=0$ fully"
+   ],
+   "right": 3,
+   "why": "The solutions are 0 and 2. So the left does not force $x=2$, and the symbol is $\\Leftarrow$.",
+   "wrong": {
+    "0": "This loses $x=0$, the value that decides the answer.",
+    "1": "That checks one direction only.",
+    "2": "This gives $x=\\pm\\sqrt{2x}$, which is no easier."
+   }
+  },
+  {
+   "q": "Prove that $4^n-9$ is not prime for integers $n\\ge3$. What do you do first?",
+   "options": [
+    "Write it as $(2^n-3)(2^n+3)$",
+    "Show that it is odd",
+    "Work out $n=3$, $n=4$ and $n=5$",
+    "Assume that it is prime and divide by 4"
+   ],
+   "right": 0,
+   "why": "$4^n=(2^n)^2$, so it is a difference of two squares. Then show that $2^n-3>1$.",
+   "wrong": {
+    "1": "Most primes are odd, so this proves nothing.",
+    "2": "Examples cannot cover every $n$.",
+    "3": "$4^n-9$ is not a multiple of 4, so dividing gives nothing useful."
+   }
+  },
+  {
+   "q": "Prove: if $a^2=6b+3$ for integers $a$ and $b$, then $a$ is odd. What do you do first?",
+   "options": [
+    "Let $a=2k+1$",
+    "Try $b=1$, so $a=3$",
+    "Take the square root of both sides",
+    "Write $6b+3=2(3b+1)+1$"
+   ],
+   "right": 3,
+   "why": "Start from what is given. This shows that $a^2$ is odd. An even $a$ would have an even square, so $a$ is odd.",
+   "wrong": {
+    "0": "This assumes what you have to prove.",
+    "1": "One example is not a proof.",
+    "2": "$a=\\pm\\sqrt{6b+3}$ does not tell you whether $a$ is odd."
+   }
+  },
+  {
+   "q": "In a proof that $\\sqrt{11}$ is irrational you have $a^2=11b^2$. What do you write next?",
+   "options": [
+    "So $a^2$ is even, so $a$ is even",
+    "So $a=11b$",
+    "So $a^2$ is a multiple of 11. 11 is prime, so $a$ is a multiple of 11",
+    "So $\\dfrac{a}{b}=\\sqrt{11}$"
+   ],
+   "right": 2,
+   "why": "It states the fact about $a^2$, gives the reason, and gives the fact about $a$.",
+   "wrong": {
+    "0": "This is copied from $\\sqrt2$. $11b^2$ does not have to be even.",
+    "1": "The square root of $11b^2$ is $\\sqrt{11}\\,b$, not $11b$.",
+    "3": "This goes back to the line you came from."
+   }
+  },
+  {
+   "q": "Disprove: if $n$ is prime, then $n+2$ is prime or $n+4$ is prime. What do you look for?",
+   "options": [
+    "A number $n$ that is not prime, such as 8",
+    "A prime $n$ where $n+2$ is not prime",
+    "A prime $n$ where neither $n+2$ nor $n+4$ is prime",
+    "A proof that uses $n=2k+1$"
+   ],
+   "right": 2,
+   "why": "The “if” part must be true, and the whole “then” part must be false. $n=23$ works, because $25$ and $27$ are not prime.",
+   "wrong": {
+    "0": "The statement says nothing about numbers that are not prime.",
+    "1": "$n+4$ could still be prime, and then the statement holds.",
+    "3": "A single counter-example is enough, and is far quicker."
+   }
+  },
+  {
+   "q": "Prove that $\\dfrac{1}{n}-\\dfrac{1}{n+1}\\equiv\\dfrac{1}{n(n+1)}$. What do you do first?",
+   "options": [
+    "Put $n=1$ in both sides",
+    "Multiply both sides by $n(n+1)$",
+    "Write the left side over the common bottom $n(n+1)$",
+    "Set the left side equal to 0"
+   ],
+   "right": 2,
+   "why": "Start from one side: $\\dfrac{(n+1)-n}{n(n+1)}=\\dfrac1{n(n+1)}$, which is the other side.",
+   "wrong": {
+    "0": "This checks one value only.",
+    "1": "Working on both sides at once starts from the result you are meant to prove.",
+    "3": "An identity is about all values. It is not an equation to solve."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Rational number",
+   "back": "A number that can be written $\\dfrac ab$, where $a$ and $b$ are integers and $b\\ne0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Prime number",
+   "back": "An integer greater than 1 whose only positive factors are 1 and itself. 1 is not prime. 2 is the only even prime.",
+   "status": "learn"
+  },
+  {
+   "front": "$P\\Rightarrow Q$",
+   "back": "If $P$ is true then $Q$ is true. It says nothing about $Q\\Rightarrow P$.",
+   "status": "learn"
+  },
+  {
+   "front": "$P\\Leftrightarrow Q$",
+   "back": "Both directions hold: “if and only if”.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\equiv$",
+   "back": "Equal for every value of the letter.",
+   "status": "learn"
+  },
+  {
+   "front": "Any two odd numbers",
+   "back": "$2m+1$ and $2n+1$, with $m$ and $n$ integers. Two letters, because they are not connected.",
+   "status": "derive"
+  },
+  {
+   "front": "Proof by exhaustion",
+   "back": "Split into cases that leave nothing out, prove each case, and say that the list is complete.",
+   "status": "learn"
+  },
+  {
+   "front": "Counter-example",
+   "back": "One case where the “if” part is true and the “then” part is false. Say why it fails.",
+   "status": "learn"
+  },
+  {
+   "front": "To show that a number is not prime",
+   "back": "Write it as a product of two integers, and show that both are greater than 1.",
+   "status": "derive"
+  },
+  {
+   "front": "Proof by contradiction: the four parts",
+   "back": "Assume the opposite. Reason. Reach something impossible and name it. Conclude.",
+   "status": "learn"
+  },
+  {
+   "front": "“$n^2$ even implies $n$ even”: why?",
+   "back": "If $n$ were odd, $n^2=(2k+1)^2=2(2k^2+2k)+1$ would be odd.",
+   "status": "derive"
+  },
+  {
+   "front": "The first line of the proof for $\\sqrt2$",
+   "back": "Assume $\\sqrt2=\\dfrac ab$, where $a$ and $b$ are positive integers with no common factor other than 1.",
+   "status": "learn"
+  },
+  {
+   "front": "$a^2$ is a multiple of a prime $p$",
+   "back": "Then $a$ is a multiple of $p$, because $a\\times a$ has no prime factors that $a$ does not have.",
+   "status": "derive"
+  },
+  {
+   "front": "The number used in Euclid’s proof",
+   "back": "$N=p_1p_2\\cdots p_n+1$. Every listed prime leaves remainder 1, so $N$ has a prime factor that is not on the list.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 4": [
+   "cases",
+   "whole-numbers"
+  ],
+  "p1-jun2022 2(a)": [
+   "counterexample"
+  ],
+  "p1-jun2022 2(b)(i)": [
+   "connectives"
+  ],
+  "p1-jun2022 2(b)(ii)": [
+   "connectives"
+  ],
+  "p1-jun2022 2(c)": [
+   "whole-numbers"
+  ],
+  "p1-jun2022 7": [
+   "contradiction"
+  ],
+  "p1-jun2024 3(a)": [
+   "counterexample",
+   "words"
+  ],
+  "p1-jun2024 3(b)(i)": [
+   "connectives"
+  ],
+  "p1-jun2024 3(b)(ii)": [
+   "connectives"
+  ],
+  "p1-jun2024 3(b)(iii)": [
+   "connectives"
+  ],
+  "p1-jun2024 3(c)": [
+   "whole-numbers"
+  ],
+  "p1-jun2025 11(a)": [
+   "irrational",
+   "words"
+  ],
+  "p1-jun2025 11(b)": [
+   "irrational"
+  ],
+  "p1-jun2025 11(c)": [
+   "irrational"
+  ],
+  "p1-jun2026 2(a)(i)": [
+   "cases"
+  ],
+  "p1-jun2026 2(a)(ii)": [
+   "counterexample"
+  ],
+  "p1-jun2026 2(b)": [
+   "structure",
+   "whole-numbers"
+  ],
+  "p1-nov2020 4": [
+   "contradiction"
+  ],
+  "p1-nov2021 10(a)(iii)": [
+   "pictures"
+  ],
+  "p1-specimen 6": [
+   "contradiction"
+  ],
+  "p2-jun2018 4": [
+   "identities"
+  ],
+  "p2-jun2018 5(i)": [
+   "counterexample"
+  ],
+  "p2-jun2018 5(ii)": [
+   "errors",
+   "factors"
+  ],
+  "p2-jun2018 5(iii)": [
+   "factors"
+  ],
+  "p2-jun2019 6": [
+   "factors"
+  ],
+  "p2-jun2022 7(a)": [
+   "cases"
+  ],
+  "p2-jun2023 7(a)": [
+   "contradiction",
+   "connectives"
+  ],
+  "p2-jun2023 7(b)": [
+   "contradiction"
+  ],
+  "p2-jun2024 7(b)": [
+   "factors"
+  ],
+  "p2-nov2020 5(a)": [
+   "factors",
+   "words"
+  ],
+  "p2-nov2020 5(b)": [
+   "identities"
+  ],
+  "p2-nov2021 8(b)": [
+   "factors"
+  ],
+  "p3-jun2019 5(a)": [
+   "identities"
+  ],
+  "p3-jun2025 6(b)": [
+   "pictures"
+  ]
+ }
+}

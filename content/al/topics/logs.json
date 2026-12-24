@@ -1,0 +1,3025 @@
+{
+ "id": "logs",
+ "title": "Exponentials and logs",
+ "intro": "An exponential function has the unknown in the power, as in $2^x$. A logarithm finds that power. Together they describe anything that grows or shrinks by the same factor in equal times.",
+ "before": [
+  {
+   "topic": "graphs",
+   "what": "Reflections, translations and stretches of $y=\\mathrm{f}(x)$, and what an asymptote is."
+  },
+  {
+   "topic": "algebra",
+   "what": "The index laws: $a^m\\times a^n=a^{m+n}$, $(a^m)^n=a^{mn}$, $a^{-n}=\\frac1{a^n}$ and $a^{1/n}=\\sqrt[n]a$."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising a quadratic, and spotting one in disguise."
+  },
+  {
+   "topic": "lines",
+   "what": "Gradient and intercept of $y=mx+c$, and finding them from two points."
+  }
+ ],
+ "sections": [
+  {
+   "id": "graph",
+   "title": "Exponential functions and their graphs",
+   "codes": [
+    "1.06a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In $y=2^x$ the changing number $x$ is the power. That is what makes it an exponential function. The number being raised to the power, here 2, is called the base."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "rows": [
+      [
+       "$2^x$",
+       "$\\frac14$",
+       "$\\frac12$",
+       "$1$",
+       "$2$",
+       "$4$",
+       "$8$"
+      ],
+      [
+       "$\\left(\\frac12\\right)^x$",
+       "$4$",
+       "$2$",
+       "$1$",
+       "$\\frac12$",
+       "$\\frac14$",
+       "$\\frac18$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Read along the first row. Each time $x$ goes up by 1, the value is multiplied by 2. A straight line adds the same amount each step. An exponential multiplies by the same number each step."
+    },
+    {
+     "k": "text",
+     "t": "Four facts about $y=a^x$ follow, for any base $a>0$. The base is kept positive because powers such as $(-2)^{1/2}$ are not real numbers."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Fact",
+      "Why"
+     ],
+     "rows": [
+      [
+       "It passes through $(0,1)$",
+       "$a^0=1$ for every base"
+      ],
+      [
+       "It is always above the $x$-axis",
+       "Any power of a positive number is positive. A negative power is one over a positive number, such as $2^{-3}=\\frac18$"
+      ],
+      [
+       "The $x$-axis is an asymptote",
+       "An asymptote is a line the curve gets as close to as you like. $2^{-10}\\approx0.001$ and $2^{-20}\\approx0.000001$, but the value never reaches 0"
+      ],
+      [
+       "It rises if $a>1$ and falls if $0<a<1$",
+       "Each step multiplies by $a$. Multiplying by more than 1 makes a positive number bigger, and by less than 1 makes it smaller"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Changing the base",
+     "t": "Drag $a$. The curve always passes through $(0,1)$ and never touches the $x$-axis. At $a=1$ it is flat, because every power of 1 is 1. Compare $a=2$ with $a=0.5$. They are reflections in the $y$-axis, because $\\left(\\frac12\\right)^x=2^{-x}$.",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": 0.2,
+       "max": 4,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "a^x"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "1",
+       "label": "(0, 1)"
+      },
+      {
+       "x": "1",
+       "y": "a",
+       "label": "(1, a)"
+      }
+     ],
+     "read": [
+      {
+       "label": "height at x = 2",
+       "value": "a^2"
+      },
+      {
+       "label": "height at x = −2",
+       "value": "a^(-2)"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reading a graph from its equation",
+     "q": "State where $y=4\\times0.5^x+3$ crosses the $y$-axis, and give the equation of its asymptote.",
+     "start": "The $y$-axis is where $x=0$. For the asymptote, ask what happens to $0.5^x$ when $x$ is very large.",
+     "lines": [
+      {
+       "w": "x=0:\\quad y=4\\times0.5^0+3=4\\times1+3=7",
+       "kind": "math",
+       "why": "$0.5^0=1$, not 0. The power acts only on 0.5, not on the 4."
+      },
+      {
+       "w": "As $x$ gets very large, $0.5^x$ gets closer and closer to 0.",
+       "kind": "text",
+       "why": "Halving again and again brings a number towards 0."
+      },
+      {
+       "w": "So $y$ gets closer and closer to $4\\times0+3=3$.",
+       "kind": "text",
+       "why": "Every point has moved up 3, so the asymptote has too."
+      }
+     ],
+     "answer": "It crosses at $(0,7)$. The asymptote is $y=3$.",
+     "check": "At $x=10$, $y=4\\times0.5^{10}+3\\approx3.004$, slightly above 3."
+    },
+    {
+     "k": "text",
+     "t": "Index laws let you see a change to the power in two ways. For example $2^{x+3}=2^x\\times2^3=8\\times2^x$. So moving $y=2^x$ to the left by 3 gives the same curve as stretching it by scale factor 8 parallel to the $y$-axis."
+    },
+    {
+     "k": "example",
+     "title": "Two transformations, and their order",
+     "q": "Describe a sequence of two transformations that takes $y=3^x$ to $y=3^{\\frac x2-4}$.",
+     "start": "Only the power has changed, so both changes are horizontal. Build $\\frac x2-4$ from $x$ by replacing $x$ one step at a time.",
+     "lines": [
+      {
+       "w": "3^x\\ \\to\\ 3^{x-4}",
+       "kind": "math",
+       "why": "Replace $x$ with $x-4$. This is a translation by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, which is 4 to the right."
+      },
+      {
+       "w": "3^{x-4}\\ \\to\\ 3^{\\frac x2-4}",
+       "kind": "math",
+       "why": "Replace $x$ with $\\frac x2$. This is a stretch, scale factor 2, parallel to the $x$-axis."
+      },
+      {
+       "w": "Translate by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, then stretch by scale factor 2 parallel to the $x$-axis.",
+       "kind": "text",
+       "why": "Give both, in order, with full details."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, then a stretch of scale factor 2 parallel to the $x$-axis",
+     "check": "Follow $(0,1)$: it goes to $(4,1)$, then to $(8,1)$. And $3^{\\frac82-4}=3^0=1$."
+    },
+    {
+     "k": "text",
+     "t": "If you stretch first you get $3^{\\frac x2}$. Now you need $\\frac{x-8}{2}=\\frac x2-4$, so the translation is 8, not 4. Both answers are correct, but the numbers go with the order."
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "title": "The number e, and gradients",
+   "codes": [
+    "1.06b",
+    "1.06a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The gradient of a curve at a point is the gradient of its tangent, the straight line that touches it there. You can estimate it with a very small step: rise divided by run."
+    },
+    {
+     "k": "text",
+     "t": "Try this at $(0,1)$ with a step of $0.001$ in $x$. For $y=2^x$ it gives $\\dfrac{2^{0.001}-1}{0.001}\\approx0.693$. For $y=3^x$ it gives about $1.099$. One is below 1 and the other is above 1. So some base between 2 and 3 has gradient exactly 1 there."
+    },
+    {
+     "k": "def",
+     "term": "e",
+     "t": "The base for which $y=a^x$ has gradient exactly 1 at $(0,1)$. Its value is $\\mathrm{e}=2.71828\\ldots$, and like $\\pi$ the decimals never end or repeat. It is a number, not a letter to solve for."
+    },
+    {
+     "k": "graph",
+     "title": "Finding e",
+     "t": "The dashed line is the tangent at $(0,1)$. Drag $a$ until its gradient reads 1. You will be close to $2.72$.",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      7
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": 1.2,
+       "max": 4,
+       "step": 0.02,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "a^x"
+      },
+      {
+       "y": "1+ln(a)*x",
+       "label": "tangent",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "1",
+       "label": "(0, 1)"
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient at (0, 1)",
+       "value": "ln(a)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This choice of base has a remarkable result. At every point, the gradient of $y=\\mathrm{e}^x$ equals its height."
+    },
+    {
+     "k": "derive",
+     "title": "Why the gradient of $\\mathrm{e}^x$ is $\\mathrm{e}^x$",
+     "lines": [
+      {
+       "w": "\\text{gradient}\\approx\\dfrac{\\mathrm{e}^{x+h}-\\mathrm{e}^x}{h}",
+       "kind": "math",
+       "why": "Rise over run, for a small step $h$ to the right of any point."
+      },
+      {
+       "w": "=\\dfrac{\\mathrm{e}^x\\times\\mathrm{e}^h-\\mathrm{e}^x}{h}=\\mathrm{e}^x\\times\\dfrac{\\mathrm{e}^h-1}{h}",
+       "kind": "math",
+       "why": "Adding powers is multiplying, so $\\mathrm{e}^{x+h}=\\mathrm{e}^x\\mathrm{e}^h$. Then take out the common factor $\\mathrm{e}^x$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{e}^h-1}{h}\\to1\\quad\\text{as }h\\to0",
+       "kind": "math",
+       "why": "This fraction is the small-step gradient at $(0,1)$. By the definition of $\\mathrm{e}$ it gets closer and closer to 1."
+      },
+      {
+       "w": "\\text{gradient}=\\mathrm{e}^x\\times1=\\mathrm{e}^x",
+       "kind": "math",
+       "why": "So the gradient is the same as the height."
+      }
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Why the gradient of $\\mathrm{e}^{kx}$ is $k\\mathrm{e}^{kx}$",
+     "lines": [
+      {
+       "w": "The curve $y=\\mathrm{e}^{kx}$ is $y=\\mathrm{e}^x$ stretched by scale factor $\\frac1k$ parallel to the $x$-axis.",
+       "kind": "text",
+       "why": "Replacing $x$ with $kx$ does this. With $k=2$, every point moves to half its distance from the $y$-axis."
+      },
+      {
+       "w": "Each run is divided by $k$ and each rise stays the same. So each gradient is multiplied by $k$.",
+       "kind": "text",
+       "why": "Rise over run, with $\\frac1k$ of the run."
+      },
+      {
+       "w": "The point at $x$ on the new curve came from the point at $kx$ on $y=\\mathrm{e}^x$. The gradient there was $\\mathrm{e}^{kx}$.",
+       "kind": "text",
+       "why": "On that curve the gradient equals the height."
+      },
+      {
+       "w": "\\text{gradient}=k\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "Multiply by $k$. If $k$ is negative the curve is also reflected, so the gradient is negative, which $k$ takes care of."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Gradient of $\\mathrm{e}^{kx}$",
+     "tex": "y=\\mathrm{e}^{kx}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=k\\mathrm{e}^{kx}",
+     "t": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ means the gradient at $x$, and finding it is called differentiating. A number in front stays: $y=A\\mathrm{e}^{kx}$ has gradient $kA\\mathrm{e}^{kx}$. You must know this one.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Look at what that says: $kA\\mathrm{e}^{kx}$ is $k$ times $y$. The rate of change is always the same multiple of the amount there is now. Many real things behave like this. Twice as many bacteria produce twice as many new ones each minute. This is why exponential models are so common."
+    },
+    {
+     "k": "example",
+     "title": "Using gradient = k times height",
+     "q": "A curve has equation $y=5\\mathrm{e}^{-2x}$. Find its gradient (a) where it crosses the $y$-axis and (b) at the point where $y=3$.",
+     "start": "Here $k=-2$, so the gradient is $-2$ times the height. You do not need $x$ in part (b).",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=5\\times(-2)\\mathrm{e}^{-2x}=-10\\mathrm{e}^{-2x}",
+       "kind": "math",
+       "why": "Multiply by the number in front of $x$ in the power. The power itself does not change."
+      },
+      {
+       "w": "\\text{(a)}\\quad x=0:\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-10\\mathrm{e}^0=-10",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0=1$."
+      },
+      {
+       "w": "\\text{(b)}\\quad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-2y=-2\\times3=-6",
+       "kind": "math",
+       "why": "$-10\\mathrm{e}^{-2x}$ is $-2$ lots of $5\\mathrm{e}^{-2x}$, which is $-2y$."
+      }
+     ],
+     "answer": "(a) $-10$ (b) $-6$",
+     "check": "Both are negative, and the curve is falling. It is steeper where it is higher."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{e}^{3x}$ has gradient $3x\\mathrm{e}^{3x-1}$",
+     "right": "$\\mathrm{e}^{3x}$ has gradient $3\\mathrm{e}^{3x}$",
+     "why": "The rule “multiply by the power, then take 1 off it” is for $x^n$, where the base changes. Here the power changes, so it is a different kind of function."
+    },
+    {
+     "k": "beyond",
+     "t": "We assumed that one base really has gradient exactly 1, and that the fraction $\\frac{\\mathrm{e}^h-1}{h}$ settles on one value. Both are true, but the proofs belong to university maths. Other bases also have a gradient that is a multiple of the height: $a^x$ has gradient $a^x\\ln a$. You meet that later in Differentiation rules."
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "title": "What a logarithm is",
+   "codes": [
+    "1.06c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A logarithm answers one question: what power do I need? $\\log_28$ asks “what power of 2 gives 8?” The answer is 3, because $2^3=8$. You read it “log base 2 of 8”."
+    },
+    {
+     "k": "def",
+     "term": "Logarithm",
+     "t": "$c=\\log_ba$ means exactly the same as $b^c=a$. The base $b$ must be positive and not 1, and $a$ must be positive."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Log form",
+      "The question it asks",
+      "Power form"
+     ],
+     "rows": [
+      [
+       "$\\log_232=5$",
+       "what power of 2 gives 32?",
+       "$2^5=32$"
+      ],
+      [
+       "$\\log_93=\\frac12$",
+       "what power of 9 gives 3?",
+       "$9^{1/2}=\\sqrt9=3$"
+      ],
+      [
+       "$\\log_5\\frac1{25}=-2$",
+       "what power of 5 gives $\\frac1{25}$?",
+       "$5^{-2}=\\frac1{25}$"
+      ],
+      [
+       "$\\log_{10}1000=3$",
+       "what power of 10 gives 1000?",
+       "$10^3=1000$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Two values are worth knowing for every base. $\\log_bb=1$ because $b^1=b$. $\\log_b1=0$ because $b^0=1$."
+    },
+    {
+     "k": "text",
+     "t": "Taking a log and raising to a power undo each other. $\\log_b(b^x)=x$, because the power of $b$ you need to make $b^x$ is $x$. And $b^{\\log_bx}=x$, because $\\log_bx$ is by definition the power that gives $x$. Two functions that undo each other are called inverses."
+    },
+    {
+     "k": "text",
+     "t": "You can only take the log of a positive number. $\\log_2(-8)$ asks for a power of 2 equal to $-8$, but powers of 2 are never negative or 0. The answer to a log can be negative, though: $\\log_{10}0.01=-2$. It is the number inside that must be positive."
+    },
+    {
+     "k": "text",
+     "t": "On a calculator, “log” with no base means base 10. There is also a key with an empty box for the base. A written “log” with no base usually means base 10 too."
+    },
+    {
+     "k": "example",
+     "title": "Swapping to power form",
+     "q": "Solve $\\log_3(2x-1)=4$.",
+     "start": "There is one log and it equals a number. Use the definition to remove it.",
+     "lines": [
+      {
+       "w": "2x-1=3^4",
+       "kind": "math",
+       "why": "The power of 3 that gives $2x-1$ is 4."
+      },
+      {
+       "w": "2x-1=81",
+       "kind": "math",
+       "why": "$3\\times3\\times3\\times3=81$."
+      },
+      {
+       "w": "x=41",
+       "kind": "math",
+       "why": "Add 1, then divide by 2."
+      }
+     ],
+     "answer": "$x=41$",
+     "check": "$2(41)-1=81$, which is positive, and $\\log_381=4$."
+    },
+    {
+     "k": "example",
+     "title": "When the base is unknown",
+     "q": "Solve $\\log_x49=2$.",
+     "start": "Use the definition again. The base is what gets raised to the power.",
+     "lines": [
+      {
+       "w": "x^2=49",
+       "kind": "math",
+       "why": "The power of $x$ that gives 49 is 2."
+      },
+      {
+       "w": "x=7\\ \\text{ or }\\ x=-7",
+       "kind": "math",
+       "why": "Both square to 49."
+      },
+      {
+       "w": "$x=7$ only, because the base of a logarithm must be positive.",
+       "kind": "text",
+       "why": "Give the reason when you reject a value."
+      }
+     ],
+     "answer": "$x=7$",
+     "check": "$7^2=49$."
+    }
+   ]
+  },
+  {
+   "id": "ln",
+   "title": "Natural logs and the graph of ln x",
+   "codes": [
+    "1.06d",
+    "1.06e"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Natural logarithm",
+     "t": "$\\ln x$ is short for $\\log_\\mathrm{e} x$. It asks “what power of $\\mathrm{e}$ gives $x$?” So $y=\\ln x$ means exactly $\\mathrm{e}^y=x$."
+    },
+    {
+     "k": "text",
+     "t": "Everything in the last section holds with base $\\mathrm{e}$. So $\\ln\\mathrm{e}=1$ and $\\ln1=0$. Also $\\ln(\\mathrm{e}^x)=x$ for every $x$, and $\\mathrm{e}^{\\ln x}=x$ for $x>0$. These last two are how you undo $\\mathrm{e}$ and undo $\\ln$."
+    },
+    {
+     "k": "text",
+     "t": "The graph follows from that. If $(2,\\mathrm{e}^2)$ is on $y=\\mathrm{e}^x$, then $(\\mathrm{e}^2,2)$ is on $y=\\ln x$. Every point has its coordinates swapped, and swapping coordinates is reflection in the line $y=x$."
+    },
+    {
+     "k": "graph",
+     "title": "Each point and its partner",
+     "t": "Drag $t$. The point on $y=\\mathrm{e}^x$ and the point on $y=\\ln x$ always have swapped coordinates. Notice that $\\ln x$ is negative when $x$ is between 0 and 1.",
+     "x": [
+      -3,
+      7
+     ],
+     "y": [
+      -3,
+      7
+     ],
+     "equal": true,
+     "params": [
+      {
+       "name": "t",
+       "label": "t",
+       "min": -2,
+       "max": 1.8,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "exp(x)",
+       "label": "y = e^x"
+      },
+      {
+       "px": "exp(t)",
+       "py": "t",
+       "t": [
+        -3,
+        1.95
+       ],
+       "label": "y = ln x"
+      },
+      {
+       "y": "x",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "t",
+       "y": "exp(t)",
+       "label": "P"
+      },
+      {
+       "x": "exp(t)",
+       "y": "t",
+       "label": "Q"
+      }
+     ],
+     "read": [
+      {
+       "label": "t",
+       "value": "t"
+      },
+      {
+       "label": "e to the power t",
+       "value": "exp(t)"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "$y=\\mathrm{e}^x$",
+      "$y=\\ln x$"
+     ],
+     "rows": [
+      [
+       "passes through $(0,1)$",
+       "passes through $(1,0)$"
+      ],
+      [
+       "asymptote is the line $y=0$",
+       "asymptote is the line $x=0$"
+      ],
+      [
+       "$x$ can be any number",
+       "$x$ must be positive"
+      ],
+      [
+       "$y$ is always positive",
+       "$y$ can be any number"
+      ],
+      [
+       "rises, faster and faster",
+       "rises, slower and slower, without any limit"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A shifted log graph",
+     "q": "For the curve $y=\\ln(2x+6)$, find the values of $x$ allowed, the asymptote, and where it meets each axis.",
+     "start": "The inside of the log must be positive. The asymptote is where the inside becomes 0.",
+     "lines": [
+      {
+       "w": "2x+6>0\\ \\Rightarrow\\ x>-3",
+       "kind": "math",
+       "why": "You can only take the log of a positive number."
+      },
+      {
+       "w": "\\text{asymptote: }x=-3",
+       "kind": "math",
+       "why": "As $2x+6$ gets close to 0, $\\ln$ of it falls without limit. Write an equation. “$-3$” alone is not a line."
+      },
+      {
+       "w": "y=0:\\quad \\ln(2x+6)=0\\ \\Rightarrow\\ 2x+6=\\mathrm{e}^0=1",
+       "kind": "math",
+       "why": "On the $x$-axis $y=0$. A log is 0 when its inside is 1, not 0."
+      },
+      {
+       "w": "x=-\\tfrac52",
+       "kind": "math",
+       "why": "Subtract 6, then divide by 2."
+      },
+      {
+       "w": "x=0:\\quad y=\\ln6",
+       "kind": "math",
+       "why": "On the $y$-axis $x=0$. Leave it exact."
+      }
+     ],
+     "answer": "$x>-3$. Asymptote $x=-3$. It meets the axes at $\\left(-\\frac52,0\\right)$ and $(0,\\ln6)$.",
+     "check": "$-\\frac52$ is greater than $-3$, so it is allowed."
+    },
+    {
+     "k": "example",
+     "title": "Where a log does not exist",
+     "q": "For $0^\\circ\\le x\\le360^\\circ$, find the value of $x$ for which $\\ln(1+\\sin x)$ is undefined.",
+     "start": "$\\ln$ fails when its inside is 0 or negative. Find when $1+\\sin x\\le0$.",
+     "lines": [
+      {
+       "w": "\\sin x\\ge-1\\ \\Rightarrow\\ 1+\\sin x\\ge0",
+       "kind": "math",
+       "why": "Sine is never below $-1$, so the inside is never negative."
+      },
+      {
+       "w": "1+\\sin x=0\\ \\Rightarrow\\ \\sin x=-1",
+       "kind": "math",
+       "why": "So the only way to fail is for the inside to be exactly 0."
+      },
+      {
+       "w": "x=270^\\circ",
+       "kind": "math",
+       "why": "This is the one place in the interval where sine is $-1$. With no interval given, you would add every multiple of $360^\\circ$."
+      }
+     ],
+     "answer": "$x=270^\\circ$",
+     "check": "$1+\\sin270^\\circ=1-1=0$, and $\\ln0$ does not exist."
+    },
+    {
+     "k": "example",
+     "title": "A product equal to 0",
+     "q": "Solve $(x-4)\\ln(7-2x)=0$.",
+     "start": "A product is 0 only when one of its factors is 0. Then check that the log exists.",
+     "lines": [
+      {
+       "w": "x-4=0\\ \\text{ or }\\ \\ln(7-2x)=0",
+       "kind": "math",
+       "why": "Set each factor to 0."
+      },
+      {
+       "w": "\\ln(7-2x)=0\\ \\Rightarrow\\ 7-2x=1\\ \\Rightarrow\\ x=3",
+       "kind": "math",
+       "why": "$\\ln1=0$, so the inside is 1."
+      },
+      {
+       "w": "$x=4$ gives $7-2x=-1$, and $\\ln(-1)$ does not exist. So reject $x=4$.",
+       "kind": "text",
+       "why": "A factor being 0 is no use if the other factor does not exist."
+      }
+     ],
+     "answer": "$x=3$",
+     "check": "$(3-4)\\ln1=-1\\times0=0$."
+    },
+    {
+     "k": "text",
+     "t": "The same undoing changes the subject of a formula. From $y=4\\ln(x-1)$, divide by 4 to get $\\frac y4=\\ln(x-1)$. Then $\\mathrm{e}^{y/4}=x-1$, so $x=1+\\mathrm{e}^{y/4}$. Get the log on its own first, then undo it."
+    }
+   ]
+  },
+  {
+   "id": "laws",
+   "title": "The laws of logarithms",
+   "codes": [
+    "1.06f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Logs are powers, so they follow the index laws. Take $8\\times4=32$. As powers of 2 this is $2^3\\times2^2=2^5$. The powers add: $3+2=5$. In log form that says $\\log_28+\\log_24=\\log_232$."
+    },
+    {
+     "k": "derive",
+     "title": "Where the three laws come from",
+     "lines": [
+      {
+       "w": "\\text{Let }x=a^m\\text{ and }y=a^n,\\text{ so }m=\\log_ax\\text{ and }n=\\log_ay",
+       "kind": "math",
+       "why": "This is the definition of a log, used twice."
+      },
+      {
+       "w": "xy=a^m\\times a^n=a^{m+n}\\ \\Rightarrow\\ \\log_a(xy)=m+n",
+       "kind": "math",
+       "why": "Multiplying adds the powers. The log is the power."
+      },
+      {
+       "w": "\\dfrac xy=a^m\\div a^n=a^{m-n}\\ \\Rightarrow\\ \\log_a\\!\\left(\\dfrac xy\\right)=m-n",
+       "kind": "math",
+       "why": "Dividing subtracts the powers."
+      },
+      {
+       "w": "x^k=(a^m)^k=a^{km}\\ \\Rightarrow\\ \\log_a(x^k)=km",
+       "kind": "math",
+       "why": "A power of a power multiplies the powers."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Product law",
+     "tex": "\\log_ax+\\log_ay=\\log_a(xy)",
+     "t": "Adding logs multiplies the insides.",
+     "status": "learn"
+    },
+    {
+     "k": "result",
+     "name": "Quotient law",
+     "tex": "\\log_ax-\\log_ay=\\log_a\\!\\left(\\dfrac xy\\right)",
+     "t": "Subtracting logs divides the insides.",
+     "status": "learn"
+    },
+    {
+     "k": "result",
+     "name": "Power law",
+     "tex": "k\\log_ax=\\log_a(x^k)",
+     "t": "$k$ can be negative or a fraction: $-\\log_ax=\\log_a\\frac1x$ and $\\frac12\\log_ax=\\log_a\\sqrt x$.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "The laws need the same base throughout, and $x$ and $y$ must be positive. None of them is in the formulae booklet, but each is one line from an index law."
+    },
+    {
+     "k": "example",
+     "title": "Into a single log",
+     "q": "Write $3\\log_5a-\\frac12\\log_5b+2$ as a single logarithm.",
+     "start": "Deal with the numbers in front first. Then turn the plain 2 into a log, so every term is a log base 5.",
+     "lines": [
+      {
+       "w": "\\log_5a^3-\\log_5\\sqrt b+2",
+       "kind": "math",
+       "why": "Power law on the first two terms."
+      },
+      {
+       "w": "\\log_5a^3-\\log_5\\sqrt b+\\log_525",
+       "kind": "math",
+       "why": "$2=\\log_525$ because $5^2=25$. In general $n=\\log_b(b^n)$."
+      },
+      {
+       "w": "\\log_5\\!\\left(\\dfrac{25a^3}{\\sqrt b}\\right)",
+       "kind": "math",
+       "why": "Terms that are added go on top. Terms that are subtracted go underneath."
+      }
+     ],
+     "answer": "$\\log_5\\left(\\dfrac{25a^3}{\\sqrt b}\\right)$",
+     "check": "$a=5,\\ b=25$: $3-1+2=4$, and $\\frac{25\\times125}{5}=625=5^4$."
+    },
+    {
+     "k": "example",
+     "title": "Splitting a log up",
+     "q": "Write $\\ln\\left(\\dfrac{\\mathrm{e}^2\\sqrt x}{y^3}\\right)$ in terms of $\\ln x$ and $\\ln y$.",
+     "start": "Use the laws backwards: products and quotients first, powers last.",
+     "lines": [
+      {
+       "w": "\\ln\\mathrm{e}^2+\\ln\\sqrt x-\\ln y^3",
+       "kind": "math",
+       "why": "A product becomes a sum and a quotient becomes a difference."
+      },
+      {
+       "w": "2+\\tfrac12\\ln x-3\\ln y",
+       "kind": "math",
+       "why": "$\\ln\\mathrm{e}^2=2$. A square root is the power $\\frac12$."
+      }
+     ],
+     "answer": "$2+\\frac12\\ln x-3\\ln y$",
+     "check": "$x=y=1$ gives $\\ln\\mathrm{e}^2=2$ both ways."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\ln(x+y)=\\ln x+\\ln y$",
+     "right": "$\\ln(xy)=\\ln x+\\ln y$, and $\\ln(x+y)$ cannot be split",
+     "why": "Test it: $\\log_{10}(10+10)=\\log_{10}20\\approx1.30$, but $\\log_{10}10+\\log_{10}10=2$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\ln12}{\\ln4}=\\ln3$",
+     "right": "$\\ln12-\\ln4=\\ln\\dfrac{12}{4}=\\ln3$",
+     "why": "The law is about subtracting two logs. Dividing two logs is different: $\\frac{\\ln12}{\\ln4}\\approx1.79$ but $\\ln3\\approx1.10$."
+    },
+    {
+     "k": "example",
+     "title": "An exact answer in one log",
+     "q": "In this question you must show detailed reasoning. Show that the gradient of the straight line joining the points on $y=\\ln x$ with $x=3$ and $x=27$ is $\\frac1{12}\\ln3$.",
+     "start": "“Detailed reasoning” means every step must be written, so decimals from a calculator prove nothing. Write both logs in terms of $\\ln3$.",
+     "lines": [
+      {
+       "w": "\\text{gradient}=\\dfrac{\\ln27-\\ln3}{27-3}",
+       "kind": "math",
+       "why": "Change in $y$ over change in $x$."
+      },
+      {
+       "w": "\\ln27=\\ln3^3=3\\ln3",
+       "kind": "math",
+       "why": "27 is a power of 3. This is the line that earns the marks."
+      },
+      {
+       "w": "\\dfrac{3\\ln3-\\ln3}{24}=\\dfrac{2\\ln3}{24}=\\dfrac1{12}\\ln3",
+       "kind": "math",
+       "why": "$\\ln3$ is a number, so $3$ lots take away $1$ lot is $2$ lots."
+      }
+     ],
+     "answer": "Shown",
+     "check": "$\\frac{3.296-1.099}{24}=0.0915$ and $\\frac{1.0986}{12}=0.0915$."
+    },
+    {
+     "k": "text",
+     "t": "The same idea simplifies many answers: spot a common base. $\\ln8=3\\ln2$, $\\ln\\frac14=-2\\ln2$ and $\\ln\\sqrt2=\\frac12\\ln2$. So $3\\ln4-\\ln8+\\ln\\frac12=6\\ln2-3\\ln2-\\ln2=2\\ln2$."
+    },
+    {
+     "k": "example",
+     "title": "Factorise before you split",
+     "q": "Show that $\\ln(\\mathrm{e}^{3x}+4\\mathrm{e}^x)=x+\\ln(\\mathrm{e}^{2x}+4)$.",
+     "start": "The log of a sum cannot be split. Turn the sum into a product by taking out a common factor.",
+     "lines": [
+      {
+       "w": "\\mathrm{e}^{3x}+4\\mathrm{e}^x=\\mathrm{e}^x(\\mathrm{e}^{2x}+4)",
+       "kind": "math",
+       "why": "$\\mathrm{e}^x\\times\\mathrm{e}^{2x}=\\mathrm{e}^{3x}$, because powers add."
+      },
+      {
+       "w": "\\ln\\left(\\mathrm{e}^x(\\mathrm{e}^{2x}+4)\\right)=\\ln\\mathrm{e}^x+\\ln(\\mathrm{e}^{2x}+4)",
+       "kind": "math",
+       "why": "Now it is a product, so the product law applies."
+      },
+      {
+       "w": "=x+\\ln(\\mathrm{e}^{2x}+4)",
+       "kind": "math",
+       "why": "$\\ln$ undoes $\\mathrm{e}$."
+      }
+     ],
+     "answer": "Shown",
+     "check": "$x=0$: both sides are $\\ln5$."
+    },
+    {
+     "k": "beyond",
+     "t": "$\\ln x^2=2\\ln x$ holds only for $x>0$. For negative $x$ the left side exists but the right side does not. The statement that always works, for $x\\ne0$, is $\\ln x^2=2\\ln|x|$. When you integrate later you will see $\\ln|x|$ for this reason."
+    }
+   ]
+  },
+  {
+   "id": "logeq",
+   "title": "Solving equations with logs",
+   "codes": [
+    "1.06f",
+    "1.06c",
+    "1.06e"
+   ],
+   "blocks": [
+    {
+     "k": "steps",
+     "title": "To solve an equation containing logs",
+     "items": [
+      "Use the power law to clear numbers in front of logs.",
+      "Collect until you have one log equal to a number, or one log equal to one log with the same base.",
+      "Remove the logs. If a log equals a number, use the definition. If two logs are equal, their insides are equal.",
+      "Solve what is left.",
+      "Test each root in the original equation. Reject any root that puts 0 or a negative number inside a log."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A root to reject",
+     "q": "In this question you must show detailed reasoning. Solve $2\\log_5x=1+\\log_5(x+10)$.",
+     "start": "Clear the 2, then bring the logs together so there is one log and one number.",
+     "lines": [
+      {
+       "w": "\\log_5x^2=1+\\log_5(x+10)",
+       "kind": "math",
+       "why": "Power law."
+      },
+      {
+       "w": "\\log_5x^2-\\log_5(x+10)=1",
+       "kind": "math",
+       "why": "Subtract the log so both logs are on one side."
+      },
+      {
+       "w": "\\log_5\\!\\left(\\dfrac{x^2}{x+10}\\right)=1",
+       "kind": "math",
+       "why": "Quotient law."
+      },
+      {
+       "w": "\\dfrac{x^2}{x+10}=5^1",
+       "kind": "math",
+       "why": "Definition of a log, with base 5."
+      },
+      {
+       "w": "x^2=5x+50\\ \\Rightarrow\\ x^2-5x-50=0",
+       "kind": "math",
+       "why": "Multiply by $x+10$ and collect."
+      },
+      {
+       "w": "(x-10)(x+5)=0\\ \\Rightarrow\\ x=10\\ \\text{ or }\\ x=-5",
+       "kind": "math",
+       "why": "Show the factors, because the question asks for detailed reasoning."
+      },
+      {
+       "w": "$x=-5$ makes $\\log_5x$ the log of a negative number, which does not exist. So $x=10$ only.",
+       "kind": "text",
+       "why": "The squaring in step 1 let this extra root in."
+      }
+     ],
+     "answer": "$x=10$",
+     "check": "Left: $2\\log_510=\\log_5100$. Right: $\\log_55+\\log_520=\\log_5100$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\log_2x+\\log_2(x-3)=2$, so $x+(x-3)=4$",
+     "right": "$\\log_2\\left(x(x-3)\\right)=2$, so $x(x-3)=4$",
+     "why": "You cannot undo the logs term by term. $2^{A+B}=2^A\\times2^B$, so adding logs means multiplying the insides. Combine first."
+    },
+    {
+     "k": "text",
+     "t": "Reject only for the right reason. A negative $x$ is fine if every inside is still positive. For example $x=-5$ is a perfectly good solution of $\\log_2(3-x)=3$, because $3-(-5)=8$."
+    },
+    {
+     "k": "example",
+     "title": "Making $y$ the subject",
+     "q": "Given that $\\ln y=3\\ln(x-1)+\\ln5$, find $y$ in terms of $x$ with no logs.",
+     "start": "Collect the right-hand side into one log. Then the two insides must be equal.",
+     "lines": [
+      {
+       "w": "\\ln y=\\ln(x-1)^3+\\ln5",
+       "kind": "math",
+       "why": "Power law."
+      },
+      {
+       "w": "\\ln y=\\ln\\left(5(x-1)^3\\right)",
+       "kind": "math",
+       "why": "Product law. The 5 multiplies."
+      },
+      {
+       "w": "y=5(x-1)^3",
+       "kind": "math",
+       "why": "If two logs with the same base are equal, their insides are equal."
+      }
+     ],
+     "answer": "$y=5(x-1)^3$",
+     "check": "$x=2$: $\\ln y=0+\\ln5$, so $y=5$."
+    },
+    {
+     "k": "text",
+     "t": "The next example matters for Differential equations, where most answers start as a log equation. If the right side has terms that are not logs, undo $\\ln$ by writing $\\mathrm{e}$ to the power of the whole of each side. Then a constant added in the power becomes a number multiplying: $\\mathrm{e}^{2t+c}=\\mathrm{e}^c\\times\\mathrm{e}^{2t}=A\\mathrm{e}^{2t}$, where $A=\\mathrm{e}^c$."
+    },
+    {
+     "k": "example",
+     "title": "Undoing ln, then collecting the letter",
+     "q": "Given that $\\ln x-\\ln(4-x)=2t$, where $0<x<4$, express $x$ in terms of $t$.",
+     "start": "Make one log, undo it, then collect the $x$ terms.",
+     "lines": [
+      {
+       "w": "\\ln\\!\\left(\\dfrac{x}{4-x}\\right)=2t",
+       "kind": "math",
+       "why": "Quotient law."
+      },
+      {
+       "w": "\\dfrac{x}{4-x}=\\mathrm{e}^{2t}",
+       "kind": "math",
+       "why": "$\\ln$ of something is $2t$, so that something is $\\mathrm{e}^{2t}$."
+      },
+      {
+       "w": "x=4\\mathrm{e}^{2t}-x\\mathrm{e}^{2t}",
+       "kind": "math",
+       "why": "Multiply both sides by $4-x$ and expand."
+      },
+      {
+       "w": "x+x\\mathrm{e}^{2t}=4\\mathrm{e}^{2t}",
+       "kind": "math",
+       "why": "Bring every $x$ term to one side."
+      },
+      {
+       "w": "x(1+\\mathrm{e}^{2t})=4\\mathrm{e}^{2t}",
+       "kind": "math",
+       "why": "Take out the common factor $x$."
+      },
+      {
+       "w": "x=\\dfrac{4\\mathrm{e}^{2t}}{1+\\mathrm{e}^{2t}}",
+       "kind": "math",
+       "why": "Divide by the bracket."
+      }
+     ],
+     "answer": "$x=\\dfrac{4\\mathrm{e}^{2t}}{1+\\mathrm{e}^{2t}}$",
+     "check": "$t=0$ gives $x=2$, and $\\ln2-\\ln2=0$."
+    }
+   ]
+  },
+  {
+   "id": "expeq",
+   "title": "Solving equations with the unknown in the power",
+   "codes": [
+    "1.06g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "First look at where the unknown is. It decides what will undo it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Equation",
+      "Where the unknown is",
+      "What undoes it"
+     ],
+     "rows": [
+      [
+       "$x^4=12$",
+       "in the base",
+       "a root: $x=\\pm\\sqrt[4]{12}$"
+      ],
+      [
+       "$4^x=12$",
+       "in the power",
+       "a log"
+      ],
+      [
+       "$\\ln x=\\frac13$",
+       "inside a log",
+       "raise the base to each side: $x=\\mathrm{e}^{1/3}$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Sometimes both sides can be written as powers of the same number. Then no logs are needed. The graph of $a^x$ never has the same height twice, so if $a^p=a^q$ then $p=q$."
+    },
+    {
+     "k": "example",
+     "title": "Same base",
+     "q": "Solve $2^{x^2-x}=64$.",
+     "start": "64 is a power of 2, so write both sides with base 2.",
+     "lines": [
+      {
+       "w": "2^{x^2-x}=2^6",
+       "kind": "math",
+       "why": "$2\\times2\\times2\\times2\\times2\\times2=64$."
+      },
+      {
+       "w": "x^2-x=6",
+       "kind": "math",
+       "why": "Equal powers of the same base."
+      },
+      {
+       "w": "x^2-x-6=(x-3)(x+2)=0",
+       "kind": "math",
+       "why": "Collect on one side and factorise."
+      },
+      {
+       "w": "x=3\\ \\text{ or }\\ x=-2",
+       "kind": "math",
+       "why": "Keep both. A negative power is allowed."
+      }
+     ],
+     "answer": "$x=3$ or $x=-2$",
+     "check": "$9-3=6$ and $4+2=6$."
+    },
+    {
+     "k": "text",
+     "t": "If not, take logs of both sides. This is allowed because two equal positive numbers have equal logs. The power law then brings the unknown down. Any base works, as long as you use the same one on both sides."
+    },
+    {
+     "k": "example",
+     "title": "Isolate, then take logs",
+     "q": "Solve $9-2\\mathrm{e}^{3x}=4$. Give an exact answer.",
+     "start": "Get the exponential on its own before taking logs. With base $\\mathrm{e}$, use $\\ln$.",
+     "lines": [
+      {
+       "w": "2\\mathrm{e}^{3x}=5",
+       "kind": "math",
+       "why": "Subtract 4 and add $2\\mathrm{e}^{3x}$."
+      },
+      {
+       "w": "\\mathrm{e}^{3x}=\\tfrac52",
+       "kind": "math",
+       "why": "Divide by 2. Now the exponential is alone."
+      },
+      {
+       "w": "3x=\\ln\\tfrac52",
+       "kind": "math",
+       "why": "$\\ln(\\mathrm{e}^{3x})=3x$."
+      },
+      {
+       "w": "x=\\tfrac13\\ln\\tfrac52",
+       "kind": "math",
+       "why": "Divide by 3. The 3 divides the whole log and does not go inside it."
+      }
+     ],
+     "answer": "$x=\\frac13\\ln\\frac52\\approx0.305$",
+     "check": "$\\mathrm{e}^{0.9163}\\approx2.5$, and $9-2(2.5)=4$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$9-2\\mathrm{e}^{3x}=4$, so $\\ln9-\\ln2\\times3x=\\ln4$",
+     "right": "Isolate first: $\\mathrm{e}^{3x}=\\frac52$, so $3x=\\ln\\frac52$",
+     "why": "The log of a sum or a difference cannot be split. Take logs only when each side is a single positive term."
+    },
+    {
+     "k": "example",
+     "title": "Unknown powers on both sides",
+     "q": "Solve $5^{x+2}=3^{4x}$. Give your answer to 3 significant figures.",
+     "start": "The bases do not match, so take logs. Then it is a linear equation, because $\\ln5$ and $\\ln3$ are only numbers.",
+     "lines": [
+      {
+       "w": "\\ln5^{x+2}=\\ln3^{4x}",
+       "kind": "math",
+       "why": "Take logs of both sides, with the same base."
+      },
+      {
+       "w": "(x+2)\\ln5=4x\\ln3",
+       "kind": "math",
+       "why": "Power law. Keep the bracket, so that $\\ln5$ multiplies the 2 as well."
+      },
+      {
+       "w": "x\\ln5+2\\ln5=4x\\ln3",
+       "kind": "math",
+       "why": "Expand the bracket."
+      },
+      {
+       "w": "2\\ln5=4x\\ln3-x\\ln5",
+       "kind": "math",
+       "why": "Bring the $x$ terms together."
+      },
+      {
+       "w": "2\\ln5=x(4\\ln3-\\ln5)",
+       "kind": "math",
+       "why": "Take out the factor $x$."
+      },
+      {
+       "w": "x=\\dfrac{2\\ln5}{4\\ln3-\\ln5}=1.1557\\ldots",
+       "kind": "math",
+       "why": "Divide by the bracket. Do this in one go on the calculator, with no rounding before the end."
+      },
+      {
+       "w": "x=1.16",
+       "kind": "math",
+       "why": "Round to 3 significant figures, as asked."
+      }
+     ],
+     "answer": "$x=1.16$ (3 s.f.)",
+     "check": "$5^{3.1557}\\approx161$ and $3^{4.623}\\approx161$."
+    },
+    {
+     "k": "text",
+     "t": "If the equation is a product, as in $4\\times7^x=60$, divide first to get $7^x=15$. Then $x=\\dfrac{\\ln15}{\\ln7}$, which is also $\\log_715$."
+    },
+    {
+     "k": "text",
+     "t": "Inequalities use the same steps. Logs with a base above 1 keep the order, because $\\ln x$ always rises: a bigger number has a bigger log. But $\\ln$ of a number below 1 is negative, and dividing by a negative number reverses an inequality."
+    },
+    {
+     "k": "example",
+     "title": "An inequality that turns round",
+     "q": "Find the smallest whole number $n$ for which $0.8^n<0.05$.",
+     "start": "Take logs of both sides, and watch the sign when you divide.",
+     "lines": [
+      {
+       "w": "n\\ln0.8<\\ln0.05",
+       "kind": "math",
+       "why": "Taking logs keeps the order. Then use the power law."
+      },
+      {
+       "w": "n>\\dfrac{\\ln0.05}{\\ln0.8}",
+       "kind": "math",
+       "why": "$\\ln0.8\\approx-0.223$ is negative, so the sign turns round."
+      },
+      {
+       "w": "n>13.42\\ldots",
+       "kind": "math",
+       "why": "Work it out on the calculator."
+      },
+      {
+       "w": "n=14",
+       "kind": "math",
+       "why": "The first whole number above $13.42$."
+      }
+     ],
+     "answer": "$n=14$",
+     "check": "$0.8^{13}\\approx0.0550$ is too big and $0.8^{14}\\approx0.0440$ is small enough."
+    },
+    {
+     "k": "example",
+     "title": "Whole numbers in a range",
+     "q": "In this question you must show detailed reasoning. Find all the integers $n$ for which $4<\\mathrm{e}^{0.2n}<6$.",
+     "start": "Take $\\ln$ of all three parts, then make $n$ the subject.",
+     "lines": [
+      {
+       "w": "\\ln4<0.2n<\\ln6",
+       "kind": "math",
+       "why": "$\\ln$ keeps the order."
+      },
+      {
+       "w": "5\\ln4<n<5\\ln6",
+       "kind": "math",
+       "why": "Divide by $0.2$, which is the same as multiplying by 5. It is positive, so nothing turns round."
+      },
+      {
+       "w": "6.93\\ldots<n<8.95\\ldots",
+       "kind": "math",
+       "why": "Show these decimals. They are the evidence for your list."
+      },
+      {
+       "w": "n=7,\\ 8",
+       "kind": "math",
+       "why": "List the integers. Do not leave the answer as an inequality."
+      }
+     ],
+     "answer": "$n=7$ and $n=8$",
+     "check": "$\\mathrm{e}^{1.2}\\approx3.3$ and $\\mathrm{e}^{1.8}\\approx6.05$ are outside. $\\mathrm{e}^{1.4}\\approx4.06$ and $\\mathrm{e}^{1.6}\\approx4.95$ are inside."
+    },
+    {
+     "k": "text",
+     "t": "You may be asked for a log form instead of a number. If $1.2^{m-1}>5k$, then $m-1>\\log_{1.2}(5k)$, taking logs to base $1.2$. The sign stays the same way round because the base is more than 1."
+    },
+    {
+     "k": "beyond",
+     "t": "Comparing the last results gives $\\log_ab=\\dfrac{\\ln b}{\\ln a}$, called the change of base rule. This course does not test it by name, but it is why both answers for $7^x=15$ agree."
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "title": "Hidden quadratics and cubics",
+   "codes": [
+    "1.06g",
+    "1.06a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some equations have two or three different exponentials added together. You cannot take logs of a sum. Look instead for one exponential that all the others are built from."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "Rewrite it as",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{e}^{2x}$",
+       "$(\\mathrm{e}^x)^2$",
+       "a power of a power multiplies the powers"
+      ],
+      [
+       "$8^x$",
+       "$(2^3)^x=(2^x)^3$",
+       "8 is a power of 2"
+      ],
+      [
+       "$3^{2x+1}$",
+       "$3\\times(3^x)^2$",
+       "adding powers is multiplying"
+      ],
+      [
+       "$\\mathrm{e}^{-x}$",
+       "$\\dfrac{1}{\\mathrm{e}^x}$",
+       "a negative power is one over"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A quadratic in disguise",
+     "q": "In this question you must show detailed reasoning. Solve $3^{2x+1}-10\\times3^x+3=0$.",
+     "start": "Everything is built from $3^x$. Call it $u$.",
+     "lines": [
+      {
+       "w": "3(3^x)^2-10(3^x)+3=0",
+       "kind": "math",
+       "why": "$3^{2x+1}=3^{2x}\\times3^1$."
+      },
+      {
+       "w": "\\text{Let }u=3^x:\\quad 3u^2-10u+3=0",
+       "kind": "math",
+       "why": "Now it is an ordinary quadratic."
+      },
+      {
+       "w": "(3u-1)(u-3)=0",
+       "kind": "math",
+       "why": "Show the factors."
+      },
+      {
+       "w": "u=\\tfrac13\\ \\text{ or }\\ u=3",
+       "kind": "math",
+       "why": "One of the brackets is 0."
+      },
+      {
+       "w": "3^x=\\tfrac13=3^{-1}\\ \\text{ or }\\ 3^x=3^1",
+       "kind": "math",
+       "why": "Go back to $x$. The question did not ask for $u$."
+      },
+      {
+       "w": "x=-1\\ \\text{ or }\\ x=1",
+       "kind": "math",
+       "why": "Equal powers of the same base."
+      }
+     ],
+     "answer": "$x=-1$ or $x=1$",
+     "check": "$x=1$: $27-30+3=0$. $x=-1$: $\\frac13-\\frac{10}3+3=0$."
+    },
+    {
+     "k": "example",
+     "title": "With a negative power",
+     "q": "In this question you must show detailed reasoning. Solve $\\mathrm{e}^x-12\\mathrm{e}^{-x}=4$.",
+     "start": "$\\mathrm{e}^{-x}$ is $\\frac1{\\mathrm{e}^x}$. Multiply everything by $\\mathrm{e}^x$ to clear it.",
+     "lines": [
+      {
+       "w": "\\mathrm{e}^{2x}-12=4\\mathrm{e}^x",
+       "kind": "math",
+       "why": "$\\mathrm{e}^x\\times\\mathrm{e}^x=\\mathrm{e}^{2x}$ and $\\mathrm{e}^{-x}\\times\\mathrm{e}^x=\\mathrm{e}^0=1$."
+      },
+      {
+       "w": "(\\mathrm{e}^x)^2-4\\mathrm{e}^x-12=0",
+       "kind": "math",
+       "why": "Collect. It is a quadratic in $\\mathrm{e}^x$."
+      },
+      {
+       "w": "(\\mathrm{e}^x-6)(\\mathrm{e}^x+2)=0",
+       "kind": "math",
+       "why": "You can factorise without a new letter."
+      },
+      {
+       "w": "\\mathrm{e}^x=6\\ \\Rightarrow\\ x=\\ln6",
+       "kind": "math",
+       "why": "$\\ln$ undoes $\\mathrm{e}$."
+      },
+      {
+       "w": "$\\mathrm{e}^x=-2$ has no solutions, because $\\mathrm{e}^x>0$ for every real $x$.",
+       "kind": "text",
+       "why": "This reason earns a mark. “Not possible” or “math error” does not."
+      }
+     ],
+     "answer": "$x=\\ln6$",
+     "check": "$6-\\frac{12}6=4$."
+    },
+    {
+     "k": "example",
+     "title": "A cubic in disguise",
+     "q": "You are given that $2x^3-3x^2-23x+12=(2x-1)(x-4)(x+3)$. Hence solve $2\\mathrm{e}^{3y}-3\\mathrm{e}^{2y}-23\\mathrm{e}^y+12=0$, giving your answers as multiples of $\\ln2$.",
+     "start": "The numbers 2, $-3$, $-23$ and 12 are the same in both. So $\\mathrm{e}^y$ is playing the part of $x$.",
+     "lines": [
+      {
+       "w": "2(\\mathrm{e}^y)^3-3(\\mathrm{e}^y)^2-23(\\mathrm{e}^y)+12=0",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{3y}=(\\mathrm{e}^y)^3$ and $\\mathrm{e}^{2y}=(\\mathrm{e}^y)^2$."
+      },
+      {
+       "w": "(2\\mathrm{e}^y-1)(\\mathrm{e}^y-4)(\\mathrm{e}^y+3)=0",
+       "kind": "math",
+       "why": "Replace $x$ with $\\mathrm{e}^y$ in the factorised form."
+      },
+      {
+       "w": "\\mathrm{e}^y=\\tfrac12\\ \\Rightarrow\\ y=\\ln\\tfrac12=\\ln2^{-1}=-\\ln2",
+       "kind": "math",
+       "why": "$\\frac12$ is a power of 2, so use the power law."
+      },
+      {
+       "w": "\\mathrm{e}^y=4\\ \\Rightarrow\\ y=\\ln4=2\\ln2",
+       "kind": "math",
+       "why": "$4=2^2$."
+      },
+      {
+       "w": "$\\mathrm{e}^y=-3$ has no solutions, because $\\mathrm{e}^y>0$ for every real $y$.",
+       "kind": "text",
+       "why": "Deal with all three roots."
+      }
+     ],
+     "answer": "$y=-\\ln2$ or $y=2\\ln2$",
+     "check": "$\\mathrm{e}^y=4$: $128-48-92+12=0$. $\\mathrm{e}^y=\\frac12$: $\\frac14-\\frac34-\\frac{23}2+12=0$."
+    },
+    {
+     "k": "text",
+     "t": "If every term shares an exponential factor, take it out instead. For example $\\mathrm{e}^{5x}=7\\mathrm{e}^{3x}$ gives $\\mathrm{e}^{3x}(\\mathrm{e}^{2x}-7)=0$. $\\mathrm{e}^{3x}$ is never 0, so $\\mathrm{e}^{2x}=7$ and $x=\\frac12\\ln7$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Rejecting $\\mathrm{e}^y=\\frac12$ because $\\ln\\frac12$ is negative",
+     "right": "Keep it: $y=-\\ln2$ is a correct solution",
+     "why": "A log is allowed to be negative. What cannot be negative is the number inside it."
+    },
+    {
+     "k": "trap",
+     "wrong": "$5\\times2^y=10^y$",
+     "right": "$5\\times2^y$ stays as it is, or is $5u$ with $u=2^y$",
+     "why": "The power belongs only to the 2. With $y=2$, $5\\times2^2=20$ but $10^2=100$."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Building an exponential model",
+   "codes": [
+    "1.06i",
+    "1.06g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Suppose 500 bacteria increase by 20% every hour. Increasing by 20% means multiplying by $1.2$. After 1 hour there are $500\\times1.2$, after 2 hours $500\\times1.2^2$, and after $t$ hours $500\\times1.2^t$."
+    },
+    {
+     "k": "text",
+     "t": "The same model can be written with $\\mathrm{e}$. Since $1.2=\\mathrm{e}^{\\ln1.2}$, we have $1.2^t=\\mathrm{e}^{t\\ln1.2}$, which is about $\\mathrm{e}^{0.182t}$. So $N=500\\mathrm{e}^{0.182t}$. The two forms describe the same curve, and the second makes gradients easy."
+    },
+    {
+     "k": "result",
+     "name": "Exponential model",
+     "tex": "N=A\\mathrm{e}^{kt}\\quad\\text{is the same as}\\quad N=Ab^t\\ \\text{ with }\\ b=\\mathrm{e}^k,\\ k=\\ln b",
+     "t": "$A$ is the starting value, because $t=0$ gives $\\mathrm{e}^0=1$. If $k>0$ it is growth and $b>1$. If $k<0$ it is decay and $b<1$. $b$ is what the amount is multiplied by in one unit of time.",
+     "status": "derive"
+    },
+    {
+     "k": "table",
+     "head": [
+      "The words",
+      "Multiplier for one step"
+     ],
+     "rows": [
+      [
+       "grows by 6% a year",
+       "$1.06$"
+      ],
+      [
+       "falls by 15% an hour",
+       "$0.85$"
+      ],
+      [
+       "doubles every 3 days",
+       "2 for each 3 days, so $2^{t/3}$ after $t$ days"
+      ],
+      [
+       "halves every 8 years",
+       "$\\frac12$ for each 8 years, so $\\left(\\frac12\\right)^{t/8}$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Equal times, equal multiplier",
+     "q": "The mass of a substance decays exponentially. It is 800 g at $t=0$ and 560 g at $t=4$. Find the mass at $t=8$ and at $t=20$.",
+     "start": "Exponential means the same multiplier in equal times. Find the multiplier for a 4-unit step.",
+     "lines": [
+      {
+       "w": "\\dfrac{560}{800}=0.7",
+       "kind": "math",
+       "why": "Divide the new value by the old one."
+      },
+      {
+       "w": "t=8:\\ 560\\times0.7=392",
+       "kind": "math",
+       "why": "One more step of 4."
+      },
+      {
+       "w": "t=20:\\ 800\\times0.7^5=134.4\\ldots",
+       "kind": "math",
+       "why": "20 is five steps of 4."
+      }
+     ],
+     "answer": "392 g, and 134 g (3 s.f.)",
+     "check": "The mass falls by 240 g, then by 168 g. Exponential decay does not lose the same amount each time."
+    },
+    {
+     "k": "example",
+     "title": "A model from two facts",
+     "q": "There are 80 mg of a drug in the blood at first and 50 mg after 3 hours. The amount is modelled by $D=A\\mathrm{e}^{kt}$, with $t$ in hours. Find $A$ and $k$, and the time when 10 mg is left.",
+     "start": "Each fact gives one equation. The fact at $t=0$ gives $A$, and the other gives $k$.",
+     "lines": [
+      {
+       "w": "t=0:\\ A=80",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0=1$."
+      },
+      {
+       "w": "50=80\\mathrm{e}^{3k}\\ \\Rightarrow\\ \\mathrm{e}^{3k}=\\tfrac58",
+       "kind": "math",
+       "why": "Put in $t=3$, $D=50$ and divide by 80."
+      },
+      {
+       "w": "3k=\\ln\\tfrac58\\ \\Rightarrow\\ k=\\tfrac13\\ln\\tfrac58=-0.15666\\ldots",
+       "kind": "math",
+       "why": "Take $\\ln$. $k$ is negative because the amount falls. Keep it exact."
+      },
+      {
+       "w": "10=80\\mathrm{e}^{kt}\\ \\Rightarrow\\ \\mathrm{e}^{kt}=\\tfrac18",
+       "kind": "math",
+       "why": "Use the finished model with $D=10$."
+      },
+      {
+       "w": "t=\\dfrac{\\ln\\frac18}{k}=\\dfrac{3\\ln\\frac18}{\\ln\\frac58}=13.27\\ldots",
+       "kind": "math",
+       "why": "Take $\\ln$, divide by $k$, and use the exact $k$. Rounding $k$ early spoils the last figures."
+      }
+     ],
+     "answer": "$A=80$, $k=\\frac13\\ln\\frac58\\approx-0.157$, and 13.3 hours",
+     "check": "The amount halves about every 4.4 hours, and $80\\to40\\to20\\to10$ is three halvings."
+    },
+    {
+     "k": "text",
+     "t": "The time to halve is called the half-life. Put $A\\mathrm{e}^{kt}=\\frac12A$. The $A$ cancels, leaving $\\mathrm{e}^{kt}=\\frac12$. So the half-life is the same whatever amount you start from. The same is true of the time to double."
+    },
+    {
+     "k": "example",
+     "title": "Interest that changes",
+     "q": "£2500 is invested. It grows by 4% a year for 3 years, then by 6% a year. The growth is continuous. Find (a) its value after 100 days, taking a year as 365 days, and (b) the total time for it to double.",
+     "start": "Treat each stage separately. For days, change the time into years. Doubling means the total multiplier is 2.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 2500\\times1.04^{100/365}=2527.008\\ldots",
+       "kind": "math",
+       "why": "100 days is $\\frac{100}{365}$ of a year. This equals $2500\\mathrm{e}^{100k}$ with $k=\\frac1{365}\\ln1.04$ per day."
+      },
+      {
+       "w": "\\text{(b)}\\quad 1.04^3\\times1.06^n=2",
+       "kind": "math",
+       "why": "Three years at 4%, then $n$ years at 6%. The £2500 cancels."
+      },
+      {
+       "w": "1.06^n=\\dfrac{2}{1.04^3}=1.77799\\ldots",
+       "kind": "math",
+       "why": "This is what the second stage still has to do."
+      },
+      {
+       "w": "n=\\dfrac{\\ln1.77799\\ldots}{\\ln1.06}=9.87\\ldots",
+       "kind": "math",
+       "why": "Take logs."
+      },
+      {
+       "w": "3+9.87\\ldots=12.87\\ldots",
+       "kind": "math",
+       "why": "Add the first stage. This is easy to forget."
+      }
+     ],
+     "answer": "(a) £2527.01 (b) 12.9 years (3 s.f.)",
+     "check": "$1.04^3\\approx1.125$ and $1.06^{9.877}\\approx1.778$. Their product is $2.00$."
+    },
+    {
+     "k": "text",
+     "t": "Finish with an answer that fits the situation. People and items are whole numbers. Money has two decimal places. “How much more” is a difference, not the final value. “In which year” wants a year, not a value of $t$."
+    },
+    {
+     "k": "example",
+     "title": "Turning t into a year",
+     "q": "A club had 640 members on 1 January 2020. The number is modelled as rising by 9% each year, and it is counted every 1 January. In which year does the count first pass 1500?",
+     "start": "Write the model, solve for $t$, then round to the count that works.",
+     "lines": [
+      {
+       "w": "640\\times1.09^t>1500",
+       "kind": "math",
+       "why": "$t$ is the number of years after 1 January 2020."
+      },
+      {
+       "w": "1.09^t>2.34375",
+       "kind": "math",
+       "why": "Divide by 640."
+      },
+      {
+       "w": "t>\\dfrac{\\ln2.34375}{\\ln1.09}=9.88\\ldots",
+       "kind": "math",
+       "why": "$\\ln1.09>0$, so the sign stays as it is."
+      },
+      {
+       "w": "t=10\\ \\Rightarrow\\ 2030",
+       "kind": "math",
+       "why": "Counts happen only at whole values of $t$, so round up. Then add 2020."
+      }
+     ],
+     "answer": "2030",
+     "check": "$640\\times1.09^9\\approx1390$ and $640\\times1.09^{10}\\approx1515$."
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "title": "Rates of change in a model",
+   "codes": [
+    "1.06b",
+    "1.06i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "“How fast is it changing?” asks for a rate of change, which is the gradient of the graph against time. For $N=A\\mathrm{e}^{kt}$ it is written $\\dfrac{\\mathrm{d} N}{\\mathrm{d}t}$, and it equals $kA\\mathrm{e}^{kt}$. Its units are the units of $N$ for each unit of time, such as grams per minute."
+    },
+    {
+     "k": "result",
+     "name": "Rate for an exponential model",
+     "tex": "N=A\\mathrm{e}^{kt}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d} N}{\\mathrm{d}t}=kA\\mathrm{e}^{kt}=kN",
+     "t": "The rate is proportional to the amount, which means it is a constant times the amount. The reverse is also true. If you are told “the rate of increase of $N$ is proportional to $N$”, write $\\dfrac{\\mathrm{d} N}{\\mathrm{d}t}=kN$, and the model is $N=A\\mathrm{e}^{kt}$.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Rate at a time, and at an amount",
+     "q": "The mass of caffeine in someone’s body is $C=150\\mathrm{e}^{-0.17t}$ mg after $t$ hours. Find how fast it is falling (a) when $t=4$ and (b) when $C=60$.",
+     "start": "Differentiate for a rate. For (b) use rate $=k\\times$ amount.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d} C}{\\mathrm{d}t}=150\\times(-0.17)\\mathrm{e}^{-0.17t}=-25.5\\mathrm{e}^{-0.17t}",
+       "kind": "math",
+       "why": "Multiply by the number in front of $t$."
+      },
+      {
+       "w": "\\text{(a)}\\quad -25.5\\mathrm{e}^{-0.68}=-12.91\\ldots",
+       "kind": "math",
+       "why": "Put $t=4$ into the rate, not into $C$."
+      },
+      {
+       "w": "It is falling at 12.9 mg per hour.",
+       "kind": "text",
+       "why": "The word “falling” already says the change is negative, so give a positive number. Include the units."
+      },
+      {
+       "w": "\\text{(b)}\\quad -0.17\\times60=-10.2",
+       "kind": "math",
+       "why": "The rate is $k$ times the amount. There is no need to find $t$."
+      }
+     ],
+     "answer": "(a) 12.9 mg per hour (b) 10.2 mg per hour",
+     "check": "At $t=4$, $C\\approx76$, more than 60. So the rate in (a) should be the larger, and it is."
+    },
+    {
+     "k": "example",
+     "title": "When are two rates equal?",
+     "q": "Two substances have masses $P=900\\mathrm{e}^{-0.08t}$ and $Q=500\\mathrm{e}^{-0.03t}$ grams after $t$ days. Find when they are decaying at the same rate.",
+     "start": "Equal rates means equal derivatives, not equal masses.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d} P}{\\mathrm{d}t}=-72\\mathrm{e}^{-0.08t},\\qquad\\dfrac{\\mathrm{d} Q}{\\mathrm{d}t}=-15\\mathrm{e}^{-0.03t}",
+       "kind": "math",
+       "why": "$900\\times(-0.08)=-72$ and $500\\times(-0.03)=-15$."
+      },
+      {
+       "w": "72\\mathrm{e}^{-0.08t}=15\\mathrm{e}^{-0.03t}",
+       "kind": "math",
+       "why": "Set them equal. The minus signs cancel."
+      },
+      {
+       "w": "\\dfrac{72}{15}=\\dfrac{\\mathrm{e}^{-0.03t}}{\\mathrm{e}^{-0.08t}}",
+       "kind": "math",
+       "why": "Numbers on one side and exponentials on the other."
+      },
+      {
+       "w": "4.8=\\mathrm{e}^{0.05t}",
+       "kind": "math",
+       "why": "Dividing subtracts the powers: $-0.03-(-0.08)=0.05$."
+      },
+      {
+       "w": "t=\\dfrac{\\ln4.8}{0.05}=31.4\\text{ days}",
+       "kind": "math",
+       "why": "Take $\\ln$ and divide by $0.05$."
+      }
+     ],
+     "answer": "31.4 days (3 s.f.)",
+     "check": "At $t=31.37$ both rates are about $-5.85$ g per day."
+    },
+    {
+     "k": "text",
+     "t": "Setting the masses equal answers a different question. It gives $\\mathrm{e}^{0.05t}=1.8$, so $t\\approx11.8$. After that day $Q$ is the larger mass."
+    },
+    {
+     "k": "text",
+     "t": "“Which decays faster?” can be judged in two ways, so say which you mean and give numbers. At $t=0$, $P$ loses 72 g per day and $Q$ loses 15 g per day. As a proportion, $P$ loses about 8% a day and $Q$ about 3%. You can also compare half-lives: $\\frac{\\ln2}{0.08}\\approx8.7$ days and $\\frac{\\ln2}{0.03}\\approx23.1$ days. Here every comparison says $P$. If they disagree, state your measure."
+    },
+    {
+     "k": "text",
+     "t": "Some models have extra terms. Differentiate each term separately. A constant has rate 0, because it does not change, and a term $ct$ has rate $c$. So $T=22+3t-17\\mathrm{e}^{-0.04t}$ has rate $3+0.68\\mathrm{e}^{-0.04t}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Comparing $-0.08$ with $-0.03$ and saying $Q$ decays faster because $-0.03$ is greater",
+     "right": "Compare sizes: $0.08>0.03$, so $P$ loses the greater proportion each day",
+     "why": "For decay, $k$ is negative. The one further from 0 is the faster decay."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Models that level off, and judging a model",
+   "codes": [
+    "1.06i",
+    "1.06a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Milk at $5^\\circ\\mathrm{C}$ is taken from a fridge into a room at $22^\\circ\\mathrm{C}$. It warms quickly at first, then more slowly as it gets close to 22. A plain exponential cannot do that, because it grows for ever. But this can: $T=22-17\\mathrm{e}^{-0.04t}$."
+    },
+    {
+     "k": "text",
+     "t": "To read a model like this, look at the power of $\\mathrm{e}$ and ask two questions. What is it at the start? Where does it go as $t$ becomes large?"
+    },
+    {
+     "k": "table",
+     "head": [
+      "The power",
+      "$\\mathrm{e}$ to that power",
+      "Example"
+     ],
+     "rows": [
+      [
+       "is 0",
+       "equals 1",
+       "$\\mathrm{e}^{-0.04t}$ at $t=0$"
+      ],
+      [
+       "goes to large negative values",
+       "gets closer and closer to 0",
+       "$\\mathrm{e}^{-0.04t}$ or $\\mathrm{e}^{-t^2}$ as $t$ grows"
+      ],
+      [
+       "goes to large positive values",
+       "grows without limit",
+       "$\\mathrm{e}^{0.02t}$ as $t$ grows"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Start, limit and a time",
+     "q": "The milk has temperature $T=22-17\\mathrm{e}^{-0.04t}$ after $t$ minutes. Find (a) its starting temperature, (b) what happens to $T$ in the long term and (c) when it reaches $15^\\circ\\mathrm{C}$.",
+     "start": "Use the table for (a) and (b). For (c), isolate $\\mathrm{e}^{-0.04t}$ before taking $\\ln$.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 22-17\\mathrm{e}^0=22-17=5",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0$ is 1, not 0. The start is not 22."
+      },
+      {
+       "w": "(b) As $t$ increases, $\\mathrm{e}^{-0.04t}$ gets closer to 0. So $T$ increases towards 22, without going above it.",
+       "kind": "text",
+       "why": "Give the direction and the value it approaches."
+      },
+      {
+       "w": "\\text{(c)}\\quad 17\\mathrm{e}^{-0.04t}=22-15=7",
+       "kind": "math",
+       "why": "Swap the 15 and the exponential term."
+      },
+      {
+       "w": "\\mathrm{e}^{-0.04t}=\\tfrac7{17}\\ \\Rightarrow\\ -0.04t=\\ln\\tfrac7{17}",
+       "kind": "math",
+       "why": "Divide by 17, then take $\\ln$."
+      },
+      {
+       "w": "t=\\dfrac{\\ln\\frac7{17}}{-0.04}=22.2\\text{ minutes}",
+       "kind": "math",
+       "why": "Two negatives divide to give a positive."
+      }
+     ],
+     "answer": "(a) $5^\\circ\\mathrm{C}$ (b) it rises towards $22^\\circ\\mathrm{C}$ (c) 22.2 minutes",
+     "check": "$17\\mathrm{e}^{-0.888}\\approx7.0$ and $22-7=15$."
+    },
+    {
+     "k": "graph",
+     "title": "Start, limit and speed",
+     "t": "Drag $S$, the starting value, above and below $L$, the limit. The curve $y=L+(S-L)\\mathrm{e}^{-kt}$ always heads for the dashed line. A larger $k$ gets there sooner.",
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      -2,
+      34
+     ],
+     "params": [
+      {
+       "name": "S",
+       "label": "S",
+       "min": 0,
+       "max": 32,
+       "step": 1,
+       "value": 5
+      },
+      {
+       "name": "L",
+       "label": "L",
+       "min": 5,
+       "max": 28,
+       "step": 1,
+       "value": 22
+      },
+      {
+       "name": "k",
+       "label": "k",
+       "min": 0.02,
+       "max": 0.2,
+       "step": 0.01,
+       "value": 0.04
+      }
+     ],
+     "curves": [
+      {
+       "y": "L+(S-L)*exp(-k*x)"
+      },
+      {
+       "y": "L",
+       "label": "limit",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "S",
+       "label": "start"
+      }
+     ],
+     "read": [
+      {
+       "label": "value at t = 20",
+       "value": "L+(S-L)*exp(-20*k)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The same method reads stranger models. In $N=300+500\\mathrm{e}^{-t^2/40}$, the power is 0 at $t=0$, so $N=800$. As $t$ grows the power becomes a large negative number, so $N$ falls towards 300. In $N=300+500\\left(1-\\mathrm{e}^{-t/40}\\right)$, $N$ starts at 300 and rises towards 800."
+    },
+    {
+     "k": "text",
+     "t": "If a model adds or subtracts several terms, ask which one ends up largest. A growing exponential eventually passes any straight line or polynomial. Take $1000+80t$ and $1000\\times1.06^t$. After 1 year they give 1080 and 1060. After 20 years they give 2600 and about 3207. After 100 years the second is over 37 times the first."
+    },
+    {
+     "k": "text",
+     "t": "Every model is a simplification, so you may be asked whether to trust it or how to improve it. Name something specific."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Weakness",
+      "What to say"
+     ],
+     "rows": [
+      [
+       "Predicting far outside the data",
+       "The model was fitted to a short period. The same growth may not continue that far ahead. This is called extrapolation"
+      ],
+      [
+       "Growth without limit",
+       "The number cannot grow for ever, because space, food or customers run out"
+      ],
+      [
+       "The model gives an impossible value",
+       "A population cannot be negative, and people come in whole numbers"
+      ],
+      [
+       "Something ignored",
+       "Name it: a new competitor, a disease, or more of the drug being taken"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "An improvement usually changes one part of the formula. To make growth level off, use a form that tends to a limit, like the milk model. To make swings die away, multiply only the swinging part by a factor that shrinks to 0. For example, a pendulum with angle $20\\cos(180t)^\\circ$ swings for ever. $20\\mathrm{e}^{-0.1t}\\cos(180t)^\\circ$ has swings that get smaller. Do not multiply a constant you want to keep."
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "title": "Straight lines from exponential data",
+   "codes": [
+    "1.06h",
+    "1.06f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You have measured some data and suspect $y=kb^x$. A curve is hard to judge by eye, since many curves look alike. A straight line is easy to judge. Taking logs turns this curve into a line."
+    },
+    {
+     "k": "derive",
+     "title": "Why $\\log_{10}y$ against $x$ is a straight line",
+     "lines": [
+      {
+       "w": "y=kb^x\\ \\Rightarrow\\ \\log_{10}y=\\log_{10}\\left(kb^x\\right)",
+       "kind": "math",
+       "why": "Take logs of both sides, with base 10 written every time."
+      },
+      {
+       "w": "\\log_{10}y=\\log_{10}k+\\log_{10}b^x",
+       "kind": "math",
+       "why": "Product law first. The power belongs only to $b$."
+      },
+      {
+       "w": "\\log_{10}y=x\\log_{10}b+\\log_{10}k",
+       "kind": "math",
+       "why": "Power law."
+      },
+      {
+       "w": "This is $Y=mX+c$ with $Y=\\log_{10}y$ and $X=x$. The gradient is $\\log_{10}b$ and the intercept is $\\log_{10}k$, and both are constants.",
+       "kind": "text",
+       "why": "So the points lie on a straight line. State this link to finish a “show” or “explain” question."
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\log_{10}\\left(kb^x\\right)=x\\log_{10}(kb)$",
+     "right": "$\\log_{10}\\left(kb^x\\right)=\\log_{10}k+x\\log_{10}b$",
+     "why": "Only $b$ is raised to the power $x$. Split the product before you use the power law."
+    },
+    {
+     "k": "graph",
+     "title": "The curve as a line",
+     "t": "The line is $\\log_{10}y=x\\log_{10}b+\\log_{10}k$. Drag $k$: the line moves up and down. Drag $b$: it tilts about the intercept. When $b<1$ the data is decaying and the gradient is negative.",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "value": 20
+      },
+      {
+       "name": "b",
+       "label": "b",
+       "min": 0.6,
+       "max": 1.8,
+       "step": 0.05,
+       "value": 1.3
+      }
+     ],
+     "curves": [
+      {
+       "y": "(ln(k)+x*ln(b))/ln(10)",
+       "label": "log y"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "ln(k)/ln(10)",
+       "label": "intercept"
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient",
+       "value": "ln(b)/ln(10)"
+      },
+      {
+       "label": "intercept",
+       "value": "ln(k)/ln(10)"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Finding k and b from a line",
+     "q": "The graph of $\\log_{10}N$ against $t$ is a straight line through $(2,\\,1.90)$ and $(10,\\,2.54)$. Express $N$ in the form $kb^t$.",
+     "start": "Find the gradient and intercept of the line, then undo the logs. The heights on the graph are already logs.",
+     "lines": [
+      {
+       "w": "\\text{gradient}=\\dfrac{2.54-1.90}{10-2}=0.08",
+       "kind": "math",
+       "why": "Rise over run. Do not take logs of these numbers again."
+      },
+      {
+       "w": "\\log_{10}b=0.08\\ \\Rightarrow\\ b=10^{0.08}=1.202\\ldots",
+       "kind": "math",
+       "why": "The gradient is $\\log_{10}b$, not $b$."
+      },
+      {
+       "w": "c=1.90-2\\times0.08=1.74",
+       "kind": "math",
+       "why": "Go back 2 steps from $(2,1.90)$ to $t=0$."
+      },
+      {
+       "w": "\\log_{10}k=1.74\\ \\Rightarrow\\ k=10^{1.74}=54.9\\ldots",
+       "kind": "math",
+       "why": "The intercept is $\\log_{10}k$."
+      },
+      {
+       "w": "N=55\\times1.2^t",
+       "kind": "math",
+       "why": "To 2 significant figures."
+      }
+     ],
+     "answer": "$N=55\\times1.2^t$ (2 s.f.)",
+     "check": "$t=10$: $55\\times1.2^{10}\\approx341$. From the line, $10^{2.54}\\approx347$. The small gap comes from rounding."
+    },
+    {
+     "k": "text",
+     "t": "To test whether data fits, work out $\\log_{10}y$ for each point. Suppose $y$ is $25,40,64,102$ at $x=0,1,2,3$. The logs are $1.40,1.60,1.81,2.01$. They go up by about $0.20$ each time, so the points lie close to a straight line, and $y=kb^x$ is a suitable model. With real data, use your calculator’s line of best fit for $\\log_{10}y$ against $x$."
+    },
+    {
+     "k": "text",
+     "t": "If a question gives you $k$ and $b$ and asks you to support them with a graph, check both. Compare $\\log_{10}b$ with the gradient and $\\log_{10}k$ with the intercept. Or test two points of the line in the model. One point is not enough, because many lines pass through one point."
+    },
+    {
+     "k": "text",
+     "t": "The method is the same with $\\ln$. If $\\ln y$ against $x$ has gradient $m$ and intercept $c$, then $\\ln y=mx+c$. So $y=\\mathrm{e}^{mx+c}=\\mathrm{e}^c\\times\\mathrm{e}^{mx}$, which is $A\\mathrm{e}^{mx}$ with $A=\\mathrm{e}^c$."
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "title": "Straight lines from power laws",
+   "codes": [
+    "1.06h",
+    "1.06f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In $y=ax^n$ the variable $x$ is the base, not the power. $y=5x^3$ is an example. Logs still give a straight line, but this time you need logs on both axes."
+    },
+    {
+     "k": "derive",
+     "title": "Why $\\log_{10}y$ against $\\log_{10}x$ is a straight line",
+     "lines": [
+      {
+       "w": "\\log_{10}y=\\log_{10}\\left(ax^n\\right)",
+       "kind": "math",
+       "why": "Take logs of both sides."
+      },
+      {
+       "w": "\\log_{10}y=\\log_{10}a+\\log_{10}x^n",
+       "kind": "math",
+       "why": "Product law."
+      },
+      {
+       "w": "\\log_{10}y=n\\log_{10}x+\\log_{10}a",
+       "kind": "math",
+       "why": "Power law."
+      },
+      {
+       "w": "This is $Y=mX+c$ with $Y=\\log_{10}y$ and $X=\\log_{10}x$. The gradient is $n$ itself and the intercept is $\\log_{10}a$.",
+       "kind": "text",
+       "why": "Here the gradient needs no undoing."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Model",
+      "Plot",
+      "Gradient",
+      "Intercept"
+     ],
+     "rows": [
+      [
+       "$y=kb^x$",
+       "$\\log_{10}y$ against $x$",
+       "$\\log_{10}b$",
+       "$\\log_{10}k$"
+      ],
+      [
+       "$y=ax^n$",
+       "$\\log_{10}y$ against $\\log_{10}x$",
+       "$n$",
+       "$\\log_{10}a$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Finding a and n",
+     "q": "It is thought that $y=ax^n$. When $\\log_{10}y$ is plotted against $\\log_{10}x$, the points lie on a line through $(0.3,\\,1.25)$ and $(0.9,\\,2.15)$. Find $a$ and $n$, and estimate $y$ when $x=20$.",
+     "start": "Use the table: the gradient is $n$ and the intercept is $\\log_{10}a$.",
+     "lines": [
+      {
+       "w": "n=\\dfrac{2.15-1.25}{0.9-0.3}=\\dfrac{0.9}{0.6}=1.5",
+       "kind": "math",
+       "why": "Gradient of the line."
+      },
+      {
+       "w": "\\log_{10}a=1.25-1.5\\times0.3=0.8",
+       "kind": "math",
+       "why": "Use $c=Y-mX$ with one of the points. Do not read the intercept off a graph whose horizontal axis does not start at 0."
+      },
+      {
+       "w": "a=10^{0.8}=6.309\\ldots",
+       "kind": "math",
+       "why": "Undo the log."
+      },
+      {
+       "w": "y=6.309\\ldots\\times20^{1.5}=564\\ldots",
+       "kind": "math",
+       "why": "Put $x=20$ into the model, not $\\log_{10}20$."
+      }
+     ],
+     "answer": "$a=6.31$, $n=1.5$, and $y\\approx564$ (3 s.f.)",
+     "check": "By the line: $1.5\\times\\log_{10}20+0.8=2.7515$, and $10^{2.7515}\\approx564$."
+    },
+    {
+     "k": "text",
+     "t": "If you must choose between the two models, plot both graphs. The one that gives the straighter line is the better model."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Solve an equation with the unknown in a power",
+    "asked": "“Solve $a^{\\dots}=b^{\\dots}$”, often to 3 significant figures or with detailed reasoning.",
+    "do": [
+     "Isolate the exponential if there are other terms.",
+     "Use the same base if you can see one. If not, take logs of both sides with one base.",
+     "Bring the powers down in brackets, collect $x$ and factorise.",
+     "Round only at the end."
+    ],
+    "refs": [
+     "p1-specimen 5",
+     "p2-jun2022 1(c)",
+     "p2-jun2025 2(b)",
+     "p3-jun2023 1",
+     "p1-nov2021 9(d)",
+     "p2-jun2019 5(b)",
+     "p3-jun2022 6"
+    ]
+   },
+   {
+    "name": "Hidden quadratic or cubic",
+    "asked": "“Solve $2^{2y}-\\dots$”, or “hence solve” after factorising a polynomial.",
+    "do": [
+     "Write every term using one exponential, such as $u=2^y$.",
+     "Factorise and find every value of $u$.",
+     "Go back to the original letter with a log.",
+     "Reject $u\\le0$ with the reason that the exponential is always positive."
+    ],
+    "refs": [
+     "p1-jun2023 2(b)",
+     "p1-jun2024 6(c)",
+     "p1-nov2021 4(c)",
+     "p1-nov2021 9(b)"
+    ]
+   },
+   {
+    "name": "Solve or rearrange an equation with logs",
+    "asked": "“Solve $\\log_2(\\dots)=\\dots$”, or “express $y$ in terms of $x$”.",
+    "do": [
+     "Bring the logs together into one log on each side, or one log and a number.",
+     "Remove the logs using the definition.",
+     "Solve, then test each root in the original logs."
+    ],
+    "refs": [
+     "p1-jun2022 5(b)",
+     "p1-specimen 10(b)",
+     "p1-jun2019 12(b)",
+     "p2-jun2018 6(i)",
+     "p3-jun2025 5(b)",
+     "p1-jun2024 11(c)(i)"
+    ]
+   },
+   {
+    "name": "Write an exact answer in a given form",
+    "asked": "“Give your answer in the form $a+b\\ln c$”, “as a multiple of $\\ln2$” or “show that”.",
+    "do": [
+     "Write each number inside a log as a power of the same number.",
+     "Factorise any sum before splitting its log.",
+     "Combine with the laws, one law at a time. Never use decimals as the proof."
+    ],
+    "refs": [
+     "p1-jun2018 12",
+     "p1-jun2019 11(c)",
+     "p1-jun2022 11(b)",
+     "p1-jun2023 12(b)",
+     "p2-jun2018 6(ii)",
+     "p2-jun2022 3(c)",
+     "p2-jun2023 3",
+     "p2-jun2025 8",
+     "p2-specimen 4(b)",
+     "p3-jun2018 5(ii)",
+     "p3-jun2018 5(iii)",
+     "p3-jun2019 6",
+     "p3-jun2024 5(b)"
+    ]
+   },
+   {
+    "name": "Tidy up after solving a differential equation",
+    "asked": "The last few marks of a question that ends “find $y$ in terms of $x$”.",
+    "do": [
+     "Write the constant as $\\ln A$ if the other terms are logs.",
+     "Combine into a single log on each side and remove them.",
+     "If a term is not a log, undo $\\ln$ with $\\mathrm{e}$ to the power of the whole side."
+    ],
+    "refs": [
+     "p1-jun2025 12(b)",
+     "p1-nov2020 12",
+     "p1-nov2021 12(b)(ii)",
+     "p1-specimen 14(a)",
+     "p2-nov2020 8(a)",
+     "p2-specimen 6(b)",
+     "p3-jun2023 7(b)",
+     "p3-nov2021 7(b)"
+    ]
+   },
+   {
+    "name": "Use or build a model",
+    "asked": "“Find the mass after 20 minutes”, “complete the table” or “find when it has halved”.",
+    "do": [
+     "Use $t=0$ for the starting value and a second fact for $k$ or the multiplier.",
+     "Keep $k$ exact.",
+     "Put the new information in. Isolate the exponential and take $\\ln$.",
+     "Give units, a whole number, a date or a difference, as the question needs."
+    ],
+    "refs": [
+     "p1-jun2018 11(i)",
+     "p1-jun2022 8(a)",
+     "p1-jun2022 8(b)(i)",
+     "p1-jun2023 11(c)",
+     "p1-nov2020 6(c)",
+     "p1-nov2021 12(c)",
+     "p2-specimen 6(c)",
+     "p2-specimen 6(d)"
+    ]
+   },
+   {
+    "name": "Rate of change in a model",
+    "asked": "“Find the rate at which $m$ is decreasing”, “when are the rates equal?” or “which decays faster?”",
+    "do": [
+     "Multiply by $k$ to differentiate.",
+     "Put in the time, or set the two rates equal.",
+     "Say “decreasing at” with a positive number and units.",
+     "Back up any comparison with numbers."
+    ],
+    "refs": [
+     "p1-jun2018 11(ii)",
+     "p1-jun2022 8(b)(ii)",
+     "p1-jun2022 8(c)",
+     "p2-specimen 6(a)"
+    ]
+   },
+   {
+    "name": "Long-term behaviour, criticism and refinement",
+    "asked": "“What does the model predict in the long term?”, “Is the prediction reliable?” or “suggest a refinement”.",
+    "do": [
+     "Look at the power of $\\mathrm{e}$ as $t$ grows.",
+     "Say whether the quantity rises or falls, and the value it approaches.",
+     "For a criticism, name something specific in this situation.",
+     "For a refinement, change one part of the formula and say what it does."
+    ],
+    "refs": [
+     "p1-jun2023 11(d)(ii)",
+     "p1-jun2024 9(c)",
+     "p1-nov2020 6(d)",
+     "p2-jun2019 4(b)(i)",
+     "p2-jun2019 4(b)(ii)",
+     "p2-nov2020 8(b)",
+     "p2-nov2021 4(f)"
+    ]
+   },
+   {
+    "name": "Straight-line graphs of logs",
+    "asked": "“Explain why the points lie on a straight line”, then “estimate $a$ and $b$”.",
+    "do": [
+     "Take logs, use the product law, then the power law. Write the base every time.",
+     "Compare with $Y=mX+c$ and name the gradient and the intercept.",
+     "Undo the logs by raising 10 to each value."
+    ],
+    "refs": [
+     "p1-jun2023 11(a)",
+     "p1-jun2023 11(b)",
+     "p1-nov2020 6(a)",
+     "p1-nov2020 6(b)"
+    ]
+   },
+   {
+    "name": "Number of terms in a geometric sequence",
+    "asked": "“How many weeks until the total passes $\\dots$?” The sequence formulae are on the Sequences page. The last steps are logs.",
+    "do": [
+     "Rearrange until $r^n$ is alone.",
+     "Take logs, and reverse the inequality if you divide by a negative log.",
+     "Round to the whole number that works, and check it."
+    ],
+    "refs": [
+     "p1-jun2018 7(i)",
+     "p1-jun2018 7(ii)",
+     "p1-jun2019 7",
+     "p1-jun2023 11(d)(i)",
+     "p1-nov2020 7(b)",
+     "p2-jun2022 4",
+     "p3-jun2025 3(c)"
+    ]
+   },
+   {
+    "name": "Facts about the graphs",
+    "asked": "“State the equation of the asymptote”, “explain why it never crosses the axis”, “describe the transformations” or “where is it undefined?”",
+    "do": [
+     "For $\\ln$, set the inside greater than 0. The asymptote is where the inside is 0.",
+     "For $\\mathrm{e}$, use that it is always positive.",
+     "For a transformation of the power, change $x$ one step at a time, or use an index law to find a factor in front."
+    ],
+    "refs": [
+     "p1-jun2019 11(b)",
+     "p1-jun2024 11(a)",
+     "p1-jun2024 11(c)(ii)",
+     "p1-jun2025 10(b)",
+     "p1-nov2020 8(b)",
+     "p1-nov2021 9(a)",
+     "p3-nov2020 2"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a root is rejected",
+    "write": "$\\mathrm{e}^x=-2$ has no solutions, because $\\mathrm{e}^x>0$ for all real values of $x$.",
+    "why": "It gives the fact that makes the value impossible. “Math error”, “not possible” and “logs cannot be negative” do not earn the mark."
+   },
+   {
+    "for": "Why a root of a log equation is rejected",
+    "write": "When $x=-5$, $\\log_5x$ is the log of a negative number, which does not exist. So $x=10$ is the only solution.",
+    "why": "It names the log that fails."
+   },
+   {
+    "for": "Why a graph of logs is straight",
+    "write": "$\\log_{10}y=x\\log_{10}b+\\log_{10}k$. This has the form $Y=mX+c$, where the gradient $\\log_{10}b$ and the intercept $\\log_{10}k$ are constants. So the points lie on a straight line.",
+    "why": "It has the equation with the base written, and the link to a straight line. A description with no equation scores little."
+   },
+   {
+    "for": "The long-term behaviour of a model",
+    "write": "As $t$ increases, $\\mathrm{e}^{-0.04t}$ approaches 0. So $T$ increases and approaches $22^\\circ\\mathrm{C}$.",
+    "why": "It gives the reason, the direction and the value."
+   },
+   {
+    "for": "Why a prediction may not be reliable",
+    "write": "The model is based on data from the first 6 months only. The same percentage growth may not continue for 3 years, because the number of possible customers is limited.",
+    "why": "It says what is being stretched, and names one thing in this situation. “Other factors” is too vague."
+   },
+   {
+    "for": "A rate of decrease",
+    "write": "The mass is decreasing at 3.2 grams per minute.",
+    "why": "The direction is in the word, so the number is positive. The units are there."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Taking logs before the exponential is alone, or of each term separately",
+    "fix": "Isolate the exponential first. A log of a sum cannot be split.",
+    "refs": [
+     "p1-jun2018 11(i)",
+     "p1-nov2021 12(c)"
+    ]
+   },
+   {
+    "slip": "Splitting $\\ln(\\mathrm{e}^6-\\mathrm{e}^3)$ into two logs",
+    "fix": "Take out the common factor, then use the product law.",
+    "refs": [
+     "p1-jun2022 11(b)"
+    ]
+   },
+   {
+    "slip": "Removing logs one term at a time",
+    "fix": "Combine into one log on each side before you remove anything.",
+    "refs": [
+     "p1-jun2022 5(b)"
+    ]
+   },
+   {
+    "slip": "Rejecting a root with “not possible”, or without a reason",
+    "fix": "Write “because $\\mathrm{e}^y>0$ for all $y$”.",
+    "refs": [
+     "p1-jun2023 2(b)",
+     "p1-jun2024 6(c)"
+    ]
+   },
+   {
+    "slip": "Leaving out the bracket when a power comes down, as in $2x+1\\log3$",
+    "fix": "Write $(2x+1)\\log3$, so the log multiplies both terms.",
+    "refs": [
+     "p1-specimen 5",
+     "p3-jun2023 1"
+    ]
+   },
+   {
+    "slip": "Using a different base on each side",
+    "fix": "Pick one base for both sides.",
+    "refs": [
+     "p3-jun2023 1"
+    ]
+   },
+   {
+    "slip": "Rounding $k$ or a ratio of logs in the middle",
+    "fix": "Keep it exact, or store it in the calculator.",
+    "refs": [
+     "p1-jun2018 11(ii)",
+     "p1-jun2022 8(a)",
+     "p1-specimen 5"
+    ]
+   },
+   {
+    "slip": "Setting two amounts equal when the question says “at the same rate”",
+    "fix": "“Rate” means differentiate first.",
+    "refs": [
+     "p1-jun2018 11(ii)"
+    ]
+   },
+   {
+    "slip": "A negative rate of decay, or no units",
+    "fix": "Write “decreasing at” with a positive number and the units.",
+    "refs": [
+     "p1-jun2022 8(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Comparing decimals to show two logs are equal",
+    "fix": "Use the power law, so both sides become the same exact expression.",
+    "refs": [
+     "p2-jun2018 6(ii)"
+    ]
+   },
+   {
+    "slip": "Giving the gradient and intercept as $b$ and $a$",
+    "fix": "They are $\\log_{10}b$ and $\\log_{10}a$. Raise 10 to each.",
+    "refs": [
+     "p1-nov2020 6(b)"
+    ]
+   },
+   {
+    "slip": "Giving a value of $t$ when the question asks for a year, or an inequality when it asks for a list",
+    "fix": "Read the last line of the question again before you finish.",
+    "refs": [
+     "p1-nov2020 6(c)",
+     "p3-jun2025 3(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Solve $6^x=40$. What do you do first?",
+   "options": [
+    "Divide 40 by 6",
+    "Take the 6th root of 40",
+    "Take logs of both sides",
+    "Write 40 as a power of 6 by trial"
+   ],
+   "right": 2,
+   "why": "The unknown is in the power, and 40 is not a neat power of 6. Logs bring $x$ down.",
+   "wrong": {
+    "0": "$6^x$ is not $6\\times x$, so dividing does not undo it.",
+    "1": "A root undoes a known power. Here the power is the unknown.",
+    "3": "Trial gives only an approximation and no method marks."
+   }
+  },
+  {
+   "q": "Solve $7+3\\mathrm{e}^{2x}=25$. What do you do first?",
+   "options": [
+    "Take $\\ln$ of every term",
+    "Subtract 7",
+    "Divide 25 by 3",
+    "Let $u=\\mathrm{e}^x$ and factorise"
+   ],
+   "right": 1,
+   "why": "The aim is $\\mathrm{e}^{2x}$ on its own. Then divide by 3 and take $\\ln$.",
+   "wrong": {
+    "0": "The log of a sum cannot be split into separate logs.",
+    "2": "The 3 multiplies only $\\mathrm{e}^{2x}$. The 7 has to go first.",
+    "3": "There is only one exponential term, so there is no hidden quadratic to factorise."
+   }
+  },
+  {
+   "q": "Solve $\\mathrm{e}^{2x}-5\\mathrm{e}^x+6=0$. What do you do first?",
+   "options": [
+    "Take $\\ln$ of every term",
+    "Divide by $\\mathrm{e}^x$",
+    "Move the 6 across and take logs",
+    "Treat it as a quadratic in $\\mathrm{e}^x$"
+   ],
+   "right": 3,
+   "why": "$\\mathrm{e}^{2x}=(\\mathrm{e}^x)^2$, so this is $u^2-5u+6=0$.",
+   "wrong": {
+    "0": "The log of a sum cannot be split.",
+    "1": "This leaves $\\mathrm{e}^x-5+6\\mathrm{e}^{-x}=0$, which still has two different exponentials.",
+    "2": "The left side would still be a difference of two terms, so its log cannot be simplified."
+   }
+  },
+  {
+   "q": "Solve $\\log_3(x+4)+\\log_3x=2$. What do you do first?",
+   "options": [
+    "Combine the left side into one log",
+    "Write $x+4+x=3^2$",
+    "Write $x+4+x=2$",
+    "Divide both sides by $\\log_3$"
+   ],
+   "right": 0,
+   "why": "One log equal to a number can be undone: $\\log_3\\left(x(x+4)\\right)=2$.",
+   "wrong": {
+    "1": "Adding logs multiplies the insides. It does not add them.",
+    "2": "This drops the logs without undoing them.",
+    "3": "$\\log_3$ on its own is not a number, so you cannot divide by it."
+   }
+  },
+  {
+   "q": "Solve $4^{x}=9^{x-1}$. What do you do first?",
+   "options": [
+    "Set the powers equal",
+    "Take $\\log_4$ of the left and $\\log_9$ of the right",
+    "Take $\\ln$ of both sides",
+    "Divide 9 by 4"
+   ],
+   "right": 2,
+   "why": "The bases are different. Taking the same log of both sides brings both powers down.",
+   "wrong": {
+    "0": "Powers can be set equal only when the bases match.",
+    "1": "You must do the same thing to both sides.",
+    "3": "The powers are different, so the bases do not combine like that yet."
+   }
+  },
+  {
+   "q": "$M=60\\mathrm{e}^{-0.2t}$. Find how fast $M$ is decreasing at $t=3$. What do you do first?",
+   "options": [
+    "Put $t=3$ into $M$, then divide by 3",
+    "Find $\\dfrac{\\mathrm{d} M}{\\mathrm{d}t}$",
+    "Find when $M=0$",
+    "Find $M$ at $t=0$ and $t=3$ and subtract"
+   ],
+   "right": 1,
+   "why": "“How fast” is a rate of change, so differentiate, then put $t=3$ in.",
+   "wrong": {
+    "0": "That shares out the amount that is left. It says nothing about how fast it is changing at that moment.",
+    "2": "$M$ is never 0, because $\\mathrm{e}$ to any power is positive.",
+    "3": "That gives the total change over 3 units of time, not the rate at one moment."
+   }
+  },
+  {
+   "q": "A graph of $\\log_{10}y$ against $x$ is a straight line. Which model fits?",
+   "options": [
+    "$y=ax^n$",
+    "$y=kb^x$",
+    "$y=mx+c$",
+    "$y=ax^2+b$"
+   ],
+   "right": 1,
+   "why": "$\\log_{10}y=x\\log_{10}b+\\log_{10}k$ is linear in $x$.",
+   "wrong": {
+    "0": "That one is straight when plotted against $\\log_{10}x$.",
+    "2": "Then $y$ itself, not its log, would be a straight line against $x$.",
+    "3": "Taking logs of this sum does not give a line."
+   }
+  },
+  {
+   "q": "The line for $y=kb^x$ has gradient $0.3$ and intercept $1.2$ on a graph of $\\log_{10}y$ against $x$. How do you find $b$?",
+   "options": [
+    "$b=0.3$",
+    "$b=1.2$",
+    "$b=10^{1.2}$",
+    "$b=10^{0.3}$"
+   ],
+   "right": 3,
+   "why": "The gradient is $\\log_{10}b$, so $b=10^{0.3}\\approx2.00$.",
+   "wrong": {
+    "0": "0.3 is the log of $b$, not $b$.",
+    "1": "1.2 is the intercept, which is $\\log_{10}k$.",
+    "2": "That is $k$."
+   }
+  },
+  {
+   "q": "Solve $0.9^n<0.2$. You have $n\\ln0.9<\\ln0.2$. What next?",
+   "options": [
+    "$n<\\dfrac{\\ln0.2}{\\ln0.9}$",
+    "$n<\\ln\\dfrac{0.2}{0.9}$",
+    "$n>\\dfrac{\\ln0.2}{\\ln0.9}$",
+    "$n>\\ln0.2-\\ln0.9$"
+   ],
+   "right": 2,
+   "why": "$\\ln0.9$ is negative, so dividing by it turns the sign round.",
+   "wrong": {
+    "0": "The sign must turn round, because you divided by a negative number.",
+    "1": "Dividing two logs is not the log of a quotient.",
+    "3": "$\\ln0.9$ multiplies $n$, so undo it by dividing."
+   }
+  },
+  {
+   "q": "In a model $P=400-150\\mathrm{e}^{-0.1t}$, what is the limit of $P$ in the long term? What do you look at?",
+   "options": [
+    "What $\\mathrm{e}^{-0.1t}$ does as $t$ gets large",
+    "The value at $t=0$",
+    "Where $\\dfrac{\\mathrm{d} P}{\\mathrm{d}t}=0$",
+    "Where $P=0$"
+   ],
+   "right": 0,
+   "why": "$\\mathrm{e}^{-0.1t}$ approaches 0, so $P$ approaches 400.",
+   "wrong": {
+    "1": "That is the start, 250.",
+    "2": "The rate gets close to 0 but never equals 0.",
+    "3": "$P$ starts at 250 and rises, so it is never 0."
+   }
+  },
+  {
+   "q": "Write $\\ln(\\mathrm{e}^{5}+3\\mathrm{e}^{2})$ in the form $a+\\ln(\\mathrm{e}^b+c)$. What do you do first?",
+   "options": [
+    "Write it as $\\ln\\mathrm{e}^5+\\ln3\\mathrm{e}^2$",
+    "Take out the factor $\\mathrm{e}^2$",
+    "Work it out as a decimal",
+    "Write it as $5+2\\ln3$"
+   ],
+   "right": 1,
+   "why": "$\\mathrm{e}^5+3\\mathrm{e}^2=\\mathrm{e}^2(\\mathrm{e}^3+3)$. Now it is a product, so the log splits: $2+\\ln(\\mathrm{e}^3+3)$.",
+   "wrong": {
+    "0": "The log of a sum is not the sum of the logs.",
+    "2": "The question wants an exact form.",
+    "3": "This also splits the log of a sum."
+   }
+  },
+  {
+   "q": "“The rate of growth of $N$ is proportional to $N$.” What do you write?",
+   "options": [
+    "$N=kt$",
+    "$N=\\mathrm{e}^{k}t$",
+    "$\\dfrac{\\mathrm{d} N}{\\mathrm{d}t}=kt$",
+    "$\\dfrac{\\mathrm{d} N}{\\mathrm{d}t}=kN$"
+   ],
+   "right": 3,
+   "why": "The rate is $\\dfrac{\\mathrm{d} N}{\\mathrm{d}t}$, and proportional to $N$ means a constant times $N$. This leads to $N=A\\mathrm{e}^{kt}$.",
+   "wrong": {
+    "0": "That says the amount is proportional to time.",
+    "1": "This is a straight line through the origin, not a statement about the rate.",
+    "2": "That makes the rate proportional to time, not to the amount."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$c=\\log_ba$ in power form",
+   "back": "$b^c=a$, with $b>0$, $b\\ne1$ and $a>0$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\log_bb$ and $\\log_b1$",
+   "back": "1 and 0, because $b^1=b$ and $b^0=1$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\ln x$",
+   "back": "$\\log_\\mathrm{e} x$, the power of $\\mathrm{e}$ that gives $x$. It undoes $\\mathrm{e}^x$.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\log_ax+\\log_ay$",
+   "back": "$\\log_a(xy)$, because multiplying adds powers",
+   "status": "learn"
+  },
+  {
+   "front": "$\\log_ax-\\log_ay$",
+   "back": "$\\log_a\\left(\\dfrac xy\\right)$, because dividing subtracts powers",
+   "status": "learn"
+  },
+  {
+   "front": "$k\\log_ax$",
+   "back": "$\\log_a(x^k)$, because a power of a power multiplies",
+   "status": "learn"
+  },
+  {
+   "front": "What is special about $\\mathrm{e}$?",
+   "back": "$y=\\mathrm{e}^x$ has gradient 1 at $(0,1)$, so its gradient equals its height everywhere.",
+   "status": "learn"
+  },
+  {
+   "front": "Gradient of $A\\mathrm{e}^{kx}$",
+   "back": "$kA\\mathrm{e}^{kx}$, which is $k$ times the height",
+   "status": "learn"
+  },
+  {
+   "front": "Graph of $y=a^x$",
+   "back": "Through $(0,1)$, always positive, with asymptote $y=0$. Rises if $a>1$, falls if $0<a<1$.",
+   "status": "derive"
+  },
+  {
+   "front": "Graph of $y=\\ln x$",
+   "back": "Only for $x>0$, through $(1,0)$, with asymptote $x=0$. It is $y=\\mathrm{e}^x$ reflected in $y=x$.",
+   "status": "derive"
+  },
+  {
+   "front": "$ab^t$ in the form $A\\mathrm{e}^{kt}$",
+   "back": "$A=a$ and $k=\\ln b$, because $b=\\mathrm{e}^{\\ln b}$",
+   "status": "derive"
+  },
+  {
+   "front": "Half-life of $A\\mathrm{e}^{-ct}$",
+   "back": "$\\dfrac{\\ln2}{c}$, from $\\mathrm{e}^{-ct}=\\frac12$. It does not depend on $A$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{e}^{x+c}$ as a product",
+   "back": "$\\mathrm{e}^c\\times\\mathrm{e}^x=A\\mathrm{e}^x$",
+   "status": "derive"
+  },
+  {
+   "front": "Line for $y=kb^x$",
+   "back": "$\\log_{10}y$ against $x$. Gradient $\\log_{10}b$, intercept $\\log_{10}k$.",
+   "status": "derive"
+  },
+  {
+   "front": "Line for $y=ax^n$",
+   "back": "$\\log_{10}y$ against $\\log_{10}x$. Gradient $n$, intercept $\\log_{10}a$.",
+   "status": "derive"
+  },
+  {
+   "front": "Dividing an inequality by $\\ln0.7$",
+   "back": "Reverse the sign, because $\\ln0.7<0$.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 7(i)": [
+   "expeq"
+  ],
+  "p1-jun2018 7(ii)": [
+   "expeq"
+  ],
+  "p1-jun2018 11(i)": [
+   "model",
+   "expeq"
+  ],
+  "p1-jun2018 11(ii)": [
+   "model",
+   "rates",
+   "e"
+  ],
+  "p1-jun2018 12": [
+   "laws"
+  ],
+  "p1-jun2019 7": [
+   "expeq"
+  ],
+  "p1-jun2019 11(b)": [
+   "ln"
+  ],
+  "p1-jun2019 11(c)": [
+   "laws",
+   "ln"
+  ],
+  "p1-jun2019 12(b)": [
+   "ln",
+   "expeq"
+  ],
+  "p1-jun2022 5(b)": [
+   "logeq",
+   "log"
+  ],
+  "p1-jun2022 8(a)": [
+   "model"
+  ],
+  "p1-jun2022 8(b)(i)": [
+   "model",
+   "expeq"
+  ],
+  "p1-jun2022 8(b)(ii)": [
+   "rates",
+   "e"
+  ],
+  "p1-jun2022 8(c)": [
+   "rates"
+  ],
+  "p1-jun2022 11(b)": [
+   "laws"
+  ],
+  "p1-jun2023 2(b)": [
+   "hidden"
+  ],
+  "p1-jun2023 11(a)": [
+   "linear"
+  ],
+  "p1-jun2023 11(b)": [
+   "linear"
+  ],
+  "p1-jun2023 11(c)": [
+   "model"
+  ],
+  "p1-jun2023 11(d)(i)": [
+   "expeq"
+  ],
+  "p1-jun2023 11(d)(ii)": [
+   "limits"
+  ],
+  "p1-jun2023 12(b)": [
+   "laws"
+  ],
+  "p1-jun2024 6(c)": [
+   "hidden",
+   "laws"
+  ],
+  "p1-jun2024 9(c)": [
+   "limits",
+   "graph"
+  ],
+  "p1-jun2024 11(a)": [
+   "ln"
+  ],
+  "p1-jun2024 11(c)(i)": [
+   "ln"
+  ],
+  "p1-jun2024 11(c)(ii)": [
+   "graph"
+  ],
+  "p1-jun2025 10(b)": [
+   "graph"
+  ],
+  "p1-jun2025 12(b)": [
+   "logeq",
+   "laws"
+  ],
+  "p1-jun2026 4(a)": [
+   "expeq"
+  ],
+  "p1-jun2026 4(b)": [
+   "logeq"
+  ],
+  "p1-jun2026 9(a)": [
+   "limits"
+  ],
+  "p1-jun2026 9(b)": [
+   "model"
+  ],
+  "p1-jun2026 9(c)": [
+   "rates",
+   "expeq"
+  ],
+  "p1-jun2026 9(d)": [
+   "limits"
+  ],
+  "p1-nov2020 6(a)": [
+   "linear"
+  ],
+  "p1-nov2020 6(b)": [
+   "linear",
+   "log"
+  ],
+  "p1-nov2020 6(c)": [
+   "model"
+  ],
+  "p1-nov2020 6(d)": [
+   "limits"
+  ],
+  "p1-nov2020 7(b)": [
+   "expeq"
+  ],
+  "p1-nov2020 8(b)": [
+   "graph"
+  ],
+  "p1-nov2020 12": [
+   "logeq",
+   "laws"
+  ],
+  "p1-nov2021 4(c)": [
+   "hidden"
+  ],
+  "p1-nov2021 9(a)": [
+   "graph"
+  ],
+  "p1-nov2021 9(b)": [
+   "hidden"
+  ],
+  "p1-nov2021 9(d)": [
+   "hidden",
+   "expeq"
+  ],
+  "p1-nov2021 12(b)(ii)": [
+   "logeq",
+   "model"
+  ],
+  "p1-nov2021 12(c)": [
+   "expeq",
+   "limits"
+  ],
+  "p1-specimen 5": [
+   "expeq"
+  ],
+  "p1-specimen 10(b)": [
+   "ln"
+  ],
+  "p1-specimen 14(a)": [
+   "logeq"
+  ],
+  "p2-jun2018 6(i)": [
+   "ln"
+  ],
+  "p2-jun2018 6(ii)": [
+   "laws"
+  ],
+  "p2-jun2019 4(b)(i)": [
+   "limits"
+  ],
+  "p2-jun2019 4(b)(ii)": [
+   "limits"
+  ],
+  "p2-jun2019 5(b)": [
+   "expeq"
+  ],
+  "p2-jun2022 1(c)": [
+   "expeq"
+  ],
+  "p2-jun2022 3(c)": [
+   "laws"
+  ],
+  "p2-jun2022 4": [
+   "expeq"
+  ],
+  "p2-jun2023 3": [
+   "laws"
+  ],
+  "p2-jun2025 2(b)": [
+   "expeq",
+   "ln"
+  ],
+  "p2-jun2025 8": [
+   "laws"
+  ],
+  "p2-nov2020 8(a)": [
+   "logeq"
+  ],
+  "p2-nov2020 8(b)": [
+   "limits"
+  ],
+  "p2-nov2021 4(f)": [
+   "limits"
+  ],
+  "p2-specimen 4(b)": [
+   "laws"
+  ],
+  "p2-specimen 6(a)": [
+   "rates",
+   "e"
+  ],
+  "p2-specimen 6(b)": [
+   "logeq"
+  ],
+  "p2-specimen 6(c)": [
+   "model"
+  ],
+  "p2-specimen 6(d)": [
+   "model"
+  ],
+  "p3-jun2018 5(ii)": [
+   "laws"
+  ],
+  "p3-jun2018 5(iii)": [
+   "laws"
+  ],
+  "p3-jun2019 6": [
+   "laws"
+  ],
+  "p3-jun2022 6": [
+   "expeq",
+   "laws"
+  ],
+  "p3-jun2023 1": [
+   "expeq"
+  ],
+  "p3-jun2023 7(b)": [
+   "logeq",
+   "laws"
+  ],
+  "p3-jun2024 5(b)": [
+   "laws",
+   "ln"
+  ],
+  "p3-jun2025 3(c)": [
+   "expeq"
+  ],
+  "p3-jun2025 5(b)": [
+   "logeq",
+   "laws"
+  ],
+  "p3-jun2026 5(a)": [
+   "limits"
+  ],
+  "p3-jun2026 5(b)": [
+   "limits",
+   "expeq"
+  ],
+  "p3-jun2026 5(c)": [
+   "rates"
+  ],
+  "p3-nov2020 2": [
+   "graph"
+  ],
+  "p3-nov2021 7(b)": [
+   "logeq"
+  ]
+ }
+}

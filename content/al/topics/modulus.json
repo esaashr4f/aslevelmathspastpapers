@@ -1,0 +1,1851 @@
+{
+ "id": "modulus",
+ "title": "The modulus function",
+ "intro": "The modulus of a number is its distance from 0, so it is never negative. This page shows how to sketch graphs with a modulus, and how to solve equations and inequalities without losing an answer or keeping a false one.",
+ "before": [
+  {
+   "topic": "functions",
+   "what": "Domain and range, one-one and many-one, and finding an inverse."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving linear and quadratic inequalities, and writing answers in set notation."
+  },
+  {
+   "topic": "graphs",
+   "what": "Translations and stretches, and the shape of $y=\\frac kx$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "meaning",
+   "title": "What the modulus is",
+   "codes": [
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "On a number line, 5 and $-5$ are both 5 units from 0. The modulus of a number is that distance. We write $|5|=5$ and $|-5|=5$."
+    },
+    {
+     "k": "def",
+     "term": "Modulus",
+     "t": "$|x|$ is the distance of $x$ from 0 on the number line. A distance is never negative, so $|x|\\ge0$ for every $x$, and $|x|=0$ only when $x=0$."
+    },
+    {
+     "k": "result",
+     "name": "Modulus without the bars",
+     "tex": "|x|=\\begin{cases}x&\\text{if }x\\ge0\\\\-x&\\text{if }x<0\\end{cases}",
+     "t": "If $x$ is negative, then $-x$ is positive. For $x=-5$, $-x=-(-5)=5$. So $-x$ does not mean a negative number. It means “change the sign”.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "This tells you when $|x|$ is bigger than $x$. For $x\\ge0$ they are equal. For $x<0$, $|x|$ is positive and $x$ is negative. So $|x|>x$ exactly when $x<0$. Zero is not included, because $|0|=0$."
+    },
+    {
+     "k": "text",
+     "t": "Treat the bars like a bracket. Work out what is inside first, and make it positive last."
+    },
+    {
+     "k": "example",
+     "title": "All the possible values",
+     "q": "Given that $|x|=4$, find the possible values of $|3x-2|$.",
+     "start": "Two numbers are 4 away from 0. Use both.",
+     "lines": [
+      {
+       "w": "x=4\\ \\text{ or }\\ x=-4",
+       "kind": "math",
+       "why": "This is what $|x|=4$ means.",
+       "mark": "B1"
+      },
+      {
+       "w": "|3(4)-2|=|10|=10",
+       "kind": "math",
+       "why": "Work inside the bars first."
+      },
+      {
+       "w": "|3(-4)-2|=|-14|=14",
+       "kind": "math",
+       "why": "Put $-4$ in brackets. The bars then make the answer positive.",
+       "mark": "M1"
+      }
+     ],
+     "answer": "10 or 14",
+     "check": "Both answers are positive, as they must be."
+    },
+    {
+     "k": "text",
+     "t": "The statement $|x|\\le4$ means that $x$ is at most 4 units from 0. So $-4\\le x\\le4$."
+    },
+    {
+     "k": "example",
+     "title": "Greatest and least, for whole numbers",
+     "q": "$n$ is an integer and $|n|\\le6$. Find the greatest and least values of $|3n+4|$.",
+     "start": "An integer is a whole number: positive, negative or 0. First write the values $n$ can take.",
+     "lines": [
+      {
+       "w": "-6\\le n\\le6",
+       "kind": "math",
+       "why": "$|n|\\le6$ allows negative values too."
+      },
+      {
+       "w": "n=6:\\ |22|=22\\qquad n=-6:\\ |-14|=14",
+       "kind": "math",
+       "why": "The greatest value is at one of the two ends, where $3n+4$ is furthest from 0. Test both ends."
+      },
+      {
+       "w": "3n+4=0\\ \\Rightarrow\\ n=-\\tfrac43",
+       "kind": "math",
+       "why": "The modulus would be 0 here, but this is not an integer."
+      },
+      {
+       "w": "n=-1:\\ |1|=1\\qquad n=-2:\\ |-2|=2",
+       "kind": "math",
+       "why": "Test the integers on each side."
+      }
+     ],
+     "answer": "Greatest 22, least 1",
+     "check": "$n=0$ gives 4, which lies between them."
+    },
+    {
+     "k": "result",
+     "name": "Two useful facts",
+     "tex": "|a-b|=|b-a|,\\qquad\\sqrt{x^2}=|x|",
+     "t": "$a-b$ and $b-a$ differ only in sign, so they are the same distance from 0. For the second, $\\sqrt{(-5)^2}=\\sqrt{25}=5$, not $-5$, because the root sign means the root that is not negative.",
+     "status": "derive"
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "title": "Sketching the graph",
+   "codes": [
+    "1.02s",
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Start with the line $y=2x-3$. Where it is above the $x$-axis, the outputs are positive and the modulus leaves them alone. Where it is below the axis, the modulus changes the sign. A height of $-3$ becomes 3."
+    },
+    {
+     "k": "text",
+     "t": "So to draw $y=|2x-3|$, keep the part of the line on or above the axis. Reflect the part below the axis in the $x$-axis. The result is a V whose point, the vertex, is on the axis."
+    },
+    {
+     "k": "graph",
+     "title": "Folding up the line",
+     "t": "The dashed line is $y=mx-3$ and the solid graph is $y=|mx-3|$. Drag $m$. The solid graph always crosses the $y$-axis at 3, and its vertex is where the line crosses the $x$-axis.",
+     "x": [
+      -3,
+      6
+     ],
+     "y": [
+      -5,
+      8
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "m",
+       "min": 0.6,
+       "max": 3,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "abs(m*x-3)"
+      },
+      {
+       "y": "m*x-3",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "3/m",
+       "y": "0",
+       "label": "vertex"
+      }
+     ],
+     "read": [
+      {
+       "label": "x at the vertex",
+       "value": "3/m"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To sketch $y=|ax+b|$",
+     "items": [
+      "Vertex: solve $ax+b=0$. This is the point on the $x$-axis.",
+      "$y$-axis: put $x=0$. The height is $|b|$, which is positive.",
+      "Draw a straight arm up from the vertex on each side. One arm goes through the point on the $y$-axis and carries on past it.",
+      "Label both points."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A sketch, with both arms as equations",
+     "q": "Sketch $y=|2x-3|$, and write each arm as an equation without the bars.",
+     "start": "Follow the steps. Then use the two cases of the definition.",
+     "lines": [
+      {
+       "w": "2x-3=0\\ \\Rightarrow\\ x=\\tfrac32",
+       "kind": "math",
+       "why": "The vertex is $\\left(\\frac32,0\\right)$."
+      },
+      {
+       "w": "x=0:\\ y=|-3|=3",
+       "kind": "math",
+       "why": "The crossing on the $y$-axis is $(0,3)$, not $(0,-3)$."
+      },
+      {
+       "w": "Draw a V with its vertex at $\\left(\\frac32,0\\right)$. The left arm goes through $(0,3)$ and continues to the left of the $y$-axis.",
+       "kind": "text",
+       "why": "Stopping at the $y$-axis loses a mark, because negative $x$-values are allowed."
+      },
+      {
+       "w": "x\\ge\\tfrac32:\\quad y=2x-3",
+       "kind": "math",
+       "why": "The inside is not negative, so the bars change nothing. The gradient is 2."
+      },
+      {
+       "w": "x<\\tfrac32:\\quad y=-(2x-3)=3-2x",
+       "kind": "math",
+       "why": "The inside is negative, so change every sign. The gradient is $-2$."
+      }
+     ],
+     "answer": "A V with vertex $\\left(\\frac32,0\\right)$ through $(0,3)$",
+     "check": "At $x=-1$, $|2(-1)-3|=5$, and $3-2(-1)=5$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$-(2x-3)=-2x-3$",
+     "right": "$-(2x-3)=-2x+3$",
+     "why": "The minus multiplies everything in the bracket. This slip is behind most wrong answers in this topic."
+    },
+    {
+     "k": "text",
+     "t": "The order inside the bars does not matter: $|3-2x|=|2x-3|$, so they have the same graph. You only need to sketch the modulus of a straight line in this course."
+    },
+    {
+     "k": "beyond",
+     "t": "The same idea draws $y=|\\mathrm{f}(x)|$ for any function: reflect whatever is below the axis. Beyond this course, only the shapes are different."
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "Moving and stretching the V",
+   "codes": [
+    "1.02s",
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Once you can draw $y=|x|$, the transformations from the Graphs page give every other V. Adding a number outside the bars moves the graph up. The vertex is then no longer on the $x$-axis."
+    },
+    {
+     "k": "result",
+     "name": "The vertex",
+     "tex": "y=|ax-b|+c\\ \\text{ has its vertex where }ax-b=0,\\ \\text{at height }c",
+     "t": "The modulus is never less than 0, so the lowest value of $y$ is $c$. It is reached when the inside is 0. The range is $y\\ge c$.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Where the vertex goes",
+     "t": "This is $y=|2x-b|+c$. Drag $b$ to move the V sideways, and $c$ to move it up or down. The vertex is always at $x=\\frac b2$ and height $c$.",
+     "x": [
+      -3,
+      7
+     ],
+     "y": [
+      -4,
+      9
+     ],
+     "params": [
+      {
+       "name": "b",
+       "label": "b",
+       "min": -4,
+       "max": 10,
+       "step": 1,
+       "value": 4
+      },
+      {
+       "name": "c",
+       "label": "c",
+       "min": -3,
+       "max": 4,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "abs(2*x-b)+c"
+      }
+     ],
+     "points": [
+      {
+       "x": "b/2",
+       "y": "c",
+       "label": "vertex"
+      }
+     ],
+     "read": [
+      {
+       "label": "vertex x",
+       "value": "b/2"
+      },
+      {
+       "label": "vertex y",
+       "value": "c"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Constants from a graph",
+     "q": "The graph of $y=|ax-b|+c$, where $a$ and $b$ are positive, has its vertex at $(2,3)$ and passes through $(0,11)$. Find $a$, $b$ and $c$.",
+     "start": "Use the vertex first. It gives $c$ at once. Do not square anything.",
+     "lines": [
+      {
+       "w": "c=3",
+       "kind": "math",
+       "why": "$c$ is the lowest height.",
+       "mark": "B1"
+      },
+      {
+       "w": "x=0:\\quad|-b|+3=11",
+       "kind": "math",
+       "why": "Put in the other point."
+      },
+      {
+       "w": "|-b|=8\\ \\Rightarrow\\ b=8",
+       "kind": "math",
+       "why": "$b$ is positive, so $|-b|=b$.",
+       "mark": "B1"
+      },
+      {
+       "w": "2a-8=0\\ \\Rightarrow\\ a=4",
+       "kind": "math",
+       "why": "The inside is 0 at the vertex, where $x=2$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$a=4$, $b=8$, $c=3$",
+     "check": "$y=|4x-8|+3$ gives 3 at $x=2$ and $8+3=11$ at $x=0$."
+    },
+    {
+     "k": "text",
+     "t": "A minus sign in front of the bars turns the V upside down. For example, $y=5-|x-2|$ has its highest point at $(2,5)$, and its range is $y\\le5$."
+    },
+    {
+     "k": "example",
+     "title": "Two transformations in order",
+     "q": "Give two transformations, in order, that change $y=|x-1|$ into $y=|3x-7|$.",
+     "start": "Only $x$ changes, so both are in the $x$-direction. Replace $x$ once for each transformation, and aim for $3x-7$.",
+     "lines": [
+      {
+       "w": "|x-1|\\to|(x-6)-1|=|x-7|",
+       "kind": "math",
+       "why": "Get the $-7$ first. Replacing $x$ by $x-6$ moves the graph 6 to the right."
+      },
+      {
+       "w": "|x-7|\\to|3x-7|",
+       "kind": "math",
+       "why": "Replacing $x$ by $3x$ divides every $x$-coordinate by 3."
+      },
+      {
+       "w": "A translation of 6 units in the positive $x$-direction. Then a stretch in the $x$-direction, scale factor $\\frac13$.",
+       "kind": "text",
+       "why": "Give the type, the direction and the amount for each."
+      }
+     ],
+     "answer": "Translation by $+6$ in the $x$-direction, then a stretch in the $x$-direction with scale factor $\\frac13$",
+     "check": "The vertex goes from $x=1$ to 7, then to $\\frac73$. And $3\\times\\frac73-7=0$."
+    },
+    {
+     "k": "text",
+     "t": "In the other order the numbers are different. Stretching first gives $|3x-1|$. Then $|3(x-2)-1|=|3x-7|$, so the translation is only 2. Both answers are correct, as long as the order is stated."
+    }
+   ]
+  },
+  {
+   "id": "number",
+   "title": "A modulus equal to a number",
+   "codes": [
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If $|A|=9$, then $A$ is 9 away from 0. So $A=9$ or $A=-9$. Here $A$ can be any expression."
+    },
+    {
+     "k": "result",
+     "name": "Modulus equal to a number",
+     "tex": "|A|=k\\iff A=k\\ \\text{ or }\\ A=-k\\qquad(k>0)",
+     "t": "If $k=0$ there is one case, $A=0$. If $k$ is negative there are no solutions, because a modulus is never negative.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Two linear equations",
+     "q": "Solve $|3x+2|=10$.",
+     "start": "Split it into two cases at once, so that you do not forget the second.",
+     "lines": [
+      {
+       "w": "3x+2=10\\ \\text{ or }\\ 3x+2=-10",
+       "kind": "math",
+       "why": "The inside can be 10 or $-10$.",
+       "mark": "M1"
+      },
+      {
+       "w": "3x=8\\ \\Rightarrow\\ x=\\tfrac83",
+       "kind": "math",
+       "why": "Subtract 2, then divide by 3.",
+       "mark": "A1"
+      },
+      {
+       "w": "3x=-12\\ \\Rightarrow\\ x=-4",
+       "kind": "math",
+       "why": "Do the same in the second case.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=\\frac83$ or $x=-4$",
+     "check": "$|3(-4)+2|=|-10|=10$ and $|8+2|=10$."
+    },
+    {
+     "k": "text",
+     "t": "Get the modulus alone first. For $5-2|x-1|=-3$, subtract 5 and divide by $-2$ to get $|x-1|=4$. Then $x=5$ or $x=-3$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$|3x+2|=10$, so $(3x+2)^2=10$",
+     "right": "$(3x+2)^2=100$",
+     "why": "Squaring works, but it must be done to both sides."
+    },
+    {
+     "k": "text",
+     "t": "Give the values of $x$, not of $|x|$. Writing $|x|=-4$ as an answer is wrong, because a modulus is never $-4$."
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "title": "A modulus on each side",
+   "codes": [
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If $|a|=|b|$, then $a$ and $b$ are the same distance from 0. Either they are the same number, or one is the other with its sign changed."
+    },
+    {
+     "k": "derive",
+     "title": "Why squaring is safe here",
+     "lines": [
+      {
+       "w": "|a|=|b|\\iff a=b\\ \\text{ or }\\ a=-b",
+       "kind": "math",
+       "why": "Same distance from 0."
+      },
+      {
+       "w": "\\iff(a-b)(a+b)=0",
+       "kind": "math",
+       "why": "A product is 0 exactly when one of its brackets is 0."
+      },
+      {
+       "w": "\\iff a^2-b^2=0\\iff a^2=b^2",
+       "kind": "math",
+       "why": "Difference of two squares. Every step works in both directions, so no solutions are lost and none are added."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Modulus on both sides",
+     "tex": "|a|=|b|\\iff a^2=b^2",
+     "t": "This is not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Method 1: square both sides",
+     "q": "Solve $|3x-2|=|x+4|$.",
+     "start": "There is a modulus on each side and nothing else, so square both sides.",
+     "lines": [
+      {
+       "w": "(3x-2)^2=(x+4)^2",
+       "kind": "math",
+       "why": "Both sides are distances, so squaring removes the bars."
+      },
+      {
+       "w": "9x^2-12x+4=x^2+8x+16",
+       "kind": "math",
+       "why": "Each square has three terms.",
+       "mark": "M1"
+      },
+      {
+       "w": "8x^2-20x-12=0\\ \\Rightarrow\\ 2x^2-5x-3=0",
+       "kind": "math",
+       "why": "Take everything to one side, then divide by 4.",
+       "mark": "A1"
+      },
+      {
+       "w": "(2x+1)(x-3)=0\\ \\Rightarrow\\ x=-\\tfrac12\\ \\text{ or }\\ x=3",
+       "kind": "math",
+       "why": "Expect two answers.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=-\\frac12$ or $x=3$",
+     "check": "$x=3$: $7=7$. $x=-\\frac12$: $\\left|-\\frac72\\right|=\\frac72$ and $\\left|\\frac72\\right|=\\frac72$."
+    },
+    {
+     "k": "example",
+     "title": "Method 2: two linear equations",
+     "q": "Solve $\\left|\\frac12x+1\\right|=|2x-5|$.",
+     "start": "Squaring a fraction is messy, so use the two cases.",
+     "lines": [
+      {
+       "w": "\\tfrac12x+1=2x-5\\ \\text{ or }\\ \\tfrac12x+1=-(2x-5)",
+       "kind": "math",
+       "why": "Change the sign of one whole side. Write the bracket.",
+       "mark": "M1"
+      },
+      {
+       "w": "x+2=4x-10\\ \\Rightarrow\\ 12=3x\\ \\Rightarrow\\ x=4",
+       "kind": "math",
+       "why": "First case. Multiply every term by 2 to clear the fraction."
+      },
+      {
+       "w": "\\tfrac12x+1=-2x+5\\ \\Rightarrow\\ x+2=-4x+10",
+       "kind": "math",
+       "why": "Second case. Both signs in the bracket change."
+      },
+      {
+       "w": "5x=8\\ \\Rightarrow\\ x=\\tfrac85",
+       "kind": "math",
+       "why": "Collect the $x$ terms.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=4$ or $x=\\frac85$",
+     "check": "$x=4$: $3=3$. $x=\\frac85$: $\\frac95$ and $\\left|-\\frac95\\right|=\\frac95$."
+    },
+    {
+     "k": "text",
+     "t": "Changing the sign of both sides gives the first case again, so there are only two cases, not four. In past exams, squaring has led to fewer sign slips than the two cases."
+    },
+    {
+     "k": "text",
+     "t": "If the two $x$ coefficients have the same size, one case has no solution. For $|x-1|=|x+5|$, the first case gives $-1=5$, which is false. The other gives $x=-2$. That is the only solution."
+    }
+   ]
+  },
+  {
+   "id": "false",
+   "title": "When an answer is false",
+   "codes": [
+    "1.02l",
+    "1.02t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Now put the bars on one side only, as in $|x+3|=2x$. The right side has no bars, so it could be negative. But a modulus never equals a negative number. So you must check every answer."
+    },
+    {
+     "k": "example",
+     "title": "Finding and testing the answers",
+     "q": "Solve $|x+3|=2x$.",
+     "start": "Use two cases as before. Then test each answer in the right side.",
+     "lines": [
+      {
+       "w": "x+3=2x\\ \\Rightarrow\\ x=3",
+       "kind": "math",
+       "why": "First case."
+      },
+      {
+       "w": "-(x+3)=2x\\ \\Rightarrow\\ -3=3x\\ \\Rightarrow\\ x=-1",
+       "kind": "math",
+       "why": "Second case."
+      },
+      {
+       "w": "x=3:\\quad2x=6\\ge0",
+       "kind": "math",
+       "why": "The right side is not negative, so this answer stands."
+      },
+      {
+       "w": "x=-1:\\quad2x=-2<0",
+       "kind": "math",
+       "why": "A modulus cannot equal $-2$, so reject this one."
+      },
+      {
+       "w": "The only solution is $x=3$.",
+       "kind": "text",
+       "why": "The calculation above is the reason. Without it, the mark is lost."
+      }
+     ],
+     "answer": "$x=3$",
+     "check": "$|3+3|=6$ and $2\\times3=6$. But $|-1+3|=2$, not $-2$."
+    },
+    {
+     "k": "graph",
+     "title": "Why there is only one crossing",
+     "t": "The solid V is $y=|x+3|$ and the blue line is $y=mx$, starting at $m=2$. The dashed line is the reversed line $y=-mx$. At $m=2$, the false answer $x=-1$ is where the V meets the dashed line. For $m$ between 0 and 1 both answers are false and there is no true crossing. For negative $m$ there are two.",
+     "x": [
+      -8,
+      6
+     ],
+     "y": [
+      -3,
+      10
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "m",
+       "min": -0.6,
+       "max": 3,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "abs(x+3)"
+      },
+      {
+       "y": "m*x",
+       "label": "y = mx"
+      },
+      {
+       "y": "-m*x",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Squaring $|x+3|=2x$ gives $(x+3)^2=4x^2$. That is the same equation you would get from $|x+3|=|2x|$, which has both answers. So squaring lets in the false one here, and checking removes it."
+    },
+    {
+     "k": "example",
+     "title": "Explaining why there is one solution",
+     "q": "$|2x-1|=|x-5|$ has solutions $x=-4$ and $x=2$. Explain why $|2x-1|=x-5$ has no solutions, and solve $|2x-1|=5-x$.",
+     "start": "The same two numbers are the only candidates, because each new equation still makes the two distances equal. Test the side without bars.",
+     "lines": [
+      {
+       "w": "x=-4:\\ x-5=-9,\\qquad x=2:\\ x-5=-3",
+       "kind": "math",
+       "why": "Both are negative."
+      },
+      {
+       "w": "A modulus cannot be negative, so $|2x-1|=x-5$ has no solutions.",
+       "kind": "text",
+       "why": "Give the values, then the reason."
+      },
+      {
+       "w": "x=-4:\\ 5-x=9,\\qquad x=2:\\ 5-x=3",
+       "kind": "math",
+       "why": "Both are positive, and $|-9|=9$ and $|3|=3$."
+      }
+     ],
+     "answer": "No solutions for the first. $x=-4$ and $x=2$ for the second.",
+     "check": "Since $|x-5|=|5-x|$, the two equations share out the solutions of the first."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The graphs cross once, so there is one solution.”",
+     "right": "Show a labelled sketch, or test both values",
+     "why": "A bare statement about the graphs is not evidence. The marker needs to see why the other value fails."
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "title": "Inequalities with a number",
+   "codes": [
+    "1.02l",
+    "1.02t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$|x|<3$ says that $x$ is less than 3 units from 0. So $x$ is between $-3$ and 3. $|x|>3$ says that $x$ is further than 3 units away, so $x$ is on one side or the other."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Statement",
+      "Meaning",
+      "Shape of the answer"
+     ],
+     "rows": [
+      [
+       "$|A|<k$",
+       "$-k<A<k$",
+       "one piece, between"
+      ],
+      [
+       "$|A|>k$",
+       "$A<-k$ or $A>k$",
+       "two pieces, outside"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Here $k$ is positive. The same holds with $\\le$ and $\\ge$, which keep the end values."
+    },
+    {
+     "k": "result",
+     "name": "Distance from a",
+     "tex": "|x-a|<b\\iff a-b<x<a+b",
+     "t": "$|x-a|$ is the distance between $x$ and $a$. To derive this, write $-b<x-a<b$ and add $a$ to all three parts.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "One piece",
+     "q": "Solve $|3x-4|\\le5$.",
+     "start": "“Less than” means between. Write one double inequality and do the same to all three parts.",
+     "lines": [
+      {
+       "w": "-5\\le3x-4\\le5",
+       "kind": "math",
+       "why": "The inside is at most 5 from 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "-1\\le3x\\le9",
+       "kind": "math",
+       "why": "Add 4 to each part."
+      },
+      {
+       "w": "-\\tfrac13\\le x\\le3",
+       "kind": "math",
+       "why": "Divide each part by 3. It is positive, so the signs stay.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-\\frac13\\le x\\le3$",
+     "check": "$x=0$ gives $4\\le5$, which is true. $x=4$ gives $8\\le5$, which is false."
+    },
+    {
+     "k": "example",
+     "title": "Two pieces",
+     "q": "Solve $|5-2x|>7$.",
+     "start": "$|5-2x|=|2x-5|$. Turn it round first, so that you never divide by a negative number.",
+     "lines": [
+      {
+       "w": "2x-5>7\\ \\text{ or }\\ 2x-5<-7",
+       "kind": "math",
+       "why": "The inside is further than 7 from 0."
+      },
+      {
+       "w": "2x>12\\ \\Rightarrow\\ x>6",
+       "kind": "math",
+       "why": "Add 5, then divide by 2."
+      },
+      {
+       "w": "2x<-2\\ \\Rightarrow\\ x<-1",
+       "kind": "math",
+       "why": "The same steps for the other piece."
+      },
+      {
+       "w": "x<-1\\ \\text{ or }\\ x>6",
+       "kind": "math",
+       "why": "Use “or”. No number is both."
+      }
+     ],
+     "answer": "$x<-1$ or $x>6$",
+     "check": "$x=0$ gives $5>7$, which is false, and 0 is not in the answer."
+    },
+    {
+     "k": "trap",
+     "wrong": "$5-2x<-7$, so $x<6$",
+     "right": "$-2x<-12$, so $x>6$",
+     "why": "Dividing by a negative number reverses the inequality sign. For example, $2<3$ but $-2>-3$."
+    },
+    {
+     "k": "text",
+     "t": "For two conditions at once, keep only what satisfies both. $|3x|<1$ means $|x|<\\frac13$, and $\\left|\\frac x4\\right|<1$ means $|x|<4$. Every number within $\\frac13$ of 0 is also within 4 of 0. So together they give $|x|<\\frac13$. You will use this with binomial series."
+    },
+    {
+     "k": "example",
+     "title": "Using the answer again",
+     "q": "(i) Solve $|2x-7|<1$. (ii) Hence find the integers $n$ for which $\\left|2\\sqrt n-7\\right|<1$.",
+     "start": "“Hence” means use part (i). The second inequality is the first with $\\sqrt n$ in place of $x$.",
+     "lines": [
+      {
+       "w": "-1<2x-7<1\\ \\Rightarrow\\ 6<2x<8\\ \\Rightarrow\\ 3<x<4",
+       "kind": "math",
+       "why": "Add 7, then divide by 2."
+      },
+      {
+       "w": "3<\\sqrt n<4",
+       "kind": "math",
+       "why": "$\\sqrt n$ now plays the part of $x$."
+      },
+      {
+       "w": "9<n<16",
+       "kind": "math",
+       "why": "All three parts are positive, so squaring keeps the order."
+      },
+      {
+       "w": "n=10,11,12,13,14,15",
+       "kind": "math",
+       "why": "The signs are strict, so 9 and 16 are not included."
+      }
+     ],
+     "answer": "$3<x<4$, and $n=10,11,12,13,14,15$",
+     "check": "$n=9$ gives $|6-7|=1$, which is not less than 1."
+    },
+    {
+     "k": "text",
+     "t": "The new expression may be something like $\\mathrm{e}^{0.2n}$. The first step is the same: put it in the middle. Then take $\\ln$ of all three parts, which the Exponentials and logs page explains."
+    }
+   ]
+  },
+  {
+   "id": "two-sides",
+   "title": "Inequalities with a modulus on each side",
+   "codes": [
+    "1.02l",
+    "1.02t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$|a|\\le|b|$ says that $a$ is no further from 0 than $b$ is. Squaring keeps distances in the same order, because for numbers that are not negative, a bigger number has a bigger square. So you can square both sides."
+    },
+    {
+     "k": "result",
+     "name": "Comparing two distances",
+     "tex": "|a|\\le|b|\\iff a^2\\le b^2",
+     "t": "This needs a modulus on both sides, or a side that you know is not negative.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Square, then use a sketch",
+     "q": "Solve $|x-3|\\le|2x+3|$.",
+     "start": "Square both sides. You will get a quadratic inequality, so finish with a U-shaped sketch.",
+     "lines": [
+      {
+       "w": "(x-3)^2\\le(2x+3)^2",
+       "kind": "math",
+       "why": "Both sides are distances."
+      },
+      {
+       "w": "x^2-6x+9\\le4x^2+12x+9",
+       "kind": "math",
+       "why": "Expand each square to three terms.",
+       "mark": "M1"
+      },
+      {
+       "w": "0\\le3x^2+18x",
+       "kind": "math",
+       "why": "Collect on the side where $x^2$ is positive."
+      },
+      {
+       "w": "3x(x+6)\\ge0",
+       "kind": "math",
+       "why": "Factorise. The critical values are $0$ and $-6$.",
+       "mark": "A1"
+      },
+      {
+       "w": "x\\le-6\\ \\text{ or }\\ x\\ge0",
+       "kind": "math",
+       "why": "The U-shape is on or above the axis outside its roots. Join two pieces with “or”.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x\\le-6$ or $x\\ge0$",
+     "check": "$x=1$: $2\\le5$, true. $x=-1$: $4\\le1$, false. $x=-7$: $10\\le11$, true."
+    },
+    {
+     "k": "trap",
+     "wrong": "$-6\\ge x\\ge0$, or “$x\\le-6$ and $x\\ge0$”",
+     "right": "$x\\le-6$ or $x\\ge0$",
+     "why": "No number is both at most $-6$ and at least 0. A comma in place of “or” loses the mark too."
+    },
+    {
+     "k": "steps",
+     "title": "In set notation",
+     "items": [
+      "Write each piece as a set: $\\{x:x\\le-6\\}$ means all $x$ such that $x\\le-6$.",
+      "Join separate pieces with $\\cup$, which means “in one or the other”: $\\{x:x\\le-6\\}\\cup\\{x:x\\ge0\\}$.",
+      "One piece between two values needs only one set: $\\{x:1<x<4\\}$."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If the inequality is the other way round, the answer is the piece between the roots. $|x-3|>|2x+3|$ gives $-6<x<0$."
+    }
+   ]
+  },
+  {
+   "id": "line-side",
+   "title": "Inequalities with a line on one side",
+   "codes": [
+    "1.02l",
+    "1.02t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In $|2x-5|>x-1$ the right side can be negative, so squaring is not safe. When the right side is negative, the inequality is true at once. Use a sketch, or two cases."
+    },
+    {
+     "k": "example",
+     "title": "With a sketch",
+     "q": "Solve $|2x-5|>x-1$. Give the answer in set notation.",
+     "start": "Sketch $y=|2x-5|$ and $y=x-1$. You want where the V is above the line. Find the crossings, one on each arm.",
+     "lines": [
+      {
+       "w": "\\text{right arm:}\\quad2x-5=x-1\\ \\Rightarrow\\ x=4",
+       "kind": "math",
+       "why": "For $x\\ge\\frac52$ the inside is not negative. 4 fits.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{left arm:}\\quad-(2x-5)=x-1\\ \\Rightarrow\\ 6=3x\\ \\Rightarrow\\ x=2",
+       "kind": "math",
+       "why": "For $x<\\frac52$ the signs change. 2 fits.",
+       "mark": "M1"
+      },
+      {
+       "w": "The V is above the line to the left of 2 and to the right of 4.",
+       "kind": "text",
+       "why": "Between them the line passes over the vertex. At $x=\\frac52$ the V is 0 and the line is 1.5."
+      },
+      {
+       "w": "\\{x:x<2\\}\\cup\\{x:x>4\\}",
+       "kind": "math",
+       "why": "If the question asks for set notation, it carries a mark.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\{x:x<2\\}\\cup\\{x:x>4\\}$",
+     "check": "$x=0$: $5>-1$, true. $x=3$: $1>2$, false. $x=5$: $5>4$, true."
+    },
+    {
+     "k": "graph",
+     "title": "Above or below the line",
+     "t": "The V is $y=|2x-5|$ and the dashed line is $y=x+c$, starting at $c=-1$. Between the crossings the V is below the line. Drag $c$ down to $-2.5$, where the line only touches the vertex. Below that, the V is above the line everywhere.",
+     "x": [
+      -1,
+      7
+     ],
+     "y": [
+      -3,
+      8
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": -4,
+       "max": 3,
+       "step": 0.1,
+       "value": -1
+      }
+     ],
+     "curves": [
+      {
+       "y": "abs(2*x-5)"
+      },
+      {
+       "y": "x+c",
+       "dash": true,
+       "label": "y = x + c"
+      }
+     ],
+     "points": [
+      {
+       "x": "2.5",
+       "y": "0",
+       "label": "vertex"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "With two cases",
+     "q": "Solve $|x+4|<2x+1$ without a sketch.",
+     "start": "Split where the inside changes sign, at $x=-4$. In each case, keep only the answers that fit the case.",
+     "lines": [
+      {
+       "w": "x\\ge-4:\\quad x+4<2x+1\\ \\Rightarrow\\ x>3",
+       "kind": "math",
+       "why": "The bars change nothing. Every $x>3$ is also at least $-4$, so all of these count."
+      },
+      {
+       "w": "x<-4:\\quad-(x+4)<2x+1\\ \\Rightarrow\\ -5<3x\\ \\Rightarrow\\ x>-\\tfrac53",
+       "kind": "math",
+       "why": "Change both signs inside, then solve."
+      },
+      {
+       "w": "No number is both less than $-4$ and greater than $-\\frac53$. The second case gives nothing.",
+       "kind": "text",
+       "why": "This is the step that squaring would hide."
+      },
+      {
+       "w": "x>3",
+       "kind": "math",
+       "why": "Only the first case is left."
+      }
+     ],
+     "answer": "$x>3$",
+     "check": "$x=4$: $8<9$, true. $x=0$: $4<1$, false."
+    }
+   ]
+  },
+  {
+   "id": "letters",
+   "title": "Lines that cross a V",
+   "codes": [
+    "1.02t",
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions put a letter in the line and ask how many times it meets the V. Let the picture do the work. Two positions matter: when the line passes through the vertex, and when it is parallel to an arm."
+    },
+    {
+     "k": "example",
+     "title": "For which gradients are there two crossings?",
+     "q": "The line $y=ax+1$ meets $y=|3x-6|$ at two distinct points. Find the possible values of $a$.",
+     "start": "Every line $y=ax+1$ goes through $(0,1)$. The V passes through $(0,6)$, so this point is below the left arm. Turn the line about it in your mind.",
+     "lines": [
+      {
+       "w": "\\text{arms: gradients }3\\text{ and }-3,\\qquad\\text{vertex }(2,0)",
+       "kind": "math",
+       "why": "The right arm is $y=3x-6$. The left arm is $y=6-3x$."
+      },
+      {
+       "w": "a<3",
+       "kind": "math",
+       "why": "If $a=3$ the line is parallel to the right arm and stays above it, so it misses that arm. It meets only the left arm. A steeper line does the same.",
+       "mark": "B1"
+      },
+      {
+       "w": "0=2a+1\\ \\Rightarrow\\ a=-\\tfrac12",
+       "kind": "math",
+       "why": "The line through the vertex meets the V once.",
+       "mark": "M1"
+      },
+      {
+       "w": "If $a$ is below $-\\frac12$, the line passes under the vertex and does not meet the V twice.",
+       "kind": "text",
+       "why": "Make a quick sketch to see this."
+      },
+      {
+       "w": "-\\tfrac12<a<3",
+       "kind": "math",
+       "why": "At each end value there is only one crossing, so the signs are strict.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-\\frac12<a<3$",
+     "check": "$a=0$: $|3x-6|=1$ has two solutions, $\\frac73$ and $\\frac53$."
+    },
+    {
+     "k": "graph",
+     "title": "Turning the line",
+     "t": "The V is $y=|3x-6|$. The dashed line $y=ax+1$ always goes through $(0,1)$. Drag $a$ and count the crossings. The count changes at $a=-\\frac12$ and at $a=3$. Near $a=3$ the second crossing is a long way to the right, off the graph.",
+     "x": [
+      -2,
+      8
+     ],
+     "y": [
+      -4,
+      14
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -4,
+       "max": 4,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "abs(3*x-6)"
+      },
+      {
+       "y": "a*x+1",
+       "dash": true,
+       "label": "y = ax + 1"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "1",
+       "label": "(0, 1)"
+      },
+      {
+       "x": "2",
+       "y": "0",
+       "label": "vertex"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The crossings in terms of the letter",
+     "q": "For $-\\frac12<a<3$, find the $x$-coordinates where $y=ax+1$ meets $y=|3x-6|$.",
+     "start": "There is one crossing on each arm. Solve two linear equations, treating $a$ as a number.",
+     "lines": [
+      {
+       "w": "3x-6=ax+1\\ \\Rightarrow\\ 3x-ax=7",
+       "kind": "math",
+       "why": "Right arm. Bring the $x$ terms together before you divide."
+      },
+      {
+       "w": "x(3-a)=7\\ \\Rightarrow\\ x=\\dfrac{7}{3-a}",
+       "kind": "math",
+       "why": "Take out $x$. You can divide because $a\\ne3$.",
+       "mark": "B1"
+      },
+      {
+       "w": "6-3x=ax+1\\ \\Rightarrow\\ 5=ax+3x",
+       "kind": "math",
+       "why": "Left arm. Both signs inside have changed.",
+       "mark": "M1"
+      },
+      {
+       "w": "5=x(a+3)\\ \\Rightarrow\\ x=\\dfrac{5}{a+3}",
+       "kind": "math",
+       "why": "$a>-\\frac12$, so $a+3$ is not 0.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=\\dfrac{7}{3-a}$ and $x=\\dfrac{5}{a+3}$",
+     "check": "$a=0$ gives $\\frac73$ and $\\frac53$, as before."
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "title": "A modulus with a curve",
+   "codes": [
+    "1.02l",
+    "1.02t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An equation such as $x|x-3|=k$ is not a standard shape. Rearrange it so that each side is a graph you know. Divide by $x$ to get $|x-3|=\\dfrac kx$. This is allowed when $k\\ne0$, because then $x$ cannot be 0."
+    },
+    {
+     "k": "example",
+     "title": "Counting roots with a sketch",
+     "q": "$k$ is a negative constant. Sketch $y=|x-3|$ and $y=\\dfrac kx$, and show that $x|x-3|=k$ has exactly one real root.",
+     "start": "Draw both graphs, then say how the crossings match the roots.",
+     "lines": [
+      {
+       "w": "$y=|x-3|$ is a V with its vertex at $(3,0)$. It meets the $y$-axis at $(0,3)$ and is never below the $x$-axis.",
+       "kind": "text",
+       "why": "Only the vertex touches the $x$-axis."
+      },
+      {
+       "w": "$k$ is negative, so $y=\\frac kx$ has one branch in the top-left quarter and one in the bottom-right. Neither branch touches an axis.",
+       "kind": "text",
+       "why": "When $x$ is negative, a negative divided by a negative is positive."
+      },
+      {
+       "w": "The bottom-right branch is below the $x$-axis, so it never meets the V.",
+       "kind": "text",
+       "why": "The V is never below the axis."
+      },
+      {
+       "w": "For $x<0$, the left arm falls from left to right towards $(0,3)$, while the branch rises from near 0 without limit. They cross once.",
+       "kind": "text",
+       "why": "One graph goes down and the other goes up, so they cannot meet twice."
+      },
+      {
+       "w": "x|x-3|=k\\iff|x-3|=\\dfrac kx",
+       "kind": "math",
+       "why": "So the roots are the $x$-coordinates of the crossings. There is one crossing, so there is one real root."
+      }
+     ],
+     "answer": "One crossing, so one real root",
+     "check": "For $k=-4$ the root is $x=-1$, since $-1\\times|-4|=-4$."
+    },
+    {
+     "k": "example",
+     "title": "Solving it exactly",
+     "q": "Solve $x|x-3|=-10$.",
+     "start": "Decide the sign of $x$ first. That tells you which arm to use, and which root to keep.",
+     "lines": [
+      {
+       "w": "$|x-3|$ is not negative and the product is negative, so $x<0$.",
+       "kind": "text",
+       "why": "A positive times a negative is negative."
+      },
+      {
+       "w": "x<0\\ \\Rightarrow\\ x-3<0\\ \\Rightarrow\\ |x-3|=3-x",
+       "kind": "math",
+       "why": "This is the left arm.",
+       "mark": "M1"
+      },
+      {
+       "w": "x(3-x)=-10\\ \\Rightarrow\\ x^2-3x-10=0",
+       "kind": "math",
+       "why": "Expand, then move every term so that $x^2$ is positive."
+      },
+      {
+       "w": "(x-5)(x+2)=0\\ \\Rightarrow\\ x=5\\ \\text{ or }\\ x=-2",
+       "kind": "math",
+       "why": "Both solve the quadratic, but not both solve the question."
+      },
+      {
+       "w": "x=-2",
+       "kind": "math",
+       "why": "We need $x<0$, so reject 5.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=-2$",
+     "check": "$-2\\times|-5|=-10$. But $5\\times|2|=10$, so 5 fails."
+    }
+   ]
+  },
+  {
+   "id": "remove",
+   "title": "Taking the bars away",
+   "codes": [
+    "1.02l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If you know the sign of what is inside, you can write the expression without bars. Look for that information in the domain, or in the story of the question."
+    },
+    {
+     "k": "example",
+     "title": "Using the domain",
+     "q": "$\\mathrm{g}(x)=|4x-c|$ for $x\\ge\\dfrac c4$, where $c$ is a positive constant. Find $\\mathrm{g}^{-1}(x)$ and its domain.",
+     "start": "The domain keeps only one arm of the V. Remove the bars first, and then there is only one inverse to find.",
+     "lines": [
+      {
+       "w": "x\\ge\\dfrac c4\\ \\Rightarrow\\ 4x-c\\ge0",
+       "kind": "math",
+       "why": "Multiply by 4 and subtract $c$. The inside is never negative here."
+      },
+      {
+       "w": "\\mathrm{g}(x)=4x-c",
+       "kind": "math",
+       "why": "So the bars change nothing."
+      },
+      {
+       "w": "y=4x-c\\ \\Rightarrow\\ x=\\dfrac{y+c}{4}",
+       "kind": "math",
+       "why": "Make $x$ the subject.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{g}^{-1}(x)=\\dfrac{x+c}{4}",
+       "kind": "math",
+       "why": "Change the letter.",
+       "mark": "A1"
+      },
+      {
+       "w": "x\\ge0",
+       "kind": "math",
+       "why": "The outputs of $\\mathrm{g}$ start at 0, at the vertex, and 0 is included. They are the inputs of $\\mathrm{g}^{-1}$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$\\mathrm{g}^{-1}(x)=\\dfrac{x+c}{4}$ for $x\\ge0$",
+     "check": "With $c=8$: $\\mathrm{g}(3)=4$ and $\\mathrm{g}^{-1}(4)=\\frac{12}{4}=3$."
+    },
+    {
+     "k": "text",
+     "t": "Without that domain, $\\mathrm{g}$ would have no inverse. Two inputs, one on each arm, would give the same output, so $\\mathrm{g}$ would be many-one."
+    },
+    {
+     "k": "text",
+     "t": "In later pages you will meet expressions such as $\\ln|P-60|$. If $P$ starts at 200 and falls towards 60 without reaching it, then $P-60>0$ all the time. So $|P-60|=P-60$. If $P$ starts below 60 and stays below, then $|P-60|=60-P$. Write down the reason when you remove the bars."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Work out modulus values",
+    "asked": "“Given that $|x|=3$, find the possible values of $|2x-1|$”, or “for what $x$ is $|x|>x$?”",
+    "do": [
+     "Write both values, or the full range from $-k$ to $k$.",
+     "Work inside the bars, then make the answer positive.",
+     "If $n$ is an integer, test the integers near where the inside is 0."
+    ],
+    "refs": [
+     "p3-specimen 1(a)",
+     "p1-jun2024 8(a)",
+     "p1-jun2024 8(b)(i)",
+     "p1-jun2024 8(b)(ii)"
+    ]
+   },
+   {
+    "name": "Sketch a V",
+    "asked": "“Sketch $y=|2x-5|$”, or “state where the graph meets the axes”.",
+    "do": [
+     "Solve inside $=0$ for the vertex.",
+     "Put $x=0$ for the other crossing.",
+     "Draw both arms, one going past the $y$-axis, and label both points."
+    ],
+    "refs": [
+     "p3-jun2025 3(a)",
+     "p1-nov2020 9(a)",
+     "p3-nov2021 4(a)"
+    ]
+   },
+   {
+    "name": "Find constants or transformations",
+    "asked": "“The graph of $y=|ax-b|+c$ has vertex $(3,1)$…”, or “give two transformations”.",
+    "do": [
+     "The height of the vertex is $c$.",
+     "Use the other point, and then inside $=0$ at the vertex.",
+     "For transformations, replace $x$ one step at a time."
+    ],
+    "refs": [
+     "p1-jun2023 5(a)(i)",
+     "p3-jun2019 3(b)"
+    ]
+   },
+   {
+    "name": "Modulus equals a number",
+    "asked": "“Solve $|2x-3|=9$.”",
+    "do": [
+     "Write inside $=k$ or inside $=-k$.",
+     "Solve both."
+    ],
+    "refs": [
+     "p3-jun2022 1"
+    ]
+   },
+   {
+    "name": "Modulus on both sides",
+    "asked": "“Solve $|2x-1|=|x+3|$.”",
+    "do": [
+     "Square both sides, with three terms in each expansion.",
+     "Or write $a=b$ and $a=-b$, with a bracket.",
+     "Give two answers."
+    ],
+    "refs": [
+     "p3-jun2018 2",
+     "p1-jun2024 8(c)(i)"
+    ]
+   },
+   {
+    "name": "Modulus equals a line",
+    "asked": "“Explain why $|\\dots|=2x-3$ has only one solution.”",
+    "do": [
+     "Work out the side without bars at each candidate.",
+     "Reject any value that makes it negative, and say why."
+    ],
+    "refs": [
+     "p1-jun2024 8(c)(ii)"
+    ]
+   },
+   {
+    "name": "Solve a modulus inequality",
+    "asked": "“Solve $|2x-5|<1$”, “$|x-2|\\le|2x-6|$” or “$|2x-1|>x+1$”.",
+    "do": [
+     "With a number: between for $<$, outside for $>$.",
+     "With a modulus on both sides: square, then sketch the quadratic.",
+     "With a line: sketch both graphs and find a crossing on each arm.",
+     "Join two pieces with “or”, or $\\cup$ in set notation."
+    ],
+    "refs": [
+     "p3-jun2025 3(b)",
+     "p3-jun2019 3(a)",
+     "p3-specimen 1(b)"
+    ]
+   },
+   {
+    "name": "Use an inequality in a new setting",
+    "asked": "“Hence find the integers $N$ for which $|2\\mathrm{e}^{0.1N}-5|<1$”, or “state the values of $x$ for which the expansion is valid”.",
+    "do": [
+     "Put the new expression where $x$ was in your answer.",
+     "Undo it on all three parts.",
+     "With two conditions, keep the tighter one."
+    ],
+    "refs": [
+     "p3-jun2025 3(c)",
+     "p1-jun2025 8(c)"
+    ]
+   },
+   {
+    "name": "A letter in the line",
+    "asked": "“Find the values of $a$ for which there are two points of intersection.”",
+    "do": [
+     "Find the fixed point of the line.",
+     "Find the gradient through the vertex, and the gradients of the arms.",
+     "Decide which end values to leave out.",
+     "For the points, solve one linear equation for each arm."
+    ],
+    "refs": [
+     "p1-nov2020 9(b)(i)",
+     "p1-nov2020 9(b)(ii)"
+    ]
+   },
+   {
+    "name": "A modulus with a curve",
+    "asked": "“Show that $x|x-1|=k$ has one real root”, then “solve it when $k=-6$”.",
+    "do": [
+     "Rearrange so that each side is one of the graphs.",
+     "Say that the roots are the $x$-coordinates of the crossings.",
+     "To solve, find the sign of $x$ first and choose the arm."
+    ],
+    "refs": [
+     "p3-nov2021 4(b)",
+     "p3-nov2021 4(c)"
+    ]
+   },
+   {
+    "name": "Remove the bars",
+    "asked": "“$\\mathrm{g}(x)=|px-q|$ for $x\\ge\\frac qp$. Find $\\mathrm{g}^{-1}(x)$”, or a $\\ln|\\dots|$ in a differential equation.",
+    "do": [
+     "Use the domain or the story to find the sign of the inside.",
+     "Write the expression without bars, with your reason."
+    ],
+    "refs": [
+     "p1-jun2023 5(b)(i)",
+     "p1-jun2023 5(b)(ii)",
+     "p2-nov2020 8(a)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a value is not a solution",
+    "write": "When $x=-1$, $2x=-2<0$. A modulus cannot be negative, so $x=-1$ is not a solution.",
+    "why": "It gives the value of the side without bars, and the reason that rules it out."
+   },
+   {
+    "for": "Why an equation has one real root",
+    "write": "The roots of $x|x-3|=k$ are the $x$-coordinates of the points where $y=|x-3|$ meets $y=\\frac kx$. The graphs meet at exactly one point, so there is exactly one real root.",
+    "why": "It links the equation to the graphs, and then uses the sketch."
+   },
+   {
+    "for": "Why you can remove the bars",
+    "write": "$P>60$ for all $t$, so $P-60>0$ and $|P-60|=P-60$.",
+    "why": "It states the sign of the inside before using it."
+   },
+   {
+    "for": "A solution in two pieces",
+    "write": "$x\\le-6$ or $x\\ge0$. In set notation, $\\{x:x\\le-6\\}\\cup\\{x:x\\ge0\\}$.",
+    "why": "“Or” and $\\cup$ both say that $x$ may be in either piece."
+   },
+   {
+    "for": "Which values make both conditions true",
+    "write": "$|x|<\\frac13$ lies completely inside $|x|<4$, so both hold when $|x|<\\frac13$.",
+    "why": "It compares the two intervals and does not only pick one."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Solving only one case",
+    "fix": "Write both cases in the first line of working.",
+    "refs": [
+     "p3-jun2022 1",
+     "p3-jun2018 2",
+     "p3-specimen 1(a)"
+    ]
+   },
+   {
+    "slip": "Changing only one sign, so $-(2x-3)$ becomes $-2x-3$",
+    "fix": "Write the bracket first, then change every sign.",
+    "refs": [
+     "p1-jun2024 8(c)(i)",
+     "p1-nov2020 9(b)(ii)",
+     "p3-jun2018 2"
+    ]
+   },
+   {
+    "slip": "Squaring one side but not the number on the other side",
+    "fix": "$|A|=9$ gives $A^2=81$.",
+    "refs": [
+     "p3-jun2022 1"
+    ]
+   },
+   {
+    "slip": "Testing only the positive end when $|n|\\le9$",
+    "fix": "Test $n=-9$ as well as $n=9$.",
+    "refs": [
+     "p1-jun2024 8(b)(i)"
+    ]
+   },
+   {
+    "slip": "Ignoring the word “integer”, or giving a negative modulus",
+    "fix": "Test whole numbers near where the inside is 0. The answer is never negative.",
+    "refs": [
+     "p1-jun2024 8(b)(ii)"
+    ]
+   },
+   {
+    "slip": "A graph that stops at the $y$-axis, or has no labels",
+    "fix": "Take the arm past the axis, and mark both crossings.",
+    "refs": [
+     "p3-jun2025 3(a)"
+    ]
+   },
+   {
+    "slip": "Squaring to find $a$, $b$ and $c$ from a graph",
+    "fix": "Read $c$ from the vertex, then use inside $=0$.",
+    "refs": [
+     "p1-jun2023 5(a)(i)"
+    ]
+   },
+   {
+    "slip": "Joining two pieces with “and” or a comma",
+    "fix": "Write “or”, or use $\\cup$.",
+    "refs": [
+     "p3-jun2019 3(a)",
+     "p3-specimen 1(b)"
+    ]
+   },
+   {
+    "slip": "Dividing by a negative without reversing the inequality",
+    "fix": "Use $|5-2x|=|2x-5|$ so that the $x$ term is positive.",
+    "refs": [
+     "p3-jun2025 3(b)"
+    ]
+   },
+   {
+    "slip": "Naming the right solution without showing why the other fails",
+    "fix": "Work out the side without bars for the value you reject.",
+    "refs": [
+     "p1-jun2024 8(c)(ii)"
+    ]
+   },
+   {
+    "slip": "Starting with algebra when the question is about how many crossings",
+    "fix": "Sketch first. Look at the vertex and at parallel lines.",
+    "refs": [
+     "p1-nov2020 9(b)(i)"
+    ]
+   },
+   {
+    "slip": "Finding two inverses, one for each arm",
+    "fix": "The domain keeps one arm. Remove the bars first.",
+    "refs": [
+     "p1-jun2023 5(b)(i)"
+    ]
+   },
+   {
+    "slip": "Drawing $y=\\frac kx$ in the wrong quarters when $k$ is negative",
+    "fix": "For negative $k$ the branches are top left and bottom right.",
+    "refs": [
+     "p3-nov2021 4(a)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Solve $|4x-1|=11$. What do you do first?",
+   "options": [
+    "Write $4x-1=11$ or $4x-1=-11$",
+    "Write $4x-1=11$ only",
+    "Write $4x+1=11$",
+    "Write $(4x-1)^2=11$"
+   ],
+   "right": 0,
+   "why": "The inside is 11 away from 0, in either direction.",
+   "wrong": {
+    "1": "This loses the second solution.",
+    "2": "The bars do not change signs one at a time.",
+    "3": "The 11 must be squared too."
+   }
+  },
+  {
+   "q": "Solve $|x+6|=|3x-2|$. Which first line is right?",
+   "options": [
+    "$x+6=3x+2$",
+    "$(x+6)^2=(3x-2)^2$",
+    "$x^2+36=9x^2+4$",
+    "$x+6=3x-2$, and nothing else"
+   ],
+   "right": 1,
+   "why": "Both sides are distances, so squaring is safe and keeps both solutions.",
+   "wrong": {
+    "0": "Changing one sign inside the bars is not a valid step.",
+    "2": "The middle terms of the squares are missing.",
+    "3": "That is only one of the two cases."
+   }
+  },
+  {
+   "q": "Solve $|x-4|<9$. What do you write first?",
+   "options": [
+    "$x-4<9$",
+    "$x-4<-9$ or $x-4>9$",
+    "$x<13$",
+    "$-9<x-4<9$"
+   ],
+   "right": 3,
+   "why": "Less than 9 from 0 means between $-9$ and 9.",
+   "wrong": {
+    "0": "This allows $x=-100$, which is much too far away.",
+    "1": "That is for $|x-4|>9$.",
+    "2": "This has only the upper end."
+   }
+  },
+  {
+   "q": "You found $x=5$ and $x=-1.5$ for $|x+8|=3x-2$. What next?",
+   "options": [
+    "Write both as the answer",
+    "Put each value into $x+8$",
+    "Put each value into $3x-2$",
+    "Keep the positive value because $x$ must be positive"
+   ],
+   "right": 2,
+   "why": "The side without bars must not be negative. It is 13 for $x=5$, but $-6.5$ for $x=-1.5$.",
+   "wrong": {
+    "0": "One of them makes the right side negative.",
+    "1": "The inside may be negative. That is what the bars are for.",
+    "3": "The right value survives, but the reason is wrong. $x$ itself may be negative in other questions."
+   }
+  },
+  {
+   "q": "Solve $|2x-9|>x$. What is the best start?",
+   "options": [
+    "Write $-x<2x-9<x$",
+    "Sketch $y=|2x-9|$ and $y=x$",
+    "Divide by $x$",
+    "Write $2x-9>x$ and nothing else"
+   ],
+   "right": 1,
+   "why": "The answer is where the V is above the line, and the sketch shows two pieces.",
+   "wrong": {
+    "0": "That is the pattern for $<$, not $>$.",
+    "2": "$x$ could be negative or 0.",
+    "3": "This gives only the piece on the right."
+   }
+  },
+  {
+   "q": "Solve $|x-7|\\ge|2x+1|$. What do you do first?",
+   "options": [
+    "Square both sides",
+    "Write $x-7\\ge2x+1$ only",
+    "Remove both sets of bars",
+    "Write $-(2x+1)\\le x-7\\le2x+1$ and add 7"
+   ],
+   "right": 0,
+   "why": "Both sides are distances. You get a quadratic inequality to finish with a sketch.",
+   "wrong": {
+    "1": "This misses the cases where a sign changes.",
+    "2": "The bars matter wherever an inside is negative.",
+    "3": "That is the pattern for $\\le$, and it needs $2x+1$ to be positive."
+   }
+  },
+  {
+   "q": "The graph of $y=|ax-b|+c$ has vertex $(5,-2)$. What can you write down at once?",
+   "options": [
+    "$a=5$",
+    "$b=5$",
+    "$c=-2$",
+    "$c=2$"
+   ],
+   "right": 2,
+   "why": "The modulus is 0 at the vertex, so $y=c$ there.",
+   "wrong": {
+    "0": "$a$ is the gradient of one arm.",
+    "1": "$5a-b=0$, so $b=5a$, not 5.",
+    "3": "$c$ is the height of the vertex, and it can be negative."
+   }
+  },
+  {
+   "q": "Solve $x|x-6|=-16$. What do you do first?",
+   "options": [
+    "Write $x(x-6)=-16$",
+    "Write $x=-16$ or $|x-6|=-16$",
+    "Square $x-6$ only",
+    "Decide that $x$ is negative"
+   ],
+   "right": 3,
+   "why": "$|x-6|$ is not negative, so $x$ must be. Then $x-6$ is negative and $|x-6|=6-x$.",
+   "wrong": {
+    "0": "This is the wrong arm for negative $x$.",
+    "1": "Splitting a product works only when it equals 0.",
+    "2": "Both sides must be treated the same way."
+   }
+  },
+  {
+   "q": "How many times does $y=ax+2$ meet $y=|x-3|$, for different $a$? What do you do first?",
+   "options": [
+    "Sketch the V and mark $(0,2)$",
+    "Square both sides and expand",
+    "Put $a=1$",
+    "Solve $ax+2=0$"
+   ],
+   "right": 0,
+   "why": "The line always goes through $(0,2)$, so you can turn it and see where the count changes.",
+   "wrong": {
+    "1": "The algebra has two letters and lets in false crossings.",
+    "2": "One value of $a$ does not show where the count changes.",
+    "3": "That is where the line meets the $x$-axis, not the V."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What does $|x|$ mean?",
+   "back": "The distance of $x$ from 0. It is $x$ if $x\\ge0$, and $-x$ if $x<0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Solve $|A|=k$, with $k>0$",
+   "back": "$A=k$ or $A=-k$.",
+   "status": "derive"
+  },
+  {
+   "front": "$|a|=|b|$",
+   "back": "Exactly when $a^2=b^2$, which means $a=b$ or $a=-b$.",
+   "status": "learn"
+  },
+  {
+   "front": "$|x-a|<b$",
+   "back": "$a-b<x<a+b$. The distance from $a$ is less than $b$.",
+   "status": "learn"
+  },
+  {
+   "front": "$|A|>k$, with $k>0$",
+   "back": "$A<-k$ or $A>k$. Two separate pieces.",
+   "status": "derive"
+  },
+  {
+   "front": "Vertex of $y=|ax-b|+c$",
+   "back": "At $x=\\frac ba$, at height $c$, because the modulus is 0 there.",
+   "status": "derive"
+  },
+  {
+   "front": "The two arms of $y=|ax+b|$",
+   "back": "$y=ax+b$ where the inside is not negative, and $y=-ax-b$ where it is negative.",
+   "status": "derive"
+  },
+  {
+   "front": "When is squaring both sides safe?",
+   "back": "When both sides are known not to be negative, such as a modulus on each side. Otherwise check the answers.",
+   "status": "derive"
+  },
+  {
+   "front": "When do you need to check for false solutions?",
+   "back": "When one side has no bars. It must not be negative at your answer.",
+   "status": "derive"
+  },
+  {
+   "front": "Where does the number of crossings with a V change?",
+   "back": "When the line goes through the vertex, and when it is parallel to an arm.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2023 5(a)(i)": [
+   "move"
+  ],
+  "p1-jun2023 5(b)(i)": [
+   "remove"
+  ],
+  "p1-jun2023 5(b)(ii)": [
+   "remove",
+   "graph"
+  ],
+  "p1-jun2024 8(a)": [
+   "meaning"
+  ],
+  "p1-jun2024 8(b)(i)": [
+   "meaning"
+  ],
+  "p1-jun2024 8(b)(ii)": [
+   "meaning"
+  ],
+  "p1-jun2024 8(c)(i)": [
+   "both"
+  ],
+  "p1-jun2024 8(c)(ii)": [
+   "false"
+  ],
+  "p1-jun2025 8(c)": [
+   "less"
+  ],
+  "p1-nov2020 9(a)": [
+   "graph"
+  ],
+  "p1-nov2020 9(b)(i)": [
+   "letters"
+  ],
+  "p1-nov2020 9(b)(ii)": [
+   "letters"
+  ],
+  "p2-jun2026 2(a)": [
+   "less"
+  ],
+  "p2-nov2020 8(a)": [
+   "remove"
+  ],
+  "p3-jun2018 2": [
+   "both"
+  ],
+  "p3-jun2019 3(a)": [
+   "two-sides"
+  ],
+  "p3-jun2019 3(b)": [
+   "move"
+  ],
+  "p3-jun2022 1": [
+   "number"
+  ],
+  "p3-jun2025 3(a)": [
+   "graph"
+  ],
+  "p3-jun2025 3(b)": [
+   "less"
+  ],
+  "p3-jun2025 3(c)": [
+   "less"
+  ],
+  "p3-nov2021 4(a)": [
+   "graph",
+   "products"
+  ],
+  "p3-nov2021 4(b)": [
+   "products"
+  ],
+  "p3-nov2021 4(c)": [
+   "products"
+  ],
+  "p3-specimen 1(a)": [
+   "meaning"
+  ],
+  "p3-specimen 1(b)": [
+   "line-side",
+   "two-sides"
+  ]
+ }
+}

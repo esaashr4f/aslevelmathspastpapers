@@ -1,0 +1,2489 @@
+{
+ "id": "diffrules",
+ "title": "Differentiation rules",
+ "intro": "The power rule only handles powers of $x$. This page adds $\\mathrm{e}^x$, $\\ln x$ and the trig functions, and three rules for functions that are combined: the chain, product and quotient rules. Together they let you differentiate anything in the course.",
+ "before": [
+  {
+   "topic": "diff",
+   "what": "The definition from first principles, the power rule, tangents and normals, stationary points and the second derivative."
+  },
+  {
+   "topic": "radians",
+   "what": "Radians, exact values, the area of a sector, and $\\sin h\\approx h$, $\\cos h\\approx1-\\frac{h^2}2$ for small $h$."
+  },
+  {
+   "topic": "logs",
+   "what": "$\\ln$ as the inverse of $\\mathrm{e}^x$, the log laws, and solving equations such as $\\mathrm{e}^{2x}=5$."
+  },
+  {
+   "topic": "trigid",
+   "what": "$\\sec$, $\\operatorname{cosec}$ and $\\cot$, $\\sin^2x+\\cos^2x=1$ and the compound angle formulae."
+  },
+  {
+   "topic": "functions",
+   "what": "Composite functions and inverse functions."
+  }
+ ],
+ "sections": [
+  {
+   "id": "exponentials",
+   "title": "Exponentials",
+   "codes": [
+    "1.07j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The power rule works when $x$ is in the base, as in $x^3$. In $\\mathrm{e}^x$ and $2^x$ the $x$ is in the power, so that rule does not apply. Go back to the chord."
+    },
+    {
+     "k": "derive",
+     "title": "The chord gradient for an exponential",
+     "lines": [
+      {
+       "w": "\\dfrac{a^{x+h}-a^x}{h}=\\dfrac{a^x\\times a^h-a^x}{h}",
+       "kind": "math",
+       "why": "Here $a$ is a positive number. Adding powers means multiplying: $a^{x+h}=a^xa^h$."
+      },
+      {
+       "w": "=a^x\\times\\dfrac{a^h-1}{h}",
+       "kind": "math",
+       "why": "Take out $a^x$. The fraction left has no $x$ in it."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So the gradient of $y=a^x$ is $a^x$ times a number. That number is the limit of $\\dfrac{a^h-1}{h}$ as $h\\to0$. Work it out for two bases."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$h$",
+      "$\\dfrac{2^h-1}{h}$",
+      "$\\dfrac{\\mathrm{e}^h-1}{h}$"
+     ],
+     "rows": [
+      [
+       "$0.1$",
+       "$0.7177$",
+       "$1.0517$"
+      ],
+      [
+       "$0.01$",
+       "$0.6956$",
+       "$1.0050$"
+      ],
+      [
+       "$0.001$",
+       "$0.6934$",
+       "$1.0005$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For base $\\mathrm{e}$ the number is exactly 1. That is one way to define $\\mathrm{e}$: it is the base whose exponential graph has gradient equal to its own height. For base 2 the number is $0.6931\\dots$, which is $\\ln2$. The derivation below shows why."
+    },
+    {
+     "k": "derive",
+     "title": "Why a k comes out in front",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{e}^{k(x+h)}-\\mathrm{e}^{kx}}{h}=k\\times\\dfrac{\\mathrm{e}^{kx+kh}-\\mathrm{e}^{kx}}{kh}",
+       "kind": "math",
+       "why": "Multiply the top and the bottom by $k$. Now the bottom is the step inside the power."
+      },
+      {
+       "w": "\\to k\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "The fraction is a chord gradient for $\\mathrm{e}^X$ at $X=kx$, so it tends to $\\mathrm{e}^{kx}$."
+      },
+      {
+       "w": "a^{kx}=\\left(\\mathrm{e}^{\\ln a}\\right)^{kx}=\\mathrm{e}^{(k\\ln a)x}",
+       "kind": "math",
+       "why": "$a=\\mathrm{e}^{\\ln a}$, because $\\ln a$ is the power of $\\mathrm{e}$ that gives $a$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(a^{kx}\\right)=k\\ln a\\times a^{kx}",
+       "kind": "math",
+       "why": "Use the first result with $k\\ln a$ in place of $k$. Remember that $\\ln a$ is a constant."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Derivatives of exponentials",
+     "tex": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{kx}\\right)=k\\mathrm{e}^{kx}\\qquad\\qquad\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(a^{kx}\\right)=k\\,a^{kx}\\ln a",
+     "t": "The power itself never changes. Neither result is in the booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{4x}\\right)=4x\\,\\mathrm{e}^{4x-1}$",
+     "right": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{4x}\\right)=4\\mathrm{e}^{4x}$",
+     "why": "Taking 1 off the power is only for powers of $x$. Here $x$ is in the power."
+    },
+    {
+     "k": "example",
+     "title": "Sums and different bases",
+     "q": "Differentiate $y=5\\mathrm{e}^{-2x}+3\\times2^{4x}+\\mathrm{e}^3$.",
+     "start": "Every term is a number times an exponential, or a constant.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(5\\mathrm{e}^{-2x}\\right)=-10\\mathrm{e}^{-2x}",
+       "kind": "math",
+       "why": "$k=-2$, and $5\\times(-2)=-10$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(3\\times2^{4x}\\right)=3\\times4\\times2^{4x}\\ln2=12\\ln2\\times2^{4x}",
+       "kind": "math",
+       "why": "$k=4$ and $a=2$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-10\\mathrm{e}^{-2x}+12\\ln2\\times2^{4x}",
+       "kind": "math",
+       "why": "$\\mathrm{e}^3$ has no $x$. It is a number, so it gives 0.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$-10\\mathrm{e}^{-2x}+12\\ln2\\times2^{4x}$",
+     "check": "At $x=0$ the formula gives $-10+12\\ln2=-1.682$. The chord from $0$ to $0.0001$ has gradient $-1.680$."
+    },
+    {
+     "k": "example",
+     "title": "A rate of decay",
+     "q": "The mass of a substance after $t$ hours is $m=250\\mathrm{e}^{-0.04t}$ grams. Find the rate at which it is decaying when $t=10$.",
+     "start": "“Rate” means $\\dfrac{\\mathrm{d}m}{\\mathrm{d}t}$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}m}{\\mathrm{d}t}=250\\times(-0.04)\\mathrm{e}^{-0.04t}=-10\\mathrm{e}^{-0.04t}",
+       "kind": "math",
+       "why": "$k=-0.04$.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=10:\\quad \\dfrac{\\mathrm{d}m}{\\mathrm{d}t}=-10\\mathrm{e}^{-0.4}=-6.703\\dots",
+       "kind": "math",
+       "why": "Put in $t=10$.",
+       "mark": "A1"
+      },
+      {
+       "w": "The mass is decaying at 6.70 grams per hour (3 s.f.).",
+       "kind": "text",
+       "why": "“Decaying” already says the mass is going down, so give a positive rate.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "6.70 grams per hour",
+     "check": "The mass is $250\\mathrm{e}^{-0.4}=167.6$ g then, and $0.04\\times167.6=6.70$."
+    },
+    {
+     "k": "example",
+     "title": "When two rates are equal",
+     "q": "Two populations are $P=50\\mathrm{e}^{0.1t}$ and $Q=200\\mathrm{e}^{0.05t}$ after $t$ years. Find when they are growing at the same rate.",
+     "start": "Set the two derivatives equal, not the two populations.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}P}{\\mathrm{d}t}=5\\mathrm{e}^{0.1t},\\qquad \\dfrac{\\mathrm{d}Q}{\\mathrm{d}t}=10\\mathrm{e}^{0.05t}",
+       "kind": "math",
+       "why": "Differentiate each one.",
+       "mark": "M1"
+      },
+      {
+       "w": "5\\mathrm{e}^{0.1t}=10\\mathrm{e}^{0.05t}\\ \\Rightarrow\\ \\dfrac{\\mathrm{e}^{0.1t}}{\\mathrm{e}^{0.05t}}=2",
+       "kind": "math",
+       "why": "Bring the exponentials together.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{e}^{0.05t}=2\\ \\Rightarrow\\ t=\\dfrac{\\ln2}{0.05}=13.9",
+       "kind": "math",
+       "why": "Subtract the powers, then take $\\ln$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "13.9 years (3 s.f.)",
+     "check": "At $t=20\\ln2$ both rates are 20 per year."
+    }
+   ]
+  },
+  {
+   "id": "sineproof",
+   "title": "Sine and cosine from first principles",
+   "codes": [
+    "1.07h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The derivative of $\\sin x$ rests on one limit: what happens to $\\dfrac{\\sin\\theta}{\\theta}$ as $\\theta\\to0$. You cannot put $\\theta=0$, because $\\frac00$ has no value. Instead, trap the fraction between two things you do know. All angles are in radians."
+    },
+    {
+     "k": "derive",
+     "title": "Why sin θ divided by θ tends to 1",
+     "lines": [
+      {
+       "w": "\\tfrac12\\sin\\theta<\\tfrac12\\theta<\\tfrac12\\tan\\theta",
+       "kind": "math",
+       "why": "Draw a sector with radius 1 and a small angle $\\theta$. A triangle with area $\\frac12\\sin\\theta$ fits inside it. The sector has area $\\frac12\\theta$. It fits inside a right-angled triangle with base 1 and height $\\tan\\theta$."
+      },
+      {
+       "w": "1<\\dfrac{\\theta}{\\sin\\theta}<\\dfrac{1}{\\cos\\theta}",
+       "kind": "math",
+       "why": "Divide everything by $\\frac12\\sin\\theta$, which is positive. $\\tan\\theta\\div\\sin\\theta=\\frac{1}{\\cos\\theta}$."
+      },
+      {
+       "w": "\\cos\\theta<\\dfrac{\\sin\\theta}{\\theta}<1",
+       "kind": "math",
+       "why": "Turn each part over. For positive numbers this reverses the order: $2<4$ but $\\frac12>\\frac14$."
+      },
+      {
+       "w": "\\lim_{\\theta\\to0}\\dfrac{\\sin\\theta}{\\theta}=1",
+       "kind": "math",
+       "why": "As $\\theta\\to0$, $\\cos\\theta\\to1$. The fraction is trapped between something that tends to 1 and 1 itself."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This is why $\\sin h\\approx h$ when $h$ is small. You also need $\\cos h\\approx1-\\dfrac{h^2}2$. It gives $\\dfrac{\\cos h-1}{h}\\approx-\\dfrac h2$, which tends to 0."
+    },
+    {
+     "k": "derive",
+     "title": "The derivative of sin x",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{\\sin(x+h)-\\sin x}{h}",
+       "kind": "math",
+       "why": "The definition, with $\\mathrm{f}(x)=\\sin x$."
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{\\sin x\\cos h+\\cos x\\sin h-\\sin x}{h}",
+       "kind": "math",
+       "why": "The compound angle formula for $\\sin(x+h)$. It is in the booklet."
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\left(\\sin x\\times\\dfrac{\\cos h-1}{h}+\\cos x\\times\\dfrac{\\sin h}{h}\\right)",
+       "kind": "math",
+       "why": "Group the two $\\sin x$ terms. Everything is still divided by $h$."
+      },
+      {
+       "w": "As $h\\to0$, $\\dfrac{\\cos h-1}{h}\\to0$ and $\\dfrac{\\sin h}{h}\\to1$.",
+       "kind": "text",
+       "why": "State both limits. They are the heart of the proof."
+      },
+      {
+       "w": "\\mathrm{f}'(x)=\\sin x\\times0+\\cos x\\times1=\\cos x",
+       "kind": "math",
+       "why": "$\\sin x$ and $\\cos x$ do not depend on $h$, so they stay as they are."
+      }
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Chord gradients of the sine curve",
+     "t": "At each $x$, the solid curve shows the gradient of the chord of $y=\\sin x$ from $x$ to $x+h$. Drag $h$ towards 0. The solid curve settles onto the dashed curve $y=\\cos x$.",
+     "x": [
+      -0.5,
+      7
+     ],
+     "y": [
+      -1.4,
+      1.4
+     ],
+     "params": [
+      {
+       "name": "h",
+       "label": "h",
+       "min": 0.02,
+       "max": 2,
+       "step": 0.02,
+       "value": 1.4
+      }
+     ],
+     "curves": [
+      {
+       "y": "(sin(x+h)-sin(x))/h",
+       "label": "chord gradient",
+       "color": "blue"
+      },
+      {
+       "y": "cos(x)",
+       "dash": true,
+       "label": "cos x",
+       "color": "red"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "chord gradient at x = 0",
+       "value": "sin(h)/h"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The derivative of cos x",
+     "q": "Prove from first principles that the derivative of $\\cos x$ is $-\\sin x$.",
+     "start": "The same plan: definition, compound angle formula, small angles, limit.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{\\cos(x+h)-\\cos x}{h}",
+       "kind": "math",
+       "why": "Write the limit from the start.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{\\cos x\\cos h-\\sin x\\sin h-\\cos x}{h}",
+       "kind": "math",
+       "why": "$\\cos(A+B)$ has a minus sign.",
+       "mark": "B1"
+      },
+      {
+       "w": "For small $h$, $\\cos h\\approx1-\\dfrac{h^2}{2}$ and $\\sin h\\approx h$.",
+       "kind": "text",
+       "why": "Say this in words. Using it without saying so loses a mark.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{-\\frac{h^2}2\\cos x-h\\sin x}{h}",
+       "kind": "math",
+       "why": "$\\cos x\\left(1-\\frac{h^2}2\\right)-\\cos x=-\\frac{h^2}2\\cos x$."
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\left(-\\tfrac h2\\cos x-\\sin x\\right)=-\\sin x",
+       "kind": "math",
+       "why": "Divide by $h$, then let $h\\to0$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-\\sin x$, as required",
+     "check": "At $x=0$ the cosine curve is at its highest point, so its gradient should be 0. $-\\sin0=0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\cos x\\cos h-\\sin x\\sin h-\\cos x\\to\\cos x-\\sin x-\\cos x=-\\sin x$",
+     "right": "Keep “$\\div h$” on every line until you have divided by it",
+     "why": "The answer looks right, but the working is wrong. It lost the division by $h$ and treated $\\sin h$ as 1."
+    },
+    {
+     "k": "text",
+     "t": "A question may give you a different identity to use. Then use that one, because the marks are for following the question. Match the letters first."
+    },
+    {
+     "k": "example",
+     "title": "Using an identity you are given",
+     "q": "You are given that $\\cos C-\\cos D=-2\\sin\\left(\\dfrac{C+D}2\\right)\\sin\\left(\\dfrac{C-D}2\\right)$ and that $\\lim\\limits_{\\theta\\to0}\\dfrac{\\sin\\theta}\\theta=1$. Use these to show that the derivative of $\\cos x$ is $-\\sin x$.",
+     "start": "The top of the chord fraction is $\\cos(x+h)-\\cos x$. That matches the left side with $C=x+h$ and $D=x$.",
+     "lines": [
+      {
+       "w": "\\dfrac{C+D}2=x+\\dfrac h2,\\qquad\\dfrac{C-D}2=\\dfrac h2",
+       "kind": "math",
+       "why": "$C+D=2x+h$ and $C-D=h$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{-2\\sin\\left(x+\\frac h2\\right)\\sin\\left(\\frac h2\\right)}{h}",
+       "kind": "math",
+       "why": "Put the identity into the definition.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\left[-\\sin\\left(x+\\tfrac h2\\right)\\times\\dfrac{\\sin\\left(\\frac h2\\right)}{\\frac h2}\\right]",
+       "kind": "math",
+       "why": "Dividing by $h$ and multiplying by 2 is the same as dividing by $\\frac h2$. Now the angle and the bottom match.",
+       "mark": "A1"
+      },
+      {
+       "w": "=-\\sin x\\times1=-\\sin x",
+       "kind": "math",
+       "why": "As $h\\to0$, $\\frac h2\\to0$ too. So the fraction tends to 1 and $\\sin\\left(x+\\frac h2\\right)\\to\\sin x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "This agrees with the compound angle proof."
+    },
+    {
+     "k": "beyond",
+     "t": "This limit is 1 only in radians, because the sector area $\\frac12r^2\\theta$ is only true in radians. In degrees, $\\frac{\\sin\\theta}{\\theta}$ tends to $\\frac{\\pi}{180}$, and every derivative would carry that extra number. The signs $\\approx$ are safe here because the parts left out are so small that they still vanish after dividing by $h$."
+    }
+   ]
+  },
+  {
+   "id": "trig",
+   "title": "Sine, cosine and tangent",
+   "codes": [
+    "1.07k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "With $kx$ in place of $x$, a $k$ comes out in front. The reason is the same as for $\\mathrm{e}^{kx}$."
+    },
+    {
+     "k": "result",
+     "name": "Derivatives of sin, cos and tan",
+     "tex": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sin kx)=k\\cos kx\\qquad\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\cos kx)=-k\\sin kx\\qquad\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\tan kx)=k\\sec^2kx",
+     "t": "The first two must be learned. The one for $\\tan kx$ is in the booklet, and the quotient section proves it. All three need $x$ in radians.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "For the signs, look at the graphs at $x=0$. $\\sin x$ is going up, so its derivative is $+\\cos x$. Just after 0, $\\cos x$ is going down, so its derivative is $-\\sin x$."
+    },
+    {
+     "k": "example",
+     "title": "A sum of trig terms",
+     "q": "Differentiate $y=4\\sin2x-6\\cos\\dfrac x3+\\tan5x$.",
+     "start": "Deal with each term in turn. In the second, $k=\\frac13$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(4\\sin2x)=8\\cos2x",
+       "kind": "math",
+       "why": "$4\\times2=8$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(-6\\cos\\tfrac x3\\right)=-6\\times\\left(-\\tfrac13\\sin\\tfrac x3\\right)=2\\sin\\tfrac x3",
+       "kind": "math",
+       "why": "The two minus signs make a plus.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\tan5x)=5\\sec^25x",
+       "kind": "math",
+       "why": "From the booklet, with $k=5$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$8\\cos2x+2\\sin\\dfrac x3+5\\sec^25x$",
+     "check": "At $x=0$ the formula gives $8+0+5=13$. In radian mode, the chord from $0$ to $0.001$ has gradient $13.0004$."
+    },
+    {
+     "k": "example",
+     "title": "Zeros of the first and second derivatives",
+     "q": "$\\mathrm{f}(x)=\\sin x-\\cos x$ for $0\\le x\\le2\\pi$. In exact form, solve $\\mathrm{f}'(x)=0$ and $\\mathrm{f}''(x)=0$.",
+     "start": "Differentiate once and twice. Each equation mixes $\\sin$ and $\\cos$, so divide by $\\cos x$ to get $\\tan x$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=\\cos x+\\sin x",
+       "kind": "math",
+       "why": "$-\\cos x$ differentiates to $+\\sin x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\cos x+\\sin x=0\\ \\Rightarrow\\ \\tan x=-1",
+       "kind": "math",
+       "why": "$\\cos x$ cannot be 0 here, because then $\\sin x$ would be 0 too. So it is safe to divide.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\tfrac{3\\pi}4\\ \\text{ or }\\ \\tfrac{7\\pi}4",
+       "kind": "math",
+       "why": "The calculator gives $-\\frac\\pi4$. Add $\\pi$ until you have every value from 0 to $2\\pi$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{f}''(x)=-\\sin x+\\cos x=0\\ \\Rightarrow\\ \\tan x=1",
+       "kind": "math",
+       "why": "Differentiate $\\mathrm{f}'(x)$, then divide by $\\cos x$ again.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\tfrac\\pi4\\ \\text{ or }\\ \\tfrac{5\\pi}4",
+       "kind": "math",
+       "why": "$\\frac\\pi4$ and one more $\\pi$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}'(x)=0$ at $\\frac{3\\pi}4,\\frac{7\\pi}4$. $\\mathrm{f}''(x)=0$ at $\\frac\\pi4,\\frac{5\\pi}4$.",
+     "check": "$\\mathrm{f}'\\left(\\frac{3\\pi}4\\right)=-\\frac{\\sqrt2}2+\\frac{\\sqrt2}2=0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Squaring $\\cos x=-\\sin x$ to get $\\cos^2x=\\sin^2x$",
+     "right": "Divide by $\\cos x$ to get $\\tan x=-1$",
+     "why": "Squaring loses the minus sign. It lets in $\\frac\\pi4$ and $\\frac{5\\pi}4$, which do not solve the equation."
+    },
+    {
+     "k": "text",
+     "t": "Keep your calculator in radians for all calculus with trig functions, and give angles in radians."
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "title": "The chain rule",
+   "codes": [
+    "1.07r",
+    "1.07j",
+    "1.07k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$(2x+5)^3$ is a function inside a function. First work out $u=2x+5$, then cube it. Functions like this are called composite."
+    },
+    {
+     "k": "text",
+     "t": "Suppose $u$ changes 2 times as fast as $x$, and $y$ changes 7 times as fast as $u$. Then $y$ changes $7\\times2=14$ times as fast as $x$. The rates multiply."
+    },
+    {
+     "k": "derive",
+     "title": "Why the rates multiply",
+     "lines": [
+      {
+       "w": "\\dfrac{\\delta y}{\\delta x}=\\dfrac{\\delta y}{\\delta u}\\times\\dfrac{\\delta u}{\\delta x}",
+       "kind": "math",
+       "why": "$\\delta x$ means a small change in $x$. It causes a small change $\\delta u$, which causes $\\delta y$. These are ordinary numbers, so $\\delta u$ cancels."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}\\times\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Let $\\delta x\\to0$. Then $\\delta u\\to0$ as well, and each fraction becomes a derivative."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The chain rule",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}\\times\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}",
+     "t": "In function notation, the derivative of $\\mathrm{f}(\\mathrm{g}(x))$ is $\\mathrm{f}'(\\mathrm{g}(x))\\times\\mathrm{g}'(x)$. Differentiate the outside, leave the inside alone, then multiply by the derivative of the inside.",
+     "status": "learn"
+    },
+    {
+     "k": "beyond",
+     "t": "The argument divides by $\\delta u$, so it needs $\\delta u\\ne0$. If the inside stays constant for some small steps, a full proof needs more care. The rule is still true."
+    },
+    {
+     "k": "example",
+     "title": "Written out in full",
+     "q": "Differentiate $y=(x^2+5)^4$.",
+     "start": "A bracket to a power: the inside is $x^2+5$ and the outside is “to the power 4”.",
+     "lines": [
+      {
+       "w": "u=x^2+5,\\qquad y=u^4",
+       "kind": "math",
+       "why": "Name the inside $u$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2x,\\qquad\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}=4u^3",
+       "kind": "math",
+       "why": "Differentiate each one with respect to its own letter.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4u^3\\times2x=8x(x^2+5)^3",
+       "kind": "math",
+       "why": "Multiply, then put $u$ back in terms of $x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$8x(x^2+5)^3$",
+     "check": "At $x=1$ the formula gives $8\\times216=1728$. The chord from $1$ to $1.0001$ has gradient about $1728.2$."
+    },
+    {
+     "k": "text",
+     "t": "With practice you can do this in one line. Say to yourself: outside, same inside, times the derivative of the inside."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$y$",
+      "Outside, same inside",
+      "Times",
+      "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$"
+     ],
+     "rows": [
+      [
+       "$(3x-2)^6$",
+       "$6(3x-2)^5$",
+       "$3$",
+       "$18(3x-2)^5$"
+      ],
+      [
+       "$\\sqrt{9-4x}$",
+       "$\\frac12(9-4x)^{-\\frac12}$",
+       "$-4$",
+       "$\\dfrac{-2}{\\sqrt{9-4x}}$"
+      ],
+      [
+       "$\\dfrac{1}{(x^2+1)^2}$",
+       "$-2(x^2+1)^{-3}$",
+       "$2x$",
+       "$\\dfrac{-4x}{(x^2+1)^3}$"
+      ],
+      [
+       "$\\mathrm{e}^{x^2-5x}$",
+       "$\\mathrm{e}^{x^2-5x}$",
+       "$2x-5$",
+       "$(2x-5)\\mathrm{e}^{x^2-5x}$"
+      ],
+      [
+       "$3^{x^2+x}$",
+       "$3^{x^2+x}\\ln3$",
+       "$2x+1$",
+       "$(2x+1)3^{x^2+x}\\ln3$"
+      ],
+      [
+       "$\\tan(x^3+2x)$",
+       "$\\sec^2(x^3+2x)$",
+       "$3x^2+2$",
+       "$(3x^2+2)\\sec^2(x^3+2x)$"
+      ],
+      [
+       "$\\sin^3x=(\\sin x)^3$",
+       "$3\\sin^2x$",
+       "$\\cos x$",
+       "$3\\sin^2x\\cos x$"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\tan(x^3+2x)=\\sec^2(3x^2+2)$",
+     "right": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\tan(x^3+2x)=(3x^2+2)\\sec^2(x^3+2x)$",
+     "why": "The inside stays the same inside the new function. Its derivative goes outside as a multiplier, in a bracket."
+    },
+    {
+     "k": "example",
+     "title": "Showing a printed exponential result",
+     "q": "Given that $a$ is a positive constant and $y=a^{x^3}$, show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2a^{x^3}\\ln a$.",
+     "start": "$x$ is in the power, so this is not the power rule. The outside is $a^u$ with $u=x^3$.",
+     "lines": [
+      {
+       "w": "u=x^3,\\quad y=a^u",
+       "kind": "math",
+       "why": "Name the inside."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=3x^2,\\qquad\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}=a^u\\ln a",
+       "kind": "math",
+       "why": "$\\ln a$ is a number.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=a^u\\ln a\\times3x^2",
+       "kind": "math",
+       "why": "The chain rule. Show this line, because the answer is printed.",
+       "mark": "A1"
+      },
+      {
+       "w": "=3x^2a^{x^3}\\ln a",
+       "kind": "math",
+       "why": "Replace $u$ by $x^3$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "Another way is $y=\\mathrm{e}^{x^3\\ln a}$. The derivative of the power is $3x^2\\ln a$, which gives the same result."
+    },
+    {
+     "k": "example",
+     "title": "Finding someone’s mistake",
+     "q": "A student writes: $y=\\sin\\left(\\pi-2x\\right)$, so $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos(\\pi-2x)=-\\cos2x$. Identify the error in the student’s work.",
+     "start": "Check each step against the rule. You must name the wrong step and say why it is wrong.",
+     "lines": [
+      {
+       "w": "The error is in writing $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos(\\pi-2x)$.",
+       "kind": "text",
+       "why": "Point to the line. Giving only the right answer does not answer the question."
+      },
+      {
+       "w": "By the chain rule this should be multiplied by $-2$, the derivative of $\\pi-2x$. So $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-2\\cos(\\pi-2x)$.",
+       "kind": "text",
+       "why": "Say what was missed and correct that line.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "The student did not multiply by the derivative of the inside, $-2$.",
+     "check": "$\\sin(\\pi-2x)=\\sin2x$, whose derivative is $2\\cos2x$. And $-2\\cos(\\pi-2x)=2\\cos2x$."
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Turning a derivative over, and ln x",
+   "codes": [
+    "1.07l",
+    "1.07r"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Sometimes $x$ is given in terms of $y$. You can find how fast $x$ changes with $y$, and turn it over."
+    },
+    {
+     "k": "derive",
+     "title": "Why it turns over",
+     "lines": [
+      {
+       "w": "\\dfrac{\\delta y}{\\delta x}=1\\div\\dfrac{\\delta x}{\\delta y}",
+       "kind": "math",
+       "why": "For small changes these are ordinary fractions. If $x$ changes 4 times as fast as $y$, then $y$ changes $\\frac14$ as fast as $x$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1\\div\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}",
+       "kind": "math",
+       "why": "Let the changes tend to 0. This needs $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}\\ne0$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The derivative of an inverse function",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1\\div\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}",
+     "t": "The answer comes out in terms of $y$, so you need the $y$-coordinate of the point.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "When x is the subject",
+     "q": "A curve has equation $x=y^3+2y$. Find the gradient at $(3,1)$.",
+     "start": "$x$ is written in terms of $y$, so differentiate with respect to $y$ and turn it over.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=3y^2+2",
+       "kind": "math",
+       "why": "Power rule, with $y$ as the variable.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=1:\\quad\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=5",
+       "kind": "math",
+       "why": "Use the $y$ value, not the $x$ value.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac15",
+       "kind": "math",
+       "why": "The gradient is $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, not $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\frac15$",
+     "check": "When $y$ goes from $1$ to $1.01$, $x$ goes from $3$ to $3.0503$. $0.01\\div0.0503\\approx0.199$."
+    },
+    {
+     "k": "derive",
+     "title": "The derivative of ln x",
+     "lines": [
+      {
+       "w": "y=\\ln x\\ \\Rightarrow\\ x=\\mathrm{e}^y",
+       "kind": "math",
+       "why": "$\\ln x$ is the power of $\\mathrm{e}$ that gives $x$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=\\mathrm{e}^y",
+       "kind": "math",
+       "why": "$\\mathrm{e}^y$ differentiates to itself, with respect to $y$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1{\\mathrm{e}^y}=\\dfrac1x",
+       "kind": "math",
+       "why": "Turn it over. Then use $\\mathrm{e}^y=x$ to write it in terms of $x$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Derivatives with ln",
+     "tex": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x)=\\dfrac1x\\qquad\\qquad\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\ln(\\mathrm{f}(x))\\big)=\\dfrac{\\mathrm{f}'(x)}{\\mathrm{f}(x)}",
+     "t": "The second is the chain rule: $\\frac{1}{\\text{inside}}$ times the derivative of the inside. These only make sense where the inside is positive.",
+     "status": "learn"
+    },
+    {
+     "k": "table",
+     "head": [
+      "$y$",
+      "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$\\ln5x$",
+       "$\\dfrac{5}{5x}=\\dfrac1x$",
+       "$\\ln5x=\\ln5+\\ln x$, and $\\ln5$ is a constant"
+      ],
+      [
+       "$\\ln(4x-7)$",
+       "$\\dfrac{4}{4x-7}$",
+       "the inside has derivative 4"
+      ],
+      [
+       "$3\\ln(5-2x)$",
+       "$\\dfrac{-6}{5-2x}$",
+       "$3\\times\\dfrac{-2}{5-2x}$"
+      ],
+      [
+       "$\\ln(\\cos x)$",
+       "$\\dfrac{-\\sin x}{\\cos x}=-\\tan x$",
+       "the inside has derivative $-\\sin x$"
+      ],
+      [
+       "$\\ln(x^4)$",
+       "$\\dfrac{4x^3}{x^4}=\\dfrac4x$",
+       "or $\\ln(x^4)=4\\ln x$ for $x>0$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Log laws can make the work shorter. To differentiate $\\ln\\left(\\dfrac{(2x+1)^3}{x}\\right)$ for $x>0$, first write it as $3\\ln(2x+1)-\\ln x$. The derivative is $\\dfrac{6}{2x+1}-\\dfrac1x$."
+    },
+    {
+     "k": "example",
+     "title": "An inverse trig function",
+     "q": "Given that $y=\\sin^{-1}x$ for $-1<x<1$, show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{1}{\\sqrt{1-x^2}}$.",
+     "start": "You do not know a rule for $\\sin^{-1}x$. Turn it round to $x=\\sin y$, which you can differentiate.",
+     "lines": [
+      {
+       "w": "x=\\sin y\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=\\cos y",
+       "kind": "math",
+       "why": "$\\sin^{-1}$ undoes $\\sin$. Differentiate with respect to $y$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1{\\cos y}",
+       "kind": "math",
+       "why": "Turn it over.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\cos y=\\sqrt{1-\\sin^2y}=\\sqrt{1-x^2}",
+       "kind": "math",
+       "why": "$\\sin^2y+\\cos^2y=1$. Take the positive root because $-\\frac\\pi2<y<\\frac\\pi2$, where $\\cos y>0$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1{\\sqrt{1-x^2}}",
+       "kind": "math",
+       "why": "Now it is in terms of $x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "At $x=0$ it gives 1. The graph of $\\sin^{-1}x$ is the reflection of $\\sin x$ in $y=x$, and $\\sin x$ has gradient 1 at 0."
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "title": "The product rule",
+   "codes": [
+    "1.07q"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To differentiate $x^2\\times x^3$ you could write it as $x^5$ and get $5x^4$. Multiplying the two derivatives gives $2x\\times3x^2=6x^3$, which is wrong. A product needs its own rule."
+    },
+    {
+     "k": "derive",
+     "title": "Where the rule comes from",
+     "lines": [
+      {
+       "w": "\\delta y=(u+\\delta u)(v+\\delta v)-uv",
+       "kind": "math",
+       "why": "$y=uv$, where $u$ and $v$ both depend on $x$. A small step in $x$ changes both of them."
+      },
+      {
+       "w": "=v\\,\\delta u+u\\,\\delta v+\\delta u\\,\\delta v",
+       "kind": "math",
+       "why": "Expand and cancel $uv$."
+      },
+      {
+       "w": "\\dfrac{\\delta y}{\\delta x}=v\\dfrac{\\delta u}{\\delta x}+u\\dfrac{\\delta v}{\\delta x}+\\delta u\\dfrac{\\delta v}{\\delta x}",
+       "kind": "math",
+       "why": "Divide by $\\delta x$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}+u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Let $\\delta x\\to0$. In the last term $\\delta u\\to0$, so that term disappears."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The product rule",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}+u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}",
+     "t": "Differentiate one and keep the other. Then swap over, and add. This is not in the booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Check it on $x^2\\times x^3$: $x^3\\times2x+x^2\\times3x^2=5x^4$, as it should be."
+    },
+    {
+     "k": "example",
+     "title": "With an exponential",
+     "q": "Differentiate $y=x^2\\mathrm{e}^{-3x}$ and factorise your answer fully.",
+     "start": "Two functions of $x$ are multiplied. Write down $u$, $v$ and both derivatives before you combine them.",
+     "lines": [
+      {
+       "w": "u=x^2,\\quad v=\\mathrm{e}^{-3x},\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2x,\\quad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=-3\\mathrm{e}^{-3x}",
+       "kind": "math",
+       "why": "Do not lose the $-3$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x\\mathrm{e}^{-3x}-3x^2\\mathrm{e}^{-3x}",
+       "kind": "math",
+       "why": "$v$ times $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}$, plus $u$ times $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=x\\mathrm{e}^{-3x}(2-3x)",
+       "kind": "math",
+       "why": "$x$ and $\\mathrm{e}^{-3x}$ are in both terms, so take them out.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x(2-3x)\\mathrm{e}^{-3x}$",
+     "check": "At $x=1$ this is $-\\mathrm{e}^{-3}=-0.0498$. The unfactorised line gives $2\\mathrm{e}^{-3}-3\\mathrm{e}^{-3}$, the same."
+    },
+    {
+     "k": "example",
+     "title": "With a logarithm",
+     "q": "Differentiate $y=(x^2-6x)\\ln x$.",
+     "start": "A product of a quadratic and $\\ln x$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=(2x-6)\\ln x+(x^2-6x)\\times\\dfrac1x",
+       "kind": "math",
+       "why": "Bracket each piece. $\\ln x$ differentiates to $\\frac1x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=(2x-6)\\ln x+x-6",
+       "kind": "math",
+       "why": "Divide both terms by $x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(2x-6)\\ln x+x-6$",
+     "check": "At $x=1$, $\\ln1=0$ and the gradient is $-5$. The chord from $1$ to $1.0001$ has gradient $-5.000$ to 3 d.p."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(4\\ln x)$ by the product rule, with $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(4)=1$",
+     "right": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(4\\ln x)=\\dfrac4x$",
+     "why": "4 is a constant, so it stays in front. The product rule is for two functions of $x$. The same goes for a constant such as $\\ln a$: its derivative is 0, not $\\frac1a$."
+    },
+    {
+     "k": "example",
+     "title": "Combining a root into one fraction",
+     "q": "Given that $y=x^2\\sqrt{4x+5}$, show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{10x(x+1)}{\\sqrt{4x+5}}$.",
+     "start": "Product rule, with the chain rule for the root. The target is one fraction, so use a common denominator.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(4x+5)^{\\frac12}=\\tfrac12(4x+5)^{-\\frac12}\\times4=\\dfrac{2}{\\sqrt{4x+5}}",
+       "kind": "math",
+       "why": "Chain rule on its own line first.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x\\sqrt{4x+5}+\\dfrac{2x^2}{\\sqrt{4x+5}}",
+       "kind": "math",
+       "why": "Product rule.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{2x(4x+5)}{\\sqrt{4x+5}}+\\dfrac{2x^2}{\\sqrt{4x+5}}",
+       "kind": "math",
+       "why": "Multiply the first term by $\\frac{\\sqrt{4x+5}}{\\sqrt{4x+5}}$. A root times itself loses the root. Show this step.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{8x^2+10x+2x^2}{\\sqrt{4x+5}}=\\dfrac{10x(x+1)}{\\sqrt{4x+5}}",
+       "kind": "math",
+       "why": "Collect the top, then factorise.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=1$, line 2 gives $6+\\frac23=6\\frac23$ and the printed form gives $\\frac{20}3$."
+    },
+    {
+     "k": "text",
+     "t": "The same method works for a product such as $x^2(3x-1)^4$. Take out the lowest power of the bracket: $2x(3x-1)^4+12x^2(3x-1)^3=2x(3x-1)^3(9x-1)$."
+    }
+   ]
+  },
+  {
+   "id": "quotient",
+   "title": "The quotient rule, and the other trig functions",
+   "codes": [
+    "1.07q",
+    "1.07k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A quotient $\\dfrac uv$ is a product in disguise: $u\\times v^{-1}$. So its rule comes from the product and chain rules."
+    },
+    {
+     "k": "derive",
+     "title": "Where the rule comes from",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(uv^{-1}\\right)=v^{-1}\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}+u\\times\\left(-v^{-2}\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\right)",
+       "kind": "math",
+       "why": "Product rule. The chain rule on $v^{-1}$ gives $-v^{-2}$ times $\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}$."
+      },
+      {
+       "w": "=\\dfrac{1}{v}\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}-\\dfrac{u}{v^2}\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Write the negative powers as fractions."
+      },
+      {
+       "w": "=\\dfrac{v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}-u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}",
+       "kind": "math",
+       "why": "Put both over $v^2$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The quotient rule",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}-u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}",
+     "t": "$u$ is the top and $v$ is the bottom. The order on the top matters because of the minus sign. Copy it from the booklet.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "An algebraic fraction",
+     "q": "Differentiate $y=\\dfrac{x^2+3}{x-1}$ and simplify your answer.",
+     "start": "One function of $x$ divided by another.",
+     "lines": [
+      {
+       "w": "u=x^2+3,\\quad v=x-1,\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2x,\\quad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=1",
+       "kind": "math",
+       "why": "Write all four down."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{(x-1)(2x)-(x^2+3)(1)}{(x-1)^2}",
+       "kind": "math",
+       "why": "Keep brackets round $u$ and $v$. The minus applies to all of $u$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "=\\dfrac{2x^2-2x-x^2-3}{(x-1)^2}=\\dfrac{x^2-2x-3}{(x-1)^2}",
+       "kind": "math",
+       "why": "$-(x^2+3)=-x^2-3$. Leave the bottom as a square.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{x^2-2x-3}{(x-1)^2}$, which is $\\dfrac{(x-3)(x+1)}{(x-1)^2}$",
+     "check": "At $x=2$ the formula gives $-3$. Values $y(1.99)=7.0304$ and $y(2.01)=6.9704$ differ by $-0.0600$ over $0.02$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{x^2-2x-3}{(x-1)^2}$, then cancelling terms such as $x^2$",
+     "right": "Leave it, unless a whole bracket is a factor of the top and the bottom",
+     "why": "You can cancel only something that multiplies the whole top and the whole bottom. A wrong step after a right answer still costs marks later in the question."
+    },
+    {
+     "k": "text",
+     "t": "If only a number is on top or on the bottom, you do not need this rule. $\\dfrac{5}{x^2+1}=5(x^2+1)^{-1}$ needs only the chain rule. $\\dfrac{x^2+1}5$ is $\\frac15(x^2+1)$."
+    },
+    {
+     "k": "derive",
+     "title": "The derivative of tan x",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\dfrac{\\sin x}{\\cos x}\\right)=\\dfrac{\\cos x\\times\\cos x-\\sin x\\times(-\\sin x)}{\\cos^2x}",
+       "kind": "math",
+       "why": "Quotient rule with $u=\\sin x$ and $v=\\cos x$."
+      },
+      {
+       "w": "=\\dfrac{\\cos^2x+\\sin^2x}{\\cos^2x}=\\dfrac{1}{\\cos^2x}=\\sec^2x",
+       "kind": "math",
+       "why": "$\\sin^2x+\\cos^2x=1$, and $\\sec x$ means $\\dfrac1{\\cos x}$."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The derivative of sec x",
+     "q": "Show that $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sec x)=\\sec x\\tan x$.",
+     "start": "Write $\\sec x$ as $(\\cos x)^{-1}$ and use the chain rule.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x)^{-1}=-(\\cos x)^{-2}\\times(-\\sin x)",
+       "kind": "math",
+       "why": "Outside, same inside, times the derivative of the inside.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{\\sin x}{\\cos^2x}",
+       "kind": "math",
+       "why": "The two minus signs cancel.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\dfrac1{\\cos x}\\times\\dfrac{\\sin x}{\\cos x}=\\sec x\\tan x",
+       "kind": "math",
+       "why": "Split it to match the target.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "The quotient rule with $u=1$ gives the same second line."
+    },
+    {
+     "k": "text",
+     "t": "The derivatives of $\\operatorname{cosec}x$ and $\\cot x$ come out the same way. Here is everything in one place."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$y$",
+      "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+      "In the booklet?"
+     ],
+     "rows": [
+      [
+       "$x^n$",
+       "$nx^{n-1}$",
+       "no"
+      ],
+      [
+       "$\\mathrm{e}^{kx}$",
+       "$k\\mathrm{e}^{kx}$",
+       "no"
+      ],
+      [
+       "$a^{kx}$",
+       "$ka^{kx}\\ln a$",
+       "no"
+      ],
+      [
+       "$\\ln x$",
+       "$\\dfrac1x$",
+       "no"
+      ],
+      [
+       "$\\sin kx$",
+       "$k\\cos kx$",
+       "no"
+      ],
+      [
+       "$\\cos kx$",
+       "$-k\\sin kx$",
+       "no"
+      ],
+      [
+       "$\\tan kx$",
+       "$k\\sec^2kx$",
+       "yes"
+      ],
+      [
+       "$\\sec x$",
+       "$\\sec x\\tan x$",
+       "yes"
+      ],
+      [
+       "$\\cot x$",
+       "$-\\operatorname{cosec}^2x$",
+       "yes"
+      ],
+      [
+       "$\\operatorname{cosec}x$",
+       "$-\\operatorname{cosec}x\\cot x$",
+       "yes"
+      ],
+      [
+       "quotient rule",
+       "",
+       "yes"
+      ],
+      [
+       "product and chain rules",
+       "",
+       "no"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stationary",
+   "title": "Stationary points with these functions",
+   "codes": [
+    "1.07q",
+    "1.07r",
+    "1.07l",
+    "1.07k",
+    "1.07j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The plan has not changed: set $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ and solve. What is new is the solving. Factorise if you can. A fraction is 0 only when its top is 0. A power of $\\mathrm{e}$ is never 0."
+    },
+    {
+     "k": "example",
+     "title": "Solving with ln",
+     "q": "Find the exact coordinates of the stationary point of $y=\\mathrm{e}^{2x}-10x$.",
+     "start": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ will have one exponential in it, so make that the subject and take $\\ln$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2\\mathrm{e}^{2x}-10=0",
+       "kind": "math",
+       "why": "Differentiate and set to 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{e}^{2x}=5\\ \\Rightarrow\\ x=\\tfrac12\\ln5",
+       "kind": "math",
+       "why": "Divide by 2, take $\\ln$, then divide by 2 again.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=5-10\\times\\tfrac12\\ln5=5-5\\ln5",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{2x}=5$, so you do not need to work out $\\mathrm{e}^{\\ln5}$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\left(\\frac12\\ln5,\\ 5-5\\ln5\\right)$",
+     "check": "$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=4\\mathrm{e}^{2x}=20>0$, so it is a minimum."
+    },
+    {
+     "k": "example",
+     "title": "A quotient with ln, and its type",
+     "q": "Find the exact coordinates of the turning point of $y=\\dfrac{\\ln x}{x^2}$ and determine its nature.",
+     "start": "Quotient rule. Simplify the derivative before you use it again.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{x^2\\times\\frac1x-2x\\ln x}{x^4}=\\dfrac{x-2x\\ln x}{x^4}",
+       "kind": "math",
+       "why": "$u=\\ln x$, $v=x^2$, and $v^2=x^4$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{1-2\\ln x}{x^3}",
+       "kind": "math",
+       "why": "$x$ is a factor of the whole top. Cancel it now.",
+       "mark": "A1"
+      },
+      {
+       "w": "1-2\\ln x=0\\ \\Rightarrow\\ \\ln x=\\tfrac12\\ \\Rightarrow\\ x=\\sqrt\\mathrm{e}",
+       "kind": "math",
+       "why": "The top must be 0. $\\mathrm{e}^{\\frac12}=\\sqrt\\mathrm{e}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=\\dfrac{\\frac12}{\\mathrm{e}}=\\dfrac1{2\\mathrm{e}}",
+       "kind": "math",
+       "why": "$x^2=\\mathrm{e}$ and $\\ln x=\\frac12$. Staying exact makes this quick.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\dfrac{x^3\\left(-\\frac2x\\right)-3x^2(1-2\\ln x)}{x^6}",
+       "kind": "math",
+       "why": "Quotient rule again. Keep the bracket round $1-2\\ln x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\sqrt\\mathrm{e}:\\quad\\dfrac{-2x^2-0}{x^6}=-\\dfrac{2}{x^4}=-\\dfrac2{\\mathrm{e}^2}",
+       "kind": "math",
+       "why": "At this point $1-2\\ln x=0$, so the second part is 0.",
+       "mark": "A1"
+      },
+      {
+       "w": "$-\\dfrac2{\\mathrm{e}^2}<0$, so the turning point is a maximum.",
+       "kind": "text",
+       "why": "Value, sign, conclusion.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "Maximum at $\\left(\\sqrt\\mathrm{e},\\ \\dfrac{1}{2\\mathrm{e}}\\right)$",
+     "check": "$y(1.6)=0.1836$ and $y(1.7)=0.1836$ are both below $\\frac1{2\\mathrm{e}}=0.1839$."
+    },
+    {
+     "k": "example",
+     "title": "A product, reaching a tan equation",
+     "q": "Show that the $x$-coordinates of the stationary points of $y=x\\cos3x$ satisfy $3x\\tan3x=1$.",
+     "start": "Product rule, then turn $\\sin$ and $\\cos$ into $\\tan$ by dividing.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos3x-3x\\sin3x",
+       "kind": "math",
+       "why": "$u=x$, $v=\\cos3x$, and $v$ differentiates to $-3\\sin3x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\cos3x-3x\\sin3x=0",
+       "kind": "math",
+       "why": "Write “$=0$” on its own line.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\cos3x}{\\cos3x}-\\dfrac{3x\\sin3x}{\\cos3x}=0",
+       "kind": "math",
+       "why": "Divide every term by $\\cos3x$. If $\\cos3x$ were 0, the line above would need $3x\\sin3x=0$. But then $\\sin3x=\\pm1$ and $x\\ne0$, so $\\cos3x\\ne0$. Show this line."
+      },
+      {
+       "w": "1-3x\\tan3x=0\\ \\Rightarrow\\ 3x\\tan3x=1",
+       "kind": "math",
+       "why": "$\\frac{\\sin3x}{\\cos3x}=\\tan3x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "The first positive solution is $x\\approx0.2868$. Then $3x=0.8603$ and $0.8603\\times\\tan0.8603\\approx1.000$."
+    },
+    {
+     "k": "example",
+     "title": "Checking that the curve exists there",
+     "q": "Find the exact coordinates of the stationary points of $y=\\ln(\\sin3x)$ for $0<x<\\pi$.",
+     "start": "Chain rule. Then check that each solution makes $\\sin3x$ positive, because $\\ln$ needs a positive number.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3\\cos3x}{\\sin3x}",
+       "kind": "math",
+       "why": "Derivative of the inside, over the inside.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\cos3x=0\\ \\Rightarrow\\ 3x=\\tfrac\\pi2,\\ \\tfrac{3\\pi}2,\\ \\tfrac{5\\pi}2",
+       "kind": "math",
+       "why": "The top is 0. $3x$ goes from 0 to $3\\pi$.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\tfrac\\pi6,\\ \\tfrac\\pi2,\\ \\tfrac{5\\pi}6",
+       "kind": "math",
+       "why": "Divide by 3."
+      },
+      {
+       "w": "At $x=\\frac\\pi2$, $\\sin3x=-1$ and $\\ln(-1)$ does not exist, so there is no point there.",
+       "kind": "text",
+       "why": "Reject it with the reason.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\left(\\tfrac\\pi6,\\ 0\\right)\\text{ and }\\left(\\tfrac{5\\pi}6,\\ 0\\right)",
+       "kind": "math",
+       "why": "At both, $\\sin3x=1$ and $\\ln1=0$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\left(\\frac\\pi6,0\\right)$ and $\\left(\\frac{5\\pi}6,0\\right)$",
+     "check": "$\\sin3x\\le1$, so $y\\le0$ everywhere. Both points are at the greatest possible height."
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "Tangents, normals and given gradients",
+   "codes": [
+    "1.07q",
+    "1.07r",
+    "1.07l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If you only need the gradient at one point, put the number in as soon as you have differentiated. You do not have to simplify the derivative first. In a “show that” question, write the substituted line so the examiner can see where the number came from."
+    },
+    {
+     "k": "example",
+     "title": "Substitute early",
+     "q": "Find the equation of the normal to $y=\\dfrac{x}{\\sqrt{2x+1}}$ at the point where $x=4$.",
+     "start": "A quotient with a root underneath. Only one gradient is needed, so do not tidy the algebra.",
+     "lines": [
+      {
+       "w": "u=x,\\quad v=(2x+1)^{\\frac12},\\quad\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1,\\quad\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=(2x+1)^{-\\frac12}",
+       "kind": "math",
+       "why": "$\\frac12\\times2=1$ from the chain rule."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{(2x+1)^{\\frac12}-x(2x+1)^{-\\frac12}}{2x+1}",
+       "kind": "math",
+       "why": "Quotient rule. The square of the root is $2x+1$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "x=4:\\quad\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3-4\\times\\frac13}{9}=\\dfrac5{27}",
+       "kind": "math",
+       "why": "$2x+1=9$, so the root is 3. $3-\\frac43=\\frac53$.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=\\dfrac43,\\quad\\text{normal gradient }-\\dfrac{27}5",
+       "kind": "math",
+       "why": "The point is $\\left(4,\\frac43\\right)$. Turn the gradient over and change its sign.",
+       "mark": "B1"
+      },
+      {
+       "w": "y-\\tfrac43=-\\tfrac{27}5(x-4)\\ \\Rightarrow\\ 81x+15y=344",
+       "kind": "math",
+       "why": "Multiply by 15: $15y-20=-81x+324$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$81x+15y=344$",
+     "check": "$81\\times4+15\\times\\frac43=324+20=344$."
+    },
+    {
+     "k": "example",
+     "title": "A tangent to a log curve",
+     "q": "Find the tangent to $y=\\ln(2x-3)$ at the point where the curve crosses the $x$-axis.",
+     "start": "On the $x$-axis $y=0$. Find $x$, then the gradient.",
+     "lines": [
+      {
+       "w": "\\ln(2x-3)=0\\ \\Rightarrow\\ 2x-3=1\\ \\Rightarrow\\ x=2",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0=1$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{2}{2x-3}=2\\text{ at }x=2",
+       "kind": "math",
+       "why": "Derivative of the inside, over the inside.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=2(x-2)=2x-4",
+       "kind": "math",
+       "why": "Line through $(2,0)$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=2x-4$",
+     "check": "At $x=2.01$, $\\ln1.02=0.0198$ and the line gives $0.02$."
+    },
+    {
+     "k": "example",
+     "title": "When x is given in terms of y",
+     "q": "Find the exact gradient of the curve $x=\\dfrac{y^2-y-6}{\\sqrt y}$ at the point where it crosses the $y$-axis.",
+     "start": "On the $y$-axis $x=0$. That gives $y$. Then find $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$ and turn it over.",
+     "lines": [
+      {
+       "w": "y^2-y-6=0\\ \\Rightarrow\\ (y-3)(y+2)=0",
+       "kind": "math",
+       "why": "A fraction is 0 when its top is 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "$y=-2$ is rejected because $\\sqrt{-2}$ is not real. So $y=3$.",
+       "kind": "text",
+       "why": "Test each value in the original equation and give the reason.",
+       "mark": "B1"
+      },
+      {
+       "w": "x=y^{\\frac32}-y^{\\frac12}-6y^{-\\frac12}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=\\tfrac32y^{\\frac12}-\\tfrac12y^{-\\frac12}+3y^{-\\frac32}",
+       "kind": "math",
+       "why": "Divide through by $y^{\\frac12}$ and use the power rule.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=3:\\quad\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=\\tfrac32\\sqrt3-\\tfrac{1}{2\\sqrt3}+\\tfrac{3}{3\\sqrt3}=\\tfrac{5\\sqrt3}3",
+       "kind": "math",
+       "why": "Write each term as a multiple of $\\sqrt3$: $\\frac32-\\frac16+\\frac13=\\frac53$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3}{5\\sqrt3}=\\dfrac{\\sqrt3}5",
+       "kind": "math",
+       "why": "Turn it over, then multiply top and bottom by $\\sqrt3$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{\\sqrt3}5$",
+     "check": "$1\\div\\frac{5\\sqrt3}3=0.3464$ and $\\frac{\\sqrt3}5=0.3464$."
+    },
+    {
+     "k": "example",
+     "title": "A given gradient, and losing a root",
+     "q": "$P$ is a point on $y=\\dfrac{x+1}{x^2+1}$, to the left of the $y$-axis, where the gradient of the tangent is 1. Show that the $x$-coordinate of $P$ satisfies $x^3+3x+2=0$.",
+     "start": "Set the derivative equal to 1, not 0. Then clear the fraction.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{(x^2+1)-(x+1)(2x)}{(x^2+1)^2}=\\dfrac{1-2x-x^2}{(x^2+1)^2}",
+       "kind": "math",
+       "why": "Quotient rule, then collect the top.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "1-2x-x^2=(x^2+1)^2",
+       "kind": "math",
+       "why": "Set equal to 1 and multiply up.",
+       "mark": "M1"
+      },
+      {
+       "w": "1-2x-x^2=x^4+2x^2+1",
+       "kind": "math",
+       "why": "The square has a middle term, $2x^2$."
+      },
+      {
+       "w": "x^4+3x^2+2x=0\\ \\Rightarrow\\ x(x^3+3x+2)=0",
+       "kind": "math",
+       "why": "Collect on one side and factorise. Do not divide by $x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "$P$ is to the left of the $y$-axis, so $x\\ne0$. So $x^3+3x+2=0$.",
+       "kind": "text",
+       "why": "This reason earns the last mark.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "The root is $x\\approx-0.596$. There $1-2x-x^2=1.837$ and $(x^2+1)^2=1.837$."
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "title": "Second derivatives and equations",
+   "codes": [
+    "1.07q",
+    "1.07r",
+    "1.07k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions ask you to show that $y$ and its derivatives fit an equation. Differentiate twice, simplifying each time, and then substitute."
+    },
+    {
+     "k": "example",
+     "title": "Substituting into an equation",
+     "q": "Given that $y=x\\mathrm{e}^{2x}$, show that $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}-4\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+4y=0$.",
+     "start": "Product rule twice. Take out $\\mathrm{e}^{2x}$ each time.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{2x}+2x\\mathrm{e}^{2x}=(1+2x)\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "$u=x$, $v=\\mathrm{e}^{2x}$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=2\\mathrm{e}^{2x}+2(1+2x)\\mathrm{e}^{2x}=(4+4x)\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "Now $u=1+2x$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}-4\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+4y=\\big[4+4x-4(1+2x)+4x\\big]\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "Substitute all three and take out $\\mathrm{e}^{2x}$."
+      },
+      {
+       "w": "=[4+4x-4-8x+4x]\\mathrm{e}^{2x}=0",
+       "kind": "math",
+       "why": "Everything in the bracket cancels.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "At $x=0$: $4-4\\times1+0=0$."
+    },
+    {
+     "k": "example",
+     "title": "Getting y back into the answer",
+     "q": "Given that $y=\\ln(\\cos x)$ for $-\\frac\\pi2<x<\\frac\\pi2$, show that $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}+\\mathrm{e}^{-2y}=0$. Hence state the nature of any stationary point.",
+     "start": "The target has $y$ in it, not $x$. So find $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, then use $\\cos x=\\mathrm{e}^y$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{-\\sin x}{\\cos x}=-\\tan x",
+       "kind": "math",
+       "why": "Chain rule for $\\ln$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\sec^2x=-\\dfrac1{\\cos^2x}",
+       "kind": "math",
+       "why": "$\\tan x$ differentiates to $\\sec^2x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=\\ln(\\cos x)\\ \\Rightarrow\\ \\cos x=\\mathrm{e}^y\\ \\Rightarrow\\ \\dfrac1{\\cos^2x}=\\mathrm{e}^{-2y}",
+       "kind": "math",
+       "why": "Undo the $\\ln$, then square and turn over.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\mathrm{e}^{-2y}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}+\\mathrm{e}^{-2y}=0",
+       "kind": "math",
+       "why": "Replace and rearrange.",
+       "mark": "A1"
+      },
+      {
+       "w": "$\\mathrm{e}^{-2y}>0$, so $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}<0$ everywhere. So any stationary point is a maximum.",
+       "kind": "text",
+       "why": "“Hence” means use the result.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "Shown. Maximum.",
+     "check": "The curve has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ at $x=0$, where $y=0$, and $\\ln(\\cos x)\\le0$ everywhere."
+    },
+    {
+     "k": "text",
+     "t": "If the first derivative is a trig quotient, the second one often simplifies with $\\sin^2+\\cos^2=1$. For $\\dfrac{\\sin x}{1+\\cos x}$ the top becomes $\\cos x+\\cos^2x+\\sin^2x=\\cos x+1$. That cancels with one bracket below and leaves $\\dfrac1{1+\\cos x}$. Show the line where you use the identity."
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "title": "Connected rates of change",
+   "codes": [
+    "1.07r"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Two quantities can both change with time and also be linked to each other. When a balloon is blown up, its volume and its radius both grow. If you know one rate you can find the other. The link is the chain rule."
+    },
+    {
+     "k": "result",
+     "name": "Connecting two rates",
+     "tex": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}r}\\times\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}",
+     "t": "This is the chain rule with $V$ depending on $r$ and $r$ depending on $t$. Here the letters are for a volume and a radius, but they can be any quantities.",
+     "status": "derive"
+    },
+    {
+     "k": "steps",
+     "title": "To connect rates",
+     "items": [
+      "Write down the rate you are given and the rate you want, as derivatives. A quantity that is shrinking has a negative rate.",
+      "Find an equation linking the two quantities, with no other variable in it.",
+      "Differentiate that equation.",
+      "Write the chain rule so that the extra letter cancels. Put in the numbers."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "An expanding sphere",
+     "q": "Air is pumped into a spherical balloon at 30 cm³ per second. Find the rate at which the radius is increasing when the radius is 5 cm. Find also the rate at which the surface area is increasing then. ($V=\\frac43\\pi r^3$, $A=4\\pi r^2$.)",
+     "start": "Given: $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=30$. Wanted: $\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}$. The link is the formula for $V$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}r}=4\\pi r^2=100\\pi\\text{ at }r=5",
+       "kind": "math",
+       "why": "Differentiate the link with respect to $r$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}r}\\times\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}\\ \\Rightarrow\\ 30=100\\pi\\times\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}",
+       "kind": "math",
+       "why": "Write the chain rule, then substitute.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}=\\dfrac{30}{100\\pi}=0.0955\\text{ cm per second}",
+       "kind": "math",
+       "why": "Divide by $100\\pi$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}r}=8\\pi r=40\\pi",
+       "kind": "math",
+       "why": "A new link for the second part.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}=40\\pi\\times\\dfrac{30}{100\\pi}=12\\text{ cm}^2\\text{ per second}",
+       "kind": "math",
+       "why": "Use the exact rate, so $\\pi$ cancels.",
+       "mark": "M1 A1"
+      }
+     ],
+     "answer": "$0.0955$ cm s$^{-1}$ and $12$ cm² s$^{-1}$",
+     "check": "If $r$ goes from $5$ to $5.0955$, the volume goes from $523.6$ to $554.2$ cm³. The rise is close to 30."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=4\\pi r^2$”",
+     "right": "$\\dfrac{\\mathrm{d}V}{\\mathrm{d}r}=4\\pi r^2$",
+     "why": "$4\\pi r^2$ came from differentiating with respect to $r$. The bottom letter must say so. A rate with respect to time also needs $\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}$."
+    },
+    {
+     "k": "example",
+     "title": "Water in a cone",
+     "q": "A hollow cone stands on its point with its open end at the top. Its height is 3 times its top radius. Water leaks out at 4 cm³ per minute. Find the rate at which the depth is changing when the water is 6 cm deep. (A cone has volume $\\frac13\\pi r^2h$.)",
+     "start": "Given: $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=-4$, negative because the volume is going down. Wanted: $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$. $V$ has two variables, so remove $r$.",
+     "lines": [
+      {
+       "w": "r=\\dfrac h3",
+       "kind": "math",
+       "why": "The water forms a smaller cone with the same shape. So its height is also 3 times its radius.",
+       "mark": "M1"
+      },
+      {
+       "w": "V=\\tfrac13\\pi\\left(\\dfrac h3\\right)^2h=\\dfrac{\\pi h^3}{27}",
+       "kind": "math",
+       "why": "Now $V$ depends on $h$ alone.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}=\\dfrac{\\pi h^2}9=4\\pi\\text{ at }h=6",
+       "kind": "math",
+       "why": "$\\frac{36}9=4$.",
+       "mark": "M1"
+      },
+      {
+       "w": "-4=4\\pi\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-\\dfrac1\\pi",
+       "kind": "math",
+       "why": "The chain rule, $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "The depth is decreasing at $\\dfrac1\\pi\\approx0.318$ cm per minute.",
+       "kind": "text",
+       "why": "The sign becomes a word.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Decreasing at $0.318$ cm per minute",
+     "check": "The water surface has radius 2 and area $4\\pi$. Losing 4 cm³ from a layer with that area lowers it by $\\frac4{4\\pi}=\\frac1\\pi$."
+    },
+    {
+     "k": "text",
+     "t": "If the shape is given by an angle instead, use trigonometry for the link. If the side of the cone makes an angle of $45^\\circ$ with the vertical, $\\tan45^\\circ=\\dfrac rh$, so $r=h$."
+    },
+    {
+     "k": "text",
+     "t": "If the leak depends on the depth, the same line gives an equation instead of a number. With a leak of $2h$ cm³ per minute it is $-2h=\\dfrac{\\pi h^2}{9}\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$. The page on differential equations shows how to solve these."
+    },
+    {
+     "k": "example",
+     "title": "Two quantities that both depend on time",
+     "q": "In a tidal channel, the depth of water is $H=4+3\\sin(0.5t)$ metres and the width is $W=12+t^2$ metres, $t$ hours after noon, for $0\\le t\\le3$. Find $\\dfrac{\\mathrm{d}H}{\\mathrm{d}W}$ when $t=2$ and say what it represents.",
+     "start": "Both are given in terms of $t$. Find both rates with respect to $t$ and divide, so that $\\mathrm dt$ cancels.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}H}{\\mathrm{d}t}=1.5\\cos(0.5t),\\qquad\\dfrac{\\mathrm{d}W}{\\mathrm{d}t}=2t",
+       "kind": "math",
+       "why": "$3\\times0.5=1.5$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}H}{\\mathrm{d}W}=\\dfrac{\\mathrm{d}H}{\\mathrm{d}t}\\div\\dfrac{\\mathrm{d}W}{\\mathrm{d}t}=\\dfrac{1.5\\cos(0.5t)}{2t}",
+       "kind": "math",
+       "why": "The quantity on top, $H$, has its rate on top.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=2:\\quad\\dfrac{1.5\\cos1}{4}=0.203",
+       "kind": "math",
+       "why": "Radians. In degrees you would get $0.375$, which is wrong.",
+       "mark": "A1"
+      },
+      {
+       "w": "It is the rate of change of the depth of the water with respect to the width of the channel, 2 hours after noon.",
+       "kind": "text",
+       "why": "The word “rate”, both quantities, and the right order.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$0.203$ (3 s.f.)",
+     "check": "From $t=2$ to $t=2.01$, $H$ rises by $0.00807$ and $W$ by $0.0401$. $0.00807\\div0.0401\\approx0.201$."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Differentiate using one rule",
+    "asked": "“Differentiate” or “find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$”, for a bracket to a power, a product, a quotient, $\\mathrm{e}^{kx}$ or a trig function.",
+    "do": [
+     "Decide what the last operation is: a power or function of something, a product, or a division.",
+     "Write down $u$, $v$ and their derivatives.",
+     "Put them into the rule with brackets.",
+     "Simplify only if asked, or if you need the derivative again."
+    ],
+    "refs": [
+     "p2-jun2019 1(a)(i)",
+     "p2-jun2019 1(a)(ii)",
+     "p2-nov2020 1(a)(i)",
+     "p2-nov2020 1(a)(ii)",
+     "p2-nov2021 1(a)",
+     "p2-nov2021 1(b)"
+    ]
+   },
+   {
+    "name": "Rules used together",
+    "asked": "A product or quotient in which one part also needs the chain rule.",
+    "do": [
+     "Differentiate the awkward part by the chain rule on its own line.",
+     "Then use the product or quotient rule.",
+     "Take out common factors such as $\\mathrm{e}^{2x}$."
+    ],
+    "refs": [
+     "p1-nov2020 8(a)",
+     "p1-specimen 10(a)",
+     "p1-nov2021 11(b)"
+    ]
+   },
+   {
+    "name": "Show a derivative has a printed form",
+    "asked": "“Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dots$”",
+    "do": [
+     "Name the inside $u$ if you use the chain rule.",
+     "Write the result of the rule before you simplify.",
+     "Show the common denominator or the factorising step.",
+     "Never start from the printed answer."
+    ],
+    "refs": [
+     "p1-jun2019 12(a)",
+     "p1-jun2024 11(c)(i)"
+    ]
+   },
+   {
+    "name": "Sine or cosine from first principles",
+    "asked": "“Prove from first principles that the derivative of $\\sin x$ is $\\cos x$.”",
+    "do": [
+     "Write the definition with $\\lim$ and $h\\to0$.",
+     "Use the compound angle formula, or the identity the question gives you.",
+     "State the limits or small angle results you use.",
+     "Keep the division by $h$ until you have used it."
+    ],
+    "refs": [
+     "p2-nov2021 7",
+     "p3-jun2025 6(c)(i)",
+     "p3-jun2025 6(c)(ii)",
+     "p3-jun2025 6(d)"
+    ]
+   },
+   {
+    "name": "Find the error in some working",
+    "asked": "“Identify the mistake in this student’s work.”",
+    "do": [
+     "Check each step until one fails.",
+     "Name that line.",
+     "Say which rule was broken and write the line correctly."
+    ],
+    "refs": [
+     "p3-jun2025 6(e)"
+    ]
+   },
+   {
+    "name": "Stationary points",
+    "asked": "“Find the exact coordinates of the stationary point”, or “show that $x$ satisfies” a printed equation.",
+    "do": [
+     "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ on its own line.",
+     "Factorise, or set the top of a fraction to 0. Say that $\\mathrm{e}^{\\dots}\\ne0$.",
+     "Reject values where the curve does not exist.",
+     "For a printed equation, show every division and multiplication."
+    ],
+    "refs": [
+     "p1-jun2024 11(b)",
+     "p2-jun2018 6(iii)",
+     "p2-jun2024 4(b)",
+     "p3-jun2019 4(a)",
+     "p1-nov2021 7(a)",
+     "p1-jun2023 6(a)"
+    ]
+   },
+   {
+    "name": "Trig derivatives equal to zero",
+    "asked": "“Solve $\\mathrm{f}^{\\prime}(x)=0$ in the interval”, with detailed reasoning.",
+    "do": [
+     "Differentiate, then divide by $\\cos x$ to get $\\tan x$.",
+     "Find every solution in the interval, in radians and exact if you can."
+    ],
+    "refs": [
+     "p2-jun2023 5(a)(i)",
+     "p2-jun2023 5(a)(ii)"
+    ]
+   },
+   {
+    "name": "Gradient at a point, or a given gradient",
+    "asked": "“Find the gradient where the curve crosses the axis”, “find the normal”, or “the tangent has gradient 2”.",
+    "do": [
+     "Find the coordinate you need and reject impossible values with a reason.",
+     "Substitute the number into the derivative as soon as you have it.",
+     "If $x$ is given in terms of $y$, turn $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$ over.",
+     "For a given gradient, set the derivative equal to that number."
+    ],
+    "refs": [
+     "p1-specimen 10(b)",
+     "p3-jun2022 5(a)",
+     "p1-jun2018 12",
+     "p1-jun2025 10(c)"
+    ]
+   },
+   {
+    "name": "Second derivative and an equation",
+    "asked": "“Show that $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}+\\dots=0$”, or “determine the nature”.",
+    "do": [
+     "Simplify the first derivative before you differentiate again.",
+     "Look for $\\sin^2+\\cos^2=1$ or a common factor.",
+     "If the target has $y$ in it, use the original equation to swap $x$ for $y$."
+    ],
+    "refs": [
+     "p1-jun2024 11(c)(i)",
+     "p2-jun2018 6(iv)"
+    ]
+   },
+   {
+    "name": "Connected rates of change",
+    "asked": "“Find the rate at which the area is increasing when …”, or “find $\\dfrac{\\mathrm{d}B}{\\mathrm{d}F}$ when $t=4$”.",
+    "do": [
+     "Write the given and wanted rates as derivatives.",
+     "Differentiate the equation that links the quantities.",
+     "Multiply or divide the rates so the extra letter cancels.",
+     "Give units and use radians."
+    ],
+    "refs": [
+     "p1-jun2023 9(b)",
+     "p2-jun2022 8",
+     "p1-jun2022 8(b)(ii)",
+     "p1-jun2018 11(ii)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "The small angle results in a proof",
+    "write": "As $h\\to0$, $\\dfrac{\\sin h}h\\to1$ and $\\dfrac{\\cos h-1}h\\to0$.",
+    "why": "The proof depends on these, so they have to be stated and not only used."
+   },
+   {
+    "for": "Why $\\frac{\\sin\\theta}{\\theta}$ tends to 1",
+    "write": "$\\cos\\theta<\\dfrac{\\sin\\theta}\\theta<1$, and $\\cos\\theta\\to1$ as $\\theta\\to0$. So $\\dfrac{\\sin\\theta}\\theta\\to1$.",
+    "why": "It shows that both ends go to the same number."
+   },
+   {
+    "for": "Why there is only one stationary point",
+    "write": "$\\mathrm{e}^{1-4x}>0$ for all $x$, so the only solution comes from $1-4x=0$.",
+    "why": "It deals with the other factor, giving a true reason."
+   },
+   {
+    "for": "Why a solution is rejected",
+    "write": "At $x=\\frac\\pi2$, $\\sin3x=-1$ and $\\ln(-1)$ does not exist. So there is no point on the curve there.",
+    "why": "It tests the value in the original equation and says what goes wrong."
+   },
+   {
+    "for": "What the mistake is",
+    "write": "The line $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos(\\pi-2x)$ is wrong. The chain rule needs the derivative of $\\pi-2x$, which is $-2$, as a multiplier.",
+    "why": "It names the line and the rule. Giving only the right answer does not."
+   },
+   {
+    "for": "Why you may divide by x",
+    "write": "$P$ is to the left of the $y$-axis, so $x\\ne0$ and I can divide by $x$.",
+    "why": "Without the reason, a solution has been thrown away."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Leaving out the derivative of the inside",
+    "fix": "After every chain rule step, ask “times what?” $\\mathrm{e}^{2x}$ needs a 2, and $\\ln(2y-7)$ needs a 2.",
+    "refs": [
+     "p1-nov2020 8(a)",
+     "p2-nov2020 1(a)(i)",
+     "p1-specimen 10(a)"
+    ]
+   },
+   {
+    "slip": "Changing the inside as well, such as $\\sec^2(2x-3)$ from $\\tan(x^2-3x)$",
+    "fix": "Copy the inside unchanged. Its derivative goes in front, in a bracket.",
+    "refs": [
+     "p2-jun2019 1(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Multiplying the two derivatives of a product",
+    "fix": "Use the product rule: differentiate one and keep the other, twice.",
+    "refs": [
+     "p2-nov2020 1(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Swapping the two terms on top of the quotient rule",
+    "fix": "Copy the formula from the booklet. It starts with $v$ times the derivative of $u$.",
+    "refs": [
+     "p2-jun2019 1(a)(i)",
+     "p2-nov2021 1(b)"
+    ]
+   },
+   {
+    "slip": "Taking 1 off the power of an exponential",
+    "fix": "$\\mathrm{e}^{kx}$ keeps its power. Only $k$ comes out.",
+    "refs": [
+     "p2-nov2021 1(a)"
+    ]
+   },
+   {
+    "slip": "Calculator in degrees",
+    "fix": "Every trig derivative needs radians. Check the mode before you substitute.",
+    "refs": [
+     "p1-jun2023 9(b)"
+    ]
+   },
+   {
+    "slip": "Adding a solution from an exponential factor, such as $x=0$",
+    "fix": "$\\mathrm{e}^{\\dots}$ is never 0. Say so and use only the other factor.",
+    "refs": [
+     "p2-jun2024 4(b)"
+    ]
+   },
+   {
+    "slip": "Keeping a value where the curve does not exist",
+    "fix": "Put each value back into the original equation.",
+    "refs": [
+     "p1-jun2024 11(b)",
+     "p1-specimen 10(b)"
+    ]
+   },
+   {
+    "slip": "Jumping from $\\sin2x+2x\\cos2x=0$ to an equation in $\\tan$",
+    "fix": "Write the line where every term is divided by $\\cos2x$.",
+    "refs": [
+     "p3-jun2019 4(a)"
+    ]
+   },
+   {
+    "slip": "Losing the $h$ under the fraction in a limit proof",
+    "fix": "Carry the division by $h$ on every line until you have divided.",
+    "refs": [
+     "p2-nov2021 7"
+    ]
+   },
+   {
+    "slip": "Ignoring an identity the question told you to use",
+    "fix": "Match its letters to $x+h$ and $x$, then substitute.",
+    "refs": [
+     "p3-jun2025 6(d)"
+    ]
+   },
+   {
+    "slip": "Cancelling $x$ with no reason",
+    "fix": "Factorise, then say why $x\\ne0$.",
+    "refs": [
+     "p3-jun2022 5(a)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Differentiate $y=(5x-1)^7$. What do you do first?",
+   "options": [
+    "Expand the bracket",
+    "Use the product rule",
+    "Let $u=5x-1$, so $y=u^7$",
+    "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=7(5x-1)^6$"
+   ],
+   "right": 2,
+   "why": "It is a function inside a function. The chain rule gives $7u^6\\times5=35(5x-1)^6$.",
+   "wrong": {
+    "0": "It would work in the end, but it needs eight terms.",
+    "1": "There is no useful pair of functions multiplied together.",
+    "3": "This misses the derivative of the inside, 5."
+   }
+  },
+  {
+   "q": "Differentiate $y=\\ln(x^3\\sqrt{x+1})$ for $x>0$. What is the best first step?",
+   "options": [
+    "Write $y=3\\ln x+\\frac12\\ln(x+1)$",
+    "Write $\\dfrac{1}{x^3\\sqrt{x+1}}$",
+    "Write $y=\\ln(x^3)\\times\\ln(\\sqrt{x+1})$",
+    "Take $\\mathrm{e}$ of both sides"
+   ],
+   "right": 0,
+   "why": "Log laws turn it into two easy terms: $\\frac3x+\\frac{1}{2(x+1)}$.",
+   "wrong": {
+    "1": "This leaves out the derivative of the inside.",
+    "2": "The log of a product is the sum of the logs, not their product.",
+    "3": "This gives $\\mathrm{e}^y=x^3\\sqrt{x+1}$, which is harder to use."
+   }
+  },
+  {
+   "q": "Find the stationary point of $y=(x-3)\\mathrm{e}^{-x}$. You have $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{-x}-(x-3)\\mathrm{e}^{-x}$. What do you do next?",
+   "options": [
+    "Take $\\ln$ of each term",
+    "Differentiate again",
+    "Put $x=0$",
+    "Factorise to $\\mathrm{e}^{-x}(4-x)=0$"
+   ],
+   "right": 3,
+   "why": "$\\mathrm{e}^{-x}$ is in both terms and is never 0, so $x=4$.",
+   "wrong": {
+    "0": "The log of a difference does not split into two logs.",
+    "1": "That is for finding the type, after you have $x$.",
+    "2": "That gives the gradient at the $y$-axis."
+   }
+  },
+  {
+   "q": "A curve has equation $x=y^2+\\ln y$. Find the gradient at $(1,1)$. What do you do first?",
+   "options": [
+    "Make $y$ the subject",
+    "Find $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$",
+    "Put $x=1$ and solve for $y$",
+    "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2y+\\dfrac1y$"
+   ],
+   "right": 1,
+   "why": "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}=2y+\\frac1y=3$ at $y=1$. Turn it over to get $\\frac13$.",
+   "wrong": {
+    "0": "This equation cannot be rearranged for $y$ with functions you know.",
+    "2": "You already know that $y=1$.",
+    "3": "$2y+\\frac1y$ is $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$, not $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+   }
+  },
+  {
+   "q": "The volume of a cube grows at 6 cm³ per second. How fast does its side $x$ grow when $x=2$ cm? Which line do you need?",
+   "options": [
+    "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=3x^2$",
+    "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=3x^2\\times6$",
+    "$6=3x^2\\times\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$",
+    "$6=x^3$"
+   ],
+   "right": 2,
+   "why": "$V=x^3$, so $\\dfrac{\\mathrm{d}V}{\\mathrm{d}x}=3x^2$. Then $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}x}\\times\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ gives $0.5$ cm per second.",
+   "wrong": {
+    "0": "$3x^2$ is $\\dfrac{\\mathrm{d}V}{\\mathrm{d}x}$, not a rate with respect to time.",
+    "1": "You need to divide by $3x^2$, not multiply.",
+    "3": "6 is the rate of change of the volume, not the volume."
+   }
+  },
+  {
+   "q": "You want the gradient of $y=\\dfrac{x^2}{\\sqrt{x+5}}$ at $x=4$. You have used the quotient rule. What is the quickest next step?",
+   "options": [
+    "Put $x=4$ into the derivative as it stands",
+    "Simplify the derivative to one fraction",
+    "Differentiate again",
+    "Put $x=4$ into $y$"
+   ],
+   "right": 0,
+   "why": "You need only one number, and $\\sqrt{4+5}=3$ makes it easy.",
+   "wrong": {
+    "1": "It works, but it is extra algebra where slips happen.",
+    "2": "The gradient comes from the first derivative.",
+    "3": "That gives the height, not the gradient."
+   }
+  },
+  {
+   "q": "Show that the stationary points of $y=x\\sin x$ satisfy $\\tan x=-x$. You have $\\sin x+x\\cos x=0$. What do you write next?",
+   "options": [
+    "$\\tan x=-x$",
+    "$\\sin^2x+x^2\\cos^2x=0$",
+    "$x=-\\dfrac{\\sin x}{\\cos x}$, using a calculator",
+    "$\\dfrac{\\sin x}{\\cos x}+\\dfrac{x\\cos x}{\\cos x}=0$"
+   ],
+   "right": 3,
+   "why": "The answer is printed, so the division has to be seen.",
+   "wrong": {
+    "0": "This is the answer, but it skips the step that earns the mark.",
+    "1": "You cannot square each term separately.",
+    "2": "A calculator does not help to prove an identity."
+   }
+  },
+  {
+   "q": "“Prove from first principles that the derivative of $\\sin x$ is $\\cos x$.” What is the first line?",
+   "options": [
+    "$\\dfrac{\\sin(x+h)-\\sin x}{h}=\\dfrac{\\sin h}{h}$",
+    "$\\mathrm{f}^{\\prime}(x)=\\lim\\limits_{h\\to0}\\dfrac{\\sin(x+h)-\\sin x}{h}$",
+    "$\\sin(x+h)=\\sin x+\\sin h$",
+    "$\\sin x\\approx x$"
+   ],
+   "right": 1,
+   "why": "This is the definition of the derivative, with the limit in place.",
+   "wrong": {
+    "0": "$\\sin(x+h)-\\sin x$ is not $\\sin h$.",
+    "2": "The sine of a sum is not the sum of the sines. Use the compound angle formula.",
+    "3": "The approximation is for the small number $h$, not for $x$."
+   }
+  },
+  {
+   "q": "What do you use to differentiate $y=\\dfrac{4}{(3x+2)^5}$ most quickly?",
+   "options": [
+    "The quotient rule with $u=4$",
+    "Expand $(3x+2)^5$",
+    "The chain rule on $4(3x+2)^{-5}$",
+    "$\\ln$ of both sides"
+   ],
+   "right": 2,
+   "why": "The top is a constant. The answer is $-20(3x+2)^{-6}\\times3=-60(3x+2)^{-6}$.",
+   "wrong": {
+    "0": "It works, but it is longer because the top is only a number.",
+    "1": "This leaves a quotient with a long bottom.",
+    "3": "It works with later methods, but it is much longer."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^{kx})$",
+   "back": "$k\\mathrm{e}^{kx}$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(a^{kx})$",
+   "back": "$k\\,a^{kx}\\ln a$, because $a^{kx}=\\mathrm{e}^{(k\\ln a)x}$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sin kx)$ and $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\cos kx)$",
+   "back": "$k\\cos kx$ and $-k\\sin kx$, in radians",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\tan kx)$",
+   "back": "$k\\sec^2kx$",
+   "status": "given"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x)$ and $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\ln\\mathrm{f}(x)\\big)$",
+   "back": "$\\dfrac1x$ and $\\dfrac{\\mathrm{f}'(x)}{\\mathrm{f}(x)}$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sec x)$, $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\cot x)$, $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\operatorname{cosec}x)$",
+   "back": "$\\sec x\\tan x$, $-\\operatorname{cosec}^2x$, $-\\operatorname{cosec}x\\cot x$",
+   "status": "given"
+  },
+  {
+   "front": "Chain rule",
+   "back": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}u}\\times\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}$",
+   "status": "learn"
+  },
+  {
+   "front": "Product rule",
+   "back": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}+u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}$",
+   "status": "learn"
+  },
+  {
+   "front": "Quotient rule",
+   "back": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{v\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}-u\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$",
+   "status": "given"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ when you know $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$",
+   "back": "$1\\div\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\lim\\limits_{\\theta\\to0}\\dfrac{\\sin\\theta}\\theta$",
+   "back": "1, with $\\theta$ in radians, because it is trapped between $\\cos\\theta$ and 1.",
+   "status": "derive"
+  },
+  {
+   "front": "Two facts needed to prove $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x)=\\cos x$",
+   "back": "$\\dfrac{\\sin h}h\\to1$ and $\\dfrac{\\cos h-1}h\\to0$ as $h\\to0$",
+   "status": "learn"
+  },
+  {
+   "front": "Link $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ and $\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}$",
+   "back": "$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}r}\\times\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}$",
+   "status": "derive"
+  },
+  {
+   "front": "When is a fraction equal to 0?",
+   "back": "When its top is 0 and its bottom is not.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 12": [
+   "quotient",
+   "lines",
+   "trig"
+  ],
+  "p1-jun2019 12(a)": [
+   "chain"
+  ],
+  "p1-jun2023 9(b)": [
+   "rates"
+  ],
+  "p1-jun2024 11(b)": [
+   "stationary",
+   "inverse"
+  ],
+  "p1-jun2024 11(c)(i)": [
+   "second"
+  ],
+  "p1-jun2026 10(a)": [
+   "quotient",
+   "inverse"
+  ],
+  "p1-nov2020 8(a)": [
+   "product"
+  ],
+  "p1-nov2021 7(a)": [
+   "product",
+   "stationary"
+  ],
+  "p1-specimen 10(a)": [
+   "product",
+   "inverse"
+  ],
+  "p2-jun2018 6(iii)": [
+   "stationary"
+  ],
+  "p2-jun2019 1(a)(i)": [
+   "quotient"
+  ],
+  "p2-jun2019 1(a)(ii)": [
+   "chain"
+  ],
+  "p2-jun2023 5(a)(i)": [
+   "trig"
+  ],
+  "p2-jun2024 4(b)": [
+   "product",
+   "stationary"
+  ],
+  "p2-jun2026 7(a)": [
+   "product"
+  ],
+  "p2-nov2020 1(a)(i)": [
+   "chain"
+  ],
+  "p2-nov2020 1(a)(ii)": [
+   "product"
+  ],
+  "p2-nov2021 1(a)": [
+   "exponentials"
+  ],
+  "p2-nov2021 1(b)": [
+   "quotient"
+  ],
+  "p2-nov2021 7": [
+   "sineproof"
+  ],
+  "p3-jun2019 4(a)": [
+   "stationary"
+  ],
+  "p3-jun2022 5(a)": [
+   "lines"
+  ],
+  "p3-jun2025 6(c)(ii)": [
+   "sineproof"
+  ],
+  "p3-jun2025 6(d)": [
+   "sineproof"
+  ],
+  "p3-jun2025 6(e)": [
+   "chain"
+  ],
+  "p3-jun2026 5(c)": [
+   "rates",
+   "exponentials"
+  ],
+  "p1-jun2018 11(ii)": [
+   "exponentials"
+  ],
+  "p1-jun2019 5(a)": [
+   "product"
+  ],
+  "p1-jun2019 10(b)": [
+   "trig"
+  ],
+  "p1-jun2019 11(a)": [
+   "inverse"
+  ],
+  "p1-jun2019 12(c)": [
+   "product",
+   "chain"
+  ],
+  "p1-jun2022 8(b)(ii)": [
+   "exponentials"
+  ],
+  "p1-jun2023 6(a)": [
+   "chain",
+   "stationary"
+  ],
+  "p1-jun2023 6(b)": [
+   "product",
+   "chain"
+  ],
+  "p1-jun2023 10(d)": [
+   "inverse"
+  ],
+  "p1-jun2023 12(a)": [
+   "exponentials"
+  ],
+  "p1-jun2025 10(c)": [
+   "chain",
+   "lines"
+  ],
+  "p1-jun2026 9(c)": [
+   "exponentials",
+   "stationary"
+  ],
+  "p1-jun2026 10(b)": [
+   "stationary"
+  ],
+  "p1-jun2026 12": [
+   "exponentials",
+   "trig"
+  ],
+  "p1-nov2021 7(b)": [
+   "product"
+  ],
+  "p1-nov2021 9(c)": [
+   "exponentials"
+  ],
+  "p1-nov2021 11(b)": [
+   "lines",
+   "quotient"
+  ],
+  "p1-specimen 10(b)": [
+   "lines",
+   "inverse"
+  ],
+  "p1-specimen 12(a)": [
+   "trig"
+  ],
+  "p1-specimen 13": [
+   "product"
+  ],
+  "p2-jun2018 6(iv)": [
+   "stationary"
+  ],
+  "p2-jun2019 5(b)": [
+   "chain"
+  ],
+  "p2-jun2022 8": [
+   "rates"
+  ],
+  "p2-jun2023 5(a)(ii)": [
+   "trig"
+  ],
+  "p2-jun2026 8(a)": [
+   "chain"
+  ],
+  "p3-jun2019 4(b)": [
+   "trig"
+  ],
+  "p3-jun2024 5(a)(i)": [
+   "product"
+  ],
+  "p3-jun2024 7": [
+   "product"
+  ],
+  "p3-jun2025 6(c)(i)": [
+   "sineproof"
+  ],
+  "p3-nov2020 4(a)": [
+   "inverse",
+   "chain"
+  ],
+  "p3-nov2020 4(c)": [
+   "inverse"
+  ],
+  "p3-nov2020 5(a)": [
+   "product",
+   "stationary"
+  ],
+  "p3-nov2020 6(a)": [
+   "product"
+  ],
+  "p3-nov2021 8(a)": [
+   "product"
+  ]
+ }
+}

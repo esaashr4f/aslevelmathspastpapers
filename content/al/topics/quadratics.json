@@ -1,0 +1,2326 @@
+{
+ "id": "quadratics",
+ "title": "Quadratics",
+ "intro": "A quadratic is an expression with $x^2$ in it and no higher power. This page shows how to solve quadratic equations and how to read the graph from the algebra. It also shows how to count the solutions without solving.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Expanding and factorising quadratics, including when $x^2$ has a number in front."
+  },
+  {
+   "topic": "algebra",
+   "what": "Simplifying surds, and the laws of indices."
+  }
+ ],
+ "sections": [
+  {
+   "id": "shape",
+   "title": "A quadratic and its graph",
+   "codes": [
+    "1.02d"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Quadratic",
+     "t": "An expression that can be written as $ax^2+bx+c$, where $a$, $b$ and $c$ are constants and $a\\ne0$. $b$ and $c$ may be 0."
+    },
+    {
+     "k": "text",
+     "t": "Take $y=x^2-2x-3$. When $x$ is a large number, positive or negative, $x^2$ is much bigger than the other terms, so $y$ is large and positive. In between, the curve comes down and turns. This shape is called a parabola."
+    },
+    {
+     "k": "text",
+     "t": "If $a$ is positive, both ends go up, and the curve has a lowest point, a minimum. If $a$ is negative, both ends go down, and it has a highest point, a maximum. The lowest or highest point is called the turning point."
+    },
+    {
+     "k": "graph",
+     "title": "What $a$, $b$ and $c$ do",
+     "t": "Drag $a$ from positive to negative and watch the curve turn over. At $a=0$ there is no $x^2$, so it is a straight line. Then drag $c$. The curve moves up and down, and always crosses the $y$-axis at height $c$.",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -10,
+      10
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -2,
+       "max": 2,
+       "step": 0.25,
+       "value": 1
+      },
+      {
+       "name": "b",
+       "label": "b",
+       "min": -6,
+       "max": 6,
+       "step": 0.5,
+       "value": -2
+      },
+      {
+       "name": "c",
+       "label": "c",
+       "min": -8,
+       "max": 8,
+       "step": 0.5,
+       "value": -3
+      }
+     ],
+     "curves": [
+      {
+       "y": "a*x^2+b*x+c"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "c",
+       "label": "(0, c)"
+      }
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Root",
+     "t": "A value of $x$ that makes the quadratic equal to 0. On the graph it is where the curve meets the $x$-axis, because $y=0$ there."
+    },
+    {
+     "k": "text",
+     "t": "The same quadratic can be written in three ways, and each one shows something different."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Form",
+      "Example",
+      "What you can read off"
+     ],
+     "rows": [
+      [
+       "Expanded",
+       "$y=2x^2-12x+10$",
+       "Crosses the $y$-axis at 10. U-shaped, because $2>0$."
+      ],
+      [
+       "Factorised",
+       "$y=2(x-1)(x-5)$",
+       "The roots are 1 and 5."
+      ],
+      [
+       "Completed square",
+       "$y=2(x-3)^2-8$",
+       "The turning point is $(3,-8)$."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A parabola is symmetrical about the vertical line through its turning point. The reason is in the third form: going the same distance either side of 3 gives the same value of $(x-3)^2$. So the turning point is always half-way between the roots. Here $\\frac{1+5}2=3$."
+    },
+    {
+     "k": "example",
+     "title": "Finding the equation from the graph",
+     "q": "A quadratic curve crosses the $x$-axis at $-2$ and $6$. Its highest point has $y$-coordinate 8. Find its equation.",
+     "start": "You know the roots, so start with the factorised form. The number in front is still unknown.",
+     "lines": [
+      {
+       "w": "y=a(x+2)(x-6)",
+       "kind": "math",
+       "why": "A root of $-2$ needs the factor $(x+2)$, which is 0 there."
+      },
+      {
+       "w": "x=\\dfrac{-2+6}2=2",
+       "kind": "math",
+       "why": "The highest point is half-way between the roots."
+      },
+      {
+       "w": "8=a(2+2)(2-6)",
+       "kind": "math",
+       "why": "Put in the point $(2,8)$."
+      },
+      {
+       "w": "8=-16a\\ \\Rightarrow\\ a=-\\dfrac12",
+       "kind": "math",
+       "why": "$4\\times(-4)=-16$."
+      },
+      {
+       "w": "y=-\\dfrac12(x+2)(x-6)",
+       "kind": "math",
+       "why": "$a$ is negative, which fits a highest point."
+      }
+     ],
+     "answer": "$y=-\\dfrac12(x+2)(x-6)$",
+     "check": "At $x=2$: $-\\frac12\\times4\\times(-4)=8$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $y=(x+2)(x-6)$ because the roots are $-2$ and $6$",
+     "right": "$y=a(x+2)(x-6)$, then use another point to find $a$",
+     "why": "Many parabolas have the same roots. $a$ decides how steep the curve is and which way up."
+    },
+    {
+     "k": "text",
+     "t": "The answer may have to be left in terms of $a$. For $y=a(x+1)(x-7)$ the turning point is at $x=3$, where $y=a\\times4\\times(-4)=-16a$. If the turning point is a maximum above the axis, then $a<0$, and $-16a$ is positive. A minus sign in front of a letter does not make the value negative."
+    }
+   ]
+  },
+  {
+   "id": "factorsolve",
+   "title": "Solving by factorising",
+   "codes": [
+    "1.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If two numbers multiply to 0, at least one of them must be 0. No other number has this property. If two numbers multiply to 6, they could be 2 and 3, or 12 and $\\frac12$, or many others. So get 0 on one side first."
+    },
+    {
+     "k": "steps",
+     "title": "To solve by factorising",
+     "items": [
+      "Move everything to one side so that the other side is 0.",
+      "Divide or multiply every term by a number if that makes the numbers simpler.",
+      "Factorise.",
+      "Set each bracket equal to 0 and solve."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Everything to one side first",
+     "q": "Solve $3x^2=14x+5$.",
+     "start": "It has $x^2$, so make one side 0. Then try to factorise.",
+     "lines": [
+      {
+       "w": "3x^2-14x-5=0",
+       "kind": "math",
+       "why": "Take $14x$ and 5 from both sides."
+      },
+      {
+       "w": "3x^2-15x+x-5=0",
+       "kind": "math",
+       "why": "$3\\times(-5)=-15$. The numbers $-15$ and $1$ multiply to $-15$ and add to $-14$."
+      },
+      {
+       "w": "3x(x-5)+1(x-5)=0",
+       "kind": "math",
+       "why": "Factorise each pair."
+      },
+      {
+       "w": "(3x+1)(x-5)=0",
+       "kind": "math",
+       "why": "$(x-5)$ is common."
+      },
+      {
+       "w": "3x+1=0\\ \\text{ or }\\ x-5=0",
+       "kind": "math",
+       "why": "One of the brackets must be 0."
+      },
+      {
+       "w": "x=-\\dfrac13\\ \\text{ or }\\ x=5",
+       "kind": "math",
+       "why": "Solve each one."
+      }
+     ],
+     "answer": "$x=-\\dfrac13$ or $x=5$",
+     "check": "$3\\times25=75$ and $14\\times5+5=75$. Also $3\\times\\frac19=\\frac13$ and $-\\frac{14}3+5=\\frac13$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(x-3)(x+2)=6$, so $x-3=6$ or $x+2=6$",
+     "right": "Expand and take 6 away: $x^2-x-12=0$, so $(x-4)(x+3)=0$",
+     "why": "The rule about brackets only works when the product is 0."
+    },
+    {
+     "k": "text",
+     "t": "When a term is missing there is a shorter way. With no constant, take out $x$: $2x^2-9x=0$ gives $x(2x-9)=0$, so $x=0$ or $x=\\frac92$. With no $x$ term, make $x^2$ the subject: $4x^2=49$ gives $x^2=\\frac{49}4$, so $x=\\pm\\frac72$."
+    },
+    {
+     "k": "text",
+     "t": "Clear fractions and decimals first. $0.5x^2-x-12=0$ becomes $x^2-2x-24=0$ when every term is doubled. Multiplying both sides by a number other than 0 does not change the solutions."
+    },
+    {
+     "k": "text",
+     "t": "Your calculator solves quadratics, and you may use it to check. If a question says “show detailed reasoning”, it wants the method: the factorised line, the formula with the numbers in it, or the completed square."
+    },
+    {
+     "k": "trap",
+     "wrong": "The calculator gives $1.5$ and $4$, so $2x^2-11x+12=(x-1.5)(x-4)$",
+     "right": "$2x^2-11x+12=(2x-3)(x-4)$",
+     "why": "$(x-1.5)(x-4)$ starts with $x^2$, not $2x^2$. Brackets built from calculator roots can lose the number in front, and the method mark with it."
+    }
+   ]
+  },
+  {
+   "id": "complete",
+   "title": "Completing the square",
+   "codes": [
+    "1.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In $x^2-10x+7$ the unknown appears twice, so you cannot undo the steps one at a time. Completing the square rewrites it so that $x$ appears once."
+    },
+    {
+     "k": "text",
+     "t": "Start with something you know: $(x+3)^2=x^2+6x+9$. Take 9 from both sides, and $x^2+6x=(x+3)^2-9$. The 3 is half of 6, and the 9 is $3^2$. This always works."
+    },
+    {
+     "k": "derive",
+     "title": "Why you halve the middle number",
+     "lines": [
+      {
+       "w": "(x+p)^2=x^2+2px+p^2",
+       "kind": "math",
+       "why": "The middle term is doubled, so $2p$ is the coefficient of $x$."
+      },
+      {
+       "w": "x^2+2px=(x+p)^2-p^2",
+       "kind": "math",
+       "why": "Take $p^2$ from both sides."
+      },
+      {
+       "w": "x^2+bx=\\left(x+\\dfrac b2\\right)^2-\\left(\\dfrac b2\\right)^2",
+       "kind": "math",
+       "why": "Match $2p$ with $b$, so $p$ is half of $b$."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Completing the square",
+     "q": "Write $x^2-10x+7$ in the form $(x+p)^2+q$.",
+     "start": "Half of $-10$ is $-5$. That goes in the bracket with its sign.",
+     "lines": [
+      {
+       "w": "x^2-10x=(x-5)^2-25",
+       "kind": "math",
+       "why": "$(x-5)^2$ makes an extra 25, so take it away."
+      },
+      {
+       "w": "x^2-10x+7=(x-5)^2-25+7",
+       "kind": "math",
+       "why": "Bring back the 7."
+      },
+      {
+       "w": "=(x-5)^2-18",
+       "kind": "math",
+       "why": "$-25+7=-18$."
+      }
+     ],
+     "answer": "$(x-5)^2-18$",
+     "check": "At $x=0$: $25-18=7$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x^2-10x+7=(x-5)^2+7$",
+     "right": "$(x-5)^2-25+7=(x-5)^2-18$",
+     "why": "$(x-5)^2$ already contains 25. If you do not take it away, the total is 25 too big."
+    },
+    {
+     "k": "example",
+     "title": "An odd number in the middle",
+     "q": "Write $x^2+5x-1$ in the form $(x+p)^2+q$.",
+     "start": "Half of 5 is $\\frac52$. Keep it as a fraction.",
+     "lines": [
+      {
+       "w": "x^2+5x=\\left(x+\\dfrac52\\right)^2-\\dfrac{25}4",
+       "kind": "math",
+       "why": "$\\left(\\frac52\\right)^2=\\frac{25}4$."
+      },
+      {
+       "w": "x^2+5x-1=\\left(x+\\dfrac52\\right)^2-\\dfrac{25}4-\\dfrac44",
+       "kind": "math",
+       "why": "Write 1 as $\\frac44$ to match."
+      },
+      {
+       "w": "=\\left(x+\\dfrac52\\right)^2-\\dfrac{29}4",
+       "kind": "math",
+       "why": "$-25-4=-29$."
+      }
+     ],
+     "answer": "$\\left(x+\\dfrac52\\right)^2-\\dfrac{29}4$",
+     "check": "At $x=0$: $\\frac{25}4-\\frac{29}4=-1$."
+    },
+    {
+     "k": "text",
+     "t": "Now an equation can be solved by undoing. $x^2-10x+7=0$ becomes $(x-5)^2=18$. So $x-5=\\pm\\sqrt{18}=\\pm3\\sqrt2$, and $x=5\\pm3\\sqrt2$. Both signs are needed, because both square to 18."
+    },
+    {
+     "k": "text",
+     "t": "The numbers can be letters. Half of $6a$ is $3a$, so $x^2+6ax+2a^2=(x+3a)^2-9a^2+2a^2=(x+3a)^2-7a^2$. Remember to square the whole of $3a$. If an expression has terms in $x$ and terms in $y$, as the equation of a circle does, complete the square for each letter separately."
+    }
+   ]
+  },
+  {
+   "id": "completea",
+   "title": "Completing the square with a number in front",
+   "codes": [
+    "1.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The rule is for $x^2+bx$, with nothing in front of $x^2$. So take the number out first. Take it out of the $x^2$ and $x$ terms only, and leave the constant alone."
+    },
+    {
+     "k": "example",
+     "title": "A positive number in front",
+     "q": "Write $4x^2-20x+31$ in the form $a(x+p)^2+q$.",
+     "start": "Take 4 out of the first two terms, then complete the square inside the bracket.",
+     "lines": [
+      {
+       "w": "4x^2-20x+31=4\\left[x^2-5x\\right]+31",
+       "kind": "math",
+       "why": "$20\\div4=5$. The 31 stays outside."
+      },
+      {
+       "w": "=4\\left[\\left(x-\\dfrac52\\right)^2-\\dfrac{25}4\\right]+31",
+       "kind": "math",
+       "why": "Half of $-5$ is $-\\frac52$."
+      },
+      {
+       "w": "=4\\left(x-\\dfrac52\\right)^2-25+31",
+       "kind": "math",
+       "why": "The 4 multiplies both things in the square bracket: $4\\times\\frac{25}4=25$."
+      },
+      {
+       "w": "=4\\left(x-\\dfrac52\\right)^2+6",
+       "kind": "math",
+       "why": "$-25+31=6$."
+      }
+     ],
+     "answer": "$4\\left(x-\\dfrac52\\right)^2+6$",
+     "check": "At $x=0$: $4\\times\\frac{25}4+6=31$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$4\\left[\\left(x-\\frac52\\right)^2-\\frac{25}4\\right]+31=4\\left(x-\\frac52\\right)^2-\\frac{25}4+31$",
+     "right": "$4\\left(x-\\frac52\\right)^2-25+31$",
+     "why": "This is the most common slip in the topic. The number taken away is inside the bracket, so it is multiplied too. Checking at $x=0$ finds it at once."
+    },
+    {
+     "k": "example",
+     "title": "A negative number in front",
+     "q": "Write $5+12x-3x^2$ in the form $q-r(x+p)^2$.",
+     "start": "Reorder it as $-3x^2+12x+5$. Take out $-3$, not 3, so that the bracket starts with $x^2$.",
+     "lines": [
+      {
+       "w": "-3x^2+12x+5=-3\\left[x^2-4x\\right]+5",
+       "kind": "math",
+       "why": "$-3\\times(-4x)=+12x$, so the sign inside is minus."
+      },
+      {
+       "w": "=-3\\left[(x-2)^2-4\\right]+5",
+       "kind": "math",
+       "why": "Half of $-4$ is $-2$, and $(-2)^2=4$."
+      },
+      {
+       "w": "=-3(x-2)^2+12+5",
+       "kind": "math",
+       "why": "$-3\\times(-4)=+12$."
+      },
+      {
+       "w": "=17-3(x-2)^2",
+       "kind": "math",
+       "why": "Add, and write it in the order asked for."
+      }
+     ],
+     "answer": "$17-3(x-2)^2$",
+     "check": "At $x=0$: $17-3\\times4=5$."
+    },
+    {
+     "k": "text",
+     "t": "There is a second method, which you may prefer. Expand the form you want and compare coefficients: $a(x+p)^2+q=ax^2+2apx+ap^2+q$. For $4x^2-20x+31$ this gives $a=4$, then $8p=-20$, then $4p^2+q=31$."
+    }
+   ]
+  },
+  {
+   "id": "turning",
+   "title": "Turning points and least values",
+   "codes": [
+    "1.02e",
+    "1.02d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Everything here comes from one fact: the square of a real number is never negative. So $(x-3)^2\\ge0$ for every $x$, and it equals 0 only when $x=3$."
+    },
+    {
+     "k": "result",
+     "name": "Turning point from the completed square",
+     "tex": "y=a(x+p)^2+q\\ \\text{ has turning point }(-p,\\,q)\\text{ and line of symmetry }x=-p",
+     "t": "The square is 0 when $x=-p$, and then $y=q$. If $a>0$, every other $x$ adds something, so $q$ is the least value. If $a<0$, every other $x$ takes something away, so $q$ is the greatest value.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Reading the turning point",
+     "t": "Drag $p$ and $q$, and compare the point with the equation $y=a(x+p)^2+q$. When $p$ goes up, the curve moves left, because $x+p$ is then 0 at a smaller $x$. Make $a$ negative to turn the minimum into a maximum.",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "p",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": -2
+      },
+      {
+       "name": "q",
+       "label": "q",
+       "min": -6,
+       "max": 6,
+       "step": 0.5,
+       "value": -3
+      },
+      {
+       "name": "a",
+       "label": "a",
+       "min": -2,
+       "max": 2,
+       "step": 0.25,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "a*(x+p)^2+q"
+      }
+     ],
+     "points": [
+      {
+       "x": "-p",
+       "y": "q",
+       "label": "turning point"
+      }
+     ],
+     "read": [
+      {
+       "label": "x",
+       "value": "-p"
+      },
+      {
+       "label": "y",
+       "value": "q"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "You are asked for",
+      "For $y=4\\left(x-\\frac52\\right)^2+6$, write"
+     ],
+     "rows": [
+      [
+       "The turning point, or minimum point",
+       "$\\left(\\frac52,\\,6\\right)$"
+      ],
+      [
+       "The minimum value",
+       "$6$"
+      ],
+      [
+       "Where the minimum happens",
+       "$x=\\frac52$"
+      ],
+      [
+       "The line of symmetry",
+       "$x=\\frac52$, as an equation and nothing else"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "The minimum value of $4\\left(x-\\frac52\\right)^2+6$ is $\\frac52$",
+     "right": "The minimum value is $6$",
+     "why": "A “value” of the expression is an output, a height on the graph. $\\frac52$ is the input that gives it."
+    },
+    {
+     "k": "example",
+     "title": "Showing that something is never 0",
+     "q": "Express $2x^2-8x+11$ in completed square form. Hence show that $2x^2-8x+11=0$ has no real roots.",
+     "start": "“Hence” means the reason must come from the completed square, not from another method.",
+     "lines": [
+      {
+       "w": "2x^2-8x+11=2(x-2)^2-8+11=2(x-2)^2+3",
+       "kind": "math",
+       "why": "Take out 2, halve $-4$, and multiply the 4 by 2."
+      },
+      {
+       "w": "(x-2)^2\\ge0\\text{ for all real }x",
+       "kind": "math",
+       "why": "A square is never negative."
+      },
+      {
+       "w": "2(x-2)^2+3\\ge3",
+       "kind": "math",
+       "why": "So the whole expression is at least 3."
+      },
+      {
+       "w": "So $2x^2-8x+11$ is never 0, and the equation has no real roots.",
+       "kind": "text",
+       "why": "Finish with the words of the question."
+      }
+     ],
+     "answer": "$2(x-2)^2+3\\ge3$, so it is never 0",
+     "check": "The discriminant, met later on this page, is $64-88=-24<0$, which agrees."
+    },
+    {
+     "k": "text",
+     "t": "A question can hide the quadratic by putting something else in place of $x$. The same completed square works, with the new thing inside the bracket."
+    },
+    {
+     "k": "example",
+     "title": "Another expression in place of $x$",
+     "q": "Find the least value of $4x^4-20x^2+31$, and the values of $x$ that give it.",
+     "start": "$x^4=(x^2)^2$, so this is $4u^2-20u+31$ with $u=x^2$. That was completed in the last section.",
+     "lines": [
+      {
+       "w": "4x^4-20x^2+31=4\\left(x^2-\\dfrac52\\right)^2+6",
+       "kind": "math",
+       "why": "Put $x^2$ where $x$ was."
+      },
+      {
+       "w": "The least value is 6.",
+       "kind": "text",
+       "why": "The squared bracket is at least 0."
+      },
+      {
+       "w": "x^2=\\dfrac52",
+       "kind": "math",
+       "why": "It is 0 when the inside is 0."
+      },
+      {
+       "w": "x=\\pm\\sqrt{\\dfrac52}=\\pm\\dfrac{\\sqrt{10}}2",
+       "kind": "math",
+       "why": "$\\sqrt{\\frac52}=\\sqrt{\\frac{10}4}$. Answer both parts: the value, and where."
+      }
+     ],
+     "answer": "Least value 6, when $x=\\pm\\dfrac{\\sqrt{10}}2$",
+     "check": "$x^2=2.5$ gives $4\\times6.25-50+31=6$."
+    },
+    {
+     "k": "example",
+     "title": "When the square cannot reach 0",
+     "q": "Find the greatest value of $5+12\\sin\\theta-3\\sin^2\\theta$.",
+     "start": "It is $5+12x-3x^2$ with $x=\\sin\\theta$. But $\\sin\\theta$ can only be between $-1$ and $1$.",
+     "lines": [
+      {
+       "w": "5+12\\sin\\theta-3\\sin^2\\theta=17-3(\\sin\\theta-2)^2",
+       "kind": "math",
+       "why": "From the last section, with $\\sin\\theta$ for $x$."
+      },
+      {
+       "w": "$\\sin\\theta=2$ is impossible, so the square is never 0.",
+       "kind": "text",
+       "why": "This is why 17 is not the answer."
+      },
+      {
+       "w": "The square is smallest when $\\sin\\theta$ is as close to 2 as it can be, which is $\\sin\\theta=1$.",
+       "kind": "text",
+       "why": "You want to take away as little as possible."
+      },
+      {
+       "w": "17-3(1-2)^2=14",
+       "kind": "math",
+       "why": "Put in $\\sin\\theta=1$."
+      }
+     ],
+     "answer": "$14$",
+     "check": "$5+12-3=14$."
+    },
+    {
+     "k": "text",
+     "t": "If the quadratic is on the bottom of a fraction with a positive number on top, the fraction is greatest when the bottom is least. $\\dfrac{20}{x^2-6x+14}=\\dfrac{20}{(x-3)^2+5}$ has greatest value $\\frac{20}5=4$."
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "title": "The quadratic formula",
+   "codes": [
+    "1.02f",
+    "1.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Completing the square works on every quadratic. Do it once with letters and you get a formula that works every time."
+    },
+    {
+     "k": "derive",
+     "title": "Where the formula comes from",
+     "lines": [
+      {
+       "w": "ax^2+bx+c=0",
+       "kind": "math",
+       "why": "Any quadratic equation, with $a\\ne0$."
+      },
+      {
+       "w": "x^2+\\dfrac bax=-\\dfrac ca",
+       "kind": "math",
+       "why": "Divide every term by $a$ and move the constant."
+      },
+      {
+       "w": "\\left(x+\\dfrac b{2a}\\right)^2-\\dfrac{b^2}{4a^2}=-\\dfrac ca",
+       "kind": "math",
+       "why": "Complete the square. Half of $\\frac ba$ is $\\frac b{2a}$."
+      },
+      {
+       "w": "\\left(x+\\dfrac b{2a}\\right)^2=\\dfrac{b^2-4ac}{4a^2}",
+       "kind": "math",
+       "why": "Add $\\frac{b^2}{4a^2}$, and write $\\frac ca$ as $\\frac{4ac}{4a^2}$."
+      },
+      {
+       "w": "x+\\dfrac b{2a}=\\pm\\dfrac{\\sqrt{b^2-4ac}}{2a}",
+       "kind": "math",
+       "why": "Take square roots. Both signs are possible."
+      },
+      {
+       "w": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+       "kind": "math",
+       "why": "Take $\\frac b{2a}$ from both sides."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Quadratic formula",
+     "tex": "ax^2+bx+c=0\\ \\Rightarrow\\ x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+     "t": "It is not in the formulae booklet, so you must know it. Everything is over $2a$, including the $-b$.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Exact roots",
+     "q": "Solve $2x^2-8x+3=0$. Give your answers in exact form.",
+     "start": "No whole numbers multiply to 6 and add to $-8$, so it does not factorise. “Exact” means leave the surd.",
+     "lines": [
+      {
+       "w": "a=2,\\quad b=-8,\\quad c=3",
+       "kind": "math",
+       "why": "Write them down with their signs."
+      },
+      {
+       "w": "b^2-4ac=(-8)^2-4(2)(3)=64-24=40",
+       "kind": "math",
+       "why": "Do this part on its own. Put brackets round a negative $b$."
+      },
+      {
+       "w": "x=\\dfrac{8\\pm\\sqrt{40}}4",
+       "kind": "math",
+       "why": "$-b=-(-8)=8$ and $2a=4$."
+      },
+      {
+       "w": "=\\dfrac{8\\pm2\\sqrt{10}}4",
+       "kind": "math",
+       "why": "$\\sqrt{40}=\\sqrt4\\times\\sqrt{10}$."
+      },
+      {
+       "w": "=\\dfrac{4\\pm\\sqrt{10}}2",
+       "kind": "math",
+       "why": "Divide every term, top and bottom, by 2."
+      }
+     ],
+     "answer": "$x=\\dfrac{4+\\sqrt{10}}2$ or $x=\\dfrac{4-\\sqrt{10}}2$",
+     "check": "The two roots add to 4. In general they add to $-\\frac ba$, which here is $\\frac82=4$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x=\\pm\\dfrac{4+\\sqrt{10}}2$",
+     "right": "$x=\\dfrac{4\\pm\\sqrt{10}}2$",
+     "why": "The $\\pm$ belongs to the square root only. Putting it in front changes the sign of the 4 as well, which gives a different number."
+    },
+    {
+     "k": "example",
+     "title": "A surd in the equation",
+     "q": "Solve $x^2-2\\sqrt3\\,x-5=0$ exactly.",
+     "start": "$b=-2\\sqrt3$ is a number like any other. Put it into the formula.",
+     "lines": [
+      {
+       "w": "b^2-4ac=(-2\\sqrt3)^2-4(1)(-5)=12+20=32",
+       "kind": "math",
+       "why": "$(-2\\sqrt3)^2=4\\times3$. Minus times minus gives $+20$."
+      },
+      {
+       "w": "x=\\dfrac{2\\sqrt3\\pm\\sqrt{32}}2",
+       "kind": "math",
+       "why": "$-b=2\\sqrt3$."
+      },
+      {
+       "w": "=\\dfrac{2\\sqrt3\\pm4\\sqrt2}2",
+       "kind": "math",
+       "why": "$\\sqrt{32}=\\sqrt{16}\\times\\sqrt2$."
+      },
+      {
+       "w": "=\\sqrt3\\pm2\\sqrt2",
+       "kind": "math",
+       "why": "Divide both terms by 2."
+      }
+     ],
+     "answer": "$x=\\sqrt3\\pm2\\sqrt2$",
+     "check": "The roots add to $2\\sqrt3=-\\frac ba$ and multiply to $3-8=-5=\\frac ca$."
+    },
+    {
+     "k": "example",
+     "title": "Roots in terms of a letter",
+     "q": "Solve $2x^2-4x+k=0$ for $x$, in terms of $k$.",
+     "start": "$k$ stands for the constant. Treat it as a number and leave it in the answer.",
+     "lines": [
+      {
+       "w": "x=\\dfrac{4\\pm\\sqrt{16-8k}}4",
+       "kind": "math",
+       "why": "$b^2-4ac=16-4\\times2\\times k$."
+      },
+      {
+       "w": "\\sqrt{16-8k}=\\sqrt{4(4-2k)}=2\\sqrt{4-2k}",
+       "kind": "math",
+       "why": "Take out a square factor of both terms."
+      },
+      {
+       "w": "x=\\dfrac{2\\pm\\sqrt{4-2k}}2",
+       "kind": "math",
+       "why": "Divide every term by 2."
+      }
+     ],
+     "answer": "$x=\\dfrac{2\\pm\\sqrt{4-2k}}2$, when $k\\le2$",
+     "check": "Put $k=0$: $\\frac{2\\pm2}2$ gives 2 and 0, and $2x^2-4x=2x(x-2)$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Method",
+      "Use it when"
+     ],
+     "rows": [
+      [
+       "Factorise",
+       "The numbers are small and you see the factors quickly"
+      ],
+      [
+       "Formula",
+       "It does not factorise, has decimals, or an exact surd is wanted"
+      ],
+      [
+       "Complete the square",
+       "The question asks for it, or you want the turning point too"
+      ],
+      [
+       "Calculator",
+       "Any time as a check. As your method, only if no working is asked for"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "With decimals, write the formula with the numbers in it before you use the calculator. For $4.9t^2-12t-3=0$ write $t=\\dfrac{12\\pm\\sqrt{144+58.8}}{9.8}$. This gives $t=2.68$ or $t=-0.229$ to 3 significant figures."
+    }
+   ]
+  },
+  {
+   "id": "discriminant",
+   "title": "How many roots? The discriminant",
+   "codes": [
+    "1.02d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In the formula, everything depends on the square root. The part under it decides how many answers there are."
+    },
+    {
+     "k": "def",
+     "term": "Discriminant",
+     "t": "The number $b^2-4ac$ for the quadratic $ax^2+bx+c$. It is sometimes written $D$ or $\\Delta$. It does not include the square root."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$b^2-4ac$",
+      "Why",
+      "Roots",
+      "Graph and the $x$-axis"
+     ],
+     "rows": [
+      [
+       "Positive",
+       "$\\pm$ gives two different answers",
+       "Two distinct real roots",
+       "Crosses twice"
+      ],
+      [
+       "Zero",
+       "$\\pm0$ gives the same answer twice",
+       "One repeated root (equal roots)",
+       "Touches once, at the turning point"
+      ],
+      [
+       "Negative",
+       "No real number squares to a negative",
+       "No real roots",
+       "Does not meet it"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "“Distinct” means different. “Real” means an ordinary number on the number line."
+    },
+    {
+     "k": "graph",
+     "title": "From two roots to none",
+     "t": "Drag $c$ upwards. The two crossing points move together, meet when $c=4$, and then disappear. Watch the discriminant go from positive, through 0, to negative at the same moments.",
+     "x": [
+      -3,
+      7
+     ],
+     "y": [
+      -8,
+      10
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": -4,
+       "max": 8,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2-4*x+c"
+      }
+     ],
+     "points": [
+      {
+       "x": "2",
+       "y": "c-4",
+       "label": "turning point"
+      }
+     ],
+     "read": [
+      {
+       "label": "discriminant",
+       "value": "16-4*c"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Describing the roots",
+     "q": "Show that $3x^2-5x+4=0$ has no real roots.",
+     "start": "You are not asked to find roots, only whether there are any. That is what the discriminant is for.",
+     "lines": [
+      {
+       "w": "b^2-4ac=(-5)^2-4(3)(4)",
+       "kind": "math",
+       "why": "Show the numbers going in."
+      },
+      {
+       "w": "=25-48=-23",
+       "kind": "math",
+       "why": "Work it out."
+      },
+      {
+       "w": "$-23<0$, so $3x^2-5x+4=0$ has no real roots.",
+       "kind": "text",
+       "why": "Compare with 0, then give the conclusion."
+      }
+     ],
+     "answer": "$b^2-4ac=-23<0$",
+     "check": "Completing the square gives $3\\left(x-\\frac56\\right)^2+\\frac{23}{12}$, which is always positive."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$b^2-4ac=\\sqrt{-23}$, math error, so no roots”",
+     "right": "$b^2-4ac=-23<0$, so there are no real roots",
+     "why": "The discriminant is the number under the root. “Math error” is what a calculator says. The reason is that the number is negative."
+    },
+    {
+     "k": "text",
+     "t": "If the discriminant is negative, the quadratic never changes sign. With $a>0$ it is positive for every $x$, and with $a<0$ it is negative for every $x$. This is a second way to show that something is always positive. State both facts: the sign of $a$ and the sign of the discriminant."
+    },
+    {
+     "k": "example",
+     "title": "A cubic with only one real root",
+     "q": "Show that $(x-1)(x^2+2x+5)=0$ has exactly one real root.",
+     "start": "A product is 0 only when a bracket is 0. Deal with each bracket.",
+     "lines": [
+      {
+       "w": "x-1=0\\ \\Rightarrow\\ x=1",
+       "kind": "math",
+       "why": "This bracket gives one root."
+      },
+      {
+       "w": "x^2+2x+5=0:\\quad b^2-4ac=4-20=-16<0",
+       "kind": "math",
+       "why": "Test the quadratic."
+      },
+      {
+       "w": "So $x^2+2x+5=0$ has no real roots, and $x=1$ is the only real root.",
+       "kind": "text",
+       "why": "Show the calculation. Saying “no solutions” without it does not earn the mark."
+      }
+     ],
+     "answer": "Only $x=1$",
+     "check": "$x^2+2x+5=(x+1)^2+4$, which is at least 4."
+    },
+    {
+     "k": "text",
+     "t": "If the discriminant is a square number, and $a$, $b$ and $c$ are whole numbers, the roots are rational. So the quadratic factorises with whole numbers. This is a quick test before you spend time looking."
+    },
+    {
+     "k": "beyond",
+     "t": "“No real roots” is the exact phrase to use, and it is chosen with care. If you allow a new number whose square is $-1$, every quadratic has roots. They are called complex numbers and are in Further Maths. In this course every number is real."
+    }
+   ]
+  },
+  {
+   "id": "unknown",
+   "title": "Finding an unknown from the number of roots",
+   "codes": [
+    "1.02d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many questions tell you how many roots there are and ask for a constant such as $k$. Turn the words into a statement about the discriminant."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The question says",
+      "Write"
+     ],
+     "rows": [
+      [
+       "Equal roots, repeated root, one root, touches, tangent",
+       "$b^2-4ac=0$"
+      ],
+      [
+       "Two distinct real roots, two different points",
+       "$b^2-4ac>0$"
+      ],
+      [
+       "No real roots, does not meet",
+       "$b^2-4ac<0$"
+      ],
+      [
+       "Real roots (may be equal)",
+       "$b^2-4ac\\ge0$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two distinct roots",
+     "q": "Find the values of $k$ for which $x^2+6x+(2k-1)=0$ has two distinct real roots.",
+     "start": "Those words mean $b^2-4ac>0$. Here $c$ is the whole of $2k-1$.",
+     "lines": [
+      {
+       "w": "a=1,\\quad b=6,\\quad c=2k-1",
+       "kind": "math",
+       "why": "The equation is already equal to 0."
+      },
+      {
+       "w": "6^2-4(1)(2k-1)>0",
+       "kind": "math",
+       "why": "Keep $c$ in a bracket."
+      },
+      {
+       "w": "36-8k+4>0",
+       "kind": "math",
+       "why": "$-4\\times(-1)=+4$."
+      },
+      {
+       "w": "40>8k",
+       "kind": "math",
+       "why": "Add $8k$ to both sides. This avoids dividing by a negative."
+      },
+      {
+       "w": "k<5",
+       "kind": "math",
+       "why": "Divide by 8. $5>k$ means the same as $k<5$."
+      }
+     ],
+     "answer": "$k<5$",
+     "check": "$k=5$ gives $x^2+6x+9=(x+3)^2$, which has equal roots. $k=4$ gives $36-28=8>0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$36-4(2k-1)=36-8k-4$",
+     "right": "$36-4(2k-1)=36-8k+4$",
+     "why": "The $-4$ multiplies the $-1$ too. This sign is where most marks are lost in these questions."
+    },
+    {
+     "k": "text",
+     "t": "If you divide or multiply an inequality by a negative number, the sign turns round. $4>2$ is true, but multiplying by $-1$ gives $-4$ and $-2$, and $-4<-2$. Moving the $k$ term to the other side avoids the problem."
+    },
+    {
+     "k": "example",
+     "title": "Equal roots",
+     "q": "$x^2+2kx+(5k-6)=0$ has equal roots. Find the possible values of $k$.",
+     "start": "Equal roots mean the discriminant is 0. $b=2k$, so square both the 2 and the $k$.",
+     "lines": [
+      {
+       "w": "(2k)^2-4(1)(5k-6)=0",
+       "kind": "math",
+       "why": "$b^2-4ac=0$."
+      },
+      {
+       "w": "4k^2-20k+24=0",
+       "kind": "math",
+       "why": "$-4\\times(-6)=+24$."
+      },
+      {
+       "w": "k^2-5k+6=0",
+       "kind": "math",
+       "why": "Divide every term by 4. The other side stays 0."
+      },
+      {
+       "w": "(k-2)(k-3)=0\\ \\Rightarrow\\ k=2\\text{ or }k=3",
+       "kind": "math",
+       "why": "$k$ is now the unknown in its own quadratic."
+      }
+     ],
+     "answer": "$k=2$ or $k=3$",
+     "check": "$k=2$: $x^2+4x+4=(x+2)^2$. $k=3$: $x^2+6x+9=(x+3)^2$."
+    },
+    {
+     "k": "text",
+     "t": "Suppose the same equation had to have two distinct roots. Then $k^2-5k+6>0$, or $(k-2)(k-3)>0$. The graph of $y=(k-2)(k-3)$ is U-shaped and crosses at 2 and 3. It is above the axis outside them, so $k<2$ or $k>3$. The next page covers this kind of inequality in full."
+    },
+    {
+     "k": "example",
+     "title": "Move everything to one side first",
+     "q": "Find $k$ if $x^2-4x+11=2x+k$ has exactly one solution.",
+     "start": "$a$, $b$ and $c$ can only be read off when one side is 0.",
+     "lines": [
+      {
+       "w": "x^2-6x+(11-k)=0",
+       "kind": "math",
+       "why": "Take $2x$ and $k$ from both sides. All the constants go together in $c$."
+      },
+      {
+       "w": "(-6)^2-4(1)(11-k)=0",
+       "kind": "math",
+       "why": "One solution means the discriminant is 0."
+      },
+      {
+       "w": "36-44+4k=0",
+       "kind": "math",
+       "why": "$-4\\times(-k)=+4k$."
+      },
+      {
+       "w": "4k=8\\ \\Rightarrow\\ k=2",
+       "kind": "math",
+       "why": "Solve."
+      }
+     ],
+     "answer": "$k=2$",
+     "check": "$x^2-6x+9=(x-3)^2$, so $x=3$ only."
+    },
+    {
+     "k": "text",
+     "t": "That example is also about graphs. The solutions of $x^2-4x+11=2x+k$ are the $x$-coordinates where the curve $y=x^2-4x+11$ meets the line $y=2x+k$. One solution means they touch, so the line is a tangent. The same idea works for a line and a circle."
+    },
+    {
+     "k": "text",
+     "t": "A repeated root can also be handled by completing the square. $3x^2+18x+k$ has a repeated root only if it is $3(x+3)^2$ exactly, so $k=27$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$kx^2+6x+3=0$ has two distinct roots, so $36-12k>0$ and $k<3$",
+     "right": "$k<3$ and $k\\ne0$",
+     "why": "If the unknown is in front of $x^2$, then $k=0$ leaves $6x+3=0$. That is not a quadratic, and it has only one root."
+    }
+   ]
+  },
+  {
+   "id": "disguised",
+   "title": "Quadratics in disguise",
+   "codes": [
+    "1.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$x^4-7x^2-18=0$ is not a quadratic in $x$. But $x^4=(x^2)^2$. If you call $x^2$ by a new letter $u$, it becomes $u^2-7u-18=0$, which is a quadratic."
+    },
+    {
+     "k": "text",
+     "t": "The sign to look for is three terms: a number, something, and the square of that something. The power in one term is double the power in the other."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "Let $u$ be",
+      "Then"
+     ],
+     "rows": [
+      [
+       "$x^4$ and $x^2$",
+       "$x^2$",
+       "$x^4=u^2$"
+      ],
+      [
+       "$x^6$ and $x^3$",
+       "$x^3$",
+       "$x^6=u^2$"
+      ],
+      [
+       "$x$ and $\\sqrt x$",
+       "$\\sqrt x$",
+       "$x=u^2$"
+      ],
+      [
+       "$x^{\\frac23}$ and $x^{\\frac13}$",
+       "$x^{\\frac13}$",
+       "$x^{\\frac23}=u^2$"
+      ],
+      [
+       "$\\dfrac1{x^2}$ and $\\dfrac1x$",
+       "$\\dfrac1x$",
+       "$\\dfrac1{x^2}=u^2$"
+      ],
+      [
+       "$4^x$ and $2^x$",
+       "$2^x$",
+       "$4^x=u^2$"
+      ],
+      [
+       "$\\sin^2\\theta$ and $\\sin\\theta$",
+       "$\\sin\\theta$",
+       "$\\sin^2\\theta=u^2$"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To solve a disguised quadratic",
+     "items": [
+      "Write “Let $u=\\dots$”, using a letter that is not already in the question.",
+      "Get 0 on one side and solve for $u$. Show how.",
+      "Change every value of $u$ back to the original letter.",
+      "Deal with each one: solve it, or say why it is impossible."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "$x^4$ and $x^2$",
+     "q": "Solve $x^4-7x^2-18=0$ for real $x$.",
+     "start": "4 is double 2, so it is a quadratic in $x^2$.",
+     "lines": [
+      {
+       "w": "\\text{Let }u=x^2:\\quad u^2-7u-18=0",
+       "kind": "math",
+       "why": "$x^4$ becomes $u^2$."
+      },
+      {
+       "w": "(u-9)(u+2)=0",
+       "kind": "math",
+       "why": "$-9\\times2=-18$ and $-9+2=-7$."
+      },
+      {
+       "w": "u=9\\ \\text{ or }\\ u=-2",
+       "kind": "math",
+       "why": "These are values of $x^2$, not of $x$."
+      },
+      {
+       "w": "x^2=9\\ \\Rightarrow\\ x=\\pm3",
+       "kind": "math",
+       "why": "Two square roots."
+      },
+      {
+       "w": "$x^2=-2$ has no real solutions, because the square of a real number is never negative.",
+       "kind": "text",
+       "why": "This sentence usually earns a mark. Do not cross the value out in silence."
+      }
+     ],
+     "answer": "$x=3$ or $x=-3$",
+     "check": "$81-63-18=0$."
+    },
+    {
+     "k": "example",
+     "title": "Fractional powers",
+     "q": "Solve $x^{\\frac23}-2x^{\\frac13}-8=0$.",
+     "start": "$\\frac23$ is double $\\frac13$, so let $u=x^{\\frac13}$, the cube root of $x$.",
+     "lines": [
+      {
+       "w": "u^2-2u-8=0",
+       "kind": "math",
+       "why": "$\\left(x^{\\frac13}\\right)^2=x^{\\frac23}$."
+      },
+      {
+       "w": "(u-4)(u+2)=0\\ \\Rightarrow\\ u=4\\text{ or }u=-2",
+       "kind": "math",
+       "why": "Solve for $u$."
+      },
+      {
+       "w": "x^{\\frac13}=4\\ \\Rightarrow\\ x=4^3=64",
+       "kind": "math",
+       "why": "Cube both sides."
+      },
+      {
+       "w": "x^{\\frac13}=-2\\ \\Rightarrow\\ x=(-2)^3=-8",
+       "kind": "math",
+       "why": "A negative number has a cube root, so keep this one."
+      }
+     ],
+     "answer": "$x=64$ or $x=-8$",
+     "check": "$x=64$: $16-8-8=0$. $x=-8$: $4+4-8=0$."
+    },
+    {
+     "k": "example",
+     "title": "A square root",
+     "q": "Solve $2x-5\\sqrt x-12=0$.",
+     "start": "$x$ is the square of $\\sqrt x$, so let $u=\\sqrt x$.",
+     "lines": [
+      {
+       "w": "2u^2-5u-12=0",
+       "kind": "math",
+       "why": "$x=u^2$."
+      },
+      {
+       "w": "(2u+3)(u-4)=0\\ \\Rightarrow\\ u=-\\dfrac32\\text{ or }u=4",
+       "kind": "math",
+       "why": "$2\\times(-12)=-24$, split as $-8$ and $3$."
+      },
+      {
+       "w": "$\\sqrt x=-\\dfrac32$ is impossible, because $\\sqrt x\\ge0$.",
+       "kind": "text",
+       "why": "Give the reason for rejecting it."
+      },
+      {
+       "w": "\\sqrt x=4\\ \\Rightarrow\\ x=16",
+       "kind": "math",
+       "why": "Square 4. Do not take its root."
+      }
+     ],
+     "answer": "$x=16$",
+     "check": "$32-20-12=0$."
+    },
+    {
+     "k": "example",
+     "title": "A bracket on the bottom",
+     "q": "Solve $\\dfrac3{(x+1)^2}+\\dfrac5{x+1}=2$.",
+     "start": "One fraction contains the square of the other. Let $u=\\dfrac1{x+1}$.",
+     "lines": [
+      {
+       "w": "3u^2+5u-2=0",
+       "kind": "math",
+       "why": "Take 2 from both sides."
+      },
+      {
+       "w": "(3u-1)(u+2)=0\\ \\Rightarrow\\ u=\\dfrac13\\text{ or }u=-2",
+       "kind": "math",
+       "why": "$3\\times(-2)=-6$, split as 6 and $-1$."
+      },
+      {
+       "w": "\\dfrac1{x+1}=\\dfrac13\\ \\Rightarrow\\ x+1=3\\ \\Rightarrow\\ x=2",
+       "kind": "math",
+       "why": "Turn both sides upside down."
+      },
+      {
+       "w": "\\dfrac1{x+1}=-2\\ \\Rightarrow\\ x+1=-\\dfrac12\\ \\Rightarrow\\ x=-\\dfrac32",
+       "kind": "math",
+       "why": "The same step."
+      }
+     ],
+     "answer": "$x=2$ or $x=-\\dfrac32$",
+     "check": "$x=2$: $\\frac39+\\frac53=2$. $x=-\\frac32$: $12-10=2$."
+    },
+    {
+     "k": "text",
+     "t": "For fractions you can multiply through instead. Multiplying every term above by $(x+1)^2$ gives $3+5(x+1)=2(x+1)^2$. Multiply by the lowest power that clears the fractions. A higher one adds a false solution that makes a bottom 0."
+    },
+    {
+     "k": "example",
+     "title": "Powers of 2",
+     "q": "Solve $2\\times4^x-17\\times2^x+8=0$.",
+     "start": "$4^x=(2^x)^2$, so let $u=2^x$.",
+     "lines": [
+      {
+       "w": "2u^2-17u+8=0",
+       "kind": "math",
+       "why": "The 2 in front stays."
+      },
+      {
+       "w": "(2u-1)(u-8)=0\\ \\Rightarrow\\ u=\\dfrac12\\text{ or }u=8",
+       "kind": "math",
+       "why": "$2\\times8=16$, split as $-16$ and $-1$."
+      },
+      {
+       "w": "2^x=\\dfrac12=2^{-1}\\ \\Rightarrow\\ x=-1",
+       "kind": "math",
+       "why": "Match the powers."
+      },
+      {
+       "w": "2^x=8=2^3\\ \\Rightarrow\\ x=3",
+       "kind": "math",
+       "why": "If the number is not a power of 2, you need logarithms, which come later."
+      }
+     ],
+     "answer": "$x=-1$ or $x=3$",
+     "check": "$x=3$: $2\\times64-136+8=0$. $x=-1$: $\\frac12-\\frac{17}2+8=0$."
+    },
+    {
+     "k": "example",
+     "title": "A substitution given to you",
+     "q": "Use $u=x^2-3x$ to solve $x^4-6x^3+14x^2-15x-14=0$.",
+     "start": "Work out $u^2$ and see how much of the equation it accounts for.",
+     "lines": [
+      {
+       "w": "u^2=(x^2-3x)^2=x^4-6x^3+9x^2",
+       "kind": "math",
+       "why": "This gives the first two terms, and 9 of the 14 lots of $x^2$."
+      },
+      {
+       "w": "x^4-6x^3+14x^2-15x-14=u^2+5x^2-15x-14",
+       "kind": "math",
+       "why": "$14x^2-9x^2=5x^2$ is left over."
+      },
+      {
+       "w": "5x^2-15x=5(x^2-3x)=5u",
+       "kind": "math",
+       "why": "The rest is a multiple of $u$."
+      },
+      {
+       "w": "u^2+5u-14=0\\ \\Rightarrow\\ (u+7)(u-2)=0\\ \\Rightarrow\\ u=-7\\text{ or }u=2",
+       "kind": "math",
+       "why": "Now it is an ordinary quadratic."
+      },
+      {
+       "w": "x^2-3x+7=0:\\quad b^2-4ac=9-28=-19<0",
+       "kind": "math",
+       "why": "$u=-7$. The discriminant is negative, so there are no real roots here."
+      },
+      {
+       "w": "x^2-3x-2=0:\\quad x=\\dfrac{3\\pm\\sqrt{17}}2",
+       "kind": "math",
+       "why": "$u=2$. Use the formula, with $9+8=17$."
+      }
+     ],
+     "answer": "$x=\\dfrac{3\\pm\\sqrt{17}}2$",
+     "check": "A calculator gives $3.562$ and $-0.562$ for the real roots of the quartic."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing “let $x=x^2$”, solving, and giving $x=9$",
+     "right": "Use a new letter: $u=x^2$, $u=9$, $x=\\pm3$",
+     "why": "With the same letter for two things it is easy to stop early. $9$ is a value of $x^2$."
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "title": "Building a quadratic and choosing the root",
+   "codes": [
+    "1.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In longer questions the quadratic comes from a fact: two expressions are equal, a length is known, or probabilities add to 1. Write the fact as an equation, clear any fractions, and move everything to one side."
+    },
+    {
+     "k": "example",
+     "title": "A quadratic from a journey",
+     "q": "A cyclist rides 60 km at $v$ km/h. At a speed 5 km/h faster, the ride would take 1 hour less. Find $v$.",
+     "start": "Time is distance divided by speed. Write both times, and use the 1 hour between them.",
+     "lines": [
+      {
+       "w": "\\dfrac{60}v-\\dfrac{60}{v+5}=1",
+       "kind": "math",
+       "why": "Slower time take away faster time is 1 hour."
+      },
+      {
+       "w": "60(v+5)-60v=v(v+5)",
+       "kind": "math",
+       "why": "Multiply every term by $v(v+5)$, including the 1."
+      },
+      {
+       "w": "300=v^2+5v",
+       "kind": "math",
+       "why": "$60v$ cancels on the left."
+      },
+      {
+       "w": "v^2+5v-300=0",
+       "kind": "math",
+       "why": "One side must be 0."
+      },
+      {
+       "w": "(v+20)(v-15)=0\\ \\Rightarrow\\ v=-20\\text{ or }v=15",
+       "kind": "math",
+       "why": "$20\\times(-15)=-300$ and $20-15=5$."
+      },
+      {
+       "w": "$v$ is a speed, so $v>0$. So $v=15$.",
+       "kind": "text",
+       "why": "Give the reason, then the answer."
+      }
+     ],
+     "answer": "$v=15$",
+     "check": "60 km takes 4 hours at 15 km/h and 3 hours at 20 km/h."
+    },
+    {
+     "k": "text",
+     "t": "A quadratic can have two solutions when the problem has one. Test both against everything in the question, and give a reason for any you reject."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the letter is",
+      "What rules a value out"
+     ],
+     "rows": [
+      [
+       "A length, a speed or a number of people",
+       "It cannot be negative"
+      ],
+      [
+       "A time after the start",
+       "It cannot be negative"
+      ],
+      [
+       "A probability",
+       "It must be from 0 to 1"
+      ],
+      [
+       "$\\sin\\theta$ or $\\cos\\theta$",
+       "It must be from $-1$ to $1$"
+      ],
+      [
+       "$2^x$ or $\\mathrm e^x$",
+       "It is always positive"
+      ],
+      [
+       "$x$ with a stated condition, such as $x\\ge3$",
+       "It must satisfy the condition"
+      ],
+      [
+       "The bottom of a fraction",
+       "It cannot be 0"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Rejecting a negative root because it is negative",
+     "right": "Reject it only if the question rules it out",
+     "why": "A coordinate, a constant or a component of a vector can be negative. If nothing excludes a root, both are answers."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Complete the square",
+    "asked": "“Express in the form $a(x+b)^2+c$”.",
+    "do": [
+     "Take the number in front out of the $x^2$ and $x$ terms.",
+     "Halve the coefficient of $x$ inside the bracket, and take away its square.",
+     "Multiply that square by the number in front when you leave the bracket.",
+     "Check with $x=0$."
+    ],
+    "refs": [
+     "p1-jun2022 4(a)",
+     "p2-jun2018 1(i)",
+     "p2-jun2023 1(a)(i)",
+     "p3-jun2025 1(a)"
+    ]
+   },
+   {
+    "name": "Read off a turning point, a value or a line",
+    "asked": "“Hence state the coordinates of the minimum point”, “write down the minimum value”, or “state the line of symmetry”.",
+    "do": [
+     "Find the $x$ that makes the bracket 0.",
+     "Decide which is wanted: the point, the output or the line.",
+     "Write exactly that and nothing more."
+    ],
+    "refs": [
+     "p1-jun2022 4(b)",
+     "p2-jun2023 1(a)(ii)",
+     "p3-jun2025 1(b)",
+     "p1-jun2025 2(a)"
+    ]
+   },
+   {
+    "name": "Use the graph with letters",
+    "asked": "“What can you deduce about $a$?” or “find the $y$-coordinate in terms of $a$”.",
+    "do": [
+     "Use symmetry: the turning point is half-way between the roots.",
+     "A maximum means $a<0$, and a minimum means $a>0$.",
+     "Substitute and simplify, and trust the sign you get.",
+     "If a point is given, substitute it to find the number in front."
+    ],
+    "refs": [
+     "p1-jun2025 2(a)",
+     "p1-jun2025 2(b)",
+     "p1-jun2025 2(c)",
+     "p2-specimen 3(b)"
+    ]
+   },
+   {
+    "name": "The same quadratic with something else inside",
+    "asked": "“Hence find the minimum value of …”, with $\\tan\\theta$, $x^2$ or another expression in place of $x$.",
+    "do": [
+     "Write the completed square with the new expression inside.",
+     "State the least or greatest value.",
+     "Set the inside of the bracket to 0 and solve, if that is possible."
+    ],
+    "refs": [
+     "p1-jun2022 4(c)",
+     "p1-jun2018 9(i)",
+     "p3-nov2020 3(a)",
+     "p1-specimen 11(a)"
+    ]
+   },
+   {
+    "name": "Show there are no real roots, or that something is always positive",
+    "asked": "“Show that the equation has no real roots”, “show that the curve has no stationary points”, or “prove that the function is increasing”.",
+    "do": [
+     "If told to use your completed square, use that and not the discriminant.",
+     "Otherwise work out $b^2-4ac$ with the numbers shown and compare it with 0.",
+     "Finish with the statement you were asked to show."
+    ],
+    "refs": [
+     "p2-jun2018 1(ii)",
+     "p2-jun2022 5(a)",
+     "p1-nov2020 8(b)",
+     "p1-jun2023 6(b)"
+    ]
+   },
+   {
+    "name": "Find a constant from the number of roots",
+    "asked": "“Has two distinct real roots”, “has equal roots”, “meets the curve at two points”, or “is a tangent”.",
+    "do": [
+     "Move everything to one side and write down $a$, $b$ and $c$, with brackets.",
+     "Choose $=0$, $>0$ or $<0$ from the words.",
+     "Expand with care: $-4$ times a bracket changes the signs.",
+     "Solve for the constant, and use any extra condition in the question."
+    ],
+    "refs": [
+     "p1-nov2021 1",
+     "p1-jun2024 7(c)",
+     "p2-jun2018 1(iii)",
+     "p2-jun2023 1(b)",
+     "p3-jun2019 2(b)",
+     "p1-nov2020 11(a)(ii)",
+     "p3-jun2022 7(b)",
+     "p3-jun2025 4(a)"
+    ]
+   },
+   {
+    "name": "Solve a disguised quadratic",
+    "asked": "“Solve” with powers such as $x^4$ and $x^2$, $4^y$ and $2^y$, or a substitution given in the question.",
+    "do": [
+     "Write “Let $u=\\dots$”.",
+     "Solve for $u$ with the method shown.",
+     "Go back to the original letter for every value.",
+     "Give a reason for each value that has no solution."
+    ],
+    "refs": [
+     "p1-jun2018 3",
+     "p2-jun2025 2(c)",
+     "p2-jun2022 1(b)",
+     "p2-jun2019 7",
+     "p1-nov2021 4(c)",
+     "p2-nov2020 4",
+     "p1-jun2023 2(b)"
+    ]
+   },
+   {
+    "name": "Solve a quadratic exactly",
+    "asked": "“Find the exact roots”, often as the last step of a longer question.",
+    "do": [
+     "Write $a$, $b$ and $c$, then work out $b^2-4ac$ on its own.",
+     "Put it into the formula and simplify the surd.",
+     "Keep $\\pm$ on the surd only."
+    ],
+    "refs": [
+     "p2-jun2024 6(b)(ii)",
+     "p3-jun2018 6(ii)",
+     "p2-jun2023 6(a)"
+    ]
+   },
+   {
+    "name": "Form a quadratic, then choose",
+    "asked": "A quadratic that comes from lengths, times, sequences, probabilities or a function with a restricted $x$.",
+    "do": [
+     "Write the fact as an equation and clear any fractions.",
+     "Get 0 on one side and solve, showing the method.",
+     "Test both roots and give a reason for any you reject."
+    ],
+    "refs": [
+     "p1-jun2019 3(c)",
+     "p3-jun2023 7(a)",
+     "p1-jun2024 10",
+     "p2-jun2024 14",
+     "p1-specimen 7(c)",
+     "p3-nov2021 11(a)",
+     "p1-jun2025 4(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a completed square has no roots",
+    "write": "$(x-2)^2\\ge0$, so $2(x-2)^2+3\\ge3>0$. So the expression is never 0 and the equation has no real roots.",
+    "why": "It starts from the fact about squares, uses the form you found, and ends with the statement asked for."
+   },
+   {
+    "for": "Why there are no real roots, from the discriminant",
+    "write": "$b^2-4ac=25-48=-23<0$, so the equation has no real roots.",
+    "why": "It has the value, the comparison with 0 and the conclusion. “No solutions” alone has no evidence."
+   },
+   {
+    "for": "Why $x^2=-2$ gives nothing",
+    "write": "$x^2=-2$ has no real solutions, because the square of a real number is never negative.",
+    "why": "“Not possible” or “math error” is not a reason."
+   },
+   {
+    "for": "Why $2^x=-3$ gives nothing",
+    "write": "$2^x>0$ for all real $x$, so $2^x=-3$ has no solution.",
+    "why": "It gives the property that makes it impossible."
+   },
+   {
+    "for": "Why a root is rejected using a condition",
+    "write": "$x=-1$ is rejected, because the function is only defined for $x\\ge3$.",
+    "why": "It shows the other root and the condition that removes it."
+   },
+   {
+    "for": "Why the discriminant is 0",
+    "write": "The line is a tangent, so it meets the curve at exactly one point. So the quadratic has equal roots and $b^2-4ac=0$.",
+    "why": "It links the words in the question to the algebra. A question that wants full reasoning can give a mark for this."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Forgetting to multiply the square by the number in front, when completing the square",
+    "fix": "Keep the square bracket until you multiply it out. Then test $x=0$.",
+    "refs": [
+     "p1-jun2022 4(a)",
+     "p2-jun2018 1(i)",
+     "p3-jun2025 1(a)"
+    ]
+   },
+   {
+    "slip": "Giving the $x$-value when the minimum value is asked for",
+    "fix": "The value is the number outside the bracket.",
+    "refs": [
+     "p2-jun2023 1(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Copying the sign from the bracket: $(x-4)^2+1$ has its minimum at $(-4,1)$",
+    "fix": "The bracket is 0 at $x=+4$, so it is $(4,1)$.",
+    "refs": [
+     "p1-jun2022 4(b)",
+     "p3-jun2025 1(b)"
+    ]
+   },
+   {
+    "slip": "Using the discriminant when the question says to use your completed square",
+    "fix": "Answer from the form you found. Another method scores nothing there.",
+    "refs": [
+     "p2-jun2018 1(ii)"
+    ]
+   },
+   {
+    "slip": "Using $\\ge$ for “two distinct” roots",
+    "fix": "Distinct means different, so the discriminant is strictly greater than 0.",
+    "refs": [
+     "p1-jun2024 7(c)",
+     "p1-nov2021 1"
+    ]
+   },
+   {
+    "slip": "Expanding $-4m(m+2)$ as $-4m^2+8m$",
+    "fix": "The minus reaches both terms: $-4m^2-8m$.",
+    "refs": [
+     "p3-jun2022 7(b)",
+     "p1-jun2024 7(c)",
+     "p2-jun2023 1(b)"
+    ]
+   },
+   {
+    "slip": "Finding the right quadratic, then not using its discriminant",
+    "fix": "“Tangent”, “touches” and “does not meet” are all instructions to use $b^2-4ac$.",
+    "refs": [
+     "p3-jun2019 2(b)",
+     "p1-nov2020 11(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Changing $-16a$ to $16a$ because the point is above the axis",
+    "fix": "If $a<0$, then $-16a$ is already positive.",
+    "refs": [
+     "p1-jun2025 2(c)"
+    ]
+   },
+   {
+    "slip": "Dropping an impossible value without a word",
+    "fix": "Write the value and the reason it gives no solution.",
+    "refs": [
+     "p1-jun2018 3",
+     "p1-nov2021 4(c)",
+     "p2-jun2025 2(c)"
+    ]
+   },
+   {
+    "slip": "Stating the roots of the quadratic with no method, in a detailed reasoning question",
+    "fix": "Show the factorised line, the formula or the completed square.",
+    "refs": [
+     "p2-jun2022 1(b)",
+     "p3-jun2023 7(a)"
+    ]
+   },
+   {
+    "slip": "Saying that $x^3=-27$ has no solution",
+    "fix": "Negative numbers have cube roots, so $x=-3$.",
+    "refs": [
+     "p2-jun2022 1(b)"
+    ]
+   },
+   {
+    "slip": "Putting $\\pm$ in front of the whole fraction",
+    "fix": "Only the square root has the $\\pm$.",
+    "refs": [
+     "p2-jun2024 6(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Keeping a root that a condition rules out",
+    "fix": "Test each root against the condition on $x$.",
+    "refs": [
+     "p1-jun2019 3(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Solve $x(x-3)=10$. What do you do first?",
+   "options": [
+    "Write $x=10$ or $x-3=10$",
+    "Divide both sides by $x$",
+    "Expand and write $x^2-3x-10=0$",
+    "Take the square root of both sides"
+   ],
+   "right": 2,
+   "why": "With 0 on one side it factorises as $(x-5)(x+2)=0$.",
+   "wrong": {
+    "0": "That only works when the product is 0.",
+    "1": "This leaves $x$ on the bottom of a fraction, and is no easier.",
+    "3": "The left side is not a square."
+   }
+  },
+  {
+   "q": "Write $3x^2+12x+5$ in the form $a(x+p)^2+q$. What do you do first?",
+   "options": [
+    "Take 3 out of $3x^2+12x$",
+    "Halve 12 to get $(x+6)^2$",
+    "Divide the whole expression by 3 and leave it out",
+    "Find the roots"
+   ],
+   "right": 0,
+   "why": "$3[x^2+4x]+5$. The method needs $x^2$ on its own.",
+   "wrong": {
+    "1": "Halving only works when $x^2$ has 1 in front.",
+    "2": "An expression is not an equation. Dividing by 3 changes its value.",
+    "3": "The roots are surds here, and the form asked for does not need them."
+   }
+  },
+  {
+   "q": "Find $k$ if $x^2+kx+16=0$ has equal roots. What do you do first?",
+   "options": [
+    "Put $x=0$",
+    "Write $k^2-64=0$",
+    "Write $k^2-64>0$",
+    "Solve for $x$ using $k=1$"
+   ],
+   "right": 1,
+   "why": "Equal roots mean $b^2-4ac=0$. So $k=8$ or $k=-8$.",
+   "wrong": {
+    "0": "0 is not a root, because the constant is 16.",
+    "2": "That is the condition for two different roots.",
+    "3": "$k$ is what you are looking for, so you cannot choose it."
+   }
+  },
+  {
+   "q": "Solve $x^6-9x^3+8=0$. What do you do first?",
+   "options": [
+    "Take the cube root of every term",
+    "Divide by $x^3$",
+    "Use the quadratic formula with $x$ as it stands",
+    "Let $u=x^3$"
+   ],
+   "right": 3,
+   "why": "$u^2-9u+8=0$ gives $u=1$ or $u=8$, so $x=1$ or $x=2$.",
+   "wrong": {
+    "0": "Roots do not split over adding.",
+    "1": "You get $x^3-9+\\frac8{x^3}=0$, which is harder.",
+    "2": "The formula needs $x^2$ and $x$. Here the powers are 6 and 3."
+   }
+  },
+  {
+   "q": "You have shown that $x^2-6x+13=(x-3)^2+4$. “Hence show that $x^2-6x+13=0$ has no real roots.” What do you do first?",
+   "options": [
+    "State that $(x-3)^2\\ge0$ for all real $x$",
+    "Work out $b^2-4ac$",
+    "Try to factorise",
+    "Put $x=3$ and stop"
+   ],
+   "right": 0,
+   "why": "So the expression is at least 4, and is never 0.",
+   "wrong": {
+    "1": "It is true, but “hence” tells you to use the completed square, so it may score nothing.",
+    "2": "It does not factorise, and failing to factorise is not a proof.",
+    "3": "One value of $x$ says nothing about the others."
+   }
+  },
+  {
+   "q": "The line $y=2x+k$ is a tangent to $y=x^2+5x+7$. Find $k$. What do you do first?",
+   "options": [
+    "Put $x=0$ in both",
+    "Work out the discriminant of $x^2+5x+7$",
+    "Set $x^2+5x+7=2x+k$ and move everything to one side",
+    "Complete the square on $x^2+5x+7$"
+   ],
+   "right": 2,
+   "why": "You get $x^2+3x+(7-k)=0$, and a tangent needs its discriminant to be 0.",
+   "wrong": {
+    "0": "That gives the heights where each one crosses the $y$-axis.",
+    "1": "That tells you whether the curve meets the $x$-axis, not the line.",
+    "3": "That gives the turning point, which is not where the line touches."
+   }
+  },
+  {
+   "q": "Solve $5x^2-3x-1=0$ exactly. What do you do first?",
+   "options": [
+    "Look for whole-number factors of 5 that add to 3",
+    "Write $a=5,\\ b=-3,\\ c=-1$ and find $b^2-4ac$",
+    "Divide by $x$",
+    "Add 1 and take the square root"
+   ],
+   "right": 1,
+   "why": "It is 29, which is not a square number. So use the formula.",
+   "wrong": {
+    "0": "The numbers would have to multiply to $-5$ and add to $-3$. None do.",
+    "2": "This leaves $\\frac1x$ in the equation.",
+    "3": "$5x^2-3x$ is not a square, so its root does not simplify."
+   }
+  },
+  {
+   "q": "A quadratic curve has roots 1 and 7 and passes through $(3,-24)$. Find its equation. What do you do first?",
+   "options": [
+    "Write $y=(x-1)(x-7)$",
+    "Write $y=(x+1)(x+7)$",
+    "Write $y=a(x-3)^2-24$",
+    "Write $y=a(x-1)(x-7)$"
+   ],
+   "right": 3,
+   "why": "Then $-24=a\\times2\\times(-4)$ gives $a=3$.",
+   "wrong": {
+    "0": "At $x=3$ this gives $-8$, not $-24$. The number in front is missing.",
+    "1": "That has roots $-1$ and $-7$.",
+    "2": "$(3,-24)$ is not the turning point, which is at $x=4$."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Quadratic formula",
+   "back": "$x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$ for $ax^2+bx+c=0$.",
+   "status": "learn"
+  },
+  {
+   "front": "$b^2-4ac>0$, $\\ =0$, $\\ <0$",
+   "back": "Two distinct real roots, a repeated root, no real roots.",
+   "status": "learn"
+  },
+  {
+   "front": "$x^2+bx$ as a completed square",
+   "back": "$\\left(x+\\dfrac b2\\right)^2-\\left(\\dfrac b2\\right)^2$",
+   "status": "derive"
+  },
+  {
+   "front": "Turning point and line of symmetry of $y=a(x+p)^2+q$",
+   "back": "$(-p,\\,q)$ and $x=-p$. It is a minimum if $a>0$ and a maximum if $a<0$.",
+   "status": "derive"
+  },
+  {
+   "front": "Minimum value, or minimum point?",
+   "back": "The value is the output $q$. The point is $(-p,q)$.",
+   "status": "learn"
+  },
+  {
+   "front": "Where is the turning point compared with the roots?",
+   "back": "Half-way between them, because the curve is symmetrical.",
+   "status": "derive"
+  },
+  {
+   "front": "Words that mean $b^2-4ac=0$",
+   "back": "Equal roots, repeated root, one solution, touches, tangent.",
+   "status": "learn"
+  },
+  {
+   "front": "How do you recognise a disguised quadratic?",
+   "back": "Three terms, where one power is double another. Let $u$ be the one with the smaller power.",
+   "status": "learn"
+  },
+  {
+   "front": "$x^2=k$ and $x^3=k$ when $k<0$",
+   "back": "$x^2=k$ has no real solutions. $x^3=k$ has one, and it is negative.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 3": [
+   "disguised"
+  ],
+  "p1-jun2018 5(ii)": [
+   "factorsolve"
+  ],
+  "p1-jun2018 9(i)": [
+   "completea",
+   "turning"
+  ],
+  "p1-jun2018 9(ii)": [
+   "factorsolve"
+  ],
+  "p1-jun2019 1": [
+   "factorsolve"
+  ],
+  "p1-jun2019 3(c)": [
+   "factorsolve",
+   "context"
+  ],
+  "p1-jun2022 3(a)": [
+   "factorsolve"
+  ],
+  "p1-jun2022 4(a)": [
+   "completea"
+  ],
+  "p1-jun2022 4(b)": [
+   "turning"
+  ],
+  "p1-jun2022 4(c)": [
+   "turning"
+  ],
+  "p1-jun2022 5(b)": [
+   "factorsolve"
+  ],
+  "p1-jun2022 7": [
+   "factorsolve",
+   "discriminant"
+  ],
+  "p1-jun2023 2(b)": [
+   "disguised"
+  ],
+  "p1-jun2023 4(b)": [
+   "factorsolve",
+   "context"
+  ],
+  "p1-jun2023 6(b)": [
+   "turning"
+  ],
+  "p1-jun2023 8(c)": [
+   "factorsolve"
+  ],
+  "p1-jun2024 2(b)": [
+   "factorsolve"
+  ],
+  "p1-jun2024 3(b)(i)": [
+   "factorsolve"
+  ],
+  "p1-jun2024 6(c)": [
+   "disguised"
+  ],
+  "p1-jun2024 7(c)": [
+   "unknown",
+   "discriminant"
+  ],
+  "p1-jun2024 10": [
+   "context",
+   "factorsolve"
+  ],
+  "p1-jun2025 2(a)": [
+   "shape"
+  ],
+  "p1-jun2025 2(b)": [
+   "shape"
+  ],
+  "p1-jun2025 2(c)": [
+   "shape"
+  ],
+  "p1-jun2025 4(c)": [
+   "context",
+   "factorsolve"
+  ],
+  "p1-jun2026 1(a)(i)": [
+   "complete"
+  ],
+  "p1-jun2026 1(a)(ii)": [
+   "turning"
+  ],
+  "p1-jun2026 1(b)(i)": [
+   "discriminant",
+   "unknown"
+  ],
+  "p1-jun2026 1(b)(ii)": [
+   "unknown"
+  ],
+  "p1-jun2026 6(c)": [
+   "factorsolve"
+  ],
+  "p1-nov2020 8(b)": [
+   "completea",
+   "turning"
+  ],
+  "p1-nov2020 11(a)(ii)": [
+   "unknown",
+   "factorsolve"
+  ],
+  "p1-nov2021 1": [
+   "unknown"
+  ],
+  "p1-nov2021 4(c)": [
+   "disguised"
+  ],
+  "p1-nov2021 9(b)": [
+   "disguised"
+  ],
+  "p1-specimen 1": [
+   "factorsolve"
+  ],
+  "p1-specimen 7(c)": [
+   "formula",
+   "context"
+  ],
+  "p1-specimen 10(b)": [
+   "factorsolve",
+   "context"
+  ],
+  "p1-specimen 11(a)": [
+   "completea",
+   "turning"
+  ],
+  "p1-specimen 11(b)": [
+   "factorsolve",
+   "context"
+  ],
+  "p1-specimen 13": [
+   "disguised"
+  ],
+  "p2-jun2018 1(i)": [
+   "completea"
+  ],
+  "p2-jun2018 1(ii)": [
+   "turning"
+  ],
+  "p2-jun2018 1(iii)": [
+   "unknown"
+  ],
+  "p2-jun2018 7": [
+   "factorsolve",
+   "context"
+  ],
+  "p2-jun2019 7": [
+   "disguised",
+   "discriminant"
+  ],
+  "p2-jun2022 1(b)": [
+   "disguised"
+  ],
+  "p2-jun2022 5(a)": [
+   "discriminant"
+  ],
+  "p2-jun2023 1(a)(i)": [
+   "complete"
+  ],
+  "p2-jun2023 1(a)(ii)": [
+   "turning"
+  ],
+  "p2-jun2023 1(b)": [
+   "unknown"
+  ],
+  "p2-jun2023 4(a)": [
+   "factorsolve"
+  ],
+  "p2-jun2023 6(a)": [
+   "formula"
+  ],
+  "p2-jun2023 6(c)": [
+   "discriminant"
+  ],
+  "p2-jun2024 6(b)(ii)": [
+   "formula",
+   "factorsolve"
+  ],
+  "p2-jun2024 14": [
+   "context",
+   "factorsolve"
+  ],
+  "p2-jun2025 1": [
+   "factorsolve"
+  ],
+  "p2-jun2025 2(c)": [
+   "disguised"
+  ],
+  "p2-jun2026 4(b)": [
+   "factorsolve"
+  ],
+  "p2-jun2026 6": [
+   "factorsolve",
+   "unknown"
+  ],
+  "p2-jun2026 15(b)(i)": [
+   "disguised"
+  ],
+  "p2-jun2026 15(b)(ii)": [
+   "disguised",
+   "formula"
+  ],
+  "p2-nov2020 4": [
+   "disguised",
+   "context"
+  ],
+  "p2-nov2021 8(b)": [
+   "factorsolve"
+  ],
+  "p2-specimen 3(b)": [
+   "shape"
+  ],
+  "p2-specimen 3(c)": [
+   "factorsolve"
+  ],
+  "p3-jun2018 1(i)": [
+   "complete"
+  ],
+  "p3-jun2018 2": [
+   "factorsolve"
+  ],
+  "p3-jun2018 3": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-jun2018 4(ii)": [
+   "disguised"
+  ],
+  "p3-jun2018 6(ii)": [
+   "formula",
+   "context"
+  ],
+  "p3-jun2019 2(a)(i)": [
+   "complete"
+  ],
+  "p3-jun2019 2(b)": [
+   "unknown"
+  ],
+  "p3-jun2019 3(a)": [
+   "factorsolve"
+  ],
+  "p3-jun2019 5(b)": [
+   "disguised",
+   "context"
+  ],
+  "p3-jun2019 10(a)": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-jun2022 4(b)": [
+   "disguised",
+   "context"
+  ],
+  "p3-jun2022 7(b)": [
+   "unknown",
+   "factorsolve"
+  ],
+  "p3-jun2023 7(a)": [
+   "factorsolve"
+  ],
+  "p3-jun2023 12(b)": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-jun2024 2": [
+   "factorsolve"
+  ],
+  "p3-jun2024 4(b)(ii)": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-jun2024 7": [
+   "unknown"
+  ],
+  "p3-jun2025 1(a)": [
+   "completea"
+  ],
+  "p3-jun2025 1(b)": [
+   "turning"
+  ],
+  "p3-jun2025 4(a)": [
+   "unknown"
+  ],
+  "p3-jun2025 4(b)": [
+   "factorsolve"
+  ],
+  "p3-jun2025 11(b)": [
+   "completea",
+   "turning"
+  ],
+  "p3-jun2026 10(b)": [
+   "factorsolve"
+  ],
+  "p3-jun2026 13(d)": [
+   "formula",
+   "context"
+  ],
+  "p3-nov2020 3(a)": [
+   "completea",
+   "turning"
+  ],
+  "p3-nov2020 6(b)": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-nov2021 4(c)": [
+   "factorsolve",
+   "context"
+  ],
+  "p3-nov2021 11(a)": [
+   "formula",
+   "context"
+  ],
+  "p3-specimen 5(b)": [
+   "factorsolve"
+  ],
+  "p3-specimen 11(c)": [
+   "factorsolve",
+   "context"
+  ]
+ }
+}

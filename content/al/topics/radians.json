@@ -1,0 +1,1810 @@
+{
+ "id": "radians",
+ "title": "Radians and small angles",
+ "intro": "A radian measures an angle using the circle’s own radius. It makes the formulas for arcs and sectors short. It also lets you replace sine, cosine and tangent with simple expressions when an angle is small.",
+ "before": [
+  {
+   "topic": "trig",
+   "what": "Exact values, $\\tfrac12 ab\\sin C$, the sine and cosine rules, $\\sin^2\\theta +\\cos^2\\theta =1$, and solving equations in an interval."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving a quadratic inequality, and set notation such as $\\{x:1<x<4\\}$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "radian",
+   "title": "What a radian is",
+   "codes": [
+    "1.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A full turn is $360^\\circ$ because people long ago chose 360. Nothing in a circle makes it 360. A radian is an angle unit that comes from the circle itself, and it makes many formulas shorter."
+    },
+    {
+     "k": "text",
+     "t": "Take a circle of radius 5 cm. Lay a string of length 5 cm along the edge. The angle at the centre facing that string is 1 radian. A string of 10 cm gives 2 radians. On a circle of radius 8 cm you would need 8 cm for 1 radian, but the angle would be the same size."
+    },
+    {
+     "k": "def",
+     "term": "Radian",
+     "t": "The angle at the centre of a circle that cuts off an arc equal in length to the radius. An arc is a piece of the edge of the circle. In general, $\\text{angle in radians}=\\dfrac{\\text{arc length}}{\\text{radius}}$."
+    },
+    {
+     "k": "derive",
+     "title": "How many radians in a full turn",
+     "lines": [
+      {
+       "w": "\\text{full arc}=2\\pi r",
+       "kind": "math",
+       "why": "The whole edge of the circle is its circumference."
+      },
+      {
+       "w": "\\text{full turn}=\\dfrac{2\\pi r}{r}=2\\pi \\text{ radians}",
+       "kind": "math",
+       "why": "Divide arc by radius. The $r$ cancels, so it is the same for every circle."
+      },
+      {
+       "w": "360^\\circ =2\\pi \\ \\ \\Rightarrow\\ \\ 180^\\circ =\\pi",
+       "kind": "math",
+       "why": "Halve both. This is the one fact to know."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Degrees and radians",
+     "tex": "180^\\circ =\\pi \\text{ radians}",
+     "t": "To change degrees to radians, multiply by $\\frac{\\pi }{180}$. To change radians to degrees, multiply by $\\frac{180}{\\pi }$. So 1 radian is about $57.3^\\circ$.",
+     "status": "learn"
+    },
+    {
+     "k": "graph",
+     "title": "Arc length and angle",
+     "t": "The radius is 1. Drag the angle and watch the red arc. When the arc is 1 long, the angle is 1 radian. Half a turn is about $3.14$, which is $\\pi$.",
+     "x": [
+      -1.9,
+      1.9
+     ],
+     "y": [
+      -1.25,
+      1.25
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "angle (radians)",
+       "min": 0.1,
+       "max": 6.28,
+       "step": 0.02,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "px": "cos(t)",
+       "py": "sin(t)",
+       "t": [
+        0,
+        6.2832
+       ],
+       "color": "mute"
+      },
+      {
+       "px": "cos(t)",
+       "py": "sin(t)",
+       "t": [
+        0,
+        "a"
+       ],
+       "color": "red"
+      },
+      {
+       "px": "t",
+       "py": "0*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "blue"
+      },
+      {
+       "px": "t*cos(a)",
+       "py": "t*sin(a)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "cos(a)",
+       "y": "sin(a)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "arc length",
+       "value": "a"
+      },
+      {
+       "label": "angle in degrees",
+       "value": "a*180/pi"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "Changing units",
+     "q": "(a) Write $150^\\circ$ in radians in terms of $\\pi$. (b) Write $\\dfrac{7\\pi }{12}$ in degrees. (c) Write $1.3$ radians in degrees.",
+     "start": "Everything comes from $180^\\circ =\\pi$.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad150\\times \\dfrac{\\pi }{180}=\\dfrac{5\\pi }{6}",
+       "kind": "math",
+       "why": "$\\frac{150}{180}=\\frac56$. Leave $\\pi$ in the answer."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\dfrac{7\\times 180^\\circ }{12}=105^\\circ",
+       "kind": "math",
+       "why": "Replace $\\pi$ with $180^\\circ$."
+      },
+      {
+       "w": "\\text{(c)}\\quad1.3\\times \\dfrac{180}{\\pi }=74.5^\\circ",
+       "kind": "math",
+       "why": "There is no $\\pi$ to replace, so multiply by $\\frac{180}{\\pi }$."
+      }
+     ],
+     "answer": "(a) $\\frac{5\\pi }{6}$ (b) $105^\\circ$ (c) $74.5^\\circ$",
+     "check": "$1.3$ radians is a bit more than 1 radian, which is about $57^\\circ$."
+    },
+    {
+     "k": "text",
+     "t": "An angle with no degree sign is in radians. $\\sin2$ means the sine of 2 radians, about $0.909$. Change your calculator to R before working with it, and check with $\\sin\\frac{\\pi }{2}=1$."
+    }
+   ]
+  },
+  {
+   "id": "values",
+   "title": "Exact values in radians",
+   "codes": [
+    "1.05g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The angles are the same as before with new names, so the exact values are the same too. You have already built them from half a square and half an equilateral triangle."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$\\theta$",
+      "$0$",
+      "$\\frac{\\pi }{6}$",
+      "$\\frac{\\pi }{4}$",
+      "$\\frac{\\pi }{3}$",
+      "$\\frac{\\pi }{2}$",
+      "$\\pi$"
+     ],
+     "rows": [
+      [
+       "in degrees",
+       "$0^\\circ$",
+       "$30^\\circ$",
+       "$45^\\circ$",
+       "$60^\\circ$",
+       "$90^\\circ$",
+       "$180^\\circ$"
+      ],
+      [
+       "$\\sin \\theta$",
+       "$0$",
+       "$\\frac12$",
+       "$\\frac{\\sqrt 2}{2}$",
+       "$\\frac{\\sqrt 3}{2}$",
+       "$1$",
+       "$0$"
+      ],
+      [
+       "$\\cos \\theta$",
+       "$1$",
+       "$\\frac{\\sqrt 3}{2}$",
+       "$\\frac{\\sqrt 2}{2}$",
+       "$\\frac12$",
+       "$0$",
+       "$-1$"
+      ],
+      [
+       "$\\tan \\theta$",
+       "$0$",
+       "$\\frac{\\sqrt 3}{3}$",
+       "$1$",
+       "$\\sqrt 3$",
+       "no value",
+       "$0$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "These are not in the formulae booklet. For bigger angles, find how far the angle is from the $x$-axis, which means from $\\pi$ or $2\\pi$. Then choose the sign from the quarter of the circle, as in degrees."
+    },
+    {
+     "k": "example",
+     "title": "Three bigger angles",
+     "q": "Find the exact values of $\\cos\\dfrac{5\\pi }{6}$, $\\sin\\dfrac{5\\pi }{4}$ and $\\tan\\dfrac{11\\pi }{6}$.",
+     "start": "Write each angle as $\\pi$ or $2\\pi$, plus or minus $\\frac{\\pi }{6}$, $\\frac{\\pi }{4}$ or $\\frac{\\pi }{3}$.",
+     "lines": [
+      {
+       "w": "\\dfrac{5\\pi }{6}=\\pi -\\dfrac{\\pi }{6}\\ \\ \\Rightarrow\\ \\ \\cos\\dfrac{5\\pi }{6}=-\\cos\\dfrac{\\pi }{6}=-\\dfrac{\\sqrt 3}{2}",
+       "kind": "math",
+       "why": "Between $\\frac{\\pi }{2}$ and $\\pi$ the $x$-coordinate is negative."
+      },
+      {
+       "w": "\\dfrac{5\\pi }{4}=\\pi +\\dfrac{\\pi }{4}\\ \\ \\Rightarrow\\ \\ \\sin\\dfrac{5\\pi }{4}=-\\sin\\dfrac{\\pi }{4}=-\\dfrac{\\sqrt 2}{2}",
+       "kind": "math",
+       "why": "Past $\\pi$, the point is below the axis."
+      },
+      {
+       "w": "\\dfrac{11\\pi }{6}=2\\pi -\\dfrac{\\pi }{6}\\ \\ \\Rightarrow\\ \\ \\tan\\dfrac{11\\pi }{6}=-\\tan\\dfrac{\\pi }{6}=-\\dfrac{\\sqrt 3}{3}",
+       "kind": "math",
+       "why": "In the last quarter only cosine is positive."
+      }
+     ],
+     "answer": "$-\\frac{\\sqrt 3}{2}$, $-\\frac{\\sqrt 2}{2}$, $-\\frac{\\sqrt 3}{3}$",
+     "check": "A calculator in radians gives $-0.866$, $-0.707$ and $-0.577$."
+    },
+    {
+     "k": "text",
+     "t": "Often the angle is also used as a number. If $\\mathrm{f}(x)=6x\\sin2x$, then $\\mathrm{f}\\left(\\frac{\\pi }{8}\\right)=6\\times \\frac{\\pi }{8}\\times \\sin\\frac{\\pi }{4}=\\frac{3\\pi }{4}\\times \\frac{\\sqrt 2}{2}=\\frac{3\\sqrt 2\\pi }{8}$. Double the angle inside the sine first, and keep $\\pi$ and the root until the end."
+    },
+    {
+     "k": "text",
+     "t": "The exact values help in any shape containing these angles. If a right-angled triangle has an angle of $\\frac{\\pi }{4}$ and hypotenuse $2+\\sqrt 6$, each shorter side is $(2+\\sqrt 6)\\times \\frac{1}{\\sqrt 2}$. Multiply top and bottom by $\\sqrt 2$ to get $\\frac{2\\sqrt 2+\\sqrt {12}}{2}=\\sqrt 2+\\sqrt 3$. In a “show that”, write every one of these lines and no decimals."
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Solving equations in radians",
+   "codes": [
+    "1.05g",
+    "1.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The method is the same as in degrees. Half a turn is now $\\pi$ and a full turn is $2\\pi$. So $\\sin x$ and $\\cos x$ have period $2\\pi$, and $\\tan x$ has period $\\pi$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Equation",
+      "First answer",
+      "Second answer",
+      "Then"
+     ],
+     "rows": [
+      [
+       "$\\sin x=k$",
+       "$\\alpha =\\sin^{-1}k$",
+       "$\\pi -\\alpha$",
+       "add or subtract $2\\pi$"
+      ],
+      [
+       "$\\cos x=k$",
+       "$\\alpha =\\cos^{-1}k$",
+       "$2\\pi -\\alpha$, or $-\\alpha$",
+       "add or subtract $2\\pi$"
+      ],
+      [
+       "$\\tan x=k$",
+       "$\\alpha =\\tan^{-1}k$",
+       "$\\alpha +\\pi$",
+       "add or subtract $\\pi$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The interval tells you the unit. $0\\le x\\le 2\\pi$ means your answers must be in radians. Give exact multiples of $\\pi$ if $k$ is an exact value, and 3 significant figures if not, unless the question says something else. If it asks for 3 decimal places, write $1.250$ and not $1.25$."
+    },
+    {
+     "k": "example",
+     "title": "Exact answers",
+     "q": "Solve $\\tan2x=-\\sqrt 3$ for $0\\le x\\le \\pi$.",
+     "start": "The angle is $2x$, so double the interval first. $\\sqrt 3$ is an exact value, so the answers will be exact.",
+     "lines": [
+      {
+       "w": "0\\le 2x\\le 2\\pi",
+       "kind": "math",
+       "why": "Double each end."
+      },
+      {
+       "w": "\\tan\\dfrac{\\pi }{3}=\\sqrt 3",
+       "kind": "math",
+       "why": "So $2x$ is $\\frac{\\pi }{3}$ away from the $x$-axis, where tan is negative."
+      },
+      {
+       "w": "2x=\\pi -\\dfrac{\\pi }{3}=\\dfrac{2\\pi }{3},\\qquad2x=2\\pi -\\dfrac{\\pi }{3}=\\dfrac{5\\pi }{3}",
+       "kind": "math",
+       "why": "Tangent is negative in the second and fourth quarters. These are $\\pi$ apart, as they should be."
+      },
+      {
+       "w": "x=\\dfrac{\\pi }{3}\\ \\text{ or }\\ x=\\dfrac{5\\pi }{6}",
+       "kind": "math",
+       "why": "Halve each one."
+      }
+     ],
+     "answer": "$x=\\frac{\\pi }{3}$ or $x=\\frac{5\\pi }{6}$",
+     "check": "$\\tan\\frac{2\\pi }{3}=-1.73$, which is $-\\sqrt 3$."
+    },
+    {
+     "k": "example",
+     "title": "Decimal answers",
+     "q": "Solve $20\\sin x=7$ for $0<x<2\\pi$.",
+     "start": "$\\frac{7}{20}=0.35$ is not an exact value from the table, so use a calculator in radians.",
+     "lines": [
+      {
+       "w": "\\sin x=0.35",
+       "kind": "math",
+       "why": "Divide by 20."
+      },
+      {
+       "w": "x=\\sin^{-1}(0.35)=0.35757\\ldots",
+       "kind": "math",
+       "why": "The calculator must show R."
+      },
+      {
+       "w": "x=\\pi -0.35757\\ldots =2.78402\\ldots",
+       "kind": "math",
+       "why": "The other angle with this sine. Use $\\pi$ here, not 180."
+      },
+      {
+       "w": "x=0.358\\ \\text{ or }\\ x=2.78",
+       "kind": "math",
+       "why": "Three significant figures."
+      }
+     ],
+     "answer": "$x=0.358$ or $x=2.78$",
+     "check": "$20\\sin2.784=7.00$."
+    },
+    {
+     "k": "example",
+     "title": "A shift",
+     "q": "Solve $\\cos\\left(x+\\dfrac{\\pi }{6}\\right)=\\dfrac12$ for $0\\le x\\le 2\\pi$.",
+     "start": "Change the interval for $x+\\frac{\\pi }{6}$ by adding $\\frac{\\pi }{6}$ to both ends.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\pi }{6}\\le x+\\dfrac{\\pi }{6}\\le \\dfrac{13\\pi }{6}",
+       "kind": "math",
+       "why": "$2\\pi +\\frac{\\pi }{6}=\\frac{13\\pi }{6}$."
+      },
+      {
+       "w": "x+\\dfrac{\\pi }{6}=\\dfrac{\\pi }{3}\\ \\text{ or }\\ \\dfrac{5\\pi }{3}",
+       "kind": "math",
+       "why": "$\\cos\\frac{\\pi }{3}=\\frac12$, and $2\\pi -\\frac{\\pi }{3}=\\frac{5\\pi }{3}$. The next is $\\frac{7\\pi }{3}=\\frac{14\\pi }{6}$, which is too big."
+      },
+      {
+       "w": "x=\\dfrac{\\pi }{6}\\ \\text{ or }\\ x=\\dfrac{3\\pi }{2}",
+       "kind": "math",
+       "why": "Subtract $\\frac{\\pi }{6}$. $\\frac{10\\pi }{6}-\\frac{\\pi }{6}=\\frac{9\\pi }{6}=\\frac{3\\pi }{2}$."
+      }
+     ],
+     "answer": "$x=\\frac{\\pi }{6}$ or $x=\\frac{3\\pi }{2}$",
+     "check": "$\\cos\\left(\\frac{3\\pi }{2}+\\frac{\\pi }{6}\\right)=\\cos\\frac{5\\pi }{3}=\\frac12$."
+    },
+    {
+     "k": "text",
+     "t": "If no interval is given, describe every answer. $\\sin3x=0$ means $3x=0,\\pm \\pi ,\\pm 2\\pi ,\\ldots$, so $x=\\frac{k\\pi }{3}$ for every integer $k$. The smallest positive one is $\\frac{\\pi }{3}$."
+    },
+    {
+     "k": "text",
+     "t": "The graphs change only their scale. For $y=a\\sin bx$ with $x$ in radians, the period is $\\frac{2\\pi }{b}$. If one full wave takes $5\\pi$, then $b=\\frac{2\\pi }{5\\pi }=\\frac25$. The points where a wave is at its top, middle or bottom are a quarter of a period apart, which is $\\frac{5\\pi }{4}$ here."
+    },
+    {
+     "k": "trap",
+     "wrong": "Working in degrees and writing $x=20.5^\\circ$ for an interval of $0<x<2\\pi$",
+     "right": "Set the calculator to R and write $x=0.358$",
+     "why": "The interval gives the unit. Converting at the end is allowed, but it adds a step and rounding."
+    }
+   ]
+  },
+  {
+   "id": "sectors",
+   "title": "Arcs and sectors",
+   "codes": [
+    "1.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A sector is a slice of a circle, with two straight edges of length $r$ and one arc. Radians make its formulas short."
+    },
+    {
+     "k": "derive",
+     "title": "Arc length and area",
+     "lines": [
+      {
+       "w": "\\theta =\\dfrac{s}{r}\\ \\ \\Rightarrow\\ \\ s=r\\theta",
+       "kind": "math",
+       "why": "This is the definition of a radian, with $s$ for the arc length."
+      },
+      {
+       "w": "\\dfrac{\\text{sector area}}{\\pi r^2}=\\dfrac{\\theta }{2\\pi }",
+       "kind": "math",
+       "why": "The sector is the same fraction of the whole circle as $\\theta$ is of the full turn, $2\\pi$."
+      },
+      {
+       "w": "\\text{sector area}=\\dfrac{\\theta }{2\\pi }\\times \\pi r^2=\\tfrac12 r^2\\theta",
+       "kind": "math",
+       "why": "The $\\pi$ cancels."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Arc length and sector area",
+     "tex": "s=r\\theta \\qquad\\qquad A=\\tfrac12 r^2\\theta",
+     "t": "$\\theta$ must be in radians. These are not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Finding the angle exactly",
+     "q": "A sector has radius 5 cm and area 15 cm². Show that its angle is $1.2$ radians, and find its perimeter.",
+     "start": "You know $A$ and $r$, so use $A=\\tfrac12 r^2\\theta$ and solve for $\\theta$.",
+     "lines": [
+      {
+       "w": "\\tfrac12 \\times 5^2\\times \\theta =15",
+       "kind": "math",
+       "why": "Put the numbers in.",
+       "mark": "M1"
+      },
+      {
+       "w": "12.5\\theta =15\\ \\ \\Rightarrow\\ \\ \\theta =\\dfrac{15}{12.5}=1.2",
+       "kind": "math",
+       "why": "Divide. Stay in radians. Going through degrees gives a rounded number, which cannot show “exactly 1.2”.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{arc}=5\\times 1.2=6",
+       "kind": "math",
+       "why": "$s=r\\theta$."
+      },
+      {
+       "w": "\\text{perimeter}=6+5+5=16\\text{ cm}",
+       "kind": "math",
+       "why": "The edge of a sector has two radii as well as the arc."
+      }
+     ],
+     "answer": "$\\theta =1.2$, perimeter $16$ cm",
+     "check": "$\\tfrac12 \\times 25\\times 1.2=15$."
+    },
+    {
+     "k": "example",
+     "title": "Two facts, two unknowns",
+     "q": "A sector has arc length 14 cm and area 49 cm². Find its radius and its angle.",
+     "start": "Both $r$ and $\\theta$ are unknown, and each fact gives an equation. $\\tfrac12 r^2\\theta$ contains $r\\theta$, which you know.",
+     "lines": [
+      {
+       "w": "r\\theta =14,\\qquad\\tfrac12 r^2\\theta =49",
+       "kind": "math",
+       "why": "One equation from each fact."
+      },
+      {
+       "w": "\\tfrac12 r\\times (r\\theta )=49",
+       "kind": "math",
+       "why": "Split $r^2\\theta$ into $r\\times r\\theta$."
+      },
+      {
+       "w": "\\tfrac12 r\\times 14=49\\ \\ \\Rightarrow\\ \\ r=7",
+       "kind": "math",
+       "why": "Put 14 in place of $r\\theta$."
+      },
+      {
+       "w": "7\\theta =14\\ \\ \\Rightarrow\\ \\ \\theta =2",
+       "kind": "math",
+       "why": "Use the arc equation. The question asks for both."
+      }
+     ],
+     "answer": "$r=7$ cm, $\\theta =2$ radians",
+     "check": "$\\tfrac12 \\times 49\\times 2=49$."
+    },
+    {
+     "k": "example",
+     "title": "An inequality from a sector",
+     "q": "A sector has radius $r$ cm and perimeter 20 cm. Show that its area is $10r-r^2$ cm². Find the set of values of $r$ for which the area is more than $21$ cm².",
+     "start": "The perimeter gives $r\\theta$ in terms of $r$. Then the area is in $r$ only.",
+     "lines": [
+      {
+       "w": "2r+r\\theta =20\\ \\ \\Rightarrow\\ \\ r\\theta =20-2r",
+       "kind": "math",
+       "why": "Two radii and the arc."
+      },
+      {
+       "w": "A=\\tfrac12 r(r\\theta )=\\tfrac12 r(20-2r)=10r-r^2",
+       "kind": "math",
+       "why": "Replace $r\\theta$, then expand."
+      },
+      {
+       "w": "10r-r^2>21\\ \\ \\Rightarrow\\ \\ r^2-10r+21<0",
+       "kind": "math",
+       "why": "Take everything to the side where the square is positive."
+      },
+      {
+       "w": "(r-3)(r-7)<0",
+       "kind": "math",
+       "why": "Show the factorising."
+      },
+      {
+       "w": "The graph of $y=r^2-10r+21$ is U-shaped, so it is below 0 between its roots.",
+       "kind": "text",
+       "why": "Say how you choose the region."
+      },
+      {
+       "w": "\\{r:3<r<7\\}",
+       "kind": "math",
+       "why": "This is set notation. If a question asks for it, an inequality alone loses the mark."
+      }
+     ],
+     "answer": "$\\{r:3<r<7\\}$",
+     "check": "$r=5$ gives $50-25=25>21$. Also the angle $\\frac{20-2r}{r}$ is less than $2\\pi$ all through this set, so each sector is possible."
+    }
+   ]
+  },
+  {
+   "id": "segments",
+   "title": "Regions made from sectors and triangles",
+   "codes": [
+    "1.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A segment is the piece between a chord and its arc. A chord is a straight line joining two points of the circle. You find a segment by taking a triangle away from a sector."
+    },
+    {
+     "k": "derive",
+     "title": "Area of a segment",
+     "lines": [
+      {
+       "w": "\\text{sector}=\\tfrac12 r^2\\theta",
+       "kind": "math",
+       "why": "The whole slice."
+      },
+      {
+       "w": "\\text{triangle}=\\tfrac12 \\times r\\times r\\times \\sin \\theta =\\tfrac12 r^2\\sin \\theta",
+       "kind": "math",
+       "why": "$\\tfrac12 ab\\sin C$ with both sides equal to $r$ and $\\theta$ between them."
+      },
+      {
+       "w": "\\text{segment}=\\tfrac12 r^2\\theta -\\tfrac12 r^2\\sin \\theta =\\tfrac12 r^2(\\theta -\\sin \\theta )",
+       "kind": "math",
+       "why": "Subtract. You can build this each time, so there is no need to learn it."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Area and perimeter",
+     "q": "A chord $AB$ of a circle with centre $O$ and radius 10 cm has angle $AOB=1.4$ radians. Find the area and the perimeter of the smaller segment.",
+     "start": "The area is sector minus triangle. The edge is one arc and one chord.",
+     "lines": [
+      {
+       "w": "\\text{sector}=\\tfrac12 \\times 100\\times 1.4=70",
+       "kind": "math",
+       "why": "$\\tfrac12 r^2\\theta$."
+      },
+      {
+       "w": "\\text{triangle}=\\tfrac12 \\times 10\\times 10\\times \\sin1.4=49.272\\ldots",
+       "kind": "math",
+       "why": "The calculator must be in radians."
+      },
+      {
+       "w": "\\text{area}=70-49.272\\ldots =20.7\\text{ cm}^2",
+       "kind": "math",
+       "why": "Subtract, and round once."
+      },
+      {
+       "w": "\\text{arc}=10\\times 1.4=14",
+       "kind": "math",
+       "why": "$s=r\\theta$."
+      },
+      {
+       "w": "AB^2=10^2+10^2-2\\times 10\\times 10\\times \\cos1.4\\ \\ \\Rightarrow\\ \\ AB=12.884\\ldots",
+       "kind": "math",
+       "why": "The cosine rule works in radians in the same way."
+      },
+      {
+       "w": "\\text{perimeter}=14+12.884\\ldots =26.9\\text{ cm}",
+       "kind": "math",
+       "why": "The arc and the chord are different lengths. Use each where it is part of the edge."
+      }
+     ],
+     "answer": "$20.7$ cm² and $26.9$ cm",
+     "check": "The chord is shorter than the arc, as a straight line must be."
+    },
+    {
+     "k": "example",
+     "title": "A region outside the circle",
+     "q": "$OAB$ is a sector with radius 6 cm and angle $AOB=0.9$ radians. The tangent at $A$ meets $OB$ extended at $C$. Find the perimeter and the area of the region between the arc $AB$, the line $BC$ and the line $AC$.",
+     "start": "A tangent meets the radius at a right angle. So triangle $OAC$ has a right angle at $A$, with $OA=6$.",
+     "lines": [
+      {
+       "w": "AC=6\\tan0.9=7.5609\\ldots",
+       "kind": "math",
+       "why": "$AC$ is opposite the angle at $O$."
+      },
+      {
+       "w": "OC=\\dfrac{6}{\\cos0.9}=9.6523\\ldots",
+       "kind": "math",
+       "why": "$OA$ is adjacent and $OC$ is the hypotenuse."
+      },
+      {
+       "w": "BC=OC-OB=9.6523\\ldots -6=3.6523\\ldots",
+       "kind": "math",
+       "why": "$B$ is on the circle, so $OB=6$. The edge uses $BC$, not $OC$."
+      },
+      {
+       "w": "\\text{perimeter}=6\\times 0.9+3.6523\\ldots +7.5609\\ldots =16.6\\text{ cm}",
+       "kind": "math",
+       "why": "Arc, then the two straight pieces. Keep all the figures until this line."
+      },
+      {
+       "w": "\\text{area}=\\tfrac12 \\times 6\\times 7.5609\\ldots -\\tfrac12 \\times 36\\times 0.9=6.48\\text{ cm}^2",
+       "kind": "math",
+       "why": "Triangle minus sector."
+      }
+     ],
+     "answer": "$16.6$ cm and $6.48$ cm²",
+     "check": "The triangle’s area is $22.7$ and the sector’s is $16.2$, so the difference is positive and sensible."
+    },
+    {
+     "k": "example",
+     "title": "A condition on the areas",
+     "q": "The chord $AB$ divides sector $OAB$ into a triangle and a segment. The angle $AOB$ is $\\theta$ radians. The area of the triangle is 3 times the area of the segment. Show that $\\theta =\\frac43\\sin \\theta$.",
+     "start": "No radius is given, so call it $r$. It should cancel.",
+     "lines": [
+      {
+       "w": "\\text{triangle}=\\tfrac12 r^2\\sin \\theta ,\\qquad\\text{sector}=\\tfrac12 r^2\\theta",
+       "kind": "math",
+       "why": "Say that $OA=OB=r$, then write both areas."
+      },
+      {
+       "w": "\\text{triangle}=\\tfrac34\\times \\text{sector}",
+       "kind": "math",
+       "why": "The areas are in the ratio $3:1$, so the triangle is 3 parts out of 4."
+      },
+      {
+       "w": "\\tfrac12 r^2\\sin \\theta =\\tfrac34\\times \\tfrac12 r^2\\theta",
+       "kind": "math",
+       "why": "Put the areas in."
+      },
+      {
+       "w": "\\sin \\theta =\\tfrac34\\theta",
+       "kind": "math",
+       "why": "Divide both sides by $\\tfrac12 r^2$, which is not 0."
+      },
+      {
+       "w": "\\theta =\\tfrac43\\sin \\theta",
+       "kind": "math",
+       "why": "Multiply by $\\frac43$. Do one step on each line, because the answer is printed."
+      }
+     ],
+     "answer": "As printed",
+     "check": "$\\theta \\approx 1.28$ fits, since $\\frac43\\sin1.28=1.28$. Then the sector is $0.64r^2$ and the triangle $0.48r^2$, which is three quarters of it."
+    },
+    {
+     "k": "text",
+     "t": "If a point is part of the way along a radius, write its distance as a fraction of $r$. If $M$ is one third of the way from $O$ to $A$, then $OM=\\frac13r$. Triangle $OMB$ has area $\\tfrac12 \\times \\frac13r\\times r\\times \\sin \\theta$. Using $r$ for both sides is a common slip."
+    },
+    {
+     "k": "example",
+     "title": "Angles from coordinates, with an exact area",
+     "q": "The circle $x^2+y^2=16$ passes through $A(4,0)$ and $P(2,2\\sqrt 3)$. Find the exact area of the smaller segment cut off by the chord $AP$.",
+     "start": "The radius is 4. You need angle $AOP$ in radians.",
+     "lines": [
+      {
+       "w": "\\tan AOP=\\dfrac{2\\sqrt 3}{2}=\\sqrt 3\\ \\ \\Rightarrow\\ \\ AOP=\\dfrac{\\pi }{3}",
+       "kind": "math",
+       "why": "$P$ is 2 across and $2\\sqrt 3$ up. $\\tan\\frac{\\pi }{3}=\\sqrt 3$."
+      },
+      {
+       "w": "\\text{sector}=\\tfrac12 \\times 16\\times \\dfrac{\\pi }{3}=\\dfrac{8\\pi }{3}",
+       "kind": "math",
+       "why": "$\\tfrac12 r^2\\theta$."
+      },
+      {
+       "w": "\\text{triangle}=\\tfrac12 \\times 16\\times \\sin\\dfrac{\\pi }{3}=8\\times \\dfrac{\\sqrt 3}{2}=4\\sqrt 3",
+       "kind": "math",
+       "why": "Use the exact sine."
+      },
+      {
+       "w": "\\text{segment}=\\dfrac{8\\pi }{3}-4\\sqrt 3",
+       "kind": "math",
+       "why": "The $\\pi$ part and the root part cannot be combined."
+      }
+     ],
+     "answer": "$\\dfrac{8\\pi }{3}-4\\sqrt 3$",
+     "check": "This is about $8.38-6.93=1.45$, a thin slice."
+    },
+    {
+     "k": "text",
+     "t": "To find an area with an arc for part of its edge, split it into sectors and triangles with their corner at the centre of the circle. Then add and subtract."
+    }
+   ]
+  },
+  {
+   "id": "sandwich",
+   "title": "Why $\\sin \\theta$ is close to $\\theta$",
+   "codes": [
+    "1.05e",
+    "1.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Put your calculator in radians and try a small angle. $\\sin0.1=0.09983\\ldots$ and $\\tan0.1=0.10033\\ldots$. Both are very close to $0.1$ itself. In degrees nothing like this happens. Three areas show why."
+    },
+    {
+     "k": "graph",
+     "title": "Three areas, one inside the next",
+     "t": "The radius is 1. The small triangle fits inside the sector, and the sector fits inside the big right-angled triangle. Drag the angle towards 0. The three areas get closer together.",
+     "x": [
+      -0.25,
+      2.35
+     ],
+     "y": [
+      -0.15,
+      1.6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "θ (radians)",
+       "min": 0.1,
+       "max": 1,
+       "step": 0.02,
+       "value": 0.9
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "t*tan(a)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "0*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "1+0*t",
+       "py": "t*tan(a)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "cos(t)",
+       "py": "sin(t)",
+       "t": [
+        0,
+        "a"
+       ],
+       "color": "blue"
+      },
+      {
+       "px": "1-t*(1-cos(a))",
+       "py": "t*sin(a)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ok"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": "O"
+      },
+      {
+       "x": "1",
+       "y": "0",
+       "label": "A"
+      },
+      {
+       "x": "cos(a)",
+       "y": "sin(a)",
+       "label": "P"
+      },
+      {
+       "x": "1",
+       "y": "tan(a)",
+       "label": "T"
+      }
+     ],
+     "read": [
+      {
+       "label": "area of triangle OAP",
+       "value": "sin(a)/2"
+      },
+      {
+       "label": "area of sector OAP",
+       "value": "a/2"
+      },
+      {
+       "label": "area of triangle OAT",
+       "value": "tan(a)/2"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "Trapping the angle",
+     "q": "$OAP$ is a sector with centre $O$, radius $r$ and angle $\\theta$ radians, where $0<\\theta <\\frac{\\pi }{2}$. The tangent at $A$ meets $OP$ extended at $T$. By comparing areas, show that $\\sin \\theta <\\theta <\\tan \\theta$.",
+     "start": "Find each area, then put them in order of size. The picture gives the order.",
+     "lines": [
+      {
+       "w": "\\text{triangle }OAP=\\tfrac12 r^2\\sin \\theta",
+       "kind": "math",
+       "why": "Two sides of length $r$ with $\\theta$ between them."
+      },
+      {
+       "w": "\\text{sector }OAP=\\tfrac12 r^2\\theta",
+       "kind": "math",
+       "why": "The angle is in radians."
+      },
+      {
+       "w": "AT=r\\tan \\theta",
+       "kind": "math",
+       "why": "The tangent is at right angles to $OA$, so $\\tan\\theta =\\frac{AT}{OA}=\\frac{AT}{r}$."
+      },
+      {
+       "w": "\\text{triangle }OAT=\\tfrac12 \\times r\\times r\\tan \\theta =\\tfrac12 r^2\\tan \\theta",
+       "kind": "math",
+       "why": "Half base times height."
+      },
+      {
+       "w": "\\tfrac12 r^2\\sin \\theta <\\tfrac12 r^2\\theta <\\tfrac12 r^2\\tan \\theta",
+       "kind": "math",
+       "why": "Triangle $OAP$ is inside the sector, and the sector is inside triangle $OAT$. Write this as one line."
+      },
+      {
+       "w": "\\sin \\theta <\\theta <\\tan \\theta",
+       "kind": "math",
+       "why": "Divide by $\\tfrac12 r^2$, which is positive, so the signs stay the same way round."
+      }
+     ],
+     "answer": "As printed",
+     "check": "$\\theta =1$ gives $0.84<1<1.56$."
+    },
+    {
+     "k": "derive",
+     "title": "What happens to $\\dfrac{\\sin \\theta }{\\theta }$",
+     "lines": [
+      {
+       "w": "\\sin \\theta <\\theta <\\dfrac{\\sin \\theta }{\\cos \\theta }",
+       "kind": "math",
+       "why": "$\\tan\\theta =\\frac{\\sin\\theta }{\\cos\\theta }$. Write this step."
+      },
+      {
+       "w": "1<\\dfrac{\\theta }{\\sin \\theta }<\\dfrac{1}{\\cos \\theta }",
+       "kind": "math",
+       "why": "Divide every part by $\\sin\\theta$, which is positive for $0<\\theta <\\frac{\\pi }{2}$."
+      },
+      {
+       "w": "1>\\dfrac{\\sin \\theta }{\\theta }>\\cos \\theta",
+       "kind": "math",
+       "why": "Turn every part over. For positive numbers this reverses the order: $2<4$ but $\\frac12>\\frac14$."
+      },
+      {
+       "w": "\\cos \\theta <\\dfrac{\\sin \\theta }{\\theta }<1",
+       "kind": "math",
+       "why": "The same statement, written from small to large."
+      },
+      {
+       "w": "As $\\theta$ gets close to 0, $\\cos\\theta$ gets close to 1. So $\\dfrac{\\sin\\theta }{\\theta }$ is trapped between 1 and a number that gets close to 1.",
+       "kind": "text",
+       "why": "It has nowhere to go except 1."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The limit",
+     "tex": "\\lim_{\\theta \\to 0}\\dfrac{\\sin \\theta }{\\theta }=1",
+     "t": "$\\lim_{\\theta \\to 0}$ means the value the expression gets as close as you like to when $\\theta$ gets close to 0. You cannot put $\\theta =0$ in, because $\\frac00$ has no value. $\\theta$ must be in radians.",
+     "status": "derive"
+    },
+    {
+     "k": "trap",
+     "wrong": "$1<\\dfrac{\\theta }{\\sin\\theta }<\\dfrac{1}{\\cos\\theta }$, so $1<\\dfrac{\\sin\\theta }{\\theta }<\\cos\\theta$",
+     "right": "$\\cos\\theta <\\dfrac{\\sin\\theta }{\\theta }<1$",
+     "why": "Turning positive fractions over reverses the inequality signs as well."
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "title": "Small angle approximations",
+   "codes": [
+    "1.05e"
+   ],
+   "blocks": [
+    {
+     "k": "derive",
+     "title": "Where the three come from",
+     "lines": [
+      {
+       "w": "\\sin \\theta \\approx \\theta",
+       "kind": "math",
+       "why": "$\\frac{\\sin\\theta }{\\theta }$ is close to 1 when $\\theta$ is small, so the top is close to the bottom."
+      },
+      {
+       "w": "\\cos^2\\theta =1-\\sin^2\\theta \\approx 1-\\theta ^2",
+       "kind": "math",
+       "why": "Use $\\sin^2\\theta +\\cos^2\\theta =1$ to get cosine."
+      },
+      {
+       "w": "\\left(1-\\tfrac12 \\theta ^2\\right)^2=1-\\theta ^2+\\tfrac14\\theta ^4\\approx 1-\\theta ^2",
+       "kind": "math",
+       "why": "If $\\theta =0.1$, then $\\theta ^2=0.01$ but $\\frac14\\theta ^4=0.000\\,025$. The last term is far too small to matter."
+      },
+      {
+       "w": "\\cos \\theta \\approx 1-\\tfrac12 \\theta ^2",
+       "kind": "math",
+       "why": "So $1-\\tfrac12 \\theta ^2$ is the positive number whose square is about $1-\\theta ^2$."
+      },
+      {
+       "w": "\\tan \\theta =\\dfrac{\\sin \\theta }{\\cos \\theta }\\approx \\theta",
+       "kind": "math",
+       "why": "The top is about $\\theta$ and the bottom is about 1."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Small angle approximations",
+     "tex": "\\sin \\theta \\approx \\theta \\qquad\\cos \\theta \\approx 1-\\tfrac12 \\theta ^2\\qquad\\tan \\theta \\approx \\theta",
+     "t": "$\\theta$ must be small and in radians. These are in the formulae booklet. The sign $\\approx$ means “is approximately equal to”.",
+     "status": "given"
+    },
+    {
+     "k": "graph",
+     "title": "How good are they?",
+     "t": "Drag $\\theta$. The solid curves are $\\sin x$ and $\\cos x$. The dashed ones are $x$ and $1-\\tfrac12 x^2$. Near 0 you cannot tell them apart. By $\\theta =1$ the gap for sine is large.",
+     "x": [
+      0,
+      1.6
+     ],
+     "y": [
+      -0.2,
+      1.6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "θ (radians)",
+       "min": 0,
+       "max": 1.5,
+       "step": 0.01,
+       "value": 0.3
+      }
+     ],
+     "curves": [
+      {
+       "y": "sin(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "dash": true,
+       "color": "blue"
+      },
+      {
+       "y": "cos(x)",
+       "color": "red"
+      },
+      {
+       "y": "1-x^2/2",
+       "dash": true,
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "sin(a)",
+       "label": ""
+      },
+      {
+       "x": "a",
+       "y": "cos(a)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "sin θ",
+       "value": "sin(a)"
+      },
+      {
+       "label": "θ minus sin θ",
+       "value": "a-sin(a)"
+      },
+      {
+       "label": "cos θ",
+       "value": "cos(a)"
+      },
+      {
+       "label": "cos θ minus (1 − ½θ²)",
+       "value": "cos(a)-1+a^2/2"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To approximate an expression",
+     "items": [
+      "Replace each $\\sin$, $\\cos$ and $\\tan$. If the angle is $3\\theta$, use $3\\theta$ in every place: $\\sin3\\theta \\approx 3\\theta$ and $\\cos3\\theta \\approx 1-\\tfrac12 (3\\theta )^2$.",
+      "Expand the brackets in full.",
+      "Leave out powers higher than the question wants, and say why.",
+      "Use $\\approx$ from the first replacement on."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reaching a quadratic",
+     "q": "Show that, when $\\theta$ is small, $4\\cos \\theta -(1+\\sin \\theta )^2\\approx 3-2\\theta -3\\theta ^2$. Hence find an approximate solution of $4\\cos \\theta -(1+\\sin \\theta )^2=20\\tan \\theta$.",
+     "start": "Replace first, then expand. “Hence” means use the quadratic from the first part.",
+     "lines": [
+      {
+       "w": "4\\cos \\theta -(1+\\sin \\theta )^2\\approx 4\\left(1-\\tfrac12 \\theta ^2\\right)-(1+\\theta )^2",
+       "kind": "math",
+       "why": "Replace both, and show this line before you expand.",
+       "mark": "M1"
+      },
+      {
+       "w": "=4-2\\theta ^2-(1+2\\theta +\\theta ^2)",
+       "kind": "math",
+       "why": "$(1+\\theta )^2=1+2\\theta +\\theta ^2$. Keep it in a bracket.",
+       "mark": "A1"
+      },
+      {
+       "w": "=3-2\\theta -3\\theta ^2",
+       "kind": "math",
+       "why": "The minus sign changes all three signs in the bracket.",
+       "mark": "A1"
+      },
+      {
+       "w": "3-2\\theta -3\\theta ^2=20\\theta",
+       "kind": "math",
+       "why": "$\\tan\\theta \\approx \\theta$ on the right-hand side."
+      },
+      {
+       "w": "3\\theta ^2+22\\theta -3=0\\ \\ \\Rightarrow\\ \\ \\theta =\\dfrac{-22\\pm \\sqrt{22^2+36}}{6}",
+       "kind": "math",
+       "why": "Collect, then use the quadratic formula."
+      },
+      {
+       "w": "\\theta =0.134",
+       "kind": "math",
+       "why": "The other root is $-7.47$. It is not small, so the approximations do not apply there."
+      }
+     ],
+     "answer": "$\\theta \\approx 0.134$",
+     "check": "Solving the original equation on a calculator gives $0.1333$. Both are $0.13$ to 2 decimal places."
+    },
+    {
+     "k": "example",
+     "title": "A $\\theta ^4$ term",
+     "q": "Show that, when $\\theta$ is small, $3\\cos^2\\theta -\\sin^2\\theta \\approx 3-4\\theta ^2$.",
+     "start": "$\\cos^2\\theta$ means the whole of $1-\\tfrac12 \\theta ^2$ is squared.",
+     "lines": [
+      {
+       "w": "3\\cos^2\\theta -\\sin^2\\theta \\approx 3\\left(1-\\tfrac12 \\theta ^2\\right)^2-\\theta ^2",
+       "kind": "math",
+       "why": "Replace, keeping the bracket."
+      },
+      {
+       "w": "=3\\left(1-\\theta ^2+\\tfrac14\\theta ^4\\right)-\\theta ^2",
+       "kind": "math",
+       "why": "The middle term is $2\\times \\left(-\\tfrac12 \\theta ^2\\right)=-\\theta ^2$."
+      },
+      {
+       "w": "=3-4\\theta ^2+\\tfrac34\\theta ^4",
+       "kind": "math",
+       "why": "Expand and collect."
+      },
+      {
+       "w": "$\\theta$ is small, so $\\theta ^4$ is very small compared with $\\theta ^2$ and can be ignored.",
+       "kind": "text",
+       "why": "Write this sentence. Dropping the term in silence can lose a mark."
+      },
+      {
+       "w": "3\\cos^2\\theta -\\sin^2\\theta \\approx 3-4\\theta ^2",
+       "kind": "math",
+       "why": "Finish on the printed line."
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $\\theta =0.1$ the left is $2.96015$ and the right is $2.96$."
+    },
+    {
+     "k": "example",
+     "title": "Fractions and multiple angles",
+     "q": "When $\\theta$ is small, find approximations for (a) $\\dfrac{1-\\cos4\\theta }{\\theta \\sin3\\theta }$, (b) $\\dfrac{\\tan2\\theta }{3+\\cos\\theta }$, ignoring $\\theta ^3$ and higher powers.",
+     "start": "Use the whole angle inside each function.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad1-\\cos4\\theta \\approx 1-\\left(1-\\tfrac12 (4\\theta )^2\\right)=8\\theta ^2",
+       "kind": "math",
+       "why": "$(4\\theta )^2=16\\theta ^2$, not $4\\theta ^2$."
+      },
+      {
+       "w": "\\dfrac{1-\\cos4\\theta }{\\theta \\sin3\\theta }\\approx \\dfrac{8\\theta ^2}{\\theta \\times 3\\theta }=\\dfrac83",
+       "kind": "math",
+       "why": "$\\theta ^2$ cancels. The value gets close to $\\frac83$ as $\\theta$ gets close to 0."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\dfrac{\\tan2\\theta }{3+\\cos \\theta }\\approx \\dfrac{2\\theta }{4-\\tfrac12 \\theta ^2}",
+       "kind": "math",
+       "why": "$3+1-\\tfrac12 \\theta ^2=4-\\tfrac12 \\theta ^2$."
+      },
+      {
+       "w": "\\approx \\dfrac{2\\theta }{4}=\\dfrac{\\theta }{2}",
+       "kind": "math",
+       "why": "Compare $\\frac{\\theta }{2}$ with it: $\\frac{\\theta }{2}\\left(4-\\tfrac12 \\theta ^2\\right)=2\\theta -\\frac14\\theta ^3$. The only difference is a $\\theta ^3$ term, which you were told to ignore."
+      }
+     ],
+     "answer": "(a) $\\frac83$ (b) $\\frac{\\theta }{2}$",
+     "check": "At $\\theta =0.01$, (a) is $2.6667$ and (b) is $0.0050$."
+    },
+    {
+     "k": "text",
+     "t": "You may be asked how good an estimate is. Give both values and compare them. For example: “The estimate is $0.134$ and the true root is $0.133$. Both round to $0.13$, so the estimate is correct to 2 decimal places.” Finding the estimate alone does not answer that question."
+    },
+    {
+     "k": "text",
+     "t": "For a percentage error, use $\\frac{\\text{estimate}-\\text{true}}{\\text{true}}\\times 100$. For $10^\\circ$, first change to radians: $\\theta =\\frac{\\pi }{18}=0.17453\\ldots$. The true sine is $0.17364\\ldots$. So using $\\sin\\theta \\approx \\theta$ gives an error of about $0.51\\%$."
+    },
+    {
+     "k": "text",
+     "t": "You will also use these with $h$ in place of $\\theta$, to find gradients of $\\sin x$ and $\\cos x$ in Differentiation rules. For small $h$, $\\frac{\\sin h}{h}\\approx 1$. Also $\\frac{\\cos h-1}{h}\\approx \\frac{-\\tfrac12 h^2}{h}=-\\tfrac12 h$, which gets close to 0."
+    },
+    {
+     "k": "beyond",
+     "t": "$1-\\tfrac12 \\theta ^2$ is the start of a pattern that never ends: $\\cos\\theta =1-\\frac{\\theta ^2}{2}+\\frac{\\theta ^4}{24}-\\ldots$, and $\\sin\\theta =\\theta -\\frac{\\theta ^3}{6}+\\ldots$. The approximations keep only the first terms. That is why sine is good to about $\\frac{\\theta ^3}{6}$, and why there is no fixed cut-off for “small”. These longer patterns are not in this course."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Angle, radius or area of a sector",
+    "asked": "“Show that the angle is $0.8$ radians”, or “find the values of $r$ and $\\theta$”.",
+    "do": [
+     "Write $r\\theta =\\dots$ or $\\tfrac12 r^2\\theta =\\dots$ with the numbers in.",
+     "With two unknowns, put $r\\theta$ into $\\tfrac12 r(r\\theta )$.",
+     "Stay in radians and keep exact values.",
+     "Give everything that was asked for."
+    ],
+    "refs": [
+     "p1-jun2025 6(a)",
+     "p1-specimen 4(a)"
+    ]
+   },
+   {
+    "name": "A sector with an inequality",
+    "asked": "“The area is less than ... Find the set of possible values of $x$.”",
+    "do": [
+     "Put the letters into $\\tfrac12 r^2\\theta$ and expand.",
+     "Collect on one side and show the factorising.",
+     "Use the shape of the graph to choose the region.",
+     "Write the answer in the notation asked for, such as $\\{x:a<x<b\\}$."
+    ],
+    "refs": [
+     "p3-jun2024 2"
+    ]
+   },
+   {
+    "name": "A segment, or two areas compared",
+    "asked": "“Show that $\\theta =0.4+\\sin \\theta$”, or “the areas are in the ratio $2:3$”.",
+    "do": [
+     "Sector $\\tfrac12 r^2\\theta$. Triangle $\\tfrac12 ab\\sin\\theta$ with the correct two sides.",
+     "If no radius is given, call it $r$.",
+     "Write the condition as an equation, turning a ratio into a fraction of the whole.",
+     "Rearrange one step at a time to the printed line."
+    ],
+    "refs": [
+     "p1-jun2019 10(a)",
+     "p1-jun2022 10(a)",
+     "p1-specimen 4(b)"
+    ]
+   },
+   {
+    "name": "Length round a mixed region",
+    "asked": "“Find the perimeter of the region bounded by the arc and the lines.”",
+    "do": [
+     "List the pieces of the edge.",
+     "Arcs use $r\\theta$. Straight pieces use the sine rule, cosine rule or a subtraction.",
+     "Add full values and round once."
+    ],
+    "refs": [
+     "p1-jun2025 6(b)",
+     "p1-jun2025 6(c)"
+    ]
+   },
+   {
+    "name": "Exact area with part of a circle",
+    "asked": "“Show that the shaded area is $\\dfrac{a\\sqrt b}{c}-\\dfrac{d\\pi}{e}$.”",
+    "do": [
+     "Find the angle at the centre from the coordinates, in terms of $\\pi$.",
+     "Split the region into sectors and triangles.",
+     "Keep $\\pi$ and roots all the way."
+    ],
+    "refs": [
+     "p2-specimen 5(b)",
+     "p3-specimen 8(a)"
+    ]
+   },
+   {
+    "name": "Approximate an expression for small angles",
+    "asked": "“Show that, for small $\\theta$, ... $\\approx 3-2\\theta$.”",
+    "do": [
+     "Replace each function and show that line.",
+     "Expand the brackets in full.",
+     "Say why you ignore a high power.",
+     "Finish on the printed line."
+    ],
+    "refs": [
+     "p1-nov2020 1(a)",
+     "p3-specimen 4"
+    ]
+   },
+   {
+    "name": "Use an approximation to solve or compare",
+    "asked": "“Hence find an approximate solution”, or “show that this is accurate to 2 decimal places”.",
+    "do": [
+     "Replace every function in the equation.",
+     "Solve the simpler equation. Keep only the small root.",
+     "If asked about accuracy, write both values and compare them."
+    ],
+    "refs": [
+     "p1-nov2020 1(b)",
+     "p3-jun2024 4(b)(ii)"
+    ]
+   },
+   {
+    "name": "Compare $\\sin\\theta$, $\\theta$ and $\\tan\\theta$",
+    "asked": "“By considering areas, show that ...”, then “hence write down an inequality” or “state the limit”.",
+    "do": [
+     "Write all three areas, naming each shape.",
+     "Put them in one line, in order.",
+     "Write $\\tan\\theta =\\frac{\\sin\\theta }{\\cos\\theta }$ before dividing.",
+     "Reverse the signs when you turn fractions over."
+    ],
+    "refs": [
+     "p3-jun2025 6(b)",
+     "p3-jun2025 6(c)(i)",
+     "p3-jun2025 6(c)(ii)"
+    ]
+   },
+   {
+    "name": "Solve an equation in radians",
+    "asked": "An interval such as $0\\le x\\le 2\\pi$.",
+    "do": [
+     "Set the calculator to R.",
+     "Change the interval if the angle is $2x$ or has a shift.",
+     "Use $\\pi$ for half a turn and $2\\pi$ for a full turn.",
+     "Give exact multiples of $\\pi$ if you can."
+    ],
+    "refs": [
+     "p2-nov2020 4",
+     "p3-jun2024 4(b)(i)",
+     "p3-jun2019 5(b)",
+     "p1-jun2024 11(a)",
+     "p2-jun2023 5(a)(i)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a high power can be dropped",
+    "write": "$\\theta$ is small, so $\\theta ^4$ is very small compared with $\\theta ^2$ and can be ignored.",
+    "why": "It gives the reason and names the terms compared."
+   },
+   {
+    "for": "How accurate an estimate is",
+    "write": "The estimate is $0.134$ and the true root is $0.133$. Both are $0.13$ to 2 decimal places, so the estimate is correct to 2 decimal places.",
+    "why": "It gives both numbers, compares them, and answers in the words of the question."
+   },
+   {
+    "for": "Why areas are in order",
+    "write": "Triangle $OAP$ is inside the sector, and the sector is inside triangle $OAT$, so $\\tfrac12 r^2\\sin\\theta <\\tfrac12 r^2\\theta <\\tfrac12 r^2\\tan\\theta$.",
+    "why": "The order comes from the picture, and all three areas are on one line."
+   },
+   {
+    "for": "Why the limit is 1",
+    "write": "$\\cos\\theta <\\dfrac{\\sin\\theta }{\\theta }<1$. As $\\theta \\to 0$, $\\cos\\theta \\to 1$, so $\\dfrac{\\sin\\theta }{\\theta }\\to 1$.",
+    "why": "It uses both ends of the inequality."
+   },
+   {
+    "for": "Why a root is rejected",
+    "write": "$\\theta =-7.47$ is not small, so the approximations are not valid there.",
+    "why": "It links the rejection to the condition for using them."
+   },
+   {
+    "for": "Choosing the region of an inequality",
+    "write": "The graph of $y=r^2-10r+21$ is U-shaped, so it is negative between $r=3$ and $r=7$.",
+    "why": "It says why the answer is between the roots."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Using the degree formulas, or putting degrees into $\\tfrac12 r^2\\theta$",
+    "fix": "$s=r\\theta$ and $\\tfrac12 r^2\\theta$ work only in radians. Change the angle first.",
+    "refs": [
+     "p1-specimen 4(a)",
+     "p3-jun2024 2"
+    ]
+   },
+   {
+    "slip": "Leaving the calculator in degrees",
+    "fix": "Check that $\\sin\\frac{\\pi }{2}$ gives 1 before you start.",
+    "refs": [
+     "p1-specimen 4(b)",
+     "p1-jun2025 6(b)"
+    ]
+   },
+   {
+    "slip": "Going through degrees to show an exact angle",
+    "fix": "Work in radians from start to finish, so nothing is rounded.",
+    "refs": [
+     "p1-jun2025 6(a)"
+    ]
+   },
+   {
+    "slip": "Using $r$ for both sides of a triangle when one side is only part of the radius",
+    "fix": "Write the part as a fraction, such as $\\tfrac12 r$.",
+    "refs": [
+     "p1-jun2022 10(a)"
+    ]
+   },
+   {
+    "slip": "Turning a ratio into the wrong fraction",
+    "fix": "In a ratio $2:3$ the first part is $\\frac25$ of the whole, not $\\frac23$.",
+    "refs": [
+     "p1-jun2022 10(a)"
+    ]
+   },
+   {
+    "slip": "Doing several steps at once towards a printed answer",
+    "fix": "Write one step on each line. The marks are for the route.",
+    "refs": [
+     "p1-jun2019 10(a)",
+     "p1-jun2022 10(a)"
+    ]
+   },
+   {
+    "slip": "Writing the final approximation without showing the replacement",
+    "fix": "Write the line with $1-\\tfrac12 \\theta ^2$ and $\\theta$ in it before you expand.",
+    "refs": [
+     "p1-nov2020 1(a)"
+    ]
+   },
+   {
+    "slip": "Squaring $1-\\tfrac12 \\theta ^2$ as $1-\\frac14\\theta ^4$",
+    "fix": "There is a middle term: $1-\\theta ^2+\\frac14\\theta ^4$.",
+    "refs": [
+     "p3-specimen 4"
+    ]
+   },
+   {
+    "slip": "Dropping $\\theta ^4$ without a reason",
+    "fix": "Say that it is very small compared with $\\theta ^2$.",
+    "refs": [
+     "p3-specimen 4"
+    ]
+   },
+   {
+    "slip": "Finding the estimate and stopping",
+    "fix": "If the question mentions accuracy, compare with the true value.",
+    "refs": [
+     "p3-jun2024 4(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Turning fractions over but not the inequality signs",
+    "fix": "Test with numbers: $2<4$ but $\\frac12>\\frac14$.",
+    "refs": [
+     "p3-jun2025 6(c)(i)"
+    ]
+   },
+   {
+    "slip": "Giving an interval when set notation is asked for",
+    "fix": "Write $\\{x:3<x<7\\}$.",
+    "refs": [
+     "p3-jun2024 2"
+    ]
+   },
+   {
+    "slip": "Writing $1.47$ when 3 decimal places are asked for",
+    "fix": "Write $1.470$. The final 0 shows the accuracy.",
+    "refs": [
+     "p3-jun2024 4(b)(i)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A sector has arc length 18 cm and area 81 cm². Find the radius. What do you do first?",
+   "options": [
+    "Write $r\\theta =18$ and $\\tfrac12 r^2\\theta =81$",
+    "Work out $81\\div 18$",
+    "Use $2\\pi r=18$",
+    "Change 18 into degrees"
+   ],
+   "right": 0,
+   "why": "Then $\\tfrac12 r\\times 18=81$, so $r=9$.",
+   "wrong": {
+    "1": "This gives $4.5$, which is half of $r$. It only helps once you know why.",
+    "2": "18 is the length of the arc, not of the whole circle.",
+    "3": "18 is a length, not an angle."
+   }
+  },
+  {
+   "q": "A chord makes an angle of $1.1$ radians at the centre of a circle of radius 9. Find the area of the segment. What do you do first?",
+   "options": [
+    "Find the length of the chord",
+    "Use half of the radius squared as the area",
+    "Find the area of the sector and the area of the triangle",
+    "Find $\\pi \\times 9^2$ and halve it"
+   ],
+   "right": 2,
+   "why": "The segment is the sector with the triangle taken away.",
+   "wrong": {
+    "0": "The chord is not needed for the area.",
+    "1": "That leaves out the angle.",
+    "3": "That is a semicircle."
+   }
+  },
+  {
+   "q": "Solve $\\cos2x=0.6$ for $0\\le x\\le \\pi$. What do you do first?",
+   "options": [
+    "Set the calculator to degrees",
+    "Write $0\\le 2x\\le 2\\pi$ and use radians",
+    "Divide $0.6$ by 2",
+    "Write $\\cos2x=2\\cos x$"
+   ],
+   "right": 1,
+   "why": "The interval is in radians, and doubling it shows how many answers to look for.",
+   "wrong": {
+    "0": "The interval contains $\\pi$, so the answers must be in radians.",
+    "2": "The 2 is inside the cosine and cannot be divided out yet.",
+    "3": "These are different functions."
+   }
+  },
+  {
+   "q": "$\\theta$ is small. Approximate $\\cos5\\theta$. What do you write?",
+   "options": [
+    "$5\\left(1-\\tfrac12 \\theta ^2\\right)$",
+    "$1-\\frac52\\theta ^2$",
+    "$1-5\\theta$",
+    "$1-\\tfrac12 (5\\theta )^2$"
+   ],
+   "right": 3,
+   "why": "The angle is $5\\theta$, so the whole of $5\\theta$ is squared. This gives $1-\\frac{25}{2}\\theta ^2$.",
+   "wrong": {
+    "0": "The 5 multiplies the angle, not the cosine.",
+    "1": "This squares $\\theta$ but not the 5.",
+    "2": "Cosine has no $\\theta$ term. Its first change is a square."
+   }
+  },
+  {
+   "q": "Show that $5\\cos^2\\theta -2\\approx 3-5\\theta ^2$ for small $\\theta$. What do you do first?",
+   "options": [
+    "Put $\\theta =0.1$ into both sides",
+    "Write $5\\left(1-\\tfrac12 \\theta ^2\\right)^2-2$ and expand",
+    "Write $\\cos^2\\theta \\approx 1-\\tfrac12 \\theta ^4$",
+    "Divide both sides by 5"
+   ],
+   "right": 1,
+   "why": "Then $5\\left(1-\\theta ^2+\\frac14\\theta ^4\\right)-2$, and you can ignore the $\\theta ^4$ term with a reason.",
+   "wrong": {
+    "0": "One value is a check, not a proof.",
+    "2": "Squaring $1-\\tfrac12 \\theta ^2$ does not give that. There is a middle term.",
+    "3": "You should start from one side and work to the other."
+   }
+  },
+  {
+   "q": "Find the perimeter of a region bounded by an arc, a chord of a different triangle, and part of a radius. What do you do first?",
+   "options": [
+    "Find the area of the region",
+    "Add the two radii",
+    "List each piece of the edge and how to find it",
+    "Use the longest side only"
+   ],
+   "right": 2,
+   "why": "Each piece needs its own method. A list stops you using a line that is not on the edge.",
+   "wrong": {
+    "0": "Area does not give the perimeter.",
+    "1": "The whole radii may not be part of the edge.",
+    "3": "A perimeter needs every piece."
+   }
+  },
+  {
+   "q": "You have shown that $1<\\dfrac{x}{\\sin x}<\\dfrac{1}{\\cos x}$. Write an inequality for $\\dfrac{\\sin x}{x}$. What do you do?",
+   "options": [
+    "Turn each part over and keep the signs",
+    "Turn each part over and reverse the signs",
+    "Multiply every part by $x$",
+    "Take square roots"
+   ],
+   "right": 1,
+   "why": "For positive numbers a bigger number has a smaller reciprocal. This gives $\\cos x<\\frac{\\sin x}{x}<1$.",
+   "wrong": {
+    "0": "It would say that $1$ is less than $\\cos x$, which is false.",
+    "2": "That does not produce $\\frac{\\sin x}{x}$.",
+    "3": "There are no squares here."
+   }
+  },
+  {
+   "q": "In a sector with centre $O$ and radius $r$, $M$ is on $OA$ with $OM=\\frac14OA$. Find the area of triangle $OMB$, where angle $AOB=\\theta$. What do you write?",
+   "options": [
+    "$\\tfrac12 r^2\\sin\\theta$",
+    "$\\tfrac12 r^2\\theta$",
+    "$\\frac14r^2\\theta$",
+    "$\\tfrac12 \\times \\frac14r\\times r\\sin\\theta$"
+   ],
+   "right": 3,
+   "why": "The two sides at $O$ are $OM=\\frac14r$ and $OB=r$.",
+   "wrong": {
+    "0": "This uses $OA$ in place of $OM$.",
+    "1": "This is the sector, not the triangle.",
+    "2": "This has no sine in it, so it cannot be a triangle found from two sides and an angle."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What is 1 radian?",
+   "back": "The angle at the centre of a circle that cuts off an arc equal in length to the radius.",
+   "status": "learn"
+  },
+  {
+   "front": "Degrees and radians",
+   "back": "$180^\\circ =\\pi$ radians",
+   "status": "learn"
+  },
+  {
+   "front": "Arc length",
+   "back": "$s=r\\theta$, with $\\theta$ in radians. Not in the booklet.",
+   "status": "learn"
+  },
+  {
+   "front": "Area of a sector",
+   "back": "$\\tfrac12 r^2\\theta$, with $\\theta$ in radians. Not in the booklet.",
+   "status": "learn"
+  },
+  {
+   "front": "Area of a segment",
+   "back": "$\\tfrac12 r^2\\theta -\\tfrac12 r^2\\sin\\theta$: sector minus triangle.",
+   "status": "derive"
+  },
+  {
+   "front": "Small angle approximations",
+   "back": "$\\sin\\theta \\approx \\theta$, $\\cos\\theta \\approx 1-\\tfrac12 \\theta ^2$, $\\tan\\theta \\approx \\theta$, with $\\theta$ in radians.",
+   "status": "given"
+  },
+  {
+   "front": "$\\cos k\\theta$ for small $\\theta$",
+   "back": "$1-\\tfrac12 (k\\theta )^2=1-\\tfrac12 k^2\\theta ^2$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\lim_{\\theta \\to 0}\\dfrac{\\sin\\theta }{\\theta }$",
+   "back": "$1$, because $\\cos\\theta <\\frac{\\sin\\theta }{\\theta }<1$ and $\\cos\\theta \\to 1$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\sin$, $\\cos$ and $\\tan$ of $\\frac{\\pi }{6}$",
+   "back": "$\\frac12$, $\\frac{\\sqrt 3}{2}$, $\\frac{\\sqrt 3}{3}$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\sin$, $\\cos$ and $\\tan$ of $\\frac{\\pi }{4}$",
+   "back": "$\\frac{\\sqrt 2}{2}$, $\\frac{\\sqrt 2}{2}$, $1$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\sin$, $\\cos$ and $\\tan$ of $\\frac{\\pi }{3}$",
+   "back": "$\\frac{\\sqrt 3}{2}$, $\\frac12$, $\\sqrt 3$",
+   "status": "derive"
+  },
+  {
+   "front": "Second solution in radians for $\\sin x=k$, $\\cos x=k$, $\\tan x=k$",
+   "back": "$\\pi -\\alpha$, $2\\pi -\\alpha$ and $\\pi +\\alpha$",
+   "status": "derive"
+  },
+  {
+   "front": "Period of $\\sin bx$ when $x$ is in radians",
+   "back": "$\\frac{2\\pi }{b}$",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2019 10(a)": [
+   "segments",
+   "sectors"
+  ],
+  "p1-jun2022 10(a)": [
+   "segments",
+   "sectors"
+  ],
+  "p1-specimen 4(b)": [
+   "segments",
+   "sectors"
+  ],
+  "p2-specimen 5(b)": [
+   "segments",
+   "values"
+  ],
+  "p1-jun2025 6(a)": [
+   "sectors"
+  ],
+  "p1-specimen 4(a)": [
+   "sectors"
+  ],
+  "p3-jun2024 2": [
+   "sectors"
+  ],
+  "p1-jun2025 6(b)": [
+   "segments",
+   "sectors"
+  ],
+  "p1-jun2025 6(c)": [
+   "segments",
+   "sectors"
+  ],
+  "p1-nov2020 1(a)": [
+   "small"
+  ],
+  "p1-nov2020 1(b)": [
+   "small"
+  ],
+  "p3-specimen 4": [
+   "small"
+  ],
+  "p3-jun2024 4(b)(ii)": [
+   "small"
+  ],
+  "p3-jun2025 6(b)": [
+   "sandwich"
+  ],
+  "p3-jun2025 6(c)(i)": [
+   "sandwich"
+  ],
+  "p3-jun2025 6(c)(ii)": [
+   "sandwich"
+  ],
+  "p2-nov2021 7": [
+   "small",
+   "sandwich"
+  ],
+  "p1-jun2023 7(b)": [
+   "values"
+  ],
+  "p1-jun2022 9": [
+   "values"
+  ],
+  "p1-jun2025 12(b)": [
+   "values"
+  ],
+  "p2-jun2019 3(b)": [
+   "values"
+  ],
+  "p2-jun2022 3(c)": [
+   "values"
+  ],
+  "p2-jun2023 5(b)": [
+   "values"
+  ],
+  "p2-nov2020 6": [
+   "values"
+  ],
+  "p3-jun2018 6(i)": [
+   "values"
+  ],
+  "p3-jun2019 4(c)": [
+   "values"
+  ],
+  "p3-jun2019 11(a)": [
+   "values"
+  ],
+  "p3-specimen 8(a)": [
+   "values"
+  ],
+  "p3-specimen 8(b)": [
+   "values"
+  ],
+  "p1-jun2019 9(a)": [
+   "equations"
+  ],
+  "p1-specimen 12(c)": [
+   "equations"
+  ],
+  "p3-jun2019 5(b)": [
+   "equations"
+  ],
+  "p3-jun2024 4(b)(i)": [
+   "equations"
+  ],
+  "p1-jun2024 11(a)": [
+   "equations"
+  ],
+  "p1-jun2026 8(b)(ii)": [
+   "equations"
+  ],
+  "p1-jun2026 8(a)(i)": [
+   "equations"
+  ],
+  "p1-jun2026 8(a)(ii)": [
+   "equations"
+  ],
+  "p3-nov2021 5(a)": [
+   "equations"
+  ],
+  "p1-jun2024 11(b)": [
+   "equations",
+   "values"
+  ],
+  "p1-nov2021 8(c)": [
+   "equations",
+   "values"
+  ],
+  "p2-jun2023 5(a)(i)": [
+   "equations",
+   "values"
+  ],
+  "p2-nov2020 4": [
+   "equations",
+   "values"
+  ],
+  "p3-jun2023 6(a)": [
+   "equations",
+   "values"
+  ],
+  "p1-nov2021 8(b)(i)": [
+   "radian"
+  ],
+  "p3-nov2021 6(c)": [
+   "radian"
+  ]
+ }
+}

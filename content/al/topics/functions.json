@@ -1,0 +1,2880 @@
+{
+ "id": "functions",
+ "title": "Functions",
+ "intro": "A function takes an input and gives exactly one output. This page shows how to describe functions, join them together and reverse them, and then how to use them to model real situations.",
+ "before": [
+  {
+   "topic": "quadratics",
+   "what": "Completing the square, the discriminant, and solving a quadratic in disguise."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving a quadratic inequality with a sketch, and simultaneous equations."
+  },
+  {
+   "topic": "graphs",
+   "what": "The shapes of the standard graphs, asymptotes, and moving or stretching a graph."
+  }
+ ],
+ "sections": [
+  {
+   "id": "what",
+   "title": "What a function is",
+   "codes": [
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take the rule “square it, then subtract 3”. Put in 4 and you get $4^2-3=13$. Put in $-4$ and you also get 13. Whatever number you choose, the rule gives one answer, and never a choice of answers. That is what makes it a function."
+    },
+    {
+     "k": "def",
+     "term": "Function",
+     "t": "A rule, together with a set of allowed inputs, that gives exactly one output for each input. This is a definition. You will also see the word mapping, which means any rule linking inputs to outputs, whether or not it is a function."
+    },
+    {
+     "k": "def",
+     "term": "Domain, image and range",
+     "t": "The domain is the set of allowed inputs. The output from one input is the image of that input. The range is the set of all the outputs you can get."
+    },
+    {
+     "k": "text",
+     "t": "We write the rule as $\\mathrm{f}(x)=x^2-3$, read “f of $x$”. You may also see $\\mathrm{f}:x\\mapsto x^2-3$, which means the same. The $x$ only marks where the input goes. Replace it, in every place, by whatever is in the brackets."
+    },
+    {
+     "k": "example",
+     "title": "Different things in the brackets",
+     "q": "$\\mathrm{f}(x)=x^2-3x$. Find $\\mathrm{f}(-2)$ and $\\mathrm{f}(a+1)$.",
+     "start": "Put a bracket round the new input before you do anything else.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(-2)=(-2)^2-3(-2)=4+6=10",
+       "kind": "math",
+       "why": "Every $x$ becomes $(-2)$. The brackets protect the minus signs."
+      },
+      {
+       "w": "\\mathrm{f}(a+1)=(a+1)^2-3(a+1)",
+       "kind": "math",
+       "why": "Every $x$ becomes $(a+1)$, including the one after the 3."
+      },
+      {
+       "w": "=a^2+2a+1-3a-3",
+       "kind": "math",
+       "why": "$(a+1)^2$ has three terms. $-3$ multiplies both parts of its bracket."
+      },
+      {
+       "w": "=a^2-a-2",
+       "kind": "math",
+       "why": "Collect like terms."
+      }
+     ],
+     "answer": "$\\mathrm{f}(-2)=10$ and $\\mathrm{f}(a+1)=a^2-a-2$",
+     "check": "With $a=2$, $\\mathrm{f}(3)=9-9=0$, and $2^2-2-2=0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{f}(a+1)=\\mathrm{f}(a)+1$",
+     "right": "Put $a+1$ in place of every $x$",
+     "why": "The 1 is added before the rule is used, not after it. Above, $\\mathrm{f}(a)+1=a^2-3a+1$, which is different."
+    },
+    {
+     "k": "text",
+     "t": "A rule can fail to be a function in two ways. First, it may give two outputs. If $y^2=x$, then $x=9$ gives $y=3$ and $y=-3$. Second, it may give no output for an input in the domain. The rule $\\frac{1}{x-2}$ gives nothing at $x=2$, so 2 must be left out of the domain. We write “$x\\in\\mathbb{R},\\ x\\ne2$”. The symbol $\\mathbb{R}$ means all real numbers, and $\\in$ means “is in”."
+    },
+    {
+     "k": "text",
+     "t": "The sign $\\sqrt{\\phantom{x}}$ always means the root that is not negative. That is a convention, and it is what makes $\\sqrt x$ a function for $x\\ge0$."
+    },
+    {
+     "k": "text",
+     "t": "On a graph, a vertical line picks one value of $x$. So a graph shows a function when no vertical line meets it more than once. A circle fails this test."
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "title": "One-one and many-one",
+   "codes": [
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some functions give the same output twice. For $\\mathrm{f}(x)=x^2$, both $3$ and $-3$ give 9. For $\\mathrm{g}(x)=x^3$ this never happens, because each output comes from only one input. This difference decides whether a function can be reversed, so it has names. The first word describes the inputs and the second word describes the outputs."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Name",
+      "Meaning",
+      "Example",
+      "A function?"
+     ],
+     "rows": [
+      [
+       "one-one",
+       "each output comes from only one input",
+       "$y=x^3$",
+       "yes"
+      ],
+      [
+       "many-one",
+       "some output comes from two or more inputs",
+       "$y=x^2$",
+       "yes"
+      ],
+      [
+       "one-many",
+       "some input gives two or more outputs",
+       "$y^2=x$",
+       "no"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "“One-to-one” and “many-to-one” mean the same as “one-one” and “many-one”. A horizontal line picks one value of $y$. If some horizontal line meets the graph of a function twice or more, the function is many-one. If no horizontal line does, it is one-one."
+    },
+    {
+     "k": "graph",
+     "title": "The horizontal line test",
+     "t": "Drag the line up and down on $y=x^3-3x$. At $k=1$ it meets the curve three times, so three inputs give the output 1. One such line is enough to show that the function is many-one, even though the line at $k=3$ meets it only once.",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": -3.5,
+       "max": 3.5,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x"
+      },
+      {
+       "y": "k",
+       "dash": true,
+       "label": "y = k"
+      }
+     ],
+     "read": [
+      {
+       "label": "k",
+       "value": "k"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Showing that a function is many-one",
+     "q": "$\\mathrm{f}(x)=x^2-6x+1$ for $x\\in\\mathbb{R}$. Show that $\\mathrm{f}$ is many-one.",
+     "start": "You need two different inputs with the same output. A quadratic graph is symmetrical about its turning point, so choose inputs the same distance either side.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=(x-3)^2-8",
+       "kind": "math",
+       "why": "Complete the square. The turning point is at $x=3$."
+      },
+      {
+       "w": "\\mathrm{f}(2)=(-1)^2-8=-7,\\qquad\\mathrm{f}(4)=1^2-8=-7",
+       "kind": "math",
+       "why": "2 and 4 are both 1 away from 3."
+      },
+      {
+       "w": "Two different inputs, 2 and 4, give the same output, so $\\mathrm{f}$ is many-one.",
+       "kind": "text",
+       "why": "One pair is enough. Name the function, so that it is clear what you are describing."
+      }
+     ],
+     "answer": "$\\mathrm{f}(2)=\\mathrm{f}(4)=-7$, so $\\mathrm{f}$ is many-one",
+     "check": "From the original rule, $\\mathrm{f}(2)=4-12+1=-7$ and $\\mathrm{f}(4)=16-24+1=-7$."
+    },
+    {
+     "k": "text",
+     "t": "The domain matters as much as the rule. On all real numbers, $x^2$ is many-one. If only $x\\ge0$ is allowed, then $-3$ is gone, and 9 comes only from 3. So $\\mathrm{f}(x)=x^2$ for $x\\ge0$ is one-one."
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": "Finding the range",
+   "codes": [
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The range is every output the function can give. Write it with $\\mathrm{f}(x)$ or $y$, never with $x$, because $x$ already stands for the inputs. A range written with $x$ loses the mark."
+    },
+    {
+     "k": "table",
+     "head": [
+      "In symbols",
+      "In set notation",
+      "As an interval"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{f}(x)\\ge2$",
+       "$\\{y:y\\ge2\\}$",
+       "$[2,\\infty)$"
+      ],
+      [
+       "$-1<\\mathrm{f}(x)\\le5$",
+       "$\\{y:-1<y\\le5\\}$",
+       "$(-1,5]$"
+      ],
+      [
+       "$\\mathrm{f}(x)<1$ or $\\mathrm{f}(x)>4$",
+       "$\\{y:y<1\\}\\cup\\{y:y>4\\}$",
+       "$(-\\infty,1)\\cup(4,\\infty)$"
+      ],
+      [
+       "all real numbers",
+       "$\\mathrm{f}(x)\\in\\mathbb{R}$",
+       "$(-\\infty,\\infty)$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Read $\\{y:y\\ge2\\}$ as “the set of all $y$ such that $y\\ge2$”. The sign $\\cup$ joins two sets. In an interval, a square bracket includes the end number and a round bracket leaves it out. The symbol $\\infty$ is not a number, so it always has a round bracket."
+    },
+    {
+     "k": "text",
+     "t": "To find a range, sketch the graph over the domain. Then look at how low and how high it goes. Check turning points as well as the ends."
+    },
+    {
+     "k": "graph",
+     "title": "Ends are not enough",
+     "t": "This is $y=x^2-4x+1$ drawn only for $0\\le x\\le b$. Drag $b$. Until $b=2$ the lowest output is at the right-hand end. After that it stays at $-3$, the turning point, wherever the end is.",
+     "x": [
+      -1,
+      6
+     ],
+     "y": [
+      -4,
+      7
+     ],
+     "params": [
+      {
+       "name": "b",
+       "label": "b",
+       "min": 0.5,
+       "max": 5,
+       "step": 0.1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "px": "b*t",
+       "py": "(b*t)^2-4*b*t+1",
+       "t": [
+        0,
+        1
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "b",
+       "y": "b^2-4*b+1",
+       "label": "end"
+      },
+      {
+       "x": "0",
+       "y": "1",
+       "label": "start"
+      }
+     ],
+     "read": [
+      {
+       "label": "lowest",
+       "value": "((b+2-abs(b-2))/2-2)^2-3"
+      },
+      {
+       "label": "highest",
+       "value": "(1+b^2-4*b+1+abs(b^2-4*b))/2"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A quadratic on all real numbers",
+     "q": "Find the range of $\\mathrm{f}(x)=3x^2+12x-1$ for $x\\in\\mathbb{R}$.",
+     "start": "The $x^2$ coefficient is positive, so the graph has a lowest point. Complete the square to find it.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=3\\left[x^2+4x\\right]-1",
+       "kind": "math",
+       "why": "Take 3 out of the $x$ terms only."
+      },
+      {
+       "w": "=3\\left[(x+2)^2-4\\right]-1",
+       "kind": "math",
+       "why": "Halve 4 to get 2. Squaring the bracket adds an extra 4, so subtract it.",
+       "mark": "M1"
+      },
+      {
+       "w": "=3(x+2)^2-13",
+       "kind": "math",
+       "why": "$3\\times(-4)=-12$, and $-12-1=-13$.",
+       "mark": "A1"
+      },
+      {
+       "w": "(x+2)^2\\ge0\\ \\Rightarrow\\ \\mathrm{f}(x)\\ge-13",
+       "kind": "math",
+       "why": "A square is never negative. It is 0 when $x=-2$, so $-13$ is reached.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}(x)\\ge-13$",
+     "check": "$\\mathrm{f}(-2)=12-24-1=-13$ and $\\mathrm{f}(-1)=3-12-1=-10$, which is higher."
+    },
+    {
+     "k": "example",
+     "title": "A curve that shoots upwards",
+     "q": "$\\mathrm{f}(x)=\\dfrac{1}{x-1}$ for $1<x\\le5$. Give the range in set notation.",
+     "start": "There is no turning point. Look at each end of the domain. One end is included and the other is not.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(5)=\\dfrac14",
+       "kind": "math",
+       "why": "5 is in the domain, so $\\frac14$ is an output."
+      },
+      {
+       "w": "As $x$ gets closer to 1 from above, $x-1$ is positive and gets closer to 0, so $\\dfrac{1}{x-1}$ grows without limit.",
+       "kind": "text",
+       "why": "For example, $x=1.01$ gives 100 and $x=1.001$ gives 1000."
+      },
+      {
+       "w": "\\left\\{y:y\\ge\\tfrac14\\right\\}",
+       "kind": "math",
+       "why": "As $x$ increases the output falls, so $\\frac14$ is the smallest. Use $y$, not $x$, for outputs."
+      }
+     ],
+     "answer": "$\\left\\{y:y\\ge\\frac14\\right\\}$",
+     "check": "$x=3$ gives $\\frac12$, which is in the set."
+    },
+    {
+     "k": "text",
+     "t": "If an end of the domain is left out, its output is left out too. For $\\mathrm{f}(x)=5-(x-1)^2$ with $x>1$, the value 5 would need $x=1$, which is not allowed. So the range is $\\mathrm{f}(x)<5$, not $\\mathrm{f}(x)\\le5$. In the same way, for $x\\ge2$ the outputs of $\\frac{1}{x}$ get close to 0 but never reach it, so $0<\\mathrm{f}(x)\\le\\frac12$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Function",
+      "Range",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$\\sqrt x$, for $x\\ge0$",
+       "$\\mathrm{f}(x)\\ge0$",
+       "the sign means the root that is not negative"
+      ],
+      [
+       "$2^x$",
+       "$\\mathrm{f}(x)>0$",
+       "a positive number to any power is positive"
+      ],
+      [
+       "$\\sin x$ and $\\cos x$",
+       "$-1\\le\\mathrm{f}(x)\\le1$",
+       "the waves run between these heights"
+      ],
+      [
+       "$\\tan x$",
+       "$\\mathrm{f}(x)\\in\\mathbb{R}$",
+       "between two asymptotes it takes every value"
+      ],
+      [
+       "$\\dfrac{1}{\\cos x}$",
+       "$\\mathrm{f}(x)\\le-1$ or $\\mathrm{f}(x)\\ge1$",
+       "dividing 1 by a number between 0 and 1 gives at least 1. The negative side matches"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Those ranges are for a domain long enough to show the whole pattern. Stretches and shifts then act on the range. For $3+2\\cos x$, multiply $-1$ and 1 by 2, then add 3, giving $1\\le\\mathrm{f}(x)\\le5$."
+    },
+    {
+     "k": "example",
+     "title": "Working back from the range",
+     "q": "$\\mathrm{f}(x)=c+12x-2x^2$ for $x\\in\\mathbb{R}$ has range $\\mathrm{f}(x)\\le25$. Find $c$.",
+     "start": "The $x^2$ coefficient is negative, so the graph has a highest point. Find it in terms of $c$, then put it equal to 25.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=c-2\\left[x^2-6x\\right]",
+       "kind": "math",
+       "why": "Take out $-2$. Then $12x\\div(-2)=-6x$."
+      },
+      {
+       "w": "=c-2\\left[(x-3)^2-9\\right]",
+       "kind": "math",
+       "why": "Halve $-6$, then subtract $3^2$."
+      },
+      {
+       "w": "=c+18-2(x-3)^2",
+       "kind": "math",
+       "why": "$-2\\times(-9)=+18$."
+      },
+      {
+       "w": "c+18=25",
+       "kind": "math",
+       "why": "$2(x-3)^2$ is at least 0, so the greatest output is $c+18$, at $x=3$."
+      },
+      {
+       "w": "c=7",
+       "kind": "math",
+       "why": "Give one value. The range is an inequality, but $c$ is a single number."
+      }
+     ],
+     "answer": "$c=7$",
+     "check": "$\\mathrm{f}(3)=7+36-18=25$."
+    }
+   ]
+  },
+  {
+   "id": "composite",
+   "title": "Composite functions",
+   "codes": [
+    "1.02v",
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You can use one function and then put its output into another. Let $\\mathrm{f}(x)=x^2$ and $\\mathrm{g}(x)=x+3$, and start with 2. Doing $\\mathrm{g}$ first gives 5, and then $\\mathrm{f}$ gives 25. Doing $\\mathrm{f}$ first gives 4, and then $\\mathrm{g}$ gives 7. The order matters."
+    },
+    {
+     "k": "result",
+     "name": "Composite function",
+     "tex": "\\mathrm{f}\\mathrm{g}(x)=\\mathrm{f}(\\mathrm{g}(x))",
+     "t": "This is a definition, and it is not in the formulae booklet. Work out the inside bracket first, so the function written next to $x$ is done first. Here $\\mathrm{f}\\mathrm{g}(2)=25$ and $\\mathrm{g}\\mathrm{f}(2)=7$.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "$\\mathrm{f}\\mathrm{f}(x)$ means use $\\mathrm{f}$ twice. It is also written $\\mathrm{f}^2(x)$. For $\\mathrm{f}(x)=x^2+1$, $\\mathrm{f}\\mathrm{f}(2)=\\mathrm{f}(5)=26$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{f}\\mathrm{f}(2)=\\left(\\mathrm{f}(2)\\right)^2$",
+     "right": "$\\mathrm{f}\\mathrm{f}(2)=\\mathrm{f}(\\mathrm{f}(2))$",
+     "why": "The output goes back into the rule. It is not multiplied by itself. Trig is an awkward exception in notation: by convention, $\\sin^2x$ does mean $(\\sin x)^2$."
+    },
+    {
+     "k": "example",
+     "title": "Forming both composites",
+     "q": "$\\mathrm{f}(x)=x^2-4x$ and $\\mathrm{g}(x)=2x+1$. Find $\\mathrm{f}\\mathrm{g}(x)$ and $\\mathrm{g}\\mathrm{f}(x)$.",
+     "start": "Write the outer function with an empty bracket in place of each $x$. Then put the whole inner function in each bracket.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}\\mathrm{g}(x)=\\mathrm{f}(2x+1)=(2x+1)^2-4(2x+1)",
+       "kind": "math",
+       "why": "$\\mathrm{g}$ is next to $x$, so it goes in first. Both $x$’s in $\\mathrm{f}$ are replaced."
+      },
+      {
+       "w": "=4x^2+4x+1-8x-4",
+       "kind": "math",
+       "why": "Expand. $-4$ multiplies both terms."
+      },
+      {
+       "w": "=4x^2-4x-3",
+       "kind": "math",
+       "why": "Collect like terms."
+      },
+      {
+       "w": "\\mathrm{g}\\mathrm{f}(x)=\\mathrm{g}(x^2-4x)=2(x^2-4x)+1",
+       "kind": "math",
+       "why": "Now $\\mathrm{f}$ goes in first."
+      },
+      {
+       "w": "=2x^2-8x+1",
+       "kind": "math",
+       "why": "The 1 is outside the bracket, so it is not doubled."
+      }
+     ],
+     "answer": "$\\mathrm{f}\\mathrm{g}(x)=4x^2-4x-3$ and $\\mathrm{g}\\mathrm{f}(x)=2x^2-8x+1$",
+     "check": "$\\mathrm{g}(1)=3$ and $\\mathrm{f}(3)=-3$, and the first formula gives $4-4-3=-3$."
+    },
+    {
+     "k": "text",
+     "t": "If the question only wants a number, do not build the algebra. Work out the inner number, write it down, then use the outer function. In a “show that” question the inner value is the evidence, so give it to several decimal places. If trig is involved, check whether your calculator should be in radians."
+    },
+    {
+     "k": "example",
+     "title": "An unknown inside the rule",
+     "q": "$\\mathrm{f}(x)=x^2-3x+c$. Given that $\\mathrm{f}\\mathrm{f}(1)=5$, find the possible values of $c$.",
+     "start": "Find $\\mathrm{f}(1)$ first. It will contain $c$. Then put all of it back into $\\mathrm{f}$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(1)=1-3+c=c-2",
+       "kind": "math",
+       "why": "This is the inner step."
+      },
+      {
+       "w": "\\mathrm{f}(c-2)=(c-2)^2-3(c-2)+c",
+       "kind": "math",
+       "why": "The rule still ends in $+c$ the second time. It is easy to lose.",
+       "mark": "M1"
+      },
+      {
+       "w": "=c^2-4c+4-3c+6+c=c^2-6c+10",
+       "kind": "math",
+       "why": "Expand both brackets, then collect."
+      },
+      {
+       "w": "c^2-6c+10=5\\ \\Rightarrow\\ c^2-6c+5=0",
+       "kind": "math",
+       "why": "Use $\\mathrm{f}\\mathrm{f}(1)=5$ and make one side 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "(c-1)(c-5)=0\\ \\Rightarrow\\ c=1\\ \\text{ or }\\ c=5",
+       "kind": "math",
+       "why": "Nothing in the question rules either out, so give both.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$c=1$ or $c=5$",
+     "check": "With $c=5$: $\\mathrm{f}(1)=3$ and $\\mathrm{f}(3)=9-9+5=5$. With $c=1$: $\\mathrm{f}(1)=-1$ and $\\mathrm{f}(-1)=1+3+1=5$."
+    },
+    {
+     "k": "example",
+     "title": "An equation with two composites",
+     "q": "$\\mathrm{f}(x)=x^3$ and $\\mathrm{g}(x)=x^2-1$. Solve $\\mathrm{g}\\mathrm{f}(x)-\\mathrm{f}\\mathrm{g}(x)=36$.",
+     "start": "Write each composite in brackets before you subtract. The cube needs expanding.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}\\mathrm{f}(x)=(x^3)^2-1=x^6-1",
+       "kind": "math",
+       "why": "A power of a power: multiply 3 by 2."
+      },
+      {
+       "w": "\\mathrm{f}\\mathrm{g}(x)=(x^2-1)^3=(x^2-1)(x^4-2x^2+1)",
+       "kind": "math",
+       "why": "Square the bracket first, then multiply by it once more."
+      },
+      {
+       "w": "=x^6-2x^4+x^2-x^4+2x^2-1=x^6-3x^4+3x^2-1",
+       "kind": "math",
+       "why": "Multiply every pair of terms, then collect."
+      },
+      {
+       "w": "(x^6-1)-(x^6-3x^4+3x^2-1)=36",
+       "kind": "math",
+       "why": "Keep the brackets, because the minus changes every sign in the second one."
+      },
+      {
+       "w": "3x^4-3x^2=36\\ \\Rightarrow\\ x^4-x^2-12=0",
+       "kind": "math",
+       "why": "The $x^6$ and the 1 cancel. Subtract 36, then divide by 3."
+      },
+      {
+       "w": "(x^2-4)(x^2+3)=0",
+       "kind": "math",
+       "why": "This is a quadratic in $x^2$."
+      },
+      {
+       "w": "$x^2+3=0$ has no real solutions, because $x^2$ cannot be negative.",
+       "kind": "text",
+       "why": "Write the reason down. It earns a mark."
+      },
+      {
+       "w": "x^2=4\\ \\Rightarrow\\ x=2\\ \\text{ or }\\ x=-2",
+       "kind": "math",
+       "why": "Both signs square to 4."
+      }
+     ],
+     "answer": "$x=\\pm2$",
+     "check": "At $x=2$: $\\mathrm{g}\\mathrm{f}(2)=63$ and $\\mathrm{f}\\mathrm{g}(2)=27$, a difference of 36."
+    },
+    {
+     "k": "text",
+     "t": "A composite can fail to exist. The output of the inner function must be in the domain of the outer one."
+    },
+    {
+     "k": "example",
+     "title": "When a composite is not defined",
+     "q": "$\\mathrm{f}(x)=10-3x$ for $x\\ge1$. Find $\\mathrm{f}\\mathrm{f}(2)$ and $\\mathrm{f}\\mathrm{f}(5)$, if they exist.",
+     "start": "After the first step, stop and compare the answer with the domain.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(2)=4,\\qquad\\mathrm{f}\\mathrm{f}(2)=\\mathrm{f}(4)=-2",
+       "kind": "math",
+       "why": "$4\\ge1$, so it is allowed as an input."
+      },
+      {
+       "w": "\\mathrm{f}(5)=-5",
+       "kind": "math",
+       "why": "This is a correct output, but it must now become an input."
+      },
+      {
+       "w": "$-5$ is not in the domain $x\\ge1$, so $\\mathrm{f}(-5)$ does not exist and $\\mathrm{f}\\mathrm{f}(5)$ is not defined.",
+       "kind": "text",
+       "why": "Give both facts: the value, and why it is not allowed."
+      }
+     ],
+     "answer": "$\\mathrm{f}\\mathrm{f}(2)=-2$, and $\\mathrm{f}\\mathrm{f}(5)$ is not defined",
+     "check": "$10-3(-5)=25$ can be worked out, but the function was never defined for that input."
+    },
+    {
+     "k": "example",
+     "title": "Letters in both functions, then a range",
+     "q": "$\\mathrm{f}(x)=x^2+6ax$ and $\\mathrm{g}(x)=2x-a$ for $x\\in\\mathbb{R}$, where $a$ is a positive constant. Find $\\mathrm{f}\\mathrm{g}(x)$ and its range. Then find $a$, given that $\\mathrm{f}\\mathrm{g}(5)=100$.",
+     "start": "Treat $a$ as a number you have not been told. Build $\\mathrm{f}\\mathrm{g}(x)$, then complete the square as usual.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}\\mathrm{g}(x)=(2x-a)^2+6a(2x-a)",
+       "kind": "math",
+       "why": "Replace each $x$ in $\\mathrm{f}$ by $(2x-a)$.",
+       "mark": "B1"
+      },
+      {
+       "w": "=4x^2-4ax+a^2+12ax-6a^2",
+       "kind": "math",
+       "why": "$(2x-a)^2$ has middle term $2\\times2x\\times(-a)$."
+      },
+      {
+       "w": "=4x^2+8ax-5a^2",
+       "kind": "math",
+       "why": "Collect the $ax$ terms and the $a^2$ terms."
+      },
+      {
+       "w": "=4\\left[(x+a)^2-a^2\\right]-5a^2=4(x+a)^2-9a^2",
+       "kind": "math",
+       "why": "Take 4 out of $4x^2+8ax$, leaving $x^2+2ax$, and halve $2a$.",
+       "mark": "M1"
+      },
+      {
+       "w": "The square is at least 0, so $-9a^2$ is the minimum. The range is $\\mathrm{f}\\mathrm{g}(x)\\ge-9a^2$.",
+       "kind": "text",
+       "why": "Say that it is a minimum, and use $\\mathrm{f}\\mathrm{g}(x)$, not $x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{f}\\mathrm{g}(5)=100+40a-5a^2=100",
+       "kind": "math",
+       "why": "Put $x=5$ into the expanded form."
+      },
+      {
+       "w": "5a(8-a)=0\\ \\Rightarrow\\ a=0\\ \\text{ or }\\ a=8",
+       "kind": "math",
+       "why": "Subtract 100 and take out the common factor."
+      },
+      {
+       "w": "a=8",
+       "kind": "math",
+       "why": "$a$ is positive, so reject 0."
+      }
+     ],
+     "answer": "$\\mathrm{f}\\mathrm{g}(x)=4x^2+8ax-5a^2$, range $\\mathrm{f}\\mathrm{g}(x)\\ge-9a^2$, and $a=8$",
+     "check": "With $a=8$: $\\mathrm{g}(5)=2$ and $\\mathrm{f}(2)=4+96=100$."
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Inverse functions",
+   "codes": [
+    "1.02v",
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The function $\\mathrm{f}(x)=3x+2$ multiplies by 3, then adds 2. To get back, undo the last step first: subtract 2, then divide by 3. Since $\\mathrm{f}(4)=14$, the reverse rule takes 14 back to $\\frac{14-2}{3}=4$."
+    },
+    {
+     "k": "def",
+     "term": "Inverse function, $\\mathrm{f}^{-1}$",
+     "t": "The function that takes each output of $\\mathrm{f}$ back to the input it came from. So $\\mathrm{f}(b)=a$ and $\\mathrm{f}^{-1}(a)=b$ say the same thing."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{f}^{-1}(x)=\\dfrac{1}{\\mathrm{f}(x)}$",
+     "right": "$\\mathrm{f}^{-1}$ undoes $\\mathrm{f}$",
+     "why": "For a number, $5^{-1}$ means $\\frac15$. For a function, the same symbol means the reverse rule. This is a convention. For $\\mathrm{f}(x)=3x+2$, $\\mathrm{f}^{-1}(14)=4$ but $\\frac{1}{\\mathrm{f}(14)}=\\frac{1}{44}$."
+    },
+    {
+     "k": "steps",
+     "title": "To find $\\mathrm{f}^{-1}(x)$",
+     "items": [
+      "Write $y=\\mathrm{f}(x)$.",
+      "Rearrange to make $x$ the subject. Now you have the input in terms of the output.",
+      "Change the letter $y$ to $x$ and write $\\mathrm{f}^{-1}(x)=\\dots$",
+      "State the domain of $\\mathrm{f}^{-1}$ if asked. Test one number."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Changing the letter at the end alters nothing about the rule. By custom, a function is written with $x$ as its input. An answer left in $y$ loses a mark."
+    },
+    {
+     "k": "example",
+     "title": "Undoing a cube",
+     "q": "$\\mathrm{f}(x)=2x^3+5$. Find $\\mathrm{f}^{-1}(x)$.",
+     "start": "$x$ appears once, so undo the steps from the outside in.",
+     "lines": [
+      {
+       "w": "y=2x^3+5",
+       "kind": "math",
+       "why": "Give the output a name."
+      },
+      {
+       "w": "y-5=2x^3\\ \\Rightarrow\\ \\dfrac{y-5}{2}=x^3",
+       "kind": "math",
+       "why": "Subtract 5, then divide by 2.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\sqrt[3]{\\dfrac{y-5}{2}}",
+       "kind": "math",
+       "why": "A cube root undoes a cube. There is no $\\pm$, because each number has one real cube root."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)=\\sqrt[3]{\\dfrac{x-5}{2}}",
+       "kind": "math",
+       "why": "Write the answer in terms of $x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}^{-1}(x)=\\sqrt[3]{\\dfrac{x-5}{2}}$",
+     "check": "$\\mathrm{f}(2)=21$, and $\\sqrt[3]{\\frac{21-5}{2}}=\\sqrt[3]8=2$."
+    },
+    {
+     "k": "example",
+     "title": "When $x$ appears twice",
+     "q": "$\\mathrm{f}(x)=\\dfrac{3x+1}{x-2}$ for $x\\ne2$. Find $\\mathrm{f}^{-1}(x)$.",
+     "start": "You cannot undo step by step, because $x$ is in two places. Clear the fraction, collect the $x$ terms on one side and take $x$ out.",
+     "lines": [
+      {
+       "w": "y(x-2)=3x+1",
+       "kind": "math",
+       "why": "Multiply both sides by the whole bottom."
+      },
+      {
+       "w": "xy-2y=3x+1",
+       "kind": "math",
+       "why": "Expand."
+      },
+      {
+       "w": "xy-3x=2y+1",
+       "kind": "math",
+       "why": "Put every term containing $x$ on the left and everything else on the right."
+      },
+      {
+       "w": "x(y-3)=2y+1",
+       "kind": "math",
+       "why": "Take out $x$, so that it appears only once."
+      },
+      {
+       "w": "x=\\dfrac{2y+1}{y-3}\\ \\Rightarrow\\ \\mathrm{f}^{-1}(x)=\\dfrac{2x+1}{x-3},\\ x\\ne3",
+       "kind": "math",
+       "why": "Divide by the bracket and change the letter. The bottom cannot be 0."
+      }
+     ],
+     "answer": "$\\mathrm{f}^{-1}(x)=\\dfrac{2x+1}{x-3}$ for $x\\ne3$",
+     "check": "$\\mathrm{f}(3)=\\frac{10}{1}=10$, and $\\mathrm{f}^{-1}(10)=\\frac{21}{7}=3$."
+    },
+    {
+     "k": "result",
+     "name": "Domain and range swap",
+     "tex": "\\text{domain of }\\mathrm{f}^{-1}=\\text{range of }\\mathrm{f},\\qquad\\text{range of }\\mathrm{f}^{-1}=\\text{domain of }\\mathrm{f}",
+     "t": "$\\mathrm{f}^{-1}$ starts from the outputs of $\\mathrm{f}$ and ends at its inputs. So you can write down the range of $\\mathrm{f}^{-1}$ without any working.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "The domain has to be stated",
+     "q": "$\\mathrm{f}(x)=\\sqrt{x+4}$ for $x\\ge-4$. Find $\\mathrm{f}^{-1}(x)$ and state its domain and range.",
+     "start": "Find the rule in the usual way. Then get the domain from the range of $\\mathrm{f}$, not from the look of the new rule.",
+     "lines": [
+      {
+       "w": "y=\\sqrt{x+4}\\ \\Rightarrow\\ y^2=x+4\\ \\Rightarrow\\ x=y^2-4",
+       "kind": "math",
+       "why": "Square to undo the root, then subtract 4."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)=x^2-4",
+       "kind": "math",
+       "why": "Change the letter."
+      },
+      {
+       "w": "\\mathrm{f}(x)\\ge0,\\ \\text{ so the domain of }\\mathrm{f}^{-1}\\text{ is }x\\ge0",
+       "kind": "math",
+       "why": "The range of $\\mathrm{f}$ becomes the domain of $\\mathrm{f}^{-1}$. It is now a set of inputs, so write it with $x$."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)\\ge-4",
+       "kind": "math",
+       "why": "The domain of $\\mathrm{f}$ becomes the range of $\\mathrm{f}^{-1}$. It is a set of outputs, so write it with $\\mathrm{f}^{-1}(x)$."
+      }
+     ],
+     "answer": "$\\mathrm{f}^{-1}(x)=x^2-4$, domain $x\\ge0$, range $\\mathrm{f}^{-1}(x)\\ge-4$",
+     "check": "$\\mathrm{f}(5)=3$ and $\\mathrm{f}^{-1}(3)=5$. You could put $-3$ into $x^2-4$, but $-3$ is never an output of $\\mathrm{f}$."
+    },
+    {
+     "k": "text",
+     "t": "Doing $\\mathrm{f}$ and then $\\mathrm{f}^{-1}$ brings you back to the start, so $\\mathrm{f}^{-1}\\mathrm{f}(x)=x$ and $\\mathrm{f}\\mathrm{f}^{-1}(x)=x$. This also gives a short cut. To solve $\\mathrm{f}^{-1}(x)=4$, use $\\mathrm{f}$ on both sides: $x=\\mathrm{f}(4)$."
+    },
+    {
+     "k": "text",
+     "t": "The same steps work for every inverse. You only need to know what undoes what. Exponentials are undone by logs, and sine by $\\arcsin$. Those pairs are on later pages."
+    }
+   ]
+  },
+  {
+   "id": "exists",
+   "title": "When an inverse exists",
+   "codes": [
+    "1.02v",
+    "1.02u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If $\\mathrm{f}(x)=x^2$ on all real numbers, then 9 comes from both 3 and $-3$. Going back from 9 there are two answers. A function must give exactly one, so there is no inverse function."
+    },
+    {
+     "k": "result",
+     "name": "Condition for an inverse",
+     "tex": "\\mathrm{f}^{-1}\\text{ exists}\\iff\\mathrm{f}\\text{ is one-one}",
+     "t": "The sign $\\iff$ means each side makes the other true. If $\\mathrm{f}$ is many-one, reversing it is one-many, which is not a function. If $\\mathrm{f}$ is one-one, each output leads back to one input.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Explaining why there is no inverse",
+     "q": "$\\mathrm{f}(x)=x^4-2x^2$ for $x\\in\\mathbb{R}$. Explain why $\\mathrm{f}$ has no inverse.",
+     "start": "Show that $\\mathrm{f}$ is many-one with one pair of inputs, then draw the conclusion.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(1)=1-2=-1,\\qquad\\mathrm{f}(-1)=1-2=-1",
+       "kind": "math",
+       "why": "Only even powers appear, so $x$ and $-x$ give the same output."
+      },
+      {
+       "w": "So $\\mathrm{f}$ is many-one, not one-one. Therefore $\\mathrm{f}$ does not have an inverse.",
+       "kind": "text",
+       "why": "Name $\\mathrm{f}$ in the sentence. “It is many-one” may not earn the mark, because “it” could mean $\\mathrm{f}^{-1}$."
+      }
+     ],
+     "answer": "$\\mathrm{f}$ is many-one, for example $\\mathrm{f}(1)=\\mathrm{f}(-1)$, so $\\mathrm{f}^{-1}$ does not exist",
+     "check": "A horizontal line at height $-1$ touches the graph at two points."
+    },
+    {
+     "k": "text",
+     "t": "This settles composites too. If $\\mathrm{f}$ is many-one, then $\\mathrm{f}^{-1}\\mathrm{g}(2)$ is not defined, whatever number $\\mathrm{g}(2)$ is. The fault is in $\\mathrm{f}$, not in the number, so say that $\\mathrm{f}$ has no inverse."
+    },
+    {
+     "k": "text",
+     "t": "You can often make an inverse exist by cutting down the domain. A quadratic goes down and then up, or up and then down. If you keep only one side of the turning point, it is one-one."
+    },
+    {
+     "k": "example",
+     "title": "The smallest value that works",
+     "q": "$\\mathrm{f}(x)=x^2+8x+3$ for $x\\ge k$ has an inverse. State the least possible value of $k$. For this $k$, find $\\mathrm{f}^{-1}(x)$ and its domain.",
+     "start": "The inverse needs one side of the turning point, so complete the square. That form also has $x$ only once.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=(x+4)^2-13",
+       "kind": "math",
+       "why": "$(x+4)^2=x^2+8x+16$, and $16-13=3$."
+      },
+      {
+       "w": "k=-4",
+       "kind": "math",
+       "why": "The turning point is at $x=-4$. From there on, the graph only goes up. Any larger start works too, but this is the least."
+      },
+      {
+       "w": "y=(x+4)^2-13\\ \\Rightarrow\\ (x+4)^2=y+13",
+       "kind": "math",
+       "why": "Add 13."
+      },
+      {
+       "w": "x+4=\\pm\\sqrt{y+13}",
+       "kind": "math",
+       "why": "Undoing a square gives two roots at first.",
+       "mark": "M1"
+      },
+      {
+       "w": "x+4=+\\sqrt{y+13}",
+       "kind": "math",
+       "why": "The domain is $x\\ge-4$, so $x+4$ is not negative. Choose $+$."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)=-4+\\sqrt{x+13},\\ \\ x\\ge-13",
+       "kind": "math",
+       "why": "The range of $\\mathrm{f}$ is $\\mathrm{f}(x)\\ge-13$, so that is the domain of the inverse.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$k=-4$, and $\\mathrm{f}^{-1}(x)=-4+\\sqrt{x+13}$ for $x\\ge-13$",
+     "check": "$\\mathrm{f}(0)=3$ and $\\mathrm{f}^{-1}(3)=-4+\\sqrt{16}=0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Solving $\\mathrm{f}(x)=0$ to find $k$",
+     "right": "Find the turning point",
+     "why": "The roots are where the graph crosses the $x$-axis. They do not tell you where it stops being one-one."
+    },
+    {
+     "k": "example",
+     "title": "Keeping the left-hand side",
+     "q": "$\\mathrm{f}(x)=3-(x+1)^2$ for $x\\le-1$. Find $\\mathrm{f}^{-1}(x)$ and its domain.",
+     "start": "The bracket is already squared. Rearrange, then let the domain choose the sign.",
+     "lines": [
+      {
+       "w": "(x+1)^2=3-y",
+       "kind": "math",
+       "why": "Add $(x+1)^2$ to both sides and subtract $y$."
+      },
+      {
+       "w": "x+1=\\pm\\sqrt{3-y}",
+       "kind": "math",
+       "why": "Take the square root of both sides."
+      },
+      {
+       "w": "x+1=-\\sqrt{3-y}",
+       "kind": "math",
+       "why": "$x\\le-1$ means $x+1\\le0$, so choose the minus sign."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)=-1-\\sqrt{3-x},\\ \\ x\\le3",
+       "kind": "math",
+       "why": "The greatest output of $\\mathrm{f}$ is 3, so the inputs of $\\mathrm{f}^{-1}$ go up to 3."
+      }
+     ],
+     "answer": "$\\mathrm{f}^{-1}(x)=-1-\\sqrt{3-x}$ for $x\\le3$",
+     "check": "$\\mathrm{f}(-3)=3-4=-1$ and $\\mathrm{f}^{-1}(-1)=-1-\\sqrt4=-3$. The $+$ sign would give 1, which is not in the domain of $\\mathrm{f}$."
+    }
+   ]
+  },
+  {
+   "id": "reflect",
+   "title": "The graph of an inverse",
+   "codes": [
+    "1.02v"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If $\\mathrm{f}(2)=9$, the point $(2,9)$ is on $y=\\mathrm{f}(x)$. Then $\\mathrm{f}^{-1}(9)=2$, so $(9,2)$ is on $y=\\mathrm{f}^{-1}(x)$. Every point $(a,b)$ on one graph becomes $(b,a)$ on the other."
+    },
+    {
+     "k": "derive",
+     "title": "Why swapping coordinates is a reflection in $y=x$",
+     "lines": [
+      {
+       "w": "\\left(\\dfrac{a+b}{2},\\dfrac{b+a}{2}\\right)",
+       "kind": "math",
+       "why": "The midpoint of $(a,b)$ and $(b,a)$. Its two coordinates are equal, so it lies on the line $y=x$."
+      },
+      {
+       "w": "\\dfrac{a-b}{b-a}=-1",
+       "kind": "math",
+       "why": "The gradient of the line joining the two points, when $a\\ne b$."
+      },
+      {
+       "w": "-1\\times1=-1",
+       "kind": "math",
+       "why": "The line $y=x$ has gradient 1, so the join is at right angles to it."
+      },
+      {
+       "w": "So $y=x$ cuts the join in half at a right angle, which is what a reflection in $y=x$ means.",
+       "kind": "text",
+       "why": "This works for every point, so it works for the whole graph."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Graphs of a function and its inverse",
+     "tex": "y=\\mathrm{f}^{-1}(x)\\text{ is the reflection of }y=\\mathrm{f}(x)\\text{ in the line }y=x",
+     "t": "In an answer, use the word “reflection” and name the line $y=x$. “They are symmetrical” or “one is the inverse of the other” does not score.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "One point and its reflection",
+     "t": "The solid curve is $y=\\frac12x^2$ for $x\\ge0$. The dashed curve is its inverse, $y=\\sqrt{2x}$. Drag $a$ and watch the two coordinates swap. At $a=2$ the points meet, because $(2,2)$ is on the line $y=x$.",
+     "x": [
+      -1,
+      11
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": 0,
+       "max": 3.8,
+       "step": 0.1,
+       "value": 3
+      }
+     ],
+     "equal": true,
+     "curves": [
+      {
+       "px": "t",
+       "py": "t^2/2",
+       "t": [
+        0,
+        4
+       ],
+       "label": "f"
+      },
+      {
+       "px": "t^2/2",
+       "py": "t",
+       "t": [
+        0,
+        4.6
+       ],
+       "dash": true,
+       "label": "inverse"
+      },
+      {
+       "px": "t",
+       "py": "t",
+       "t": [
+        -1,
+        8
+       ],
+       "label": "y = x",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "a^2/2",
+       "label": "P"
+      },
+      {
+       "x": "a^2/2",
+       "y": "a",
+       "label": "Q"
+      }
+     ],
+     "read": [
+      {
+       "label": "a",
+       "value": "a"
+      },
+      {
+       "label": "f(a)",
+       "value": "a^2/2"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To sketch $y=\\mathrm{f}^{-1}(x)$ from $y=\\mathrm{f}(x)$",
+     "items": [
+      "Draw the line $y=x$, with the same scale on both axes.",
+      "Swap the coordinates of the key points. A crossing at $(0,3)$ becomes $(3,0)$. End points swap too.",
+      "Swap the asymptotes. The line $x=2$ becomes $y=2$.",
+      "Join up the reflected curve and label both graphs."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A function can be its own inverse. Then $\\mathrm{f}(\\mathrm{f}(x))=x$, and its graph is unchanged by reflection in $y=x$. Examples are $\\frac1x$ and $5-x$. Such a function is also one-one, because it has an inverse. If a question asks you to classify it, both descriptions are true."
+    },
+    {
+     "k": "example",
+     "title": "A function that is its own inverse",
+     "q": "Show that $\\mathrm{f}(x)=\\dfrac{2x+3}{x-2}$, $x\\ne2$, is its own inverse.",
+     "start": "Find $\\mathrm{f}^{-1}(x)$ and see that it is the same rule.",
+     "lines": [
+      {
+       "w": "y(x-2)=2x+3",
+       "kind": "math",
+       "why": "Write $y=\\mathrm{f}(x)$ and clear the fraction."
+      },
+      {
+       "w": "xy-2x=2y+3",
+       "kind": "math",
+       "why": "Expand, then collect the $x$ terms on the left."
+      },
+      {
+       "w": "x(y-2)=2y+3\\ \\Rightarrow\\ x=\\dfrac{2y+3}{y-2}",
+       "kind": "math",
+       "why": "Take out $x$ and divide."
+      },
+      {
+       "w": "\\mathrm{f}^{-1}(x)=\\dfrac{2x+3}{x-2}=\\mathrm{f}(x)",
+       "kind": "math",
+       "why": "It is the same rule with the same values left out."
+      }
+     ],
+     "answer": "$\\mathrm{f}^{-1}(x)=\\mathrm{f}(x)$",
+     "check": "$\\mathrm{f}(3)=9$ and $\\mathrm{f}(9)=\\frac{21}{7}=3$."
+    },
+    {
+     "k": "text",
+     "t": "Now look at where a graph meets its inverse. A point on the line $y=x$ does not move when it is reflected in that line. So if $y=\\mathrm{f}(x)$ meets $y=x$, the graph of $\\mathrm{f}^{-1}$ passes through the same point. That is why any solution of $\\mathrm{f}(x)=x$ also solves $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$."
+    },
+    {
+     "k": "example",
+     "title": "Meeting the inverse",
+     "q": "$\\mathrm{f}(x)=x^2-6x+10$ for $x\\ge3$. Find a solution of $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$.",
+     "start": "Do not find $\\mathrm{f}^{-1}$. Solve $\\mathrm{f}(x)=x$, which is much easier.",
+     "lines": [
+      {
+       "w": "x^2-6x+10=x",
+       "kind": "math",
+       "why": "Where the graph meets the line $y=x$, the output equals the input."
+      },
+      {
+       "w": "x^2-7x+10=0\\ \\Rightarrow\\ (x-2)(x-5)=0",
+       "kind": "math",
+       "why": "Subtract $x$ and factorise."
+      },
+      {
+       "w": "$x=2$ is not in the domain $x\\ge3$. So $x=5$.",
+       "kind": "text",
+       "why": "Test each root against the domain, and say why you reject one."
+      }
+     ],
+     "answer": "$x=5$",
+     "check": "$\\mathrm{f}(5)=25-30+10=5$."
+    },
+    {
+     "k": "derive",
+     "title": "An increasing function meets its inverse only on y = x",
+     "lines": [
+      {
+       "w": "Suppose the graphs meet at $(a,b)$, with $a<b$.",
+       "kind": "text",
+       "why": "This point is not on $y=x$. We will see that it is impossible."
+      },
+      {
+       "w": "\\mathrm{f}(a)=b\\ \\text{ and }\\ \\mathrm{f}(b)=a",
+       "kind": "math",
+       "why": "The first is from the graph of $\\mathrm{f}$. The second says that $(a,b)$ is on the graph of $\\mathrm{f}^{-1}$."
+      },
+      {
+       "w": "a<b\\ \\Rightarrow\\ \\mathrm{f}(a)<\\mathrm{f}(b)\\ \\Rightarrow\\ b<a",
+       "kind": "math",
+       "why": "Increasing means that a larger input gives a larger output."
+      },
+      {
+       "w": "This contradicts $a<b$. The same happens if $a>b$. So $a=b$.",
+       "kind": "text",
+       "why": "So for an increasing function, $\\mathrm{f}(x)=x$ finds every meeting point."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "No meeting point at all",
+     "q": "$\\mathrm{f}(x)=mx+3$ for $x\\ge0$, where $m$ is a positive constant. Find the values of $m$ for which $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$ has no solution.",
+     "start": "$m$ is positive, so $\\mathrm{f}$ is increasing and can meet its inverse only on $y=x$. Solve $\\mathrm{f}(x)=x$ and test the domain.",
+     "lines": [
+      {
+       "w": "mx+3=x\\ \\Rightarrow\\ x(1-m)=3",
+       "kind": "math",
+       "why": "Collect the $x$ terms and take out $x$."
+      },
+      {
+       "w": "m=1:\\quad0=3",
+       "kind": "math",
+       "why": "Treat this case alone, because you cannot divide by 0. The lines are parallel, so there is no solution."
+      },
+      {
+       "w": "x=\\dfrac{3}{1-m}\\quad(m\\ne1)",
+       "kind": "math",
+       "why": "Now you can divide."
+      },
+      {
+       "w": "If $m<1$ then $x$ is positive, so it is in the domain and there is a solution.",
+       "kind": "text",
+       "why": "The bottom is positive."
+      },
+      {
+       "w": "If $m>1$ then $x$ is negative, which is not in the domain. There is no solution.",
+       "kind": "text",
+       "why": "The bottom is negative."
+      },
+      {
+       "w": "m\\ge1",
+       "kind": "math",
+       "why": "Put the two “no solution” cases together, and keep $m=1$."
+      }
+     ],
+     "answer": "$m\\ge1$",
+     "check": "$m=2$: $2x+3=x$ gives $x=-3$, which is not allowed. $m=\\frac12$: $x=6$, which is."
+    },
+    {
+     "k": "beyond",
+     "t": "The increasing condition matters. A decreasing function can meet its inverse away from $y=x$. For $\\mathrm{f}(x)=5-x$, the two graphs are the same line, so they meet everywhere, but $\\mathrm{f}(x)=x$ gives only $x=2.5$."
+    }
+   ]
+  },
+  {
+   "id": "together",
+   "title": "Equations with composites and inverses",
+   "codes": [
+    "1.02v"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Exam questions often join these ideas. Read each composite from the letter next to $x$, and find each inverse on its own line. Only then form the equation."
+    },
+    {
+     "k": "example",
+     "title": "An equation at one number",
+     "q": "$\\mathrm{f}(x)=x^2-2x$ and $\\mathrm{g}(x)=2x+5$. Find $a$, given that $\\mathrm{f}\\mathrm{g}(-3)=\\mathrm{g}^{-1}(a)$.",
+     "start": "The left side is a number, so work it out without algebra.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}(-3)=-6+5=-1",
+       "kind": "math",
+       "why": "$\\mathrm{g}$ is next to the bracket, so it goes first."
+      },
+      {
+       "w": "\\mathrm{f}(-1)=1+2=3",
+       "kind": "math",
+       "why": "$(-1)^2=1$ and $-2\\times(-1)=+2$."
+      },
+      {
+       "w": "\\mathrm{g}^{-1}(a)=3\\ \\Rightarrow\\ a=\\mathrm{g}(3)",
+       "kind": "math",
+       "why": "Use $\\mathrm{g}$ on both sides. This avoids finding $\\mathrm{g}^{-1}$."
+      },
+      {
+       "w": "a=2(3)+5=11",
+       "kind": "math",
+       "why": "Put 3 into $\\mathrm{g}$."
+      }
+     ],
+     "answer": "$a=11$",
+     "check": "The other way, $\\mathrm{g}^{-1}(x)=\\frac{x-5}{2}$, and $\\frac{11-5}{2}=3$."
+    },
+    {
+     "k": "example",
+     "title": "An inverse, a composite and a discriminant",
+     "q": "$\\mathrm{f}(x)=\\dfrac{x-k}{3}$ and $\\mathrm{g}(x)=x^2+2kx+3$. The equation $\\mathrm{f}^{-1}\\mathrm{g}(x)=8$ has two distinct real roots. Show that $3k^2-k-1>0$.",
+     "start": "“Two distinct real roots” means the discriminant is greater than 0. So aim for a quadratic in $x$ equal to 0.",
+     "lines": [
+      {
+       "w": "y=\\dfrac{x-k}{3}\\ \\Rightarrow\\ x=3y+k\\ \\Rightarrow\\ \\mathrm{f}^{-1}(x)=3x+k",
+       "kind": "math",
+       "why": "Find the inverse first.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mathrm{f}^{-1}\\mathrm{g}(x)=3(x^2+2kx+3)+k",
+       "kind": "math",
+       "why": "$\\mathrm{g}$ goes in first. Put all of it in the bracket.",
+       "mark": "M1"
+      },
+      {
+       "w": "3x^2+6kx+9+k=8\\ \\Rightarrow\\ 3x^2+6kx+(1+k)=0",
+       "kind": "math",
+       "why": "Expand and take 8 away. Group what has no $x$ in it.",
+       "mark": "M1"
+      },
+      {
+       "w": "b^2-4ac=(6k)^2-4(3)(1+k)",
+       "kind": "math",
+       "why": "$b$ is $6k$, so square both the 6 and the $k$.",
+       "mark": "M1"
+      },
+      {
+       "w": "36k^2-12-12k>0",
+       "kind": "math",
+       "why": "Write $>0$ now, before you simplify. Two distinct real roots is the reason."
+      },
+      {
+       "w": "3k^2-k-1>0",
+       "kind": "math",
+       "why": "Divide by 12. It is positive, so the sign stays the same way round.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $k=1$ the quadratic is $3x^2+6x+2=0$, with discriminant $36-24=12$, and $3-1-1=1$. Both are positive, and $12\\times1=12$."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Building a model",
+   "codes": [
+    "1.02z"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A model is a formula that describes something real. It uses a few chosen quantities and leaves the rest out. You build one by turning each fact in the question into an equation."
+    },
+    {
+     "k": "steps",
+     "title": "To build a model",
+     "items": [
+      "Name each quantity with a letter and a unit.",
+      "Turn each fact into an equation, with matching units in every term.",
+      "Use the facts you are given to find unknown constants, or to remove a letter you do not want.",
+      "Test the formula with a value from the question."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two costs to compare",
+     "q": "Van firm A charges £35 plus 20p a mile. Firm B charges £60, which includes 100 miles, then 15p for each extra mile. For $m$ miles, where $m>100$, find each cost in pounds. When are they equal?",
+     "start": "The answers are in pounds, so change the pence first. For B, only the miles after the first 100 are charged.",
+     "lines": [
+      {
+       "w": "A=35+0.2m",
+       "kind": "math",
+       "why": "20p is £0.20. Writing $35+20m$ would add pounds to pence."
+      },
+      {
+       "w": "B=60+0.15(m-100)",
+       "kind": "math",
+       "why": "There are $m-100$ extra miles."
+      },
+      {
+       "w": "35+0.2m=60+0.15m-15",
+       "kind": "math",
+       "why": "Put them equal and expand. $0.15\\times100=15$."
+      },
+      {
+       "w": "0.05m=10\\ \\Rightarrow\\ m=200",
+       "kind": "math",
+       "why": "Collect the $m$ terms, then divide by 0.05."
+      }
+     ],
+     "answer": "$A=35+0.2m$, $B=60+0.15(m-100)$, equal at 200 miles",
+     "check": "$A=35+40=75$ and $B=60+15=75$."
+    },
+    {
+     "k": "example",
+     "title": "A straight line from two facts",
+     "q": "The water in a tank is modelled by $V=at+b$ litres after $t$ minutes. $V=41$ when $t=3$, and $V=29$ when $t=7$. Find $a$ and $b$, and say what they mean.",
+     "start": "Each fact is a pair of values. Put each pair into the model to get two equations.",
+     "lines": [
+      {
+       "w": "3a+b=41,\\qquad7a+b=29",
+       "kind": "math",
+       "why": "One equation for each fact."
+      },
+      {
+       "w": "4a=-12\\ \\Rightarrow\\ a=-3",
+       "kind": "math",
+       "why": "Subtract the first from the second. The $b$’s cancel."
+      },
+      {
+       "w": "b=41-3(-3)=50",
+       "kind": "math",
+       "why": "Use the first equation."
+      },
+      {
+       "w": "The tank held 50 litres at the start and loses 3 litres each minute.",
+       "kind": "text",
+       "why": "$b$ is the value at $t=0$. $a$ is the change for each extra minute."
+      }
+     ],
+     "answer": "$a=-3$, $b=50$",
+     "check": "$-3(7)+50=29$."
+    },
+    {
+     "k": "text",
+     "t": "This idea works whatever the shape of the formula. A later page may give you $N=\\sqrt{pt+q}$ or $\\theta=c-kt$ from a differential equation. Put in one known pair for each unknown constant. The pair at $t=0$ usually finds one constant at once."
+    },
+    {
+     "k": "example",
+     "title": "A curve from its graph, then an inequality",
+     "q": "The height $h$ metres of a ball, $x$ metres from where it was hit, is a quadratic. It is 0 at $x=0$ and $x=20$, and its greatest value is 5 at $x=10$. Find $h$ in terms of $x$, and find where the ball is at least 3.75 m high.",
+     "start": "The two zeros give two factors. The highest point then finds the number in front.",
+     "lines": [
+      {
+       "w": "h=kx(20-x)",
+       "kind": "math",
+       "why": "This is 0 at $x=0$ and at $x=20$. $k$ is not known yet."
+      },
+      {
+       "w": "5=k(10)(10)\\ \\Rightarrow\\ k=0.05",
+       "kind": "math",
+       "why": "Put in the highest point."
+      },
+      {
+       "w": "0.05x(20-x)\\ge3.75",
+       "kind": "math",
+       "why": "“At least” means greater than or equal to."
+      },
+      {
+       "w": "20x-x^2\\ge75\\ \\Rightarrow\\ x^2-20x+75\\le0",
+       "kind": "math",
+       "why": "Divide by 0.05. Then move every term to the right, so that $x^2$ is positive."
+      },
+      {
+       "w": "(x-5)(x-15)\\le0\\ \\Rightarrow\\ 5\\le x\\le15",
+       "kind": "math",
+       "why": "A U-shaped graph is below the axis between its roots."
+      }
+     ],
+     "answer": "$h=0.05x(20-x)$, and the ball is at least 3.75 m high for $5\\le x\\le15$",
+     "check": "At $x=5$, $h=0.05\\times5\\times15=3.75$."
+    },
+    {
+     "k": "example",
+     "title": "Removing a letter you do not want",
+     "q": "A box with a square base of side $x$ cm and no lid holds 500 cm³. Show that its outside area is $A=x^2+\\dfrac{2000}{x}$ cm².",
+     "start": "The answer has no height in it, so name the height yourself. Use the volume to remove it.",
+     "lines": [
+      {
+       "w": "Let the height be $h$ cm.",
+       "kind": "text",
+       "why": "Every letter you bring in must be defined."
+      },
+      {
+       "w": "x^2h=500",
+       "kind": "math",
+       "why": "Volume is base area times height.",
+       "mark": "B1"
+      },
+      {
+       "w": "A=x^2+4xh",
+       "kind": "math",
+       "why": "One base and four sides. There is no lid, so count $x^2$ once.",
+       "mark": "B1"
+      },
+      {
+       "w": "h=\\dfrac{500}{x^2}",
+       "kind": "math",
+       "why": "Make the unwanted letter the subject of the first equation."
+      },
+      {
+       "w": "A=x^2+4x\\times\\dfrac{500}{x^2}",
+       "kind": "math",
+       "why": "Show this substitution. The answer is printed, so the marks are for the steps.",
+       "mark": "M1"
+      },
+      {
+       "w": "A=x^2+\\dfrac{2000}{x}",
+       "kind": "math",
+       "why": "$\\dfrac{x}{x^2}=\\dfrac1x$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=10$, $h=5$. The area is $100+4\\times50=300$, and the formula gives $100+200=300$."
+    },
+    {
+     "k": "text",
+     "t": "Write down where each part of an area comes from. A closed cylinder of radius $r$ and height $h$ has two circular ends, so its surface area is $2\\pi r^2+2\\pi rh$, and its volume is $\\pi r^2h$. An open one has fewer ends."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Reading a model",
+   "codes": [
+    "1.02z"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many short questions ask what a model says. Match the words to the part of the formula or graph that answers them."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Words",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "initial, at the start",
+       "Put $t=0$. On a graph, read the crossing on the vertical axis."
+      ],
+      [
+       "predict the value when…",
+       "Put the number in. Give units."
+      ],
+      [
+       "by how much does it increase?",
+       "Later value minus first value."
+      ],
+      [
+       "rate of change, rate of growth",
+       "Use the gradient, not the height."
+      ],
+      [
+       "greatest, least",
+       "Find a turning point, or the greatest and least of $\\cos$ or $\\sin$."
+      ],
+      [
+       "in the long term",
+       "Let $t$ become very large. See which parts vanish."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The value and its rate are different things. A curve that is still rising but getting flatter has an increasing value and a decreasing rate of growth."
+    },
+    {
+     "k": "graph",
+     "title": "The value and the rate",
+     "t": "Two populations start low and settle at about 100. Drag $t$. Both keep rising, but the rates behave differently. In A the rate of growth increases until $t=5$ and then decreases. In B it decreases the whole time.",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      0,
+      115
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "t",
+       "min": 0,
+       "max": 12,
+       "step": 0.1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "100/(1+exp(5-x))",
+       "label": "A"
+      },
+      {
+       "y": "100*(1-exp(-x/3))",
+       "label": "B",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "100/(1+exp(5-a))",
+       "label": "A"
+      },
+      {
+       "x": "a",
+       "y": "100*(1-exp(-a/3))",
+       "label": "B"
+      }
+     ],
+     "read": [
+      {
+       "label": "rate of A",
+       "value": "100*exp(5-a)/(1+exp(5-a))^2"
+      },
+      {
+       "label": "rate of B",
+       "value": "100/3*exp(-a/3)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A derivative in a model is a rate. Suppose $C$ is the number of cafés and $V$ is the number of visitors. Then $\\dfrac{\\mathrm{d}C}{\\mathrm{d}V}$ is the rate of change of the number of cafés with respect to the number of visitors. Say it with the real quantities, not the letters."
+    },
+    {
+     "k": "text",
+     "t": "For long-term questions you need these facts. For a positive constant $k$, $\\mathrm{e}^{-kt}$ gets closer and closer to 0 as $t$ grows, but never reaches it. So does $\\frac1t$. In the other direction, $\\mathrm{e}^{kt}$ grows without limit and in the end overtakes any straight line. The Exponentials and logs page explains why."
+    },
+    {
+     "k": "example",
+     "title": "Two long-term values",
+     "q": "Describe what happens to each population after $t=0$. (i) $P=80+400\\mathrm{e}^{-0.3t}$ (ii) $P=80+400\\left(1-\\mathrm{e}^{-0.3t}\\right)$",
+     "start": "Find the value at $t=0$. Then replace $\\mathrm{e}^{-0.3t}$ by 0 to find the long-term value.",
+     "lines": [
+      {
+       "w": "\\text{(i)}\\quad t=0:\\ P=80+400=480",
+       "kind": "math",
+       "why": "$\\mathrm{e}^0=1$."
+      },
+      {
+       "w": "t\\text{ large}:\\ P\\to80+0=80",
+       "kind": "math",
+       "why": "The arrow means “gets closer and closer to”. The 80 is not multiplied by the exponential, so it stays."
+      },
+      {
+       "w": "$P$ decreases from 480 and tends to 80.",
+       "kind": "text",
+       "why": "Give the direction and the number. “It decreases” is not enough."
+      },
+      {
+       "w": "\\text{(ii)}\\quad t=0:\\ P=80+400(1-1)=80",
+       "kind": "math",
+       "why": "The bracket is 0 at the start."
+      },
+      {
+       "w": "t\\text{ large}:\\ P\\to80+400(1-0)=480",
+       "kind": "math",
+       "why": "Do not forget to add the 80."
+      },
+      {
+       "w": "$P$ increases, more and more slowly, and tends to 480 without going above it.",
+       "kind": "text",
+       "why": "$1-\\mathrm{e}^{-0.3t}$ is always less than 1."
+      }
+     ],
+     "answer": "(i) falls from 480 towards 80. (ii) rises from 80 towards 480.",
+     "check": "At $t=10$, $\\mathrm{e}^{-3}=0.0498$. This gives $99.9$ in (i) and $460.1$ in (ii)."
+    },
+    {
+     "k": "text",
+     "t": "The same method works inside a fraction. For $N=\\dfrac{600}{3+2\\mathrm{e}^{-0.1t}}$, the start is $\\frac{600}{5}=120$ and the limit is $\\frac{600}{3}=200$. But $N=\\sqrt{50t+9}$ has no part that vanishes, so it increases without limit."
+    },
+    {
+     "k": "text",
+     "t": "Then put the limit into the real situation. If a population settles at 200, there is enough food for about 200 animals, but not for more. Give both halves of that idea. If it falls almost to 0, the food nearly runs out."
+    },
+    {
+     "k": "example",
+     "title": "A model with a cosine",
+     "q": "The temperature in a greenhouse is $T=12-5\\cos(15t)^\\circ$, in °C, $t$ hours after midnight. Find the least and greatest temperatures, the time for one cycle, and the second time that $T=14.5$.",
+     "start": "$\\cos$ is never below $-1$ or above 1. The minus sign in front means $T$ is greatest when $\\cos$ is least.",
+     "lines": [
+      {
+       "w": "T_{\\min}=12-5(1)=7,\\qquad T_{\\max}=12-5(-1)=17",
+       "kind": "math",
+       "why": "Put in $\\cos=1$ and $\\cos=-1$. The total swing is $17-7=10$."
+      },
+      {
+       "w": "15t=360\\ \\Rightarrow\\ t=24",
+       "kind": "math",
+       "why": "$\\cos$ repeats every $360^\\circ$, so the pattern repeats every 24 hours. The greatest value is at $15t=180$, which is $t=12$."
+      },
+      {
+       "w": "12-5\\cos(15t)^\\circ=14.5\\ \\Rightarrow\\ \\cos(15t)^\\circ=-0.5",
+       "kind": "math",
+       "why": "Subtract 12, then divide by $-5$."
+      },
+      {
+       "w": "15t=120\\ \\text{ or }\\ 15t=360-120=240",
+       "kind": "math",
+       "why": "The calculator gives the first angle. The $\\cos$ graph is symmetrical, so the second is 360 minus the first."
+      },
+      {
+       "w": "t=8\\ \\text{ or }\\ t=16",
+       "kind": "math",
+       "why": "Divide by 15. The second time is 16 hours after midnight."
+      }
+     ],
+     "answer": "$7^\\circ$C and $17^\\circ$C, 24 hours, and 4 pm",
+     "check": "$\\cos240^\\circ=-0.5$, and $12+2.5=14.5$. In words, the temperature rises and falls in a cycle that repeats."
+    },
+    {
+     "k": "text",
+     "t": "Solving harder equations of this kind is on the trig page. For “below” or “above”, solve the equation first, then use a sketch to choose the times between or outside the answers."
+    },
+    {
+     "k": "text",
+     "t": "Some answers must be whole numbers. If yearly sales first pass a target at $t=11.8$, the answer is year 12, because $t=11$ is too early. Then turn it into a date if the question asks for one."
+    },
+    {
+     "k": "text",
+     "t": "With a sketch graph, explain in terms of the real situation. A flat part means that changing the input no longer changes the output. A graph that is flat all the way says the input makes no difference at all. If one graph falls where another stays level, give a cause for the fall. Describing the shape is not a reason."
+    }
+   ]
+  },
+  {
+   "id": "judge",
+   "title": "Saying where a model fails",
+   "codes": [
+    "1.02z"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Every model leaves something out. These questions are usually worth 1 mark, and that mark is for a specific reason about this situation. “It might not be accurate” scores 0."
+    },
+    {
+     "k": "steps",
+     "title": "To judge a model",
+     "items": [
+      "Ask what the formula says at the values in the question: the number given, very large $t$, or 0.",
+      "Ask whether that could really happen.",
+      "Write a judgement and a reason. Name the real thing that breaks it."
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Kind of fault",
+      "What to write, with an example"
+     ],
+     "rows": [
+      [
+       "Used far outside the data",
+       "The data covers 5 weeks, so the pattern may not continue to week 40. New shops may open, for instance."
+      ],
+      [
+       "Never stops changing",
+       "It says her times improve for ever, but there is a limit to how fast a person can run."
+      ],
+      [
+       "Impossible values",
+       "For large $t$ it gives a negative number of fish."
+      ],
+      [
+       "Whole numbers",
+       "It gives 23.7 birds, but birds are counted in whole numbers. If it falls below 1, the real number would be 0."
+      ],
+      [
+       "Average, not one person",
+       "The model gives the average mass. This child may be heavier or lighter than average."
+      ],
+      [
+       "Conditions change",
+       "After about 12 weeks summer ends, so the plants will not grow in the same way."
+      ],
+      [
+       "One result can vary",
+       "A hot day or an injury could make one race slower. The model ignores this."
+      ],
+      [
+       "Too exact to use",
+       "It tells her to run for 27.83 minutes. Nobody could plan or measure that so exactly."
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A prediction from a straight line",
+     "q": "The average height of a kind of sunflower is modelled by $h=6d+20$ cm, using plants aged $d=5$ to $d=30$ days. (i) Predict the height at 12 days. (ii) Comment on this as a prediction for one plant. (iii) Give a weakness of using the model at $d=100$.",
+     "start": "Notice what each part is about: a number, one plant, and then an age far outside the data.",
+     "lines": [
+      {
+       "w": "\\text{(i)}\\quad h=6(12)+20=92\\text{ cm}",
+       "kind": "math",
+       "why": "Substitute, and give the correct unit."
+      },
+      {
+       "w": "(ii) It may not be accurate, because the model gives the average height. This plant could be taller or shorter than average.",
+       "kind": "text",
+       "why": "Answer about this plant. “Reliable, because 12 is inside the data” is true of the average, but it does not answer the question."
+      },
+      {
+       "w": "(iii) The model says the height rises by 6 cm every day. Growth is unlikely to stay at that rate up to 100 days, because the plants will reach full height and stop.",
+       "kind": "text",
+       "why": "Name the assumption, say that it will fail, and give a cause."
+      }
+     ],
+     "answer": "92 cm, with the two comments above",
+     "check": "At $d=100$ the model gives 620 cm, which is a clear sign that something is wrong."
+    },
+    {
+     "k": "example",
+     "title": "Two different reasons",
+     "q": "A cyclist does 40 km in week 1. The model says the distance goes up by 5% each week. Give two reasons why this may not be suitable for her training over a year.",
+     "start": "Two marks need two different ideas. Take one about a single week and one about the long term.",
+     "lines": [
+      {
+       "w": "Her distance in a particular week may be lower because of illness or icy roads, and the model ignores this.",
+       "kind": "text",
+       "why": "This is about single results. Naming a cause is what makes it score."
+      },
+      {
+       "w": "The model says the distance keeps growing for ever. In time there would not be enough hours in a week to cycle that far.",
+       "kind": "text",
+       "why": "This is about the trend."
+      }
+     ],
+     "answer": "One reason about variation and one about the long-term trend",
+     "check": "$40\\times1.05^{51}\\approx482$ km in week 52."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The population cannot grow for ever” when the question asks about 12 weeks",
+     "right": "Say what changes at 12 weeks",
+     "why": "If the question gives a number, your reason must use it. Ask why the writer chose that number."
+    },
+    {
+     "k": "text",
+     "t": "Criticise the model, not something outside it. If a formula gives a person’s salary, saying that they may retire does not count. Saying that pay rises are usually a percentage does. To compare a model with a list of assumptions, name the quantity and the place. For example: “In this model the profit is large when the price is high, but the assumption says it should be small.”"
+    },
+    {
+     "k": "text",
+     "t": "If a question gives you a special value, put it in and interpret the output. Then say whether it is realistic. A profit of 0 when goods are given away free is not realistic, because they still cost money to make. A negative profit is a loss, and that can happen."
+    }
+   ]
+  },
+  {
+   "id": "improve",
+   "title": "Improving a model",
+   "codes": [
+    "1.02z"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A limitation says what is wrong. A refinement, or improvement, says what to change. Read which one the question asks for, because the wrong kind scores 0."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The model assumes",
+      "Limitation",
+      "Improvement"
+     ],
+     "rows": [
+      [
+       "a smooth surface",
+       "there would be friction",
+       "include a friction force"
+      ],
+      [
+       "a light rope, chain or rod",
+       "it has weight",
+       "include its weight"
+      ],
+      [
+       "a particle",
+       "it has a size, so its weight may not act at that exact point",
+       "include its dimensions, or spin"
+      ],
+      [
+       "a uniform rod",
+       "one end may be heavier",
+       "let the centre of mass be somewhere else"
+      ],
+      [
+       "a rigid rod or plank",
+       "it would bend a little",
+       "allow it to bend"
+      ],
+      [
+       "no air resistance",
+       "air slows it down",
+       "include a force for air resistance"
+      ],
+      [
+       "a rounded value such as $g=10$",
+       "the answers are slightly out",
+       "use $g=9.8$"
+      ],
+      [
+       "one formula for every species",
+       "species behave differently",
+       "model each one separately"
+      ],
+      [
+       "$t$ can be any number",
+       "things happen once a year",
+       "use whole-number values of $t$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You may be asked which way an assumption pushes the answer. Air resistance acts against the motion, so a ball thrown upwards slows down more quickly and rises less high. If a ball lands further away than the model says, name something that carries it further, such as a wind blowing the same way."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the improvement must be a new formula. Then words alone nearly always score 0. A useful tool is to multiply by $\\mathrm{e}^{-kt}$ with $k>0$, because this shrinks from 1 towards 0."
+    },
+    {
+     "k": "example",
+     "title": "Making swings die away",
+     "q": "The height of a float is modelled by $h=12+4\\cos(90t)^\\circ$ cm. In reality the float bobs less and less, and settles at 12 cm. Suggest a better formula.",
+     "start": "Find the part that sets the size of the swings. Make only that part shrink.",
+     "lines": [
+      {
+       "w": "The 4 sets the size of the swings, and the 12 is the middle height.",
+       "kind": "text",
+       "why": "$\\cos$ goes from $-1$ to 1, so $h$ goes 4 above and 4 below 12."
+      },
+      {
+       "w": "4\\to4\\mathrm{e}^{-0.2t}",
+       "kind": "math",
+       "why": "This starts at 4 and tends to 0. Any positive number would do in place of 0.2."
+      },
+      {
+       "w": "h=12+4\\mathrm{e}^{-0.2t}\\cos(90t)^\\circ",
+       "kind": "math",
+       "why": "The 12 is left alone, so $h$ tends to 12."
+      }
+     ],
+     "answer": "$h=12+4\\mathrm{e}^{-0.2t}\\cos(90t)^\\circ$",
+     "check": "At $t=20$, $4\\mathrm{e}^{-4}\\approx0.07$, so the height stays within 0.07 cm of 12."
+    },
+    {
+     "k": "graph",
+     "title": "A factor that shrinks the swings",
+     "t": "This is $y=12+4\\mathrm{e}^{-ct}\\cos(90t)^\\circ$. At $c=0$ the swings never shrink. Drag $c$ up and notice that the middle stays at 12, while the dashed curves close in on it.",
+     "x": [
+      0,
+      16
+     ],
+     "y": [
+      6,
+      18
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": 0,
+       "max": 0.6,
+       "step": 0.02,
+       "value": 0.2
+      }
+     ],
+     "curves": [
+      {
+       "y": "12+4*exp(-c*x)*cos(pi*x/2)"
+      },
+      {
+       "y": "12+4*exp(-c*x)",
+       "dash": true
+      },
+      {
+       "y": "12-4*exp(-c*x)",
+       "dash": true
+      }
+     ],
+     "read": [
+      {
+       "label": "size of swing at t = 10",
+       "value": "4*exp(-10*c)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "What the factor multiplies matters. In $d=(9+2\\cos\\theta)\\mathrm{e}^{-cx}$ it multiplies everything. So as $x$ increases, the middle value 9 shrinks and the difference between the highest and lowest values shrinks too. When you explain a factor like this, say what it does as $x$ grows, then what that does to the real quantities."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "State the range",
+    "asked": "“State the range of $\\mathrm{f}$”, sometimes “in set notation”.",
+    "do": [
+     "Sketch the graph over the given domain.",
+     "For a quadratic, complete the square to get the turning point.",
+     "Check whether each end is included.",
+     "Write it with $\\mathrm{f}(x)$ or $y$."
+    ],
+    "refs": [
+     "p1-nov2021 8(a)(i)",
+     "p1-nov2021 8(a)(ii)",
+     "p2-jun2022 6(b)",
+     "p3-nov2020 3(a)"
+    ]
+   },
+   {
+    "name": "Use a given range or value to find a constant",
+    "asked": "“The range of $\\mathrm{f}$ is $\\mathrm{f}(x)\\le19$. Find $c$”, or “given that $\\mathrm{f}\\mathrm{g}(2)=144$, find $a$”.",
+    "do": [
+     "Find the turning point, or the value, in terms of the unknown.",
+     "Put it equal to the number given.",
+     "Solve, then reject any value the question rules out."
+    ],
+    "refs": [
+     "p1-jun2018 9(i)",
+     "p1-specimen 11(b)"
+    ]
+   },
+   {
+    "name": "Say what type of mapping it is",
+    "asked": "Tick boxes, or “is $\\mathrm{f}$ one-one or many-one?”",
+    "do": [
+     "Vertical line first: is it a function?",
+     "Horizontal line next: one-one or many-one?",
+     "Check whether the graph is symmetrical in $y=x$. If so, it is its own inverse as well."
+    ],
+    "refs": [
+     "p2-jun2022 6(a)"
+    ]
+   },
+   {
+    "name": "Composite at a number",
+    "asked": "“Find $\\mathrm{f}\\mathrm{f}(5)$”, “show that $\\mathrm{f}\\mathrm{g}(0.6)=5.33$”, or “$\\mathrm{f}\\mathrm{f}(2)=8$, find $c$”.",
+    "do": [
+     "Do the function next to the number first, and write its value down.",
+     "Check that value is in the domain of the next function.",
+     "Put it in. Do not square $\\mathrm{f}(2)$."
+    ],
+    "refs": [
+     "p1-jun2019 3(b)",
+     "p1-jun2018 9(ii)",
+     "p1-nov2021 8(b)(i)"
+    ]
+   },
+   {
+    "name": "Composite as a formula",
+    "asked": "“Find $\\mathrm{f}\\mathrm{g}(x)$”, then often a range or an equation.",
+    "do": [
+     "Put the whole inner function, in brackets, in place of each $x$.",
+     "If one mark is given, stop there. Do not expand.",
+     "For an equation, bracket each composite before you subtract."
+    ],
+    "refs": [
+     "p1-specimen 11(a)",
+     "p3-jun2018 4(i)(a)",
+     "p3-jun2018 4(i)(b)",
+     "p3-jun2018 4(ii)"
+    ]
+   },
+   {
+    "name": "Find an inverse",
+    "asked": "“Find $\\mathrm{f}^{-1}(x)$ and state its domain.”",
+    "do": [
+     "Write $y=\\mathrm{f}(x)$ and make $x$ the subject.",
+     "If you take a square root, let the domain choose the sign.",
+     "Write the answer in $x$. The domain is the range of $\\mathrm{f}$."
+    ],
+    "refs": [
+     "p3-jun2022 2(b)",
+     "p1-jun2023 5(b)(i)"
+    ]
+   },
+   {
+    "name": "Does the inverse exist?",
+    "asked": "“Explain why $\\mathrm{f}$ has no inverse”, or “state the least possible value of $k$”.",
+    "do": [
+     "Say that $\\mathrm{f}$ is many-one, and give two inputs with the same output.",
+     "For $k$, find the turning point of the graph."
+    ],
+    "refs": [
+     "p1-jun2019 3(a)",
+     "p1-jun2023 5(a)(ii)",
+     "p1-nov2021 8(b)(ii)",
+     "p1-specimen 11(c)",
+     "p3-nov2020 3(b)"
+    ]
+   },
+   {
+    "name": "Graphs of a function and its inverse",
+    "asked": "“State the geometrical relationship”, “find the image of $P$”, or “solve $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$”.",
+    "do": [
+     "Reflection in the line $y=x$, so swap the coordinates.",
+     "To find where they meet, solve $\\mathrm{f}(x)=x$ and test the domain.",
+     "If you want no solutions, check the case of parallel lines."
+    ],
+    "refs": [
+     "p1-nov2021 5(a)(iii)",
+     "p3-jun2022 2(c)",
+     "p1-jun2019 3(c)",
+     "p1-jun2019 3(d)",
+     "p1-jun2023 5(b)(ii)"
+    ]
+   },
+   {
+    "name": "An equation mixing composites and inverses",
+    "asked": "“$\\mathrm{f}\\mathrm{g}(-2)=\\mathrm{g}^{-1}(a)$, find $a$”, or “show that $2k^2-k-6>0$”.",
+    "do": [
+     "Find each inverse on its own line.",
+     "Do numbers as numbers. Use $\\mathrm{g}^{-1}(a)=b\\iff a=\\mathrm{g}(b)$.",
+     "For distinct roots, write the discriminant $>0$ before you simplify."
+    ],
+    "refs": [
+     "p3-nov2020 3(c)",
+     "p3-jun2025 4(a)"
+    ]
+   },
+   {
+    "name": "Set up a model",
+    "asked": "“Write the cost in terms of $m$”, “find $a$ and $b$”, or “show that $A=\\dots$”.",
+    "do": [
+     "Put every term in the same units.",
+     "Use one fact for each unknown constant.",
+     "To remove a letter, make it the subject of the second fact and substitute."
+    ],
+    "refs": [
+     "p1-nov2021 2(a)",
+     "p1-nov2020 3(a)",
+     "p1-jun2025 5(a)",
+     "p2-specimen 3(b)",
+     "p1-nov2021 12(a)(ii)",
+     "p2-jun2019 5(a)",
+     "p1-jun2018 13(i)(b)",
+     "p1-jun2018 13(ii)"
+    ]
+   },
+   {
+    "name": "Use a model",
+    "asked": "“Find the minimum depth”, “find $t$ when…”, “for what prices is the profit at least…”",
+    "do": [
+     "Decide whether you are given the input or the output.",
+     "For $\\cos$ or $\\sin$, the greatest and least values are $\\pm1$.",
+     "For an inequality, solve the equation first and then use a sketch.",
+     "Give units, and round to a whole number if the situation needs it."
+    ],
+    "refs": [
+     "p1-jun2025 5(b)(i)",
+     "p1-jun2024 9(a)(i)",
+     "p1-jun2024 9(a)(ii)",
+     "p1-jun2024 9(b)",
+     "p1-nov2020 6(c)",
+     "p2-nov2021 4(a)",
+     "p2-nov2021 4(b)",
+     "p2-nov2021 4(d)",
+     "p2-nov2021 4(e)",
+     "p2-specimen 3(c)"
+    ]
+   },
+   {
+    "name": "Say what a model or graph means",
+    "asked": "“Describe how the rate of growth changes”, “what does the graph suggest?”, or “describe the population in the long term”.",
+    "do": [
+     "Check whether the question asks for the value or the rate.",
+     "For the long term, let $\\mathrm{e}^{-kt}$ become 0 and give the number.",
+     "Finish with the real situation, and give a cause if you are asked why."
+    ],
+    "refs": [
+     "p1-jun2018 13(iii)",
+     "p1-jun2023 9(a)",
+     "p1-specimen 14(b)",
+     "p2-jun2018 3(i)",
+     "p2-jun2018 3(iii)",
+     "p2-jun2018 3(iv)",
+     "p2-jun2019 4(a)",
+     "p2-jun2019 4(b)(i)",
+     "p2-jun2019 4(b)(ii)",
+     "p2-jun2019 4(c)(i)",
+     "p2-jun2019 4(c)(ii)",
+     "p2-nov2021 4(c)"
+    ]
+   },
+   {
+    "name": "Criticise a model",
+    "asked": "“Give a limitation”, “comment on how reliable this is”, or “why may the model not be suitable?”",
+    "do": [
+     "Use any number in the question. Work out what the model says there.",
+     "Give a judgement and one specific real reason.",
+     "If two reasons are wanted, make them different kinds of fault."
+    ],
+    "refs": [
+     "p1-jun2018 7(iii)",
+     "p1-jun2019 4(c)",
+     "p1-jun2023 9(c)",
+     "p1-jun2023 11(d)(ii)",
+     "p1-jun2025 5(b)(ii)",
+     "p1-jun2025 5(c)",
+     "p1-nov2020 6(d)",
+     "p1-nov2020 7(d)(i)",
+     "p1-nov2020 7(d)(ii)",
+     "p1-nov2021 12(a)(iii)",
+     "p1-specimen 14(d)",
+     "p2-jun2018 3(ii)",
+     "p2-jun2024 5(d)",
+     "p2-specimen 3(a)",
+     "p2-specimen 3(d)",
+     "p3-jun2018 9(iv)(a)",
+     "p3-jun2018 9(iv)(b)",
+     "p3-jun2023 12(c)",
+     "p3-jun2025 11(d)",
+     "p3-nov2021 11(d)"
+    ]
+   },
+   {
+    "name": "Improve a model",
+    "asked": "“Suggest one improvement”, “how does this factor improve the model?”, or “refine the formula”.",
+    "do": [
+     "Say what you would change, not what is wrong.",
+     "If the model is a formula, write the new formula.",
+     "To explain a factor, say how it changes and what that does to the real quantity."
+    ],
+    "refs": [
+     "p1-jun2024 9(c)",
+     "p1-specimen 14(c)",
+     "p2-nov2021 4(f)",
+     "p3-jun2019 11(d)",
+     "p3-jun2022 13(e)",
+     "p3-nov2020 10(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a function has no inverse",
+    "write": "$\\mathrm{f}(1)=\\mathrm{f}(-1)=-1$, so $\\mathrm{f}$ is many-one, not one-one. So $\\mathrm{f}$ has no inverse.",
+    "why": "It names $\\mathrm{f}$, gives evidence and states the condition."
+   },
+   {
+    "for": "Why a composite is not defined",
+    "write": "$\\mathrm{f}(5)=-5$, which is not in the domain of $\\mathrm{f}$. So $\\mathrm{f}\\mathrm{f}(5)$ is not defined.",
+    "why": "It gives the value and says why it cannot be an input."
+   },
+   {
+    "for": "How the graphs of $\\mathrm{f}$ and $\\mathrm{f}^{-1}$ are related",
+    "write": "Each graph is the reflection of the other in the line $y=x$.",
+    "why": "The word “reflection” and the mirror line are both needed."
+   },
+   {
+    "for": "Why a solution of $\\mathrm{f}(x)=x$ also solves $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$",
+    "write": "The graph of $\\mathrm{f}^{-1}$ is the reflection of the graph of $\\mathrm{f}$ in $y=x$. A point on $y=x$ does not move, so both graphs pass through it.",
+    "why": "It ties the reflection to the line where the point lies."
+   },
+   {
+    "for": "What happens in the long term",
+    "write": "$\\mathrm{e}^{-0.3t}$ tends to 0, so $P$ decreases and tends to 80.",
+    "why": "It gives a reason, a direction and a number."
+   },
+   {
+    "for": "Why a prediction may be unreliable",
+    "write": "It is unlikely to be reliable. The data covers only 6 months, and sales may not keep growing at this rate up to month 30, for example because new competitors appear.",
+    "why": "It gives a judgement, uses the numbers and names a cause."
+   },
+   {
+    "for": "Why a prediction may not fit one person",
+    "write": "The model gives an average, and this person may be above or below average.",
+    "why": "It is about the person, not about the data range."
+   },
+   {
+    "for": "What a shrinking factor does",
+    "write": "As $x$ increases, $\\mathrm{e}^{-cx}$ decreases towards 0. So the depth decreases, and the difference between the highest and lowest depths also gets smaller.",
+    "why": "It says what the factor does, then both effects on the real quantity."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Writing a range with $x$, such as $x\\ge-13$",
+    "fix": "A range describes outputs. Write $\\mathrm{f}(x)\\ge-13$ or $y\\ge-13$.",
+    "refs": [
+     "p3-nov2020 3(a)",
+     "p2-jun2022 6(b)",
+     "p1-specimen 11(a)"
+    ]
+   },
+   {
+    "slip": "Doing $\\mathrm{f}$ first in $\\mathrm{f}\\mathrm{g}(x)$",
+    "fix": "The function next to $x$ goes first.",
+    "refs": [
+     "p1-nov2021 8(b)(i)",
+     "p3-nov2020 3(c)",
+     "p3-jun2025 4(a)"
+    ]
+   },
+   {
+    "slip": "Building a long formula when only a number is wanted",
+    "fix": "Put the number through one function at a time.",
+    "refs": [
+     "p1-jun2018 9(ii)",
+     "p1-jun2019 3(b)",
+     "p3-nov2020 3(c)"
+    ]
+   },
+   {
+    "slip": "Not checking the domain in the middle of a composite",
+    "fix": "Compare the inner output with the domain before you go on.",
+    "refs": [
+     "p1-jun2019 3(b)"
+    ]
+   },
+   {
+    "slip": "Solving $\\mathrm{f}(x)=0$ to find where a quadratic becomes one-one",
+    "fix": "Use the turning point.",
+    "refs": [
+     "p1-jun2019 3(a)"
+    ]
+   },
+   {
+    "slip": "Writing “it is many-one”",
+    "fix": "Write “$\\mathrm{f}$ is many-one”.",
+    "refs": [
+     "p1-jun2023 5(a)(ii)",
+     "p3-nov2020 3(b)"
+    ]
+   },
+   {
+    "slip": "Blaming the number when $\\mathrm{f}^{-1}\\mathrm{g}(0.6)$ is not defined",
+    "fix": "The function $\\mathrm{f}^{-1}$ does not exist, because $\\mathrm{f}$ is many-one.",
+    "refs": [
+     "p1-nov2021 8(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Leaving an inverse in terms of $y$, or finding $\\frac{1}{\\mathrm{f}(x)}$",
+    "fix": "Make $x$ the subject, then write the answer in $x$. Test one number.",
+    "refs": [
+     "p3-jun2022 2(b)",
+     "p1-nov2021 5(a)(iii)"
+    ]
+   },
+   {
+    "slip": "Losing brackets when subtracting a composite",
+    "fix": "Write $-(x^6+\\dots)$ with the bracket, then change every sign.",
+    "refs": [
+     "p3-jun2018 4(ii)"
+    ]
+   },
+   {
+    "slip": "Writing $>0$ only on the last line of a discriminant question",
+    "fix": "Write it as soon as you have the discriminant, with the reason.",
+    "refs": [
+     "p3-jun2025 4(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out part of a surface area",
+    "fix": "List the faces: each end and the curved side. “Closed” means both ends.",
+    "refs": [
+     "p1-nov2020 3(a)"
+    ]
+   },
+   {
+    "slip": "Describing the value when asked about the rate",
+    "fix": "The rate of growth is the gradient. Say how the steepness changes.",
+    "refs": [
+     "p2-jun2019 4(a)"
+    ]
+   },
+   {
+    "slip": "Forgetting the constant in a long-term value",
+    "fix": "In $20+1000\\mathrm{e}^{-kt}$ only the exponential part vanishes, leaving 20.",
+    "refs": [
+     "p2-jun2019 4(b)(i)",
+     "p2-jun2019 4(b)(ii)"
+    ]
+   },
+   {
+    "slip": "A vague comment, such as “sales may change” or “other factors”",
+    "fix": "Name one real cause and say what it does.",
+    "refs": [
+     "p1-jun2023 11(d)(ii)",
+     "p1-jun2019 4(c)",
+     "p1-jun2018 7(iii)"
+    ]
+   },
+   {
+    "slip": "A learnt comment that does not fit the question",
+    "fix": "Ask what the number or the person in the question is there for.",
+    "refs": [
+     "p1-jun2025 5(b)(ii)",
+     "p1-jun2025 5(c)",
+     "p1-jun2023 9(c)"
+    ]
+   },
+   {
+    "slip": "Giving a fault when an improvement is asked for, or words when a formula is needed",
+    "fix": "State the change. For a formula, write the new formula.",
+    "refs": [
+     "p3-jun2019 11(d)",
+     "p2-nov2021 4(f)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "$\\mathrm{f}(x)=2x^2-20x+7$ for $x\\in\\mathbb{R}$. Find the range. What do you do first?",
+   "options": [
+    "Solve $\\mathrm{f}(x)=0$",
+    "Complete the square",
+    "Work out $\\mathrm{f}(0)$",
+    "Find $\\mathrm{f}^{-1}(x)$"
+   ],
+   "right": 1,
+   "why": "The range starts at the lowest point, and completing the square shows it.",
+   "wrong": {
+    "0": "The roots are inputs. They say nothing about the lowest output.",
+    "2": "This is one output, but not the lowest.",
+    "3": "$\\mathrm{f}$ is many-one, so it has no inverse."
+   }
+  },
+  {
+   "q": "$\\mathrm{f}(x)=x^2+1$ and $\\mathrm{g}(x)=5-2x$. Find $\\mathrm{f}\\mathrm{g}(4)$. What do you do first?",
+   "options": [
+    "Work out $\\mathrm{f}(4)$",
+    "Work out $\\mathrm{f}(4)+\\mathrm{g}(4)$",
+    "Work out $\\mathrm{g}(4)$",
+    "Multiply $\\mathrm{f}(4)$ by $\\mathrm{g}(4)$"
+   ],
+   "right": 2,
+   "why": "$\\mathrm{g}$ is next to the number, so it goes first. $\\mathrm{g}(4)=-3$, then $\\mathrm{f}(-3)=10$.",
+   "wrong": {
+    "0": "That starts $\\mathrm{g}\\mathrm{f}(4)$.",
+    "1": "A composite is one function after another. Nothing is added.",
+    "3": "A composite is one function after another, not a product."
+   }
+  },
+  {
+   "q": "$\\mathrm{f}(x)=x^2-10x+4$ for $x\\ge k$ has an inverse. Find the least $k$. What do you do first?",
+   "options": [
+    "Find the $x$-value of the turning point",
+    "Solve $x^2-10x+4=0$",
+    "Put $x=0$",
+    "Swap $x$ and $y$"
+   ],
+   "right": 0,
+   "why": "The function is one-one only on one side of its turning point.",
+   "wrong": {
+    "1": "The roots do not affect whether $\\mathrm{f}$ is one-one.",
+    "2": "The $y$-intercept does not matter here.",
+    "3": "You do not need the inverse to say when it exists."
+   }
+  },
+  {
+   "q": "Find $\\mathrm{f}^{-1}(x)$ for $\\mathrm{f}(x)=\\dfrac{5x}{x+2}$. You have written $y=\\dfrac{5x}{x+2}$. What next?",
+   "options": [
+    "Turn the fraction upside down",
+    "Divide both sides by 5",
+    "Cancel the $x$’s",
+    "Multiply both sides by $x+2$"
+   ],
+   "right": 3,
+   "why": "Clearing the fraction lets you collect the $x$ terms together.",
+   "wrong": {
+    "0": "$\\frac{1}{\\mathrm{f}(x)}$ is not the inverse function.",
+    "1": "This does not help. $x$ is still in two places, one of them on the bottom.",
+    "2": "$x$ is not a factor of $x+2$, so it cannot cancel."
+   }
+  },
+  {
+   "q": "$\\mathrm{f}(x)=(x-2)^2$ for $x\\ge2$. You need a solution of $\\mathrm{f}(x)=\\mathrm{f}^{-1}(x)$. What do you do first?",
+   "options": [
+    "Write $\\mathrm{f}^{-1}(x)=\\dfrac{1}{(x-2)^2}$",
+    "Solve $\\mathrm{f}(x)=x$",
+    "Solve $\\mathrm{f}(x)=0$",
+    "Differentiate $\\mathrm{f}$"
+   ],
+   "right": 1,
+   "why": "$\\mathrm{f}$ is increasing here, so the graphs meet only on $y=x$. This gives a quadratic.",
+   "wrong": {
+    "0": "That is one over $\\mathrm{f}(x)$, not the inverse function.",
+    "2": "That finds where $\\mathrm{f}$ meets the $x$-axis.",
+    "3": "The gradient does not find a meeting point."
+   }
+  },
+  {
+   "q": "“Explain why $\\mathrm{f}(x)=\\cos x$, for $0\\le x\\le2\\pi$, has no inverse.” What is the best start?",
+   "options": [
+    "Say that it is a wave",
+    "Work out $\\dfrac{1}{\\cos x}$",
+    "Find two inputs with the same output",
+    "Say that $\\cos x$ is never above 1"
+   ],
+   "right": 2,
+   "why": "That shows $\\mathrm{f}$ is many-one. For example, $\\mathrm{f}(0)=\\mathrm{f}(2\\pi)=1$.",
+   "wrong": {
+    "0": "True, but it does not give the reason.",
+    "1": "That is the reciprocal, not the inverse.",
+    "3": "This is about the range, not about whether $\\mathrm{f}$ is one-one."
+   }
+  },
+  {
+   "q": "$P=30+70\\mathrm{e}^{-0.2t}$. What happens to $P$ in the long term? What do you do first?",
+   "options": [
+    "Put $t=0$",
+    "Differentiate $P$",
+    "Solve $P=0$",
+    "Ask what happens to $\\mathrm{e}^{-0.2t}$ when $t$ is very large"
+   ],
+   "right": 3,
+   "why": "It tends to 0, so $P$ tends to 30.",
+   "wrong": {
+    "0": "That gives the starting value.",
+    "1": "This shows that $P$ is falling, but not where it settles.",
+    "2": "$P$ is never 0, because it is always more than 30."
+   }
+  },
+  {
+   "q": "An open cylinder has a base, no lid and volume $90\\pi$. Show that its area is $\\pi r^2+\\dfrac{180\\pi}{r}$. What do you do first?",
+   "options": [
+    "Write $\\pi r^2h=90\\pi$, with $h$ defined as the height",
+    "Differentiate the printed area",
+    "Put in a value of $r$",
+    "Start from the printed answer and work back"
+   ],
+   "right": 0,
+   "why": "You need $h$ in terms of $r$, so that you can remove it from the area.",
+   "wrong": {
+    "1": "That would find a minimum, which is not asked for.",
+    "2": "One value cannot show that the formula is always true.",
+    "3": "The marks are for building the formula from the facts."
+   }
+  },
+  {
+   "q": "“Suggest one improvement to the model.” The model treats a rope as light. What do you write?",
+   "options": [
+    "The rope is not really light",
+    "Include the weight of the rope in the model",
+    "The answer will be inaccurate",
+    "Use a stronger rope"
+   ],
+   "right": 1,
+   "why": "An improvement says what to change.",
+   "wrong": {
+    "0": "This is a limitation. It says what is wrong, but not what to do.",
+    "2": "This gives no change to the model.",
+    "3": "This changes the real situation, not the model."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What makes a rule a function?",
+   "back": "It gives exactly one output for each input in its domain.",
+   "status": "learn"
+  },
+  {
+   "front": "Domain and range",
+   "back": "Domain: the set of allowed inputs. Range: the set of all outputs, written with $\\mathrm{f}(x)$ or $y$.",
+   "status": "learn"
+  },
+  {
+   "front": "One-one and many-one",
+   "back": "One-one: each output comes from only one input. Many-one: some output comes from two or more inputs.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\mathrm{f}\\mathrm{g}(x)$",
+   "back": "$\\mathrm{f}(\\mathrm{g}(x))$. Do $\\mathrm{g}$ first. $\\mathrm{f}^2(x)$ means $\\mathrm{f}\\mathrm{f}(x)$.",
+   "status": "learn"
+  },
+  {
+   "front": "When is $\\mathrm{f}\\mathrm{g}(x)$ defined?",
+   "back": "When $x$ is in the domain of $\\mathrm{g}$, and $\\mathrm{g}(x)$ is in the domain of $\\mathrm{f}$.",
+   "status": "derive"
+  },
+  {
+   "front": "How to find $\\mathrm{f}^{-1}(x)$",
+   "back": "Write $y=\\mathrm{f}(x)$, make $x$ the subject, then change $y$ to $x$.",
+   "status": "derive"
+  },
+  {
+   "front": "When does $\\mathrm{f}^{-1}$ exist?",
+   "back": "Exactly when $\\mathrm{f}$ is one-one. Otherwise going back would give more than one answer.",
+   "status": "derive"
+  },
+  {
+   "front": "Domain and range of $\\mathrm{f}^{-1}$",
+   "back": "The domain is the range of $\\mathrm{f}$. The range is the domain of $\\mathrm{f}$.",
+   "status": "derive"
+  },
+  {
+   "front": "Graph of $y=\\mathrm{f}^{-1}(x)$",
+   "back": "The reflection of $y=\\mathrm{f}(x)$ in the line $y=x$, because $(a,b)$ becomes $(b,a)$.",
+   "status": "derive"
+  },
+  {
+   "front": "Where can an increasing $\\mathrm{f}$ meet $\\mathrm{f}^{-1}$?",
+   "back": "Only on $y=x$, so solve $\\mathrm{f}(x)=x$ and check the domain.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{e}^{-kt}$ in the long term, with $k>0$",
+   "back": "It tends to 0, so only the other parts of the formula are left.",
+   "status": "learn"
+  },
+  {
+   "front": "Limitation or refinement?",
+   "back": "A limitation says what is wrong with the model. A refinement says what to change.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 7(iii)": [
+   "judge"
+  ],
+  "p1-jun2018 9(i)": [
+   "range"
+  ],
+  "p1-jun2018 9(ii)": [
+   "composite"
+  ],
+  "p1-jun2018 13(i)(b)": [
+   "build"
+  ],
+  "p1-jun2018 13(ii)": [
+   "build"
+  ],
+  "p1-jun2018 13(iii)": [
+   "read"
+  ],
+  "p1-jun2019 3(a)": [
+   "exists"
+  ],
+  "p1-jun2019 3(b)": [
+   "composite"
+  ],
+  "p1-jun2019 3(c)": [
+   "reflect"
+  ],
+  "p1-jun2019 3(d)": [
+   "reflect"
+  ],
+  "p1-jun2019 4(c)": [
+   "judge"
+  ],
+  "p1-jun2023 5(a)(ii)": [
+   "exists"
+  ],
+  "p1-jun2023 5(b)(i)": [
+   "inverse",
+   "exists"
+  ],
+  "p1-jun2023 5(b)(ii)": [
+   "reflect"
+  ],
+  "p1-jun2023 9(a)": [
+   "read"
+  ],
+  "p1-jun2023 9(c)": [
+   "judge"
+  ],
+  "p1-jun2023 11(d)(ii)": [
+   "judge"
+  ],
+  "p1-jun2024 9(a)(i)": [
+   "read"
+  ],
+  "p1-jun2024 9(a)(ii)": [
+   "read"
+  ],
+  "p1-jun2024 9(b)": [
+   "read"
+  ],
+  "p1-jun2024 9(c)": [
+   "improve"
+  ],
+  "p1-jun2025 5(a)": [
+   "build"
+  ],
+  "p1-jun2025 5(b)(i)": [
+   "judge",
+   "read"
+  ],
+  "p1-jun2025 5(b)(ii)": [
+   "judge"
+  ],
+  "p1-jun2025 5(c)": [
+   "judge"
+  ],
+  "p1-jun2026 9(a)": [
+   "read"
+  ],
+  "p1-jun2026 9(b)": [
+   "read"
+  ],
+  "p1-jun2026 9(c)": [
+   "read"
+  ],
+  "p1-jun2026 9(d)": [
+   "read",
+   "judge"
+  ],
+  "p1-nov2020 3(a)": [
+   "build"
+  ],
+  "p1-nov2020 6(c)": [
+   "read"
+  ],
+  "p1-nov2020 6(d)": [
+   "judge"
+  ],
+  "p1-nov2020 7(d)(i)": [
+   "judge"
+  ],
+  "p1-nov2020 7(d)(ii)": [
+   "judge"
+  ],
+  "p1-nov2021 2(a)": [
+   "build"
+  ],
+  "p1-nov2021 5(a)(iii)": [
+   "reflect"
+  ],
+  "p1-nov2021 8(a)(i)": [
+   "range"
+  ],
+  "p1-nov2021 8(a)(ii)": [
+   "range"
+  ],
+  "p1-nov2021 8(b)(i)": [
+   "composite"
+  ],
+  "p1-nov2021 8(b)(ii)": [
+   "exists"
+  ],
+  "p1-nov2021 12(a)(ii)": [
+   "build"
+  ],
+  "p1-nov2021 12(a)(iii)": [
+   "judge"
+  ],
+  "p1-specimen 11(a)": [
+   "composite",
+   "range"
+  ],
+  "p1-specimen 11(b)": [
+   "composite"
+  ],
+  "p1-specimen 11(c)": [
+   "exists",
+   "types"
+  ],
+  "p1-specimen 14(b)": [
+   "read"
+  ],
+  "p1-specimen 14(c)": [
+   "improve"
+  ],
+  "p1-specimen 14(d)": [
+   "judge"
+  ],
+  "p2-jun2018 3(i)": [
+   "read"
+  ],
+  "p2-jun2018 3(ii)": [
+   "judge",
+   "read"
+  ],
+  "p2-jun2018 3(iii)": [
+   "read"
+  ],
+  "p2-jun2018 3(iv)": [
+   "read"
+  ],
+  "p2-jun2019 4(a)": [
+   "read"
+  ],
+  "p2-jun2019 4(b)(i)": [
+   "read"
+  ],
+  "p2-jun2019 4(b)(ii)": [
+   "read"
+  ],
+  "p2-jun2019 4(c)(i)": [
+   "read"
+  ],
+  "p2-jun2019 4(c)(ii)": [
+   "read"
+  ],
+  "p2-jun2019 5(a)": [
+   "build"
+  ],
+  "p2-jun2022 6(a)": [
+   "what",
+   "types",
+   "reflect"
+  ],
+  "p2-jun2022 6(b)": [
+   "range"
+  ],
+  "p2-jun2024 5(d)": [
+   "judge"
+  ],
+  "p2-nov2021 4(a)": [
+   "read"
+  ],
+  "p2-nov2021 4(b)": [
+   "read"
+  ],
+  "p2-nov2021 4(c)": [
+   "read"
+  ],
+  "p2-nov2021 4(d)": [
+   "read"
+  ],
+  "p2-nov2021 4(e)": [
+   "read"
+  ],
+  "p2-nov2021 4(f)": [
+   "improve"
+  ],
+  "p2-specimen 3(a)": [
+   "judge"
+  ],
+  "p2-specimen 3(b)": [
+   "build"
+  ],
+  "p2-specimen 3(c)": [
+   "build"
+  ],
+  "p2-specimen 3(d)": [
+   "judge"
+  ],
+  "p3-jun2018 4(i)(a)": [
+   "composite"
+  ],
+  "p3-jun2018 4(i)(b)": [
+   "composite"
+  ],
+  "p3-jun2018 4(ii)": [
+   "composite"
+  ],
+  "p3-jun2018 9(iv)(a)": [
+   "improve"
+  ],
+  "p3-jun2018 9(iv)(b)": [
+   "improve"
+  ],
+  "p3-jun2019 11(d)": [
+   "improve"
+  ],
+  "p3-jun2022 2(b)": [
+   "inverse"
+  ],
+  "p3-jun2022 2(c)": [
+   "reflect"
+  ],
+  "p3-jun2022 13(e)": [
+   "improve"
+  ],
+  "p3-jun2023 12(c)": [
+   "improve"
+  ],
+  "p3-jun2025 4(a)": [
+   "together",
+   "inverse"
+  ],
+  "p3-jun2025 11(d)": [
+   "improve"
+  ],
+  "p3-jun2026 2(a)(i)": [
+   "range"
+  ],
+  "p3-jun2026 2(a)(ii)": [
+   "exists"
+  ],
+  "p3-jun2026 2(a)(iii)": [
+   "inverse"
+  ],
+  "p3-jun2026 2(a)(iv)": [
+   "reflect"
+  ],
+  "p3-nov2020 3(a)": [
+   "range"
+  ],
+  "p3-nov2020 3(b)": [
+   "exists"
+  ],
+  "p3-nov2020 3(c)": [
+   "together"
+  ],
+  "p3-nov2020 10(c)": [
+   "improve"
+  ],
+  "p3-nov2021 11(d)": [
+   "improve"
+  ]
+ }
+}

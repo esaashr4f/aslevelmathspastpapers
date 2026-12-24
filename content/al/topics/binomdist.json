@@ -1,0 +1,2065 @@
+{
+ "id": "binomdist",
+ "title": "The binomial distribution",
+ "intro": "A probability distribution lists every value a random quantity can take, with the probability of each. The binomial distribution is the one for counting successes, such as how many of 20 seeds grow. Hypothesis tests are built on it.",
+ "before": [
+  {
+   "topic": "probability",
+   "what": "Multiplying for independent events, adding for events that cannot happen together, and $\\mathrm{P}(A\\mid B)$."
+  },
+  {
+   "topic": "binomial",
+   "what": "The number $\\binom nr$, factorials, and the expansion of $(a+b)^n$."
+  },
+  {
+   "topic": "sequences",
+   "what": "The sum of an arithmetic series, and the sum to infinity of a geometric series."
+  },
+  {
+   "topic": "logs",
+   "what": "Solving $a^n=b$ with logs, for one type of question."
+  }
+ ],
+ "sections": [
+  {
+   "id": "distribution",
+   "title": "What a probability distribution is",
+   "codes": [
+    "2.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A café gives each customer a random number of free stamps: 1, 2, 3 or 4. The owner sets the chances like this."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{P}(X=x)$",
+       "0.4",
+       "0.3",
+       "0.2",
+       "0.1"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Capital $X$ stands for the number of stamps, before you know what it is. Small $x$ stands for one value it could take. So $\\mathrm{P}(X=2)=0.3$ reads “the probability that the number of stamps is 2”."
+    },
+    {
+     "k": "def",
+     "term": "Discrete random variable",
+     "t": "A quantity whose value depends on chance, and whose possible values can be written as a list, such as 1, 2, 3, 4. Its **probability distribution** is the list of values with the probability of each."
+    },
+    {
+     "k": "result",
+     "name": "Probabilities add to 1",
+     "tex": "\\sum \\mathrm{P}(X=x)=1",
+     "t": "$X$ must take exactly one of the listed values. So together the probabilities cover everything that can happen, which has probability 1. The symbol $\\sum$ means “add them all up”.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "The same distribution can be given by a formula. $\\mathrm{P}(X=x)=\\frac{5-x}{10}$ for $x=1,2,3,4$ gives $\\frac4{10},\\frac3{10},\\frac2{10},\\frac1{10}$. If a formula has an unknown constant, the total of 1 finds it."
+    },
+    {
+     "k": "example",
+     "title": "Finding the constant",
+     "q": "$\\mathrm{P}(X=x)=k(x+3)$ for $x=1,2,3,4$, and 0 otherwise. Show that $k=\\frac1{22}$, and write the distribution as a table.",
+     "start": "There is one unknown and one fact you always have: the probabilities add to 1. “0 otherwise” means no other value can happen.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X=1)=4k,\\quad \\mathrm{P}(X=2)=5k,\\quad \\mathrm{P}(X=3)=6k,\\quad \\mathrm{P}(X=4)=7k",
+       "kind": "math",
+       "why": "Put each value of $x$ into $k(x+3)$. The same $k$ is in every one, but the probabilities are different."
+      },
+      {
+       "w": "4k+5k+6k+7k=1",
+       "kind": "math",
+       "why": "The probabilities of all the values add to 1.",
+       "mark": "M1"
+      },
+      {
+       "w": "22k=1",
+       "kind": "math",
+       "why": "Collect the terms. The answer is given, so this line must be seen."
+      },
+      {
+       "w": "k=\\frac1{22}",
+       "kind": "math",
+       "why": "Divide both sides by 22.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\begin{array}{c|cccc}x&1&2&3&4\\\\\\hline \\mathrm{P}(X=x)&\\frac4{22}&\\frac5{22}&\\frac6{22}&\\frac7{22}\\end{array}",
+       "kind": "math",
+       "why": "Put $k=\\frac1{22}$ into each probability. Leave them over 22, which makes adding easy later.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$k=\\frac1{22}$, with probabilities $\\frac4{22},\\frac5{22},\\frac6{22},\\frac7{22}$",
+     "check": "$4+5+6+7=22$, so the probabilities add to 1."
+    },
+    {
+     "k": "text",
+     "t": "In these examples M1 marks a correct method, A1 an accurate answer that follows from it, and B1 a correct statement that stands on its own."
+    },
+    {
+     "k": "trap",
+     "wrong": "$k$ is a constant, so all four probabilities are the same: $\\frac14$ each.",
+     "right": "The probabilities are $4k,5k,6k,7k$.",
+     "why": "Only $k$ is constant. The formula still changes with $x$. In some questions equal probabilities give the printed answer by luck, and that scores nothing."
+    },
+    {
+     "k": "example",
+     "title": "When the total gives a quadratic",
+     "q": "$X$ takes the values 0, 1 and 2 with probabilities $p$, $\\frac58$ and $2p^2$. Find $p$.",
+     "start": "One unknown again, so make the total 1.",
+     "lines": [
+      {
+       "w": "p+\\tfrac58+2p^2=1",
+       "kind": "math",
+       "why": "The three probabilities add to 1."
+      },
+      {
+       "w": "8p+5+16p^2=8",
+       "kind": "math",
+       "why": "Multiply every term by 8, including the 1, to clear the fraction."
+      },
+      {
+       "w": "16p^2+8p-3=0",
+       "kind": "math",
+       "why": "Subtract 8 and put the terms in order. It is a quadratic, so make one side 0."
+      },
+      {
+       "w": "(4p-1)(4p+3)=0",
+       "kind": "math",
+       "why": "Factorise. Check: $16p^2+12p-4p-3$."
+      },
+      {
+       "w": "p=\\tfrac14\\quad\\text{or}\\quad p=-\\tfrac34",
+       "kind": "math",
+       "why": "One of the brackets must be 0."
+      },
+      {
+       "w": "$p$ is a probability, so it cannot be negative. So $p=\\frac14$.",
+       "kind": "text",
+       "why": "Always say why you reject the other root."
+      }
+     ],
+     "answer": "$p=\\frac14$",
+     "check": "$\\frac14+\\frac58+2\\times\\frac1{16}=\\frac28+\\frac58+\\frac18=1$."
+    },
+    {
+     "k": "example",
+     "title": "A formula with powers and factorials",
+     "q": "$\\mathrm{P}(X=x)=\\dfrac1{12}\\times\\dfrac{3^x}{x!}$ for $x=1,2,3$. Show that $\\mathrm{P}(X=2)=\\frac38$.",
+     "start": "The formula works for $x=2$, so substitute. $x!$ means $x\\times(x-1)\\times\\dots\\times1$.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X=2)=\\frac1{12}\\times\\frac{3^2}{2!}",
+       "kind": "math",
+       "why": "Replace every $x$ by 2. Write this line, because the answer is given."
+      },
+      {
+       "w": "=\\frac1{12}\\times\\frac92=\\frac9{24}=\\frac38",
+       "kind": "math",
+       "why": "$3^2=9$ and $2!=2\\times1=2$. Then divide top and bottom by 3."
+      }
+     ],
+     "answer": "$\\frac38$",
+     "check": "The others are $\\frac14$ and $\\frac38$, and $\\frac14+\\frac38+\\frac38=1$."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "title": "When each probability comes from the last",
+   "codes": [
+    "2.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions give no formula. They tell you how each probability is linked to the one before. Call the first one $a$, build the others from it, then use the total of 1."
+    },
+    {
+     "k": "example",
+     "title": "A rule for the next probability",
+     "q": "$X$ takes the values 1, 2, 3 and 4. For $x=2,3,4$, $\\mathrm{P}(X=x)=\\frac13\\mathrm{P}(X=x-1)$. Find $\\mathrm{P}(X=1)$.",
+     "start": "Read the rule in words: each probability is one third of the one before.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X=1)=a",
+       "kind": "math",
+       "why": "Name the one you do not know."
+      },
+      {
+       "w": "\\mathrm{P}(X=2)=\\tfrac13a,\\quad \\mathrm{P}(X=3)=\\tfrac19a,\\quad \\mathrm{P}(X=4)=\\tfrac1{27}a",
+       "kind": "math",
+       "why": "Multiply by $\\frac13$ each time. $x=2$ in the rule gives $\\mathrm{P}(X=2)=\\frac13\\mathrm{P}(X=1)$, and so on."
+      },
+      {
+       "w": "a+\\tfrac13a+\\tfrac19a+\\tfrac1{27}a=1",
+       "kind": "math",
+       "why": "The four probabilities add to 1."
+      },
+      {
+       "w": "\\frac{27+9+3+1}{27}\\,a=1",
+       "kind": "math",
+       "why": "Take out $a$ and write every fraction over 27."
+      },
+      {
+       "w": "\\frac{40}{27}\\,a=1\\quad\\Rightarrow\\quad a=\\frac{27}{40}",
+       "kind": "math",
+       "why": "Multiply both sides by $\\frac{27}{40}$."
+      }
+     ],
+     "answer": "$\\mathrm{P}(X=1)=\\frac{27}{40}$",
+     "check": "The four are $\\frac{27}{40},\\frac9{40},\\frac3{40},\\frac1{40}$, and $27+9+3+1=40$."
+    },
+    {
+     "k": "trap",
+     "wrong": "The question prints a table of the probabilities later on, so use its first value to show that $a$ is right.",
+     "right": "Build all the probabilities from $a$ and make the total 1.",
+     "why": "The table was worked out from the answer. Using it to prove the answer goes round in a circle."
+    },
+    {
+     "k": "text",
+     "t": "The list of values may never end. For example, $Y$ could be the number of attempts a printer needs to connect: 1, 2, 3, and so on for ever. The probabilities still add to 1, and if each is a fixed fraction of the last they form a geometric series. The sum to infinity is $\\frac a{1-r}$ (from the sequences page, and in the booklet)."
+    },
+    {
+     "k": "example",
+     "title": "A list that never ends",
+     "q": "$Y$ can be any positive integer. Each probability is $\\frac35$ of the one before. Find $\\mathrm{P}(Y=1)$.",
+     "start": "“Any positive integer” means infinitely many terms, so use the sum to infinity.",
+     "lines": [
+      {
+       "w": "p+\\tfrac35p+\\left(\\tfrac35\\right)^2p+\\dots=1",
+       "kind": "math",
+       "why": "Let $\\mathrm{P}(Y=1)=p$. This is a geometric series with first term $p$ and ratio $\\frac35$."
+      },
+      {
+       "w": "\\frac p{1-\\frac35}=1",
+       "kind": "math",
+       "why": "Sum to infinity. It works because $\\frac35$ is between $-1$ and 1."
+      },
+      {
+       "w": "p=1-\\tfrac35=\\tfrac25",
+       "kind": "math",
+       "why": "Multiply both sides by $1-\\frac35$."
+      }
+     ],
+     "answer": "$\\mathrm{P}(Y=1)=\\frac25$",
+     "check": "$\\frac25+\\frac6{25}+\\frac{18}{125}+\\dots$ starts $0.4+0.24+0.144$, which is $0.784$ already and heads for 1."
+    },
+    {
+     "k": "text",
+     "t": "You may be asked which of two such models suits a situation better. Look at the values each one allows. A model that stops at 4 says the printer **never** needs a fifth attempt. If it could, the model with no end is more suitable, and that is the reason to write."
+    }
+   ]
+  },
+  {
+   "id": "values",
+   "title": "Probabilities from a distribution",
+   "codes": [
+    "2.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$X$ can take only one value at a time. So the probability of a group of values is the sum of their probabilities. The work is in deciding which values are in the group."
+    },
+    {
+     "k": "text",
+     "t": "For whole-number values, $X>18$ means 19 or more, and $X\\ge18$ means 18 or more. List the values before you add anything."
+    },
+    {
+     "k": "example",
+     "title": "A long list of values",
+     "q": "$\\mathrm{P}(X=x)=\\dfrac{x+2}{250}$ for $x=1,2,3,\\dots,20$. Find $\\mathrm{P}(X>18)$.",
+     "start": "The largest value is 20, so ask which values are bigger than 18.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X>18)=\\mathrm{P}(X=19)+\\mathrm{P}(X=20)",
+       "kind": "math",
+       "why": "18 is not greater than 18, so it stays out."
+      },
+      {
+       "w": "=\\frac{21}{250}+\\frac{22}{250}=\\frac{43}{250}",
+       "kind": "math",
+       "why": "Put $x=19$ and $x=20$ into the formula, then add."
+      }
+     ],
+     "answer": "$\\frac{43}{250}=0.172$",
+     "check": "These are the two most likely of 20 values, so more than $\\frac2{20}=0.1$ is sensible."
+    },
+    {
+     "k": "text",
+     "t": "“Given that” means conditional probability, from the probability page. The formula is in the booklet:"
+    },
+    {
+     "k": "result",
+     "name": "Conditional probability",
+     "tex": "\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}",
+     "t": "$A\\cap B$ means both happen. The condition $B$ goes underneath.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "A conditional probability from a formula",
+     "q": "For the same distribution, find $\\mathrm{P}(X\\le6\\mid X\\text{ is a multiple of }3)$.",
+     "start": "“Given a multiple of 3” is the condition, so its probability goes underneath. On top go the values that are multiples of 3 **and** at most 6.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X=3\\text{ or }6)=\\frac{5+8}{250}=\\frac{13}{250}",
+       "kind": "math",
+       "why": "The top. Only 3 and 6 fit both conditions."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{multiple of }3)=\\frac{(3+2)+(6+2)+\\dots+(18+2)}{250}",
+       "kind": "math",
+       "why": "The bottom. The multiples of 3 up to 20 are 3, 6, 9, 12, 15 and 18."
+      },
+      {
+       "w": "=\\frac{(3+6+\\dots+18)+6\\times2}{250}",
+       "kind": "math",
+       "why": "There are 6 brackets, so six 2s. This splits off a simple series."
+      },
+      {
+       "w": "3+6+\\dots+18=\\tfrac62(3+18)=63",
+       "kind": "math",
+       "why": "Arithmetic series with 6 terms: $\\frac n2(\\text{first}+\\text{last})$."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{multiple of }3)=\\frac{63+12}{250}=\\frac{75}{250}",
+       "kind": "math",
+       "why": "Put it together."
+      },
+      {
+       "w": "\\frac{13}{250}\\div\\frac{75}{250}=\\frac{13}{75}",
+       "kind": "math",
+       "why": "Top divided by bottom. The 250s cancel."
+      }
+     ],
+     "answer": "$\\frac{13}{75}=0.173$ (3 s.f.)",
+     "check": "Two of the six multiples would be $\\frac13$ if all were equally likely. Small values are less likely here, so an answer below $\\frac13$ is right."
+    }
+   ]
+  },
+  {
+   "id": "pairs",
+   "title": "Two independent values",
+   "codes": [
+    "2.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Two customers at the café get stamps independently. That means one result does not change the chances of the other. The table again:"
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{P}(X=x)$",
+       "0.4",
+       "0.3",
+       "0.2",
+       "0.1"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "The method for every question like this",
+     "items": [
+      "List every pair of values that fits, in order: (first, second).",
+      "For each pair, multiply the two probabilities. You may multiply because the values are independent.",
+      "Add the results. You may add because no two pairs can happen together."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A given total",
+     "q": "Find the probability that the two customers get 5 stamps altogether.",
+     "start": "List the pairs from 1 to 4 that add to 5.",
+     "lines": [
+      {
+       "w": "(1,4),\\ (4,1),\\ (2,3),\\ (3,2)",
+       "kind": "math",
+       "why": "$(1,4)$ and $(4,1)$ are different results, because different customers get the 4. Both count."
+      },
+      {
+       "w": "0.4\\times0.1+0.1\\times0.4+0.3\\times0.2+0.2\\times0.3",
+       "kind": "math",
+       "why": "Multiply within each pair and add the pairs."
+      },
+      {
+       "w": "=0.04+0.04+0.06+0.06=0.2",
+       "kind": "math",
+       "why": "Or write $2(0.04+0.06)$."
+      }
+     ],
+     "answer": "$0.2$",
+     "check": "The 16 possible pairs are not equally likely, so do not count them and write $\\frac4{16}$."
+    },
+    {
+     "k": "text",
+     "t": "**The same value twice.** $(1,1),(2,2),(3,3),(4,4)$ each happen in one way only, so nothing is doubled: $0.4^2+0.3^2+0.2^2+0.1^2=0.3$."
+    },
+    {
+     "k": "text",
+     "t": "**The first bigger than the second.** Either they are equal, or the first is bigger, or the second is. The last two are equally likely, because both customers have the same distribution. So $\\mathrm{P}(\\text{first bigger})=\\frac{1-0.3}2=0.35$."
+    },
+    {
+     "k": "text",
+     "t": "**An odd total.** One value must be odd and the other even. $\\mathrm{P}(\\text{odd})=0.4+0.2=0.6$ and $\\mathrm{P}(\\text{even})=0.4$, so the probability is $2\\times0.6\\times0.4=0.48$."
+    },
+    {
+     "k": "example",
+     "title": "Given a total",
+     "q": "Given that the two customers get 5 stamps altogether, find the probability that one of them got 4.",
+     "start": "“Given that” puts $\\mathrm{P}(\\text{total }5)$ underneath. On top is the probability that both things happen.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(\\text{one is }4\\text{ and total }5)=\\mathrm{P}(1,4)+\\mathrm{P}(4,1)=0.08",
+       "kind": "math",
+       "why": "If one is 4 and the total is 5, the other must be 1."
+      },
+      {
+       "w": "\\frac{0.08}{0.2}=0.4",
+       "kind": "math",
+       "why": "Divide by $\\mathrm{P}(\\text{total }5)$, found above."
+      }
+     ],
+     "answer": "$0.4$",
+     "check": "The total of 5 comes from 1 and 4, or from 2 and 3. The second is a little more likely, so a little under a half is right."
+    }
+   ]
+  },
+  {
+   "id": "several",
+   "title": "Three or more values",
+   "codes": [
+    "2.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The method does not change. The danger is missing a case, so list in a fixed order. Usually it is best to go through the largest value first, because it limits the others."
+    },
+    {
+     "k": "example",
+     "title": "Comparing one value with two others",
+     "q": "$X_1,X_2,X_3$ are three independent values from the café distribution. Find $\\mathrm{P}(X_1=X_2+X_3)$.",
+     "start": "The condition is about the **values**, not about their probabilities. The smallest possible $X_2+X_3$ is 2, so go through $X_1=2,3,4$.",
+     "lines": [
+      {
+       "w": "$X_1=2$: $(2,1,1)$",
+       "kind": "text",
+       "why": "The order is $(X_1,X_2,X_3)$. Only $1+1$ makes 2."
+      },
+      {
+       "w": "$X_1=3$: $(3,1,2)$ and $(3,2,1)$",
+       "kind": "text",
+       "why": "$X_2=1,X_3=2$ is different from $X_2=2,X_3=1$."
+      },
+      {
+       "w": "$X_1=4$: $(4,1,3)$, $(4,3,1)$ and $(4,2,2)$",
+       "kind": "text",
+       "why": "$2+2$ has only one order."
+      },
+      {
+       "w": "0.3\\times0.4^2+2(0.2\\times0.4\\times0.3)+2(0.1\\times0.4\\times0.2)+0.1\\times0.3^2",
+       "kind": "math",
+       "why": "Multiply three probabilities in each case. Double where there are two orders."
+      },
+      {
+       "w": "=0.048+0.048+0.016+0.009=0.121",
+       "kind": "math",
+       "why": "Add the cases."
+      }
+     ],
+     "answer": "$0.121$",
+     "check": "Six cases were listed: 1, then 2, then 3."
+    },
+    {
+     "k": "trap",
+     "wrong": "$X_1>X_2+X_3$ includes $(2,1,1)$.",
+     "right": "It does not, because $2>2$ is false.",
+     "why": "“Greater than” leaves out equal. Read the sign again when your list is finished."
+    },
+    {
+     "k": "text",
+     "t": "With four or five values, writing out every order takes too long. List the **sets** of values, then count the orders of each set."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Set",
+      "Number of orders",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$1,2,3$, all different",
+       "$3\\times2\\times1=6$",
+       "3 choices for first place, then 2, then 1"
+      ],
+      [
+       "$1,1,1,3$",
+       "4",
+       "The 3 can go in any of 4 places"
+      ],
+      [
+       "$1,1,2,2$",
+       "$\\dbinom42=6$",
+       "Choose which 2 of the 4 places hold the 2s"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$\\binom42$, also written ${}^4\\mathrm C_2$, is the number of ways to choose 2 things from 4. It is on the binomial expansion page, and your calculator has it."
+    },
+    {
+     "k": "example",
+     "title": "A total from several values",
+     "q": "Four customers get stamps. Find the probability that they get 6 altogether.",
+     "start": "Four values of at least 1 make at least 4. So there are only 2 extra stamps to share out.",
+     "lines": [
+      {
+       "w": "The sets are $1,1,1,3$ and $1,1,2,2$.",
+       "kind": "text",
+       "why": "Give both extras to one customer, or one each to two customers. There is no other way."
+      },
+      {
+       "w": "4\\times0.4^3\\times0.2=0.0512",
+       "kind": "math",
+       "why": "4 orders of $1,1,1,3$, each with probability $0.4\\times0.4\\times0.4\\times0.2$."
+      },
+      {
+       "w": "6\\times0.4^2\\times0.3^2=0.0864",
+       "kind": "math",
+       "why": "6 orders of $1,1,2,2$."
+      },
+      {
+       "w": "0.0512+0.0864=0.1376",
+       "kind": "math",
+       "why": "The two sets cannot both happen, so add."
+      }
+     ],
+     "answer": "$0.1376$, or 0.138 (3 s.f.)",
+     "check": "Both sets have four numbers and add to 6."
+    },
+    {
+     "k": "text",
+     "t": "A question may say that the running total **first** reaches 6 with the fourth customer. Here that changes nothing. Every value is at least 1, so the total was below 6 before the fourth. Check that this is true before you ignore the word “first”."
+    },
+    {
+     "k": "text",
+     "t": "“Given that” works as before. If the total is 6, the probability that someone got 3 stamps is $\\frac{0.0512}{0.1376}=0.372$."
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "title": "Where the binomial formula comes from",
+   "codes": [
+    "2.04b",
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many situations count successes. Plant 5 seeds, each with probability 0.7 of growing. Let $X$ be the number that grow. What is $\\mathrm{P}(X=3)$?"
+    },
+    {
+     "k": "derive",
+     "title": "Counting the ways",
+     "lines": [
+      {
+       "w": "0.7\\times0.7\\times0.7\\times0.3\\times0.3=0.7^3\\times0.3^2",
+       "kind": "math",
+       "why": "One way: the first three grow and the last two do not. The seeds are independent, so multiply. Not growing has probability $1-0.7=0.3$."
+      },
+      {
+       "w": "Any other order, such as grow, fail, grow, fail, grow, has the same probability.",
+       "kind": "text",
+       "why": "It is the same five numbers multiplied in a different order."
+      },
+      {
+       "w": "\\binom53=10",
+       "kind": "math",
+       "why": "The number of orders. Choose which 3 of the 5 seeds are the ones that grow."
+      },
+      {
+       "w": "\\mathrm{P}(X=3)=\\binom53\\times0.7^3\\times0.3^2=0.3087",
+       "kind": "math",
+       "why": "Ten separate ways with equal probabilities, so multiply by 10."
+      },
+      {
+       "w": "\\mathrm{P}(X=x)=\\binom nxp^x(1-p)^{n-x}",
+       "kind": "math",
+       "why": "The same argument with letters: $x$ successes with probability $p$ each, $n-x$ failures with probability $1-p$ each, and $\\binom nx$ orders."
+      }
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Binomial distribution",
+     "t": "$X\\sim \\mathrm{B}(n,p)$ means that $X$ is the number of successes in $n$ independent trials, each with the same probability $p$ of success. The sign $\\sim$ reads “has the distribution”. A **trial** is one attempt, and a **success** is whatever you are counting."
+    },
+    {
+     "k": "result",
+     "name": "Binomial probability",
+     "tex": "X\\sim \\mathrm{B}(n,p):\\quad \\mathrm{P}(X=x)=\\binom nxp^x(1-p)^{n-x}",
+     "t": "The two powers always add to $n$, because every trial is either a success or a failure.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "One special case is worth seeing. For no successes there is one order and every trial fails, so $\\mathrm{P}(X=0)=(1-p)^n$. The formula agrees, because $\\binom n0=1$ and $p^0=1$."
+    },
+    {
+     "k": "example",
+     "title": "Writing the model",
+     "q": "A playlist picks songs at random from 900 pop songs and 1500 others, and a song may be picked again. $X$ is the number of pop songs in the next 16. (a) State the distribution of $X$. (b) Write an expression for $\\mathrm{P}(X=x)$. (c) Write the set of values of $x$ for which it is valid.",
+     "start": "You need $n$, the number of trials, and $p$, the probability of success on one trial. The number of songs in the collection is not $n$.",
+     "lines": [
+      {
+       "w": "p=\\frac{900}{900+1500}=\\frac{900}{2400}=\\frac38",
+       "kind": "math",
+       "why": "Pop songs divided by **all** songs. Keep it exact."
+      },
+      {
+       "w": "X\\sim B\\!\\left(16,\\ \\tfrac38\\right)",
+       "kind": "math",
+       "why": "16 songs are picked, so there are 16 trials."
+      },
+      {
+       "w": "\\mathrm{P}(X=x)=\\binom{16}x\\left(\\tfrac38\\right)^x\\left(\\tfrac58\\right)^{16-x}",
+       "kind": "math",
+       "why": "Put the numbers into the formula and leave $x$ as a letter. $1-\\frac38=\\frac58$."
+      },
+      {
+       "w": "\\{x:x\\in\\mathbb Z,\\ 0\\le x\\le16\\}",
+       "kind": "math",
+       "why": "Read it as “all $x$ such that $x$ is an integer from 0 to 16”. $\\mathbb Z$ is the set of integers."
+      }
+     ],
+     "answer": "(a) $\\mathrm{B}(16,\\frac38)$ (b) $\\binom{16}x\\left(\\frac38\\right)^x\\left(\\frac58\\right)^{16-x}$ (c) $\\{x:x\\in\\mathbb Z,0\\le x\\le16\\}$",
+     "check": "The powers $x$ and $16-x$ add to 16."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\{x:0\\le x\\le16\\}$",
+     "right": "$\\{x:x\\in\\mathbb Z,\\ 0\\le x\\le16\\}$",
+     "why": "Without “integer” the set includes 3.5, and you cannot pick 3.5 songs. You can also list it: $\\{0,1,2,\\dots,16\\}$."
+    },
+    {
+     "k": "text",
+     "t": "If $p$ is a fraction such as $\\frac13$, leave it as a fraction in the model. Rounding it to 0.33 gives a different distribution, and has lost the mark."
+    },
+    {
+     "k": "text",
+     "t": "On average you expect $np$ successes. For the 16 songs that is $16\\times\\frac38=6$. Use it to judge whether an answer is sensible: values near $np$ are likely, and values far from it are not. The page on the normal distribution shows why the average is $np$."
+    }
+   ]
+  },
+  {
+   "id": "conditions",
+   "title": "When a binomial model is suitable",
+   "codes": [
+    "2.04b",
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The formula was built from four facts. If one of them fails, the formula gives the wrong probabilities."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Condition",
+      "Where the formula used it"
+     ],
+     "rows": [
+      [
+       "There is a fixed number of trials, $n$",
+       "The powers add to $n$"
+      ],
+      [
+       "Each trial has two outcomes, success or failure",
+       "The probabilities are $p$ and $1-p$"
+      ],
+      [
+       "The probability of success, $p$, is constant",
+       "Every success contributed the same $p$"
+      ],
+      [
+       "The trials are independent",
+       "We multiplied the probabilities"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "**Conditions and assumptions are different.** A condition is what must be true for a binomial distribution. An assumption is a condition that the situation does not guarantee, so you have to suppose it. “20 people were asked, and each said yes or no” already gives the first two. Constant probability and independence are usually the assumptions."
+    },
+    {
+     "k": "text",
+     "t": "The exam wants these **in context**. That means naming the actual trials and the actual success."
+    },
+    {
+     "k": "example",
+     "title": "Assumptions in context",
+     "q": "Priya phones the same restaurant on 40 evenings. She models the number of evenings when it has a free table by $\\mathrm{B}(40,0.3)$. State two assumptions, and give a reason why one of them might not hold.",
+     "start": "The number of evenings is fixed, and there is a free table or there is not. So write about constant probability and independence.",
+     "lines": [
+      {
+       "w": "The probability that the restaurant has a free table is the same on every evening.",
+       "kind": "text",
+       "why": "Constant probability, with the success named."
+      },
+      {
+       "w": "Whether there is a free table on one evening does not affect whether there is one on any other evening.",
+       "kind": "text",
+       "why": "Independence. Say what does not affect what."
+      },
+      {
+       "w": "The probability may not be constant, because the restaurant is likely to be busier at weekends.",
+       "kind": "text",
+       "why": "Name the assumption, then give a real cause from this situation."
+      }
+     ],
+     "answer": "Constant probability of a free table, and independence between evenings. The first may fail at weekends.",
+     "check": "Each sentence mentions free tables and evenings, so it is in context."
+    },
+    {
+     "k": "table",
+     "head": [
+      "This does not earn the mark",
+      "Why",
+      "Write this"
+     ],
+     "rows": [
+      [
+       "“The probability is independent.”",
+       "Events are independent. A probability is constant.",
+       "“The probability of a free table is constant.”"
+      ],
+      [
+       "“The chance is always equal.”",
+       "It does not say the chance of what, or equal to what.",
+       "“The probability of a free table is the same each evening.”"
+      ],
+      [
+       "“The evenings are independent.”",
+       "It does not say what happens on them.",
+       "“Having a free table on one evening does not affect the others.”"
+      ],
+      [
+       "“The sample is too small.”",
+       "This is not one of the conditions.",
+       "Name one of the four conditions and say why it may fail."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "**Choosing without putting back.** Suppose 10 people are chosen from a group in which 40% are left-handed. Each choice changes who is left, so the probability changes a little, and the choices are not independent."
+    },
+    {
+     "k": "text",
+     "t": "In a group of 25, removing one left-handed person changes $\\frac{10}{25}=0.4$ to $\\frac9{24}=0.375$. In a group of 400 it changes $\\frac{160}{400}=0.4$ to $\\frac{159}{399}=0.398$. So the binomial is a good approximation when the group is much larger than the sample."
+    },
+    {
+     "k": "text",
+     "t": "Two more situations are **not** binomial. Counting the attempts until the first success has no fixed number of trials. Adding up dice scores has more than two outcomes on each trial."
+    }
+   ]
+  },
+  {
+   "id": "calculator",
+   "title": "Finding binomial probabilities",
+   "codes": [
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Your calculator adds up the formula for you. Open the Distribution app and choose one of these. Then choose Variable, and type $x$, $N$ (this is $n$) and $p$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Menu",
+      "What it gives",
+      "Use it for"
+     ],
+     "rows": [
+      [
+       "Binomial PD",
+       "$\\mathrm{P}(X=x)$",
+       "exactly one value"
+      ],
+      [
+       "Binomial CD",
+       "$\\mathrm{P}(X\\le x)$",
+       "that value **or fewer**"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Every other question has to be turned into “or fewer”. $X$ takes whole-number values only, so list which values you want and which you must remove. Here is every case for $X\\sim \\mathrm{B}(18,0.35)$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You want",
+      "Values",
+      "Write",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "exactly 6",
+       "6",
+       "$\\mathrm{P}(X=6)$",
+       "0.194"
+      ],
+      [
+       "at most 5",
+       "0 to 5",
+       "$\\mathrm{P}(X\\le5)$",
+       "0.355"
+      ],
+      [
+       "fewer than 5",
+       "0 to 4",
+       "$\\mathrm{P}(X\\le4)$",
+       "0.189"
+      ],
+      [
+       "at least 5",
+       "5 to 18",
+       "$1-\\mathrm{P}(X\\le4)$",
+       "0.811"
+      ],
+      [
+       "more than 5",
+       "6 to 18",
+       "$1-\\mathrm{P}(X\\le5)$",
+       "0.645"
+      ],
+      [
+       "from 4 to 8, including both",
+       "4 to 8",
+       "$\\mathrm{P}(X\\le8)-\\mathrm{P}(X\\le3)$",
+       "0.783"
+      ],
+      [
+       "$4<X<8$",
+       "5 to 7",
+       "$\\mathrm{P}(X\\le7)-\\mathrm{P}(X\\le4)$",
+       "0.540"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A range",
+     "q": "$X\\sim \\mathrm{B}(18,0.35)$. Find $\\mathrm{P}(4\\le X\\le8)$.",
+     "start": "You want 4, 5, 6, 7 and 8. Take everything up to 8, then remove everything below 4.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(4\\le X\\le8)=\\mathrm{P}(X\\le8)-\\mathrm{P}(X\\le3)",
+       "kind": "math",
+       "why": "Remove 0, 1, 2 and 3. The 4 must stay, so the second number is 3."
+      },
+      {
+       "w": "=0.86094-0.07827",
+       "kind": "math",
+       "why": "Binomial CD with $x=8$, then with $x=3$. Keep at least 5 decimal places."
+      },
+      {
+       "w": "=0.783\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Round at the end."
+      }
+     ],
+     "answer": "$0.783$",
+     "check": "The average is $18\\times0.35=6.3$, in the middle of the range, so a large probability is sensible."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{P}(4\\le X\\le8)=\\mathrm{P}(X\\le8)-\\mathrm{P}(X\\le4)$",
+     "right": "$\\mathrm{P}(X\\le8)-\\mathrm{P}(X\\le3)$",
+     "why": "$\\mathrm{P}(X\\le4)$ includes 4, so subtracting it throws away a value you want. The same slip turns $\\mathrm{P}(X\\ge5)$ into $1-\\mathrm{P}(X\\le5)$."
+    },
+    {
+     "k": "text",
+     "t": "To find $1-\\mathrm{P}(X\\le4)$, get $\\mathrm{P}(X\\le4)$ first. Then go to the Calculate app and type $1-$ Ans, which uses the unrounded value. For several values of $x$ at once, choose List instead of Variable."
+    },
+    {
+     "k": "text",
+     "t": "**What to write.** Write the distribution, the probability statement and the answer: $X\\sim \\mathrm{B}(18,0.35)$, $\\mathrm{P}(X\\ge5)=1-\\mathrm{P}(X\\le4)=0.811$. Do not copy the calculator’s menu names. If the question says “you must show detailed reasoning”, also show the formula with the numbers in."
+    },
+    {
+     "k": "text",
+     "t": "**Three significant figures** start from the first digit that is not zero. So $0.066448$ is $0.0664$, not $0.066$."
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "Using a binomial probability in a longer question",
+   "codes": [
+    "2.04b",
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Harder questions have two stages. Work out what one trial is at each stage, and define a new letter for each new count."
+    },
+    {
+     "k": "example",
+     "title": "The first answer becomes the new p",
+     "q": "Eggs are packed in boxes of 12. Each egg is cracked with probability 0.04, independently. A box is rejected if 2 or more eggs are cracked. Find the probability that at most 1 of 10 boxes is rejected.",
+     "start": "The last sentence counts **boxes**. So first find the probability that one box is rejected.",
+     "lines": [
+      {
+       "w": "X\\sim \\mathrm{B}(12,\\,0.04)",
+       "kind": "math",
+       "why": "$X$ is the number of cracked eggs in one box. A trial is an egg."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)=1-0.91906=0.080935\\dots",
+       "kind": "math",
+       "why": "The probability that one box is rejected. Keep the full value."
+      },
+      {
+       "w": "Y\\sim \\mathrm{B}(10,\\ 0.080935\\dots)",
+       "kind": "math",
+       "why": "$Y$ is the number of rejected boxes. A trial is now a box, so there are 10 trials and a new probability."
+      },
+      {
+       "w": "\\mathrm{P}(Y\\le1)=0.809\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Binomial CD with $x=1$. You can type Ans for $p$ if it is still there."
+      }
+     ],
+     "answer": "$0.809$",
+     "check": "On average $10\\times0.081=0.81$ boxes are rejected, so 0 or 1 should be likely."
+    },
+    {
+     "k": "text",
+     "t": "The next type asks for the probability that something is finished **on a particular trial**. The last trial is fixed, so treat it separately."
+    },
+    {
+     "k": "example",
+     "title": "Stopping at a success",
+     "q": "Each play of a game is won with probability 0.2, independently. Jo stops as soon as she has won twice. Find the probability that she plays exactly 7 times.",
+     "start": "She stops at 7, so the 7th play is a win. That leaves exactly 1 win somewhere in the first 6.",
+     "lines": [
+      {
+       "w": "Y\\sim \\mathrm{B}(6,\\,0.2)",
+       "kind": "math",
+       "why": "$Y$ is the number of wins in the first 6 plays."
+      },
+      {
+       "w": "\\mathrm{P}(Y=1)=\\binom61(0.2)(0.8)^5=0.393216",
+       "kind": "math",
+       "why": "Exactly one win, in any of the 6 places."
+      },
+      {
+       "w": "0.393216\\times0.2=0.0786\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "The 7th play must also be a win. It is independent of the others, so multiply."
+      }
+     ],
+     "answer": "$0.0786$",
+     "check": "$\\mathrm{P}(\\text{exactly 2 wins in }7)=0.275$ is larger, because it lets the second win come early."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\binom72(0.2)^2(0.8)^5$",
+     "right": "$\\binom61(0.2)(0.8)^5\\times0.2$",
+     "why": "$\\binom72$ counts orders in which the second win comes before play 7. Jo would have stopped already."
+    },
+    {
+     "k": "text",
+     "t": "“She needs **more than** 7 plays” is easier. It means that she has at most 1 win in the first 7. So use $W\\sim \\mathrm{B}(7,0.2)$ and $\\mathrm{P}(W\\le1)=0.577$."
+    },
+    {
+     "k": "example",
+     "title": "A condition on a binomial",
+     "q": "$X\\sim \\mathrm{B}(18,0.35)$. Find $\\mathrm{P}(X\\ge9\\mid X\\ge5)$.",
+     "start": "“Given” puts $\\mathrm{P}(X\\ge5)$ underneath. On top, both must be true. If $X\\ge9$ then $X\\ge5$ already, so the top is $\\mathrm{P}(X\\ge9)$.",
+     "lines": [
+      {
+       "w": "\\frac{\\mathrm{P}(X\\ge9)}{\\mathrm{P}(X\\ge5)}=\\frac{1-\\mathrm{P}(X\\le8)}{1-\\mathrm{P}(X\\le4)}",
+       "kind": "math",
+       "why": "Turn both into “or fewer”."
+      },
+      {
+       "w": "=\\frac{0.13906}{0.81138}=0.171\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Binomial CD with $x=8$ and with $x=4$."
+      }
+     ],
+     "answer": "$0.171$",
+     "check": "It is larger than $\\mathrm{P}(X\\ge9)=0.139$, because the condition rules out the low values."
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "title": "Finding n, p or a boundary value",
+   "codes": [
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Here you know a probability and want one of the numbers behind it. If the probability is for **no** successes, algebra works. If not, use trial with the calculator and show the values either side."
+    },
+    {
+     "k": "example",
+     "title": "How many trials are needed?",
+     "q": "A type of battery is faulty with probability 0.15. Find the least number that must be tested so that the probability of finding at least one faulty battery is more than 0.95.",
+     "start": "“At least one” is the opposite of “none”, and $\\mathrm{P}(X=0)$ has a simple form.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X\\ge1)=1-\\mathrm{P}(X=0)=1-0.85^n",
+       "kind": "math",
+       "why": "None faulty means that all $n$ batteries work, with probability 0.85 each."
+      },
+      {
+       "w": "1-0.85^n>0.95\\quad\\Rightarrow\\quad0.85^n<0.05",
+       "kind": "math",
+       "why": "Subtract 1 from both sides, then multiply by $-1$, which reverses the inequality."
+      },
+      {
+       "w": "n\\ln0.85<\\ln0.05",
+       "kind": "math",
+       "why": "Take logs, because $n$ is in the power."
+      },
+      {
+       "w": "n>\\frac{\\ln0.05}{\\ln0.85}=18.4\\dots",
+       "kind": "math",
+       "why": "$\\ln0.85$ is negative, so dividing by it reverses the inequality again."
+      },
+      {
+       "w": "The least number is 19.",
+       "kind": "text",
+       "why": "$n$ is a whole number greater than 18.4."
+      }
+     ],
+     "answer": "$19$",
+     "check": "$1-0.85^{18}=0.946$ is too small, and $1-0.85^{19}=0.954$ is enough."
+    },
+    {
+     "k": "text",
+     "t": "An unknown $p$ works the same way. If $X\\sim \\mathrm{B}(10,p)$ and $\\mathrm{P}(X=0)=0.2$, then $(1-p)^{10}=0.2$. So $1-p=0.2^{1/10}=0.8513$ and $p=0.149$."
+    },
+    {
+     "k": "example",
+     "title": "Finding n by trial",
+     "q": "$X\\sim \\mathrm{B}(n,0.25)$ and $\\mathrm{P}(X\\le9)=0.1292$ to 4 decimal places. Find $n$.",
+     "start": "$\\mathrm{P}(X\\le9)$ is a sum of ten terms, so algebra will not give $n$. Choose values for $n$ and compare.",
+     "lines": [
+      {
+       "w": "n=45:\\quad \\mathrm{P}(X\\le9)=0.2800",
+       "kind": "math",
+       "why": "A first guess. The probability is too big."
+      },
+      {
+       "w": "So $n$ must be larger.",
+       "kind": "text",
+       "why": "With more trials, more successes are expected. So “9 or fewer” becomes less likely."
+      },
+      {
+       "w": "n=51:\\quad \\mathrm{P}(X\\le9)=0.1457",
+       "kind": "math",
+       "why": "Close, but still too big."
+      },
+      {
+       "w": "n=52:\\quad \\mathrm{P}(X\\le9)=0.1292",
+       "kind": "math",
+       "why": "This matches. Write the probability down, not only the 52."
+      },
+      {
+       "w": "n=53:\\quad \\mathrm{P}(X\\le9)=0.1144",
+       "kind": "math",
+       "why": "This is too small, so 52 is the only answer."
+      }
+     ],
+     "answer": "$n=52$",
+     "check": "The average is then $52\\times0.25=13$, so 9 is on the low side, as 0.13 suggests."
+    },
+    {
+     "k": "example",
+     "title": "The largest value that keeps a probability small",
+     "q": "$X\\sim \\mathrm{B}(60,0.45)$. Find the largest integer $k$ for which $\\mathrm{P}(X<k)<0.1$.",
+     "start": "The calculator gives $\\le$, so rewrite first: $\\mathrm{P}(X<k)=\\mathrm{P}(X\\le k-1)$. The average is 27, so look well below 27.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X<22)=\\mathrm{P}(X\\le21)=0.0758<0.1",
+       "kind": "math",
+       "why": "So $k=22$ is allowed."
+      },
+      {
+       "w": "\\mathrm{P}(X<23)=\\mathrm{P}(X\\le22)=0.1210>0.1",
+       "kind": "math",
+       "why": "So $k=23$ is too big, and so is anything larger."
+      },
+      {
+       "w": "k=22",
+       "kind": "math",
+       "why": "The two probabilities either side of 0.1 are the proof."
+      }
+     ],
+     "answer": "$k=22$",
+     "check": "The answer is one more than the number typed into the calculator. Writing the $<$ and the $\\le$ side by side keeps this straight."
+    },
+    {
+     "k": "text",
+     "t": "When $n$ is in the thousands, guessing takes too long. The page on the normal distribution shows how to estimate where to look. You then finish with the two binomial values, as here."
+    }
+   ]
+  },
+  {
+   "id": "expansion",
+   "title": "The link with (a + b)ⁿ",
+   "codes": [
+    "2.04b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The binomial distribution gets its name from the binomial expansion. Expand $(0.7+0.3)^4$ without adding inside the bracket:"
+    },
+    {
+     "k": "derive",
+     "title": "The terms are the probabilities",
+     "lines": [
+      {
+       "w": "(0.7+0.3)^4=0.7^4+\\binom41(0.7)^3(0.3)+\\binom42(0.7)^2(0.3)^2+\\binom43(0.7)(0.3)^3+0.3^4",
+       "kind": "math",
+       "why": "The binomial expansion, from the booklet."
+      },
+      {
+       "w": "=0.2401+0.4116+0.2646+0.0756+0.0081",
+       "kind": "math",
+       "why": "Work out each term."
+      },
+      {
+       "w": "For $X\\sim \\mathrm{B}(4,0.3)$ these are $\\mathrm{P}(X=0),\\mathrm{P}(X=1),\\mathrm{P}(X=2),\\mathrm{P}(X=3),\\mathrm{P}(X=4)$.",
+       "kind": "text",
+       "why": "The term with $0.3^r$ is $\\binom4r(0.7)^{4-r}(0.3)^r$, which is the binomial formula."
+      },
+      {
+       "w": "(0.7+0.3)^4=1^4=1",
+       "kind": "math",
+       "why": "This is why binomial probabilities always add to 1."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Terms as probabilities",
+     "tex": "\\mathrm{P}(X=r)=\\binom nra^{n-r}b^r\\quad\\text{with }b=p,\\ a=1-p",
+     "t": "This is the term of $(a+b)^n$ that contains $b^r$, for $X\\sim \\mathrm{B}(n,p)$.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "An expansion such as $(2+5x)^3$ has terms too, but they are not probabilities. For the terms of $(a+b)^n$ to be the probabilities of a binomial distribution, three things must be true."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Requirement",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "$n$ is a positive integer",
+       "It is a number of trials"
+      ],
+      [
+       "$a+b=1$",
+       "Failure and success are the only two outcomes, so their probabilities add to 1"
+      ],
+      [
+       "$a$ and $b$ are not negative",
+       "They are probabilities. With $a+b=1$, this also keeps both of them at 1 or less"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The last one is easy to forget. Take $a=2$, $b=-1$, $n=3$. Then $a+b=1$, but the terms are $8,-12,6,-1$. They add to 1, and none of them can be a probability."
+    },
+    {
+     "k": "trap",
+     "wrong": "The trials must be independent and $p$ must be constant.",
+     "right": "$n$ is a positive integer, $a+b=1$, and $a$ and $b$ are not negative.",
+     "why": "Read what the question asks about. If it asks for conditions on $a$, $b$ and $n$, answer with those letters."
+    }
+   ]
+  },
+  {
+   "id": "peak",
+   "title": "The most likely value",
+   "codes": [
+    "2.04b",
+    "2.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Which number of successes is most likely? Look at how each probability compares with the next. As long as the next one is bigger, you have not reached the peak."
+    },
+    {
+     "k": "graph",
+     "title": "Where is the peak?",
+     "t": "Each bar is $\\mathrm{P}(X=x)$ for $X\\sim \\mathrm{B}(n,p)$. Drag $p$ and watch the peak move. The probabilities always rise to a peak and then fall. The most likely value stays close to the average, $np$.",
+     "x": [
+      -0.5,
+      30.5
+     ],
+     "y": [
+      0,
+      0.42
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "p",
+       "min": 0.1,
+       "max": 0.9,
+       "step": 0.01,
+       "value": 0.4
+      },
+      {
+       "name": "n",
+       "label": "n",
+       "min": 10,
+       "max": 30,
+       "step": 1,
+       "value": 30
+      }
+     ],
+     "curves": [
+      {
+       "y": "binom(n,p,x)",
+       "fill": [
+        -0.5,
+        "n+0.5"
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "floor((n+1)*p)",
+       "y": "binom(n,p,floor((n+1)*p))",
+       "label": "most likely"
+      }
+     ],
+     "read": [
+      {
+       "label": "most likely value",
+       "value": "floor((n+1)*p)"
+      },
+      {
+       "label": "its probability",
+       "value": "binom(n,p,floor((n+1)*p))"
+      },
+      {
+       "label": "average, np",
+       "value": "n*p"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "To compare two positive numbers, divide them. If $\\frac{\\mathrm{P}(X=r+1)}{\\mathrm{P}(X=r)}$ is more than 1, the probabilities are still rising. The ratio is useful because almost everything cancels."
+    },
+    {
+     "k": "derive",
+     "title": "The ratio of neighbouring probabilities",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X=r)=\\frac{n!}{r!\\,(n-r)!}\\,p^r(1-p)^{n-r}",
+       "kind": "math",
+       "why": "The binomial formula, with $\\binom nr=\\frac{n!}{r!(n-r)!}$ from the booklet."
+      },
+      {
+       "w": "\\mathrm{P}(X=r+1)=\\frac{n!}{(r+1)!\\,(n-r-1)!}\\,p^{r+1}(1-p)^{n-r-1}",
+       "kind": "math",
+       "why": "Replace every $r$ by $(r+1)$. Note that $n-(r+1)=n-r-1$."
+      },
+      {
+       "w": "(r+1)!=(r+1)\\times r!",
+       "kind": "math",
+       "why": "A factorial is its first number times the factorial below, as in $5!=5\\times4!$."
+      },
+      {
+       "w": "(n-r)!=(n-r)\\times(n-r-1)!",
+       "kind": "math",
+       "why": "The same fact, starting from $n-r$."
+      },
+      {
+       "w": "\\frac{r!\\,(n-r)!}{(r+1)!\\,(n-r-1)!}=\\frac{n-r}{r+1}",
+       "kind": "math",
+       "why": "Divide the second probability by the first. The $n!$ cancels, and so do $r!$ and $(n-r-1)!$."
+      },
+      {
+       "w": "\\frac{p^{r+1}}{p^r}=p\\qquad\\frac{(1-p)^{n-r-1}}{(1-p)^{n-r}}=\\frac1{1-p}",
+       "kind": "math",
+       "why": "Subtract the powers."
+      },
+      {
+       "w": "\\frac{\\mathrm{P}(X=r+1)}{\\mathrm{P}(X=r)}=\\frac{n-r}{r+1}\\times\\frac p{1-p}",
+       "kind": "math",
+       "why": "Put the pieces together."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This is not in the booklet and you do not need to remember it. Be able to do the cancelling with the numbers in your question."
+    },
+    {
+     "k": "example",
+     "title": "Finding the peak",
+     "q": "$X\\sim \\mathrm{B}(30,0.4)$. (a) Find the values of $r$ for which $\\mathrm{P}(X=r+1)\\ge \\mathrm{P}(X=r)$. (b) Hence find the most likely value of $X$.",
+     "start": "$\\mathrm{P}(X=r)$ is never 0, so the condition is the same as saying that the ratio is at least 1.",
+     "lines": [
+      {
+       "w": "\\frac{\\mathrm{P}(X=r+1)}{\\mathrm{P}(X=r)}=\\frac{30-r}{r+1}\\times\\frac{0.4}{0.6}=\\frac{2(30-r)}{3(r+1)}",
+       "kind": "math",
+       "why": "The factorials cancel as above. $\\frac{0.4}{0.6}=\\frac23$."
+      },
+      {
+       "w": "\\frac{2(30-r)}{3(r+1)}\\ge1",
+       "kind": "math",
+       "why": "Next probability at least as big as this one."
+      },
+      {
+       "w": "2(30-r)\\ge3(r+1)",
+       "kind": "math",
+       "why": "Multiply both sides by $3(r+1)$. It is positive, so the sign stays."
+      },
+      {
+       "w": "60-2r\\ge3r+3",
+       "kind": "math",
+       "why": "Expand both brackets."
+      },
+      {
+       "w": "57\\ge5r\\quad\\Rightarrow\\quad r\\le11.4",
+       "kind": "math",
+       "why": "Add $2r$, subtract 3, then divide by 5."
+      },
+      {
+       "w": "(a) $r$ is a whole number, so $r=0,1,2,\\dots,11$.",
+       "kind": "text",
+       "why": "Give all the values, not only 11 or 11.4."
+      },
+      {
+       "w": "(b) The probabilities rise as far as $\\mathrm{P}(X=12)$, because $r=11$ compares 11 with 12. For $r\\ge12$ the inequality fails, so they fall after that. The most likely value is 12.",
+       "kind": "text",
+       "why": "This argument is what earns the marks."
+      }
+     ],
+     "answer": "(a) $r\\le11$, where $r$ is an integer (b) 12",
+     "check": "$\\mathrm{P}(X=11)=0.140$, $\\mathrm{P}(X=12)=0.147$, $\\mathrm{P}(X=13)=0.136$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$r\\le11.4$, so the most likely value is 11.",
+     "right": "$r\\le11$, so the probabilities rise up to $X=12$, and 12 is the most likely.",
+     "why": "$r$ is the smaller of the two values being compared. The last rise is **from** 11 **to** 12. Rounding 11.4 is not a reason, and it scores nothing even when it lands on the right number."
+    },
+    {
+     "k": "text",
+     "t": "If the ratio is exactly 1 for a whole number $r$, two neighbours are equally likely and share the peak. For $\\mathrm{B}(34,0.4)$, $2(34-r)=3(r+1)$ gives $5r=65$ and $r=13$. So $\\mathrm{P}(X=13)=\\mathrm{P}(X=14)$."
+    },
+    {
+     "k": "text",
+     "t": "If a question says “determine” or “show detailed reasoning”, this algebra is needed. Trying values on the calculator is a good check, but earns few marks alone."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Find the constant in a distribution",
+    "asked": "“Show that $k=\\dots$”, or a table or rule with an unknown probability.",
+    "do": [
+     "Write every probability in terms of the unknown.",
+     "Make the total equal 1.",
+     "Show the simplified equation before the answer.",
+     "If you get two answers, reject the one that gives a negative probability, and say why."
+    ],
+    "refs": [
+     "p2-jun2018 12(i)",
+     "p2-jun2019 12(a)",
+     "p2-nov2021 14(a)",
+     "p2-jun2024 14"
+    ]
+   },
+   {
+    "name": "Table, or a single probability",
+    "asked": "“Show the distribution in a table”, “find $\\mathrm{P}(X>39)$”, “find $\\mathrm{P}(X$ is odd$)$”.",
+    "do": [
+     "Substitute each value into the formula.",
+     "List the values that fit the condition.",
+     "Add their probabilities."
+    ],
+    "refs": [
+     "p2-jun2019 12(b)",
+     "p2-nov2021 14(b)",
+     "p2-jun2018 12(ii)",
+     "p2-nov2020 15(a)",
+     "p2-specimen 14(a)"
+    ]
+   },
+   {
+    "name": "A list of values that never ends",
+    "asked": "$Y$ can take any positive integer value, with each probability a fraction of the last. Sometimes followed by “which model is better?”",
+    "do": [
+     "Write the first few terms.",
+     "Set the sum to infinity equal to 1.",
+     "To compare models, look at which values each one allows."
+    ],
+    "refs": [
+     "p2-jun2018 12(v)",
+     "p2-jun2018 12(vi)"
+    ]
+   },
+   {
+    "name": "Two or more values from a distribution",
+    "asked": "The sum of two values, two values equal, one greater than the sum of two others, or a total reached on the fifth value.",
+    "do": [
+     "Find the actual probabilities first.",
+     "List every case in a fixed order, or list sets and count their orders.",
+     "Multiply within a case. Add the cases."
+    ],
+    "refs": [
+     "p2-jun2018 12(iii)",
+     "p2-jun2019 12(c)(i)",
+     "p2-nov2021 14(c)",
+     "p2-nov2021 14(d)",
+     "p2-jun2025 15"
+    ]
+   },
+   {
+    "name": "“Given that” with a distribution",
+    "asked": "“Given that the total is 7, find the probability that one value is 2.”",
+    "do": [
+     "Write the conditional probability as a fraction.",
+     "Bottom: every case that fits the condition.",
+     "Top: those cases that also fit the other statement."
+    ],
+    "refs": [
+     "p2-jun2018 12(iv)",
+     "p2-jun2019 12(c)(ii)",
+     "p2-jun2024 14",
+     "p2-nov2020 15(b)",
+     "p2-specimen 14(b)"
+    ]
+   },
+   {
+    "name": "State a binomial model, or its formula",
+    "asked": "“State a suitable distribution”, “write down an expression for $\\mathrm{P}(X=x)$”, “for which values of $x$?”",
+    "do": [
+     "$n$ is the number of trials. $p$ is the probability for one trial, kept exact.",
+     "Put the numbers in the booklet formula.",
+     "The values are the **integers** from 0 to $n$."
+    ],
+    "refs": [
+     "p2-jun2023 9(a)",
+     "p2-jun2023 9(b)(i)",
+     "p2-jun2023 9(b)(ii)",
+     "p2-jun2024 8(b)(i)"
+    ]
+   },
+   {
+    "name": "Find a binomial probability",
+    "asked": "Exactly, at least, more than, or between. This is also a step in every test of a proportion.",
+    "do": [
+     "Write the distribution.",
+     "List the values wanted and turn them into “or fewer”.",
+     "Write the probability statement, then the answer to 3 significant figures."
+    ],
+    "refs": [
+     "p2-jun2023 9(c)",
+     "p2-jun2024 8(a)(i)",
+     "p2-jun2024 8(a)(ii)",
+     "p2-jun2025 10(a)",
+     "p2-jun2025 11(a)",
+     "p2-jun2018 9"
+    ]
+   },
+   {
+    "name": "An assumption, or why the model may fail",
+    "asked": "“Suggest a reason why the result may not be reliable”, using a binomial assumption.",
+    "do": [
+     "Choose constant probability or independence.",
+     "Name the success and the trials.",
+     "Give a real cause from the situation."
+    ],
+    "refs": [
+     "p2-jun2025 11(b)"
+    ]
+   },
+   {
+    "name": "A success on a particular trial",
+    "asked": "Someone stops at the third success. Find the probability that this takes exactly ten trials.",
+    "do": [
+     "The last trial is a success.",
+     "Use a binomial for the trials before it, with one fewer success.",
+     "Multiply."
+    ],
+    "refs": [
+     "p2-nov2020 15(c)"
+    ]
+   },
+   {
+    "name": "Most likely value",
+    "asked": "“Find the values of $r$ for which $\\mathrm{P}(X=r)\\le \\mathrm{P}(X=r+1)$. Hence find the most likely value.”",
+    "do": [
+     "Form the ratio and cancel, or use the ratio from the part before.",
+     "Solve the inequality and give whole numbers.",
+     "Say that the probabilities rise up to one value and fall after it."
+    ],
+    "refs": [
+     "p2-jun2018 13(iii)(a)",
+     "p2-jun2018 13(iii)(b)"
+    ]
+   },
+   {
+    "name": "Find a boundary value or n",
+    "asked": "“Find the largest $n$ with $\\mathrm{P}(X<n)<\\dots$”",
+    "do": [
+     "Change $<n$ into $\\le n-1$.",
+     "Find a starting point near the average, or from a normal estimate.",
+     "Show the two values either side."
+    ],
+    "refs": [
+     "p2-jun2019 13",
+     "p2-jun2023 12(a)",
+     "p2-jun2022 12(a)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "State the assumption of constant probability",
+    "write": "The probability that a train arrives on time is the same for every day.",
+    "why": "It names the success and the trials, and says “the same”."
+   },
+   {
+    "for": "State the assumption of independence",
+    "write": "Whether one train arrives on time does not affect whether any other train does.",
+    "why": "It says what does not affect what. “Independent” alone has no context."
+   },
+   {
+    "for": "Say why constant probability may fail",
+    "write": "The probability of a train arriving on time may not be constant, because delays are more likely in bad weather.",
+    "why": "An assumption, then a real cause."
+   },
+   {
+    "for": "Say why independence may fail",
+    "write": "The trains may not be independent, because one late train can hold up the next.",
+    "why": "The cause links one trial to another."
+   },
+   {
+    "for": "Give the values a binomial variable can take",
+    "write": "$\\{x:x\\in\\mathbb Z,\\ 0\\le x\\le20\\}$",
+    "why": "The word or symbol for “integer” is what the mark is for."
+   },
+   {
+    "for": "Justify the most likely value",
+    "write": "The probabilities increase up to $X=12$ and decrease after it, so 12 is the most likely value.",
+    "why": "It gives a reason. Rounding a decimal does not."
+   },
+   {
+    "for": "Choose between two models",
+    "write": "$Y$ is more suitable, because more than 5 attempts may be needed and $X$ does not allow this.",
+    "why": "It names the difference and links it to the situation."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Treating every value as equally likely.",
+    "fix": "Substitute each $x$ into the formula. Equal probabilities are only right if you are told so.",
+    "refs": [
+     "p2-jun2019 12(a)",
+     "p2-jun2019 12(c)(i)"
+    ]
+   },
+   {
+    "slip": "Using a table printed later to prove the constant.",
+    "fix": "Start from a total of 1.",
+    "refs": [
+     "p2-jun2018 12(i)"
+    ]
+   },
+   {
+    "slip": "Missing the reversed order of a pair.",
+    "fix": "Write pairs in order and ask of each one: can it be swapped?",
+    "refs": [
+     "p2-jun2019 12(c)(i)",
+     "p2-jun2025 15"
+    ]
+   },
+   {
+    "slip": "Comparing probabilities when the question compares values.",
+    "fix": "$X_1>X_2+X_3$ is about the numbers. List them first, and find the probabilities second.",
+    "refs": [
+     "p2-nov2021 14(c)"
+    ]
+   },
+   {
+    "slip": "Subtracting $\\mathrm{P}(X\\le5)$ to find $\\mathrm{P}(5\\le X\\le9)$.",
+    "fix": "List the values you want. The last value you remove is one below the first you keep.",
+    "refs": [
+     "p2-jun2023 9(c)"
+    ]
+   },
+   {
+    "slip": "Reading Binomial CD as $\\mathrm{P}(X<x)$.",
+    "fix": "It is $\\mathrm{P}(X\\le x)$. Write $\\mathrm{P}(X<n)=\\mathrm{P}(X\\le n-1)$ on the page.",
+    "refs": [
+     "p2-jun2019 13"
+    ]
+   },
+   {
+    "slip": "Rounding $p$, or using the size of the population as $n$.",
+    "fix": "Leave $p$ as a fraction. $n$ is how many are chosen.",
+    "refs": [
+     "p2-jun2023 9(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out “integer” in the set of values.",
+    "fix": "Write $x\\in\\mathbb Z$, or list the values.",
+    "refs": [
+     "p2-jun2023 9(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Writing the power of $1-p$ as $1-r$, or leaving out $\\binom nr$.",
+    "fix": "The two powers add to $n$, and the coefficient counts the orders.",
+    "refs": [
+     "p2-jun2024 8(b)(i)"
+    ]
+   },
+   {
+    "slip": "Giving 0.066 as three significant figures, or 0.664 for 0.0664.",
+    "fix": "Start counting at the first digit that is not zero.",
+    "refs": [
+     "p2-jun2025 10(a)"
+    ]
+   },
+   {
+    "slip": "Using $\\binom{10}3$ when the third success is on the tenth trial.",
+    "fix": "Fix the last trial. Count orders in the first nine only.",
+    "refs": [
+     "p2-nov2020 15(c)"
+    ]
+   },
+   {
+    "slip": "Stopping at $r\\le6.65$, or rounding it to get the most likely value.",
+    "fix": "Give the whole numbers. Then say where the rise ends.",
+    "refs": [
+     "p2-jun2018 13(iii)(a)",
+     "p2-jun2018 13(iii)(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "$\\mathrm{P}(X=x)=kx^2$ for $x=1,2,3$. Show that $k=\\frac1{14}$. What do you write first?",
+   "options": [
+    "$k+4k+9k=1$",
+    "$k=\\frac13$, since there are three values",
+    "$\\mathrm{P}(X=1)=\\frac1{14}$, and check the rest",
+    "$k\\times4k\\times9k=1$"
+   ],
+   "right": 0,
+   "why": "The total of the probabilities is the only fact that fixes $k$.",
+   "wrong": {
+    "1": "The probabilities are $k,4k,9k$, so they are not equal.",
+    "2": "This starts from the answer without saying that the total must be 1.",
+    "3": "Only one value happens, so the probabilities are added, not multiplied."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{B}(25,0.3)$. Find $\\mathrm{P}(X\\ge10)$. Which statement do you write?",
+   "options": [
+    "$1-\\mathrm{P}(X\\le10)$",
+    "$1-\\mathrm{P}(X\\le9)$",
+    "$\\mathrm{P}(X\\le10)$",
+    "$1-\\mathrm{P}(X=10)$"
+   ],
+   "right": 1,
+   "why": "“10 or more” is everything except 0 to 9.",
+   "wrong": {
+    "0": "This removes 10, which you want to keep.",
+    "2": "This is 10 or fewer.",
+    "3": "This is everything except 10 itself."
+   }
+  },
+  {
+   "q": "Two independent values are taken from a distribution on 1, 2, 3, 4. Find the probability that their total is 6. What comes first?",
+   "options": [
+    "List $(2,4)$ and $(3,3)$, then double both",
+    "Count 3 pairs out of 16",
+    "List $(2,4)$, $(4,2)$ and $(3,3)$",
+    "Add $\\mathrm{P}(X=2)+\\mathrm{P}(X=4)$"
+   ],
+   "right": 2,
+   "why": "Every other step depends on a complete list. $(3,3)$ has one order and the other has two.",
+   "wrong": {
+    "0": "$(3,3)$ has only one order, so it must not be doubled.",
+    "1": "The pairs are not equally likely unless the distribution says so.",
+    "3": "Both values are needed together, so multiply within a pair."
+   }
+  },
+  {
+   "q": "A player scores each penalty with probability 0.7. Find the probability that the 4th goal comes on the 6th penalty. What is the best start?",
+   "options": [
+    "$\\mathrm{P}(X=4)$ for $X\\sim \\mathrm{B}(6,0.7)$",
+    "$0.7^4\\times0.3^2$",
+    "$\\mathrm{P}(X\\ge4)$ for $X\\sim \\mathrm{B}(6,0.7)$",
+    "Exactly 3 goals in the first 5, then a goal"
+   ],
+   "right": 3,
+   "why": "The 6th penalty must be a goal. The others are counted by $\\mathrm{B}(5,0.7)$.",
+   "wrong": {
+    "0": "This allows the 6th penalty to be a miss.",
+    "1": "This is one order only. There are $\\binom53$ orders.",
+    "2": "This includes 4 goals before the 6th penalty."
+   }
+  },
+  {
+   "q": "$\\mathrm{P}(X=1)=a$ and each probability is $\\frac14$ of the one before, for $x=1,2,3,\\dots$ without end. Find $a$. What do you write?",
+   "options": [
+    "$\\dfrac a{1-\\frac14}=1$",
+    "$a+\\frac14a+\\frac1{16}a=1$",
+    "$\\dfrac a{1-a}=1$",
+    "$a=\\frac14$"
+   ],
+   "right": 0,
+   "why": "The probabilities form a geometric series with infinitely many terms, and they add to 1.",
+   "wrong": {
+    "1": "The list does not stop at three values.",
+    "2": "The ratio is $\\frac14$, not $a$.",
+    "3": "$\\frac14$ links one probability to the next. It is not the first one."
+   }
+  },
+  {
+   "q": "“State an assumption needed for a binomial model for the number of 30 customers who pay by card.” Which answer earns the mark?",
+   "options": [
+    "There are 30 customers",
+    "The probability that a customer pays by card is the same for every customer",
+    "The probability is independent",
+    "The trials are independent"
+   ],
+   "right": 1,
+   "why": "It names a condition that might fail, in the words of the situation.",
+   "wrong": {
+    "0": "This is given, so it is not an assumption.",
+    "2": "Events are independent. A probability is constant.",
+    "3": "It is a correct condition with no context. Say that one customer’s way of paying does not affect another’s."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{B}(n,0.1)$. Find the least $n$ for which $\\mathrm{P}(X\\ge1)>0.9$. What is the best first line?",
+   "options": [
+    "$0.1^n>0.9$",
+    "$1-0.1^n>0.9$",
+    "$1-0.9^n>0.9$",
+    "$n\\times0.1>0.9$"
+   ],
+   "right": 2,
+   "why": "“At least one” is 1 minus “none”, and none means that all $n$ fail.",
+   "wrong": {
+    "0": "This is every trial succeeding.",
+    "1": "$0.1^n$ is all successes, not none.",
+    "3": "This compares the average number with a probability."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{B}(40,0.3)$. You find $\\mathrm{P}(X=r+1)\\ge \\mathrm{P}(X=r)$ when $r\\le11.3$. What is the most likely value of $X$?",
+   "options": [
+    "11, because $11.3$ rounds to 11",
+    "$11.3$",
+    "12, because $40\\times0.3=12$",
+    "12, because the last rise is from 11 to 12"
+   ],
+   "right": 3,
+   "why": "$r=11$ is the largest whole number that works, and it says $\\mathrm{P}(X=12)\\ge \\mathrm{P}(X=11)$.",
+   "wrong": {
+    "0": "Rounding is not a reason. $r=11$ still gives a rise to 12.",
+    "1": "$X$ is a count, so it is a whole number.",
+    "2": "The average is a check. It is not a proof, and it is not always the most likely value."
+   }
+  },
+  {
+   "q": "$\\mathrm{P}(X\\le7)$ is wanted for $X\\sim \\mathrm{B}(20,\\frac13)$. Which do you use on the calculator?",
+   "options": [
+    "Binomial CD with $x=7$, $N=20$, $p=1\\div3$",
+    "Binomial PD with $x=7$, $N=20$, $p=1\\div3$",
+    "Binomial CD with $x=6$, $N=20$, $p=1\\div3$",
+    "Binomial CD with $x=7$, $N=20$, $p=0.3$"
+   ],
+   "right": 0,
+   "why": "CD adds up everything from 0 to 7. Type the fraction so that $p$ is exact.",
+   "wrong": {
+    "1": "PD gives $\\mathrm{P}(X=7)$ only.",
+    "2": "That is $\\mathrm{P}(X<7)$.",
+    "3": "0.3 is not $\\frac13$, and the answer changes in the second figure."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What must the probabilities of a distribution add to, and why?",
+   "back": "1, because $X$ takes exactly one of the listed values.",
+   "status": "derive"
+  },
+  {
+   "front": "$X\\sim \\mathrm{B}(n,p)$ in words",
+   "back": "$X$ is the number of successes in $n$ independent trials, each with probability $p$ of success.",
+   "status": "learn"
+  },
+  {
+   "front": "Binomial probability $\\mathrm{P}(X=x)$",
+   "back": "$\\dbinom nxp^x(1-p)^{n-x}$",
+   "status": "given"
+  },
+  {
+   "front": "What does $\\binom nx$ count in the binomial formula?",
+   "back": "The orders: which $x$ of the $n$ trials are the successes.",
+   "status": "derive"
+  },
+  {
+   "front": "The four conditions for a binomial distribution",
+   "back": "Fixed number of trials, two outcomes, constant probability of success, independent trials.",
+   "status": "learn"
+  },
+  {
+   "front": "Condition or assumption?",
+   "back": "A condition must be true for the model. An assumption is a condition that the situation does not guarantee.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\mathrm{P}(X\\ge x)$ for a binomial",
+   "back": "$1-\\mathrm{P}(X\\le x-1)$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(a\\le X\\le b)$ for a binomial",
+   "back": "$\\mathrm{P}(X\\le b)-\\mathrm{P}(X\\le a-1)$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(X<n)$ for a binomial",
+   "back": "$\\mathrm{P}(X\\le n-1)$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(X=0)$ and $\\mathrm{P}(X\\ge1)$ for $\\mathrm{B}(n,p)$",
+   "back": "$(1-p)^n$ and $1-(1-p)^n$",
+   "status": "derive"
+  },
+  {
+   "front": "The $k$th success is on trial $n$. How do you find the probability?",
+   "back": "$\\mathrm{P}(k-1\\text{ successes in the first }n-1)\\times p$",
+   "status": "derive"
+  },
+  {
+   "front": "When are the terms of $(a+b)^n$ binomial probabilities?",
+   "back": "When $n$ is a positive integer, $a+b=1$, and $a$ and $b$ are not negative.",
+   "status": "derive"
+  },
+  {
+   "front": "How do you prove which value is most likely?",
+   "back": "Solve $\\mathrm{P}(X=r+1)\\ge \\mathrm{P}(X=r)$ for whole numbers $r$. The probabilities rise up to one more than the largest such $r$, then fall.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p2-jun2018 9": [
+   "calculator",
+   "search"
+  ],
+  "p2-jun2018 12(i)": [
+   "rule",
+   "distribution"
+  ],
+  "p2-jun2018 12(ii)": [
+   "values"
+  ],
+  "p2-jun2018 12(iii)": [
+   "pairs"
+  ],
+  "p2-jun2018 12(iv)": [
+   "pairs"
+  ],
+  "p2-jun2018 12(v)": [
+   "rule"
+  ],
+  "p2-jun2018 12(vi)": [
+   "rule"
+  ],
+  "p2-jun2018 13(iii)(a)": [
+   "peak",
+   "expansion"
+  ],
+  "p2-jun2018 13(iii)(b)": [
+   "peak"
+  ],
+  "p2-jun2019 12(a)": [
+   "distribution"
+  ],
+  "p2-jun2019 12(b)": [
+   "distribution"
+  ],
+  "p2-jun2019 12(c)(i)": [
+   "pairs"
+  ],
+  "p2-jun2019 12(c)(ii)": [
+   "pairs"
+  ],
+  "p2-jun2019 13": [
+   "search",
+   "calculator"
+  ],
+  "p2-jun2022 12(a)": [
+   "calculator",
+   "search"
+  ],
+  "p2-jun2023 9(a)": [
+   "formula"
+  ],
+  "p2-jun2023 9(b)(i)": [
+   "formula"
+  ],
+  "p2-jun2023 9(b)(ii)": [
+   "formula"
+  ],
+  "p2-jun2023 9(c)": [
+   "calculator"
+  ],
+  "p2-jun2023 12(a)": [
+   "calculator",
+   "search"
+  ],
+  "p2-jun2024 8(a)(i)": [
+   "calculator",
+   "formula"
+  ],
+  "p2-jun2024 8(a)(ii)": [
+   "calculator"
+  ],
+  "p2-jun2024 8(b)(i)": [
+   "formula"
+  ],
+  "p2-jun2024 14": [
+   "distribution",
+   "pairs"
+  ],
+  "p2-jun2025 10(a)": [
+   "calculator"
+  ],
+  "p2-jun2025 11(a)": [
+   "calculator"
+  ],
+  "p2-jun2025 11(b)": [
+   "conditions"
+  ],
+  "p2-jun2025 15": [
+   "rule",
+   "several"
+  ],
+  "p2-jun2026 10(a)": [
+   "distribution"
+  ],
+  "p2-jun2026 10(b)": [
+   "pairs"
+  ],
+  "p2-jun2026 14(a)": [
+   "expansion"
+  ],
+  "p2-jun2026 14(b)(i)": [
+   "formula",
+   "peak"
+  ],
+  "p2-jun2026 14(b)(ii)": [
+   "peak"
+  ],
+  "p2-jun2026 15(c)": [
+   "search"
+  ],
+  "p2-nov2020 10": [
+   "calculator"
+  ],
+  "p2-nov2020 15(a)": [
+   "distribution"
+  ],
+  "p2-nov2020 15(b)": [
+   "several"
+  ],
+  "p2-nov2020 15(c)": [
+   "layers"
+  ],
+  "p2-nov2021 14(a)": [
+   "distribution"
+  ],
+  "p2-nov2021 14(b)": [
+   "distribution"
+  ],
+  "p2-nov2021 14(c)": [
+   "several"
+  ],
+  "p2-nov2021 14(d)": [
+   "several"
+  ],
+  "p2-specimen 14(a)": [
+   "values"
+  ],
+  "p2-specimen 14(b)": [
+   "values"
+  ]
+ }
+}

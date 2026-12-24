@@ -1,0 +1,1980 @@
+{
+ "id": "binomial",
+ "title": "Binomial expansion",
+ "intro": "A quick way to multiply out powers of a bracket such as $(2+3x)^7$. It then stretches to roots and fractions, which turns them into simple polynomials you can calculate with.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Negative and fractional powers: $\\frac1{x^2}=x^{-2}$, $\\sqrt x=x^{1/2}$ and $(ab)^n=a^nb^n$."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising a quadratic to find an unknown constant."
+  },
+  {
+   "topic": "modulus",
+   "what": "$|x|<k$ means $-k<x<k$."
+  },
+  {
+   "topic": "fractions",
+   "what": "Splitting a fraction into partial fractions. You need this only for the last section."
+  }
+ ],
+ "sections": [
+  {
+   "id": "choose",
+   "title": "Counting choices",
+   "codes": [
+    "1.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "This page is about multiplying out $(a+b)^n$ without writing every bracket. You need one tool first: a way to count choices."
+    },
+    {
+     "k": "def",
+     "term": "Factorial",
+     "t": "$n!$, read “$n$ factorial”, is $n\\times(n-1)\\times\\cdots\\times2\\times1$. So $5!=5\\times4\\times3\\times2\\times1=120$. It counts the ways to put $n$ different things in order."
+    },
+    {
+     "k": "text",
+     "t": "How many ways are there to choose 2 letters from A, B, C, D, E? There are 5 choices for the first and 4 for the second, which gives $5\\times4=20$. But AB and BA are the same choice, so each pair has been counted twice. The answer is $20\\div2=10$."
+    },
+    {
+     "k": "def",
+     "term": "${}^n\\mathrm{C}_r$",
+     "t": "The number of ways to choose $r$ things from $n$ when order does not matter. It is read “$n$ choose $r$”. It is also written $\\dbinom nr$ or ${}_n\\mathrm{C}_r$, and your calculator has a key for it."
+    },
+    {
+     "k": "result",
+     "name": "Formula for choices",
+     "tex": "{}^n\\mathrm{C}_r=\\dfrac{n!}{r!\\,(n-r)!}",
+     "t": "The top counts every order of all $n$ things. Divide by $r!$ for the orders of the chosen ones and by $(n-r)!$ for the orders of the rest. For example ${}^5\\mathrm{C}_2=\\frac{120}{2\\times6}=10$.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "There is only one way to choose nothing and one way to choose everything. So ${}^n\\mathrm{C}_0={}^n\\mathrm{C}_n=1$. For the formula to agree, we need $0!=1$. That is a convention, chosen so the formula always works. Also ${}^n\\mathrm{C}_r={}^n\\mathrm{C}_{n-r}$, because choosing which 2 to take is the same as choosing which 3 to leave."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$n$",
+      "Pascal’s triangle: the values of ${}^n\\mathrm{C}_r$ for $r=0,1,2,\\dots$"
+     ],
+     "rows": [
+      [
+       "1",
+       "1, 1"
+      ],
+      [
+       "2",
+       "1, 2, 1"
+      ],
+      [
+       "3",
+       "1, 3, 3, 1"
+      ],
+      [
+       "4",
+       "1, 4, 6, 4, 1"
+      ],
+      [
+       "5",
+       "1, 5, 10, 10, 5, 1"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Each inside number is the sum of the two neighbours above it. Take ${}^5\\mathrm{C}_2$ and look at the letter A. Either A is chosen, and you need 1 more from the other 4: ${}^4\\mathrm{C}_1=4$ ways. Or A is not chosen, and you need 2 from the other 4: ${}^4\\mathrm{C}_2=6$ ways. Together that is 10."
+    },
+    {
+     "k": "example",
+     "title": "Cancelling factorials",
+     "q": "Given that ${}^n\\mathrm{C}_2=28$, find $n$.",
+     "start": "Write out the factorials far enough for a common part to appear.",
+     "lines": [
+      {
+       "w": "{}^n\\mathrm{C}_2=\\dfrac{n!}{2!\\,(n-2)!}",
+       "kind": "math",
+       "why": "The formula from the booklet."
+      },
+      {
+       "w": "n!=n(n-1)\\times(n-2)!",
+       "kind": "math",
+       "why": "Peel off the largest factors until you reach $(n-2)!$. For example $8!=8\\times7\\times6!$."
+      },
+      {
+       "w": "\\dfrac{n(n-1)}{2}=28",
+       "kind": "math",
+       "why": "$(n-2)!$ cancels, and $2!=2$."
+      },
+      {
+       "w": "n^2-n-56=(n-8)(n+7)=0",
+       "kind": "math",
+       "why": "Multiply by 2, collect and factorise."
+      },
+      {
+       "w": "$n=8$, because $n$ is a positive whole number.",
+       "kind": "text",
+       "why": "You cannot choose from $-7$ things."
+      }
+     ],
+     "answer": "$n=8$",
+     "check": "${}^8\\mathrm{C}_2=\\frac{8\\times7}{2}=28$."
+    }
+   ]
+  },
+  {
+   "id": "expand",
+   "title": "Expanding a bracket to a whole-number power",
+   "codes": [
+    "1.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$(a+b)^3$ means $(a+b)(a+b)(a+b)$. To multiply out, pick $a$ or $b$ from each bracket and multiply your three picks. Then add the results for every possible set of picks."
+    },
+    {
+     "k": "text",
+     "t": "To get $a^2b$ you must pick $b$ from exactly one bracket. There are ${}^3\\mathrm{C}_1=3$ ways to choose which one, so the expansion contains $3a^2b$. In the same way there are ${}^3\\mathrm{C}_2=3$ ways to get $ab^2$. So $(a+b)^3=a^3+3a^2b+3ab^2+b^3$."
+    },
+    {
+     "k": "result",
+     "name": "Binomial expansion, whole-number power",
+     "tex": "(a+b)^n=a^n+{}^n\\mathrm{C}_1a^{n-1}b+{}^n\\mathrm{C}_2a^{n-2}b^2+\\dots+{}^n\\mathrm{C}_ra^{n-r}b^r+\\dots+b^n",
+     "t": "The same argument with $n$ brackets. Pick $b$ from $r$ of them, in ${}^n\\mathrm{C}_r$ ways, and $a$ from the other $n-r$. The two powers always add to $n$. There are $n+1$ terms. “Binomial” means two terms in the bracket.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "A full expansion",
+     "q": "Expand $(2-3x)^4$.",
+     "start": "Here $a=2$, $b=-3x$ and $n=4$. Keep $-3x$ in a bracket, sign included.",
+     "lines": [
+      {
+       "w": "2^4+4\\times2^3(-3x)+6\\times2^2(-3x)^2+4\\times2(-3x)^3+(-3x)^4",
+       "kind": "math",
+       "why": "The numbers 1, 4, 6, 4, 1 come from row 4 of the triangle. Powers of 2 go down and powers of $-3x$ go up."
+      },
+      {
+       "w": "=16+32(-3x)+24(9x^2)+8(-27x^3)+81x^4",
+       "kind": "math",
+       "why": "$(-3x)^2=9x^2$ and $(-3x)^3=-27x^3$. The power acts on the $-3$ as well as the $x$."
+      },
+      {
+       "w": "=16-96x+216x^2-216x^3+81x^4",
+       "kind": "math",
+       "why": "Multiply. The signs alternate because odd powers of a negative are negative."
+      }
+     ],
+     "answer": "$16-96x+216x^2-216x^3+81x^4$",
+     "check": "At $x=1$ the bracket is $(-1)^4=1$, and $16-96+216-216+81=1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(2-3x)^4$ has a term $6\\times2^2\\times-3x^2$",
+     "right": "The term is $6\\times2^2\\times(-3x)^2=216x^2$",
+     "why": "Without the bracket you square only the $x$. This is the most common slip on the whole topic."
+    },
+    {
+     "k": "example",
+     "title": "The first few terms",
+     "q": "Find the first four terms of $\\left(1+\\dfrac x2\\right)^{10}$ in ascending powers of $x$.",
+     "start": "“Ascending powers” means constant first, then $x$, then $x^2$, and so on. Here $a=1$, so every power of $a$ is 1.",
+     "lines": [
+      {
+       "w": "1+10\\left(\\dfrac x2\\right)+45\\left(\\dfrac x2\\right)^2+120\\left(\\dfrac x2\\right)^3",
+       "kind": "math",
+       "why": "${}^{10}\\mathrm{C}_1=10$, ${}^{10}\\mathrm{C}_2=45$ and ${}^{10}\\mathrm{C}_3=120$."
+      },
+      {
+       "w": "=1+5x+\\dfrac{45}{4}x^2+15x^3+\\dots",
+       "kind": "math",
+       "why": "$\\left(\\frac12\\right)^2=\\frac14$ and $\\left(\\frac12\\right)^3=\\frac18$. The dots show that there are more terms."
+      }
+     ],
+     "answer": "$1+5x+\\dfrac{45}{4}x^2+15x^3+\\dots$",
+     "check": "At $x=0.1$ these four terms give $1.6275$, and $1.05^{10}\\approx1.6289$."
+    },
+    {
+     "k": "text",
+     "t": "The rule works for any two terms, not only ones with $x$. For example $(2+\\sqrt3)^3=8+3(4)\\sqrt3+3(2)(3)+3\\sqrt3=26+15\\sqrt3$, because $(\\sqrt3)^2=3$ and $(\\sqrt3)^3=3\\sqrt3$."
+    }
+   ]
+  },
+  {
+   "id": "term",
+   "title": "Finding one term, or an unknown",
+   "codes": [
+    "1.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If a question wants one term, do not expand everything. Write down the general term ${}^n\\mathrm{C}_ra^{n-r}b^r$ and choose the $r$ that gives the right power of $x$."
+    },
+    {
+     "k": "def",
+     "term": "Term and coefficient",
+     "t": "In $5-2x+7x^3$, the term in $x^3$ is $7x^3$. The coefficient of $x^3$ is only the number, 7. The coefficient of $x$ is $-2$, with its sign."
+    },
+    {
+     "k": "example",
+     "title": "One coefficient",
+     "q": "Find the coefficient of $x^4$ in the expansion of $(5-2x)^7$.",
+     "start": "$x$ appears only in $-2x$, so $x^4$ needs $(-2x)^4$. That means $r=4$.",
+     "lines": [
+      {
+       "w": "{}^7\\mathrm{C}_4\\times5^{3}\\times(-2x)^4",
+       "kind": "math",
+       "why": "The powers must add to 7, so 5 has power 3."
+      },
+      {
+       "w": "=35\\times125\\times16x^4",
+       "kind": "math",
+       "why": "An even power of a negative number is positive."
+      },
+      {
+       "w": "=70\\,000x^4",
+       "kind": "math",
+       "why": "So the coefficient is 70 000. Do not include $x^4$ in a coefficient."
+      }
+     ],
+     "answer": "$70\\,000$",
+     "check": "$35\\times125=4375$ and $4375\\times16=70\\,000$."
+    },
+    {
+     "k": "text",
+     "t": "If $x$ is in both parts of the bracket, work out the power of $x$ in the general term first. A constant term is one with no $x$ in it, so its power of $x$ is 0."
+    },
+    {
+     "k": "example",
+     "title": "The constant term",
+     "q": "Find the constant term in the expansion of $\\left(2x^3+\\dfrac1x\\right)^8$.",
+     "start": "Find the power of $x$ in the general term and set it equal to 0.",
+     "lines": [
+      {
+       "w": "{}^8\\mathrm{C}_r\\left(2x^3\\right)^{8-r}\\left(\\dfrac1x\\right)^r",
+       "kind": "math",
+       "why": "The general term."
+      },
+      {
+       "w": "\\text{power of }x:\\quad 3(8-r)-r=24-4r",
+       "kind": "math",
+       "why": "$(x^3)^{8-r}=x^{3(8-r)}$, and $\\frac1{x^r}=x^{-r}$."
+      },
+      {
+       "w": "24-4r=0\\ \\Rightarrow\\ r=6",
+       "kind": "math",
+       "why": "A constant has $x^0$. If this gave a fraction, there would be no constant term."
+      },
+      {
+       "w": "{}^8\\mathrm{C}_6\\times2^2\\times1^6=28\\times4=112",
+       "kind": "math",
+       "why": "Remember that the 2 has the power $8-6=2$ as well."
+      }
+     ],
+     "answer": "112",
+     "check": "$(2x^3)^2\\times\\left(\\frac1x\\right)^6=4x^6\\times x^{-6}=4$, with no $x$ left."
+    },
+    {
+     "k": "example",
+     "title": "An unknown inside the bracket",
+     "q": "In the expansion of $(2+kx)^5$, where $k\\ne0$, the coefficients of $x^2$ and $x^3$ are equal. Find $k$.",
+     "start": "Write each coefficient in terms of $k$, then set them equal.",
+     "lines": [
+      {
+       "w": "x^2:\\quad {}^5\\mathrm{C}_2\\times2^3\\times k^2=80k^2",
+       "kind": "math",
+       "why": "$(kx)^2=k^2x^2$. The $k$ is squared too."
+      },
+      {
+       "w": "x^3:\\quad {}^5\\mathrm{C}_3\\times2^2\\times k^3=40k^3",
+       "kind": "math",
+       "why": "$10\\times4=40$."
+      },
+      {
+       "w": "40k^3=80k^2",
+       "kind": "math",
+       "why": "Use the coefficients only. Leave out the powers of $x$."
+      },
+      {
+       "w": "k=2",
+       "kind": "math",
+       "why": "Divide by $40k^2$, which is allowed because $k\\ne0$."
+      }
+     ],
+     "answer": "$k=2$",
+     "check": "$80\\times4=320$ and $40\\times8=320$."
+    },
+    {
+     "k": "example",
+     "title": "Two unknowns, including the power",
+     "q": "The expansion of $(1+ax)^n$, where $n$ is a positive integer, begins $1+12x+60x^2$. Find $n$ and $a$.",
+     "start": "Match the coefficients of $x$ and $x^2$. That gives two equations.",
+     "lines": [
+      {
+       "w": "na=12",
+       "kind": "math",
+       "why": "${}^n\\mathrm{C}_1=n$."
+      },
+      {
+       "w": "\\dfrac{n(n-1)}{2}a^2=60\\ \\Rightarrow\\ n(n-1)a^2=120",
+       "kind": "math",
+       "why": "${}^n\\mathrm{C}_2=\\frac{n(n-1)}{2}$, as in the first section."
+      },
+      {
+       "w": "a=\\dfrac{12}{n}\\ \\Rightarrow\\ n(n-1)\\times\\dfrac{144}{n^2}=120",
+       "kind": "math",
+       "why": "Substitute from the simpler equation."
+      },
+      {
+       "w": "144(n-1)=120n",
+       "kind": "math",
+       "why": "Cancel one $n$, then multiply both sides by $n$."
+      },
+      {
+       "w": "24n=144\\ \\Rightarrow\\ n=6,\\quad a=2",
+       "kind": "math",
+       "why": "Solve, then go back for $a$."
+      }
+     ],
+     "answer": "$n=6$, $a=2$",
+     "check": "$(1+2x)^6$: $6\\times2=12$ and $15\\times4=60$."
+    }
+   ]
+  },
+  {
+   "id": "link",
+   "title": "Products, substitutions and longer brackets",
+   "codes": [
+    "1.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When two brackets are multiplied, one power of $x$ can come from several pairs. For $x^2$ the pairs are constant with $x^2$, $x$ with $x$, and $x^2$ with constant. Find every pair, then add."
+    },
+    {
+     "k": "example",
+     "title": "A coefficient in a product",
+     "q": "Find the coefficient of $x^2$ in the expansion of $(1+3x)(2-x)^5$.",
+     "start": "The first bracket has only a constant and an $x$ term, so there are two pairs. You need $(2-x)^5$ up to $x^2$.",
+     "lines": [
+      {
+       "w": "(2-x)^5=32-80x+80x^2-\\dots",
+       "kind": "math",
+       "why": "$2^5=32$, $5\\times16\\times(-x)=-80x$ and $10\\times8\\times x^2=80x^2$."
+      },
+      {
+       "w": "1\\times80x^2=80x^2",
+       "kind": "math",
+       "why": "Constant with $x^2$."
+      },
+      {
+       "w": "3x\\times(-80x)=-240x^2",
+       "kind": "math",
+       "why": "$x$ with $x$."
+      },
+      {
+       "w": "80-240=-160",
+       "kind": "math",
+       "why": "Add the coefficients."
+      }
+     ],
+     "answer": "$-160$",
+     "check": "No other pair makes $x^2$: the first bracket has no $x^2$ term."
+    },
+    {
+     "k": "text",
+     "t": "This is also why the constant term of a product is not usually the product of the two constant terms. If both brackets contain negative powers, a pair such as $x^2$ and $x^{-2}$ makes a constant as well."
+    },
+    {
+     "k": "example",
+     "title": "Using an expansion you already have",
+     "q": "(a) Expand $(1+2x)^6$ up to the term in $x^3$. (b) Hence find the coefficient of $y^3$ in the expansion of $(1+2y-6y^2)^6$.",
+     "start": "In (b) the bracket has three terms. Compare it with $1+2x$: everything after the 1 must equal $2x$.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 1+12x+60x^2+160x^3+\\dots",
+       "kind": "math",
+       "why": "$6\\times2=12$, $15\\times4=60$ and $20\\times8=160$."
+      },
+      {
+       "w": "\\text{(b)}\\quad 2x=2y-6y^2\\ \\Rightarrow\\ x=y-3y^2",
+       "kind": "math",
+       "why": "The 2 is already in $2x$, so divide by it."
+      },
+      {
+       "w": "60x^2=60(y-3y^2)^2=60(y^2-6y^3+\\dots)",
+       "kind": "math",
+       "why": "Squaring gives a $y^3$ term from the middle."
+      },
+      {
+       "w": "160x^3=160(y-3y^2)^3=160(y^3+\\dots)",
+       "kind": "math",
+       "why": "The smallest power here is $y^3$."
+      },
+      {
+       "w": "The $12x$ term gives only $y$ and $y^2$. Terms from $x^4$ onwards start at $y^4$.",
+       "kind": "text",
+       "why": "Say why nothing else contributes."
+      },
+      {
+       "w": "60\\times(-6)+160=-360+160=-200",
+       "kind": "math",
+       "why": "Add the two contributions."
+      }
+     ],
+     "answer": "(b) $-200$",
+     "check": "Counting picks: $y^3$ comes from $2y$ three times, $20\\times8=160$, or one $2y$ and one $-6y^2$, $30\\times(-12)=-360$."
+    },
+    {
+     "k": "example",
+     "title": "An expansion inside an equation",
+     "q": "Solve $(x^2+3)^3-(x^2-3)^3=72$.",
+     "start": "Expand both cubes with $a=x^2$. Most terms will cancel.",
+     "lines": [
+      {
+       "w": "(x^2+3)^3=x^6+9x^4+27x^2+27",
+       "kind": "math",
+       "why": "$(x^2)^3+3(x^2)^2(3)+3(x^2)(3)^2+3^3$. A power of a power multiplies, so $(x^2)^3=x^6$."
+      },
+      {
+       "w": "(x^2-3)^3=x^6-9x^4+27x^2-27",
+       "kind": "math",
+       "why": "The same with $-3$. Odd powers of $-3$ are negative."
+      },
+      {
+       "w": "18x^4+54=72",
+       "kind": "math",
+       "why": "Subtract, with a bracket round the whole second expansion."
+      },
+      {
+       "w": "x^4=1\\ \\Rightarrow\\ x=\\pm1",
+       "kind": "math",
+       "why": "$x^2=-1$ has no real solutions, so only $x^2=1$ counts."
+      }
+     ],
+     "answer": "$x=1$ or $x=-1$",
+     "check": "$4^3-(-2)^3=64+8=72$."
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "title": "The link with probability",
+   "codes": [
+    "1.04b",
+    "1.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Suppose something succeeds with probability $0.4$ and fails with probability $0.6$. You try 4 times, and each try does not affect the others. What is the probability of exactly 2 successes?"
+    },
+    {
+     "k": "text",
+     "t": "One order is success, success, fail, fail. Its probability is $0.4^2\\times0.6^2$. Every other order has the same probability. There are ${}^4\\mathrm{C}_2=6$ orders, because you choose which 2 of the 4 tries succeed. So the answer is $6\\times0.4^2\\times0.6^2=0.3456$."
+    },
+    {
+     "k": "text",
+     "t": "Now look at $(0.6+0.4)^4$. Its terms are $0.6^4$, $4(0.6)^3(0.4)$, $6(0.6)^2(0.4)^2$, $4(0.6)(0.4)^3$ and $0.4^4$. These are the probabilities of 0, 1, 2, 3 and 4 successes. It is the same counting as before: a success or a failure is picked from each try, as $a$ or $b$ is picked from each bracket. The total is $(0.6+0.4)^4=1^4=1$, as it must be."
+    },
+    {
+     "k": "result",
+     "name": "Binomial probabilities as terms",
+     "tex": "(q+p)^n=\\dots+{}^n\\mathrm{C}_r\\,q^{n-r}p^r+\\dots,\\qquad \\mathrm{P}(X=r)={}^n\\mathrm{C}_r\\,p^rq^{n-r}",
+     "t": "$X$ is the number of successes in $n$ tries, $p$ is the probability of success and $q=1-p$. $\\mathrm{P}(X=r)$ is one term, the one containing $p^r$. It is the $(r+1)$th term, because the first term has $r=0$. The link needs $n$ to be a positive whole number, and $p$ and $q$ to be probabilities that add to 1.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "The same counting gives the number of orders of a list with repeats. The values $1,1,1,2,2$ can be arranged in ${}^5\\mathrm{C}_2=10$ orders, because you choose which 2 of the 5 places hold a 2."
+    },
+    {
+     "k": "example",
+     "title": "Comparing neighbouring terms",
+     "q": "In the expansion of $(0.8+0.2)^{30}$, $T_r$ is the term containing $0.2^r$. Show that $\\dfrac{T_{r+1}}{T_r}=\\dfrac{30-r}{4(r+1)}$. Hence find the value of $r$ for which $T_r$ is largest.",
+     "start": "Write both terms with factorials, divide, and cancel in three separate pieces.",
+     "lines": [
+      {
+       "w": "T_r=\\dfrac{30!}{r!\\,(30-r)!}(0.2)^r(0.8)^{30-r}",
+       "kind": "math",
+       "why": "Include both probabilities. They add up to a power of 30."
+      },
+      {
+       "w": "T_{r+1}=\\dfrac{30!}{(r+1)!\\,(29-r)!}(0.2)^{r+1}(0.8)^{29-r}",
+       "kind": "math",
+       "why": "Replace every $r$ with $r+1$: $30-(r+1)=29-r$."
+      },
+      {
+       "w": "\\dfrac{T_{r+1}}{T_r}=\\dfrac{r!\\,(30-r)!}{(r+1)!\\,(29-r)!}\\times\\dfrac{(0.2)^{r+1}}{(0.2)^r}\\times\\dfrac{(0.8)^{29-r}}{(0.8)^{30-r}}",
+       "kind": "math",
+       "why": "Dividing by a fraction turns it over. $30!$ cancels."
+      },
+      {
+       "w": "\\dfrac{r!}{(r+1)!}=\\dfrac1{r+1},\\qquad\\dfrac{(30-r)!}{(29-r)!}=30-r",
+       "kind": "math",
+       "why": "$(r+1)!=(r+1)\\times r!$ and $(30-r)!=(30-r)\\times(29-r)!$."
+      },
+      {
+       "w": "=\\dfrac{30-r}{r+1}\\times\\dfrac{0.2}{0.8}=\\dfrac{30-r}{4(r+1)}",
+       "kind": "math",
+       "why": "$\\frac{0.2}{0.8}=\\frac14$. This is the printed form."
+      },
+      {
+       "w": "\\dfrac{30-r}{4(r+1)}>1\\ \\Rightarrow\\ 30-r>4r+4\\ \\Rightarrow\\ r<5.2",
+       "kind": "math",
+       "why": "The terms are still growing while the ratio is more than 1. $4(r+1)$ is positive, so the sign stays."
+      },
+      {
+       "w": "The terms grow up to $r=5\\to6$, then shrink. So $T_6$ is the largest.",
+       "kind": "text",
+       "why": "$r=5$ still gives a ratio above 1, so $T_6>T_5$. At $r=6$ the ratio is below 1, so $T_7<T_6$."
+      }
+     ],
+     "answer": "$r=6$",
+     "check": "$T_5\\approx0.172$, $T_6\\approx0.179$ and $T_7\\approx0.154$."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\mathrm{P}(X=r)$ is the expansion of $(0.6+0.4)^{4}$”",
+     "right": "“$\\mathrm{P}(X=r)$ is the term containing $0.4^r$ in the expansion of $(0.6+0.4)^4$”",
+     "why": "The whole expansion adds up to 1. One probability is one term of it."
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "title": "Powers that are negative or fractions",
+   "codes": [
+    "1.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "What about $(1+x)^{-1}$ or $\\sqrt{1+x}=(1+x)^{1/2}$? You cannot write out half a bracket, so counting picks no longer makes sense. But the formula can still be used if you rewrite it first."
+    },
+    {
+     "k": "text",
+     "t": "For a whole number $n$, ${}^n\\mathrm{C}_2=\\dfrac{n(n-1)}{2!}$ and ${}^n\\mathrm{C}_3=\\dfrac{n(n-1)(n-2)}{3!}$, by cancelling factorials. The right-hand sides make sense for any $n$, even $-1$ or $\\frac12$."
+    },
+    {
+     "k": "result",
+     "name": "Binomial series, any power",
+     "tex": "(1+x)^n=1+nx+\\dfrac{n(n-1)}{2!}x^2+\\dfrac{n(n-1)(n-2)}{3!}x^3+\\dots\\qquad|x|<1",
+     "t": "Each new factor on top is one less than the last. The bracket must start with 1. $|x|<1$ means $-1<x<1$, and the next section explains it.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "If $n$ is a positive whole number, the factors reach 0 and the series stops. With $n=2$ the $x^3$ term has $2\\times1\\times0=0$. If $n$ is negative or a fraction, no factor is ever 0, so the series goes on for ever."
+    },
+    {
+     "k": "derive",
+     "title": "Does it work? Two tests",
+     "lines": [
+      {
+       "w": "(1+x)^{-1}=1-x+x^2-x^3+\\dots",
+       "kind": "math",
+       "why": "From the formula: $\\frac{(-1)(-2)}{2}=1$ and $\\frac{(-1)(-2)(-3)}{6}=-1$."
+      },
+      {
+       "w": "(1+x)(1-x+x^2-x^3+\\dots)=1+(x-x)+(x^2-x^2)+\\dots=1",
+       "kind": "math",
+       "why": "Multiplying by $1+x$ should give 1, and it does."
+      },
+      {
+       "w": "(1+x)^{1/2}=1+\\tfrac12x-\\tfrac18x^2+\\dots",
+       "kind": "math",
+       "why": "From the formula: $\\frac{\\frac12\\times\\left(-\\frac12\\right)}{2}=-\\frac18$."
+      },
+      {
+       "w": "\\left(1+\\tfrac12x-\\tfrac18x^2\\right)^2=1+x+\\left(\\tfrac14-\\tfrac14\\right)x^2+\\dots=1+x+\\dots",
+       "kind": "math",
+       "why": "Squaring should give $1+x$. The $x^2$ terms cancel, as they should."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "Write it as",
+      "$n$"
+     ],
+     "rows": [
+      [
+       "$\\dfrac{1}{(1+x)^3}$",
+       "$(1+x)^{-3}$",
+       "$-3$"
+      ],
+      [
+       "$\\sqrt[3]{1+x}$",
+       "$(1+x)^{1/3}$",
+       "$\\frac13$"
+      ],
+      [
+       "$\\dfrac{1}{\\sqrt{1+x}}$",
+       "$(1+x)^{-1/2}$",
+       "$-\\frac12$"
+      ],
+      [
+       "$\\sqrt{(1+x)^3}$",
+       "$(1+x)^{3/2}$",
+       "$\\frac32$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If the bracket is $1+$ something else, that whole something takes the place of $x$. Put it in a bracket of its own every time."
+    },
+    {
+     "k": "example",
+     "title": "A negative power",
+     "q": "Expand $(1-2x)^{-3}$ up to the term in $x^3$.",
+     "start": "$n=-3$, and $-2x$ takes the place of $x$.",
+     "lines": [
+      {
+       "w": "1+(-3)(-2x)+\\dfrac{(-3)(-4)}{2!}(-2x)^2+\\dfrac{(-3)(-4)(-5)}{3!}(-2x)^3+\\dots",
+       "kind": "math",
+       "why": "Write it out in full before you simplify. This line shows your method."
+      },
+      {
+       "w": "(-3)(-2x)=6x",
+       "kind": "math",
+       "why": "Two negatives make a positive."
+      },
+      {
+       "w": "\\dfrac{12}{2}\\times4x^2=24x^2",
+       "kind": "math",
+       "why": "$(-2x)^2=4x^2$."
+      },
+      {
+       "w": "\\dfrac{-60}{6}\\times(-8x^3)=80x^3",
+       "kind": "math",
+       "why": "$(-2x)^3=-8x^3$."
+      },
+      {
+       "w": "(1-2x)^{-3}=1+6x+24x^2+80x^3+\\dots",
+       "kind": "math",
+       "why": "Collect."
+      }
+     ],
+     "answer": "$1+6x+24x^2+80x^3+\\dots$",
+     "check": "At $x=0.01$ this gives $1.06248$, and $0.98^{-3}\\approx1.06248$."
+    },
+    {
+     "k": "example",
+     "title": "A fractional power",
+     "q": "Expand $\\sqrt[3]{1+6x}$ up to the term in $x^3$.",
+     "start": "A cube root is the power $\\frac13$. Then $n-1=-\\frac23$ and $n-2=-\\frac53$.",
+     "lines": [
+      {
+       "w": "1+\\tfrac13(6x)+\\dfrac{\\frac13\\left(-\\frac23\\right)}{2!}(6x)^2+\\dfrac{\\frac13\\left(-\\frac23\\right)\\left(-\\frac53\\right)}{3!}(6x)^3+\\dots",
+       "kind": "math",
+       "why": "Take 1 away from the power each time: $\\frac13$, $-\\frac23$, $-\\frac53$."
+      },
+      {
+       "w": "\\tfrac13(6x)=2x",
+       "kind": "math",
+       "why": "The second term."
+      },
+      {
+       "w": "-\\tfrac19\\times36x^2=-4x^2",
+       "kind": "math",
+       "why": "$\\frac13\\times\\left(-\\frac23\\right)=-\\frac29$, and half of that is $-\\frac19$."
+      },
+      {
+       "w": "\\tfrac{5}{81}\\times216x^3=\\tfrac{40}{3}x^3",
+       "kind": "math",
+       "why": "$\\frac{10}{27}\\div6=\\frac{10}{162}=\\frac5{81}$, and $6^3=216$."
+      },
+      {
+       "w": "1+2x-4x^2+\\tfrac{40}{3}x^3+\\dots",
+       "kind": "math",
+       "why": "Collect."
+      }
+     ],
+     "answer": "$1+2x-4x^2+\\dfrac{40}{3}x^3+\\dots$",
+     "check": "At $x=0.01$ this gives $1.019613$, and $\\sqrt[3]{1.06}\\approx1.019613$."
+    },
+    {
+     "k": "beyond",
+     "t": "The two tests are good evidence, not a proof. A proof that the series really adds up to $(1+x)^n$ needs ideas from university maths. The exam does not ask for one."
+    }
+   ]
+  },
+  {
+   "id": "valid",
+   "title": "When the series is valid",
+   "codes": [
+    "1.04d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A series that goes on for ever is useful only if adding more terms brings you closer to one value. Test $\\dfrac1{1-x}=1+x+x^2+x^3+\\dots$ with two values of $x$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "True value of $\\dfrac1{1-x}$",
+      "Totals as you add terms"
+     ],
+     "rows": [
+      [
+       "$0.5$",
+       "2",
+       "1, 1.5, 1.75, 1.875, 1.9375, and so on, closing in on 2"
+      ],
+      [
+       "$2$",
+       "$-1$",
+       "1, 3, 7, 15, 31, and so on, getting further away"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If $x$ is between $-1$ and $1$, its powers shrink towards 0, and the later terms hardly matter. If $x$ is bigger than 1 or below $-1$, its powers grow and the total never settles. So the expansion is valid, meaning it can be used, only for $|x|<1$."
+    },
+    {
+     "k": "graph",
+     "title": "More terms, but only inside the range",
+     "t": "The solid curve is $y=\\frac{1}{1+x}$. The other is its series with $n$ terms. Drag $n$. Between $-1$ and $1$ the two curves close up. Beyond $x=1$, more terms make the fit worse.",
+     "x": [
+      -0.9,
+      2
+     ],
+     "y": [
+      -2,
+      6
+     ],
+     "params": [
+      {
+       "name": "n",
+       "label": "n",
+       "min": 1,
+       "max": 12,
+       "step": 1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "1/(1+x)",
+       "label": "exact"
+      },
+      {
+       "y": "(1-(-x)^n)/(1+x)",
+       "label": "series",
+       "dash": true
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "series at x = 0.5",
+       "value": "(1-(-0.5)^n)/1.5"
+      },
+      {
+       "label": "series at x = 1.5",
+       "value": "(1-(-1.5)^n)/2.5"
+      },
+      {
+       "label": "exact at 0.5",
+       "value": "1/1.5"
+      },
+      {
+       "label": "exact at 1.5",
+       "value": "1/2.5"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If something else takes the place of $x$, the condition applies to that something. The answer must then be rearranged into a condition on $x$ alone."
+    },
+    {
+     "k": "example",
+     "title": "Finding the range",
+     "q": "State the values of $x$ for which the expansion of $(1-4x)^{-1/2}$ is valid.",
+     "start": "$-4x$ is in the place of $x$, so $|-4x|<1$.",
+     "lines": [
+      {
+       "w": "|-4x|<1",
+       "kind": "math",
+       "why": "The condition from the formulae booklet."
+      },
+      {
+       "w": "4|x|<1",
+       "kind": "math",
+       "why": "The modulus ignores the minus sign, so $|-4x|=4|x|$."
+      },
+      {
+       "w": "|x|<\\tfrac14",
+       "kind": "math",
+       "why": "Divide by 4. This is the answer."
+      }
+     ],
+     "answer": "$|x|<\\dfrac14$, or $-\\dfrac14<x<\\dfrac14$",
+     "check": "The bracket $1-4x$ becomes 0 at $x=\\frac14$, where the expression is undefined. The range stops there."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x<\\frac14$",
+     "right": "$-\\frac14<x<\\frac14$",
+     "why": "$x=-100$ satisfies $x<\\frac14$, but the series is useless there. You need both ends."
+    },
+    {
+     "k": "trap",
+     "wrong": "$-\\frac14<|x|<\\frac14$, or $|x|\\le\\frac14$",
+     "right": "$|x|<\\frac14$",
+     "why": "The first mixes two notations. The second includes the end points, but the condition in the booklet is strictly less than."
+    },
+    {
+     "k": "text",
+     "t": "If the bracket contains $x^2$, the method is the same. $(1+3x^2)^{1/2}$ needs $3x^2<1$, so $x^2<\\frac13$ and $|x|<\\frac1{\\sqrt3}$."
+    },
+    {
+     "k": "beyond",
+     "t": "For some powers the series does work at an end point as well. The course asks only for $|x|<1$, so always give the strict inequality. If $n$ is a positive whole number, the expansion stops and is true for every $x$."
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "When the bracket does not start with 1",
+   "codes": [
+    "1.04c",
+    "1.04d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The series is only for $(1+\\dots)^n$. To expand $\\sqrt{9+2x}$, first take out the 9 as a factor. The power then acts on both factors."
+    },
+    {
+     "k": "derive",
+     "title": "Taking out the first number",
+     "lines": [
+      {
+       "w": "(a+bx)^n=\\left[a\\left(1+\\dfrac{bx}{a}\\right)\\right]^n",
+       "kind": "math",
+       "why": "Factorise inside the bracket. Every term is divided by $a$."
+      },
+      {
+       "w": "=a^n\\left(1+\\dfrac{bx}{a}\\right)^n",
+       "kind": "math",
+       "why": "A power of a product is the product of the powers. So $a$ comes out as $a^n$, not as $a$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Range for a general bracket",
+     "tex": "(a+bx)^n\\ \\text{ is valid for }\\ \\left|\\dfrac{bx}{a}\\right|<1",
+     "t": "Use the bracket after $a$ has been taken out. Rearranged, this is $|x|<\\left|\\frac ab\\right|$. It is not written in the booklet in this form.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "A square root",
+     "q": "Expand $\\sqrt{9+2x}$ up to the term in $x^2$, and state the values of $x$ for which it is valid.",
+     "start": "Write it as a power and take out 9. The factor outside will be $9^{1/2}=3$.",
+     "lines": [
+      {
+       "w": "(9+2x)^{1/2}=9^{1/2}\\left(1+\\tfrac29x\\right)^{1/2}=3\\left(1+\\tfrac29x\\right)^{1/2}",
+       "kind": "math",
+       "why": "Take out 9, with the power on it. $2x\\div9=\\frac29x$."
+      },
+      {
+       "w": "=3\\left(1+\\tfrac12\\left(\\tfrac29x\\right)+\\dfrac{\\frac12\\left(-\\frac12\\right)}{2!}\\left(\\tfrac29x\\right)^2+\\dots\\right)",
+       "kind": "math",
+       "why": "$n=\\frac12$, with $\\frac29x$ in the place of $x$."
+      },
+      {
+       "w": "\\tfrac12\\times\\tfrac29x=\\tfrac19x",
+       "kind": "math",
+       "why": "The second term inside."
+      },
+      {
+       "w": "-\\tfrac18\\times\\tfrac4{81}x^2=-\\tfrac1{162}x^2",
+       "kind": "math",
+       "why": "Square the 2 and the 9 as well as the $x$."
+      },
+      {
+       "w": "3\\left(1+\\tfrac19x-\\tfrac1{162}x^2\\right)=3+\\tfrac13x-\\tfrac1{54}x^2+\\dots",
+       "kind": "math",
+       "why": "Multiply every term by 3. This last step is easy to forget."
+      },
+      {
+       "w": "\\left|\\tfrac29x\\right|<1\\ \\Rightarrow\\ |x|<\\tfrac92",
+       "kind": "math",
+       "why": "Multiply both sides by $\\frac92$."
+      }
+     ],
+     "answer": "$3+\\dfrac13x-\\dfrac1{54}x^2+\\dots$, valid for $|x|<\\dfrac92$",
+     "check": "At $x=0.1$ this gives $3.033148$, and $\\sqrt{9.2}\\approx3.033150$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\sqrt{9+2x}=9\\left(1+\\frac29x\\right)^{1/2}$",
+     "right": "$\\sqrt{9+2x}=9^{1/2}\\left(1+\\frac29x\\right)^{1/2}$",
+     "why": "Put $x=0$: the left side is 3, so the number in front must be 3. This is a quick check for any expansion."
+    },
+    {
+     "k": "example",
+     "title": "A negative power",
+     "q": "Expand $\\dfrac{1}{(2-5x)^2}$ up to the term in $x^2$, and state the range of validity.",
+     "start": "This is $(2-5x)^{-2}$. The factor outside is $2^{-2}=\\frac14$.",
+     "lines": [
+      {
+       "w": "(2-5x)^{-2}=2^{-2}\\left(1-\\tfrac52x\\right)^{-2}=\\tfrac14\\left(1-\\tfrac52x\\right)^{-2}",
+       "kind": "math",
+       "why": "$-5x\\div2=-\\frac52x$."
+      },
+      {
+       "w": "\\left(1-\\tfrac52x\\right)^{-2}=1+(-2)\\left(-\\tfrac52x\\right)+\\dfrac{(-2)(-3)}{2!}\\left(-\\tfrac52x\\right)^2+\\dots",
+       "kind": "math",
+       "why": "Keep the minus sign inside the bracket."
+      },
+      {
+       "w": "=1+5x+3\\times\\tfrac{25}4x^2=1+5x+\\tfrac{75}4x^2",
+       "kind": "math",
+       "why": "$\\left(-\\frac52\\right)^2=\\frac{25}4$."
+      },
+      {
+       "w": "\\tfrac14\\left(1+5x+\\tfrac{75}4x^2\\right)=\\tfrac14+\\tfrac54x+\\tfrac{75}{16}x^2+\\dots",
+       "kind": "math",
+       "why": "Multiply every term by $\\frac14$. Then leave it alone. Multiplying through by 16 would change the value."
+      },
+      {
+       "w": "\\tfrac52|x|<1\\ \\Rightarrow\\ |x|<\\tfrac25",
+       "kind": "math",
+       "why": "The fraction turns over when you divide."
+      }
+     ],
+     "answer": "$\\dfrac14+\\dfrac54x+\\dfrac{75}{16}x^2+\\dots$, valid for $|x|<\\dfrac25$",
+     "check": "$2-5x=0$ at $x=\\frac25$, which is the edge of the range."
+    },
+    {
+     "k": "example",
+     "title": "When the bracket contains a square",
+     "q": "Given that $h$ is small, show that $\\sqrt[3]{27-2h^2}\\approx3+\\lambda h^2+\\mu h^4$, and find $\\lambda$ and $\\mu$.",
+     "start": "Nothing here is an angle, so “small” is not about small-angle rules. It means the series is valid. $h^2$ plays the part of $x$.",
+     "lines": [
+      {
+       "w": "(27-2h^2)^{1/3}=3\\left(1-\\tfrac2{27}h^2\\right)^{1/3}",
+       "kind": "math",
+       "why": "$27^{1/3}=3$."
+      },
+      {
+       "w": "=3\\left(1+\\tfrac13\\left(-\\tfrac2{27}h^2\\right)-\\tfrac19\\left(-\\tfrac2{27}h^2\\right)^2+\\dots\\right)",
+       "kind": "math",
+       "why": "$\\frac{\\frac13\\left(-\\frac23\\right)}{2}=-\\frac19$."
+      },
+      {
+       "w": "=3\\left(1-\\tfrac2{81}h^2-\\tfrac4{6561}h^4+\\dots\\right)",
+       "kind": "math",
+       "why": "$(h^2)^2=h^4$, $\\frac4{729}\\times\\frac19=\\frac4{6561}$."
+      },
+      {
+       "w": "\\approx3-\\tfrac2{27}h^2-\\tfrac4{2187}h^4",
+       "kind": "math",
+       "why": "Multiply by 3."
+      }
+     ],
+     "answer": "$\\lambda=-\\dfrac2{27}$, $\\mu=-\\dfrac4{2187}$",
+     "check": "At $h=1$: $3-0.07407-0.00183=2.92410$, and $\\sqrt[3]{25}\\approx2.92402$."
+    }
+   ]
+  },
+  {
+   "id": "combine",
+   "title": "Products, quotients and unknown constants",
+   "codes": [
+    "1.04c",
+    "1.04d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Dividing by a bracket is multiplying by its negative power. So $\\dfrac{3+x}{(1-2x)^2}=(3+x)(1-2x)^{-2}$. Never expand the bottom and try to divide or cancel. You would be cancelling single terms of a sum."
+    },
+    {
+     "k": "example",
+     "title": "A quotient",
+     "q": "Expand $\\dfrac{3+x}{(1-2x)^2}$ up to the term in $x^2$.",
+     "start": "Rewrite as a product, expand the power, then multiply out and keep terms up to $x^2$.",
+     "lines": [
+      {
+       "w": "(1-2x)^{-2}=1+4x+12x^2+\\dots",
+       "kind": "math",
+       "why": "$(-2)(-2x)=4x$ and $\\frac{(-2)(-3)}{2}(-2x)^2=3\\times4x^2$."
+      },
+      {
+       "w": "(3+x)(1+4x+12x^2)",
+       "kind": "math",
+       "why": "Multiply instead of dividing."
+      },
+      {
+       "w": "=3+12x+36x^2+x+4x^2+\\dots",
+       "kind": "math",
+       "why": "Leave out $x\\times12x^2$, because it is an $x^3$ term."
+      },
+      {
+       "w": "=3+13x+40x^2+\\dots",
+       "kind": "math",
+       "why": "Collect like terms."
+      }
+     ],
+     "answer": "$3+13x+40x^2+\\dots$",
+     "check": "At $x=0.01$: $3.134$, and $\\frac{3.01}{0.98^2}\\approx3.1341$."
+    },
+    {
+     "k": "example",
+     "title": "Two series, and which range to use",
+     "q": "(a) Expand $\\sqrt{\\dfrac{1+2x}{1-4x}}$ up to the term in $x^2$. (b) State the range of $x$ for which it is valid, giving a reason.",
+     "start": "Split the root: the top gives $(1+2x)^{1/2}$ and the bottom gives $(1-4x)^{-1/2}$.",
+     "lines": [
+      {
+       "w": "(1+2x)^{1/2}=1+x-\\tfrac12x^2+\\dots",
+       "kind": "math",
+       "why": "$\\frac12(2x)=x$ and $-\\frac18(4x^2)=-\\frac12x^2$."
+      },
+      {
+       "w": "(1-4x)^{-1/2}=1+2x+6x^2+\\dots",
+       "kind": "math",
+       "why": "$-\\frac12(-4x)=2x$ and $\\frac{\\left(-\\frac12\\right)\\left(-\\frac32\\right)}{2}(16x^2)=\\frac38\\times16x^2=6x^2$."
+      },
+      {
+       "w": "x:\\quad 2+1=3",
+       "kind": "math",
+       "why": "Constant times $x$, both ways round."
+      },
+      {
+       "w": "x^2:\\quad 6+(1)(2)-\\tfrac12=\\tfrac{15}2",
+       "kind": "math",
+       "why": "Three pairs: $1\\times6x^2$, $x\\times2x$ and $-\\frac12x^2\\times1$."
+      },
+      {
+       "w": "\\text{(a)}\\quad 1+3x+\\tfrac{15}2x^2+\\dots",
+       "kind": "math",
+       "why": "Collect."
+      },
+      {
+       "w": "|2x|<1\\Rightarrow|x|<\\tfrac12,\\qquad|4x|<1\\Rightarrow|x|<\\tfrac14",
+       "kind": "math",
+       "why": "Find the range for each series."
+      },
+      {
+       "w": "(b) Both series must be valid. $|x|<\\frac14$ lies entirely inside $|x|<\\frac12$, so the expansion is valid for $|x|<\\frac14$.",
+       "kind": "text",
+       "why": "Give both conditions and the reason for your choice. The smaller range wins."
+      }
+     ],
+     "answer": "(a) $1+3x+\\frac{15}2x^2+\\dots$ (b) $|x|<\\frac14$",
+     "check": "At $x=0.01$: $1.03075$, and $\\sqrt{\\frac{1.02}{0.96}}\\approx1.03078$."
+    },
+    {
+     "k": "text",
+     "t": "If the start of an expansion is given, match it term by term with your own. The two must agree for every $x$ in the range, so each coefficient must agree."
+    },
+    {
+     "k": "example",
+     "title": "Finding constants",
+     "q": "The expansion of $\\dfrac{a+x}{(1+bx)^2}$ begins $4-7x$. Find $a$ and $b$.",
+     "start": "You need only the constant and the $x$ term.",
+     "lines": [
+      {
+       "w": "(a+x)(1-2bx+\\dots)",
+       "kind": "math",
+       "why": "Expand $(1+bx)^{-2}$ as far as $x$."
+      },
+      {
+       "w": "\\text{constant: }a=4",
+       "kind": "math",
+       "why": "Match the constants."
+      },
+      {
+       "w": "x:\\quad 1-2ab=-7",
+       "kind": "math",
+       "why": "Two products make $x$: $x\\times1$ and $a\\times(-2bx)$."
+      },
+      {
+       "w": "1-8b=-7\\ \\Rightarrow\\ b=1",
+       "kind": "math",
+       "why": "Put in $a=4$. The answer is a number, with no $x$."
+      }
+     ],
+     "answer": "$a=4$, $b=1$",
+     "check": "$(4+x)(1-2x)=4-7x+\\dots$"
+    },
+    {
+     "k": "example",
+     "title": "Two pairs of answers",
+     "q": "The expansion of $(1+qx)\\sqrt{1+px}$ begins $1+2x+\\frac12x^2$. Find the possible values of $p$ and $q$.",
+     "start": "Expand, match $x$ and $x^2$, then solve the two equations together.",
+     "lines": [
+      {
+       "w": "(1+qx)\\left(1+\\tfrac12px-\\tfrac18p^2x^2\\right)",
+       "kind": "math",
+       "why": "$(px)^2=p^2x^2$. The $p$ is squared too."
+      },
+      {
+       "w": "x:\\quad \\tfrac12p+q=2",
+       "kind": "math",
+       "why": "Two products make $x$."
+      },
+      {
+       "w": "x^2:\\quad \\tfrac12pq-\\tfrac18p^2=\\tfrac12",
+       "kind": "math",
+       "why": "Two products make $x^2$."
+      },
+      {
+       "w": "q=2-\\tfrac12p\\ \\Rightarrow\\ \\tfrac12p\\left(2-\\tfrac12p\\right)-\\tfrac18p^2=\\tfrac12",
+       "kind": "math",
+       "why": "Substitute, so that only $p$ is left."
+      },
+      {
+       "w": "p-\\tfrac38p^2=\\tfrac12\\ \\Rightarrow\\ 3p^2-8p+4=0",
+       "kind": "math",
+       "why": "$-\\frac14-\\frac18=-\\frac38$. Multiply by 8 and collect."
+      },
+      {
+       "w": "(3p-2)(p-2)=0\\ \\Rightarrow\\ p=\\tfrac23\\ \\text{ or }\\ p=2",
+       "kind": "math",
+       "why": "Factorise."
+      },
+      {
+       "w": "p=\\tfrac23:\\ q=\\tfrac53\\qquad p=2:\\ q=1",
+       "kind": "math",
+       "why": "Use $q=2-\\frac12p$, and show which $q$ goes with which $p$."
+      }
+     ],
+     "answer": "$p=2,\\ q=1$ or $p=\\frac23,\\ q=\\frac53$",
+     "check": "$p=2$, $q=1$: $x^2$ has $1-\\frac12=\\frac12$."
+    }
+   ]
+  },
+  {
+   "id": "approx",
+   "title": "Using a series to approximate",
+   "codes": [
+    "1.04c",
+    "1.04d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When $x$ is close to 0, $x^2$ is much smaller, and $x^3$ smaller still. So the first few terms are very close to the true value. The closer $x$ is to 0, the better."
+    },
+    {
+     "k": "text",
+     "t": "To estimate a root, choose $x$ so that the bracket becomes a number you want. It must be close to where the expansion starts. For $\\sqrt{26}$, do not solve $1+x=26$. That gives $x=25$, far outside $|x|<1$. Take out a square number near 26 first: $\\sqrt{26}=\\sqrt{25\\times1.04}=5\\sqrt{1.04}$. Now $x=0.04$."
+    },
+    {
+     "k": "example",
+     "title": "Estimating a root",
+     "q": "(a) Expand $\\sqrt{1-2x}$ up to the term in $x^3$. (b) By putting $x=0.01$, estimate $\\sqrt2$ to 6 decimal places.",
+     "start": "In (b), work out what the bracket becomes: $1-0.02=0.98$. Then look for $\\sqrt2$ inside $\\sqrt{0.98}$.",
+     "lines": [
+      {
+       "w": "1+\\tfrac12(-2x)-\\tfrac18(-2x)^2+\\tfrac1{16}(-2x)^3+\\dots",
+       "kind": "math",
+       "why": "$\\frac{\\frac12\\left(-\\frac12\\right)\\left(-\\frac32\\right)}{6}=\\frac1{16}$."
+      },
+      {
+       "w": "\\text{(a)}\\quad 1-x-\\tfrac12x^2-\\tfrac12x^3+\\dots",
+       "kind": "math",
+       "why": "$\\frac1{16}\\times(-8)=-\\frac12$."
+      },
+      {
+       "w": "\\text{(b)}\\quad \\sqrt{0.98}\\approx1-0.01-0.00005-0.0000005=0.9899495",
+       "kind": "math",
+       "why": "Put $x=0.01$ in. Show this substitution. It is allowed because $0.01<\\frac12$."
+      },
+      {
+       "w": "\\sqrt{0.98}=\\sqrt{\\dfrac{98}{100}}=\\dfrac{\\sqrt{49\\times2}}{10}=\\dfrac{7\\sqrt2}{10}",
+       "kind": "math",
+       "why": "Find the surd inside."
+      },
+      {
+       "w": "\\sqrt2\\approx\\dfrac{10}{7}\\times0.9899495=1.414214",
+       "kind": "math",
+       "why": "Multiply by $\\frac{10}7$ and round at the end."
+      }
+     ],
+     "answer": "$\\sqrt2\\approx1.414214$",
+     "check": "A calculator gives $\\sqrt2=1.41421356\\ldots$, which rounds to the same value."
+    },
+    {
+     "k": "trap",
+     "wrong": "Estimating $\\sqrt{104}$ from $\\sqrt{1+4x}$ with $1+4x=104$",
+     "right": "Write $\\sqrt{104}=10\\sqrt{1.04}$ and use $1+4x=1.04$, so $x=0.01$",
+     "why": "$x=25.75$ is outside $|x|<\\frac14$, so the series does not get close to anything."
+    },
+    {
+     "k": "text",
+     "t": "If a question asks how accurate an estimate is, compare it with the calculator value. The percentage error is $\\dfrac{\\text{estimate}-\\text{true}}{\\text{true}}\\times100$. The first term you left out is a rough guide to the size of the error."
+    },
+    {
+     "k": "example",
+     "title": "Replacing a function in an equation",
+     "q": "(a) Expand $\\dfrac{1}{\\sqrt{1+4x}}$ as far as the term in $x$. (b) Use your expansion to estimate the small positive root of $\\dfrac{1}{\\sqrt{1+4x}}=1.1-5x$. (c) Explain why it could not be used to look for a root near $x=3$.",
+     "start": "Near $x=0$ the curve is almost the same as its expansion. Swap one for the other and the equation becomes easy.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad (1+4x)^{-1/2}=1-2x+\\dots",
+       "kind": "math",
+       "why": "$-\\frac12\\times4x=-2x$."
+      },
+      {
+       "w": "\\text{(b)}\\quad 1-2x=1.1-5x",
+       "kind": "math",
+       "why": "Replace the left side. Do not solve the original on a calculator, because the question says to use the expansion."
+      },
+      {
+       "w": "3x=0.1\\ \\Rightarrow\\ x=\\tfrac1{30}\\approx0.033",
+       "kind": "math",
+       "why": "Solve the linear equation."
+      },
+      {
+       "w": "(c) The expansion is valid only for $|4x|<1$, which is $|x|<\\frac14$. As $3>\\frac14$, it does not apply there, however many terms are used.",
+       "kind": "text",
+       "why": "State the range, then compare the value with it."
+      }
+     ],
+     "answer": "(a) $1-2x$ (b) $x\\approx0.033$ (c) $3$ is outside $|x|<\\frac14$",
+     "check": "At $x=0.033$ the left side is about $0.940$ and the right side $0.935$, which are close."
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "title": "Partial fractions and patterns",
+   "codes": [
+    "1.04c",
+    "1.04d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A fraction with a product on the bottom can be split into partial fractions, as on the Algebraic and partial fractions page. Each piece is a number times a simple power, so you can expand each one and add. Adding series is much easier than multiplying them."
+    },
+    {
+     "k": "example",
+     "title": "Splitting first",
+     "q": "(a) Express $\\dfrac{5+x}{(1-x)(1+2x)}$ in partial fractions. (b) Hence expand it up to the term in $x^2$, and state the range of validity.",
+     "start": "Split it, turn each fraction into a negative power, expand, then add like terms.",
+     "lines": [
+      {
+       "w": "5+x=A(1+2x)+B(1-x)",
+       "kind": "math",
+       "why": "Multiply through by the bottom."
+      },
+      {
+       "w": "x=1:\\ 6=3A\\ \\Rightarrow\\ A=2",
+       "kind": "math",
+       "why": "This makes the $B$ bracket 0."
+      },
+      {
+       "w": "x=-\\tfrac12:\\ \\tfrac92=\\tfrac32B\\ \\Rightarrow\\ B=3",
+       "kind": "math",
+       "why": "This makes the $A$ bracket 0."
+      },
+      {
+       "w": "2(1-x)^{-1}+3(1+2x)^{-1}",
+       "kind": "math",
+       "why": "One over a bracket is the power $-1$."
+      },
+      {
+       "w": "2(1+x+x^2)+3(1-2x+4x^2)",
+       "kind": "math",
+       "why": "$(1+2x)^{-1}=1-2x+(2x)^2-\\dots$"
+      },
+      {
+       "w": "=5-4x+14x^2+\\dots",
+       "kind": "math",
+       "why": "Add: $2+3$, then $2-6$, then $2+12$."
+      },
+      {
+       "w": "|x|<1\\ \\text{ and }\\ |2x|<1\\ \\Rightarrow\\ |x|<\\tfrac12",
+       "kind": "math",
+       "why": "Both must hold, so take the smaller range."
+      }
+     ],
+     "answer": "(a) $\\dfrac2{1-x}+\\dfrac3{1+2x}$ (b) $5-4x+14x^2+\\dots$ for $|x|<\\frac12$",
+     "check": "Put $x=0$ in the original: $\\frac{5}{1\\times1}=5$."
+    },
+    {
+     "k": "text",
+     "t": "If a piece has a bracket such as $3+x$, take out the 3 first: $\\dfrac{6}{3+x}=6\\times3^{-1}\\left(1+\\frac x3\\right)^{-1}=2\\left(1+\\frac x3\\right)^{-1}$. If there is a squared bracket, that piece is a power of $-2$."
+    },
+    {
+     "k": "text",
+     "t": "Two expansions are worth recognising. Work them out from the formula once, so that you trust them."
+    },
+    {
+     "k": "derive",
+     "title": "Two useful patterns",
+     "lines": [
+      {
+       "w": "(1-x)^{-1}=1+x+x^2+x^3+\\dots",
+       "kind": "math",
+       "why": "$\\frac{(-1)(-2)}{2}(-x)^2=x^2$, and every later coefficient is 1 as well. So the term in $x^r$ is $x^r$."
+      },
+      {
+       "w": "(1-x)^{-2}=1+2x+3x^2+4x^3+\\dots",
+       "kind": "math",
+       "why": "$\\frac{(-2)(-3)}{2}(-x)^2=3x^2$ and $\\frac{(-2)(-3)(-4)}{6}(-x)^3=4x^3$."
+      },
+      {
+       "w": "\\text{the term in }x^r\\text{ is }(r+1)x^r",
+       "kind": "math",
+       "why": "The number in front is always one more than the power. Test it on the first term: $r=0$ gives 1."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Finding the function from its series",
+     "q": "Given that $|x|<1$, express $1+3x+5x^2+7x^3+\\dots$ as a single fraction.",
+     "start": "Compare 1, 3, 5, 7 with 1, 2, 3, 4 and with 1, 1, 1, 1. Each odd number is double a counting number, less 1.",
+     "lines": [
+      {
+       "w": "2(1+2x+3x^2+4x^3+\\dots)-(1+x+x^2+x^3+\\dots)",
+       "kind": "math",
+       "why": "$2-1=1$, $4-1=3$, $6-1=5$, $8-1=7$."
+      },
+      {
+       "w": "=\\dfrac{2}{(1-x)^2}-\\dfrac1{1-x}",
+       "kind": "math",
+       "why": "Replace each series with the function it came from."
+      },
+      {
+       "w": "=\\dfrac{2-(1-x)}{(1-x)^2}",
+       "kind": "math",
+       "why": "The common bottom is $(1-x)^2$. Keep the bracket after the minus."
+      },
+      {
+       "w": "=\\dfrac{1+x}{(1-x)^2}",
+       "kind": "math",
+       "why": "$2-1+x=1+x$."
+      }
+     ],
+     "answer": "$\\dfrac{1+x}{(1-x)^2}$",
+     "check": "$(1+x)(1+2x+3x^2+\\dots)=1+3x+5x^2+\\dots$"
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Expand a negative or fractional power",
+    "asked": "“Find the first three terms of $(a+bx)^n$”, or the same thing written as a root or one over a bracket.",
+    "do": [
+     "Write it as a power.",
+     "Take out $a^n$, so the bracket starts with 1.",
+     "Substitute into the series with brackets round the whole of $\\frac{bx}a$. Write this line in full.",
+     "Simplify, then multiply every term by $a^n$. Check with $x=0$."
+    ],
+    "refs": [
+     "p1-jun2018 8(i)",
+     "p1-jun2023 8(a)",
+     "p1-jun2025 8(a)",
+     "p1-nov2021 6(a)",
+     "p2-jun2019 2(b)(i)",
+     "p2-nov2020 3(a)(i)",
+     "p3-jun2024 3(a)",
+     "p3-nov2021 2(b)",
+     "p3-specimen 5(a)"
+    ]
+   },
+   {
+    "name": "State the range of validity",
+    "asked": "“State the set of values of $x$ for which the expansion is valid.”",
+    "do": [
+     "Take the part after the 1 and write $|\\dots|<1$.",
+     "Rearrange to $|x|<\\dots$, with a strict sign.",
+     "For two series, find both ranges and give the smaller one, with the reason."
+    ],
+    "refs": [
+     "p1-jun2023 8(b)",
+     "p1-jun2025 8(c)",
+     "p1-nov2021 6(b)",
+     "p2-jun2019 2(b)(ii)",
+     "p3-jun2024 3(b)"
+    ]
+   },
+   {
+    "name": "Multiply an expansion by something else",
+    "asked": "“Hence find the coefficient of $x^2$ in $\\dfrac{(27+4x)^{1/3}}{\\dots}$.”",
+    "do": [
+     "Turn division into a negative power.",
+     "Expand each part as far as you need.",
+     "List every pair that makes the power you want, then add."
+    ],
+    "refs": [
+     "p1-jun2025 8(b)",
+     "p1-nov2021 6(c)"
+    ]
+   },
+   {
+    "name": "Find unknown constants from coefficients",
+    "asked": "“The coefficient of $x$ is zero. Find $a$”, or “the expansion begins $\\dots$”.",
+    "do": [
+     "Expand in terms of the letters, squaring them where needed.",
+     "Match coefficients, not terms.",
+     "Solve. If there are two unknowns, show which answers go together."
+    ],
+    "refs": [
+     "p1-jun2018 8(ii)",
+     "p1-jun2023 8(c)",
+     "p3-jun2024 3(c)",
+     "p3-specimen 5(b)"
+    ]
+   },
+   {
+    "name": "Expand or pick a term for a whole-number power",
+    "asked": "“Find the coefficient of $x^5$ in $(2-7x)^8$.”",
+    "do": [
+     "Write ${}^n\\mathrm{C}_ra^{n-r}b^r$ with the correct $r$.",
+     "Keep brackets round $b$, including its sign.",
+     "Give a term or a coefficient, whichever is asked."
+    ],
+    "refs": [
+     "p1-jun2022 6(a)",
+     "p2-jun2019 2(a)",
+     "p3-jun2018 4(ii)"
+    ]
+   },
+   {
+    "name": "Use one expansion inside another",
+    "asked": "“Hence find the coefficient of $y^3$ in $(2+5y-y^2)^6$.”",
+    "do": [
+     "Match the longer bracket with the one you have, to find $x$ in terms of $y$.",
+     "Substitute and find which terms can give the power you want.",
+     "Say why the other terms give nothing."
+    ],
+    "refs": [
+     "p1-jun2022 6(b)"
+    ]
+   },
+   {
+    "name": "Estimate a value",
+    "asked": "“Use your expansion with a suitable value of $x$ to estimate $\\sqrt{104}$.”",
+    "do": [
+     "Rewrite the number so the bracket is close to its starting value.",
+     "State $x$ and check it is in the range.",
+     "Show the substitution, then scale back and compare with the calculator if asked."
+    ],
+    "refs": [
+     "p2-jun2019 2(b)(iii)"
+    ]
+   },
+   {
+    "name": "Link with binomial probabilities",
+    "asked": "“Explain how $\\mathrm{P}(X=r)$ is related to the expansion of $(0.6+0.4)^n$”, or a ratio of neighbouring terms.",
+    "do": [
+     "State $n$, and say which one term it is.",
+     "For a ratio, write both terms with factorials.",
+     "Cancel the factorials and each probability separately."
+    ],
+    "refs": [
+     "p2-jun2018 13(ii)",
+     "p2-jun2024 8(b)(ii)",
+     "p2-nov2021 14(d)"
+    ]
+   },
+   {
+    "name": "Spot a pattern in a series",
+    "asked": "“Write down the term in $x^n$”, or “find the sum of $4+7x+10x^2+\\dots$”.",
+    "do": [
+     "Test your general term on the first term.",
+     "Compare the coefficients with 1, 1, 1 and 1, 2, 3.",
+     "Replace each series with its function and use a common denominator."
+    ],
+    "refs": [
+     "p2-nov2020 3(a)(ii)",
+     "p2-nov2020 3(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why the smaller range is the answer",
+    "write": "The first series needs $|x|<2$ and the second needs $|x|<\\frac14$. Both must be valid, and $|x|<\\frac14$ lies inside $|x|<2$. So the expansion is valid for $|x|<\\frac14$.",
+    "why": "It gives both conditions and says why one is enough. “So both are valid” does not."
+   },
+   {
+    "for": "Why a value of $x$ cannot be used",
+    "write": "The expansion is valid only for $|x|<\\frac14$, and $25.75>\\frac14$. So the series does not approach $\\sqrt{104}$.",
+    "why": "It states the range and compares the value with it."
+   },
+   {
+    "for": "How a probability relates to an expansion",
+    "write": "$n=12$. $\\mathrm{P}(X=r)$ is the $(r+1)$th term in the expansion of $(0.6+0.4)^{12}$.",
+    "why": "It says one term, says which one, and states $n$."
+   },
+   {
+    "for": "Why no other terms contribute",
+    "write": "The term in $x$ gives only $y$ and $y^2$. Terms in $x^4$ and above start at $y^4$. So $y^3$ comes only from the $x^2$ and $x^3$ terms.",
+    "why": "It rules out every other source."
+   },
+   {
+    "for": "Why there is a term with no $x$",
+    "write": "The power of $x$ in the general term is $24-4r$. This is 0 when $r=6$, so that term is constant.",
+    "why": "It shows how the term was found, not only the arithmetic."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Squaring only the $x$, so $(4x)^2$ becomes $4x^2$",
+    "fix": "Write the bracket, then square everything in it: $16x^2$.",
+    "refs": [
+     "p1-jun2022 6(a)",
+     "p1-jun2025 8(b)",
+     "p2-jun2019 2(b)(i)",
+     "p1-jun2023 8(c)"
+    ]
+   },
+   {
+    "slip": "Taking out $a$ but not its power",
+    "fix": "Outside goes $a^n$: $8^{1/3}=2$, and $2^{-3}=\\frac18$. Check with $x=0$.",
+    "refs": [
+     "p1-jun2023 8(a)",
+     "p1-jun2025 8(a)",
+     "p1-nov2021 6(a)",
+     "p3-jun2024 3(a)"
+    ]
+   },
+   {
+    "slip": "Losing a minus sign",
+    "fix": "Put the negative term in brackets, sign included.",
+    "refs": [
+     "p2-jun2019 2(a)",
+     "p2-nov2020 3(a)(i)",
+     "p3-jun2024 3(a)"
+    ]
+   },
+   {
+    "slip": "Using the bracket before taking the number out to find the range, such as $|5x|<1$ for $(9+5x)^{3/2}$",
+    "fix": "Use the bracket that starts with 1: $\\left|\\frac59x\\right|<1$.",
+    "refs": [
+     "p1-jun2023 8(b)"
+    ]
+   },
+   {
+    "slip": "Stopping at a condition on $3x$, or giving only one end",
+    "fix": "The answer must be about $x$, with both ends: $|x|<\\dots$.",
+    "refs": [
+     "p2-jun2019 2(b)(ii)",
+     "p3-jun2024 3(b)"
+    ]
+   },
+   {
+    "slip": "Missing one of the products",
+    "fix": "List the pairs of powers first: for $x^2$ they are $0+2$, $1+1$ and $2+0$.",
+    "refs": [
+     "p1-jun2023 8(c)",
+     "p1-nov2021 6(c)",
+     "p1-jun2018 8(ii)"
+    ]
+   },
+   {
+    "slip": "Expanding the bottom of a fraction and cancelling terms",
+    "fix": "Use a negative power and multiply.",
+    "refs": [
+     "p1-nov2021 6(c)"
+    ]
+   },
+   {
+    "slip": "Using a value far outside the range, such as $x=25$",
+    "fix": "Rewrite the number so that $x$ is close to 0.",
+    "refs": [
+     "p2-jun2019 2(b)(iii)"
+    ]
+   },
+   {
+    "slip": "Giving $p$ and $q$ as separate lists",
+    "fix": "Write each pair together.",
+    "refs": [
+     "p3-specimen 5(b)"
+    ]
+   },
+   {
+    "slip": "Saying a probability “is the expansion”",
+    "fix": "It is one term of the expansion.",
+    "refs": [
+     "p2-jun2024 8(b)(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Expand $\\sqrt{4+x}$ up to $x^2$. What do you do first?",
+   "options": [
+    "Square it",
+    "Write it as $2+\\sqrt x$",
+    "Write it as $2\\left(1+\\frac x4\\right)^{1/2}$",
+    "Write it as $4\\left(1+\\frac x4\\right)^{1/2}$"
+   ],
+   "right": 2,
+   "why": "The series needs a bracket that starts with 1. The 4 comes out as $4^{1/2}=2$.",
+   "wrong": {
+    "0": "That gives $4+x$, which is a different expression.",
+    "1": "A root of a sum cannot be split.",
+    "3": "The 4 must take the power with it. At $x=0$ this would give 4, not 2."
+   }
+  },
+  {
+   "q": "Find the coefficient of $x^3$ in $(2+5x)^9$. What do you do first?",
+   "options": [
+    "Write ${}^9\\mathrm{C}_3\\times2^6\\times(5x)^3$",
+    "Write $2^9+(5x)^9$",
+    "Write ${}^9\\mathrm{C}_3\\times2^6\\times5x^3$",
+    "Write ${}^9\\mathrm{C}_3\\times2^3\\times(5x)^3$"
+   ],
+   "right": 0,
+   "why": "$x^3$ needs $5x$ from three brackets and 2 from the other six.",
+   "wrong": {
+    "1": "A power of a sum is not the sum of the powers. The middle terms are missing.",
+    "2": "The 5 must be cubed too. Keep the bracket.",
+    "3": "The powers must add to 9, so 2 has power 6."
+   }
+  },
+  {
+   "q": "Expand $\\dfrac{1+x}{(1-3x)^2}$ up to $x^2$. What do you do first?",
+   "options": [
+    "Expand $(1-3x)^2$ and divide",
+    "Cancel an $x$ from the top and the bottom",
+    "Split it as $\\dfrac1{(1-3x)^2}+x$",
+    "Write it as $(1+x)(1-3x)^{-2}$"
+   ],
+   "right": 3,
+   "why": "Dividing by a bracket is multiplying by its negative power. Then expand and multiply.",
+   "wrong": {
+    "0": "You cannot divide by $1-6x+9x^2$ term by term.",
+    "1": "$x$ is not a factor of the top or the bottom.",
+    "2": "The $x$ must be over the bottom as well."
+   }
+  },
+  {
+   "q": "For what values of $x$ is the expansion of $(5-2x)^{-1}$ valid? Which line comes first?",
+   "options": [
+    "$|2x|<1$",
+    "$\\left|\\frac25x\\right|<1$",
+    "$|5-2x|<1$",
+    "$x\\ne\\frac52$"
+   ],
+   "right": 1,
+   "why": "After taking out 5, the bracket is $1-\\frac25x$. So $|x|<\\frac52$.",
+   "wrong": {
+    "0": "This uses the bracket before the 5 is taken out.",
+    "2": "The condition is on the part after the 1, not on the whole bracket.",
+    "3": "That is where the expression exists. The series works on a smaller range."
+   }
+  },
+  {
+   "q": "Use the expansion of $\\sqrt{1+x}$ to estimate $\\sqrt{50}$. What do you do first?",
+   "options": [
+    "Put $x=49$",
+    "Put $x=50$",
+    "Write $\\sqrt{50}=7\\sqrt{\\frac{50}{49}}$ and put $x=\\frac1{49}$",
+    "Write $\\sqrt{50}=5\\sqrt2$ and put $x=1$"
+   ],
+   "right": 2,
+   "why": "$x$ must be close to 0. $\\frac1{49}\\approx0.02$ is.",
+   "wrong": {
+    "0": "$1+49=50$, but 49 is far outside $|x|<1$.",
+    "1": "That would give $\\sqrt{51}$, and it is outside the range.",
+    "3": "$x=1$ is not inside $|x|<1$, and the terms would shrink very slowly."
+   }
+  },
+  {
+   "q": "You know $(1+3x)^5=1+15x+90x^2+\\dots$ and want $(1+3y+6y^2)^5$. What do you put for $x$?",
+   "options": [
+    "$y+2y^2$",
+    "$3y+6y^2$",
+    "$y+6y^2$",
+    "$3y$"
+   ],
+   "right": 0,
+   "why": "$3x=3y+6y^2$, so $x=y+2y^2$.",
+   "wrong": {
+    "1": "That is $3x$, not $x$. The 3 would be counted twice.",
+    "2": "Both terms must be divided by 3.",
+    "3": "This leaves out the $y^2$ part."
+   }
+  },
+  {
+   "q": "Find the constant term in $\\left(x^2+\\dfrac3x\\right)^9$. What do you do first?",
+   "options": [
+    "Put $x=0$",
+    "Take ${}^9\\mathrm{C}_0(x^2)^9$",
+    "Work out $3^9$",
+    "Set $2(9-r)-r=0$"
+   ],
+   "right": 3,
+   "why": "That is the power of $x$ in the general term. A constant has power 0, so $r=6$.",
+   "wrong": {
+    "0": "$\\frac3x$ does not exist at $x=0$.",
+    "1": "That is the term in $x^{18}$.",
+    "2": "That is part of the term in $x^{-9}$."
+   }
+  },
+  {
+   "q": "The expansion of $(2+ax)(1+x)^{-3}$ has no $x$ term. What equation do you write?",
+   "options": [
+    "$a=0$",
+    "$a-6=0$",
+    "$a-3=0$",
+    "$2a-3=0$"
+   ],
+   "right": 1,
+   "why": "$(1+x)^{-3}=1-3x+\\dots$. The $x$ terms are $ax\\times1$ and $2\\times(-3x)$.",
+   "wrong": {
+    "0": "The second bracket also has an $x$ term, which is multiplied by 2.",
+    "2": "The $-3x$ must be multiplied by the 2.",
+    "3": "The pairs are $ax\\times1$ and $2\\times(-3x)$, so the 2 goes with the 3."
+   }
+  },
+  {
+   "q": "Expand $\\dfrac{4+3x}{(1+x)(2-x)}$. The first part of the question asked for partial fractions. What next?",
+   "options": [
+    "Expand the top and the bottom separately, then divide",
+    "Multiply the two partial fractions",
+    "Write each partial fraction as a negative power and expand it",
+    "Put $x=0$"
+   ],
+   "right": 2,
+   "why": "Expand each piece and add. That is what “hence” is pointing to.",
+   "wrong": {
+    "0": "You cannot divide two series term by term.",
+    "1": "Partial fractions add to give the original. They do not multiply.",
+    "3": "This gives only the constant term. It is a good check at the end."
+   }
+  },
+  {
+   "q": "Simplify $\\dfrac{(r+1)!}{r!}$. What do you use?",
+   "options": [
+    "$(r+1)!=r!+1$",
+    "$(r+1)!=(r+1)\\times r!$",
+    "Cancel the ! signs",
+    "$(r+1)!=r!+1!$"
+   ],
+   "right": 1,
+   "why": "Peel off the largest factor. The rest is $r!$, which cancels, leaving $r+1$.",
+   "wrong": {
+    "0": "Test it: $3!=6$ but $2!+1=3$.",
+    "2": "It gives $\\frac{r+1}r$, which is wrong. A factorial is a product, not a label.",
+    "3": "A factorial does not split over a sum."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "${}^n\\mathrm{C}_r$",
+   "back": "$\\dfrac{n!}{r!\\,(n-r)!}$, the number of ways to choose $r$ from $n$",
+   "status": "given"
+  },
+  {
+   "front": "$0!$, ${}^n\\mathrm{C}_0$ and ${}^n\\mathrm{C}_n$",
+   "back": "All equal 1",
+   "status": "learn"
+  },
+  {
+   "front": "General term of $(a+b)^n$",
+   "back": "${}^n\\mathrm{C}_r\\,a^{n-r}b^r$. The powers add to $n$.",
+   "status": "given"
+  },
+  {
+   "front": "$(1+x)^n$ for any $n$",
+   "back": "$1+nx+\\dfrac{n(n-1)}{2!}x^2+\\dfrac{n(n-1)(n-2)}{3!}x^3+\\dots$ for $|x|<1$",
+   "status": "given"
+  },
+  {
+   "front": "$(a+bx)^n$ ready for the series",
+   "back": "$a^n\\left(1+\\dfrac{bx}a\\right)^n$",
+   "status": "learn"
+  },
+  {
+   "front": "Range of validity for $(a+bx)^n$",
+   "back": "$\\left|\\dfrac{bx}a\\right|<1$, when $n$ is not a positive whole number",
+   "status": "learn"
+  },
+  {
+   "front": "Range when two series are combined",
+   "back": "Both must be valid, so take the smaller range and say why.",
+   "status": "derive"
+  },
+  {
+   "front": "$(1-x)^{-1}$",
+   "back": "$1+x+x^2+x^3+\\dots$",
+   "status": "derive"
+  },
+  {
+   "front": "$(1-x)^{-2}$",
+   "back": "$1+2x+3x^2+4x^3+\\dots$, with term $(r+1)x^r$",
+   "status": "derive"
+  },
+  {
+   "front": "A quick check on any expansion",
+   "back": "Put $x=0$. The constant term must match the original.",
+   "status": "derive"
+  },
+  {
+   "front": "Dividing by $(1+2x)^3$ in a series question",
+   "back": "Multiply by $(1+2x)^{-3}$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(X=r)$ and $(q+p)^n$",
+   "back": "It is the one term containing $p^r$, the $(r+1)$th term.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 8(i)": [
+   "general",
+   "series"
+  ],
+  "p1-jun2018 8(ii)": [
+   "combine"
+  ],
+  "p1-jun2022 6(a)": [
+   "expand"
+  ],
+  "p1-jun2022 6(b)": [
+   "link"
+  ],
+  "p1-jun2023 8(a)": [
+   "general"
+  ],
+  "p1-jun2023 8(b)": [
+   "valid",
+   "general"
+  ],
+  "p1-jun2023 8(c)": [
+   "combine",
+   "link"
+  ],
+  "p1-jun2025 8(a)": [
+   "general"
+  ],
+  "p1-jun2025 8(b)": [
+   "combine",
+   "series"
+  ],
+  "p1-jun2025 8(c)": [
+   "combine",
+   "valid"
+  ],
+  "p1-jun2026 7(a)": [
+   "term",
+   "choose"
+  ],
+  "p1-jun2026 7(b)": [
+   "term"
+  ],
+  "p1-jun2026 7(c)": [
+   "link"
+  ],
+  "p1-nov2021 6(a)": [
+   "general"
+  ],
+  "p1-nov2021 6(b)": [
+   "valid",
+   "general"
+  ],
+  "p1-nov2021 6(c)": [
+   "combine"
+  ],
+  "p2-jun2018 13(ii)": [
+   "prob",
+   "choose"
+  ],
+  "p2-jun2019 2(a)": [
+   "term"
+  ],
+  "p2-jun2019 2(b)(i)": [
+   "series"
+  ],
+  "p2-jun2019 2(b)(ii)": [
+   "valid"
+  ],
+  "p2-jun2019 2(b)(iii)": [
+   "approx"
+  ],
+  "p2-jun2024 8(b)(ii)": [
+   "prob"
+  ],
+  "p2-jun2026 14(a)": [
+   "prob"
+  ],
+  "p2-jun2026 14(b)(ii)": [
+   "prob",
+   "choose"
+  ],
+  "p2-nov2020 3(a)(i)": [
+   "series",
+   "patterns"
+  ],
+  "p2-nov2020 3(a)(ii)": [
+   "patterns"
+  ],
+  "p2-nov2020 3(c)": [
+   "patterns"
+  ],
+  "p2-nov2021 14(d)": [
+   "prob"
+  ],
+  "p3-jun2018 4(ii)": [
+   "expand",
+   "link"
+  ],
+  "p3-jun2024 3(a)": [
+   "general"
+  ],
+  "p3-jun2024 3(b)": [
+   "valid",
+   "general"
+  ],
+  "p3-jun2024 3(c)": [
+   "combine"
+  ],
+  "p3-jun2026 6(b)": [
+   "patterns",
+   "general"
+  ],
+  "p3-jun2026 6(c)": [
+   "approx"
+  ],
+  "p3-jun2026 6(d)": [
+   "approx",
+   "valid"
+  ],
+  "p3-nov2021 2(b)": [
+   "general"
+  ],
+  "p3-specimen 5(a)": [
+   "series",
+   "combine"
+  ],
+  "p3-specimen 5(b)": [
+   "combine"
+  ]
+ }
+}

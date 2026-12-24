@@ -1,0 +1,2108 @@
+{
+ "id": "normal",
+ "title": "The normal distribution",
+ "intro": "Many measurements, such as heights and times, pile up near an average and thin out on both sides. The normal distribution is the model for that shape. You will go from values to probabilities, back again, and decide when the model is fair to use.",
+ "before": [
+  {
+   "topic": "binomdist",
+   "what": "What $\\mathrm{B}(n,p)$ means, finding $\\mathrm{P}(X\\le x)$ on the calculator, and $\\mathrm{P}(X<n)=\\mathrm{P}(X\\le n-1)$."
+  },
+  {
+   "topic": "data",
+   "what": "Mean, variance and standard deviation, and that area in a histogram represents frequency."
+  },
+  {
+   "topic": "probability",
+   "what": "Multiplying for independent events, and $\\mathrm{P}(A\\mid B)$."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving two simultaneous equations."
+  },
+  {
+   "topic": "quadratics",
+   "what": "The quadratic formula, and a quadratic in $\\sqrt x$."
+  },
+  {
+   "topic": "curves",
+   "what": "What a point of inflection is."
+  }
+ ],
+ "sections": [
+  {
+   "id": "curve",
+   "title": "From a histogram to a curve",
+   "codes": [
+    "2.04e",
+    "2.04g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Measure the delivery times of thousands of parcels and draw a histogram. With more parcels and narrower classes, the tops of the bars settle into a smooth curve. For many measurements that curve has the same shape: one peak in the middle, symmetrical, with two tails."
+    },
+    {
+     "k": "text",
+     "t": "In a histogram, **area** represents frequency. Scale the total area to 1, and area represents probability instead. So for a curve like this, the probability that a value lies between two numbers is the area under the curve between them."
+    },
+    {
+     "k": "def",
+     "term": "Normal distribution",
+     "t": "$X\\sim \\mathrm{N}(\\mu,\\sigma^2)$ means that $X$ has a normal distribution with mean $\\mu$ and variance $\\sigma^2$. The standard deviation is $\\sigma$. ($\\mu$ is read “mew” and $\\sigma$ “sigma”.)"
+    },
+    {
+     "k": "graph",
+     "title": "What the mean and standard deviation do",
+     "t": "Drag $\\mu$: the curve slides and keeps its shape. Change $\\sigma$: a bigger one makes the curve wider and lower, because the total area must stay 1. The two dots are one standard deviation from the mean.",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      0.42
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "$\\mu$",
+       "min": 0,
+       "max": 20,
+       "step": 0.5,
+       "value": 10
+      },
+      {
+       "name": "s",
+       "label": "$\\sigma$",
+       "min": 1,
+       "max": 4,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "normpdf(x,m,s)",
+       "fill": [
+        "0",
+        "20"
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "m-s",
+       "y": "normpdf(m-s,m,s)"
+      },
+      {
+       "x": "m+s",
+       "y": "normpdf(m+s,m,s)"
+      }
+     ],
+     "read": [
+      {
+       "label": "mean",
+       "value": "m"
+      },
+      {
+       "label": "variance",
+       "value": "s^2"
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "$X\\sim \\mathrm{N}(34,25)$, so $\\sigma=25$.",
+     "right": "$\\sigma^2=25$, so $\\sigma=\\sqrt{25}=5$.",
+     "why": "The second number in the bracket is the **variance**. The calculator asks for the standard deviation, so take the square root every time. Sometimes it is written $\\mathrm{N}(34,5^2)$ to make this plain."
+    },
+    {
+     "k": "text",
+     "t": "**One exact value has probability 0.** There is no area above a single point. So $\\mathrm{P}(X=40)=0$, which means that $\\mathrm{P}(X<40)$ and $\\mathrm{P}(X\\le40)$ are equal. For a normal distribution, $<$ and $\\le$ never change the answer. For a binomial they do."
+    },
+    {
+     "k": "text",
+     "t": "**The shape on each side of the mean.** Near the peak the curve bends downwards. Out in the tails it bends upwards. The points where the bending changes over are the points of inflection, from the page on the shape of a curve."
+    },
+    {
+     "k": "result",
+     "name": "Points of inflection",
+     "tex": "x=\\mu-\\sigma\\quad\\text{and}\\quad x=\\mu+\\sigma",
+     "t": "The normal curve has exactly two points of inflection. Each is one standard deviation from the mean.",
+     "status": "learn"
+    },
+    {
+     "k": "beyond",
+     "t": "The curve has the equation $y=\\frac1{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$. Differentiating it twice shows that the points of inflection are at $\\mu\\pm\\sigma$. The course says you will not be asked about this equation."
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "title": "How much lies near the mean",
+   "codes": [
+    "2.04e",
+    "2.04g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Every normal curve is the same shape, only shifted and stretched. So the fraction of values within one standard deviation of the mean is always the same. These are not in the booklet."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Range",
+      "Fraction to know",
+      "From the calculator",
+      "Left in each tail"
+     ],
+     "rows": [
+      [
+       "$\\mu\\pm\\sigma$",
+       "about $\\frac23$",
+       "68.3%",
+       "about $\\frac16$"
+      ],
+      [
+       "$\\mu\\pm2\\sigma$",
+       "about 95%",
+       "95.4%",
+       "about $2\\frac12\\%$"
+      ],
+      [
+       "$\\mu\\pm3\\sigma$",
+       "almost all",
+       "99.7%",
+       "almost none"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The tails come from symmetry. If $\\frac23$ is in the middle then $\\frac13$ is left, half of it on each side, so each tail holds $\\frac16$."
+    },
+    {
+     "k": "example",
+     "title": "A probability from these facts",
+     "q": "Parcel times, in minutes, have the distribution $T\\sim \\mathrm{N}(34,25)$. Without a calculator, estimate (a) $\\mathrm{P}(T>39)$ and (b) $\\mathrm{P}(24<T<39)$.",
+     "start": "Measure each boundary in standard deviations from the mean. Here $\\sigma=\\sqrt{25}=5$.",
+     "lines": [
+      {
+       "w": "39=34+5=\\mu+\\sigma",
+       "kind": "math",
+       "why": "One standard deviation above the mean."
+      },
+      {
+       "w": "\\mathrm{P}(T>39)\\approx\\tfrac16",
+       "kind": "math",
+       "why": "The tail beyond $\\mu+\\sigma$."
+      },
+      {
+       "w": "24=34-10=\\mu-2\\sigma",
+       "kind": "math",
+       "why": "Two standard deviations below the mean, so about $2\\frac12\\%$ is below 24."
+      },
+      {
+       "w": "\\mathrm{P}(24<T<39)\\approx1-0.025-\\tfrac16\\approx0.81",
+       "kind": "math",
+       "why": "Take both tails away from the whole."
+      }
+     ],
+     "answer": "(a) about $\\frac16$ (b) about 0.81",
+     "check": "The calculator gives 0.159 and 0.819."
+    },
+    {
+     "k": "text",
+     "t": "“$\\mathrm{P}(X>\\mu-\\sigma)$” works the same way: everything except the lower tail, about $\\frac56$. If the question wants 3 significant figures, use the calculator with $\\mu=0$, $\\sigma=1$, lower $-1$. It gives 0.841. Any mean and standard deviation would give the same value."
+    },
+    {
+     "k": "text",
+     "t": "**Finding $\\sigma$ from a drawn curve.** The mean is under the peak. Then use one of three facts, and **write the fact down**. A value for $\\sigma$ with no reason can score nothing."
+    },
+    {
+     "k": "graph",
+     "title": "Reading a drawn curve",
+     "t": "The peak is at 12. The dots mark where the bending changes, at about 9.5 and 14.5. The curve is almost on the axis by 4.5 and 19.5.",
+     "x": [
+      2,
+      22
+     ],
+     "y": [
+      0,
+      0.18
+     ],
+     "params": [],
+     "curves": [
+      {
+       "y": "normpdf(x,12,2.5)",
+       "fill": [
+        "2",
+        "22"
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "9.5",
+       "y": "normpdf(9.5,12,2.5)"
+      },
+      {
+       "x": "14.5",
+       "y": "normpdf(14.5,12,2.5)"
+      },
+      {
+       "x": "12",
+       "y": "normpdf(12,12,2.5)"
+      }
+     ],
+     "read": []
+    },
+    {
+     "k": "table",
+     "head": [
+      "What you read",
+      "What to write"
+     ],
+     "rows": [
+      [
+       "Points of inflection at 9.5 and 14.5",
+       "The points of inflection are one standard deviation from the mean, so $\\sigma\\approx14.5-12=2.5$."
+      ],
+      [
+       "The curve meets the axis at about 4.5 and 19.5",
+       "Almost all values are within 3 standard deviations of the mean. So the width of 15 is about $6\\sigma$, and $\\sigma\\approx2.5$."
+      ],
+      [
+       "About $2\\frac12\\%$ of the area is above 17",
+       "About $2\\frac12\\%$ is above $\\mu+2\\sigma$, so $2\\sigma\\approx17-12=5$ and $\\sigma\\approx2.5$."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If the question says “hence” after asking for the points of inflection, use the first method. Another method will not score."
+    }
+   ]
+  },
+  {
+   "id": "probability",
+   "title": "Probabilities from the calculator",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In the Distribution app choose **Normal CD**. It gives the area between two values. Type Lower, Upper, $\\mu$ and $\\sigma$. If there is no lower end, type a very large negative number such as $-10^{99}$. If there is no upper end, type $10^{99}$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "For $T\\sim \\mathrm{N}(34,25)$, so $\\sigma=5$",
+      "Lower",
+      "Upper",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{P}(T<40)$",
+       "$-10^{99}$",
+       "40",
+       "0.885"
+      ],
+      [
+       "$\\mathrm{P}(T>40)$",
+       "40",
+       "$10^{99}$",
+       "0.115"
+      ],
+      [
+       "$\\mathrm{P}(30<T<36)$",
+       "30",
+       "36",
+       "0.444"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Before you accept an answer, sketch the curve and shade the area. Is it more or less than half? 40 is above the mean, so $\\mathrm{P}(T>40)$ must be less than 0.5."
+    },
+    {
+     "k": "text",
+     "t": "Write the statement and the value: $\\mathrm{P}(T>40)=0.115$. No more working is needed for “find”. Questions often go one step further, as in the next three examples."
+    },
+    {
+     "k": "example",
+     "title": "More than one item",
+     "q": "$T\\sim \\mathrm{N}(34,25)$. Find the probability that two parcels chosen at random both take more than 40 minutes.",
+     "start": "Find the probability for one parcel. Then both must do it.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(T>40)=0.11507",
+       "kind": "math",
+       "why": "Normal CD with $\\sigma=5$. Keep 5 figures, because there is another step."
+      },
+      {
+       "w": "0.11507^2=0.0132\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "The parcels are independent, so multiply the probability by itself."
+      }
+     ],
+     "answer": "$0.0132$",
+     "check": "Both happening must be less likely than one happening."
+    },
+    {
+     "k": "trap",
+     "wrong": "$2\\times0.115=0.230$",
+     "right": "$0.115^2=0.0132$",
+     "why": "“Both” means multiply. For “all three”, cube it. If the question asks for exactly 2 out of 3, use $\\mathrm{B}(3,0.11507)$."
+    },
+    {
+     "k": "example",
+     "title": "An expected number",
+     "q": "200 parcels are sent. How many does the model predict will take more than 40 minutes?",
+     "start": "The question wants a number of parcels, not a probability.",
+     "lines": [
+      {
+       "w": "200\\times0.11507=23.0",
+       "kind": "math",
+       "why": "On average, that fraction of the 200 parcels."
+      }
+     ],
+     "answer": "About 23 parcels",
+     "check": "$0.115$ is a little over a tenth, and a tenth of 200 is 20."
+    },
+    {
+     "k": "example",
+     "title": "A condition",
+     "q": "Given that a parcel takes more than 36 minutes, find the probability that it takes more than 40.",
+     "start": "“Given that” puts $\\mathrm{P}(T>36)$ underneath. If $T>40$ then $T>36$ as well, so the top is $\\mathrm{P}(T>40)$.",
+     "lines": [
+      {
+       "w": "\\frac{\\mathrm{P}(T>40)}{\\mathrm{P}(T>36)}=\\frac{0.11507}{0.34458}",
+       "kind": "math",
+       "why": "Two Normal CD values."
+      },
+      {
+       "w": "=0.334\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Divide, then round."
+      }
+     ],
+     "answer": "$0.334$",
+     "check": "It is bigger than 0.115, because the condition removes all the shorter times."
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "From a probability back to a value",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "**Inverse Normal** goes the other way. You type an area, and it gives the value with that area **to its left**. Type Area, $\\mu$, $\\sigma$. So before you use it, turn what you know into a left-hand area."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You know",
+      "Area to type",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{P}(T<a)=0.3$",
+       "0.3",
+       "It is already on the left"
+      ],
+      [
+       "$\\mathrm{P}(T>a)=0.1$",
+       "0.9",
+       "The rest, $1-0.1$, is on the left"
+      ],
+      [
+       "$\\mathrm{P}(34-b<T<34+b)=0.5$, where 34 is the mean",
+       "0.75 for the upper end",
+       "The middle has 0.5, so each tail has 0.25"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The top 10%",
+     "q": "$T\\sim \\mathrm{N}(34,25)$. The slowest 10% of parcels take more than $a$ minutes. Find $a$.",
+     "start": "The slowest have the **largest** times, so this is a right-hand tail of 0.1.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(T>a)=0.1\\quad\\Rightarrow\\quad \\mathrm{P}(T<a)=0.9",
+       "kind": "math",
+       "why": "The calculator needs the area on the left."
+      },
+      {
+       "w": "a=40.4\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.9, $\\mu=34$, $\\sigma=5$."
+      }
+     ],
+     "answer": "$a=40.4$",
+     "check": "It is above the mean, as the top 10% must be. Typing 0.1 gives 27.6, which is below it."
+    },
+    {
+     "k": "example",
+     "title": "The middle half",
+     "q": "Find $b$ such that $\\mathrm{P}(34-b<T<34+b)=0.5$.",
+     "start": "The interval is symmetrical about the mean, so the two tails are equal.",
+     "lines": [
+      {
+       "w": "\\text{each tail}=\\frac{1-0.5}2=0.25",
+       "kind": "math",
+       "why": "0.5 is outside the interval, shared equally."
+      },
+      {
+       "w": "\\mathrm{P}(T<34+b)=0.5+0.25=0.75",
+       "kind": "math",
+       "why": "Everything to the left of the upper end: the middle and the lower tail."
+      },
+      {
+       "w": "34+b=37.372\\dots",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.75."
+      },
+      {
+       "w": "b=3.37\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Subtract 34. The question asked for $b$, not for the end of the interval."
+      }
+     ],
+     "answer": "$b=3.37$",
+     "check": "Half the values are within 3.37 of the mean and about $\\frac23$ are within 5. These fit together."
+    },
+    {
+     "k": "example",
+     "title": "An interval that is not symmetrical",
+     "q": "Find $k$ such that $\\mathrm{P}(30<T<k)=0.6$.",
+     "start": "30 and $k$ are not equally far from the mean, so do not share out the tails. Add the piece to the left of 30.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(T<30)=0.21186",
+       "kind": "math",
+       "why": "Normal CD. This is the area that the interval leaves out on the left."
+      },
+      {
+       "w": "\\mathrm{P}(T<k)=0.21186+0.6=0.81186",
+       "kind": "math",
+       "why": "Everything to the left of $k$."
+      },
+      {
+       "w": "k=38.4\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.81186. Use the unrounded area if you can."
+      }
+     ],
+     "answer": "$k=38.4$",
+     "check": "Put it back: Normal CD from 30 to 38.42 gives 0.600."
+    },
+    {
+     "k": "text",
+     "t": "Read how accurate the answer must be. “To 5 significant figures” or “to 2 decimal places” loses a mark if you ignore it, and it means you must keep more figures than that in the working."
+    }
+   ]
+  },
+  {
+   "id": "standard",
+   "title": "Counting in standard deviations",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The calculator needs numbers for $\\mu$ and $\\sigma$. When one is missing, you need a way to compare any normal distribution with one fixed curve. The idea is to measure how many standard deviations a value is from the mean."
+    },
+    {
+     "k": "text",
+     "t": "For $T\\sim \\mathrm{N}(34,5^2)$, the value 44 is 10 above the mean. That is $\\frac{10}5=2$ standard deviations. We write $z=2$. The value 29 has $z=\\frac{29-34}5=-1$. It is negative because 29 is **below** the mean."
+    },
+    {
+     "k": "result",
+     "name": "Standardising",
+     "tex": "z=\\frac{x-\\mu}\\sigma",
+     "t": "The distance from the mean, divided by the standard deviation. If $X\\sim \\mathrm{N}(\\mu,\\sigma^2)$ then $Z=\\frac{X-\\mu}\\sigma$ has the distribution $\\mathrm{N}(0,1)$: subtracting $\\mu$ moves the mean to 0, and dividing by $\\sigma$ makes the standard deviation 1. This is not in the booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "So $\\mathrm{P}(T<44)$ and $\\mathrm{P}(Z<2)$ are the same number. To find the $z$ for a given left-hand area, use Inverse Normal with $\\mu=0$ and $\\sigma=1$. The booklet also has a short table of these:"
+    },
+    {
+     "k": "table",
+     "head": [
+      "$\\mathrm{P}(Z<z)$",
+      "0.75",
+      "0.90",
+      "0.95",
+      "0.975",
+      "0.99",
+      "0.995"
+     ],
+     "rows": [
+      [
+       "$z$",
+       "0.674",
+       "1.282",
+       "1.645",
+       "1.960",
+       "2.326",
+       "2.576"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "By symmetry, a left-hand area below 0.5 gives a negative $z$. An area of 0.1 on the left gives $z=-1.282$."
+    },
+    {
+     "k": "example",
+     "title": "When the parameters are letters",
+     "q": "$W\\sim N\\!\\left(\\mu,\\frac{\\mu^2}{16}\\right)$, where $\\mu>0$. Find $\\mathrm{P}(W>1.3\\mu)$.",
+     "start": "There are no numbers to type. Standardise and see whether $\\mu$ cancels.",
+     "lines": [
+      {
+       "w": "\\sigma=\\sqrt{\\frac{\\mu^2}{16}}=\\frac\\mu4",
+       "kind": "math",
+       "why": "The square root of the variance. $\\mu$ is positive."
+      },
+      {
+       "w": "z=\\frac{1.3\\mu-\\mu}{\\mu/4}=\\frac{0.3\\mu}{\\mu/4}",
+       "kind": "math",
+       "why": "Value minus mean, divided by standard deviation."
+      },
+      {
+       "w": "=0.3\\times4=1.2",
+       "kind": "math",
+       "why": "Dividing by $\\frac\\mu4$ is multiplying by $\\frac4\\mu$. The $\\mu$ cancels."
+      },
+      {
+       "w": "\\mathrm{P}(Z>1.2)=0.115\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Normal CD: lower 1.2, upper $10^{99}$, $\\mu=0$, $\\sigma=1$."
+      }
+     ],
+     "answer": "$0.115$",
+     "check": "1.2 standard deviations above the mean leaves less than $\\frac16$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Let $\\mu=100$ and use the calculator.",
+     "right": "Standardise, and show the $\\mu$ cancelling.",
+     "why": "One value of $\\mu$ does not show that the answer is the same for every $\\mu$. It can lose marks unless you explain why any value will do."
+    },
+    {
+     "k": "example",
+     "title": "Equal tails in two distributions",
+     "q": "$U\\sim \\mathrm{N}(40,9)$ and $V\\sim \\mathrm{N}(50,16)$. Given that $\\mathrm{P}(U<b)=\\mathrm{P}(V>c)$, express $b$ in terms of $c$.",
+     "start": "A left-hand tail equals a right-hand tail. Such points are the same number of standard deviations from the mean, on **opposite** sides.",
+     "lines": [
+      {
+       "w": "\\frac{b-40}3=-\\,\\frac{c-50}4",
+       "kind": "math",
+       "why": "The two $z$ values are equal and opposite. $\\sigma$ is 3 for $U$ and 4 for $V$."
+      },
+      {
+       "w": "b-40=-\\tfrac34(c-50)",
+       "kind": "math",
+       "why": "Multiply both sides by 3."
+      },
+      {
+       "w": "b-40=-\\tfrac34c+37.5",
+       "kind": "math",
+       "why": "Expand. $-\\frac34\\times(-50)=37.5$."
+      },
+      {
+       "w": "b=77.5-\\tfrac34c",
+       "kind": "math",
+       "why": "Add 40."
+      }
+     ],
+     "answer": "$b=77.5-\\frac34c$",
+     "check": "Try $c=54$, one standard deviation above 50. Then $b=77.5-40.5=37$, one below 40."
+    }
+   ]
+  },
+  {
+   "id": "one-unknown",
+   "title": "Finding a missing mean or standard deviation",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "steps",
+     "title": "The method",
+     "items": [
+      "Write the probability statement with $<$, so that the area is on the left.",
+      "Use Inverse Normal with $\\mu=0$, $\\sigma=1$ to get $z$.",
+      "Write $\\frac{x-\\mu}\\sigma=z$ and solve it."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A missing $\\sigma$",
+     "q": "$Y\\sim \\mathrm{N}(80,\\sigma^2)$ and $\\mathrm{P}(Y<92)=0.9$. Find $\\sigma$.",
+     "start": "One value and its left-hand area are known, so you can find its $z$.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(Z<z)=0.9\\quad\\Rightarrow\\quad z=1.2816",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.9, or 1.282 from the booklet."
+      },
+      {
+       "w": "\\frac{92-80}\\sigma=1.2816",
+       "kind": "math",
+       "why": "The same point, standardised in letters.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\sigma=\\frac{12}{1.2816}=9.36\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Multiply both sides by $\\sigma$, then divide by 1.2816.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\sigma=9.36$",
+     "check": "Normal CD up to 92 with $\\mu=80$, $\\sigma=9.36$ gives 0.900."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{92-80}\\sigma=0.9$",
+     "right": "$\\dfrac{92-80}\\sigma=1.2816$",
+     "why": "0.9 is an area. The left side is a number of standard deviations. Always turn the area into a $z$ first."
+    },
+    {
+     "k": "example",
+     "title": "A middle probability",
+     "q": "$Y\\sim \\mathrm{N}(80,\\sigma^2)$ and $\\mathrm{P}(74<Y<86)=0.6$. Determine $\\sigma$.",
+     "start": "74 and 86 are both 6 from the mean, so the interval is symmetrical and the tails are equal.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(Y<86)=0.6+\\frac{1-0.6}2=0.8",
+       "kind": "math",
+       "why": "The middle and the lower tail."
+      },
+      {
+       "w": "\\frac{86-80}\\sigma=0.84162",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.8, $\\mu=0$, $\\sigma=1$."
+      },
+      {
+       "w": "\\sigma=\\frac6{0.84162}=7.13\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Rearrange."
+      }
+     ],
+     "answer": "$\\sigma=7.13$",
+     "check": "About $\\frac23$ of the values should be within $\\sigma$ of the mean. 0.6 are within 6, so $\\sigma$ is a little more than 6."
+    },
+    {
+     "k": "example",
+     "title": "A missing $\\mu$",
+     "q": "A machine fills jars with mean $\\mu$ grams and standard deviation 4 grams, normally distributed. Only 2% of jars should hold less than 450 grams. Find $\\mu$.",
+     "start": "450 is in the **lower** tail, so its $z$ is negative.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(Z<z)=0.02\\quad\\Rightarrow\\quad z=-2.0537",
+       "kind": "math",
+       "why": "Inverse Normal with area 0.02."
+      },
+      {
+       "w": "\\frac{450-\\mu}4=-2.0537",
+       "kind": "math",
+       "why": "Standardise 450."
+      },
+      {
+       "w": "450-\\mu=-8.2150",
+       "kind": "math",
+       "why": "Multiply by 4."
+      },
+      {
+       "w": "\\mu=458\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "$\\mu=450+8.215=458.215$."
+      }
+     ],
+     "answer": "$\\mu=458$ grams",
+     "check": "The mean must be above 450, by about two standard deviations, which is 8."
+    }
+   ]
+  },
+  {
+   "id": "two-unknowns",
+   "title": "Finding both the mean and the standard deviation",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Two unknowns need two equations. Each probability in the question gives one."
+    },
+    {
+     "k": "example",
+     "title": "Two probabilities",
+     "q": "$X\\sim \\mathrm{N}(\\mu,\\sigma^2)$, with $\\mathrm{P}(X>70)=0.15$ and $\\mathrm{P}(X<50)=0.25$. Determine $\\mu$ and $\\sigma$, correct to 2 decimal places.",
+     "start": "Sketch the curve. 70 is in the upper tail, so its $z$ is positive. 50 is in the lower tail, so its $z$ is negative.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X<70)=0.85:\\quad\\frac{70-\\mu}\\sigma=1.03643",
+       "kind": "math",
+       "why": "$1-0.15=0.85$ is on the left. Inverse Normal gives 1.03643.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(X<50)=0.25:\\quad\\frac{50-\\mu}\\sigma=-0.67449",
+       "kind": "math",
+       "why": "Already on the left. Keep the minus sign.",
+       "mark": "M1"
+      },
+      {
+       "w": "70-\\mu=1.03643\\sigma\\qquad50-\\mu=-0.67449\\sigma",
+       "kind": "math",
+       "why": "Multiply each equation by $\\sigma$."
+      },
+      {
+       "w": "20=1.03643\\sigma+0.67449\\sigma",
+       "kind": "math",
+       "why": "Subtract the second from the first. $\\mu$ goes, and $-(-0.67449)$ becomes $+$.",
+       "mark": "M1"
+      },
+      {
+       "w": "20=1.71092\\sigma",
+       "kind": "math",
+       "why": "Collect the terms."
+      },
+      {
+       "w": "\\sigma=11.6896\\dots",
+       "kind": "math",
+       "why": "Divide. Keep the full value on the calculator."
+      },
+      {
+       "w": "\\mu=70-1.03643\\times11.6896=57.88",
+       "kind": "math",
+       "why": "Put $\\sigma$ into the first equation."
+      },
+      {
+       "w": "$\\mu=57.88$ and $\\sigma=11.69$, to 2 decimal places.",
+       "kind": "text",
+       "why": "Give the accuracy asked for, in both answers.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mu=57.88$, $\\sigma=11.69$",
+     "check": "Normal CD with these values gives $\\mathrm{P}(X>70)=0.150$ and $\\mathrm{P}(X<50)=0.250$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{50-\\mu}\\sigma=0.67449$",
+     "right": "$\\dfrac{50-\\mu}\\sigma=-0.67449$",
+     "why": "50 is below the mean, so the left side is negative. Without the minus sign, both values seem to be on the same side."
+    },
+    {
+     "k": "text",
+     "t": "“Determine” means show the two equations and how you solve them. You can use the calculator’s simultaneous equations solver as a check. For that, write them as $\\mu+1.03643\\sigma=70$ and $\\mu-0.67449\\sigma=50$."
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "title": "The mean of several values",
+   "codes": [
+    "2.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions take a sample of $n$ values and ask about their mean, written $\\bar X$ (“X bar”). Sample means vary less than single values, because high and low values partly cancel. The booklet gives the exact result."
+    },
+    {
+     "k": "result",
+     "name": "Distribution of a sample mean",
+     "tex": "\\bar X\\sim N\\!\\left(\\mu,\\frac{\\sigma^2}n\\right)",
+     "t": "True for a random sample of size $n$ from $\\mathrm{N}(\\mu,\\sigma^2)$. The mean is the same. The standard deviation of $\\bar X$ is $\\sqrt{\\frac{\\sigma^2}n}=\\frac\\sigma{\\sqrt n}$. The page on hypothesis tests explains where this comes from.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "After that, nothing is new. Use the same calculator menus with $\\frac\\sigma{\\sqrt n}$ in the $\\sigma$ box."
+    },
+    {
+     "k": "example",
+     "title": "A mean, and a total",
+     "q": "$T\\sim \\mathrm{N}(34,25)$. (a) Find the probability that the mean of 25 random times is less than 33. (b) Find the probability that 8 random times have a total of more than 300.",
+     "start": "In (b), a total of 300 for 8 times is the same as a mean of $300\\div8$.",
+     "lines": [
+      {
+       "w": "\\bar T\\sim N\\!\\left(34,\\tfrac{25}{25}\\right),\\quad\\text{standard deviation }1",
+       "kind": "math",
+       "why": "(a) Divide the **variance** by $n=25$, then take the square root."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar T<33)=0.159\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Normal CD with $\\mu=34$, $\\sigma=1$."
+      },
+      {
+       "w": "\\text{total}>300\\quad\\Rightarrow\\quad\\bar T>\\tfrac{300}8=37.5",
+       "kind": "math",
+       "why": "(b) Divide the total by the number of values."
+      },
+      {
+       "w": "\\bar T\\sim N\\!\\left(34,\\tfrac{25}8\\right),\\quad\\text{standard deviation }\\sqrt{\\tfrac{25}8}=1.7678",
+       "kind": "math",
+       "why": "Now $n=8$."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar T>37.5)=0.0239\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Normal CD: lower 37.5, upper $10^{99}$."
+      }
+     ],
+     "answer": "(a) 0.159 (b) 0.0239",
+     "check": "In (a), 33 is one standard deviation of $\\bar T$ below the mean, so about $\\frac16$ is right."
+    },
+    {
+     "k": "text",
+     "t": "Inverse Normal works too. The value with $2\\frac12\\%$ of sample means below it is found with area 0.025, $\\mu=34$ and $\\sigma=\\frac5{\\sqrt n}$. Hypothesis tests use exactly this."
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "title": "The normal as a model for a binomial",
+   "codes": [
+    "2.04d",
+    "2.04h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Draw the bars of a binomial distribution with a large $n$ and the bell shape appears. So a normal curve can stand in for it, if it has the same mean and variance."
+    },
+    {
+     "k": "result",
+     "name": "Mean and variance of a binomial",
+     "tex": "X\\sim \\mathrm{B}(n,p):\\quad\\text{mean}=np,\\quad\\text{variance}=np(1-p)",
+     "t": "The mean makes sense: each trial brings $p$ successes on average, and there are $n$ trials. The variance is used here without proof. The booklet gives both.",
+     "status": "given"
+    },
+    {
+     "k": "graph",
+     "title": "Does the curve fit the bars?",
+     "t": "The bars are $\\mathrm{B}(n,p)$. The dashed curve is $\\mathrm{N}(np,np(1-p))$. The fit is good in the middle of the range of $p$. Now make $p$ small, with $n$ small too. The bars are squashed against 0 and are no longer symmetrical, but the curve still is.",
+     "x": [
+      -0.5,
+      60
+     ],
+     "y": [
+      0,
+      0.36
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "$p$",
+       "min": 0.03,
+       "max": 0.97,
+       "step": 0.01,
+       "value": 0.4
+      },
+      {
+       "name": "n",
+       "label": "$n$",
+       "min": 10,
+       "max": 60,
+       "step": 1,
+       "value": 50
+      }
+     ],
+     "curves": [
+      {
+       "y": "binom(n,p,x)",
+       "fill": [
+        "-0.5",
+        "n+0.5"
+       ]
+      },
+      {
+       "y": "normpdf(x,n*p,sqrt(n*p*(1-p)))",
+       "dash": true,
+       "color": "blue"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "$np$",
+       "value": "n*p"
+      },
+      {
+       "label": "$n(1-p)$",
+       "value": "n*(1-p)"
+      },
+      {
+       "label": "variance",
+       "value": "n*p*(1-p)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "**When it is suitable.** $n$ is large, and $p$ is not close to 0 or 1. A usual check is that $np$ and $n(1-p)$ are both more than 5. The nearer $p$ is to $\\frac12$, the more symmetrical the bars, and the smaller $n$ can be."
+    },
+    {
+     "k": "text",
+     "t": "Why use it, when the calculator does binomials? Because it takes you straight to roughly the right value. Trying values of $x$ one at a time is slow when $n$ is in the hundreds."
+    },
+    {
+     "k": "example",
+     "title": "An estimate from a tail of one sixth",
+     "q": "$X\\sim \\mathrm{B}(400,0.3)$. Use a normal distribution to estimate a value $a$ for which $\\mathrm{P}(X>a)\\approx\\frac16$.",
+     "start": "$\\frac16$ is the tail beyond one standard deviation above the mean.",
+     "lines": [
+      {
+       "w": "np=400\\times0.3=120",
+       "kind": "math",
+       "why": "The mean."
+      },
+      {
+       "w": "np(1-p)=120\\times0.7=84",
+       "kind": "math",
+       "why": "The variance."
+      },
+      {
+       "w": "X\\text{ is approximately }\\mathrm{N}(120,84)",
+       "kind": "math",
+       "why": "State the model. This line earns credit."
+      },
+      {
+       "w": "a\\approx120+\\sqrt{84}=129.2",
+       "kind": "math",
+       "why": "One **standard deviation** above the mean, so take the square root."
+      },
+      {
+       "w": "a=129",
+       "kind": "math",
+       "why": "$X$ is a whole number."
+      }
+     ],
+     "answer": "$a=129$",
+     "check": "On the calculator, $\\mathrm{B}(400,0.3)$ gives $\\mathrm{P}(X>129)=0.150$ and $\\mathrm{P}(X>128)=0.177$. Both are close to 0.167."
+    },
+    {
+     "k": "text",
+     "t": "If the question defines a new variable, such as $Y\\sim \\mathrm{N}(120,84)$, and asks for $y$ with $\\mathrm{P}(Y>y)=0.05$, then $Y$ is **not** a whole number. Use Inverse Normal with area 0.95 and do not round to an integer. Here $y=135.1$ (4 s.f.)."
+    },
+    {
+     "k": "example",
+     "title": "Estimate, then prove with the binomial",
+     "q": "$X\\sim \\mathrm{B}(2000,0.35)$. Find the largest integer $k$ for which $\\mathrm{P}(X<k)<0.025$.",
+     "start": "0.025 is the tail beyond 1.96 standard deviations. Use the normal to find where to look, and the binomial to decide.",
+     "lines": [
+      {
+       "w": "np=700,\\quad np(1-p)=455",
+       "kind": "math",
+       "why": "So $X$ is approximately $\\mathrm{N}(700,455)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "700-1.96\\sqrt{455}=658.2",
+       "kind": "math",
+       "why": "The lower tail, so subtract. Or use Inverse Normal with area 0.025.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{P}(X<658)=\\mathrm{P}(X\\le657)=0.0228<0.025",
+       "kind": "math",
+       "why": "Now use the real distribution, $\\mathrm{B}(2000,0.35)$. 658 is allowed.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(X<659)=\\mathrm{P}(X\\le658)=0.0254>0.025",
+       "kind": "math",
+       "why": "659 is too big.",
+       "mark": "A1"
+      },
+      {
+       "w": "k=658",
+       "kind": "math",
+       "why": "The two probabilities prove it. The estimate alone does not.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$k=658$",
+     "check": "Mind the step from $<$ to $\\le$. For $\\mathrm{P}(X<658)$, type 657."
+    },
+    {
+     "k": "text",
+     "t": "The upper tail works the same way. For the smallest $m$ with $\\mathrm{P}(X\\ge m)<0.025$, the estimate is $700+1.96\\sqrt{455}=741.8$. Then the binomial gives $\\mathrm{P}(X\\ge742)=0.0262$ and $\\mathrm{P}(X\\ge743)=0.0235$, so $m=743$. If a question only says “estimate”, 742 or 743 from the normal is enough."
+    },
+    {
+     "k": "beyond",
+     "t": "A better estimate of $\\mathrm{P}(X\\le110)$ uses the normal area up to 110.5, because the bar for 110 stretches from 109.5 to 110.5. This is called a continuity correction. It is not in this course, and you are not asked to work out binomial probabilities this way."
+    }
+   ]
+  },
+  {
+   "id": "unknown-n",
+   "title": "Finding an unknown number of trials",
+   "codes": [
+    "2.04d",
+    "2.04f",
+    "2.04h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If $n$ is unknown, the mean $np$ and the standard deviation $\\sqrt{np(1-p)}$ both contain it. Standardising gives an equation with $n$ and $\\sqrt n$. That is a quadratic in $\\sqrt n$, because $n=(\\sqrt n)^2$."
+    },
+    {
+     "k": "example",
+     "title": "A quadratic in $\\sqrt n$",
+     "q": "$X\\sim \\mathrm{B}(n,0.3)$ and $\\mathrm{P}(X\\le100)=0.1037$. (a) Use a normal distribution to estimate $n$. (b) Find $n$.",
+     "start": "Write the mean and variance in terms of $n$, then standardise 100 as usual.",
+     "lines": [
+      {
+       "w": "\\text{mean}=0.3n,\\quad\\text{variance}=0.3\\times0.7\\,n=0.21n",
+       "kind": "math",
+       "why": "$np$ and $np(1-p)$."
+      },
+      {
+       "w": "\\mathrm{P}(Z<z)=0.1037\\quad\\Rightarrow\\quad z=-1.2607",
+       "kind": "math",
+       "why": "Inverse Normal. It is negative, because the area is less than 0.5."
+      },
+      {
+       "w": "\\frac{100-0.3n}{\\sqrt{0.21n}}=-1.2607",
+       "kind": "math",
+       "why": "Standardise 100."
+      },
+      {
+       "w": "100-0.3n=-1.2607\\sqrt{0.21}\\,\\sqrt n=-0.5777\\sqrt n",
+       "kind": "math",
+       "why": "Multiply up. $\\sqrt{0.21n}=\\sqrt{0.21}\\sqrt n$."
+      },
+      {
+       "w": "0.3n-0.5777\\sqrt n-100=0",
+       "kind": "math",
+       "why": "Move everything to one side, so that $n$ has a positive coefficient."
+      },
+      {
+       "w": "0.3s^2-0.5777s-100=0",
+       "kind": "math",
+       "why": "Let $s=\\sqrt n$. Then $n=s^2$."
+      },
+      {
+       "w": "s=\\frac{0.5777\\pm\\sqrt{0.5777^2+4\\times0.3\\times100}}{0.6}",
+       "kind": "math",
+       "why": "The quadratic formula."
+      },
+      {
+       "w": "s=19.25\\quad\\text{or}\\quad s=-17.32",
+       "kind": "math",
+       "why": "$\\sqrt n$ cannot be negative, so reject $-17.32$."
+      },
+      {
+       "w": "n=19.25^2\\approx370",
+       "kind": "math",
+       "why": "(a) Square to get back to $n$."
+      },
+      {
+       "w": "n=370:\\ 0.1161\\qquad n=371:\\ 0.1098\\qquad n=372:\\ 0.1037",
+       "kind": "math",
+       "why": "(b) $\\mathrm{P}(X\\le100)$ from $\\mathrm{B}(n,0.3)$. At 370 it is too big, so $n$ must be larger. More trials make “100 or fewer” less likely."
+      },
+      {
+       "w": "n=372",
+       "kind": "math",
+       "why": "This matches 0.1037, and 373 gives 0.0979."
+      }
+     ],
+     "answer": "(a) about 370 (b) $n=372$",
+     "check": "$372\\times0.3=111.6$, so 100 is somewhat below the mean, as a probability of 0.1 suggests."
+    }
+   ]
+  },
+  {
+   "id": "fit",
+   "title": "Why a normal model might fit the data",
+   "codes": [
+    "2.04e",
+    "2.04g",
+    "2.04h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A table or histogram is given, and you must say why a normal distribution is a sensible model. The masses of 150 lemons are used below."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Mass, $m$ (grams)",
+      "70–80",
+      "80–90",
+      "90–100",
+      "100–110",
+      "110–120",
+      "120–130"
+     ],
+     "rows": [
+      [
+       "Frequency",
+       "8",
+       "22",
+       "44",
+       "46",
+       "23",
+       "7"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "**The shape.** Name all three features and point to the data. One feature alone does not make a normal distribution."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Feature",
+      "Evidence here"
+     ],
+     "rows": [
+      [
+       "Roughly symmetrical",
+       "8, 22, 44 on one side is close to 7, 23, 46 on the other"
+      ],
+      [
+       "One peak, in the middle",
+       "The largest frequencies, 44 and 46, are either side of 100"
+      ],
+      [
+       "Tails off at both ends",
+       "Only 8 and 7 in the end classes"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "“Roughly bell-shaped” covers all three. Phrases that do **not** score: “the data are continuous”, “the sample is large”, “it looks like a normal distribution”, “masses are usually normal”. None of them describes this data."
+    },
+    {
+     "k": "text",
+     "t": "**The parameters.** Suppose the model is $\\mathrm{N}(100,144)$. Justify each number from the data."
+    },
+    {
+     "k": "example",
+     "title": "Justifying a mean and a variance",
+     "q": "Use the table to explain why $\\mathrm{N}(100,144)$ could be a suitable model.",
+     "start": "Take the mean from the symmetry. For the standard deviation, $\\sqrt{144}=12$, test one of the facts about $\\mu\\pm\\sigma$, $\\mu\\pm2\\sigma$ or $\\mu\\pm3\\sigma$.",
+     "lines": [
+      {
+       "w": "The data are roughly symmetrical about 100, so a mean of 100 is suitable.",
+       "kind": "text",
+       "why": "Quote the value and the reason.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mu\\pm\\sigma=100\\pm12:\\quad88\\text{ to }112",
+       "kind": "math",
+       "why": "About $\\frac23$ of a normal distribution should be here."
+      },
+      {
+       "w": "\\tfrac2{10}\\times22+44+46+\\tfrac2{10}\\times23=99",
+       "kind": "math",
+       "why": "88 to 90 is 2 of the 10 grams in its class, so take $\\frac2{10}$ of its frequency. The same for 110 to 112."
+      },
+      {
+       "w": "\\frac{99}{150}=0.66\\approx\\tfrac23",
+       "kind": "math",
+       "why": "Compare with the fact."
+      },
+      {
+       "w": "About $\\frac23$ of the lemons are within 12 of the mean, so a standard deviation of 12 is suitable.",
+       "kind": "text",
+       "why": "The conclusion must use the data.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "Symmetrical about 100, and about $\\frac23$ of the masses lie within 12 of 100.",
+     "check": "Another way: almost all should lie between $100-36=64$ and $100+36=136$, and all of them do."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\sigma$ is 12 because $\\frac23$ of a normal distribution is within one standard deviation.”",
+     "right": "“$\\frac{99}{150}=0.66$ of these lemons are within 12 of the mean, which is close to $\\frac23$.”",
+     "why": "The first sentence is a fact about every normal distribution. The mark is for showing that **these data** agree with it."
+    },
+    {
+     "k": "text",
+     "t": "You may be asked to calculate the parameters instead. Use the midpoints 75, 85, …, 125 and the frequencies in the calculator’s Statistics app, as on the data page. Here they give a mean of 100 and a standard deviation of 12.0. From a histogram, first turn each area into a frequency."
+    }
+   ]
+  },
+  {
+   "id": "judge",
+   "title": "Testing a model against the data",
+   "codes": [
+    "2.04e",
+    "2.04h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The other half of modelling is to use the model to predict, then compare with what happened. A good answer always contains **both numbers**: the prediction and the actual value."
+    },
+    {
+     "k": "example",
+     "title": "Predict and compare",
+     "q": "150 lemons are modelled by $\\mathrm{N}(100,144)$. In the sample, 44 were between 90 and 100 grams and none were under 70 grams. Use these two facts to comment on the model.",
+     "start": "Work out how many the model predicts in each range. That is the probability multiplied by 150.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(90<M<100)=0.29767,\\quad150\\times0.29767=44.7",
+       "kind": "math",
+       "why": "Normal CD with $\\sigma=12$."
+      },
+      {
+       "w": "\\mathrm{P}(M<70)=0.00621,\\quad150\\times0.00621=0.93",
+       "kind": "math",
+       "why": "Use a very large negative lower limit."
+      },
+      {
+       "w": "The model predicts about 45 between 90 and 100, and there were 44. It predicts about 1 under 70, and there were 0.",
+       "kind": "text",
+       "why": "Both comparisons, with both numbers each time."
+      },
+      {
+       "w": "Both are close, so the model could be suitable.",
+       "kind": "text",
+       "why": "The conclusion follows from the comparisons."
+      }
+     ],
+     "answer": "Predictions of 44.7 and 0.93 are close to 44 and 0, so the model could be suitable.",
+     "check": "Say “could be”. Agreement in two places does not prove that a model is right."
+    },
+    {
+     "k": "text",
+     "t": "**Using the smallest and largest values.** Suppose 1000 loaves are modelled by $\\mathrm{N}(800,30^2)$, and the sample has a lowest mass of 755 grams and a highest of 848 grams. The model puts about 5% of loaves, which is 50 of them, outside $800\\pm60$, or 740 to 860. But **none** are outside, because 755 is above 740 and 848 is below 860. So the model may not be suitable."
+    },
+    {
+     "k": "text",
+     "t": "**Improving the model.** The data there are less spread out than the model says, so make $\\sigma$ smaller. The mean can stay at 800, because 755 and 848 are about equally far from it. With 1000 values, almost all of the range is within 3 standard deviations either side. So $6\\sigma\\approx848-755=93$, and $\\sigma\\approx15.5$. A suggested model is $\\mathrm{N}(800,15.5^2)$."
+    },
+    {
+     "k": "text",
+     "t": "**Comparing two models.** Set the probabilities beside each other and go through the ranges one at a time. Do not look for a single winner."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Mass (grams)",
+      "70–80",
+      "80–90",
+      "90–100",
+      "100–110",
+      "110–120",
+      "120–130"
+     ],
+     "rows": [
+      [
+       "Data",
+       "0.053",
+       "0.147",
+       "0.293",
+       "0.307",
+       "0.153",
+       "0.047"
+      ],
+      [
+       "$\\mathrm{N}(100,12^2)$",
+       "0.042",
+       "0.154",
+       "0.298",
+       "0.298",
+       "0.154",
+       "0.042"
+      ],
+      [
+       "$\\mathrm{N}(104,12^2)$",
+       "0.020",
+       "0.099",
+       "0.248",
+       "0.322",
+       "0.217",
+       "0.076"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The data row is frequency divided by 150. A good comment names the ranges: “From 80 to 100 the second model’s probabilities are too low. From 110 to 130 they are too high. The first model is close in every range.” If each model wins in different places, say which wins where."
+    },
+    {
+     "k": "text",
+     "t": "**Using a model somewhere else.** A model built from one place or year may not suit another. Give a reason from the situation: “Next year’s weather may be different, which could change the masses of the lemons.”"
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "title": "Choosing the right model",
+   "codes": [
+    "2.04h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Ask first what the variable **is**. Is it a count or a measurement?"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Model",
+      "Use it when",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Binomial",
+       "You count successes in a fixed number of independent trials with constant probability",
+       "The number of 20 passengers who have a railcard"
+      ],
+      [
+       "Normal",
+       "You have a measurement whose distribution is symmetrical, with one peak and tails at both ends",
+       "The height of a passenger"
+      ],
+      [
+       "Normal, instead of a binomial",
+       "You have a binomial with large $n$, and $np$ and $n(1-p)$ both above 5",
+       "The number of 900 passengers who have a railcard"
+      ],
+      [
+       "Neither",
+       "The conditions fail",
+       "The waiting time when most waits are short and a few are very long"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The last example is lopsided, so it is not normal. It is a measurement, so it is not binomial."
+    },
+    {
+     "k": "text",
+     "t": "**Checking a normal model with $\\mu$ and $\\sigma$.** Suppose journey times cannot be negative, with mean 10 and standard deviation 8. A normal model puts 0 only $\\frac{10}8=1.25$ standard deviations below the mean. It would predict that about 11% of times are negative, which is impossible. So a normal model is not suitable."
+    },
+    {
+     "k": "text",
+     "t": "**Explaining a choice.** Name the feature and the situation. For a binomial, give $n$ and $p$ with $p$ exact, and use the assumptions from the page on the binomial distribution. Constant probability and independence must be stated in context, such as “the probability that a passenger has a railcard is the same for each passenger”."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "A normal probability",
+    "asked": "“Find $\\mathrm{P}(X>25)$”, or the probability that a mass lies between two values.",
+    "do": [
+     "Write the distribution, and take the square root of the variance.",
+     "Sketch it and shade the area.",
+     "Use Normal CD. Write the statement and the answer."
+    ],
+    "refs": [
+     "p2-jun2018 8(i)(a)",
+     "p2-jun2019 9(a)(i)",
+     "p2-jun2022 9(c)",
+     "p2-jun2024 9(a)",
+     "p2-jun2025 10(b)",
+     "p2-nov2020 11(b)"
+    ]
+   },
+   {
+    "name": "Several items, or a predicted number",
+    "asked": "“All three are shorter than…”, “how many of the 100 would you expect…”.",
+    "do": [
+     "Find the probability for one item, with 5 figures.",
+     "For “both” or “all”, raise it to a power. For a predicted number, multiply by how many there are.",
+     "Answer the question asked."
+    ],
+    "refs": [
+     "p2-specimen 7(a)",
+     "p2-jun2025 14(a)",
+     "p2-specimen 8(b)(i)",
+     "p2-specimen 8(b)(ii)"
+    ]
+   },
+   {
+    "name": "A value from a probability",
+    "asked": "“The heaviest 5% are over $m$ grams”, “find $b$ such that $\\mathrm{P}(20-b<X<20+b)=0.5$”.",
+    "do": [
+     "Turn the information into an area on the left.",
+     "Use Inverse Normal.",
+     "Check which side of the mean the answer should be.",
+     "Give the accuracy asked for."
+    ],
+    "refs": [
+     "p2-jun2018 8(i)(b)",
+     "p2-jun2018 8(i)(c)",
+     "p2-jun2019 9(a)(ii)",
+     "p2-nov2020 11(c)"
+    ]
+   },
+   {
+    "name": "Letters instead of numbers",
+    "asked": "“$Y\\sim \\mathrm{N}(\\mu,\\frac{\\mu^2}9)$. Find $\\mathrm{P}(Y>1.5\\mu)$”, or two distributions with equal tails.",
+    "do": [
+     "Find $\\sigma$ in terms of $\\mu$.",
+     "Standardise and let the letters cancel.",
+     "For a left tail equal to a right tail, make the $z$ values equal and opposite."
+    ],
+    "refs": [
+     "p2-jun2018 8(ii)",
+     "p2-jun2023 11(a)",
+     "p2-jun2023 11(c)"
+    ]
+   },
+   {
+    "name": "One missing parameter",
+    "asked": "“$\\mathrm{P}(Y<30)=0.75$. Find $\\sigma$.”",
+    "do": [
+     "Turn a middle area into a left-hand area.",
+     "Find $z$ from Inverse Normal with mean 0 and standard deviation 1.",
+     "Solve $\\frac{x-\\mu}\\sigma=z$."
+    ],
+    "refs": [
+     "p2-jun2019 9(b)",
+     "p2-jun2025 10(c)"
+    ]
+   },
+   {
+    "name": "Both parameters missing",
+    "asked": "Two probabilities are given. Determine $\\mu$ and $\\sigma$.",
+    "do": [
+     "Get a $z$ for each value, negative if it is below the mean.",
+     "Write two equations and subtract them.",
+     "Keep full figures, then round as asked."
+    ],
+    "refs": [
+     "p2-jun2023 11(b)",
+     "p2-jun2024 9(b)"
+    ]
+   },
+   {
+    "name": "Read a drawn curve",
+    "asked": "Estimate the points of inflection, or the standard deviation, and explain.",
+    "do": [
+     "Read the mean under the peak.",
+     "Use inflection points, the total width, or a percentage.",
+     "Write the fact you used in a sentence."
+    ],
+    "refs": [
+     "p2-jun2024 9(c)(i)",
+     "p2-jun2024 9(c)(ii)",
+     "p2-specimen 7(b)"
+    ]
+   },
+   {
+    "name": "The normal in place of a binomial",
+    "asked": "$n$ is in the hundreds or thousands. Estimate a value, or find the largest $n$ with $\\mathrm{P}(X<n)<\\dots$",
+    "do": [
+     "Write the mean $np$ and variance $np(1-p)$.",
+     "Go the right number of standard deviations from the mean.",
+     "If the exact value is wanted, finish with two binomial probabilities, one on each side."
+    ],
+    "refs": [
+     "p2-jun2018 13(i)",
+     "p2-jun2019 13",
+     "p2-jun2024 13(a)",
+     "p2-specimen 12"
+    ]
+   },
+   {
+    "name": "Justify the model from data",
+    "asked": "“Explain why a normal distribution is suitable”, “justify the values 40 and 100”.",
+    "do": [
+     "Shape: symmetrical, one peak in the middle, tails off at both ends.",
+     "Mean: the data are symmetrical about it.",
+     "Standard deviation: show with the data that about $\\frac23$ are within $\\sigma$, or almost all within $3\\sigma$."
+    ],
+    "refs": [
+     "p2-jun2022 9(b)(i)",
+     "p2-jun2022 9(b)(ii)",
+     "p2-specimen 8(a)"
+    ]
+   },
+   {
+    "name": "Judge or improve the model",
+    "asked": "Compare predictions with the data, compare two models, or suggest a better parameter.",
+    "do": [
+     "Quote the prediction and the actual value.",
+     "Make every comparison you are given data for.",
+     "Conclude: could be suitable, or may not be.",
+     "To improve it, say which parameter changes and give a value."
+    ],
+    "refs": [
+     "p2-specimen 8(c)",
+     "p2-specimen 8(d)",
+     "p2-nov2020 11(d)",
+     "p2-nov2020 11(e)",
+     "p2-jun2022 9(e)(ii)"
+    ]
+   },
+   {
+    "name": "A sample mean or a total",
+    "asked": "“Find the probability that the mean of 40 masses is less than…”, or that 10 of them weigh less than 530 grams altogether.",
+    "do": [
+     "Turn a total into a mean.",
+     "Write $\\bar X\\sim \\mathrm{N}(\\mu,\\frac{\\sigma^2}n)$.",
+     "Use $\\frac\\sigma{\\sqrt n}$ as the standard deviation."
+    ],
+    "refs": [
+     "p2-jun2019 9(a)(iii)",
+     "p2-jun2025 14(b)",
+     "p2-nov2020 12(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Say why a normal model suits the data",
+    "write": "The histogram is roughly symmetrical, with one peak in the middle, and it tails off at both ends.",
+    "why": "All three features of the shape are there. Continuous data alone is not a reason."
+   },
+   {
+    "for": "Justify the standard deviation",
+    "write": "68% of the plants are within 10 of the mean, which is close to $\\frac23$, so a standard deviation of 10 is suitable.",
+    "why": "It uses a number from the data, not only the general fact."
+   },
+   {
+    "for": "Explain an estimate of $\\sigma$ from a curve",
+    "write": "The points of inflection are one standard deviation from the mean, so $\\sigma\\approx3.5-2=1.5$.",
+    "why": "The explanation carries the mark. The number alone does not."
+   },
+   {
+    "for": "Say that a model may not fit",
+    "write": "The model predicts about 5% of values more than 2 standard deviations from the mean, but in the sample there are none.",
+    "why": "A prediction set against the actual data."
+   },
+   {
+    "for": "Say why a normal can replace a binomial",
+    "write": "$n$ is large, and $np=120$ and $n(1-p)=280$ are both much more than 5.",
+    "why": "It gives the conditions with their values."
+   },
+   {
+    "for": "Say whether a model can be used in another year",
+    "write": "It may not be reliable, because different weather next year could change the masses.",
+    "why": "A reason that belongs to the situation."
+   },
+   {
+    "for": "Compare two models",
+    "write": "Model A is closer for the lower values, such as 20 to 30. Model B is closer from 40 to 50.",
+    "why": "It names ranges and says which model is better in each."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Typing the variance as $\\sigma$.",
+    "fix": "For $\\mathrm{N}(20,9)$, type $\\sigma=3$. Write $\\sigma=\\sqrt9$ before you open the calculator.",
+    "refs": [
+     "p2-jun2018 8(i)(a)",
+     "p2-jun2018 8(i)(b)"
+    ]
+   },
+   {
+    "slip": "Finding the value in the wrong tail.",
+    "fix": "Inverse Normal uses the area on the left. For $\\mathrm{P}(X>a)=0.2$, type 0.8, and check that $a$ is above the mean.",
+    "refs": [
+     "p2-jun2018 8(i)(b)",
+     "p2-jun2024 13(a)"
+    ]
+   },
+   {
+    "slip": "Typing the middle area.",
+    "fix": "Add the lower tail to the middle. A middle of 0.5 gives a left-hand area of 0.75.",
+    "refs": [
+     "p2-jun2018 8(i)(c)",
+     "p2-jun2019 9(b)"
+    ]
+   },
+   {
+    "slip": "Using a probability as if it were $z$.",
+    "fix": "Write $\\frac{x-\\mu}\\sigma=z$, with $z$ from Inverse Normal.",
+    "refs": [
+     "p2-jun2023 11(b)",
+     "p2-jun2025 10(c)"
+    ]
+   },
+   {
+    "slip": "Losing the minus sign for a value below the mean.",
+    "fix": "Left-hand area below 0.5 means $z<0$.",
+    "refs": [
+     "p2-jun2023 11(b)",
+     "p2-jun2023 11(c)",
+     "p2-jun2024 9(b)"
+    ]
+   },
+   {
+    "slip": "Choosing a number for $\\mu$ when the question has only letters.",
+    "fix": "Standardise. The letters cancel.",
+    "refs": [
+     "p2-jun2018 8(ii)"
+    ]
+   },
+   {
+    "slip": "Rounding to 3 significant figures when the question asks for something else.",
+    "fix": "Underline the accuracy in the question.",
+    "refs": [
+     "p2-jun2024 9(b)",
+     "p2-nov2020 11(c)"
+    ]
+   },
+   {
+    "slip": "Stopping at the probability for one item.",
+    "fix": "Reread the last line. Is it about one, both, all three, or a number out of 100?",
+    "refs": [
+     "p2-jun2025 14(a)"
+    ]
+   },
+   {
+    "slip": "Giving $\\sigma$ from a curve with no reason.",
+    "fix": "Write the fact first: “the points of inflection are one standard deviation from the mean”.",
+    "refs": [
+     "p2-jun2024 9(c)(ii)"
+    ]
+   },
+   {
+    "slip": "Leaving the normal estimate as the final answer for a binomial.",
+    "fix": "Check with two binomial probabilities, one either side of the limit.",
+    "refs": [
+     "p2-jun2019 13"
+    ]
+   },
+   {
+    "slip": "Justifying a normal model by “the data are continuous” or “it looks normal”.",
+    "fix": "Describe the shape: symmetrical, one peak in the middle, tails off at both ends.",
+    "refs": [
+     "p2-jun2022 9(b)(i)"
+    ]
+   },
+   {
+    "slip": "Quoting the 95% fact without using the data.",
+    "fix": "Compare it with the largest and smallest values given.",
+    "refs": [
+     "p2-nov2020 11(d)"
+    ]
+   },
+   {
+    "slip": "Saying one model is better overall.",
+    "fix": "Name at least two ranges, and say which model is closer in each.",
+    "refs": [
+     "p2-jun2022 9(e)(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "$X\\sim \\mathrm{N}(60,16)$. Which values go into Normal CD for $\\mathrm{P}(X>65)$?",
+   "options": [
+    "Lower 65, upper $10^{99}$, $\\mu=60$, $\\sigma=4$",
+    "Lower 65, upper $10^{99}$, $\\mu=60$, $\\sigma=16$",
+    "Lower $-10^{99}$, upper 65, $\\mu=60$, $\\sigma=4$",
+    "Lower 0, upper 65, $\\mu=60$, $\\sigma=4$"
+   ],
+   "right": 0,
+   "why": "The area is to the right of 65, and $\\sigma=\\sqrt{16}$.",
+   "wrong": {
+    "1": "16 is the variance.",
+    "2": "This is $\\mathrm{P}(X<65)$.",
+    "3": "This gives the area below 65, not above it."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{N}(60,16)$ and $\\mathrm{P}(X>a)=0.3$. What area do you type into Inverse Normal?",
+   "options": [
+    "0.3",
+    "0.7",
+    "0.85",
+    "0.15"
+   ],
+   "right": 1,
+   "why": "The calculator uses the area on the left, which is $1-0.3$.",
+   "wrong": {
+    "0": "This gives a value below 60. The top 30% start above 60.",
+    "2": "This would be for a middle area of 0.7.",
+    "3": "This would be for the lower end of a middle area of 0.7."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{N}(\\mu,\\sigma^2)$, $\\mathrm{P}(X<20)=0.1$ and $\\mathrm{P}(X<50)=0.8$. Which is a correct equation?",
+   "options": [
+    "$\\dfrac{20-\\mu}\\sigma=0.1$",
+    "$\\dfrac{20-\\mu}\\sigma=1.2816$",
+    "$\\dfrac{20-\\mu}\\sigma=-1.2816$",
+    "$\\dfrac{50-\\mu}{\\sigma^2}=0.8416$"
+   ],
+   "right": 2,
+   "why": "The left-hand area is 0.1, so 20 is below the mean and $z$ is negative.",
+   "wrong": {
+    "0": "0.1 is an area, not a number of standard deviations.",
+    "1": "The sign is wrong. This would put 20 above the mean.",
+    "3": "Divide by the standard deviation, $\\sigma$, not by the variance."
+   }
+  },
+  {
+   "q": "$\\mathrm{P}(45<X<55)=0.7$ for $X\\sim \\mathrm{N}(50,\\sigma^2)$. What is the best first step?",
+   "options": [
+    "$\\mathrm{P}(X<55)=0.7$",
+    "$\\dfrac{55-50}\\sigma=0.7$",
+    "$\\mathrm{P}(X>55)=0.3$",
+    "$\\mathrm{P}(X<55)=0.85$"
+   ],
+   "right": 3,
+   "why": "The interval is symmetrical, so each tail has 0.15. Then $0.7+0.15=0.85$.",
+   "wrong": {
+    "0": "This forgets the area to the left of 45.",
+    "1": "0.7 is an area. It must be turned into a $z$ value.",
+    "2": "The 0.3 outside is shared between two tails."
+   }
+  },
+  {
+   "q": "$X\\sim \\mathrm{B}(1000,0.4)$. You want the largest $k$ with $\\mathrm{P}(X<k)<0.05$. How do you start?",
+   "options": [
+    "Use $\\mathrm{N}(400,240)$ to estimate where $k$ is",
+    "Use $\\mathrm{N}(400,240)$ and give the rounded value as the answer",
+    "Use $\\mathrm{N}(400,\\sqrt{240})$ to estimate where $k$ is",
+    "Use $\\mathrm{N}(1000,0.4)$ to estimate where $k$ is"
+   ],
+   "right": 0,
+   "why": "It takes you close to $k$ at once. Then two binomial values finish it.",
+   "wrong": {
+    "1": "The estimate can be out by 1 or more, so it must be checked with the binomial.",
+    "2": "The second number is the variance, which is 240.",
+    "3": "The mean is $np$ and the variance is $np(1-p)$."
+   }
+  },
+  {
+   "q": "“Use the histogram to explain why a normal model is suitable.” Which answer scores?",
+   "options": [
+    "The data are continuous",
+    "It is roughly symmetrical, with one peak in the middle and tails at both ends",
+    "It has the shape of a normal distribution",
+    "The sample is large, so it is normal"
+   ],
+   "right": 1,
+   "why": "It describes the shape in full, and the shape is what makes a normal model fit.",
+   "wrong": {
+    "0": "Many continuous distributions are not normal.",
+    "2": "This repeats the claim. Say what the shape is.",
+    "3": "A large sample can have any shape."
+   }
+  },
+  {
+   "q": "A drawn normal curve has its peak at 30 and points of inflection at 26 and 34. What do you write for $\\sigma$?",
+   "options": [
+    "The points of inflection are at $\\mu\\pm\\sigma$, so $\\sigma\\approx34-26=8$",
+    "$\\sigma\\approx4$",
+    "The points of inflection are at $\\mu\\pm\\sigma$, so $\\sigma\\approx34-30=4$",
+    "The points of inflection are at $\\mu\\pm2\\sigma$, so $\\sigma\\approx2$"
+   ],
+   "right": 2,
+   "why": "It gives the fact and uses it.",
+   "wrong": {
+    "0": "The gap between them is $2\\sigma$.",
+    "1": "The value is right, but there is no explanation, so it may score 0.",
+    "3": "They are one standard deviation from the mean, not two."
+   }
+  },
+  {
+   "q": "$Y\\sim \\mathrm{N}(\\mu,\\frac{\\mu^2}{25})$ with $\\mu>0$. How do you start to find $\\mathrm{P}(Y>1.1\\mu)$?",
+   "options": [
+    "$z=\\dfrac{1.1\\mu-\\mu}{\\mu^2/25}$",
+    "$z=\\dfrac{1.1\\mu}{\\mu/5}$",
+    "Let $\\mu=5$, and give the answer for that value",
+    "$z=\\dfrac{1.1\\mu-\\mu}{\\mu/5}$"
+   ],
+   "right": 3,
+   "why": "$\\sigma=\\frac\\mu5$, and then $\\mu$ cancels to leave $z=0.5$.",
+   "wrong": {
+    "0": "This divides by the variance, and $\\mu$ does not cancel.",
+    "1": "The mean has not been subtracted.",
+    "2": "It does not show that the answer is the same for every $\\mu$."
+   }
+  },
+  {
+   "q": "Parcels have $\\mathrm{P}(T>40)=0.12$. What is the probability that three random parcels all take more than 40 minutes?",
+   "options": [
+    "$0.12^3$",
+    "$3\\times0.12$",
+    "$1-0.12^3$",
+    "$1-0.88^3$"
+   ],
+   "right": 0,
+   "why": "All three must happen and they are independent, so multiply.",
+   "wrong": {
+    "1": "Adding is for “one or another”, not for “all”.",
+    "2": "This is the probability that at least one takes 40 minutes or less.",
+    "3": "This is the probability that at least one takes more than 40 minutes."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "In $\\mathrm{N}(\\mu,\\sigma^2)$, what is the second number?",
+   "back": "The variance. Take its square root to get the standard deviation.",
+   "status": "learn"
+  },
+  {
+   "front": "How much of a normal distribution is within 1, 2 and 3 standard deviations of the mean?",
+   "back": "About $\\frac23$, about 95%, and almost all.",
+   "status": "learn"
+  },
+  {
+   "front": "Where are the points of inflection of a normal curve?",
+   "back": "At $\\mu-\\sigma$ and $\\mu+\\sigma$.",
+   "status": "learn"
+  },
+  {
+   "front": "Why is $\\mathrm{P}(X<a)=\\mathrm{P}(X\\le a)$ for a normal distribution?",
+   "back": "There is no area above a single point, so $\\mathrm{P}(X=a)=0$.",
+   "status": "derive"
+  },
+  {
+   "front": "Which area does Inverse Normal use?",
+   "back": "The area to the left of the value.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\mathrm{P}(\\mu-b<X<\\mu+b)=0.8$. What is $\\mathrm{P}(X<\\mu+b)$?",
+   "back": "$0.8+0.1=0.9$",
+   "status": "derive"
+  },
+  {
+   "front": "The formula for standardising",
+   "back": "$z=\\dfrac{x-\\mu}\\sigma$",
+   "status": "learn"
+  },
+  {
+   "front": "When is $z$ negative?",
+   "back": "When the value is below the mean, so the area to its left is less than 0.5.",
+   "status": "derive"
+  },
+  {
+   "front": "Mean and variance of $\\mathrm{B}(n,p)$",
+   "back": "$np$ and $np(1-p)$",
+   "status": "given"
+  },
+  {
+   "front": "When can a normal distribution stand in for $\\mathrm{B}(n,p)$?",
+   "back": "When $n$ is large and $p$ is not close to 0 or 1. A usual check is that $np$ and $n(1-p)$ are both above 5.",
+   "status": "learn"
+  },
+  {
+   "front": "The shape that suggests a normal model",
+   "back": "Roughly symmetrical, one peak in the middle, tails off at both ends.",
+   "status": "learn"
+  },
+  {
+   "front": "How do you show from data that $\\sigma$ is suitable?",
+   "back": "Show that about $\\frac23$ of the data are within $\\sigma$ of the mean, about 95% within $2\\sigma$, or almost all within $3\\sigma$.",
+   "status": "learn"
+  },
+  {
+   "front": "The distribution of the mean of $n$ values from $\\mathrm{N}(\\mu,\\sigma^2)$",
+   "back": "$N\\!\\left(\\mu,\\frac{\\sigma^2}n\\right)$",
+   "status": "given"
+  }
+ ],
+ "covers": {
+  "p2-jun2018 8(i)(a)": [
+   "probability",
+   "curve"
+  ],
+  "p2-jun2018 8(i)(b)": [
+   "inverse"
+  ],
+  "p2-jun2018 8(i)(c)": [
+   "inverse"
+  ],
+  "p2-jun2018 8(ii)": [
+   "standard"
+  ],
+  "p2-jun2018 13(i)": [
+   "binomial",
+   "spread"
+  ],
+  "p2-jun2019 9(a)(i)": [
+   "probability"
+  ],
+  "p2-jun2019 9(a)(ii)": [
+   "inverse"
+  ],
+  "p2-jun2019 9(a)(iii)": [
+   "mean"
+  ],
+  "p2-jun2019 9(b)": [
+   "one-unknown",
+   "inverse"
+  ],
+  "p2-jun2019 13": [
+   "binomial"
+  ],
+  "p2-jun2022 9(b)(i)": [
+   "fit"
+  ],
+  "p2-jun2022 9(b)(ii)": [
+   "fit"
+  ],
+  "p2-jun2022 9(c)": [
+   "probability"
+  ],
+  "p2-jun2022 9(d)": [
+   "fit",
+   "probability"
+  ],
+  "p2-jun2022 9(e)(i)": [
+   "probability",
+   "judge"
+  ],
+  "p2-jun2022 9(e)(ii)": [
+   "judge"
+  ],
+  "p2-jun2023 9(a)": [
+   "choose"
+  ],
+  "p2-jun2023 11(a)": [
+   "spread",
+   "standard"
+  ],
+  "p2-jun2023 11(b)": [
+   "two-unknowns"
+  ],
+  "p2-jun2023 11(c)": [
+   "standard"
+  ],
+  "p2-jun2024 9(a)": [
+   "probability"
+  ],
+  "p2-jun2024 9(b)": [
+   "two-unknowns"
+  ],
+  "p2-jun2024 9(c)(i)": [
+   "curve",
+   "spread"
+  ],
+  "p2-jun2024 9(c)(ii)": [
+   "spread"
+  ],
+  "p2-jun2024 13(a)": [
+   "binomial",
+   "inverse"
+  ],
+  "p2-jun2025 10(b)": [
+   "probability"
+  ],
+  "p2-jun2025 10(c)": [
+   "one-unknown"
+  ],
+  "p2-jun2025 11(b)": [
+   "choose"
+  ],
+  "p2-jun2025 14(a)": [
+   "probability"
+  ],
+  "p2-jun2025 14(b)": [
+   "mean"
+  ],
+  "p2-jun2025 14(c)": [
+   "mean",
+   "inverse"
+  ],
+  "p2-jun2026 9(a)(i)": [
+   "probability"
+  ],
+  "p2-jun2026 9(a)(ii)": [
+   "inverse"
+  ],
+  "p2-jun2026 9(b)(i)": [
+   "mean"
+  ],
+  "p2-jun2026 9(b)(ii)": [
+   "mean"
+  ],
+  "p2-jun2026 15(a)": [
+   "binomial"
+  ],
+  "p2-jun2026 15(b)(i)": [
+   "unknown-n"
+  ],
+  "p2-jun2026 15(b)(ii)": [
+   "unknown-n"
+  ],
+  "p2-jun2026 15(c)": [
+   "unknown-n"
+  ],
+  "p2-nov2020 11(b)": [
+   "probability"
+  ],
+  "p2-nov2020 11(c)": [
+   "inverse"
+  ],
+  "p2-nov2020 11(d)": [
+   "judge",
+   "spread"
+  ],
+  "p2-nov2020 11(e)": [
+   "judge"
+  ],
+  "p2-nov2020 12(b)": [
+   "mean",
+   "inverse"
+  ],
+  "p2-nov2021 11(d)": [
+   "mean"
+  ],
+  "p2-specimen 7(a)": [
+   "probability"
+  ],
+  "p2-specimen 7(b)": [
+   "spread"
+  ],
+  "p2-specimen 8(a)": [
+   "fit"
+  ],
+  "p2-specimen 8(b)(i)": [
+   "probability",
+   "judge"
+  ],
+  "p2-specimen 8(b)(ii)": [
+   "probability",
+   "judge"
+  ],
+  "p2-specimen 8(c)": [
+   "judge"
+  ],
+  "p2-specimen 8(d)": [
+   "judge"
+  ],
+  "p2-specimen 12": [
+   "binomial"
+  ]
+ }
+}

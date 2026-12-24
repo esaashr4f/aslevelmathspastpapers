@@ -1,0 +1,3042 @@
+{
+ "id": "algebra",
+ "title": "Indices, surds and algebra",
+ "intro": "This is the toolkit for the whole course: expanding, factorising, rearranging, powers, roots and polynomials. Almost every question on every paper uses some of it, so it is worth being able to do each step without hesitating.",
+ "before": [],
+ "sections": [
+  {
+   "id": "language",
+   "title": "Letters, terms and signs",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A letter stands for a number. $3x$ means $3\\times x$, and $x^2$ means $x\\times x$. The power belongs only to the thing it is written on. So $2x^2$ means $2\\times x\\times x$, but $(2x)^2$ means $2x\\times2x=4x^2$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "What it means",
+      "In $5x^2-3x+2$"
+     ],
+     "rows": [
+      [
+       "Term",
+       "A piece that is added or taken away. Its sign goes with it.",
+       "$5x^2$, $-3x$ and $+2$"
+      ],
+      [
+       "Coefficient",
+       "The number multiplying the letters in a term.",
+       "The coefficient of $x$ is $-3$"
+      ],
+      [
+       "Constant",
+       "A term, or any number, that does not change.",
+       "$2$"
+      ],
+      [
+       "Expression",
+       "Terms joined together, with no equals sign.",
+       "All of $5x^2-3x+2$"
+      ],
+      [
+       "Equation",
+       "Says two expressions are equal. It is usually true only for some values.",
+       "$5x^2-3x+2=4$"
+      ],
+      [
+       "Identity",
+       "Says two expressions are equal for every value. The sign is $\\equiv$.",
+       "$5x^2-3x+2\\equiv2-3x+5x^2$"
+      ]
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Polynomial",
+     "t": "A sum of terms, each a number times a whole-number power of $x$. The powers are $0,1,2,3,\\dots$ and never negative or fractional. The highest power is the degree."
+    },
+    {
+     "k": "text",
+     "t": "A polynomial of degree 2 is a quadratic, and its graph is called a parabola. A polynomial of degree 3 is a cubic."
+    },
+    {
+     "k": "text",
+     "t": "Like terms have exactly the same letters and powers. You can add them because they count the same thing: 5 lots of $x^2$ take away 2 lots of $x^2$ leaves 3 lots of $x^2$. You cannot add $x^2$ to $x$, because they are different numbers."
+    },
+    {
+     "k": "example",
+     "title": "Collecting like terms",
+     "q": "Simplify $5x^2-3x+2-2x^2+7x-6$.",
+     "start": "Find the terms with the same power. Take the sign in front of each one with it.",
+     "lines": [
+      {
+       "w": "5x^2-2x^2=3x^2",
+       "kind": "math",
+       "why": "The $x^2$ terms: $5-2=3$."
+      },
+      {
+       "w": "-3x+7x=4x",
+       "kind": "math",
+       "why": "The $x$ terms: $-3+7=4$."
+      },
+      {
+       "w": "2-6=-4",
+       "kind": "math",
+       "why": "The constants."
+      },
+      {
+       "w": "5x^2-3x+2-2x^2+7x-6=3x^2+4x-4",
+       "kind": "math",
+       "why": "Write the three results together."
+      }
+     ],
+     "answer": "$3x^2+4x-4$",
+     "check": "Put $x=1$. The original gives $5-3+2-2+7-6=3$, and the answer gives $3+4-4=3$."
+    },
+    {
+     "k": "derive",
+     "title": "Why minus times minus is plus",
+     "lines": [
+      {
+       "w": "-3\\times\\left(2+(-2)\\right)=-3\\times0=0",
+       "kind": "math",
+       "why": "$2+(-2)$ is 0, and anything times 0 is 0."
+      },
+      {
+       "w": "(-3)\\times2+(-3)\\times(-2)=0",
+       "kind": "math",
+       "why": "Multiply each part of the bracket by $-3$ instead. The total must still be 0."
+      },
+      {
+       "w": "-6+(-3)\\times(-2)=0",
+       "kind": "math",
+       "why": "$-3$ times 2 is $-6$."
+      },
+      {
+       "w": "(-3)\\times(-2)=6",
+       "kind": "math",
+       "why": "Only 6 added to $-6$ gives 0."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Putting in a negative number",
+     "q": "Find the value of $2x^2-5x+1$ when $x=-3$.",
+     "start": "Replace every $x$ with $(-3)$, brackets included. The brackets keep the sign attached.",
+     "lines": [
+      {
+       "w": "2(-3)^2-5(-3)+1",
+       "kind": "math",
+       "why": "Each $x$ becomes $(-3)$."
+      },
+      {
+       "w": "=2\\times9+15+1",
+       "kind": "math",
+       "why": "$(-3)^2=9$, because minus times minus is plus. $-5\\times(-3)=15$."
+      },
+      {
+       "w": "=34",
+       "kind": "math",
+       "why": "Add."
+      }
+     ],
+     "answer": "$34$",
+     "check": "Type it into your calculator with the brackets. The same line should come out."
+    },
+    {
+     "k": "trap",
+     "wrong": "$-3^2$ typed for $(-3)^2$",
+     "right": "$(-3)^2=9$, but $-3^2=-9$",
+     "why": "Without a bracket the power acts only on the 3, and the minus is applied afterwards. Calculators follow this rule too."
+    }
+   ]
+  },
+  {
+   "id": "expand",
+   "title": "Expanding brackets",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$7\\times13$ is the same as $7\\times10+7\\times3$. Splitting a number up and multiplying each part gives the same total. This is a basic law of numbers, called the distributive law. All expanding comes from it."
+    },
+    {
+     "k": "result",
+     "name": "Distributive law",
+     "tex": "a(b+c)=ab+ac",
+     "t": "The thing outside multiplies every term inside.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "A minus in front of a bracket multiplies every term inside by $-1$, so every sign changes: $8-2(x-3)=8-2x+6=14-2x$."
+    },
+    {
+     "k": "derive",
+     "title": "Why two brackets give four products",
+     "lines": [
+      {
+       "w": "(a+b)(c+d)=a(c+d)+b(c+d)",
+       "kind": "math",
+       "why": "Treat $(c+d)$ as one number. It is multiplied by each part of $(a+b)$."
+      },
+      {
+       "w": "=ac+ad+bc+bd",
+       "kind": "math",
+       "why": "Use the law again on each piece. Every term in the first bracket has met every term in the second."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two brackets",
+     "q": "Expand and simplify $(2x-3)(x+5)$.",
+     "start": "Multiply $2x$ by both terms, then multiply $-3$ by both terms.",
+     "lines": [
+      {
+       "w": "=2x\\times x+2x\\times5-3\\times x-3\\times5",
+       "kind": "math",
+       "why": "The minus travels with the 3."
+      },
+      {
+       "w": "=2x^2+10x-3x-15",
+       "kind": "math",
+       "why": "Work out each product."
+      },
+      {
+       "w": "=2x^2+7x-15",
+       "kind": "math",
+       "why": "Collect the $x$ terms: $10-3=7$."
+      }
+     ],
+     "answer": "$2x^2+7x-15$",
+     "check": "At $x=1$: $(2-3)(1+5)=-6$, and $2+7-15=-6$."
+    },
+    {
+     "k": "result",
+     "name": "Three expansions worth knowing",
+     "tex": "\\begin{aligned}(a+b)^2&=a^2+2ab+b^2\\\\(a-b)^2&=a^2-2ab+b^2\\\\(a+b)(a-b)&=a^2-b^2\\end{aligned}",
+     "t": "Each comes from four products. In the first two, the middle pair are the same, so they double. In the last one, $-ab$ and $+ab$ cancel. This is the difference of two squares.",
+     "status": "derive"
+    },
+    {
+     "k": "trap",
+     "wrong": "$(x+3)^2=x^2+9$",
+     "right": "$(x+3)^2=(x+3)(x+3)=x^2+6x+9$",
+     "why": "Try $x=1$: $(1+3)^2=16$, but $1+9=10$. The middle term is missing."
+    },
+    {
+     "k": "example",
+     "title": "A minus in front of a square",
+     "q": "Expand and simplify $3(x+4)^2-(2x-1)^2$.",
+     "start": "Square each bracket on its own first. Keep the second result in a bracket, because the minus applies to all of it.",
+     "lines": [
+      {
+       "w": "(x+4)^2=x^2+8x+16",
+       "kind": "math",
+       "why": "Square, twice the product, square."
+      },
+      {
+       "w": "(2x-1)^2=4x^2-4x+1",
+       "kind": "math",
+       "why": "$(2x)^2=4x^2$, and twice $2x\\times(-1)$ is $-4x$."
+      },
+      {
+       "w": "3(x^2+8x+16)-(4x^2-4x+1)",
+       "kind": "math",
+       "why": "The 3 multiplies after squaring. Powers come before multiplying."
+      },
+      {
+       "w": "=3x^2+24x+48-4x^2+4x-1",
+       "kind": "math",
+       "why": "Every sign in the second bracket changes."
+      },
+      {
+       "w": "=-x^2+28x+47",
+       "kind": "math",
+       "why": "Collect like terms."
+      }
+     ],
+     "answer": "$-x^2+28x+47$",
+     "check": "At $x=1$: $3\\times25-1=74$, and $-1+28+47=74$."
+    },
+    {
+     "k": "example",
+     "title": "Cubing a bracket",
+     "q": "Expand $(3x-2)^3$.",
+     "start": "A cube is three of the bracket multiplied together. Do two of them first, then multiply by the third.",
+     "lines": [
+      {
+       "w": "(3x-2)^2=9x^2-12x+4",
+       "kind": "math",
+       "why": "Square first."
+      },
+      {
+       "w": "(3x-2)(9x^2-12x+4)",
+       "kind": "math",
+       "why": "Now each of the two terms meets each of the three."
+      },
+      {
+       "w": "=27x^3-36x^2+12x-18x^2+24x-8",
+       "kind": "math",
+       "why": "$3x$ gives the first three terms, and $-2$ gives the last three."
+      },
+      {
+       "w": "=27x^3-54x^2+36x-8",
+       "kind": "math",
+       "why": "$-36-18=-54$ and $12+24=36$."
+      }
+     ],
+     "answer": "$27x^3-54x^2+36x-8$",
+     "check": "At $x=1$: $(3-2)^3=1$, and $27-54+36-8=1$."
+    },
+    {
+     "k": "result",
+     "name": "Cube of a bracket",
+     "tex": "(a+b)^3=a^3+3a^2b+3ab^2+b^3",
+     "t": "Done with letters, the same method gives this. It works for any $a$ and $b$. For $(x^2+5)^3$ put $a=x^2$ and $b=5$ to get $x^6+15x^4+75x^2+125$.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "In a question that prints the answer, write the line with every product before you collect terms. Then finish with a line that matches the printed form exactly."
+    }
+   ]
+  },
+  {
+   "id": "factorise",
+   "title": "Factorising",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Factorising is expanding backwards. It turns a sum into a product. Products are useful because they can be cancelled, and because a product is 0 only when one of its factors is 0."
+    },
+    {
+     "k": "def",
+     "term": "Factor",
+     "t": "Something that multiplies to make the whole. Since $6x+9=3(2x+3)$, both $3$ and $(2x+3)$ are factors of $6x+9$."
+    },
+    {
+     "k": "text",
+     "t": "Always look for a common factor first. Take the largest number that divides every term, and the lowest power of each letter. For example, $12x^3-18x^2=6x^2(2x-3)$. Multiply it back out to check. A fraction can be a common factor too: $\\frac23x^3-8x=\\frac23x(x^2-12)$, because $8\\div\\frac23=12$."
+    },
+    {
+     "k": "derive",
+     "title": "How a quadratic hides its two numbers",
+     "lines": [
+      {
+       "w": "(x+p)(x+q)=x^2+qx+px+pq",
+       "kind": "math",
+       "why": "The usual four products."
+      },
+      {
+       "w": "=x^2+(p+q)x+pq",
+       "kind": "math",
+       "why": "So the two numbers add to the coefficient of $x$ and multiply to the constant."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "When $x^2$ has no number in front",
+     "q": "Factorise $x^2-2x-24$.",
+     "start": "You need two numbers that multiply to $-24$ and add to $-2$.",
+     "lines": [
+      {
+       "w": "4\\times(-6)=-24,\\qquad4+(-6)=-2",
+       "kind": "math",
+       "why": "The product is negative, so the signs differ. Go through 1 and 24, 2 and 12, 3 and 8, 4 and 6."
+      },
+      {
+       "w": "x^2-2x-24=(x+4)(x-6)",
+       "kind": "math",
+       "why": "Put the numbers in the brackets with their signs."
+      }
+     ],
+     "answer": "$(x+4)(x-6)$",
+     "check": "Expand: $x^2-6x+4x-24=x^2-2x-24$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Signs in $x^2+bx+c$",
+      "Signs of the two numbers"
+     ],
+     "rows": [
+      [
+       "$c$ positive, $b$ positive",
+       "Both positive"
+      ],
+      [
+       "$c$ positive, $b$ negative",
+       "Both negative"
+      ],
+      [
+       "$c$ negative",
+       "One of each. The larger one has the sign of $b$."
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "When $x^2$ has a number in front",
+     "q": "Factorise $6x^2+7x-20$.",
+     "start": "Multiply the first and last numbers: $6\\times(-20)=-120$. Find two numbers with that product that add to 7.",
+     "lines": [
+      {
+       "w": "15\\times(-8)=-120,\\qquad15+(-8)=7",
+       "kind": "math",
+       "why": "These tell you how to split the middle term."
+      },
+      {
+       "w": "6x^2+15x-8x-20",
+       "kind": "math",
+       "why": "$15x-8x$ is still $7x$, so nothing has changed."
+      },
+      {
+       "w": "=3x(2x+5)-4(2x+5)",
+       "kind": "math",
+       "why": "Factorise the first pair and the second pair. Taking out $-4$ changes the sign of the 20 inside."
+      },
+      {
+       "w": "=(2x+5)(3x-4)",
+       "kind": "math",
+       "why": "$(2x+5)$ is a common factor of both parts, so take it out."
+      }
+     ],
+     "answer": "$(2x+5)(3x-4)$",
+     "check": "$2x\\times3x=6x^2$, $5\\times(-4)=-20$ and $-8x+15x=7x$."
+    },
+    {
+     "k": "text",
+     "t": "Why it works: $(px+q)(rx+s)=prx^2+psx+qrx+qs$. The two middle numbers $ps$ and $qr$ multiply to $pqrs$. That is the first number $pr$ times the last number $qs$."
+    },
+    {
+     "k": "text",
+     "t": "Letters in place of numbers change nothing. For $x^2+2ax-15a^2$ you need two things that multiply to $-15a^2$ and add to $2a$. They are $5a$ and $-3a$, so it is $(x+5a)(x-3a)$."
+    },
+    {
+     "k": "text",
+     "t": "Watch for a square minus a square. $9x^2-25=(3x)^2-5^2=(3x-5)(3x+5)$. This also works with whole numbers, as the next example shows."
+    },
+    {
+     "k": "example",
+     "title": "Squares that differ by a given number",
+     "q": "Find all pairs of positive integers $m$ and $n$ with $m^2-n^2=45$.",
+     "start": "Trying squares one at a time is slow and proves nothing. A difference of two squares factorises.",
+     "lines": [
+      {
+       "w": "(m-n)(m+n)=45",
+       "kind": "math",
+       "why": "Both brackets are whole numbers, so they are a pair of factors of 45. $m+n$ is the larger."
+      },
+      {
+       "w": "1\\times45,\\quad3\\times15,\\quad5\\times9",
+       "kind": "math",
+       "why": "These are all the factor pairs."
+      },
+      {
+       "w": "m-n=1,\\ m+n=45\\ \\Rightarrow\\ 2m=46,\\ m=23,\\ n=22",
+       "kind": "math",
+       "why": "Add the two equations and the $n$ terms cancel."
+      },
+      {
+       "w": "m-n=3,\\ m+n=15\\ \\Rightarrow\\ m=9,\\ n=6",
+       "kind": "math",
+       "why": "In the same way, $2m=18$."
+      },
+      {
+       "w": "m-n=5,\\ m+n=9\\ \\Rightarrow\\ m=7,\\ n=2",
+       "kind": "math",
+       "why": "$2m=14$."
+      }
+     ],
+     "answer": "$(23,22)$, $(9,6)$ and $(7,2)$",
+     "check": "$529-484=45$, $81-36=45$ and $49-4=45$."
+    },
+    {
+     "k": "text",
+     "t": "A prime number has only one factor pair, 1 and itself. So for a prime there is only one possible $m$ and $n$, and it starts from $m-n=1$."
+    },
+    {
+     "k": "example",
+     "title": "Four terms: factorise in pairs",
+     "q": "Factorise $x^3+2x^2-9x-18$ completely.",
+     "start": "There are four terms and the numbers $1,2$ and $-9,-18$ are in the same ratio. That suggests pairs.",
+     "lines": [
+      {
+       "w": "x^2(x+2)-9(x+2)",
+       "kind": "math",
+       "why": "Take $x^2$ from the first pair and $-9$ from the second."
+      },
+      {
+       "w": "=(x+2)(x^2-9)",
+       "kind": "math",
+       "why": "$(x+2)$ is common."
+      },
+      {
+       "w": "=(x+2)(x-3)(x+3)",
+       "kind": "math",
+       "why": "“Completely” means carry on. $x^2-9$ is a difference of two squares."
+      }
+     ],
+     "answer": "$(x+2)(x-3)(x+3)$",
+     "check": "The constants multiply to $2\\times(-3)\\times3=-18$."
+    },
+    {
+     "k": "example",
+     "title": "Cancelling a fraction",
+     "q": "Simplify $\\dfrac{x^2-9}{x^2+x-12}$.",
+     "start": "Cancelling means dividing the whole top and the whole bottom by the same thing. So you need factors first.",
+     "lines": [
+      {
+       "w": "\\dfrac{(x-3)(x+3)}{(x+4)(x-3)}",
+       "kind": "math",
+       "why": "Difference of two squares on top. On the bottom, $4\\times(-3)=-12$ and $4+(-3)=1$."
+      },
+      {
+       "w": "=\\dfrac{x+3}{x+4}",
+       "kind": "math",
+       "why": "Divide top and bottom by $(x-3)$. This is allowed when $x\\ne3$, because you cannot divide by 0."
+      }
+     ],
+     "answer": "$\\dfrac{x+3}{x+4}$",
+     "check": "At $x=1$: $\\frac{-8}{-10}=\\frac45$, and $\\frac45$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{x^2-9}{x^2+x-12}=\\dfrac{-9}{x-12}$, crossing out $x^2$",
+     "right": "Factorise, then cancel a whole bracket",
+     "why": "$x^2$ is a term here, not a factor. Taking away the same amount from top and bottom changes a fraction: $\\frac{1+2}{1+3}$ is not $\\frac23$."
+    }
+   ]
+  },
+  {
+   "id": "rearrange",
+   "title": "Rearranging equations and formulas",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An equation says two things are the same number. If you do the same thing to both of them, they are still the same number. That is the only rule. “Moving a term across” is really adding or taking away on both sides, which is why its sign changes."
+    },
+    {
+     "k": "text",
+     "t": "Fractions cause most of the trouble, so here are the rules in one place. They are the same with letters as with numbers."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To do this",
+      "Method",
+      "With numbers",
+      "With letters"
+     ],
+     "rows": [
+      [
+       "Multiply",
+       "Top times top, bottom times bottom",
+       "$\\dfrac23\\times\\dfrac57=\\dfrac{10}{21}$",
+       "$\\dfrac2x\\times\\dfrac{y}5=\\dfrac{2y}{5x}$"
+      ],
+      [
+       "Divide",
+       "Turn the second one upside down, then multiply",
+       "$\\dfrac23\\div\\dfrac57=\\dfrac23\\times\\dfrac75=\\dfrac{14}{15}$",
+       "$\\dfrac2x\\div\\dfrac{y}5=\\dfrac{10}{xy}$"
+      ],
+      [
+       "Add or subtract",
+       "Give both the same bottom first",
+       "$\\dfrac23+\\dfrac57=\\dfrac{14+15}{21}=\\dfrac{29}{21}$",
+       "$\\dfrac1{x-2}+\\dfrac1{x+2}=\\dfrac{(x+2)+(x-2)}{(x-2)(x+2)}=\\dfrac{2x}{x^2-4}$"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To make a letter the subject",
+     "items": [
+      "Clear any fractions: multiply every term on both sides by the denominators.",
+      "Expand any bracket that contains your letter.",
+      "Get every term with your letter on one side, and everything else on the other.",
+      "If the letter appears more than once, take it out as a common factor.",
+      "Divide the whole of the other side by what is multiplying your letter."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Clearing fractions",
+     "q": "Solve $\\dfrac{2x-1}{3}-\\dfrac{x+2}{4}=2$.",
+     "start": "12 is a multiple of both 3 and 4, so multiplying every term by 12 removes both fractions.",
+     "lines": [
+      {
+       "w": "4(2x-1)-3(x+2)=24",
+       "kind": "math",
+       "why": "$12\\div3=4$ and $12\\div4=3$. The 2 on the right is multiplied by 12 as well."
+      },
+      {
+       "w": "8x-4-3x-6=24",
+       "kind": "math",
+       "why": "The minus reaches both terms in the second bracket."
+      },
+      {
+       "w": "5x-10=24",
+       "kind": "math",
+       "why": "Collect like terms."
+      },
+      {
+       "w": "5x=34",
+       "kind": "math",
+       "why": "Add 10 to both sides."
+      },
+      {
+       "w": "x=\\dfrac{34}{5}",
+       "kind": "math",
+       "why": "Divide both sides by 5."
+      }
+     ],
+     "answer": "$x=\\dfrac{34}5$",
+     "check": "$x=6.8$ gives $\\frac{12.6}3-\\frac{8.8}4=4.2-2.2=2$."
+    },
+    {
+     "k": "example",
+     "title": "The unknown on the bottom",
+     "q": "Solve $\\dfrac{x}{x-2}=\\dfrac{x+3}{x-1}$.",
+     "start": "Multiply both sides by $(x-2)(x-1)$. Each bottom cancels with its own bracket.",
+     "lines": [
+      {
+       "w": "x(x-1)=(x+3)(x-2)",
+       "kind": "math",
+       "why": "On the left $(x-2)$ cancels. On the right $(x-1)$ cancels."
+      },
+      {
+       "w": "x^2-x=x^2+x-6",
+       "kind": "math",
+       "why": "Expand both sides."
+      },
+      {
+       "w": "-x=x-6",
+       "kind": "math",
+       "why": "Take $x^2$ from both sides."
+      },
+      {
+       "w": "2x=6",
+       "kind": "math",
+       "why": "Add $x$ and add 6 to both sides."
+      },
+      {
+       "w": "x=3",
+       "kind": "math",
+       "why": "Divide by 2. Neither bottom is 0 when $x=3$, so it is allowed."
+      }
+     ],
+     "answer": "$x=3$",
+     "check": "$\\frac31=3$ and $\\frac62=3$."
+    },
+    {
+     "k": "example",
+     "title": "The letter appears twice",
+     "q": "Make $x$ the subject of $y=\\dfrac{3x+2}{x-5}$.",
+     "start": "Two terms contain $x$. Bring them together, then take $x$ out as a factor.",
+     "lines": [
+      {
+       "w": "y(x-5)=3x+2",
+       "kind": "math",
+       "why": "Multiply both sides by $(x-5)$."
+      },
+      {
+       "w": "xy-5y=3x+2",
+       "kind": "math",
+       "why": "Expand, because $x$ is inside the bracket."
+      },
+      {
+       "w": "xy-3x=5y+2",
+       "kind": "math",
+       "why": "Take $3x$ from both sides and add $5y$ to both sides."
+      },
+      {
+       "w": "x(y-3)=5y+2",
+       "kind": "math",
+       "why": "Both terms on the left contain $x$."
+      },
+      {
+       "w": "x=\\dfrac{5y+2}{y-3}",
+       "kind": "math",
+       "why": "Divide both sides by the bracket."
+      }
+     ],
+     "answer": "$x=\\dfrac{5y+2}{y-3}$",
+     "check": "$x=6$ gives $y=20$. Then $\\frac{102}{17}=6$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$3k=\\dfrac32+\\sqrt5$, so $k=\\dfrac12+\\sqrt5$",
+     "right": "$k=\\dfrac12+\\dfrac{\\sqrt5}3$",
+     "why": "Dividing a side by 3 means dividing all of it, so every term is divided."
+    },
+    {
+     "k": "example",
+     "title": "Removing a letter from a formula",
+     "q": "A box has a square base of side $x$ cm and no lid. Its volume is $500\\text{ cm}^3$. Show that its outside area is $A=x^2+\\dfrac{2000}{x}$.",
+     "start": "The answer has no height in it. So give the height a letter, use the volume to write it in terms of $x$, and substitute.",
+     "lines": [
+      {
+       "w": "Let the height be $h$ cm.",
+       "kind": "text",
+       "why": "A letter you bring in must be defined."
+      },
+      {
+       "w": "x^2h=500\\ \\Rightarrow\\ h=\\dfrac{500}{x^2}",
+       "kind": "math",
+       "why": "Volume is base area times height. Divide both sides by $x^2$."
+      },
+      {
+       "w": "A=x^2+4xh",
+       "kind": "math",
+       "why": "One base and four sides, each $x$ by $h$."
+      },
+      {
+       "w": "A=x^2+4x\\times\\dfrac{500}{x^2}",
+       "kind": "math",
+       "why": "Replace $h$."
+      },
+      {
+       "w": "A=x^2+\\dfrac{2000x}{x^2}=x^2+\\dfrac{2000}{x}",
+       "kind": "math",
+       "why": "Divide top and bottom by $x$."
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=10$, $h=5$. The area is $100+4\\times50=300$, and $100+200=300$."
+    },
+    {
+     "k": "text",
+     "t": "Undoing a square needs care. Both $5^2$ and $(-5)^2$ are 25, so $x^2=25$ gives $x=5$ or $x=-5$, written $x=\\pm5$. Undoing a cube gives one answer: $x^3=-8$ gives $x=-2$ only."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x^2=5x$, so $x=5$",
+     "right": "$x^2-5x=0$, so $x(x-5)=0$ and $x=0$ or $x=5$",
+     "why": "Dividing by $x$ is only allowed when $x$ is not 0. Here $x=0$ is a solution, and dividing throws it away."
+    }
+   ]
+  },
+  {
+   "id": "indices",
+   "title": "The laws of indices",
+   "codes": [
+    "1.02a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In $a^5$, the number $a$ is the base and 5 is the index, or power. For a positive whole number, the index counts how many $a$s are multiplied together. That is the definition. The laws come from counting."
+    },
+    {
+     "k": "derive",
+     "title": "Where the first three laws come from",
+     "lines": [
+      {
+       "w": "a^2\\times a^3=(a\\times a)\\times(a\\times a\\times a)=a^5",
+       "kind": "math",
+       "why": "2 of them and then 3 more. So multiplying adds the powers."
+      },
+      {
+       "w": "a^5\\div a^2=\\dfrac{a\\times a\\times a\\times a\\times a}{a\\times a}=a^3",
+       "kind": "math",
+       "why": "2 cancel from the 5. So dividing subtracts the powers."
+      },
+      {
+       "w": "(a^2)^3=a^2\\times a^2\\times a^2=a^6",
+       "kind": "math",
+       "why": "3 groups of 2. So a power of a power multiplies."
+      },
+      {
+       "w": "(ab)^3=ab\\times ab\\times ab=a^3b^3",
+       "kind": "math",
+       "why": "A power outside a bracket reaches every factor inside."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Laws of indices",
+     "tex": "a^m\\times a^n=a^{m+n}\\qquad\\dfrac{a^m}{a^n}=a^{m-n}\\qquad(a^m)^n=a^{mn}\\qquad(ab)^n=a^nb^n",
+     "t": "The first two need the same base. They are not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "What should $a^0$ and $a^{-2}$ mean? You cannot have $-2$ copies of something. So mathematicians chose the meanings that keep the laws true."
+    },
+    {
+     "k": "derive",
+     "title": "Zero and negative powers",
+     "lines": [
+      {
+       "w": "a^3\\div a^3=1",
+       "kind": "math",
+       "why": "Any number except 0, divided by itself, is 1."
+      },
+      {
+       "w": "a^3\\div a^3=a^{3-3}=a^0",
+       "kind": "math",
+       "why": "The subtraction law, if it is to keep working. So $a^0$ has to be 1."
+      },
+      {
+       "w": "a^2\\times a^{-2}=a^0=1",
+       "kind": "math",
+       "why": "Adding the powers gives 0."
+      },
+      {
+       "w": "a^{-2}=\\dfrac1{a^2}",
+       "kind": "math",
+       "why": "Divide both sides by $a^2$. So a negative power means “1 over”."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Zero and negative indices",
+     "tex": "a^0=1\\qquad a^{-n}=\\dfrac1{a^n}\\qquad\\left(\\dfrac ab\\right)^{-n}=\\left(\\dfrac ba\\right)^n\\qquad(a,b\\ne0)",
+     "t": "A negative power does not make the answer negative. $5^{-2}=\\frac1{25}$. For a fraction, “1 over” turns it upside down: $\\left(\\frac23\\right)^{-2}=\\left(\\frac32\\right)^2=\\frac94$.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Numbers and letters together",
+     "q": "Simplify fully $(3a^2b)^3\\times\\tfrac29a^{-4}$.",
+     "start": "The bracket has a power, so deal with it first. The cube reaches the 3, the $a^2$ and the $b$.",
+     "lines": [
+      {
+       "w": "(3a^2b)^3=3^3\\times(a^2)^3\\times b^3=27a^6b^3",
+       "kind": "math",
+       "why": "$3^3=27$ and $a^{2\\times3}=a^6$."
+      },
+      {
+       "w": "27a^6b^3\\times\\tfrac29a^{-4}=\\left(27\\times\\tfrac29\\right)\\times(a^6\\times a^{-4})\\times b^3",
+       "kind": "math",
+       "why": "Put the numbers together and the powers of $a$ together."
+      },
+      {
+       "w": "=6a^2b^3",
+       "kind": "math",
+       "why": "$27\\times\\frac29=\\frac{54}9=6$, and $6+(-4)=2$. Leaving $\\frac{54}9$ would not be fully simplified."
+      }
+     ],
+     "answer": "$6a^2b^3$",
+     "check": "At $a=1,\\ b=1$: $27\\times\\frac29=6$. The powers of $a$ go $6-4=2$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(3a^2)^3=3a^6$",
+     "right": "$(3a^2)^3=27a^6$",
+     "why": "The cube is on the whole bracket: $3a^2\\times3a^2\\times3a^2$ has three 3s in it."
+    },
+    {
+     "k": "trap",
+     "wrong": "$2x^{-3}=\\dfrac1{2x^3}$",
+     "right": "$2x^{-3}=\\dfrac2{x^3}$",
+     "why": "The power $-3$ is on the $x$ only. The 2 stays on top. In the same way, $\\frac3{5x^2}=\\frac35x^{-2}$."
+    },
+    {
+     "k": "text",
+     "t": "There is no law for adding powers. $x^2+x^3$ cannot be written as one power. It can only be factorised, as $x^2(1+x)$."
+    }
+   ]
+  },
+  {
+   "id": "roots",
+   "title": "Fractional powers and roots",
+   "codes": [
+    "1.02a",
+    "1.02b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\sqrt9$ means 3. It does not mean $-3$, even though $(-3)^2=9$. The sign $\\sqrt{\\phantom x}$ is defined to give the square root that is not negative. The $\\pm$ appears only when you solve an equation such as $x^2=9$."
+    },
+    {
+     "k": "derive",
+     "title": "What a fractional power has to mean",
+     "lines": [
+      {
+       "w": "a^{\\frac12}\\times a^{\\frac12}=a^{\\frac12+\\frac12}=a^1=a",
+       "kind": "math",
+       "why": "If the adding law is to keep working, $a^{\\frac12}$ multiplied by itself gives $a$."
+      },
+      {
+       "w": "a^{\\frac12}=\\sqrt a",
+       "kind": "math",
+       "why": "So it is a square root of $a$. We choose the one that is not negative."
+      },
+      {
+       "w": "\\left(a^{\\frac1n}\\right)^n=a^{\\frac1n\\times n}=a\\ \\Rightarrow\\ a^{\\frac1n}=\\sqrt[n]a",
+       "kind": "math",
+       "why": "In the same way, $a^{\\frac13}$ is the cube root and $a^{\\frac14}$ is the fourth root."
+      },
+      {
+       "w": "a^{\\frac mn}=\\left(a^{\\frac1n}\\right)^m=\\left(\\sqrt[n]a\\right)^m",
+       "kind": "math",
+       "why": "$\\frac mn=\\frac1n\\times m$. The bottom number is the root and the top number is the power."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Fractional indices",
+     "tex": "a^{\\frac1n}=\\sqrt[n]a\\qquad a^{\\frac mn}=\\left(\\sqrt[n]a\\right)^m=\\sqrt[n]{a^m}\\qquad(a>0)",
+     "t": "Take the root first when you work with numbers, because it keeps them small.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "A value without a calculator",
+     "q": "Find the exact value of $27^{-\\frac23}$.",
+     "start": "The power tells you three things: minus means “1 over”, the 3 means cube root and the 2 means square.",
+     "lines": [
+      {
+       "w": "27^{-\\frac23}=\\dfrac1{27^{\\frac23}}",
+       "kind": "math",
+       "why": "Deal with the minus sign first."
+      },
+      {
+       "w": "27^{\\frac23}=\\left(\\sqrt[3]{27}\\right)^2=3^2=9",
+       "kind": "math",
+       "why": "Root first, then power."
+      },
+      {
+       "w": "27^{-\\frac23}=\\dfrac19",
+       "kind": "math",
+       "why": "Put it back."
+      }
+     ],
+     "answer": "$\\dfrac19$",
+     "check": "$\\left(\\frac19\\right)^3=\\frac1{729}$ and $27^{-2}=\\frac1{729}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$27^{\\frac13}=27\\times\\frac13=9$",
+     "right": "$27^{\\frac13}=\\sqrt[3]{27}=3$",
+     "why": "A power is not a multiplication. Check it: $3\\times3\\times3=27$, but $9\\times9\\times9=729$."
+    },
+    {
+     "k": "example",
+     "title": "One single power of $x$",
+     "q": "Write $\\dfrac{10x}{\\sqrt[3]{x^2}}$ in the form $kx^n$.",
+     "start": "Turn the root into a power. Then there are only powers of $x$ to combine.",
+     "lines": [
+      {
+       "w": "\\sqrt[3]{x^2}=x^{\\frac23}",
+       "kind": "math",
+       "why": "The cube root goes on the bottom of the power."
+      },
+      {
+       "w": "\\dfrac{10x}{x^{\\frac23}}=10x^{1-\\frac23}",
+       "kind": "math",
+       "why": "$x$ on its own is $x^1$. Dividing subtracts."
+      },
+      {
+       "w": "=10x^{\\frac13}",
+       "kind": "math",
+       "why": "$1-\\frac23=\\frac13$."
+      }
+     ],
+     "answer": "$10x^{\\frac13}$",
+     "check": "At $x=8$: $\\frac{80}{\\sqrt[3]{64}}=20$, and $10\\times2=20$."
+    },
+    {
+     "k": "example",
+     "title": "A bracket with a root inside",
+     "q": "Write $(2x^2\\sqrt x)^4$ in the form $kx^n$.",
+     "start": "Make $x$ appear once inside the bracket before using the power outside.",
+     "lines": [
+      {
+       "w": "x^2\\sqrt x=x^2\\times x^{\\frac12}=x^{\\frac52}",
+       "kind": "math",
+       "why": "$2+\\frac12=\\frac52$."
+      },
+      {
+       "w": "\\left(2x^{\\frac52}\\right)^4=2^4\\times x^{\\frac52\\times4}",
+       "kind": "math",
+       "why": "The 4 reaches the 2 as well."
+      },
+      {
+       "w": "=16x^{10}",
+       "kind": "math",
+       "why": "$\\frac52\\times4=10$."
+      }
+     ],
+     "answer": "$16x^{10}$",
+     "check": "At $x=1$: $(2)^4=16$. At $x=4$: $(2\\times16\\times2)^4=64^4=16\\,777\\,216$ and $16\\times4^{10}=16\\,777\\,216$."
+    },
+    {
+     "k": "example",
+     "title": "Two brackets with fractional powers",
+     "q": "Given that $a>0$, simplify fully $(8a^6)^{\\frac13}\\times(9a^4)^{-\\frac12}$.",
+     "start": "Work on each bracket alone. The power outside acts on the number and on the letter.",
+     "lines": [
+      {
+       "w": "(8a^6)^{\\frac13}=8^{\\frac13}\\times a^{6\\times\\frac13}=2a^2",
+       "kind": "math",
+       "why": "The cube root of 8 is 2."
+      },
+      {
+       "w": "(9a^4)^{-\\frac12}=\\dfrac1{(9a^4)^{\\frac12}}=\\dfrac1{3a^2}",
+       "kind": "math",
+       "why": "“1 over” the square root. $\\sqrt9=3$ and $a^{4\\times\\frac12}=a^2$."
+      },
+      {
+       "w": "2a^2\\times\\dfrac1{3a^2}=\\dfrac{2a^2}{3a^2}=\\dfrac23",
+       "kind": "math",
+       "why": "$a^2$ is a factor of the whole top and the whole bottom, so it cancels."
+      }
+     ],
+     "answer": "$\\dfrac23$",
+     "check": "At $a=1$: $8^{\\frac13}\\times9^{-\\frac12}=2\\times\\frac13$."
+    },
+    {
+     "k": "text",
+     "t": "A fraction with one term on the bottom can be split up. Each term on top is divided by the bottom: $\\dfrac{x^2+3}{\\sqrt x}=x^{2-\\frac12}+3x^{-\\frac12}=x^{\\frac32}+3x^{-\\frac12}$. You will need this for calculus."
+    },
+    {
+     "k": "text",
+     "t": "You can factorise with fractional powers too. Take out the lowest power, and subtract it from the others. So $x^{\\frac52}-4x^{\\frac12}=x^{\\frac12}(x^2-4)$, because $\\frac52-\\frac12=2$."
+    },
+    {
+     "k": "text",
+     "t": "To solve an equation where a bracket has a fractional power, undo the power. Raise both sides to the power that is its reciprocal, the fraction upside down. Then the powers multiply to 1."
+    },
+    {
+     "k": "example",
+     "title": "Undoing a fractional power",
+     "q": "Solve $(3x+1)^{\\frac32}=64$.",
+     "start": "The bracket has the power $\\frac32$. Raise both sides to the power $\\frac23$, because $\\frac32\\times\\frac23=1$.",
+     "lines": [
+      {
+       "w": "3x+1=64^{\\frac23}",
+       "kind": "math",
+       "why": "The left side becomes $(3x+1)^1$."
+      },
+      {
+       "w": "3x+1=\\left(\\sqrt[3]{64}\\right)^2=4^2=16",
+       "kind": "math",
+       "why": "Root first, then square."
+      },
+      {
+       "w": "3x=15\\ \\Rightarrow\\ x=5",
+       "kind": "math",
+       "why": "Take away 1, then divide by 3."
+      }
+     ],
+     "answer": "$x=5$",
+     "check": "$16^{\\frac32}=4^3=64$."
+    },
+    {
+     "k": "example",
+     "title": "When undoing it needs $\\pm$",
+     "q": "Solve $(x^2+11)^{\\frac23}=9$.",
+     "start": "Here the power is “cube root, then square”. Undo the square first. Undoing a square gives two possibilities.",
+     "lines": [
+      {
+       "w": "\\sqrt[3]{x^2+11}=3\\ \\text{ or }\\ \\sqrt[3]{x^2+11}=-3",
+       "kind": "math",
+       "why": "Something squared is 9, so it is 3 or $-3$."
+      },
+      {
+       "w": "x^2+11=27\\ \\text{ or }\\ x^2+11=-27",
+       "kind": "math",
+       "why": "Cube both sides."
+      },
+      {
+       "w": "x^2=16\\ \\text{ or }\\ x^2=-38",
+       "kind": "math",
+       "why": "Take away 11."
+      },
+      {
+       "w": "x=\\pm4",
+       "kind": "math",
+       "why": "A square is never negative, so $x^2=-38$ has no real solutions. $x^2=16$ has two."
+      }
+     ],
+     "answer": "$x=4$ or $x=-4$",
+     "check": "$(16+11)^{\\frac23}=3^2=9$."
+    },
+    {
+     "k": "text",
+     "t": "So count the $\\pm$ steps. If the top number of the power is even, undoing it needs $\\pm$. Then any line of the form $x^2=\\text{number}$ needs $\\pm$ as well."
+    },
+    {
+     "k": "beyond",
+     "t": "$\\sqrt{x^2}=x$ is only true when $x\\ge0$. In general $\\sqrt{x^2}$ is the size of $x$ without its sign, written $|x|$. Exam questions on simplifying powers usually say that the letters are positive, or mean you to assume it. So $\\sqrt{x^6}=x^3$ is the answer they want, with no $\\pm$."
+    }
+   ]
+  },
+  {
+   "id": "samebase",
+   "title": "Writing powers with the same base",
+   "codes": [
+    "1.02a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You can only combine powers when the bases match. Many numbers are powers of a smaller number, so you can often make the bases match."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Base",
+      "Powers to recognise"
+     ],
+     "rows": [
+      [
+       "2",
+       "$4=2^2,\\quad8=2^3,\\quad16=2^4,\\quad32=2^5,\\quad64=2^6$"
+      ],
+      [
+       "3",
+       "$9=3^2,\\quad27=3^3,\\quad81=3^4,\\quad243=3^5$"
+      ],
+      [
+       "5",
+       "$25=5^2,\\quad125=5^3,\\quad625=5^4$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Each index law can be read in both directions. These three rewrites come up most often:"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Start",
+      "Rewrite",
+      "Law used"
+     ],
+     "rows": [
+      [
+       "$8^x$",
+       "$(2^3)^x=2^{3x}=(2^x)^3$",
+       "Power of a power"
+      ],
+      [
+       "$2^{x+3}$",
+       "$2^x\\times2^3=8\\times2^x$",
+       "Adding powers, backwards"
+      ],
+      [
+       "$2^{x-3}$",
+       "$2^x\\times2^{-3}=\\frac18\\times2^x$",
+       "The same law with a negative power"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So adding a number to the power is the same as multiplying the whole thing by a constant. That is how a graph of $y=2^{x+3}$ can be seen as a stretch of $y=2^x$. It works for any base, including $\\mathrm e$: $\\mathrm e^{x-2}=\\mathrm e^{-2}\\times\\mathrm e^x$."
+    },
+    {
+     "k": "example",
+     "title": "A single power",
+     "q": "Write $6\\times2^{4k+1}+4\\times16^k$ as a single power of 2.",
+     "start": "There is an addition, so the laws cannot join the terms yet. Make both terms a number times $2^{4k}$, then collect them like any like terms.",
+     "lines": [
+      {
+       "w": "2^{4k+1}=2^{4k}\\times2=2\\times2^{4k}",
+       "kind": "math",
+       "why": "The $+1$ is one more factor of 2."
+      },
+      {
+       "w": "16^k=(2^4)^k=2^{4k}",
+       "kind": "math",
+       "why": "Same base now."
+      },
+      {
+       "w": "6\\times2\\times2^{4k}+4\\times2^{4k}=16\\times2^{4k}",
+       "kind": "math",
+       "why": "12 lots plus 4 lots is 16 lots of $2^{4k}$."
+      },
+      {
+       "w": "=2^4\\times2^{4k}=2^{4k+4}",
+       "kind": "math",
+       "why": "16 is a power of 2, so it joins in. A single power means carry on to here."
+      }
+     ],
+     "answer": "$2^{4k+4}$",
+     "check": "At $k=0$: $6\\times2+4=16$, and $2^4=16$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$6\\times2^{4k}=12^{4k}$",
+     "right": "$6\\times2^{4k}$ cannot be written as a power of 12",
+     "why": "The power is on the 2 only. At $k=1$, $6\\times16=96$, but $12^4=20\\,736$."
+    },
+    {
+     "k": "example",
+     "title": "Matching the powers",
+     "q": "Solve $4^{x+1}=\\dfrac1{32}$.",
+     "start": "4 and 32 are both powers of 2. If $2^p=2^q$ then $p=q$, because $2^x$ takes each value only once.",
+     "lines": [
+      {
+       "w": "4^{x+1}=(2^2)^{x+1}=2^{2x+2}",
+       "kind": "math",
+       "why": "The 2 multiplies the whole of $x+1$."
+      },
+      {
+       "w": "\\dfrac1{32}=\\dfrac1{2^5}=2^{-5}",
+       "kind": "math",
+       "why": "“1 over” is a negative power."
+      },
+      {
+       "w": "2x+2=-5",
+       "kind": "math",
+       "why": "Same base, so the powers are equal."
+      },
+      {
+       "w": "x=-\\dfrac72",
+       "kind": "math",
+       "why": "Take away 2, then divide by 2."
+      }
+     ],
+     "answer": "$x=-\\dfrac72$",
+     "check": "$4^{-\\frac52}=\\frac1{(\\sqrt4)^5}=\\frac1{32}$."
+    },
+    {
+     "k": "text",
+     "t": "If the powers contain $x^2$, the same step leaves an equation such as $x^2-4=-1$. Then $x^2=3$ and $x=\\pm\\sqrt3$."
+    },
+    {
+     "k": "text",
+     "t": "Even powers are squares, so they can be used in a difference of two squares: $9^k-4=(3^k)^2-2^2=(3^k-2)(3^k+2)$. This is how you show that a number of this kind has factors."
+    },
+    {
+     "k": "example",
+     "title": "Spotting a polynomial in $2^x$",
+     "q": "Write $8^y-5\\times4^y+2^{y+2}$ in terms of $x$, where $x=2^y$.",
+     "start": "8 and 4 are powers of 2, so each term can be built from $2^y$.",
+     "lines": [
+      {
+       "w": "8^y=(2^3)^y=(2^y)^3=x^3",
+       "kind": "math",
+       "why": "$2^{3y}$ can be grouped as $(2^y)^3$."
+      },
+      {
+       "w": "4^y=(2^2)^y=(2^y)^2=x^2",
+       "kind": "math",
+       "why": "The same idea."
+      },
+      {
+       "w": "2^{y+2}=2^y\\times2^2=4x",
+       "kind": "math",
+       "why": "Adding 2 to the power multiplies by 4."
+      },
+      {
+       "w": "x^3-5x^2+4x",
+       "kind": "math",
+       "why": "Put the three together. It is now an ordinary cubic."
+      }
+     ],
+     "answer": "$x^3-5x^2+4x$",
+     "check": "At $y=1$: $8-20+8=-4$. With $x=2$: $8-20+8=-4$."
+    }
+   ]
+  },
+  {
+   "id": "surds",
+   "title": "Surds",
+   "codes": [
+    "1.02b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\sqrt2$ is a number, about $1.414$, whose digits go on for ever without repeating. No fraction equals it. So the only exact way to write it is $\\sqrt2$."
+    },
+    {
+     "k": "def",
+     "term": "Surd",
+     "t": "A root that cannot be written as a whole number or a fraction, such as $\\sqrt2$ or $\\sqrt[3]5$. $\\sqrt9$ is not a surd, because it is 3. “Exact” or “surd form” in a question means leave the surd in."
+    },
+    {
+     "k": "derive",
+     "title": "Why roots multiply together",
+     "lines": [
+      {
+       "w": "\\left(\\sqrt a\\times\\sqrt b\\right)^2=\\left(\\sqrt a\\right)^2\\times\\left(\\sqrt b\\right)^2=ab",
+       "kind": "math",
+       "why": "The power reaches both factors."
+      },
+      {
+       "w": "So $\\sqrt a\\times\\sqrt b$ is a number that is not negative and whose square is $ab$.",
+       "kind": "text",
+       "why": "That is the definition of $\\sqrt{ab}$, for $a,b\\ge0$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Laws of surds",
+     "tex": "\\sqrt{ab}=\\sqrt a\\times\\sqrt b\\qquad\\sqrt{\\dfrac ab}=\\dfrac{\\sqrt a}{\\sqrt b}\\qquad\\sqrt a\\times\\sqrt a=a",
+     "t": "They are the index law $(ab)^n=a^nb^n$ with $n=\\frac12$. They hold when $a\\ge0$ and $b\\ge0$, and when nothing on the bottom is 0.",
+     "status": "derive"
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\sqrt{9+16}=3+4=7$",
+     "right": "$\\sqrt{9+16}=\\sqrt{25}=5$",
+     "why": "Roots split over multiplying and dividing, not over adding. So $\\sqrt{x^2+4}$ is not $x+2$."
+    },
+    {
+     "k": "example",
+     "title": "Simplify and collect",
+     "q": "Write $\\sqrt{75}+\\sqrt{48}-\\sqrt{12}$ in the form $k\\sqrt3$.",
+     "start": "Look for the largest square number that divides each one: 4, 9, 16, 25, 36 and so on.",
+     "lines": [
+      {
+       "w": "\\sqrt{75}=\\sqrt{25\\times3}=5\\sqrt3",
+       "kind": "math",
+       "why": "$\\sqrt{25}=5$ comes outside."
+      },
+      {
+       "w": "\\sqrt{48}=\\sqrt{16\\times3}=4\\sqrt3",
+       "kind": "math",
+       "why": "If you use 4 first, you get $2\\sqrt{12}$ and have to go again."
+      },
+      {
+       "w": "\\sqrt{12}=\\sqrt{4\\times3}=2\\sqrt3",
+       "kind": "math",
+       "why": "Same again."
+      },
+      {
+       "w": "5\\sqrt3+4\\sqrt3-2\\sqrt3=7\\sqrt3",
+       "kind": "math",
+       "why": "All are lots of $\\sqrt3$, so they are like terms."
+      }
+     ],
+     "answer": "$7\\sqrt3$",
+     "check": "On a calculator both are $12.12$ to 4 significant figures."
+    },
+    {
+     "k": "example",
+     "title": "Two roots multiplied",
+     "q": "Simplify fully $\\sqrt{5x}\\times\\sqrt{20x^3}$, where $x>0$.",
+     "start": "Put both under one root. The powers of $x$ add and often make a square.",
+     "lines": [
+      {
+       "w": "=\\sqrt{5x\\times20x^3}",
+       "kind": "math",
+       "why": "$\\sqrt a\\times\\sqrt b=\\sqrt{ab}$."
+      },
+      {
+       "w": "=\\sqrt{100x^4}",
+       "kind": "math",
+       "why": "$5\\times20=100$ and $1+3=4$."
+      },
+      {
+       "w": "=10x^2",
+       "kind": "math",
+       "why": "$\\sqrt{100}=10$. $\\sqrt{x^4}=x^{4\\times\\frac12}=x^2$. The number is rooted, and the power is halved."
+      }
+     ],
+     "answer": "$10x^2$",
+     "check": "At $x=1$: $\\sqrt5\\times\\sqrt{20}=\\sqrt{100}=10$."
+    },
+    {
+     "k": "example",
+     "title": "Brackets with surds",
+     "q": "Expand and simplify $(3+\\sqrt2)(5-2\\sqrt2)$.",
+     "start": "Four products, as always. $\\sqrt2\\times\\sqrt2=2$.",
+     "lines": [
+      {
+       "w": "=15-6\\sqrt2+5\\sqrt2-2\\times\\sqrt2\\times\\sqrt2",
+       "kind": "math",
+       "why": "Each term in the first bracket meets each term in the second."
+      },
+      {
+       "w": "=15-6\\sqrt2+5\\sqrt2-4",
+       "kind": "math",
+       "why": "$2\\times2=4$."
+      },
+      {
+       "w": "=11-\\sqrt2",
+       "kind": "math",
+       "why": "Collect the whole numbers, and collect the lots of $\\sqrt2$."
+      }
+     ],
+     "answer": "$11-\\sqrt2$",
+     "check": "Both are $9.586$ to 4 significant figures."
+    },
+    {
+     "k": "text",
+     "t": "A square root of a letter behaves in the same way. $(4-3\\sqrt x)(4+3\\sqrt x)=4^2-(3\\sqrt x)^2=16-9x$. Both the 3 and the $\\sqrt x$ are squared."
+    },
+    {
+     "k": "text",
+     "t": "A square factor can come out of a longer expression. $\\sqrt{48-12k}=\\sqrt{4(12-3k)}=2\\sqrt{12-3k}$. It can also go in, but it is squared on the way. For $r\\ge0$, $r^2\\sqrt{5-r}=\\sqrt{r^4(5-r)}=\\sqrt{5r^4-r^5}$."
+    },
+    {
+     "k": "example",
+     "title": "Simplifying a fraction with a surd",
+     "q": "Simplify $\\dfrac{6+\\sqrt{20}}4$.",
+     "start": "Simplify the surd first. Then look for a number that divides every term on the top and the bottom.",
+     "lines": [
+      {
+       "w": "\\sqrt{20}=\\sqrt{4\\times5}=2\\sqrt5",
+       "kind": "math",
+       "why": "4 is the largest square factor."
+      },
+      {
+       "w": "\\dfrac{6+2\\sqrt5}4=\\dfrac{2(3+\\sqrt5)}4",
+       "kind": "math",
+       "why": "2 is a factor of the whole top."
+      },
+      {
+       "w": "=\\dfrac{3+\\sqrt5}2",
+       "kind": "math",
+       "why": "Divide top and bottom by 2."
+      }
+     ],
+     "answer": "$\\dfrac{3+\\sqrt5}2$",
+     "check": "Both are $2.618$ to 4 significant figures."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{6+2\\sqrt5}4=\\dfrac{6+\\sqrt5}2$",
+     "right": "$\\dfrac{6+2\\sqrt5}4=\\dfrac{3+\\sqrt5}2$",
+     "why": "Only one term on top was divided by 2. Every term must be."
+    }
+   ]
+  },
+  {
+   "id": "rationalise",
+   "title": "Rationalising the denominator",
+   "codes": [
+    "1.02b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\dfrac1{\\sqrt2}$ and $\\dfrac{\\sqrt2}2$ are the same number. Rationalising means rewriting a fraction so that the bottom has no surd. It makes fractions easy to add, and it is the form questions usually ask for."
+    },
+    {
+     "k": "text",
+     "t": "The idea is to multiply by 1 in disguise. $\\dfrac{\\sqrt3}{\\sqrt3}=1$, so multiplying a fraction by it changes how it looks and not what it is worth."
+    },
+    {
+     "k": "text",
+     "t": "With one surd on the bottom, multiply top and bottom by that surd: $\\dfrac6{\\sqrt3}=\\dfrac{6\\sqrt3}{\\sqrt3\\times\\sqrt3}=\\dfrac{6\\sqrt3}3=2\\sqrt3$. If the top has two terms, both are multiplied: $\\dfrac{1+\\sqrt5}{\\sqrt2}=\\dfrac{\\sqrt2+\\sqrt{10}}2$."
+    },
+    {
+     "k": "text",
+     "t": "With two terms on the bottom, multiplying by the surd leaves another surd. Use the difference of two squares instead. $(4-\\sqrt3)(4+\\sqrt3)=16-3=13$, because the middle terms cancel. So multiply top and bottom by the same two terms with the opposite sign between them."
+    },
+    {
+     "k": "example",
+     "title": "Two terms on the bottom",
+     "q": "Write $\\dfrac{5+\\sqrt3}{4-\\sqrt3}$ in the form $a+b\\sqrt3$, where $a$ and $b$ are rational.",
+     "start": "The bottom is $4-\\sqrt3$, so multiply top and bottom by $4+\\sqrt3$. Rational means a whole number or a fraction.",
+     "lines": [
+      {
+       "w": "=\\dfrac{(5+\\sqrt3)(4+\\sqrt3)}{(4-\\sqrt3)(4+\\sqrt3)}",
+       "kind": "math",
+       "why": "Write this line out. It shows the method."
+      },
+      {
+       "w": "=\\dfrac{20+5\\sqrt3+4\\sqrt3+3}{16-3}",
+       "kind": "math",
+       "why": "Four products on top. A difference of two squares underneath."
+      },
+      {
+       "w": "=\\dfrac{23+9\\sqrt3}{13}",
+       "kind": "math",
+       "why": "Collect like terms."
+      },
+      {
+       "w": "=\\dfrac{23}{13}+\\dfrac9{13}\\sqrt3",
+       "kind": "math",
+       "why": "Divide each term on top by 13 to match the form asked for."
+      }
+     ],
+     "answer": "$\\dfrac{23}{13}+\\dfrac9{13}\\sqrt3$",
+     "check": "Both are $2.968$ to 4 significant figures."
+    },
+    {
+     "k": "example",
+     "title": "Different surds",
+     "q": "Write $\\dfrac{\\sqrt3-1}{\\sqrt5-\\sqrt3}$ with a whole number on the bottom.",
+     "start": "Two terms on the bottom again. Change the sign between them: $\\sqrt5+\\sqrt3$.",
+     "lines": [
+      {
+       "w": "=\\dfrac{(\\sqrt3-1)(\\sqrt5+\\sqrt3)}{(\\sqrt5-\\sqrt3)(\\sqrt5+\\sqrt3)}",
+       "kind": "math",
+       "why": "Multiply top and bottom by the same thing."
+      },
+      {
+       "w": "=\\dfrac{\\sqrt{15}+3-\\sqrt5-\\sqrt3}{5-3}",
+       "kind": "math",
+       "why": "$\\sqrt3\\times\\sqrt5=\\sqrt{15}$ and $\\sqrt3\\times\\sqrt3=3$."
+      },
+      {
+       "w": "=\\dfrac{3+\\sqrt{15}-\\sqrt5-\\sqrt3}2",
+       "kind": "math",
+       "why": "None of these surds are like terms, so stop here."
+      }
+     ],
+     "answer": "$\\dfrac{3+\\sqrt{15}-\\sqrt5-\\sqrt3}2$",
+     "check": "Both are $1.452$ to 4 significant figures."
+    },
+    {
+     "k": "example",
+     "title": "An equation with surds in it",
+     "q": "Solve $x\\sqrt3=x+4$. Give your answer in the form $a+b\\sqrt3$.",
+     "start": "$x$ appears twice, so collect the $x$ terms and take $x$ out as a factor. $\\sqrt3$ is only a number.",
+     "lines": [
+      {
+       "w": "x\\sqrt3-x=4",
+       "kind": "math",
+       "why": "Take $x$ from both sides."
+      },
+      {
+       "w": "x(\\sqrt3-1)=4",
+       "kind": "math",
+       "why": "Common factor $x$."
+      },
+      {
+       "w": "x=\\dfrac4{\\sqrt3-1}",
+       "kind": "math",
+       "why": "Divide by the bracket."
+      },
+      {
+       "w": "=\\dfrac{4(\\sqrt3+1)}{(\\sqrt3-1)(\\sqrt3+1)}=\\dfrac{4(\\sqrt3+1)}{2}",
+       "kind": "math",
+       "why": "Rationalise. $3-1=2$."
+      },
+      {
+       "w": "=2+2\\sqrt3",
+       "kind": "math",
+       "why": "$4\\div2=2$, times each term."
+      }
+     ],
+     "answer": "$x=2+2\\sqrt3$",
+     "check": "$x\\sqrt3=2\\sqrt3+6$, and $x+4=6+2\\sqrt3$."
+    },
+    {
+     "k": "text",
+     "t": "To add or take away surds from a fraction, use a common denominator as usual: $\\dfrac{\\sqrt2+\\sqrt6}2-\\sqrt2=\\dfrac{\\sqrt2+\\sqrt6}2-\\dfrac{2\\sqrt2}2=\\dfrac{\\sqrt6-\\sqrt2}2$."
+    },
+    {
+     "k": "text",
+     "t": "A calculator gives surd answers in this form. Use it to check. When the question says “show detailed reasoning” or “show that”, the multiplying line must still be on the page."
+    }
+   ]
+  },
+  {
+   "id": "coefficients",
+   "title": "Identities and comparing coefficients",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An identity is true for every value of $x$. If two polynomials are equal for every $x$, then their coefficients must match, power by power."
+    },
+    {
+     "k": "derive",
+     "title": "Why the coefficients must match",
+     "lines": [
+      {
+       "w": "ax^2+bx+c\\equiv px^2+qx+r",
+       "kind": "math",
+       "why": "Suppose this holds for every $x$."
+      },
+      {
+       "w": "x=0:\\quad c=r",
+       "kind": "math",
+       "why": "Only the constants survive."
+      },
+      {
+       "w": "ax^2+bx\\equiv px^2+qx",
+       "kind": "math",
+       "why": "Take the equal constants from both sides."
+      },
+      {
+       "w": "ax+b\\equiv px+q\\quad(x\\ne0)",
+       "kind": "math",
+       "why": "Divide by $x$. This still holds however close $x$ is to 0."
+      },
+      {
+       "w": "So $b=q$, and then $a=p$.",
+       "kind": "text",
+       "why": "As $x$ gets close to 0, the left side gets close to $b$ and the right side to $q$. They are always equal, so $b=q$. What is left is $ax\\equiv px$."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This gives you a method. Write what you want with unknown letters, expand it, and match each power. Match the constant and the highest power first, because each usually has only one unknown."
+    },
+    {
+     "k": "example",
+     "title": "Unknown coefficients",
+     "q": "Find $A$, $B$ and $C$ so that $2x^2-5x+9\\equiv A(x-1)^2+B(x-1)+C$.",
+     "start": "Expand the right side and collect powers of $x$. Then compare.",
+     "lines": [
+      {
+       "w": "A(x^2-2x+1)+Bx-B+C",
+       "kind": "math",
+       "why": "Square the bracket before multiplying by $A$."
+      },
+      {
+       "w": "=Ax^2+(B-2A)x+(A-B+C)",
+       "kind": "math",
+       "why": "Collect the terms in $x^2$, the terms in $x$ and the constants."
+      },
+      {
+       "w": "x^2:\\quad A=2",
+       "kind": "math",
+       "why": "Compare with $2x^2$."
+      },
+      {
+       "w": "x:\\quad B-2A=-5\\ \\Rightarrow\\ B=-5+4=-1",
+       "kind": "math",
+       "why": "Use $A=2$."
+      },
+      {
+       "w": "\\text{constant}:\\quad A-B+C=9\\ \\Rightarrow\\ 2+1+C=9\\ \\Rightarrow\\ C=6",
+       "kind": "math",
+       "why": "$-B$ is $+1$."
+      }
+     ],
+     "answer": "$A=2,\\ B=-1,\\ C=6$",
+     "check": "At $x=2$: $8-10+9=7$, and $2-1+6=7$."
+    },
+    {
+     "k": "text",
+     "t": "A power that is missing has coefficient 0. For example, $x^3-8$ is $x^3+0x^2+0x-8$. Those zeros are equations you can use."
+    },
+    {
+     "k": "text",
+     "t": "Often you need only one term of a product. Do not expand everything. List the pairs whose powers add up to the power you want."
+    },
+    {
+     "k": "example",
+     "title": "One coefficient from a product",
+     "q": "Find the coefficient of $x^2$ in $(2+3x-x^2)(4-x+5x^2)$.",
+     "start": "$x^2$ comes from constant times $x^2$, from $x$ times $x$, and from $x^2$ times constant.",
+     "lines": [
+      {
+       "w": "2\\times5x^2=10x^2",
+       "kind": "math",
+       "why": "Constant from the first bracket, $x^2$ from the second."
+      },
+      {
+       "w": "3x\\times(-x)=-3x^2",
+       "kind": "math",
+       "why": "$x$ from each."
+      },
+      {
+       "w": "-x^2\\times4=-4x^2",
+       "kind": "math",
+       "why": "$x^2$ from the first, constant from the second."
+      },
+      {
+       "w": "10-3-4=3",
+       "kind": "math",
+       "why": "Add the coefficients."
+      }
+     ],
+     "answer": "$3$",
+     "check": "Expanding fully gives $8+10x+3x^2+16x^3-5x^4$."
+    },
+    {
+     "k": "example",
+     "title": "An unknown in the product",
+     "q": "The expansion of $(a+bx)(2-3x+\\dots)$ begins $10-9x$. Find $a$ and $b$.",
+     "start": "Work out the constant and the $x$ term of the product, then match each one.",
+     "lines": [
+      {
+       "w": "2a=10\\ \\Rightarrow\\ a=5",
+       "kind": "math",
+       "why": "The constant comes only from $a\\times2$."
+      },
+      {
+       "w": "-3a+2b=-9",
+       "kind": "math",
+       "why": "The $x$ term comes from $a\\times(-3x)$ and from $bx\\times2$."
+      },
+      {
+       "w": "-15+2b=-9\\ \\Rightarrow\\ 2b=6\\ \\Rightarrow\\ b=3",
+       "kind": "math",
+       "why": "Put in $a=5$ and add 15 to both sides."
+      }
+     ],
+     "answer": "$a=5,\\ b=3$",
+     "check": "$(5+3x)(2-3x)=10-15x+6x+\\dots=10-9x+\\dots$"
+    },
+    {
+     "k": "text",
+     "t": "If a bracket has negative powers, a constant can come from pairs that cancel. In $(2x^2+5)\\left(3-\\dfrac4{x^2}\\right)$ the constant term is $5\\times3$ and $2x^2\\times\\left(-\\dfrac4{x^2}\\right)$ together, which is $15-8=7$."
+    },
+    {
+     "k": "example",
+     "title": "Replacing the letter in a series",
+     "q": "Find the coefficient of $y^3$ when $x=y-2y^2$ is put into $1+4x+5x^2+6x^3$.",
+     "start": "Each power of $x$ becomes a power of $(y-2y^2)$. Find only the $y^3$ part of each.",
+     "lines": [
+      {
+       "w": "4x=4y-8y^2",
+       "kind": "math",
+       "why": "No $y^3$ here."
+      },
+      {
+       "w": "x^2=(y-2y^2)^2=y^2-4y^3+4y^4",
+       "kind": "math",
+       "why": "So $5x^2$ gives $-20y^3$."
+      },
+      {
+       "w": "x^3=(y-2y^2)^3=y^3+\\dots",
+       "kind": "math",
+       "why": "The lowest term is $y\\times y\\times y$. All the others have higher powers. So $6x^3$ gives $6y^3$."
+      },
+      {
+       "w": "-20+6=-14",
+       "kind": "math",
+       "why": "Add the two parts."
+      }
+     ],
+     "answer": "$-14$",
+     "check": "Higher powers of $x$ would start at $y^4$, so nothing else could add to it."
+    }
+   ]
+  },
+  {
+   "id": "division",
+   "title": "Dividing a polynomial",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$17\\div5$ is 3 remainder 2, which means $17=5\\times3+2$. Polynomials divide in the same way. Dividing by a linear expression (one with highest power 1), the remainder is a number."
+    },
+    {
+     "k": "result",
+     "name": "Division by a linear expression",
+     "tex": "\\mathrm f(x)\\equiv(x-a)\\,\\mathrm q(x)+r",
+     "t": "$\\mathrm q(x)$ is the quotient. Its degree is one less than the degree of $\\mathrm f(x)$. $r$ is the remainder. If $r=0$, then $(x-a)$ is a factor.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "A cubic divided by a linear factor leaves a quadratic. So you know the shape of the answer before you start. The quickest method is to write that shape with letters and compare coefficients."
+    },
+    {
+     "k": "example",
+     "title": "Division by comparing coefficients",
+     "q": "$(x-3)$ is a factor of $2x^3+x^2-25x+12$. Write the cubic as $(x-3)$ times a quadratic.",
+     "start": "Call the quadratic $ax^2+bx+c$. Find $a$ from the $x^3$ term, $c$ from the constant and $b$ last.",
+     "lines": [
+      {
+       "w": "2x^3+x^2-25x+12\\equiv(x-3)(ax^2+bx+c)",
+       "kind": "math",
+       "why": "A linear factor times a quadratic."
+      },
+      {
+       "w": "x^3:\\quad a=2",
+       "kind": "math",
+       "why": "$x^3$ comes only from $x\\times ax^2$."
+      },
+      {
+       "w": "\\text{constant}:\\quad-3c=12\\ \\Rightarrow\\ c=-4",
+       "kind": "math",
+       "why": "The constant comes only from $-3\\times c$."
+      },
+      {
+       "w": "x^2:\\quad b-3a=1\\ \\Rightarrow\\ b=1+6=7",
+       "kind": "math",
+       "why": "$x^2$ comes from $x\\times bx$ and from $-3\\times ax^2$."
+      },
+      {
+       "w": "x:\\quad c-3b=-4-21=-25",
+       "kind": "math",
+       "why": "You have not used the $x$ term, so it is a free check. It matches."
+      },
+      {
+       "w": "2x^3+x^2-25x+12=(x-3)(2x^2+7x-4)",
+       "kind": "math",
+       "why": "Write the product. The quadratic alone is not the answer."
+      }
+     ],
+     "answer": "$(x-3)(2x^2+7x-4)$",
+     "check": "At $x=1$: $2+1-25+12=-10$, and $(-2)(5)=-10$."
+    },
+    {
+     "k": "text",
+     "t": "Long division does the same job, and either method earns full marks. Here it is on the same cubic. At each stage, divide the first term by $x$, multiply back and subtract."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What is left",
+      "Divide its first term by $x$",
+      "Multiply by $(x-3)$",
+      "Subtract"
+     ],
+     "rows": [
+      [
+       "$2x^3+x^2-25x+12$",
+       "$2x^2$",
+       "$2x^3-6x^2$",
+       "$7x^2-25x+12$"
+      ],
+      [
+       "$7x^2-25x+12$",
+       "$7x$",
+       "$7x^2-21x$",
+       "$-4x+12$"
+      ],
+      [
+       "$-4x+12$",
+       "$-4$",
+       "$-4x+12$",
+       "$0$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The middle column gives the quotient, $2x^2+7x-4$, and the last entry is the remainder. Most slips are in the subtracting: $x^2-(-6x^2)=7x^2$."
+    },
+    {
+     "k": "example",
+     "title": "A missing term and a remainder",
+     "q": "Divide $x^3-4x+7$ by $(x+2)$.",
+     "start": "There is no $x^2$ term. Write it as $0x^2$ so that nothing slides into the wrong place.",
+     "lines": [
+      {
+       "w": "x^3+0x^2-4x+7\\equiv(x+2)(x^2+bx+c)+r",
+       "kind": "math",
+       "why": "The $x^3$ term shows that the quadratic starts with $x^2$. It may not divide exactly, so include $r$."
+      },
+      {
+       "w": "x^2:\\quad b+2=0\\ \\Rightarrow\\ b=-2",
+       "kind": "math",
+       "why": "From $x\\times bx$ and $2\\times x^2$."
+      },
+      {
+       "w": "x:\\quad c+2b=-4\\ \\Rightarrow\\ c=0",
+       "kind": "math",
+       "why": "$c-4=-4$."
+      },
+      {
+       "w": "\\text{constant}:\\quad2c+r=7\\ \\Rightarrow\\ r=7",
+       "kind": "math",
+       "why": "The remainder joins the constants, so find it last."
+      },
+      {
+       "w": "x^3-4x+7=(x+2)(x^2-2x)+7",
+       "kind": "math",
+       "why": "Quotient $x^2-2x$, remainder 7."
+      }
+     ],
+     "answer": "Quotient $x^2-2x$, remainder $7$",
+     "check": "At $x=1$: $1-4+7=4$, and $3\\times(-1)+7=4$."
+    }
+   ]
+  },
+  {
+   "id": "factortheorem",
+   "title": "The factor theorem",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "There is a fast way to test whether something is a factor, with no dividing at all."
+    },
+    {
+     "k": "derive",
+     "title": "Where it comes from",
+     "lines": [
+      {
+       "w": "\\mathrm f(x)\\equiv(x-a)\\,\\mathrm q(x)+r",
+       "kind": "math",
+       "why": "Division by $(x-a)$. It is true for every $x$."
+      },
+      {
+       "w": "\\mathrm f(a)=(a-a)\\,\\mathrm q(a)+r=r",
+       "kind": "math",
+       "why": "Choose $x=a$. The bracket becomes 0 and removes the quotient. So $\\mathrm f(a)$ is the remainder."
+      },
+      {
+       "w": "If $\\mathrm f(a)=0$, the remainder is 0, so $(x-a)$ is a factor.",
+       "kind": "text",
+       "why": "That is what being a factor means."
+      },
+      {
+       "w": "If $(x-a)$ is a factor, the remainder is 0, so $\\mathrm f(a)=0$.",
+       "kind": "text",
+       "why": "The argument also runs backwards. That is why the symbol $\\Leftrightarrow$ is used: each side gives the other."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Factor theorem",
+     "tex": "\\mathrm f(a)=0\\ \\Leftrightarrow\\ (x-a)\\text{ is a factor of }\\mathrm f(x)\\qquad\\mathrm f\\!\\left(\\tfrac ba\\right)=0\\ \\Leftrightarrow\\ (ax-b)\\text{ is a factor of }\\mathrm f(x)",
+     "t": "It is not in the formulae booklet. In both forms, you put in the value of $x$ that makes the bracket 0.",
+     "status": "learn"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Bracket",
+      "Make it 0",
+      "Put in"
+     ],
+     "rows": [
+      [
+       "$(x-3)$",
+       "$x-3=0$",
+       "$x=3$"
+      ],
+      [
+       "$(x+2)$",
+       "$x+2=0$",
+       "$x=-2$"
+      ],
+      [
+       "$(2x-5)$",
+       "$2x-5=0$",
+       "$x=\\frac52$"
+      ],
+      [
+       "$(3x+1)$",
+       "$3x+1=0$",
+       "$x=-\\frac13$"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "The value of f(a) as a remainder",
+     "t": "The curve is $y=2x^3-9x^2+7x+6$. Drag $a$. The height of the point is $\\mathrm f(a)$, the remainder when you divide by $(x-a)$. It is 0 at $a=-0.5$, $a=2$ and $a=3$, where the curve meets the $x$-axis. Those give the factors $(2x+1)$, $(x-2)$ and $(x-3)$.",
+     "x": [
+      -2,
+      5
+     ],
+     "y": [
+      -16,
+      16
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -1,
+       "max": 4,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "2*x^3-9*x^2+7*x+6"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "2*a^3-9*a^2+7*a+6",
+       "label": "P"
+      }
+     ],
+     "read": [
+      {
+       "label": "f(a)",
+       "value": "2*a^3-9*a^2+7*a+6"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In some examples below, letters beside a line show where marks usually fall. M1 is a mark for a correct method. A1 is a mark for an accurate result that follows from it. B1 is a mark that stands on its own."
+    },
+    {
+     "k": "example",
+     "title": "Showing that a bracket is a factor",
+     "q": "$\\mathrm f(x)=2x^3+x^2-x+3$. Use the factor theorem to show that $(2x+3)$ is a factor of $\\mathrm f(x)$.",
+     "start": "Solve $2x+3=0$ to find what to put in. Then show the numbers, because the result is already printed.",
+     "lines": [
+      {
+       "w": "2x+3=0\\ \\Rightarrow\\ x=-\\tfrac32",
+       "kind": "math",
+       "why": "This is the value that makes the bracket 0."
+      },
+      {
+       "w": "\\mathrm f\\!\\left(-\\tfrac32\\right)=2\\left(-\\tfrac32\\right)^3+\\left(-\\tfrac32\\right)^2-\\left(-\\tfrac32\\right)+3",
+       "kind": "math",
+       "why": "Write the substitution in full, with brackets round the negative number."
+      },
+      {
+       "w": "=-\\tfrac{27}4+\\tfrac94+\\tfrac32+3=0",
+       "kind": "math",
+       "why": "$\\left(-\\frac32\\right)^3=-\\frac{27}8$. Show each term worked out, and show that the total is 0."
+      },
+      {
+       "w": "$\\mathrm f\\!\\left(-\\tfrac32\\right)=0$, so by the factor theorem $(2x+3)$ is a factor of $\\mathrm f(x)$.",
+       "kind": "text",
+       "why": "Finish with a sentence that links the 0 to the factor.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "Multiplying out, $(2x+3)(x^2-x+1)=2x^3+x^2-x+3$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing only “$\\mathrm f\\left(-\\frac32\\right)=0$”",
+     "right": "Show the numbers going in, then $=0$, then the conclusion",
+     "why": "The question has told you the answer. The mark is for evidence that you checked it."
+    },
+    {
+     "k": "example",
+     "title": "Finding an unknown constant",
+     "q": "$(x+4)$ is a factor of $x^3+px^2-10x+8$. Find $p$.",
+     "start": "“Is a factor” means the value at $x=-4$ is 0. That gives an equation for $p$.",
+     "lines": [
+      {
+       "w": "(-4)^3+p(-4)^2-10(-4)+8=0",
+       "kind": "math",
+       "why": "Put in $x=-4$ and make it equal to 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "-64+16p+40+8=0",
+       "kind": "math",
+       "why": "$(-4)^3=-64$ and $(-4)^2=16$."
+      },
+      {
+       "w": "16p=16\\ \\Rightarrow\\ p=1",
+       "kind": "math",
+       "why": "$-64+40+8=-16$. Add 16, then divide by 16.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$p=1$",
+     "check": "$x^3+x^2-10x+8=(x+4)(x^2-3x+2)$, and $4\\times2=8$."
+    },
+    {
+     "k": "example",
+     "title": "Two unknown constants",
+     "q": "$(x-1)$ and $(x+2)$ are both factors of $2x^3+ax^2+bx-6$. Find $a$ and $b$.",
+     "start": "Each factor gives one equation. Two unknowns need two equations.",
+     "lines": [
+      {
+       "w": "2+a+b-6=0\\ \\Rightarrow\\ a+b=4",
+       "kind": "math",
+       "why": "Put in $x=1$."
+      },
+      {
+       "w": "2(-8)+4a-2b-6=0\\ \\Rightarrow\\ 4a-2b=22",
+       "kind": "math",
+       "why": "Put in $x=-2$. $-16-6=-22$."
+      },
+      {
+       "w": "2a-b=11",
+       "kind": "math",
+       "why": "Divide every term by 2."
+      },
+      {
+       "w": "3a=15\\ \\Rightarrow\\ a=5",
+       "kind": "math",
+       "why": "Add this to $a+b=4$. The $b$ terms cancel."
+      },
+      {
+       "w": "b=4-5=-1",
+       "kind": "math",
+       "why": "Use $a+b=4$."
+      }
+     ],
+     "answer": "$a=5,\\ b=-1$",
+     "check": "$(x-1)(x+2)(2x+3)=2x^3+5x^2-x-6$."
+    },
+    {
+     "k": "text",
+     "t": "The number put in can be a letter. For $\\mathrm f(x)=x^3-3kx^2+2k^2x$, put $x=k$. This gives $k^3-3k^3+2k^3=0$, so $(x-k)$ is a factor."
+    }
+   ]
+  },
+  {
+   "id": "cubic",
+   "title": "Factorising a cubic completely",
+   "codes": [
+    "1.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Now put the pieces together: find one linear factor, divide it out, then factorise the quadratic that is left."
+    },
+    {
+     "k": "steps",
+     "title": "To factorise a cubic",
+     "items": [
+      "Take out any common factor first. In an equation equal to 0, you can also divide every term by a number.",
+      "Find one linear factor. Use the one you are given, or test values with the factor theorem.",
+      "Write the cubic as that factor times a quadratic, and find the quadratic.",
+      "Factorise the quadratic if you can.",
+      "Write every factor in one product. If you are solving, set each factor equal to 0."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Which values should you test? In $(x-2)(x-3)(2x+1)$ the constants multiply to 6, the constant of the cubic. So whole-number roots must divide the constant. For a constant of 6, try $\\pm1,\\pm2,\\pm3,\\pm6$. A root such as $-\\frac12$ comes from a factor like $(2x+1)$, where the 2 divides the coefficient of $x^3$."
+    },
+    {
+     "k": "example",
+     "title": "Finding the first factor yourself",
+     "q": "Factorise $2x^3-9x^2+7x+6$ completely.",
+     "start": "No factor is given. Test small numbers that divide 6.",
+     "lines": [
+      {
+       "w": "\\mathrm f(1)=2-9+7+6=6",
+       "kind": "math",
+       "why": "Not 0, so $(x-1)$ is not a factor."
+      },
+      {
+       "w": "\\mathrm f(2)=16-36+14+6=0",
+       "kind": "math",
+       "why": "So $(x-2)$ is a factor."
+      },
+      {
+       "w": "2x^3-9x^2+7x+6=(x-2)(2x^2+bx-3)",
+       "kind": "math",
+       "why": "$x\\times2x^2=2x^3$ and $-2\\times(-3)=6$. Only $b$ is unknown.",
+       "mark": "M1"
+      },
+      {
+       "w": "x^2:\\quad b-4=-9\\ \\Rightarrow\\ b=-5",
+       "kind": "math",
+       "why": "From $x\\times bx$ and $-2\\times2x^2$. Check with $x$: $-3-2b=-3+10=7$."
+      },
+      {
+       "w": "=(x-2)(2x^2-5x-3)",
+       "kind": "math",
+       "why": "Show this line. In a detailed reasoning question the quadratic must be seen.",
+       "mark": "A1"
+      },
+      {
+       "w": "=(x-2)(2x+1)(x-3)",
+       "kind": "math",
+       "why": "$2\\times(-3)=-6$. The numbers $-6$ and $1$ add to $-5$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(x-2)(2x+1)(x-3)$",
+     "check": "The constants multiply to $-2\\times1\\times(-3)=6$, and $x\\times2x\\times x=2x^3$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Roots $2$, $3$ and $-\\frac12$ from a calculator, so $(x-2)(x-3)\\left(x+\\frac12\\right)$",
+     "right": "$(x-2)(x-3)(2x+1)$",
+     "why": "Your product starts with $x^3$, but the cubic starts with $2x^3$. A factor of 2 is missing. The root $-\\frac12$ gives $2x=-1$, so the factor is $(2x+1)$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Dividing by $\\left(x+\\frac12\\right)$ to get $2x^2-10x+12$, then writing $(2x+1)(2x^2-10x+12)$",
+     "right": "$(2x+1)(x^2-5x+6)$",
+     "why": "If you double one factor you must halve the other. Otherwise the product is twice as big as it should be."
+    },
+    {
+     "k": "text",
+     "t": "A factor can appear twice. $x^3+x^2-8x-12=(x+2)(x^2-x-6)=(x+2)(x+2)(x-3)$, so write $(x+2)^2(x-3)$. The equation then has only two different solutions, $-2$ and $3$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the quadratic will not factorise into whole numbers. Leave it as a quadratic unless you are asked to solve. The quadratics page shows how to decide whether it has any roots."
+    },
+    {
+     "k": "example",
+     "title": "Solving a cubic hidden in powers",
+     "q": "Solve $8^y-5\\times4^y+2^{y+2}=0$.",
+     "start": "With $x=2^y$ this is the cubic $x^3-5x^2+4x$ from the section on matching bases.",
+     "lines": [
+      {
+       "w": "x^3-5x^2+4x=0",
+       "kind": "math",
+       "why": "Replace $2^y$ with $x$."
+      },
+      {
+       "w": "x(x^2-5x+4)=0",
+       "kind": "math",
+       "why": "$x$ is a common factor. Take it out, and do not divide by it."
+      },
+      {
+       "w": "x(x-1)(x-4)=0",
+       "kind": "math",
+       "why": "$-1\\times(-4)=4$ and $-1-4=-5$."
+      },
+      {
+       "w": "x=0,\\quad x=1,\\quad x=4",
+       "kind": "math",
+       "why": "Each factor in turn is 0."
+      },
+      {
+       "w": "$2^y=0$ has no solution, because $2^y>0$ for every $y$.",
+       "kind": "text",
+       "why": "Give the reason when you reject a value."
+      },
+      {
+       "w": "2^y=1\\ \\Rightarrow\\ y=0,\\qquad2^y=4\\ \\Rightarrow\\ y=2",
+       "kind": "math",
+       "why": "$2^0=1$ and $2^2=4$. Go back to the letter in the question."
+      }
+     ],
+     "answer": "$y=0$ or $y=2$",
+     "check": "$y=2$: $64-80+16=0$. $y=0$: $1-5+4=0$."
+    },
+    {
+     "k": "example",
+     "title": "Cancelling with a cubic",
+     "q": "Simplify fully $\\dfrac{2x^3-9x^2+7x+6}{x^2-5x+6}$.",
+     "start": "Factorise the easier one first. Its factors are probably on the top as well.",
+     "lines": [
+      {
+       "w": "x^2-5x+6=(x-2)(x-3)",
+       "kind": "math",
+       "why": "$-2\\times(-3)=6$ and $-2-3=-5$."
+      },
+      {
+       "w": "2x^3-9x^2+7x+6=(x-2)(x-3)(2x+1)",
+       "kind": "math",
+       "why": "Test $x=2$ and $x=3$ in the cubic. Both give 0. Then match the first and last terms."
+      },
+      {
+       "w": "\\dfrac{(x-2)(x-3)(2x+1)}{(x-2)(x-3)}=2x+1",
+       "kind": "math",
+       "why": "Cancel the two whole brackets."
+      }
+     ],
+     "answer": "$2x+1$",
+     "check": "At $x=1$: $\\frac62=3$, and $2+1=3$."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Simplify powers",
+    "asked": "“Simplify fully”, “express in the form $kx^n$”, or “write as a single power of $x$”.",
+    "do": [
+     "Turn every root into a fractional power.",
+     "Give the outside power to every factor in a bracket, including the number.",
+     "Put the numbers together and the powers of each letter together.",
+     "Work out any number that can still be worked out, such as $\\frac{54}9$."
+    ],
+    "refs": [
+     "p1-jun2025 1(a)",
+     "p1-jun2025 1(b)",
+     "p1-jun2025 1(d)",
+     "p1-nov2020 2(b)",
+     "p2-specimen 1(b)",
+     "p3-jun2024 1(a)"
+    ]
+   },
+   {
+    "name": "Multiply square roots",
+    "asked": "“Simplify $\\sqrt{\\dots}\\times\\sqrt{\\dots}$”.",
+    "do": [
+     "Put everything under one root.",
+     "Multiply the numbers and add the powers.",
+     "Root the number and halve the power. Do not write $\\pm$."
+    ],
+    "refs": [
+     "p1-jun2025 1(c)",
+     "p1-nov2020 2(a)",
+     "p2-specimen 1(a)"
+    ]
+   },
+   {
+    "name": "Same base",
+    "asked": "“Write as a single power of 3”, or an equation with numbers such as 9, 27 or $\\frac1{81}$.",
+    "do": [
+     "Write every number as a power of the same small base.",
+     "If terms are added, collect them like any like terms.",
+     "For an equation, make both sides one power, then set the powers equal."
+    ],
+    "refs": [
+     "p1-nov2020 2(c)",
+     "p2-jun2022 1(c)",
+     "p1-jun2022 5(a)(ii)",
+     "p1-jun2025 10(b)"
+    ]
+   },
+   {
+    "name": "Undo a fractional power",
+    "asked": "“Solve $(\\dots)^{\\frac mn}=\\dots$”.",
+    "do": [
+     "Raise both sides to the upside-down power, or undo it one step at a time.",
+     "Work out the number as root first, then power.",
+     "Write $\\pm$ at each step that undoes a square."
+    ],
+    "refs": [
+     "p2-jun2025 2(a)"
+    ]
+   },
+   {
+    "name": "Exact surd answers",
+    "asked": "“Give your answer in the form $a+b\\sqrt3$”, “exact”, or “surd form”. It is often the last line of a trigonometry, circle or calculus question.",
+    "do": [
+     "Take square factors out of every root.",
+     "If there is a surd on the bottom, multiply top and bottom by it, or by the two terms with the opposite sign.",
+     "Cancel a number only if it divides every term."
+    ],
+    "refs": [
+     "p3-jun2018 5(i)",
+     "p3-jun2018 5(iii)",
+     "p1-nov2021 10(b)",
+     "p3-specimen 8(a)",
+     "p3-specimen 8(b)",
+     "p2-jun2023 6(a)",
+     "p3-jun2023 10(b)"
+    ]
+   },
+   {
+    "name": "Show that a bracket is a factor",
+    "asked": "“Use the factor theorem to show that $(ax-b)$ is a factor”, or “show that $x=\\dots$ is a root”.",
+    "do": [
+     "Find the value that makes the bracket 0.",
+     "Write the substitution, then the value of each term, then $=0$.",
+     "Write the conclusion."
+    ],
+    "refs": [
+     "p1-jun2024 6(a)",
+     "p1-nov2021 4(a)",
+     "p2-jun2024 3(a)"
+    ]
+   },
+   {
+    "name": "Factorise a cubic",
+    "asked": "“Express $\\mathrm f(x)$ as a product of three linear factors”, “factorise completely”, or “hence express as a linear and a quadratic factor”.",
+    "do": [
+     "Write the factor you know times $(ax^2+bx+c)$.",
+     "Find $a$ and $c$ first, then $b$. Use the spare term as a check.",
+     "Factorise the quadratic.",
+     "Write the whole product on the last line."
+    ],
+    "refs": [
+     "p1-jun2018 6(i)",
+     "p1-jun2024 6(b)",
+     "p1-nov2021 4(b)",
+     "p2-jun2024 3(b)",
+     "p1-nov2020 12",
+     "p2-nov2020 2"
+    ]
+   },
+   {
+    "name": "Find an unknown constant",
+    "asked": "“Given that $(x-a)$ is a factor, find $q$”, or “find the values of $b$ and $c$” in an identity.",
+    "do": [
+     "A factor gives you $\\mathrm f(a)=0$, which is an equation.",
+     "For an identity, expand and match each power. Remember that a missing power has coefficient 0."
+    ],
+    "refs": [
+     "p3-jun2023 3(a)(ii)",
+     "p2-nov2021 8(a)",
+     "p1-jun2018 8(ii)",
+     "p3-jun2024 3(c)"
+    ]
+   },
+   {
+    "name": "Expand to reach a printed result",
+    "asked": "“Show that the expression can be written as …”.",
+    "do": [
+     "Start from the side with brackets.",
+     "Write every product before collecting terms.",
+     "End with a line that is exactly the printed result."
+    ],
+    "refs": [
+     "p2-jun2024 6(b)(i)",
+     "p1-nov2020 11(a)(i)",
+     "p3-nov2021 2(a)",
+     "p2-nov2020 5(b)"
+    ]
+   },
+   {
+    "name": "Whole-number algebra",
+    "asked": "“Prove that …” or “find the integer …”, with squares, even numbers or odd numbers.",
+    "do": [
+     "Expand squares in full, with the middle term.",
+     "Take out the factor you are trying to show.",
+     "For a difference of two squares, factorise and use factor pairs."
+    ],
+    "refs": [
+     "p1-jun2018 4",
+     "p1-jun2024 3(c)",
+     "p2-jun2018 5(iii)",
+     "p2-jun2019 6"
+    ]
+   },
+   {
+    "name": "Remove a letter or make one the subject",
+    "asked": "“Show that $A=\\dots$” where a height has disappeared, or an equation with the unknown on the bottom of a fraction.",
+    "do": [
+     "Name any letter you bring in.",
+     "Use the given fact to make the unwanted letter the subject.",
+     "Substitute, then tidy one step at a time."
+    ],
+    "refs": [
+     "p1-nov2020 3(a)",
+     "p2-jun2019 5(a)",
+     "p2-jun2022 1(a)",
+     "p1-jun2018 10(iii)",
+     "p3-jun2022 4(a)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a bracket is a factor",
+    "write": "$\\mathrm f(2)=8-16+2+6=0$, so by the factor theorem $(x-2)$ is a factor of $\\mathrm f(x)$.",
+    "why": "It shows the numbers, the 0 and what the 0 proves. “$\\mathrm f(2)=0$” alone is only what a calculator says."
+   },
+   {
+    "for": "Why a value of a power is rejected",
+    "write": "$2^y=-3$ has no solution, because $2^y>0$ for all real $y$.",
+    "why": "It gives the fact that rules the value out. “Not possible” gives no reason."
+   },
+   {
+    "for": "Why there is no real solution of $x^2=-38$",
+    "write": "The square of a real number is never negative, so $x^2=-38$ has no real solutions.",
+    "why": "It states the property of squares that you are using."
+   },
+   {
+    "for": "Why a number is a multiple of 12",
+    "write": "$36n+12=12(3n+1)$, and $3n+1$ is an integer because $n$ is. So it is a multiple of 12.",
+    "why": "It shows the factor, and says that the other factor is a whole number."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Giving the outside power to the letter but not to the number: $(4x^2)^3=4x^6$",
+    "fix": "The number is in the bracket too: $(4x^2)^3=64x^6$.",
+    "refs": [
+     "p1-jun2025 1(b)",
+     "p3-jun2024 1(a)"
+    ]
+   },
+   {
+    "slip": "Treating a power as a multiplication: $125^{\\frac13}=\\frac{125}3$",
+    "fix": "A power of $\\frac13$ is a cube root, so it is 5.",
+    "refs": [
+     "p1-jun2025 1(d)"
+    ]
+   },
+   {
+    "slip": "Halving a number when taking its square root: $\\sqrt{36x^6}=18x^3$",
+    "fix": "Root the number, halve the power: $6x^3$.",
+    "refs": [
+     "p1-jun2025 1(c)"
+    ]
+   },
+   {
+    "slip": "Writing $\\pm$ when simplifying a root",
+    "fix": "$\\sqrt{\\phantom x}$ means the root that is not negative. Only an equation such as $x^2=9$ needs $\\pm$.",
+    "refs": [
+     "p1-nov2020 2(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out the negative answer when solving $x^2=49$",
+    "fix": "Both $7$ and $-7$ square to 49.",
+    "refs": [
+     "p2-jun2025 2(a)"
+    ]
+   },
+   {
+    "slip": "Stopping before a single power, at $4\\times2^{5k}$",
+    "fix": "4 is $2^2$, so finish with $2^{5k+2}$.",
+    "refs": [
+     "p1-nov2020 2(c)"
+    ]
+   },
+   {
+    "slip": "Writing $\\left(x+\\frac12\\right)$ in place of $(2x+1)$",
+    "fix": "Check that the first terms multiply to the first term of the cubic.",
+    "refs": [
+     "p1-jun2018 6(i)",
+     "p1-jun2024 6(b)"
+    ]
+   },
+   {
+    "slip": "Showing only $\\mathrm f(a)=0$ with no numbers",
+    "fix": "Write the substitution and each term.",
+    "refs": [
+     "p1-jun2024 6(a)",
+     "p1-nov2021 4(a)",
+     "p2-jun2024 3(a)"
+    ]
+   },
+   {
+    "slip": "Putting in $-2$ for the factor $(x-2)$",
+    "fix": "Solve $x-2=0$. Put in $+2$.",
+    "refs": [
+     "p3-jun2023 3(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Factorising $x^2+6x+9$ as $(x+3)(x-3)$",
+    "fix": "$(x+3)(x-3)=x^2-9$. The correct answer is $(x+3)^2$. Multiply back to check.",
+    "refs": [
+     "p2-jun2024 3(b)"
+    ]
+   },
+   {
+    "slip": "Finding the factors but never writing them as a product",
+    "fix": "Finish with one line: $\\mathrm f(x)=(\\dots)(\\dots)(\\dots)$.",
+    "refs": [
+     "p1-jun2024 6(b)"
+    ]
+   },
+   {
+    "slip": "Dividing only one term of a side",
+    "fix": "Divide every term, including the fractions and surds.",
+    "refs": [
+     "p3-jun2018 5(iii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Simplify $\\sqrt{6x}\\times\\sqrt{24x^5}$. What do you do first?",
+   "options": [
+    "Square both roots",
+    "Write it as $\\sqrt{6x\\times24x^5}$",
+    "Add to get $\\sqrt{6x+24x^5}$",
+    "Work out $\\sqrt6$ and $\\sqrt{24}$ as decimals"
+   ],
+   "right": 1,
+   "why": "Under one root you get $\\sqrt{144x^6}$, which is $12x^3$.",
+   "wrong": {
+    "0": "Squaring gives the square of the answer, not the answer.",
+    "2": "Roots combine over multiplying. This changes a product into a sum.",
+    "3": "The answer should be exact. Rounded decimals lose that."
+   }
+  },
+  {
+   "q": "Write $7\\times9^{2k}+2\\times81^k$ as a single power of 3. What do you do first?",
+   "options": [
+    "Multiply 7 by 9 to get $63^{2k}$",
+    "Add the numbers to get $9\\times90^{2k}$",
+    "Divide both terms by 9",
+    "Write $9^{2k}$ and $81^k$ as powers of 3"
+   ],
+   "right": 3,
+   "why": "Both become $3^{4k}$, so you have $7+2=9$ lots of $3^{4k}$, which is $3^{4k+2}$.",
+   "wrong": {
+    "0": "The power is on the 9 only, so the 7 cannot join it.",
+    "1": "Different bases cannot be added like this.",
+    "2": "That changes the value of the expression."
+   }
+  },
+  {
+   "q": "Solve $(2x-3)^{\\frac34}=27$. What do you do first?",
+   "options": [
+    "Raise both sides to the power $\\frac43$",
+    "Multiply both sides by $\\frac43$",
+    "Expand the bracket",
+    "Raise both sides to the power $\\frac34$"
+   ],
+   "right": 0,
+   "why": "$\\frac34\\times\\frac43=1$, so the power disappears. Then $2x-3=27^{\\frac43}=81$.",
+   "wrong": {
+    "1": "A power is not undone by multiplying.",
+    "2": "A bracket with a fractional power does not expand into a few terms.",
+    "3": "That multiplies the powers to $\\frac9{16}$. It does not remove them."
+   }
+  },
+  {
+   "q": "Write $\\dfrac{6}{3+\\sqrt5}$ in the form $a+b\\sqrt5$. What do you do first?",
+   "options": [
+    "Split it into $\\dfrac63+\\dfrac6{\\sqrt5}$",
+    "Multiply top and bottom by $\\sqrt5$",
+    "Multiply top and bottom by $3-\\sqrt5$",
+    "Multiply top and bottom by $3+\\sqrt5$"
+   ],
+   "right": 2,
+   "why": "The bottom becomes $9-5=4$, with no surd.",
+   "wrong": {
+    "0": "You can split the top of a fraction, but not the bottom.",
+    "1": "The bottom becomes $3\\sqrt5+5$, which still has a surd.",
+    "3": "The bottom becomes $14+6\\sqrt5$, which still has a surd."
+   }
+  },
+  {
+   "q": "Show that $(3x-2)$ is a factor of a cubic $\\mathrm f(x)$. What do you do first?",
+   "options": [
+    "Work out $\\mathrm f(2)$",
+    "Work out $\\mathrm f\\left(\\frac23\\right)$, showing the numbers",
+    "Work out $\\mathrm f\\left(-\\frac23\\right)$",
+    "Work out $\\mathrm f(0)$"
+   ],
+   "right": 1,
+   "why": "$3x-2=0$ when $x=\\frac23$. The total should be 0.",
+   "wrong": {
+    "0": "That tests the factor $(x-2)$.",
+    "2": "That tests the factor $(3x+2)$.",
+    "3": "That only gives the constant term."
+   }
+  },
+  {
+   "q": "Factorise $x^3-4x^2-7x+10$ completely. No factor is given. What do you do first?",
+   "options": [
+    "Take $x$ out of the first three terms and stop",
+    "Use the quadratic formula",
+    "Take the cube root of each term",
+    "Test $x=1$, $x=-1$, $x=2$ and so on in the cubic"
+   ],
+   "right": 3,
+   "why": "$x=1$ gives $1-4-7+10=0$, so $(x-1)$ is a factor. Then divide.",
+   "wrong": {
+    "0": "$x(x^2-4x-7)+10$ is not a product.",
+    "1": "The formula is for quadratics. You need a linear factor out first.",
+    "2": "Roots do not split over adding."
+   }
+  },
+  {
+   "q": "Make $x$ the subject of $y=\\dfrac{2x-1}{x+4}$. What do you do first?",
+   "options": [
+    "Multiply both sides by $(x+4)$",
+    "Cancel the $x$ on top with the $x$ below",
+    "Add 1 to both sides",
+    "Divide both sides by 2"
+   ],
+   "right": 0,
+   "why": "Then $xy+4y=2x-1$. Collect the $x$ terms and take $x$ out.",
+   "wrong": {
+    "1": "$x$ is a term here, not a factor of the top and bottom.",
+    "2": "The $-1$ is inside the fraction, so adding 1 does not remove it.",
+    "3": "It is allowed, but $x$ is still on the bottom of a fraction."
+   }
+  },
+  {
+   "q": "The expansion of $(1+2x-x^2)(3-x+4x^2)$ is needed only as far as finding the coefficient of $x^2$. What do you do first?",
+   "options": [
+    "Multiply $-x^2$ by $4x^2$",
+    "Multiply only $1$ by $4x^2$",
+    "List the three pairs of terms whose powers add to 2",
+    "Put $x=2$"
+   ],
+   "right": 2,
+   "why": "They are $1\\times4x^2$, $2x\\times(-x)$ and $-x^2\\times3$, which total $4-2-3=-1$.",
+   "wrong": {
+    "0": "That gives $x^4$.",
+    "1": "It is one of the pairs, but two more also make $x^2$.",
+    "3": "That gives the value of the whole product, not one coefficient."
+   }
+  },
+  {
+   "q": "Solve $x^3=9x$. What do you do first?",
+   "options": [
+    "Divide both sides by $x$",
+    "Take the cube root of both sides",
+    "Write $x^2=9$",
+    "Write $x^3-9x=0$ and factorise"
+   ],
+   "right": 3,
+   "why": "$x(x-3)(x+3)=0$ gives all three solutions: $0$, $3$ and $-3$.",
+   "wrong": {
+    "0": "This loses the solution $x=0$.",
+    "1": "The right side still contains $x$.",
+    "2": "This has already divided by $x$, so $x=0$ is lost."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$a^0$ and $a^{-n}$",
+   "back": "$1$ and $\\dfrac1{a^n}$, for $a\\ne0$. They are chosen so that the adding law still works.",
+   "status": "learn"
+  },
+  {
+   "front": "$a^{\\frac mn}$",
+   "back": "$\\left(\\sqrt[n]a\\right)^m$. The bottom is the root and the top is the power.",
+   "status": "learn"
+  },
+  {
+   "front": "$a^m\\times a^n$, $\\ \\dfrac{a^m}{a^n}$, $\\ (a^m)^n$",
+   "back": "$a^{m+n}$, $\\ a^{m-n}$, $\\ a^{mn}$. The first two need the same base.",
+   "status": "learn"
+  },
+  {
+   "front": "$(a+b)^2$ and $(a-b)^2$",
+   "back": "$a^2+2ab+b^2$ and $a^2-2ab+b^2$.",
+   "status": "derive"
+  },
+  {
+   "front": "$a^2-b^2$",
+   "back": "$(a-b)(a+b)$. It works for $9x^2-4$, for $9^k-4$ and for whole numbers.",
+   "status": "derive"
+  },
+  {
+   "front": "$(a+b)^3$",
+   "back": "$a^3+3a^2b+3ab^2+b^3$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\sqrt a\\times\\sqrt b$ and $\\sqrt a+\\sqrt b$",
+   "back": "The product is $\\sqrt{ab}$. The sum does not combine unless the surds match.",
+   "status": "learn"
+  },
+  {
+   "front": "Rationalise $\\dfrac1{a+\\sqrt b}$",
+   "back": "Multiply top and bottom by $a-\\sqrt b$. The bottom becomes $a^2-b$.",
+   "status": "derive"
+  },
+  {
+   "front": "Factor theorem",
+   "back": "$\\mathrm f(a)=0\\Leftrightarrow(x-a)$ is a factor. $\\mathrm f\\left(\\frac ba\\right)=0\\Leftrightarrow(ax-b)$ is a factor.",
+   "status": "learn"
+  },
+  {
+   "front": "How do you find the quadratic in a cubic?",
+   "back": "Write (known factor)$(ax^2+bx+c)$. Get $a$ from $x^3$, $c$ from the constant and $b$ from $x^2$. Check with $x$.",
+   "status": "learn"
+  },
+  {
+   "front": "When can you cancel in a fraction?",
+   "back": "Only when the thing multiplies the whole top and the whole bottom.",
+   "status": "learn"
+  },
+  {
+   "front": "$2^{x+3}$",
+   "back": "$8\\times2^x$.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 3": [
+   "factorise",
+   "surds"
+  ],
+  "p1-jun2018 4": [
+   "expand",
+   "factorise"
+  ],
+  "p1-jun2018 6(i)": [
+   "division",
+   "cubic"
+  ],
+  "p1-jun2018 8(ii)": [
+   "coefficients"
+  ],
+  "p1-jun2018 10(iii)": [
+   "rearrange",
+   "expand"
+  ],
+  "p1-jun2019 8(b)": [
+   "roots",
+   "rearrange"
+  ],
+  "p1-jun2022 5(a)(ii)": [
+   "samebase"
+  ],
+  "p1-jun2022 6(b)": [
+   "coefficients",
+   "expand"
+  ],
+  "p1-jun2022 11(b)": [
+   "indices",
+   "factorise"
+  ],
+  "p1-jun2023 2(a)(i)": [
+   "rearrange",
+   "surds"
+  ],
+  "p1-jun2023 2(b)": [
+   "samebase",
+   "factorise"
+  ],
+  "p1-jun2023 8(c)": [
+   "coefficients",
+   "factorise"
+  ],
+  "p1-jun2024 2(a)(i)": [
+   "roots"
+  ],
+  "p1-jun2024 3(c)": [
+   "expand",
+   "factorise"
+  ],
+  "p1-jun2024 6(a)": [
+   "factortheorem"
+  ],
+  "p1-jun2024 6(b)": [
+   "factortheorem",
+   "division",
+   "cubic"
+  ],
+  "p1-jun2025 1(a)": [
+   "roots"
+  ],
+  "p1-jun2025 1(b)": [
+   "roots"
+  ],
+  "p1-jun2025 1(c)": [
+   "surds",
+   "roots"
+  ],
+  "p1-jun2025 1(d)": [
+   "roots"
+  ],
+  "p1-jun2025 7(b)": [
+   "factortheorem",
+   "cubic"
+  ],
+  "p1-jun2025 8(b)": [
+   "coefficients"
+  ],
+  "p1-jun2025 10(b)": [
+   "samebase"
+  ],
+  "p1-jun2026 2(b)": [
+   "expand",
+   "factorise"
+  ],
+  "p1-jun2026 7(b)": [
+   "roots",
+   "indices"
+  ],
+  "p1-jun2026 7(c)": [
+   "coefficients"
+  ],
+  "p1-nov2020 1(a)": [
+   "expand"
+  ],
+  "p1-nov2020 2(a)": [
+   "surds"
+  ],
+  "p1-nov2020 2(b)": [
+   "roots",
+   "indices"
+  ],
+  "p1-nov2020 2(c)": [
+   "samebase"
+  ],
+  "p1-nov2020 3(a)": [
+   "rearrange",
+   "indices"
+  ],
+  "p1-nov2020 11(a)(i)": [
+   "expand",
+   "factorise"
+  ],
+  "p1-nov2020 12": [
+   "cubic",
+   "factortheorem"
+  ],
+  "p1-nov2021 4(a)": [
+   "factortheorem"
+  ],
+  "p1-nov2021 4(b)": [
+   "division",
+   "cubic"
+  ],
+  "p1-nov2021 4(c)": [
+   "samebase",
+   "cubic"
+  ],
+  "p1-nov2021 10(b)": [
+   "rationalise",
+   "rearrange"
+  ],
+  "p1-nov2021 11(a)": [
+   "factorise",
+   "expand"
+  ],
+  "p2-jun2018 5(iii)": [
+   "factorise"
+  ],
+  "p2-jun2019 5(a)": [
+   "surds",
+   "rearrange"
+  ],
+  "p2-jun2019 6": [
+   "samebase",
+   "factorise"
+  ],
+  "p2-jun2019 7": [
+   "expand",
+   "factorise"
+  ],
+  "p2-jun2022 1(a)": [
+   "rearrange"
+  ],
+  "p2-jun2022 1(b)": [
+   "indices",
+   "rearrange"
+  ],
+  "p2-jun2022 1(c)": [
+   "samebase"
+  ],
+  "p2-jun2023 6(a)": [
+   "surds"
+  ],
+  "p2-jun2023 6(b)(i)": [
+   "surds",
+   "rearrange"
+  ],
+  "p2-jun2024 1(b)": [
+   "roots"
+  ],
+  "p2-jun2024 3(a)": [
+   "factortheorem"
+  ],
+  "p2-jun2024 3(b)": [
+   "division",
+   "cubic"
+  ],
+  "p2-jun2024 6(b)(i)": [
+   "expand",
+   "surds"
+  ],
+  "p2-jun2024 6(b)(ii)": [
+   "surds"
+  ],
+  "p2-jun2025 2(a)": [
+   "roots"
+  ],
+  "p2-jun2025 6(a)(ii)": [
+   "factorise",
+   "cubic"
+  ],
+  "p2-jun2026 4(a)": [
+   "factortheorem"
+  ],
+  "p2-jun2026 4(b)": [
+   "cubic",
+   "division",
+   "factorise"
+  ],
+  "p2-jun2026 14(b)(ii)": [
+   "rearrange",
+   "indices"
+  ],
+  "p2-nov2020 2": [
+   "cubic",
+   "factortheorem"
+  ],
+  "p2-nov2020 5(b)": [
+   "expand",
+   "factorise"
+  ],
+  "p2-nov2021 8(a)": [
+   "coefficients"
+  ],
+  "p2-nov2021 8(b)": [
+   "factorise",
+   "rearrange"
+  ],
+  "p2-specimen 1(a)": [
+   "surds",
+   "roots"
+  ],
+  "p2-specimen 1(b)": [
+   "roots"
+  ],
+  "p3-jun2018 3": [
+   "factorise",
+   "expand"
+  ],
+  "p3-jun2018 4(i)(b)": [
+   "indices"
+  ],
+  "p3-jun2018 4(ii)": [
+   "expand",
+   "factorise"
+  ],
+  "p3-jun2018 5(i)": [
+   "rationalise"
+  ],
+  "p3-jun2018 5(iii)": [
+   "rearrange"
+  ],
+  "p3-jun2018 6(ii)": [
+   "surds"
+  ],
+  "p3-jun2019 4(c)": [
+   "surds"
+  ],
+  "p3-jun2022 4(a)": [
+   "rearrange",
+   "expand"
+  ],
+  "p3-jun2022 5(a)": [
+   "expand",
+   "rearrange"
+  ],
+  "p3-jun2023 3(a)(ii)": [
+   "factortheorem"
+  ],
+  "p3-jun2023 3(b)": [
+   "expand"
+  ],
+  "p3-jun2023 10(b)": [
+   "surds"
+  ],
+  "p3-jun2024 1(a)": [
+   "indices"
+  ],
+  "p3-jun2024 1(b)": [
+   "factorise"
+  ],
+  "p3-jun2024 3(c)": [
+   "coefficients"
+  ],
+  "p3-jun2025 4(a)": [
+   "expand",
+   "rearrange"
+  ],
+  "p3-nov2020 6(b)": [
+   "factorise",
+   "surds"
+  ],
+  "p3-nov2021 2(a)": [
+   "expand"
+  ],
+  "p3-nov2021 2(b)": [
+   "roots",
+   "indices"
+  ],
+  "p3-specimen 8(a)": [
+   "rationalise"
+  ],
+  "p3-specimen 8(b)": [
+   "rationalise",
+   "surds"
+  ]
+ }
+}

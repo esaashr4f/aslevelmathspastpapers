@@ -1,0 +1,2592 @@
+{
+ "id": "graphs",
+ "title": "Graphs and transformations",
+ "intro": "A graph turns an equation into a picture, so you can see how many solutions there are and where. This page shows how to sketch curves, read equations from them, and move or stretch them.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Expanding brackets, the laws of indices, surds, and factorising a cubic when you know one factor."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising, completing the square, and what the discriminant $b^2-4ac$ tells you."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving an inequality from a sketch and writing the answer in set notation."
+  }
+ ],
+ "sections": [
+  {
+   "id": "meaning",
+   "title": "What a graph is, and what a sketch must show",
+   "codes": [
+    "1.02m"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\mathrm{f}(x)$ is read “f of $x$”. It names a rule that turns a number $x$ into another number. If $\\mathrm{f}(x)=x^2-3$, then $\\mathrm{f}(4)=4^2-3=13$. Whatever is in the bracket replaces every $x$. So $\\mathrm{f}(2x)=(2x)^2-3=4x^2-3$."
+    },
+    {
+     "k": "def",
+     "term": "The graph of $y=\\mathrm{f}(x)$",
+     "t": "All the points $(x,y)$ whose coordinates make the equation $y=\\mathrm{f}(x)$ true, and no others."
+    },
+    {
+     "k": "text",
+     "t": "This definition does two jobs. To test whether a point is on a graph, put its coordinates into the equation. To find where a graph meets the $y$-axis put $x=0$, because every point there has $x=0$. For the $x$-axis put $y=0$."
+    },
+    {
+     "k": "example",
+     "title": "Show that a point is on two graphs",
+     "q": "Show that $P(\\sqrt2,\\,2\\sqrt2)$ is a point where the curves $y=x^3$ and $y=\\dfrac4x$ meet.",
+     "start": "A meeting point is on both curves. So test the coordinates in each equation separately.",
+     "lines": [
+      {
+       "w": "x^3=(\\sqrt2)^3=\\sqrt2\\times\\sqrt2\\times\\sqrt2=2\\sqrt2",
+       "kind": "math",
+       "why": "Put $x=\\sqrt2$ into the first equation. This is the $y$-coordinate of $P$."
+      },
+      {
+       "w": "\\dfrac4x=\\dfrac{4}{\\sqrt2}=\\dfrac{4\\sqrt2}{\\sqrt2\\times\\sqrt2}=\\dfrac{4\\sqrt2}{2}=2\\sqrt2",
+       "kind": "math",
+       "why": "Now the second equation. Multiply top and bottom by $\\sqrt2$ to clear the root below."
+      },
+      {
+       "w": "$P$ fits both equations, so it is on both curves. The curves meet at $P$.",
+       "kind": "text",
+       "why": "Finish with the statement you were asked to show."
+      }
+     ],
+     "answer": "Both equations give $y=2\\sqrt2$ when $x=\\sqrt2$",
+     "check": "On a calculator $\\sqrt2\\approx1.414$. Then $1.414^3\\approx2.83$ and $4\\div1.414\\approx2.83$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Command word",
+      "What it asks for"
+     ],
+     "rows": [
+      [
+       "Plot",
+       "Work out points and mark them accurately on a scale."
+      ],
+      [
+       "Sketch",
+       "The right shape with its key features labelled. No scale is needed."
+      ],
+      [
+       "Draw",
+       "An accurate version, usually on a grid you are given."
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "What to put on every sketch",
+     "items": [
+      "The right overall shape, including what happens far to the left and far to the right.",
+      "Every point where it meets an axis, labelled with its value.",
+      "The equation of any line it gets closer and closer to without meeting.",
+      "Turning points, if the question gives them or asks for them."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A graph also splits the plane. Points above the curve have $y>\\mathrm{f}(x)$. Points below it have $y<\\mathrm{f}(x)$. With $\\ge$ or $\\le$ the curve itself is included."
+    },
+    {
+     "k": "example",
+     "title": "Sketch a region",
+     "q": "Sketch and label the region $R$ where $y\\ge x+3$, $y\\le9-x^2$ and $x\\ge0$ are all true.",
+     "start": "Swap each sign for $=$ to get a boundary. Draw the three boundaries, then choose the correct side of each.",
+     "lines": [
+      {
+       "w": "y=9-x^2:\\ (0,9)\\text{ and }(3,0),\\qquad y=x+3:\\ (0,3)",
+       "kind": "math",
+       "why": "The curve is a $\\cap$ shape, because of the $-x^2$. The line has gradient 1."
+      },
+      {
+       "w": "9-x^2=x+3\\ \\Rightarrow\\ x^2+x-6=0",
+       "kind": "math",
+       "why": "Both have the same $y$ where they meet. Bring everything to one side."
+      },
+      {
+       "w": "(x+3)(x-2)=0\\ \\Rightarrow\\ x=2,\\ y=5",
+       "kind": "math",
+       "why": "Only $x\\ge0$ is wanted, so $x=-3$ is not needed. The corner is $(2,5)$."
+      },
+      {
+       "w": "Label $R$ in the closed region with corners $(0,3)$, $(0,9)$ and $(2,5)$.",
+       "kind": "text",
+       "why": "$R$ is above the line, below the curve and to the right of the $y$-axis."
+      }
+     ],
+     "answer": "The region between the line and the curve, from the $y$-axis to $(2,5)$",
+     "check": "Test a point inside, such as $(1,6)$. $6\\ge4$, $6\\le8$ and $1\\ge0$ are all true."
+    }
+   ]
+  },
+  {
+   "id": "polynomials",
+   "title": "Sketching a curve from its factors",
+   "codes": [
+    "1.02n"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Polynomial",
+     "t": "A sum of whole-number powers of $x$ with numbers in front, such as $x^3-9x+2$. The highest power is its degree. Degree 2 is a quadratic, 3 is a cubic and 4 is a quartic."
+    },
+    {
+     "k": "text",
+     "t": "Look at $y=(x+2)(x-1)(2x-5)$. A product is 0 only when one of its factors is 0. So the curve meets the $x$-axis at $x=-2$, $x=1$ and $x=\\frac52$ and nowhere else. At $x=0$, $y=2\\times(-1)\\times(-5)=10$."
+    },
+    {
+     "k": "text",
+     "t": "Next, the two ends. Multiplied out, the highest power is $x\\times x\\times2x=2x^3$. When $x$ is large this term is far bigger than all the others together. So it decides where the curve goes. $2x^3$ is large and positive on the right, and large and negative on the left."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Highest power",
+      "Far left, far right"
+     ],
+     "rows": [
+      [
+       "$x^2$ or $x^4$, positive number in front",
+       "Up on both sides"
+      ],
+      [
+       "$x^2$ or $x^4$, negative number in front",
+       "Down on both sides"
+      ],
+      [
+       "$x^3$, positive number in front",
+       "Down on the left, up on the right"
+      ],
+      [
+       "$x^3$, negative number in front",
+       "Up on the left, down on the right"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "What if a factor is squared? $(x-2)^2$ is positive on both sides of $x=2$, so it does not change the sign of $y$. The curve comes to the axis, touches it and turns back. A single factor does change sign, so the curve crosses. A cubed factor also changes sign, but $(x-2)^3$ is tiny near $x=2$, so the curve flattens as it crosses."
+    },
+    {
+     "k": "result",
+     "name": "Factors and the $x$-axis",
+     "tex": "\\begin{array}{ll}(x-p)&\\text{crosses at }x=p\\\\(x-p)^2&\\text{touches at }x=p\\\\(x-p)^3&\\text{crosses at }x=p\\text{ and is flat there}\\end{array}",
+     "t": "A root that comes from a squared factor is called a repeated root. It counts as two equal roots.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Two roots becoming one",
+     "t": "This is $y=(x+2)(x-2)(x-a)$. Drag $a$ to move one root. Watch the hump between two roots shrink as they come together. At $a=2$ and at $a=-2$ the curve only touches the axis there.",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -12,
+      12
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 0
+      }
+     ],
+     "curves": [
+      {
+       "y": "(x+2)*(x-2)*(x-a)"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "0",
+       "label": "a"
+      }
+     ],
+     "read": [
+      {
+       "label": "y-intercept",
+       "value": "4*a"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To sketch a polynomial",
+     "items": [
+      "Factorise it fully, if it is not factorised already.",
+      "Set each factor equal to 0 to find where the curve meets the $x$-axis. Note which factors are squared.",
+      "Put $x=0$ to find the $y$-intercept.",
+      "Use the highest power to decide the two ends.",
+      "Draw one smooth curve through these features and label every crossing."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A quartic with a repeated root",
+     "q": "Sketch $y=-x(x+1)(x-3)^2$, showing where it meets the axes.",
+     "start": "It is already factorised, so read off the roots. Then find the ends from the highest power.",
+     "lines": [
+      {
+       "w": "x=0,\\quad x=-1,\\quad x=3\\ \\text{(repeated)}",
+       "kind": "math",
+       "why": "Set each factor equal to 0. The factor $x-3$ is squared, so the curve touches at 3."
+      },
+      {
+       "w": "x=0:\\ y=0",
+       "kind": "math",
+       "why": "The $y$-intercept is the origin, which you already have."
+      },
+      {
+       "w": "-x\\times x\\times x^2=-x^4",
+       "kind": "math",
+       "why": "Multiply the highest power from each factor. $-x^4$ goes down on both sides."
+      },
+      {
+       "w": "Come up from the bottom left and cross at $-1$. Turn, and cross down through $0$. Turn again, rise to touch the axis at $3$ from below, then go down to the bottom right.",
+       "kind": "text",
+       "why": "Start from the left end and follow the roots in order. Between $0$ and $3$ the curve is below the axis, so it touches from below."
+      }
+     ],
+     "answer": "A curve with both ends down. It crosses at $(-1,0)$ and $(0,0)$ and touches at $(3,0)$",
+     "check": "Test between the roots. At $x=1$, $y=-1\\times2\\times4=-8$, below the axis. At $x=-\\frac12$, $y=\\frac12\\times\\frac12\\times12.25\\approx3.1$, above it."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(2x+3)$ gives a crossing at $x=3$ or $x=\\frac32$",
+     "right": "$2x+3=0$ gives $x=-\\frac32$",
+     "why": "Solve the factor equal to 0 each time. Do not read the number off the bracket."
+    },
+    {
+     "k": "text",
+     "t": "If the curve is not factorised, take out a common factor first. $y=x^3-9x=x(x^2-9)=x(x-3)(x+3)$. This curve has only odd powers of $x$. Changing $x$ to $-x$ then changes the sign of every term, so $y$ changes sign too. The curve looks the same after half a turn about the origin."
+    },
+    {
+     "k": "text",
+     "t": "With only even powers, such as $y=x^4-4x^2$, changing $x$ to $-x$ changes nothing. The left half is then a mirror image of the right half. Both facts are quick checks on a sketch."
+    },
+    {
+     "k": "example",
+     "title": "A quadratic with no crossings",
+     "q": "Sketch $y=2(x-3)^2+4$ and state its lowest point.",
+     "start": "This is completed square form, so the lowest point can be read off.",
+     "lines": [
+      {
+       "w": "(x-3)^2\\ge0",
+       "kind": "math",
+       "why": "A square is never negative. It is 0 only when $x=3$."
+      },
+      {
+       "w": "\\text{lowest point }(3,4)",
+       "kind": "math",
+       "why": "So $y$ is smallest at $x=3$, where $y=2\\times0+4=4$."
+      },
+      {
+       "w": "x=0:\\ y=2\\times9+4=22",
+       "kind": "math",
+       "why": "The $y$-intercept."
+      },
+      {
+       "w": "Draw a U shape with its lowest point at $(3,4)$, crossing the $y$-axis at $(0,22)$.",
+       "kind": "text",
+       "why": "The number in front, 2, is positive. The lowest height is 4, so the curve never reaches the $x$-axis."
+      }
+     ],
+     "answer": "U shape, lowest point $(3,4)$, $y$-intercept $22$",
+     "check": "$y=2x^2-12x+22$ has discriminant $144-176=-32<0$, so there are no crossings."
+    },
+    {
+     "k": "text",
+     "t": "The exact turning points of a cubic or a quartic need differentiation, which comes later. Unless a question asks for them, the shape and the crossings are what a sketch needs."
+    }
+   ]
+  },
+  {
+   "id": "from-graph",
+   "title": "Finding the equation from a graph",
+   "codes": [
+    "1.02n"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Going backwards, each crossing gives a factor. But the roots do not fix the curve. $y=(x-1)(x-5)$ and $y=3(x-1)(x-5)$ cross the $x$-axis at the same places, and one is three times as high. So put an unknown number $k$ in front. One more point on the graph gives $k$."
+    },
+    {
+     "k": "example",
+     "title": "A curved arch",
+     "q": "The height $h$ metres of an arch, $d$ metres from its left end, is modelled by a quadratic. The arch meets the ground at $d=0$ and $d=8$, and its highest point is $(4,12)$. Show that $h=k(8d-d^2)$ and find $k$.",
+     "start": "The two ground points are the roots, so they give the factors. The highest point has not been used, so it gives $k$.",
+     "lines": [
+      {
+       "w": "The curve meets the $d$-axis at $d=0$ and $d=8$, so $d$ and $(8-d)$ are factors.",
+       "kind": "text",
+       "why": "State the reason. The form is printed, so this is what is being tested."
+      },
+      {
+       "w": "h=k\\,d(8-d)=k(8d-d^2)",
+       "kind": "math",
+       "why": "Writing $8-d$ in place of $d-8$ only changes the sign of $k$."
+      },
+      {
+       "w": "12=k(8\\times4-4^2)=16k",
+       "kind": "math",
+       "why": "Put in $d=4$, $h=12$."
+      },
+      {
+       "w": "k=\\tfrac{12}{16}=\\tfrac34",
+       "kind": "math",
+       "why": "Divide by 16."
+      }
+     ],
+     "answer": "$h=\\frac34(8d-d^2)$",
+     "check": "At $d=8$, $h=\\frac34(64-64)=0$. The point $(8,0)$ could not have given $k$, because it only says $0=0$."
+    },
+    {
+     "k": "example",
+     "title": "A touch and a crossing",
+     "q": "A cubic curve touches the $x$-axis at $x=-1$, crosses it at $x=3$ and crosses the $y$-axis at $6$. Find its equation.",
+     "start": "A touch means a squared factor. Put $k$ in front, then use $(0,6)$.",
+     "lines": [
+      {
+       "w": "y=k(x+1)^2(x-3)",
+       "kind": "math",
+       "why": "Touching at $-1$ gives $(x+1)^2$. Crossing at 3 gives $(x-3)$. That makes degree 3."
+      },
+      {
+       "w": "6=k\\times1^2\\times(-3)=-3k",
+       "kind": "math",
+       "why": "Put in $x=0$, $y=6$."
+      },
+      {
+       "w": "k=-2",
+       "kind": "math",
+       "why": "Divide by $-3$."
+      },
+      {
+       "w": "y=-2(x+1)^2(x-3)",
+       "kind": "math",
+       "why": "Write the whole equation, not only $k$."
+      }
+     ],
+     "answer": "$y=-2(x+1)^2(x-3)$",
+     "check": "$k$ is negative, so the curve must go down on the right. It is above the axis at $x=0$ and next crosses at 3, going down. That fits."
+    },
+    {
+     "k": "example",
+     "title": "Which value of $a$ fits?",
+     "q": "Three graphs are each said to be $y=(x-a)(x+2)(x-3)$ for some $a$. Graph A crosses the $x$-axis at $-2$, $3$ and $5$. Graph B crosses at $-2$ and touches at $3$. Graph C crosses at $-1$, $3$ and $4$. For each, give $a$ or say that there is no value.",
+     "start": "Two of the factors never change. So every one of these curves must meet the axis at $-2$ and at $3$.",
+     "lines": [
+      {
+       "w": "Graph A: $-2$ and $3$ are there. The other root is $5$, so $a=5$.",
+       "kind": "text",
+       "why": "The factor $(x-a)$ gives the remaining root."
+      },
+      {
+       "w": "Graph B: it touches at $3$, so $3$ is a repeated root and $a=3$.",
+       "kind": "text",
+       "why": "The equation is then $y=(x+2)(x-3)^2$. The third root is there, but it equals one you already have."
+      },
+      {
+       "w": "Graph C: it does not meet the axis at $-2$, so there is no value of $a$.",
+       "kind": "text",
+       "why": "The factor $(x+2)$ is always in the equation, whatever $a$ is."
+      }
+     ],
+     "answer": "A: $a=5$. B: $a=3$. C: no value",
+     "check": "The $y$-intercept is $(-a)\\times2\\times(-3)=6a$. So graphs A and B must cross the $y$-axis at $30$ and $18$, both above the origin."
+    },
+    {
+     "k": "trap",
+     "wrong": "Graph B shows only two roots, so no value of $a$ works",
+     "right": "The touching point is two equal roots",
+     "why": "A cubic made of three factors has three roots when you count repeats. A touch uses up two of them."
+    }
+   ]
+  },
+  {
+   "id": "reciprocal",
+   "title": "Reciprocal curves",
+   "codes": [
+    "1.02o"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take $y=\\dfrac1x$. When $x=10$, $y=0.1$. When $x=1000$, $y=0.001$. The curve gets closer and closer to the $x$-axis. It never reaches it, because 1 divided by a number is never 0. Near the other axis, $x=0.001$ gives $y=1000$. There is no point at $x=0$, because you cannot divide by 0."
+    },
+    {
+     "k": "def",
+     "term": "Asymptote",
+     "t": "A line that a curve gets closer and closer to, as close as you like, as the curve goes off to infinity. Give an asymptote as an equation, such as $x=0$, not as a number."
+    },
+    {
+     "k": "text",
+     "t": "Now signs. In $y=\\dfrac ax$, a negative $x$ gives the opposite sign of $y$. In $y=\\dfrac a{x^2}$, $x^2$ is always positive, so $y$ has the same sign as $a$ on both sides."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Curve",
+      "$a>0$",
+      "$a<0$"
+     ],
+     "rows": [
+      [
+       "$y=\\dfrac ax$",
+       "Branches top right and bottom left",
+       "Branches top left and bottom right"
+      ],
+      [
+       "$y=\\dfrac a{x^2}$",
+       "Both branches above the $x$-axis",
+       "Both branches below the $x$-axis"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "All four have asymptotes $x=0$ and $y=0$. For $y=\\dfrac a{x^2}$ the $y$-axis is a mirror line, because $x$ and $-x$ have the same square."
+    },
+    {
+     "k": "graph",
+     "title": "The two curves together",
+     "t": "The solid curve is $y=\\frac ax$ and the dashed one is $y=\\frac a{x^2}$. Drag $a$ through 0 and see which branches change sides. Whatever $a$ is, they meet at $x=1$, because $1^2=1$. To the right of that point the dashed curve is closer to the axis.",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "a/x"
+      },
+      {
+       "y": "a/x^2",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "1",
+       "y": "a",
+       "label": "P"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Sketch one and give its asymptotes",
+     "q": "Sketch $y=-\\dfrac{3}{x^2}$ and state the equations of its asymptotes.",
+     "start": "$x^2$ is never negative. So look at the sign of the number on top.",
+     "lines": [
+      {
+       "w": "y<0\\ \\text{ for every }x\\ne0",
+       "kind": "math",
+       "why": "$-3$ divided by a positive number is negative. Both branches are below the $x$-axis."
+      },
+      {
+       "w": "Near $x=0$ both branches drop steeply. Far to the left and far to the right they flatten towards the $x$-axis.",
+       "kind": "text",
+       "why": "$-3\\div0.01=-300$ is far down, and $-3\\div100=-0.03$ is close to 0."
+      },
+      {
+       "w": "x=0,\\quad y=0",
+       "kind": "math",
+       "why": "The two asymptotes, written as equations."
+      }
+     ],
+     "answer": "Two branches below the $x$-axis, one each side of the $y$-axis. Asymptotes $x=0$ and $y=0$",
+     "check": "$x=1$ and $x=-1$ both give $-3$, so the sketch must be symmetrical about the $y$-axis."
+    },
+    {
+     "k": "example",
+     "title": "A graph made of two pieces",
+     "q": "Sketch the graph given by $y=\\dfrac{12}{x}$ for $1\\le x\\le3$ and $y=(x-5)^2$ for $3\\le x\\le6$.",
+     "start": "Treat each piece on its own: its shape and its two end points. Then check whether the pieces join.",
+     "lines": [
+      {
+       "w": "\\tfrac{12}{1}=12,\\qquad\\tfrac{12}{3}=4",
+       "kind": "math",
+       "why": "The first piece falls from $(1,12)$ to $(3,4)$, getting less steep."
+      },
+      {
+       "w": "(3-5)^2=4,\\qquad(6-5)^2=1",
+       "kind": "math",
+       "why": "The second piece starts at $(3,4)$, so the pieces join. It ends at $(6,1)$."
+      },
+      {
+       "w": "(x-5)^2=0\\ \\Rightarrow\\ x=5",
+       "kind": "math",
+       "why": "This is a repeated root, so the U shape touches the $x$-axis at $(5,0)$."
+      },
+      {
+       "w": "Draw the falling reciprocal curve to $(3,4)$. Then draw part of a U shape down to touch at $(5,0)$ and up to stop at $(6,1)$.",
+       "kind": "text",
+       "why": "Label $1$, $3$, $5$ and $6$ on the $x$-axis, and the heights at the ends."
+      }
+     ],
+     "answer": "One joined curve through $(1,12)$, $(3,4)$, $(5,0)$ and $(6,1)$",
+     "check": "Both formulas give 4 at $x=3$. If they had given different heights, there would be a jump."
+    }
+   ]
+  },
+  {
+   "id": "proportion",
+   "title": "Proportion and its graphs",
+   "codes": [
+    "1.02r"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Directly proportional, $y\\propto x$",
+     "t": "$y$ is a fixed number times $x$. As an equation, $y=kx$. The number $k$ is called the constant of proportionality."
+    },
+    {
+     "k": "def",
+     "term": "Inversely proportional, $y\\propto\\dfrac1x$",
+     "t": "$y$ is a fixed number divided by $x$. As an equation, $y=\\dfrac kx$."
+    },
+    {
+     "k": "text",
+     "t": "“Varies directly as” and “varies as” mean the same as “is directly proportional to”. The quantity can also be a power or a root. Then the whole of that power or root takes the place of $x$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "In words",
+      "Equation",
+      "If $x$ is doubled",
+      "Graph for $x>0$ and $k>0$"
+     ],
+     "rows": [
+      [
+       "$y$ is proportional to $x$",
+       "$y=kx$",
+       "$y$ is doubled",
+       "Straight line through the origin"
+      ],
+      [
+       "$y$ is proportional to the square of $x$",
+       "$y=kx^2$",
+       "$y$ is 4 times as big",
+       "Half of a U shape, from the origin"
+      ],
+      [
+       "$y$ is inversely proportional to $x$",
+       "$y=\\dfrac kx$",
+       "$y$ is halved",
+       "Falling curve, asymptotes on both axes"
+      ],
+      [
+       "$y$ is inversely proportional to $x^2$",
+       "$y=\\dfrac k{x^2}$",
+       "$y$ is divided by 4",
+       "Falling curve, asymptotes on both axes"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A straight line that misses the origin is not proportion. For $y=2x+1$, doubling $x$ does not double $y$. Also, if $y=kx^2$, then plotting $y$ against $x^2$ gives a straight line through the origin with gradient $k$. That is how data can be tested."
+    },
+    {
+     "k": "example",
+     "title": "Two quantities at once",
+     "q": "$T$ is proportional to the square of $d$ and inversely proportional to the square root of $m$. When $d=2$ and $m=9$, $T=12$. Find an equation for $T$. Then find $T$ when $d=5$ and $m=25$.",
+     "start": "Write one equation with one $k$. “Proportional to” puts a quantity on top. “Inversely” puts it underneath.",
+     "lines": [
+      {
+       "w": "T=\\dfrac{k\\,d^2}{\\sqrt m}",
+       "kind": "math",
+       "why": "Both statements are about $T$, so they multiply into a single formula."
+      },
+      {
+       "w": "12=\\dfrac{k\\times2^2}{\\sqrt9}=\\dfrac{4k}{3}",
+       "kind": "math",
+       "why": "Use the three numbers that belong together."
+      },
+      {
+       "w": "k=12\\times\\tfrac34=9",
+       "kind": "math",
+       "why": "Multiply by 3 and divide by 4."
+      },
+      {
+       "w": "T=\\dfrac{9d^2}{\\sqrt m}",
+       "kind": "math",
+       "why": "The question asks for the equation, so write it out in full."
+      },
+      {
+       "w": "T=\\dfrac{9\\times5^2}{\\sqrt{25}}=\\dfrac{225}{5}=45",
+       "kind": "math",
+       "why": "Square only the $d$, not the 9."
+      }
+     ],
+     "answer": "$T=\\dfrac{9d^2}{\\sqrt m}$, and $T=45$",
+     "check": "$d^2$ goes from 4 to 25 and $\\sqrt m$ goes from 3 to 5. So $T=12\\times\\frac{25}{4}\\times\\frac35=45$."
+    },
+    {
+     "k": "example",
+     "title": "One proportion inside another",
+     "q": "$p$ is inversely proportional to $q^2$, and $r$ is directly proportional to the cube of $p$. Find $r$ in terms of $q$ and a single constant $k$. Given that $r=\\frac12$ when $q=2$, find every value of $q$ for which $r=32$.",
+     "start": "There are two relationships, so there are two constants. Call them $a$ and $b$, and save $k$ for the final formula.",
+     "lines": [
+      {
+       "w": "p=\\dfrac{a}{q^2},\\qquad r=b\\,p^3",
+       "kind": "math",
+       "why": "One equation for each sentence, with different letters."
+      },
+      {
+       "w": "r=b\\left(\\dfrac{a}{q^2}\\right)^3=\\dfrac{b\\,a^3}{q^6}",
+       "kind": "math",
+       "why": "Replace $p$. Cube the top and the bottom: $(q^2)^3=q^{2\\times3}=q^6$."
+      },
+      {
+       "w": "r=\\dfrac{k}{q^6}\\quad\\text{where }k=ba^3",
+       "kind": "math",
+       "why": "$b$ and $a^3$ are fixed numbers, so their product is one fixed number."
+      },
+      {
+       "w": "\\tfrac12=\\dfrac{k}{2^6}=\\dfrac{k}{64}\\ \\Rightarrow\\ k=32",
+       "kind": "math",
+       "why": "Put in the pair you are given, then multiply by 64."
+      },
+      {
+       "w": "32=\\dfrac{32}{q^6}\\ \\Rightarrow\\ q^6=1",
+       "kind": "math",
+       "why": "Now use the finished formula with $r=32$. Multiply by $q^6$ and divide by 32."
+      },
+      {
+       "w": "q=1\\ \\text{ or }\\ q=-1",
+       "kind": "math",
+       "why": "An even power gives the same value for $1$ and $-1$. Nothing in the question rules out the negative one."
+      }
+     ],
+     "answer": "$r=\\dfrac{k}{q^6}$, and $q=\\pm1$",
+     "check": "$\\frac{32}{(\\pm1)^6}=32$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$p=\\dfrac{k}{q^2}$ and $r=kp^3$, so $r=\\dfrac{k}{q^6}$",
+     "right": "Start with $a$ and $b$, then define $k=ba^3$",
+     "why": "Using $k$ twice says the two constants are equal, and nothing tells you that. The substitution would then give $k^4$, not $k$."
+    },
+    {
+     "k": "text",
+     "t": "Often the thing that is proportional is a rate: how fast something changes with time. If a quantity is falling, its rate of change is negative. Write that minus sign yourself, so that $k$ is positive. A rate “inversely proportional to the number $N$” is $\\dfrac kN$."
+    },
+    {
+     "k": "example",
+     "title": "A rate in words",
+     "q": "A wet cloth is drying. Its mass is $m$ grams, and its mass when fully dry is 80 grams. The rate at which its mass falls is proportional to the difference between its mass and its dry mass. When $m=200$ the mass is falling at 6 grams per minute. Find a formula for the rate of change of $m$.",
+     "start": "Translate one phrase at a time: the difference, then “proportional to”, then “falls”.",
+     "lines": [
+      {
+       "w": "\\text{difference}=m-80",
+       "kind": "math",
+       "why": "The cloth is heavier than its dry mass, so this way round is positive."
+      },
+      {
+       "w": "\\text{rate of change of }m=-k(m-80),\\quad k>0",
+       "kind": "math",
+       "why": "Proportional means $k$ times. The mass falls, so the rate is negative."
+      },
+      {
+       "w": "-6=-k(200-80)=-120k",
+       "kind": "math",
+       "why": "Falling at 6 grams per minute is a rate of change of $-6$."
+      },
+      {
+       "w": "k=\\tfrac{6}{120}=0.05",
+       "kind": "math",
+       "why": "Divide both sides by $-120$."
+      }
+     ],
+     "answer": "Rate of change of $m$ is $-0.05(m-80)$ grams per minute",
+     "check": "At $m=80$ the rate is 0. The dry cloth stops losing mass, which makes sense."
+    },
+    {
+     "k": "text",
+     "t": "Once you have met differentiation, you write this rate of change as $\\dfrac{\\mathrm dm}{\\mathrm dt}$. The translation from words is the same."
+    }
+   ]
+  },
+  {
+   "id": "solutions",
+   "title": "Solving equations with graphs",
+   "codes": [
+    "1.02p",
+    "1.02q"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "At a point where $y=\\mathrm{f}(x)$ and $y=\\mathrm{g}(x)$ meet, both curves have the same $x$ and the same $y$. So at that $x$, $\\mathrm{f}(x)=\\mathrm{g}(x)$. It works backwards too. If $\\mathrm{f}(x)=\\mathrm{g}(x)$ for some $x$, both curves have the same height there, so they meet."
+    },
+    {
+     "k": "result",
+     "name": "Solutions and intersections",
+     "tex": "\\mathrm{f}(x)=\\mathrm{g}(x)\\iff\\text{the graphs of }y=\\mathrm{f}(x)\\text{ and }y=\\mathrm{g}(x)\\text{ meet at that }x",
+     "t": "The solutions are the $x$-coordinates of the meeting points. The number of real solutions is the number of meeting points. For $\\mathrm{f}(x)=0$, the second graph is $y=0$, the $x$-axis.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Where a line and a curve meet",
+     "q": "Find the points where $y=x+3$ meets $y=x^2-x$. Then solve $x^2-x<x+3$.",
+     "start": "They have the same $y$ where they meet. So set the two right-hand sides equal.",
+     "lines": [
+      {
+       "w": "x^2-x=x+3",
+       "kind": "math",
+       "why": "Same height."
+      },
+      {
+       "w": "x^2-2x-3=0",
+       "kind": "math",
+       "why": "Take $x+3$ from both sides."
+      },
+      {
+       "w": "(x-3)(x+1)=0\\ \\Rightarrow\\ x=3\\text{ or }x=-1",
+       "kind": "math",
+       "why": "$-3\\times1=-3$ and $-3+1=-2$."
+      },
+      {
+       "w": "(3,6)\\ \\text{ and }\\ (-1,2)",
+       "kind": "math",
+       "why": "Get each $y$ from the simpler equation, $y=x+3$."
+      },
+      {
+       "w": "-1<x<3",
+       "kind": "math",
+       "why": "$x^2-x<x+3$ means the curve is below the line. A U shape is below the line between the two meeting points."
+      }
+     ],
+     "answer": "$(3,6)$ and $(-1,2)$. The inequality is true for $-1<x<3$",
+     "check": "Try $x=0$: $0<3$ is true, and 0 is in the interval."
+    },
+    {
+     "k": "text",
+     "t": "A sketch solves an inequality in the same way. $\\mathrm{f}(x)<0$ asks where the curve is below the $x$-axis. For $y=(x+2)(x-1)(2x-5)$ from earlier, that is to the left of $-2$, and between $1$ and $\\frac52$. In set notation this is $\\{x:x<-2\\}\\cup\\{x:1<x<\\frac52\\}$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes a graph is already drawn and you are asked to solve a different equation. Rearrange it so that one side is the graph you have. The other side is what you draw."
+    },
+    {
+     "k": "example",
+     "title": "Which line should you add?",
+     "q": "The graph of $y=x^2-3x+1$ is drawn on a grid. Which straight line should you add to solve $x^2-5x+3=0$?",
+     "start": "Make the left side into $x^2-3x+1$ by adding the same thing to both sides.",
+     "lines": [
+      {
+       "w": "(x^2-3x+1)-(x^2-5x+3)=2x-2",
+       "kind": "math",
+       "why": "This is what must be added to $x^2-5x+3$ to turn it into the drawn curve."
+      },
+      {
+       "w": "x^2-3x+1=2x-2",
+       "kind": "math",
+       "why": "Add $2x-2$ to both sides of $x^2-5x+3=0$."
+      },
+      {
+       "w": "Draw $y=2x-2$ and read off the $x$-coordinates where it meets the curve.",
+       "kind": "text",
+       "why": "Those are the solutions, by the result above."
+      },
+      {
+       "w": "x=0:\\ y=-2\\qquad x=4:\\ y=6",
+       "kind": "math",
+       "why": "Two points fix a straight line. Rule it across the whole grid."
+      }
+     ],
+     "answer": "$y=2x-2$. The solutions are about $0.7$ and $4.3$",
+     "check": "The quadratic formula gives $\\frac{5\\pm\\sqrt{13}}{2}$, which is $0.70$ and $4.30$."
+    },
+    {
+     "k": "text",
+     "t": "When you add a line to a sketch with no scale, use what you know. Work out where it crosses the $y$-axis. Then test whether it passes through points that are already labelled, and make it go exactly through those."
+    }
+   ]
+  },
+  {
+   "id": "counting",
+   "title": "Counting solutions, and touching",
+   "codes": [
+    "1.02p",
+    "1.02q"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Suppose $\\mathrm{f}(x)=\\mathrm{g}(x)$ leads to a quadratic with a repeated root, such as $(x-3)^2=0$. Then the gap between the graphs is $(x-3)^2$. It is 0 at $x=3$ and positive on both sides. So the graphs meet at $x=3$ but do not cross there. They touch."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the algebra gives",
+      "What the picture shows"
+     ],
+     "rows": [
+      [
+       "Two different roots",
+       "The line cuts the curve twice"
+      ],
+      [
+       "One repeated root",
+       "The line touches the curve. It is a tangent"
+      ],
+      [
+       "No real roots",
+       "The line misses the curve"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For a quadratic, the discriminant $b^2-4ac$ tells you which row you are in: positive, zero or negative."
+    },
+    {
+     "k": "beyond",
+     "t": "“Meets once, so it is a tangent” is safe for a line with a circle. For a line with $y=ax^2+bx+c$ it is safe unless the line is vertical. It is not true for every curve. The line $y=2$ meets $y=x^3$ once, and it crosses rather than touches. What makes a tangent is the repeated root."
+    },
+    {
+     "k": "graph",
+     "title": "A line turning about a fixed point",
+     "t": "Every line $y=mx-4$ passes through $(0,-4)$. Drag $m$ to turn the line about that point. Count the meeting points with $y=x^2$. Find the two positions where the count changes.",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -8,
+      16
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "m",
+       "min": -6,
+       "max": 6,
+       "step": 0.5,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2"
+      },
+      {
+       "y": "m*x-4",
+       "label": "line"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "-4",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "discriminant",
+       "value": "m^2-16"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two distinct points",
+     "q": "The line $y=mx-4$ meets the curve $y=x^2$ at two distinct points. Find the possible values of $m$.",
+     "start": "“Two distinct points” means two different roots, so the discriminant is greater than 0. First make one quadratic.",
+     "lines": [
+      {
+       "w": "x^2=mx-4",
+       "kind": "math",
+       "why": "Same $y$ where they meet."
+      },
+      {
+       "w": "x^2-mx+4=0",
+       "kind": "math",
+       "why": "One side must be 0, so that you can read off $a=1$, $b=-m$, $c=4$."
+      },
+      {
+       "w": "(-m)^2-4\\times1\\times4>0",
+       "kind": "math",
+       "why": "$b^2-4ac>0$ for two different roots."
+      },
+      {
+       "w": "m^2>16",
+       "kind": "math",
+       "why": "Add 16."
+      },
+      {
+       "w": "m<-4\\ \\text{ or }\\ m>4",
+       "kind": "math",
+       "why": "The graph of $m^2-16$ is a U shape crossing at $\\pm4$. It is above 0 outside those values."
+      }
+     ],
+     "answer": "$m<-4$ or $m>4$",
+     "check": "At $m=4$ the equation is $(x-2)^2=0$, one repeated root. The line touches the curve there."
+    },
+    {
+     "k": "text",
+     "t": "Picturing the turning line helps with other shapes too, such as the V-shaped modulus graphs you meet later. Find the positions where the number of meeting points changes. These are usually where the line passes through a corner, touches the curve, or becomes parallel to an arm. The answer lies between two of them."
+    },
+    {
+     "k": "example",
+     "title": "How many roots?",
+     "q": "Show, using a sketch, that $x^2(4-x)=1$ has exactly three real roots.",
+     "start": "You cannot sketch $x^2(4-x)-1$ from factors. Rearrange so that each side is a graph you know.",
+     "lines": [
+      {
+       "w": "x\\ne0,\\ \\text{ because }0\\times4=0\\ne1",
+       "kind": "math",
+       "why": "You are about to divide by $x^2$, so check that 0 is not a root."
+      },
+      {
+       "w": "4-x=\\dfrac{1}{x^2}",
+       "kind": "math",
+       "why": "Divide both sides by $x^2$. Now one side is a line and the other a standard curve."
+      },
+      {
+       "w": "Sketch $y=4-x$ through $(0,4)$ and $(4,0)$. On the same axes sketch $y=\\dfrac1{x^2}$, with both branches above the $x$-axis.",
+       "kind": "text",
+       "why": "Label the crossings and draw the branches close to their asymptotes."
+      },
+      {
+       "w": "For $x<0$ the graphs meet once. For $x>0$ they meet twice.",
+       "kind": "text",
+       "why": "On the right the curve starts above the line. At $x=2$ the line is at $2$ and the curve at $\\frac14$. At $x=4$ the line is at 0, below the curve again."
+      },
+      {
+       "w": "The roots of $x^2(4-x)=1$ are the $x$-coordinates of these meeting points. There are three meeting points, so there are exactly three real roots.",
+       "kind": "text",
+       "why": "This link between the graphs and the equation is what earns the mark."
+      }
+     ],
+     "answer": "Three meeting points, so three real roots",
+     "check": "A calculator gives $x\\approx-0.47$, $0.54$ and $3.94$."
+    },
+    {
+     "k": "example",
+     "title": "Where a tangent meets the curve again",
+     "q": "The line $y=x-3$ touches the curve $y=x^3-x^2-2$ at $x=1$. Find the point where the line meets the curve again.",
+     "start": "Set them equal. The line touches at $x=1$, so 1 is a repeated root and $(x-1)^2$ must be a factor.",
+     "lines": [
+      {
+       "w": "x^3-x^2-2=x-3",
+       "kind": "math",
+       "why": "Same $y$ at a meeting point."
+      },
+      {
+       "w": "x^3-x^2-x+1=0",
+       "kind": "math",
+       "why": "Take $x-3$ from both sides."
+      },
+      {
+       "w": "(x-1)^2(x+c)=0",
+       "kind": "math",
+       "why": "The $x^3$ term is 1, so the last factor starts with $x$."
+      },
+      {
+       "w": "1\\times c=1\\ \\Rightarrow\\ c=1",
+       "kind": "math",
+       "why": "Compare the numbers without $x$. $(-1)^2\\times c$ must equal $+1$."
+      },
+      {
+       "w": "x=-1,\\quad y=-1-3=-4",
+       "kind": "math",
+       "why": "The other root gives the other point. Use the line for $y$."
+      }
+     ],
+     "answer": "$(-1,-4)$",
+     "check": "On the curve, $(-1)^3-(-1)^2-2=-4$. And $(x-1)^2(x+1)=(x^2-2x+1)(x+1)=x^3-x^2-x+1$."
+    }
+   ]
+  },
+  {
+   "id": "translations",
+   "title": "Moving a graph",
+   "codes": [
+    "1.02w"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Translation",
+     "t": "Moving every point the same distance in the same direction, without turning or changing the shape. The vector $\\begin{pmatrix}a\\\\b\\end{pmatrix}$ means $a$ units in the positive $x$-direction and $b$ units in the positive $y$-direction."
+    },
+    {
+     "k": "text",
+     "t": "Adding outside the function is direct. On $y=\\mathrm{f}(x)+3$, each height is 3 more than it was. So the graph moves up 3."
+    },
+    {
+     "k": "text",
+     "t": "Changing the inside is less direct. Take $\\mathrm{f}(x)=x^2$ and compare it with $\\mathrm{f}(x-3)=(x-3)^2$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+     ],
+     "rows": [
+      [
+       "$x^2$",
+       "$0$",
+       "$1$",
+       "$4$",
+       "$9$",
+       "$16$",
+       "$25$"
+      ],
+      [
+       "$(x-3)^2$",
+       "$9$",
+       "$4$",
+       "$1$",
+       "$0$",
+       "$1$",
+       "$4$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The heights $0,1,4$ appear in both rows, but 3 places later in the second. $\\mathrm{f}(x-3)$ at $x=5$ uses $\\mathrm{f}(2)$. It takes the height that used to be 3 to the left. So the graph has moved to the right."
+    },
+    {
+     "k": "derive",
+     "title": "Why the inside works backwards",
+     "lines": [
+      {
+       "w": "Let $(p,q)$ be any point on $y=\\mathrm{f}(x)$, so $q=\\mathrm{f}(p)$.",
+       "kind": "text",
+       "why": "This is what being on the graph means."
+      },
+      {
+       "w": "On $y=\\mathrm{f}(x-a)$, the height is $q$ when $x-a=p$.",
+       "kind": "text",
+       "why": "The bracket must contain $p$ for the rule to give $q$."
+      },
+      {
+       "w": "x=p+a",
+       "kind": "math",
+       "why": "Add $a$. So the point $(p,q)$ has moved to $(p+a,q)$, which is $a$ to the right."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Translation",
+     "tex": "y=\\mathrm{f}(x-a)+b\\ \\text{ is }\\ y=\\mathrm{f}(x)\\ \\text{ translated by }\\begin{pmatrix}a\\\\b\\end{pmatrix}",
+     "t": "Replace every $x$ by $x-a$, then add $b$ to the whole function. If the bracket is $x+4$, then $a=-4$, so the graph moves 4 in the negative $x$-direction.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Drag the graph",
+     "t": "The dashed curve is $y=\\mathrm{f}(x)$ with $\\mathrm{f}(x)=x^3-3x$. The solid curve is $y=\\mathrm{f}(x-a)+b$. Drag $a$ and see that a positive $a$ moves the curve right, even though the bracket says $x-a$.",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 2
+      },
+      {
+       "name": "b",
+       "label": "b",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x",
+       "dash": true
+      },
+      {
+       "y": "(x-a)^3-3*(x-a)+b"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "b",
+       "label": "(a, b)"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find the new equation",
+     "q": "The curve $y=x^3-2x+1$ is translated by $\\begin{pmatrix}-1\\\\4\\end{pmatrix}$. Find the equation of the new curve in the form $y=x^3+px^2+qx+r$.",
+     "start": "$a=-1$, so replace $x$ by $x-(-1)=x+1$ everywhere. $b=4$, so add 4 at the end.",
+     "lines": [
+      {
+       "w": "y=(x+1)^3-2(x+1)+1+4",
+       "kind": "math",
+       "why": "Both $x$ terms change. Keep the brackets.",
+       "mark": "B1 B1"
+      },
+      {
+       "w": "(x+1)^2=x^2+2x+1",
+       "kind": "math",
+       "why": "Expand the cube in two stages. This is the first."
+      },
+      {
+       "w": "(x+1)(x^2+2x+1)=x^3+3x^2+3x+1",
+       "kind": "math",
+       "why": "$x$ times each term, plus 1 times each term.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=x^3+3x^2+3x+1-2x-2+5",
+       "kind": "math",
+       "why": "$-2(x+1)=-2x-2$, and $1+4=5$."
+      },
+      {
+       "w": "y=x^3+3x^2+x+4",
+       "kind": "math",
+       "why": "Collect like terms. Keep “$y=$”, because an equation was asked for.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=x^3+3x^2+x+4$",
+     "check": "$(0,1)$ was on the old curve, so $(-1,5)$ must be on the new one. $-1+3-1+4=5$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$y=(x+1)^3-2x+1+4$",
+     "right": "$y=(x+1)^3-2(x+1)+1+4$",
+     "why": "Every $x$ in the rule is replaced, not only the first one."
+    },
+    {
+     "k": "text",
+     "t": "Asymptotes move with the graph. $y=\\dfrac1x$ has the asymptote $x=0$. So $y=\\dfrac{1}{x-5}$ has the asymptote $x=5$, which is where the bottom is 0. The same step works for any graph with a vertical asymptote at $x=0$, including the logarithm graph you meet later."
+    },
+    {
+     "k": "example",
+     "title": "Describe it from the equation",
+     "q": "Describe the transformation that maps $y=x^2$ onto $y=x^2+6x+5$.",
+     "start": "The $6x$ hides the change. Complete the square, so that $x$ appears only once.",
+     "lines": [
+      {
+       "w": "x^2+6x+5=(x+3)^2-9+5=(x+3)^2-4",
+       "kind": "math",
+       "why": "$(x+3)^2$ gives $x^2+6x+9$, so take away the extra 9."
+      },
+      {
+       "w": "x-a=x+3\\ \\Rightarrow\\ a=-3,\\quad b=-4",
+       "kind": "math",
+       "why": "Compare with $\\mathrm{f}(x-a)+b$, where $\\mathrm{f}(x)=x^2$."
+      },
+      {
+       "w": "Translation by the vector $\\begin{pmatrix}-3\\\\-4\\end{pmatrix}$.",
+       "kind": "text",
+       "why": "One translation covers both movements."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}-3\\\\-4\\end{pmatrix}$",
+     "check": "The lowest point $(0,0)$ goes to $(-3,-4)$. In the new equation, $x=-3$ gives $9-18+5=-4$."
+    }
+   ]
+  },
+  {
+   "id": "stretches",
+   "title": "Stretching and reflecting a graph",
+   "codes": [
+    "1.02w"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Stretch parallel to the $y$-axis, scale factor $k$",
+     "t": "Every $y$-coordinate is multiplied by $k$, and every $x$-coordinate stays the same."
+    },
+    {
+     "k": "def",
+     "term": "Stretch parallel to the $x$-axis, scale factor $k$",
+     "t": "Every $x$-coordinate is multiplied by $k$, and every $y$-coordinate stays the same."
+    },
+    {
+     "k": "text",
+     "t": "Multiplying outside is direct again. On $y=3\\mathrm{f}(x)$ each height is 3 times what it was. So this is a stretch parallel to the $y$-axis, scale factor 3."
+    },
+    {
+     "k": "derive",
+     "title": "What $y=\\mathrm{f}(kx)$ does",
+     "lines": [
+      {
+       "w": "Let $(p,q)$ be on $y=\\mathrm{f}(x)$, so $q=\\mathrm{f}(p)$.",
+       "kind": "text",
+       "why": "Start from any point, as before."
+      },
+      {
+       "w": "On $y=\\mathrm{f}(kx)$, the height is $q$ when $kx=p$.",
+       "kind": "text",
+       "why": "The bracket must contain $p$ again."
+      },
+      {
+       "w": "x=\\dfrac pk=\\dfrac1k\\times p",
+       "kind": "math",
+       "why": "Divide by $k$. So each $x$-coordinate is multiplied by $\\frac1k$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Stretches",
+     "tex": "\\begin{array}{l}y=k\\,\\mathrm{f}(x):\\ \\text{parallel to the }y\\text{-axis, scale factor }k\\\\[4pt]y=\\mathrm{f}(kx):\\ \\text{parallel to the }x\\text{-axis, scale factor }\\dfrac1k\\end{array}",
+     "t": "A scale factor smaller than 1 still counts as a stretch, even though the graph gets narrower or flatter.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Two kinds of stretch",
+     "t": "The dashed curve is $y=\\mathrm{f}(x)$ and the solid one is $y=c\\,\\mathrm{f}(kx)$. Drag $k$ to 2 and see the curve become half as wide. Then drag $k$ to 0.5. Drag $c$ below 0 to turn the curve upside down.",
+     "x": [
+      -7,
+      7
+     ],
+     "y": [
+      -7,
+      7
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.25,
+       "value": 1.5
+      },
+      {
+       "name": "c",
+       "label": "c",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "0.2*x*(x-3)*(x+3)",
+       "dash": true
+      },
+      {
+       "y": "c*0.2*(k*x)*(k*x-3)*(k*x+3)"
+      }
+     ],
+     "points": [
+      {
+       "x": "3/k",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "x-axis scale factor",
+       "value": "1/k"
+      },
+      {
+       "label": "right-hand root",
+       "value": "3/k"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A negative number reflects. On $y=-\\mathrm{f}(x)$ each height changes sign, so the graph is reflected in the $x$-axis. On $y=\\mathrm{f}(-x)$ each $x$ changes sign, so it is reflected in the $y$-axis. $y=-2\\mathrm{f}(x)$ is a stretch, scale factor 2, parallel to the $y$-axis, together with a reflection in the $x$-axis."
+    },
+    {
+     "k": "example",
+     "title": "Find the new equation",
+     "q": "The curve $y=x^3-4x^2+6x+5$ is stretched by scale factor 2 parallel to the $x$-axis. Find its new equation.",
+     "start": "Scale factor 2 is $\\frac1k$, so $k=\\frac12$. Replace $x$ by $\\frac12x$.",
+     "lines": [
+      {
+       "w": "y=\\left(\\tfrac12x\\right)^3-4\\left(\\tfrac12x\\right)^2+6\\left(\\tfrac12x\\right)+5",
+       "kind": "math",
+       "why": "Put $\\frac12x$ in brackets in every term that has an $x$. The 5 has no $x$, so it stays.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\left(\\tfrac12x\\right)^3=\\tfrac18x^3,\\qquad\\left(\\tfrac12x\\right)^2=\\tfrac14x^2",
+       "kind": "math",
+       "why": "The power applies to the $\\frac12$ as well."
+      },
+      {
+       "w": "y=\\tfrac18x^3-x^2+3x+5",
+       "kind": "math",
+       "why": "$4\\times\\frac14=1$ and $6\\times\\frac12=3$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=\\frac18x^3-x^2+3x+5$",
+     "check": "On the old curve $x=1$ gives $1-4+6+5=8$. So $(2,8)$ should be on the new one: $1-4+6+5=8$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Scale factor 2 parallel to the $x$-axis is $\\mathrm{f}(2x)$",
+     "right": "It is $\\mathrm{f}\\left(\\frac12x\\right)$",
+     "why": "$\\mathrm{f}(2x)$ reaches each height at half the $x$, so it has scale factor $\\frac12$. The number inside is 1 over the scale factor."
+    },
+    {
+     "k": "trap",
+     "wrong": "Multiplying every term of $\\mathrm{f}(x)$ by 2 for a stretch parallel to the $x$-axis",
+     "right": "Replace each $x$, and leave the number term alone",
+     "why": "Multiplying every term gives $2\\mathrm{f}(x)$. That is the stretch in the other direction."
+    },
+    {
+     "k": "example",
+     "title": "Follow one point",
+     "q": "The curve $y=3x^2$ is stretched by scale factor 5 parallel to the $y$-axis. $A$ is the point on $y=3x^2$ with $x=2$. Where does $A$ go?",
+     "start": "Find $A$ first. Then change only its $y$-coordinate.",
+     "lines": [
+      {
+       "w": "y=3\\times2^2=12,\\ \\text{ so }A\\text{ is }(2,12)",
+       "kind": "math",
+       "why": "Square before multiplying."
+      },
+      {
+       "w": "(2,12)\\to(2,\\,5\\times12)=(2,60)",
+       "kind": "math",
+       "why": "A stretch parallel to the $y$-axis leaves $x$ alone."
+      }
+     ],
+     "answer": "$(2,60)$",
+     "check": "The new curve is $y=15x^2$, and $15\\times4=60$."
+    }
+   ]
+  },
+  {
+   "id": "describe",
+   "title": "Describing a transformation in full",
+   "codes": [
+    "1.02w"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "“Give full details” has a fixed meaning. Name the type, then give the numbers that fix it. Marks are often lost here by people who understood the maths, because everyday words such as “shift”, “squash” and “left” are not accepted as full details."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Type",
+      "What you must state",
+      "A sentence to copy"
+     ],
+     "rows": [
+      [
+       "Translation",
+       "The vector",
+       "“Translation by the vector $\\begin{pmatrix}-4\\\\0\\end{pmatrix}$.”"
+      ],
+      [
+       "Stretch",
+       "The words “scale factor”, its value, and the direction",
+       "“Stretch, scale factor $\\frac13$, parallel to the $x$-axis.”"
+      ],
+      [
+       "Reflection",
+       "The mirror line",
+       "“Reflection in the $x$-axis.”"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Write “parallel to the $x$-axis” or “in the $x$-direction”. Phrases such as “in the $x$-axis”, “on the $x$-axis” and “along the $x$-axis” have been refused. A column vector is safest for a translation, because it needs no words for direction. Write it as a column, not as coordinates."
+    },
+    {
+     "k": "trap",
+     "wrong": "“Shift left by 4”",
+     "right": "“Translation by the vector $\\begin{pmatrix}-4\\\\0\\end{pmatrix}$”",
+     "why": "“Shift” is not the name of a transformation, and “left” alone has not been accepted as the direction."
+    },
+    {
+     "k": "trap",
+     "wrong": "“Stretch by 3 in the $y$-axis”",
+     "right": "“Stretch, scale factor 3, parallel to the $y$-axis”",
+     "why": "The words “scale factor” were missing, and “in the axis” does not describe a direction."
+    },
+    {
+     "k": "text",
+     "t": "Some graphs can be reached in two ways. $2^{x+4}$ looks like a sideways move. But adding powers means multiplying, so $2^{x+4}=2^4\\times2^x$ is also a stretch. The question will tell you which type to give."
+    },
+    {
+     "k": "example",
+     "title": "The same curve, two descriptions",
+     "q": "The curve $y=5^{x-1}$ can be reached from $y=5^x$ by a translation, or by a stretch. Give full details of each.",
+     "start": "For the translation, compare the insides. For the stretch, use an index law to find a number multiplying $5^x$.",
+     "lines": [
+      {
+       "w": "5^{x-1}=\\mathrm{f}(x-1)\\ \\text{ where }\\mathrm{f}(x)=5^x",
+       "kind": "math",
+       "why": "$x$ has been replaced by $x-1$."
+      },
+      {
+       "w": "Translation by the vector $\\begin{pmatrix}1\\\\0\\end{pmatrix}$.",
+       "kind": "text",
+       "why": "$x-a$ with $a=1$ moves the graph in the positive direction."
+      },
+      {
+       "w": "5^{x-1}=5^x\\times5^{-1}=\\tfrac15\\times5^x",
+       "kind": "math",
+       "why": "Subtracting powers divides: $5^{-1}=\\frac15$."
+      },
+      {
+       "w": "Stretch, scale factor $\\frac15$, parallel to the $y$-axis.",
+       "kind": "text",
+       "why": "The number multiplies the whole function, so it changes heights."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}1\\\\0\\end{pmatrix}$, or stretch, scale factor $\\frac15$, parallel to the $y$-axis",
+     "check": "At $x=1$, $5^0=1$ and $\\frac15\\times5=1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$2^{x+4}$ is a stretch with scale factor 4",
+     "right": "The scale factor is $2^4=16$",
+     "why": "$2^{x+4}=2^x\\times2^4$. The multiplier is the whole of $2^4$, not the 4 in the power."
+    },
+    {
+     "k": "text",
+     "t": "Powers of $x$ give the same choice. $y=9x^2=(3x)^2$ is a stretch of $y=x^2$ with scale factor 9 parallel to the $y$-axis. It is also a stretch with scale factor $\\frac13$ parallel to the $x$-axis."
+    }
+   ]
+  },
+  {
+   "id": "combining",
+   "title": "Two or more transformations, and their order",
+   "codes": [
+    "1.02x"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Do one transformation, then apply the next to the result. Sometimes the order changes the answer, and sometimes it does not. The reason is what each one touches."
+    },
+    {
+     "k": "text",
+     "t": "If one changes only $x$-coordinates and the other only $y$-coordinates, neither can affect the other. So the order does not matter. If both change $x$, or both change $y$, the order does matter."
+    },
+    {
+     "k": "text",
+     "t": "Take the point $x=4$. Add 6, then halve: $4\\to10\\to5$. Halve, then add 6: $4\\to2\\to8$. The same two steps in a different order give a different place."
+    },
+    {
+     "k": "result",
+     "name": "Building the inside of the bracket",
+     "tex": "\\text{each change to }x\\text{ replaces }x\\text{ by something, in the equation you have so far}",
+     "t": "To translate by $a$ in the $x$-direction, replace $x$ by $x-a$. To stretch by $\\frac1k$ parallel to the $x$-axis, replace $x$ by $kx$. Only the letter $x$ is replaced, and nothing around it changes.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Reach the target in either order",
+     "q": "Describe a sequence of two transformations that maps $y=\\mathrm{f}(x)$ onto $y=\\mathrm{f}(2x-6)$.",
+     "start": "Only the inside has changed, so both steps act on $x$. Build $2x-6$ from $x$, one replacement at a time.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)\\to\\mathrm{f}(x-6)",
+       "kind": "math",
+       "why": "Replace $x$ by $x-6$. This is a translation by $\\begin{pmatrix}6\\\\0\\end{pmatrix}$."
+      },
+      {
+       "w": "\\mathrm{f}(x-6)\\to\\mathrm{f}(2x-6)",
+       "kind": "math",
+       "why": "Now replace the letter $x$ by $2x$. The $-6$ does not change."
+      },
+      {
+       "w": "Translation by the vector $\\begin{pmatrix}6\\\\0\\end{pmatrix}$, then a stretch, scale factor $\\frac12$, parallel to the $x$-axis.",
+       "kind": "text",
+       "why": "State the order. It is part of the answer."
+      },
+      {
+       "w": "\\text{Other order: }\\mathrm{f}(x)\\to\\mathrm{f}(2x)\\to\\mathrm{f}\\big(2(x-3)\\big)=\\mathrm{f}(2x-6)",
+       "kind": "math",
+       "why": "If the stretch is first, take out the factor: $2x-6=2(x-3)$. The translation is then by 3, not 6."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}6\\\\0\\end{pmatrix}$ then stretch, scale factor $\\frac12$, parallel to the $x$-axis. Or the same stretch, then translation by $\\begin{pmatrix}3\\\\0\\end{pmatrix}$",
+     "check": "Follow $x=4$. First way: $4\\to10\\to5$. Second way: $4\\to2\\to5$. And $2\\times5-6=4$, which is the original $x$."
+    },
+    {
+     "k": "steps",
+     "title": "Which translation goes with which order?",
+     "items": [
+      "Translation first: use the number as it stands. $\\mathrm{f}(kx-c)$ needs a translation by $c$.",
+      "Stretch first: take out the factor. $\\mathrm{f}(kx-c)=\\mathrm{f}\\left(k\\left(x-\\frac ck\\right)\\right)$ needs a translation by $\\frac ck$.",
+      "Check by following one point through both steps."
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Watch the order",
+     "t": "The dashed curve is $y=\\mathrm{f}(x)$, with its peak at $x=0$. The solid curve is $y=\\mathrm{f}(mx-c)$. Drag $c$ to 6 first: the peak moves 6. Then drag $m$ to 2: the peak goes to 3 and the curve halves in width. Now start again and drag $m$ first. This time the peak ends up moving only 3.",
+     "x": [
+      -3,
+      9
+     ],
+     "y": [
+      -1,
+      5
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": 0,
+       "max": 6,
+       "step": 0.5,
+       "value": 0
+      },
+      {
+       "name": "m",
+       "label": "m",
+       "min": 1,
+       "max": 2,
+       "step": 0.25,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "4/(1+x^2)",
+       "dash": true
+      },
+      {
+       "y": "4/(1+(m*x-c)^2)"
+      }
+     ],
+     "points": [
+      {
+       "x": "c/m",
+       "y": "4",
+       "label": "peak"
+      }
+     ],
+     "read": [
+      {
+       "label": "peak at x",
+       "value": "c/m"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The same thinking covers changes outside. $y=3\\mathrm{f}(x)+2$ multiplies each height by 3, then adds 2. So it is a stretch, then a translation by $\\begin{pmatrix}0\\\\2\\end{pmatrix}$. If the translation came first, you would have $3(\\mathrm{f}(x)+2)=3\\mathrm{f}(x)+6$, which is different."
+    },
+    {
+     "k": "example",
+     "title": "Three transformations",
+     "q": "Describe a sequence of transformations that maps $y=\\mathrm{f}(x)$ onto $y=5\\mathrm{f}(3x+12)$.",
+     "start": "The $3x+12$ needs two changes to $x$, whose order matters. The 5 changes $y$ only, so it can go anywhere.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)\\to\\mathrm{f}(x+12)",
+       "kind": "math",
+       "why": "Replace $x$ by $x+12$: translation by $\\begin{pmatrix}-12\\\\0\\end{pmatrix}$."
+      },
+      {
+       "w": "\\mathrm{f}(x+12)\\to\\mathrm{f}(3x+12)",
+       "kind": "math",
+       "why": "Replace $x$ by $3x$: stretch, scale factor $\\frac13$, parallel to the $x$-axis."
+      },
+      {
+       "w": "\\mathrm{f}(3x+12)\\to5\\mathrm{f}(3x+12)",
+       "kind": "math",
+       "why": "Multiply the heights: stretch, scale factor 5, parallel to the $y$-axis."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}-12\\\\0\\end{pmatrix}$, then stretch, scale factor $\\frac13$, parallel to the $x$-axis, then stretch, scale factor 5, parallel to the $y$-axis",
+     "check": "The point $(0,1)$ goes to $(-12,1)$, $(-4,1)$, $(-4,5)$. In the target, $x=-4$ gives $5\\mathrm{f}(0)=5\\times1=5$."
+    },
+    {
+     "k": "text",
+     "t": "This works for any function. If $\\mathrm{f}(x)=\\cos x$, the target is $y=5\\cos(3x+12)$. If the target is not yet written as one function, rewrite it first. An expression with both a sine and a cosine must become a single cosine or sine, which is taught with trigonometric identities."
+    },
+    {
+     "k": "example",
+     "title": "When the start is not plain $x$",
+     "q": "Describe two transformations, in order, that map $y=\\dfrac{1}{x-1}$ onto $y=\\dfrac{1}{4x-9}$.",
+     "start": "Both insides are different from $x$. Ask what to replace $x$ by, to turn $x-1$ into $4x-9$.",
+     "lines": [
+      {
+       "w": "\\dfrac{1}{x-1}\\to\\dfrac{1}{(x-8)-1}=\\dfrac{1}{x-9}",
+       "kind": "math",
+       "why": "Get the number right first. Replacing $x$ by $x-8$ turns $-1$ into $-9$: translation by $\\begin{pmatrix}8\\\\0\\end{pmatrix}$."
+      },
+      {
+       "w": "\\dfrac{1}{x-9}\\to\\dfrac{1}{4x-9}",
+       "kind": "math",
+       "why": "Then replace $x$ by $4x$: stretch, scale factor $\\frac14$, parallel to the $x$-axis."
+      }
+     ],
+     "answer": "Translation by $\\begin{pmatrix}8\\\\0\\end{pmatrix}$, then stretch, scale factor $\\frac14$, parallel to the $x$-axis",
+     "check": "The asymptote $x=1$ goes to $9$, then to $\\frac94$. In the target the bottom is 0 when $4x=9$."
+    },
+    {
+     "k": "example",
+     "title": "Two transformations with a choice",
+     "q": "The curve $y=3^x$ is stretched parallel to the $x$-axis and then translated, to give $y=3^{4x+2}$. Give full details of both. Then find a single stretch that maps $y=3^{4x}$ onto $y=3^{4x+2}$.",
+     "start": "The stretch comes first, so take the 4 out of $4x+2$ before reading the translation.",
+     "lines": [
+      {
+       "w": "3^x\\to3^{4x}",
+       "kind": "math",
+       "why": "Replace $x$ by $4x$: stretch, scale factor $\\frac14$, parallel to the $x$-axis."
+      },
+      {
+       "w": "4x+2=4\\left(x+\\tfrac12\\right)",
+       "kind": "math",
+       "why": "Now $x$ has been replaced by $x+\\frac12$."
+      },
+      {
+       "w": "Translation by the vector $\\begin{pmatrix}-\\frac12\\\\0\\end{pmatrix}$.",
+       "kind": "text",
+       "why": "$x+\\frac12=x-\\left(-\\frac12\\right)$, so $a=-\\frac12$."
+      },
+      {
+       "w": "3^{4x+2}=3^2\\times3^{4x}=9\\times3^{4x}",
+       "kind": "math",
+       "why": "For a stretch instead, split the power to find a multiplier."
+      },
+      {
+       "w": "Stretch, scale factor $9$, parallel to the $y$-axis.",
+       "kind": "text",
+       "why": "9 multiplies every height. If the multiplier is not a neat number, leave it exact."
+      }
+     ],
+     "answer": "Stretch, scale factor $\\frac14$, parallel to the $x$-axis, then translation by $\\begin{pmatrix}-\\frac12\\\\0\\end{pmatrix}$. The single stretch has scale factor 9, parallel to the $y$-axis",
+     "check": "$(0,1)$ stays at $(0,1)$, then goes to $\\left(-\\frac12,1\\right)$. At $x=-\\frac12$, $3^{-2+2}=1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Stretch by $\\frac14$ first, then translate by $\\begin{pmatrix}-2\\\\0\\end{pmatrix}$",
+     "right": "After the stretch, translate by $\\begin{pmatrix}-\\frac12\\\\0\\end{pmatrix}$",
+     "why": "Translating $y=3^{4x}$ by $-2$ gives $3^{4(x+2)}=3^{4x+8}$, which is not the target."
+    },
+    {
+     "k": "example",
+     "title": "Build the final equation",
+     "q": "The curve $y=\\dfrac1x$ is translated by $\\begin{pmatrix}2\\\\0\\end{pmatrix}$, then stretched by scale factor 3 parallel to the $y$-axis, then translated by $\\begin{pmatrix}0\\\\-1\\end{pmatrix}$. Find the equation of the final curve.",
+     "start": "Take the steps in the order given. Write the equation after each one.",
+     "lines": [
+      {
+       "w": "y=\\dfrac{1}{x-2}",
+       "kind": "math",
+       "why": "Replace $x$ by $x-2$."
+      },
+      {
+       "w": "y=\\dfrac{3}{x-2}",
+       "kind": "math",
+       "why": "Multiply the whole right-hand side by 3."
+      },
+      {
+       "w": "y=\\dfrac{3}{x-2}-1",
+       "kind": "math",
+       "why": "Subtract 1 from the whole right-hand side."
+      }
+     ],
+     "answer": "$y=\\dfrac{3}{x-2}-1$",
+     "check": "$(1,1)\\to(3,1)\\to(3,3)\\to(3,2)$. In the final equation, $x=3$ gives $3-1=2$."
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "title": "Points, features and unknown numbers",
+   "codes": [
+    "1.02x",
+    "1.02w"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You may know only a few points of $y=\\mathrm{f}(x)$ and no formula at all. That is enough. You need no list of steps, because the bracket tells you everything."
+    },
+    {
+     "k": "example",
+     "title": "Where does this point go?",
+     "q": "The point $(4,-3)$ is on $y=\\mathrm{f}(x)$. Find the matching point on $y=2\\mathrm{f}(3x+1)+5$.",
+     "start": "The one thing you know is $\\mathrm{f}(4)=-3$. So make the bracket equal to 4.",
+     "lines": [
+      {
+       "w": "3x+1=4",
+       "kind": "math",
+       "why": "The bracket must contain 4 for $\\mathrm{f}$ to give $-3$."
+      },
+      {
+       "w": "x=1",
+       "kind": "math",
+       "why": "Take away 1, then divide by 3. This is the new $x$-coordinate."
+      },
+      {
+       "w": "y=2\\mathrm{f}(4)+5=2\\times(-3)+5=-1",
+       "kind": "math",
+       "why": "Now do what is outside: multiply by 2, then add 5."
+      }
+     ],
+     "answer": "$(1,-1)$",
+     "check": "Put $x=1$ back in: $2\\mathrm{f}(3+1)+5=2\\mathrm{f}(4)+5=-1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x=4$, so $3\\times4+1=13$ is the new $x$-coordinate",
+     "right": "Solve $3x+1=4$",
+     "why": "4 is what goes into $\\mathrm{f}$. You want the $x$ that makes the bracket equal to 4."
+    },
+    {
+     "k": "example",
+     "title": "Draw a transformed graph from its corners",
+     "q": "The graph of $y=\\mathrm{f}(x)$ is two straight lines joining $(-2,1)$ to $(0,3)$ to $(4,-1)$. Draw $y=\\mathrm{f}(2x)$ and $y=\\mathrm{f}(x+1)-2$.",
+     "start": "Move each corner, then join them up. Straight lines stay straight under translations and stretches.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(2x):\\ (x,y)\\to\\left(\\tfrac12x,\\,y\\right)",
+       "kind": "math",
+       "why": "Stretch, scale factor $\\frac12$, parallel to the $x$-axis."
+      },
+      {
+       "w": "(-1,1),\\ (0,3),\\ (2,-1)",
+       "kind": "math",
+       "why": "Halve each $x$. Keep each $y$."
+      },
+      {
+       "w": "\\mathrm{f}(x+1)-2:\\ (x,y)\\to(x-1,\\,y-2)",
+       "kind": "math",
+       "why": "Translation by $\\begin{pmatrix}-1\\\\-2\\end{pmatrix}$."
+      },
+      {
+       "w": "(-3,-1),\\ (-1,1),\\ (3,-3)",
+       "kind": "math",
+       "why": "Take 1 from each $x$ and 2 from each $y$."
+      }
+     ],
+     "answer": "Join $(-1,1)$, $(0,3)$, $(2,-1)$ for the first. Join $(-3,-1)$, $(-1,1)$, $(3,-3)$ for the second",
+     "check": "For the second, test $x=3$: $\\mathrm{f}(4)-2=-1-2=-3$."
+    },
+    {
+     "k": "text",
+     "t": "Turning points, asymptotes and crossings are only points and lines, so they move by the same rules. The exception is a crossing with an axis. After an upward move, an old $x$-axis crossing is no longer on the axis. Work out new crossings from the new equation."
+    },
+    {
+     "k": "example",
+     "title": "A moved reciprocal curve",
+     "q": "Sketch $y=\\dfrac{4}{x-3}+2$. Give its asymptotes and where it crosses the axes.",
+     "start": "Start from $y=\\dfrac4x$, which you know, and translate by $\\begin{pmatrix}3\\\\2\\end{pmatrix}$.",
+     "lines": [
+      {
+       "w": "x=3,\\quad y=2",
+       "kind": "math",
+       "why": "The asymptotes $x=0$ and $y=0$ have moved 3 right and 2 up."
+      },
+      {
+       "w": "x=0:\\ y=\\dfrac{4}{-3}+2=\\dfrac23",
+       "kind": "math",
+       "why": "The $y$-axis crossing comes from the new equation."
+      },
+      {
+       "w": "y=0:\\ \\dfrac{4}{x-3}=-2\\ \\Rightarrow\\ x-3=-2\\ \\Rightarrow\\ x=1",
+       "kind": "math",
+       "why": "Take 2 from both sides. 4 divided by $-2$ is $-2$."
+      },
+      {
+       "w": "Draw both asymptotes as dashed lines. One branch is above and to the right of where they cross. The other is below and to the left, through $\\left(0,\\frac23\\right)$ and $(1,0)$.",
+       "kind": "text",
+       "why": "The shape is the same as $y=\\frac4x$, with the dashed lines in place of the axes."
+      }
+     ],
+     "answer": "Asymptotes $x=3$ and $y=2$. Crossings $\\left(0,\\frac23\\right)$ and $(1,0)$",
+     "check": "$x=1$ gives $\\frac{4}{-2}+2=0$."
+    },
+    {
+     "k": "example",
+     "title": "Find the constants from the features",
+     "q": "The curve $y=(ax-b)^2+c$, with $a>0$, has its lowest point at $(2,5)$ and crosses the $y$-axis at $21$. Find $a$, $b$ and $c$.",
+     "start": "The lowest point is where the squared part is 0. That gives $c$ at once, and a link between $a$ and $b$.",
+     "lines": [
+      {
+       "w": "c=5",
+       "kind": "math",
+       "why": "A square is at least 0, so the lowest height is $c$."
+      },
+      {
+       "w": "2a-b=0",
+       "kind": "math",
+       "why": "The square is 0 at $x=2$."
+      },
+      {
+       "w": "(0-b)^2+5=21\\ \\Rightarrow\\ b^2=16",
+       "kind": "math",
+       "why": "Use $x=0$, $y=21$, then take away 5."
+      },
+      {
+       "w": "b=4\\ \\text{ or }\\ b=-4",
+       "kind": "math",
+       "why": "Both square to 16."
+      },
+      {
+       "w": "b=2a>0,\\ \\text{ so }b=4\\text{ and }a=2",
+       "kind": "math",
+       "why": "$a$ is positive, so $b=2a$ is positive too."
+      }
+     ],
+     "answer": "$a=2$, $b=4$, $c=5$",
+     "check": "$y=(2x-4)^2+5$ gives 5 at $x=2$ and $16+5=21$ at $x=0$."
+    },
+    {
+     "k": "text",
+     "t": "The same approach works for any shape. Suppose $y=\\mathrm{f}(x)$ has a highest point at $(6,1)$ and $y=a\\mathrm{f}(bx)$ has it at $(2,4)$. Heights are 4 times as big, so $a=4$. The bracket must still be 6 there, so $2b=6$ and $b=3$. You will use this on sine and cosine graphs."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Sketch a curve and label it",
+    "asked": "“Sketch the curve $y=\\dots$, giving the coordinates of the points where it meets the axes.”",
+    "do": [
+     "Find the roots from the factors, and note any that are repeated.",
+     "Find the $y$-intercept by putting $x=0$.",
+     "Fix the two ends from the highest power, or the branches from the sign on top.",
+     "Draw one smooth curve and label every crossing. For two pieces, work out the height at the join.",
+     "If asked, read the lowest point from completed square form."
+    ],
+    "refs": [
+     "p1-jun2018 6(ii)",
+     "p3-jun2024 12(a)",
+     "p3-jun2025 1(b)",
+     "p3-nov2021 4(a)"
+    ]
+   },
+   {
+    "name": "Match a graph with an equation",
+    "asked": "“Which figure could show $z$ against $x$?”, “find $a$”, or “show that the model has this form and find $k$.”",
+    "do": [
+     "Turn each crossing into a factor. A touch is a squared factor.",
+     "Put $k$ in front, and use one more point to find it.",
+     "For a curve with $x$ underneath, use the sign of $y$ on each side."
+    ],
+    "refs": [
+     "p1-jun2024 2(a)(ii)",
+     "p2-jun2024 3(c)",
+     "p2-specimen 3(b)"
+    ]
+   },
+   {
+    "name": "Turn proportion into an equation",
+    "asked": "“$y$ varies inversely as …”, “is proportional to …”, or “the rate of change is proportional to …”",
+    "do": [
+     "Write one equation for each relationship, with a different letter for each constant.",
+     "Substitute the values given to find the constant.",
+     "Write the full equation, then use it.",
+     "For something decreasing, put the minus sign in yourself."
+    ],
+    "refs": [
+     "p1-jun2018 13(i)(a)",
+     "p1-jun2019 8(a)",
+     "p1-jun2024 2(a)(i)",
+     "p1-jun2024 2(b)",
+     "p1-nov2021 3(a)",
+     "p1-nov2021 3(b)",
+     "p1-nov2021 12(b)(i)"
+    ]
+   },
+   {
+    "name": "Find or check where graphs meet",
+    "asked": "“Verify that $Q$ has coordinates …”, “the line meets the curve again at …”, “solve $\\mathrm{f}(x)<0$”, or “draw the line on the diagram.”",
+    "do": [
+     "To verify, put the point into both equations.",
+     "To find, set the two expressions for $y$ equal and bring everything to one side.",
+     "If the line touches at a known point, use that root twice.",
+     "For an inequality, decide where one graph is above the other."
+    ],
+    "refs": [
+     "p1-jun2018 6(iii)",
+     "p1-jun2022 3(b)",
+     "p1-jun2025 7(b)",
+     "p2-specimen 5(a)",
+     "p3-nov2021 1"
+    ]
+   },
+   {
+    "name": "Use the number of meeting points",
+    "asked": "“State what can be deduced”, “explain why there is one real root”, or “the line meets the curve at two distinct points.”",
+    "do": [
+     "Rearrange so that each side is one of the graphs.",
+     "Say that roots are the $x$-coordinates of the meeting points.",
+     "One repeated root means tangent. Two distinct points means discriminant greater than 0.",
+     "For a turning line, find the positions where the count changes."
+    ],
+    "refs": [
+     "p1-jun2018 5(iii)",
+     "p1-jun2024 7(c)",
+     "p1-nov2020 9(b)(i)",
+     "p1-nov2020 9(b)(ii)",
+     "p2-jun2023 6(b)(ii)",
+     "p3-nov2021 4(b)"
+    ]
+   },
+   {
+    "name": "Describe one transformation",
+    "asked": "“Give full details of the transformation that maps … onto …”",
+    "do": [
+     "Compare the two equations. A change outside affects $y$, and a change inside affects $x$ backwards.",
+     "If a type is named, use an index law or completing the square to reach it.",
+     "Name the type. Give the vector, or the scale factor and direction."
+    ],
+    "refs": [
+     "p1-jun2022 5(a)(i)",
+     "p1-jun2022 5(a)(ii)",
+     "p1-jun2025 10(b)",
+     "p3-jun2022 2(a)",
+     "p3-nov2021 7(c)"
+    ]
+   },
+   {
+    "name": "Describe a sequence of transformations",
+    "asked": "“Give full details of a sequence of two transformations …”",
+    "do": [
+     "Write the target as one function, with a single $x$.",
+     "Build the inside by replacing $x$ one step at a time.",
+     "If the stretch is first, take out the factor before reading the translation.",
+     "Follow one point through to check the order."
+    ],
+    "refs": [
+     "p1-jun2019 9(b)",
+     "p1-jun2025 10(a)(i)",
+     "p1-jun2025 10(a)(ii)",
+     "p3-jun2019 3(b)",
+     "p3-nov2020 2"
+    ]
+   },
+   {
+    "name": "Find the new equation, point or picture",
+    "asked": "“Find the equation of the curve after …”, “state the coordinates of the image of $P$”, or “draw the graph of $y=\\mathrm{f}(\\frac12x)$.”",
+    "do": [
+     "For an equation, replace every $x$ using brackets, and start with “$y=$”.",
+     "For a point, make the bracket equal to the old $x$. Then do what is outside.",
+     "For a drawing, move each corner and join them.",
+     "Move asymptotes and corners in the same way."
+    ],
+    "refs": [
+     "p1-jun2018 6(iv)",
+     "p1-jun2019 11(b)",
+     "p1-jun2023 5(a)(i)",
+     "p1-nov2021 5(a)(i)",
+     "p1-nov2021 5(a)(ii)",
+     "p1-specimen 3(a)",
+     "p1-specimen 3(b)",
+     "p3-jun2023 3(b)",
+     "p3-jun2025 2(a)",
+     "p3-jun2025 2(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "What one meeting point tells you",
+    "write": "The line meets the circle at exactly one point, so the line is a tangent to the circle.",
+    "why": "It says what the number of roots means for the picture. “They meet once” only repeats the algebra."
+   },
+   {
+    "for": "Why an equation has one real root",
+    "write": "The equation can be written as $x^3=5-2x$. Its roots are the $x$-coordinates of the points where $y=x^3$ and $y=5-2x$ meet. The sketch shows one meeting point, so there is exactly one real root.",
+    "why": "It links the equation to the graphs before it counts."
+   },
+   {
+    "for": "Details of a translation",
+    "write": "Translation by the vector $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$.",
+    "why": "The type and the vector are everything that is needed."
+   },
+   {
+    "for": "Details of a stretch",
+    "write": "Stretch, scale factor $\\frac12$, parallel to the $x$-axis.",
+    "why": "Type, the words “scale factor”, the value and the direction are all there."
+   },
+   {
+    "for": "Details of a sequence",
+    "write": "Translation by the vector $\\begin{pmatrix}-5\\\\0\\end{pmatrix}$, followed by a stretch, scale factor $\\frac13$, parallel to the $x$-axis.",
+    "why": "“Followed by” fixes the order, which matters when both act on $x$."
+   },
+   {
+    "for": "Why there is no value of $a$",
+    "write": "$(x+2)$ is a factor whatever $a$ is, so the curve must meet the $x$-axis at $-2$. This graph does not, so no value of $a$ is possible.",
+    "why": "It names the feature that every curve in the family must have."
+   },
+   {
+    "for": "Why a form fits a graph",
+    "write": "The graph meets the axis at $0$ and $12$, so $p$ and $(12-p)$ are factors.",
+    "why": "For a printed form, the crossings are the reason. Say that you used them."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Leaving the $y$-intercept off a sketch",
+    "fix": "Put $x=0$ every time, and label the point.",
+    "refs": [
+     "p1-jun2018 6(ii)"
+    ]
+   },
+   {
+    "slip": "Plotting the crossings first and forcing a bent curve through them",
+    "fix": "Decide the shape and the two ends first. Then draw one smooth curve.",
+    "refs": [
+     "p1-jun2018 6(ii)"
+    ]
+   },
+   {
+    "slip": "Saying a graph that touches the axis has a missing root",
+    "fix": "A touch is a repeated root. Count it twice.",
+    "refs": [
+     "p2-jun2024 3(c)"
+    ]
+   },
+   {
+    "slip": "Using the same letter for two different constants",
+    "fix": "Use $a$ and $b$ first. Bring in $k$ for the single constant at the end.",
+    "refs": [
+     "p1-jun2024 2(a)(i)"
+    ]
+   },
+   {
+    "slip": "Giving only the positive root of $x^2=c$",
+    "fix": "Write $x=\\pm\\sqrt c$, then ask whether the question rules one out.",
+    "refs": [
+     "p1-jun2024 2(b)"
+    ]
+   },
+   {
+    "slip": "Saying that graphs meet once without mentioning the equation",
+    "fix": "Say that the roots of the equation are the $x$-coordinates of the meeting points.",
+    "refs": [
+     "p3-nov2021 4(b)"
+    ]
+   },
+   {
+    "slip": "Everyday words: shift, move, squash, left, along the axis",
+    "fix": "Use translation with a column vector. Use stretch, scale factor, and parallel to the axis.",
+    "refs": [
+     "p1-jun2019 9(b)",
+     "p1-jun2022 5(a)(i)",
+     "p3-jun2019 3(b)",
+     "p3-jun2022 2(a)",
+     "p3-nov2020 2"
+    ]
+   },
+   {
+    "slip": "Stretching first, then translating by the number in the bracket",
+    "fix": "Take out the factor first: $2x-1=2\\left(x-\\frac12\\right)$. Or put the translation first.",
+    "refs": [
+     "p1-jun2025 10(a)(ii)",
+     "p3-nov2020 2",
+     "p3-jun2019 3(b)"
+    ]
+   },
+   {
+    "slip": "Giving scale factor 2 for $\\mathrm{f}(2x)$",
+    "fix": "The scale factor is $\\frac12$. Test it on one point.",
+    "refs": [
+     "p1-jun2025 10(a)(i)",
+     "p1-jun2018 6(iv)"
+    ]
+   },
+   {
+    "slip": "Leaving out “$y=$” when an equation is asked for",
+    "fix": "Start the answer with “$y=$”.",
+    "refs": [
+     "p1-jun2018 6(iv)",
+     "p3-jun2025 2(a)"
+    ]
+   },
+   {
+    "slip": "Replacing $x$ by $x+2$ for a move of 2 in the positive direction",
+    "fix": "Use $x-2$, in every place that $x$ appears.",
+    "refs": [
+     "p3-jun2023 3(b)",
+     "p3-jun2025 2(a)"
+    ]
+   },
+   {
+    "slip": "Changing both coordinates in a stretch",
+    "fix": "Parallel to the $y$-axis means that $x$ stays the same.",
+    "refs": [
+     "p3-jun2025 2(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Sketch $y=x^3-4x^2+4x$. What do you do first?",
+   "options": [
+    "Factorise it",
+    "Work out $y$ for $x=1,2,3,4,5$",
+    "Divide by $x$",
+    "Complete the square on $x^3-4x^2$"
+   ],
+   "right": 0,
+   "why": "$x(x-2)^2$ shows a crossing at 0 and a touch at 2. The rest follows quickly.",
+   "wrong": {
+    "1": "Separate points do not show you the touch for certain, and may miss what happens to the left of 0.",
+    "2": "The equation is for $y$, so you cannot divide one side only.",
+    "3": "Completing the square is for quadratics."
+   }
+  },
+  {
+   "q": "A cubic touches the $x$-axis at $-1$, crosses it at $4$ and passes through $(1,24)$. What do you write first?",
+   "options": [
+    "$y=(x+1)(x-4)$",
+    "$y=k(x-1)^2(x+4)$",
+    "$y=k(x+1)^2(x-4)$",
+    "$y=(x+1)^2(x-4)+24$"
+   ],
+   "right": 2,
+   "why": "A touch gives a squared factor, and $k$ is needed because the height is not fixed by the roots.",
+   "wrong": {
+    "0": "This is only a quadratic, and it crosses at $-1$.",
+    "1": "The signs are reversed. $x=-1$ comes from the factor $x+1$.",
+    "3": "Adding 24 would move the curve up, so it would no longer have these roots."
+   }
+  },
+  {
+   "q": "$w$ is proportional to $v^2$, and $v$ is inversely proportional to $u$. You want $w$ in terms of $u$ and one constant $k$. What do you write first?",
+   "options": [
+    "$w=kv^2$ and $v=\\frac ku$",
+    "$w=av^2$ and $v=\\frac bu$",
+    "$w=ku^2$",
+    "$w=v^2+\\frac1u$"
+   ],
+   "right": 1,
+   "why": "Two relationships need two letters. At the end $ab^2$ is one constant, and you can call it $k$.",
+   "wrong": {
+    "0": "This says the two constants are equal, which you do not know.",
+    "2": "$v$ has $u$ underneath, so $w$ must too.",
+    "3": "Proportional means multiplied by a constant, not added."
+   }
+  },
+  {
+   "q": "Use a sketch to show that $x^3+2x-5=0$ has exactly one real root. What is the best first step?",
+   "options": [
+    "Find the discriminant",
+    "Write it as $x(x^2+2)=5$ and set each factor equal to 5",
+    "Write it as $x^3=5-2x$",
+    "Divide by $x$ and sketch $y=x^2+2$"
+   ],
+   "right": 2,
+   "why": "Now each side is a graph you can sketch: $y=x^3$, which rises, and $y=5-2x$, which falls. They meet once.",
+   "wrong": {
+    "0": "$b^2-4ac$ belongs to quadratics only.",
+    "1": "Setting factors equal to a number works only when that number is 0.",
+    "3": "Dividing by $x$ gives $x^2+2=\\frac5x$, so $y=x^2+2$ alone says nothing about the roots."
+   }
+  },
+  {
+   "q": "Describe the transformation that maps $y=x^2$ onto $y=x^2-8x+16$. What do you do first?",
+   "options": [
+    "Write it as $(x-4)^2$",
+    "Say it is a translation by $\\begin{pmatrix}-8\\\\16\\end{pmatrix}$",
+    "Find where it crosses the $y$-axis",
+    "Take out a factor of $x$"
+   ],
+   "right": 0,
+   "why": "With $x$ in one place you can compare it with $\\mathrm{f}(x-a)$. It is a translation by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$.",
+   "wrong": {
+    "1": "The numbers in the expanded form are not the vector. The $-8x$ comes from squaring a bracket.",
+    "2": "One point is not enough to describe the transformation.",
+    "3": "$x(x-8)+16$ still has $x$ in two places."
+   }
+  },
+  {
+   "q": "$y=\\mathrm{f}(x)$ is stretched parallel to the $x$-axis, then translated, to give $y=\\mathrm{f}(5x-20)$. How do you find the translation?",
+   "options": [
+    "Read off $\\begin{pmatrix}20\\\\0\\end{pmatrix}$",
+    "Write $5x-20=5(x-4)$",
+    "Work out $20\\times5$",
+    "Solve $5x=20$ and use $\\begin{pmatrix}-4\\\\0\\end{pmatrix}$"
+   ],
+   "right": 1,
+   "why": "The stretch comes first, so the translation acts on $\\mathrm{f}(5x)$. It replaces $x$ by $x-4$, so the vector is $\\begin{pmatrix}4\\\\0\\end{pmatrix}$.",
+   "wrong": {
+    "0": "That is the translation if it comes before the stretch.",
+    "2": "The factor must be divided out, not multiplied.",
+    "3": "The size is right but the direction is wrong."
+   }
+  },
+  {
+   "q": "$(6,-2)$ is on $y=\\mathrm{f}(x)$. Find the matching point on $y=4\\mathrm{f}(2x-4)$. What do you do first?",
+   "options": [
+    "Work out $2\\times6-4$",
+    "Put $x=-2$",
+    "Multiply 6 by 4",
+    "Solve $2x-4=6$"
+   ],
+   "right": 3,
+   "why": "You know only $\\mathrm{f}(6)$, so the bracket must be 6. This gives $x=5$, and then $y=4\\times(-2)=-8$.",
+   "wrong": {
+    "0": "That works out the bracket when $x=6$, and you do not know $\\mathrm{f}(8)$.",
+    "1": "$-2$ is a height, not an input.",
+    "2": "The 4 is outside, so it multiplies the height."
+   }
+  },
+  {
+   "q": "Describe a single stretch that maps $y=2^x$ onto $y=2^{x+3}$. What do you do first?",
+   "options": [
+    "Say the scale factor is 3",
+    "Write $2^{x+3}=8\\times2^x$",
+    "Write $x+3=3\\left(\\frac x3+1\\right)$",
+    "Say it is a translation by $\\begin{pmatrix}-3\\\\0\\end{pmatrix}$"
+   ],
+   "right": 1,
+   "why": "A stretch multiplies. The index law shows the multiplier, 8, which acts on heights.",
+   "wrong": {
+    "0": "The 3 is added in the power. It does not multiply anything.",
+    "2": "This does not turn the change into $\\mathrm{f}(kx)$.",
+    "3": "True, but the question asks for a stretch."
+   }
+  },
+  {
+   "q": "For which $k$ does $y=2x+k$ meet $y=x^2+6x$ at two distinct points? What do you do first?",
+   "options": [
+    "Put $x=0$ in both",
+    "Set the discriminant of $x^2+6x$ greater than 0",
+    "Set $x^2+6x=2x+k$ and make one side 0",
+    "Try $k=1,2,3,\\dots$"
+   ],
+   "right": 2,
+   "why": "The meeting points are the roots of this one quadratic. Then use $b^2-4ac>0$.",
+   "wrong": {
+    "0": "That compares the graphs only on the $y$-axis.",
+    "1": "That tells you where the curve meets the $x$-axis, not the line.",
+    "3": "Trying values cannot give the whole range, or the exact end of it."
+   }
+  },
+  {
+   "q": "Find the equation of $y=x^3-5x$ after a stretch of scale factor $\\frac13$ parallel to the $x$-axis. What do you write first?",
+   "options": [
+    "$y=\\frac13(x^3-5x)$",
+    "$y=\\left(\\frac x3\\right)^3-5\\left(\\frac x3\\right)$",
+    "$y=3x^3-15x$",
+    "$y=(3x)^3-5(3x)$"
+   ],
+   "right": 3,
+   "why": "The number inside is 1 over the scale factor, so $x$ becomes $3x$ in every term.",
+   "wrong": {
+    "0": "That changes heights, so it is parallel to the $y$-axis.",
+    "1": "That is the stretch with scale factor 3.",
+    "2": "That multiplies the whole function by 3. The cube must act on the 3 as well."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What does it mean for $(p,q)$ to be on $y=\\mathrm{f}(x)$?",
+   "back": "$q=\\mathrm{f}(p)$. The coordinates make the equation true.",
+   "status": "learn"
+  },
+  {
+   "front": "A squared factor $(x-p)^2$ in a polynomial",
+   "back": "The curve touches the $x$-axis at $p$, because the factor does not change sign.",
+   "status": "derive"
+  },
+  {
+   "front": "The two ends of a polynomial graph",
+   "back": "The highest power decides them, because for large $x$ it is far bigger than the other terms.",
+   "status": "derive"
+  },
+  {
+   "front": "$y=\\dfrac ax$ and $y=\\dfrac a{x^2}$",
+   "back": "Both have asymptotes $x=0$ and $y=0$. The first has branches in opposite corners. The second has both branches on the same side of the $x$-axis.",
+   "status": "derive"
+  },
+  {
+   "front": "$y$ is inversely proportional to $x^2$",
+   "back": "$y=\\dfrac k{x^2}$",
+   "status": "learn"
+  },
+  {
+   "front": "Two proportion statements in one question",
+   "back": "Use a different letter for each constant, then combine them into one $k$.",
+   "status": "learn"
+  },
+  {
+   "front": "Solutions of $\\mathrm{f}(x)=\\mathrm{g}(x)$",
+   "back": "The $x$-coordinates of the points where $y=\\mathrm{f}(x)$ and $y=\\mathrm{g}(x)$ meet.",
+   "status": "derive"
+  },
+  {
+   "front": "A repeated root when a line meets a curve",
+   "back": "The line touches the curve there. It is a tangent.",
+   "status": "derive"
+  },
+  {
+   "front": "$y=\\mathrm{f}(x-a)+b$",
+   "back": "Translation by $\\begin{pmatrix}a\\\\b\\end{pmatrix}$",
+   "status": "derive"
+  },
+  {
+   "front": "$y=k\\,\\mathrm{f}(x)$",
+   "back": "Stretch, scale factor $k$, parallel to the $y$-axis",
+   "status": "derive"
+  },
+  {
+   "front": "$y=\\mathrm{f}(kx)$",
+   "back": "Stretch, scale factor $\\frac1k$, parallel to the $x$-axis",
+   "status": "derive"
+  },
+  {
+   "front": "$y=-\\mathrm{f}(x)$ and $y=\\mathrm{f}(-x)$",
+   "back": "Reflection in the $x$-axis, and reflection in the $y$-axis",
+   "status": "derive"
+  },
+  {
+   "front": "When does the order of two transformations matter?",
+   "back": "When both change $x$, or both change $y$. One of each can go in either order.",
+   "status": "derive"
+  },
+  {
+   "front": "$y=\\mathrm{f}(kx-c)$ from $y=\\mathrm{f}(x)$",
+   "back": "Translate by $\\begin{pmatrix}c\\\\0\\end{pmatrix}$, then stretch by $\\frac1k$. Or stretch by $\\frac1k$, then translate by $\\begin{pmatrix}\\frac ck\\\\0\\end{pmatrix}$.",
+   "status": "derive"
+  },
+  {
+   "front": "Point $(p,q)$ on $y=\\mathrm{f}(x)$: where is it on $y=a\\mathrm{f}(bx+c)+d$?",
+   "back": "Solve $bx+c=p$ for $x$. Then $y=aq+d$.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 5(iii)": [
+   "counting"
+  ],
+  "p1-jun2018 6(ii)": [
+   "polynomials"
+  ],
+  "p1-jun2018 6(iii)": [
+   "solutions",
+   "polynomials"
+  ],
+  "p1-jun2018 6(iv)": [
+   "stretches"
+  ],
+  "p1-jun2018 13(i)(a)": [
+   "proportion"
+  ],
+  "p1-jun2019 8(a)": [
+   "proportion"
+  ],
+  "p1-nov2021 12(b)(i)": [
+   "proportion"
+  ],
+  "p1-jun2019 9(b)": [
+   "combining",
+   "describe"
+  ],
+  "p1-jun2019 11(b)": [
+   "translations",
+   "images"
+  ],
+  "p1-jun2022 3(b)": [
+   "solutions"
+  ],
+  "p1-jun2022 5(a)(i)": [
+   "translations",
+   "describe"
+  ],
+  "p1-jun2022 5(a)(ii)": [
+   "describe"
+  ],
+  "p1-jun2023 5(a)(i)": [
+   "images"
+  ],
+  "p1-jun2024 2(a)(i)": [
+   "proportion"
+  ],
+  "p1-jun2024 2(b)": [
+   "proportion"
+  ],
+  "p1-jun2024 2(a)(ii)": [
+   "proportion",
+   "reciprocal"
+  ],
+  "p1-jun2024 7(c)": [
+   "counting"
+  ],
+  "p1-jun2025 7(b)": [
+   "counting"
+  ],
+  "p1-jun2025 10(a)(i)": [
+   "stretches",
+   "combining"
+  ],
+  "p1-jun2025 10(a)(ii)": [
+   "combining",
+   "describe"
+  ],
+  "p1-jun2025 10(b)": [
+   "describe",
+   "combining"
+  ],
+  "p1-jun2026 6(b)": [
+   "polynomials"
+  ],
+  "p1-jun2026 6(c)": [
+   "polynomials"
+  ],
+  "p1-jun2026 8(a)(ii)": [
+   "images",
+   "stretches"
+  ],
+  "p1-jun2026 8(b)(i)": [
+   "images",
+   "translations"
+  ],
+  "p1-nov2020 9(b)(i)": [
+   "counting"
+  ],
+  "p1-nov2020 9(b)(ii)": [
+   "solutions",
+   "counting"
+  ],
+  "p1-nov2021 3(a)": [
+   "proportion"
+  ],
+  "p1-nov2021 3(b)": [
+   "proportion"
+  ],
+  "p1-nov2021 5(a)(i)": [
+   "translations",
+   "images"
+  ],
+  "p1-nov2021 5(a)(ii)": [
+   "images"
+  ],
+  "p1-specimen 3(a)": [
+   "images"
+  ],
+  "p1-specimen 3(b)": [
+   "images"
+  ],
+  "p2-jun2023 6(b)(ii)": [
+   "counting"
+  ],
+  "p2-jun2024 3(c)": [
+   "from-graph",
+   "polynomials"
+  ],
+  "p2-specimen 3(b)": [
+   "from-graph"
+  ],
+  "p2-specimen 5(a)": [
+   "meaning"
+  ],
+  "p3-jun2019 3(b)": [
+   "combining",
+   "describe"
+  ],
+  "p3-jun2022 2(a)": [
+   "translations",
+   "describe"
+  ],
+  "p3-jun2023 3(b)": [
+   "translations"
+  ],
+  "p3-jun2024 12(a)": [
+   "reciprocal",
+   "polynomials"
+  ],
+  "p3-jun2025 1(b)": [
+   "polynomials"
+  ],
+  "p3-jun2025 2(a)": [
+   "translations"
+  ],
+  "p3-jun2025 2(b)": [
+   "stretches"
+  ],
+  "p3-jun2026 2(b)": [
+   "combining",
+   "describe"
+  ],
+  "p3-jun2026 6(c)": [
+   "solutions"
+  ],
+  "p3-nov2020 2": [
+   "combining",
+   "describe"
+  ],
+  "p3-nov2021 1": [
+   "meaning"
+  ],
+  "p3-nov2021 4(a)": [
+   "reciprocal"
+  ],
+  "p3-nov2021 4(b)": [
+   "counting"
+  ],
+  "p3-nov2021 7(c)": [
+   "translations",
+   "describe"
+  ]
+ }
+}

@@ -1,0 +1,2832 @@
+{
+ "id": "diff",
+ "title": "Differentiation",
+ "intro": "Differentiation finds the gradient of a curve at any point, which is the same as finding how fast one quantity changes compared with another. Tangents, turning points and best values all come from it, and most later calculus is built on this page.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Laws of indices, including negative and fractional powers."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising, completing the square and the discriminant."
+  },
+  {
+   "topic": "equations",
+   "what": "Simultaneous equations and quadratic inequalities."
+  },
+  {
+   "topic": "lines",
+   "what": "$y-y_1=m(x-x_1)$, perpendicular gradients, and the distance between two points."
+  },
+  {
+   "topic": "graphs",
+   "what": "The shapes of quadratic and cubic graphs."
+  },
+  {
+   "topic": "binomial",
+   "what": "Expanding $(x+h)^3$ and $(x+h)^4$."
+  },
+  {
+   "topic": "logs",
+   "what": "That $\\mathrm{e}^x>0$ for every $x$. Two examples also contain $\\ln x$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "gradient",
+   "title": "The gradient of a curve at a point",
+   "codes": [
+    "1.07a",
+    "1.07b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A straight line has one gradient: the change in $y$ divided by the change in $x$. A curve gets steeper and flatter as you move along it, so its gradient changes from point to point. How can you find the gradient at one point, when a gradient needs two points?"
+    },
+    {
+     "k": "text",
+     "t": "Take a second point close to the first. The straight line joining two points on a curve is called a chord, and you can work out its gradient. Then move the second point closer and closer. Here is $y=x^2$ at $(3,9)$. The number $h$ is how far across the second point is."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$h$",
+      "Second point",
+      "Gradient of the chord"
+     ],
+     "rows": [
+      [
+       "$1$",
+       "$(4,\\ 16)$",
+       "$\\dfrac{16-9}{1}=7$"
+      ],
+      [
+       "$0.1$",
+       "$(3.1,\\ 9.61)$",
+       "$\\dfrac{0.61}{0.1}=6.1$"
+      ],
+      [
+       "$0.01$",
+       "$(3.01,\\ 9.0601)$",
+       "$\\dfrac{0.0601}{0.01}=6.01$"
+      ],
+      [
+       "$-0.01$",
+       "$(2.99,\\ 8.9401)$",
+       "$\\dfrac{-0.0599}{-0.01}=5.99$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You cannot use $h=0$, because $\\frac00$ has no value. But the gradients settle on one number, 6. You can make the chord gradient as close to 6 as you like by making $h$ small enough. That is what it means to say the limit is 6, as $h$ tends to 0. In symbols, $h\\to0$."
+    },
+    {
+     "k": "graph",
+     "title": "The chord turns into the tangent",
+     "t": "Drag $h$ towards 0 from either side. The second point slides towards $(3,9)$ and the chord gradient gets closer to 6. When $h$ is exactly 0 there is no chord. The line drawn there is the tangent.",
+     "x": [
+      0,
+      5.4
+     ],
+     "y": [
+      -4,
+      28
+     ],
+     "params": [
+      {
+       "name": "h",
+       "label": "h",
+       "min": -2.5,
+       "max": 2,
+       "step": 0.05,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2"
+      },
+      {
+       "y": "9+(6+h)*(x-3)",
+       "label": "chord",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "3",
+       "y": "9",
+       "label": "(3, 9)"
+      },
+      {
+       "x": "3+h",
+       "y": "(3+h)^2",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient of the chord",
+       "value": "6+h"
+      }
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Tangent",
+     "t": "The tangent to a curve at a point is the line through that point whose gradient is the limit of the chord gradients there. The gradient of the curve at that point means the gradient of this tangent. Both are definitions."
+    },
+    {
+     "k": "def",
+     "term": "Derivative",
+     "t": "The derivative of $\\mathrm{f}(x)$ is the rule that gives the gradient of $y=\\mathrm{f}(x)$ at each $x$. It is written $\\mathrm{f}'(x)$, said “f dashed of x”, or $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, said “dee y by dee x”. They mean the same thing. Finding it is called differentiating."
+    },
+    {
+     "k": "text",
+     "t": "So for $y=x^2$ you now know that $\\mathrm{f}'(3)=6$. The next section finds $\\mathrm{f}'(x)$ for every $x$ at once."
+    },
+    {
+     "k": "text",
+     "t": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is one symbol for a limit. It is not one number divided by another. The symbol $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}$ in front of something is an instruction: differentiate what follows with respect to $x$."
+    },
+    {
+     "k": "beyond",
+     "t": "Some curves have no gradient at a point. For $y=|x|$ at $x=0$, every chord to the right has gradient $1$ and every chord to the left has gradient $-1$. They never settle on one number, so there is no tangent at that corner. Every rule on this page is about points where the limit does exist."
+    }
+   ]
+  },
+  {
+   "id": "firstprinciples",
+   "title": "Differentiating from first principles",
+   "codes": [
+    "1.07g",
+    "1.07b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "“From first principles” means using the chord definition, with letters instead of numbers. Take the point $(x,\\ \\mathrm{f}(x))$ and a second point $h$ further across, $(x+h,\\ \\mathrm{f}(x+h))$. The chord has gradient $\\dfrac{\\mathrm{f}(x+h)-\\mathrm{f}(x)}{h}$. Then let $h$ tend to 0."
+    },
+    {
+     "k": "result",
+     "name": "The definition of the derivative",
+     "tex": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{\\mathrm{f}(x+h)-\\mathrm{f}(x)}{h}",
+     "t": "$\\lim\\limits_{h\\to0}$ means “the limit as $h$ tends to 0”. The definition is printed in the booklet, but you must know how to use it.",
+     "status": "given"
+    },
+    {
+     "k": "derive",
+     "title": "The derivative of x squared",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{(x+h)^2-x^2}{h}",
+       "kind": "math",
+       "why": "Replace every $x$ in $\\mathrm{f}(x)=x^2$ by $x+h$ to get $\\mathrm{f}(x+h)$."
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{x^2+2xh+h^2-x^2}{h}",
+       "kind": "math",
+       "why": "Expand $(x+h)^2$."
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{2xh+h^2}{h}",
+       "kind": "math",
+       "why": "The $x^2$ terms cancel. This always happens. Every term left on top has an $h$ in it."
+      },
+      {
+       "w": "=\\lim_{h\\to0}(2x+h)",
+       "kind": "math",
+       "why": "Divide every term by $h$. This is allowed because $h$ is not 0. It is only getting close to 0."
+      },
+      {
+       "w": "=2x",
+       "kind": "math",
+       "why": "As $h\\to0$, $2x$ stays the same and $h$ disappears."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "At $x=3$ this gives 6, which matches the table of chords."
+    },
+    {
+     "k": "steps",
+     "title": "How to set out a proof from first principles",
+     "items": [
+      "Write the definition with $\\mathrm{f}'(x)$, $\\lim$ and $h\\to0$.",
+      "Work out $\\mathrm{f}(x+h)$ and expand it fully.",
+      "Subtract $\\mathrm{f}(x)$, with the whole of $\\mathrm{f}(x)$ in a bracket.",
+      "Simplify the top until every term has an $h$. If one does not, look for a sign slip.",
+      "Divide every term by $h$.",
+      "Let $h\\to0$ and write what is left. Keep $\\lim\\limits_{h\\to0}$ on every line until this one, then drop it."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two terms and a minus sign",
+     "q": "Differentiate $\\mathrm{f}(x)=3x^2-4x$ from first principles.",
+     "start": "The words “first principles” mean the marks are for the limit. Start from the definition.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\dfrac{3(x+h)^2-4(x+h)-(3x^2-4x)}{h}",
+       "kind": "math",
+       "why": "Replace each $x$ by $x+h$, then subtract all of $\\mathrm{f}(x)$ in a bracket.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{3x^2+6xh+3h^2-4x-4h-3x^2+4x}{h}",
+       "kind": "math",
+       "why": "$3(x^2+2xh+h^2)=3x^2+6xh+3h^2$. Taking away $-4x$ gives $+4x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\lim_{h\\to0}\\dfrac{6xh+3h^2-4h}{h}",
+       "kind": "math",
+       "why": "$3x^2$ and $4x$ cancel."
+      },
+      {
+       "w": "=\\lim_{h\\to0}(6x+3h-4)",
+       "kind": "math",
+       "why": "Divide every term by $h$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=6x-4",
+       "kind": "math",
+       "why": "$3h\\to0$. The limit has now been taken, so $\\lim$ goes.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}'(x)=6x-4$",
+     "check": "Near $x=1$, the chord from $x=1$ to $x=1.001$ has gradient $\\frac{-0.997997-(-1)}{0.001}=2.003$. The formula gives $6-4=2$."
+    },
+    {
+     "k": "text",
+     "t": "For $x^3$ and $x^4$ you need the binomial expansion of $(x+h)^n$. The highest power the course asks for is 4."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Bracket",
+      "Expansion"
+     ],
+     "rows": [
+      [
+       "$(x+h)^3$",
+       "$x^3+3x^2h+3xh^2+h^3$"
+      ],
+      [
+       "$(x+h)^4$",
+       "$x^4+4x^3h+6x^2h^2+4xh^3+h^4$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A cubic",
+     "q": "Prove from first principles that the derivative of $x^3-2x^2$ is $3x^2-4x$.",
+     "start": "The answer is printed, so every line has to be there. Expand the two brackets on their own first.",
+     "lines": [
+      {
+       "w": "(x+h)^3=x^3+3x^2h+3xh^2+h^3",
+       "kind": "math",
+       "why": "Binomial expansion with $n=3$: coefficients 1, 3, 3, 1.",
+       "mark": "B1"
+      },
+      {
+       "w": "2(x+h)^2=2x^2+4xh+2h^2",
+       "kind": "math",
+       "why": "Multiply all three terms by 2."
+      },
+      {
+       "w": "\\mathrm{f}(x+h)-\\mathrm{f}(x)=x^3+3x^2h+3xh^2+h^3-(2x^2+4xh+2h^2)-(x^3-2x^2)",
+       "kind": "math",
+       "why": "Keep both subtracted parts in brackets.",
+       "mark": "M1"
+      },
+      {
+       "w": "=3x^2h+3xh^2+h^3-4xh-2h^2",
+       "kind": "math",
+       "why": "$x^3$ cancels, and $-2x^2+2x^2=0$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{f}(x+h)-\\mathrm{f}(x)}{h}=3x^2+3xh+h^2-4x-2h",
+       "kind": "math",
+       "why": "Divide each of the five terms by $h$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}'(x)=\\lim_{h\\to0}\\left(3x^2+3xh+h^2-4x-2h\\right)",
+       "kind": "math",
+       "why": "Write the limit in full. This line earns the notation mark.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{f}'(x)=3x^2-4x",
+       "kind": "math",
+       "why": "Every term that still has an $h$ tends to 0.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}'(x)=3x^2-4x$, as required",
+     "check": "At $x=2$ the formula gives $4$. The chord from $2$ to $2.001$ has gradient about $4.004$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{f}(x+h)-\\mathrm{f}(x)=\\dots-3x^2-4x$",
+     "right": "$\\mathrm{f}(x+h)-\\mathrm{f}(x)=\\dots-(3x^2-4x)=\\dots-3x^2+4x$",
+     "why": "You subtract all of $\\mathrm{f}(x)$. Without the bracket the second sign is wrong, the $x$ terms do not cancel and the rest fails."
+    },
+    {
+     "k": "trap",
+     "wrong": "Putting $h=0$ into $\\dfrac{6xh+3h^2-4h}{h}$",
+     "right": "Divide by $h$ first, then let $h\\to0$",
+     "why": "Putting $h=0$ too early gives $\\frac00$, which has no value."
+    },
+    {
+     "k": "example",
+     "title": "A chord at one point",
+     "q": "The point $P$ on $y=x^3$ has $x=2$. The point $Q$ has $x=2+h$. Find the gradient of $PQ$ in terms of $h$, and explain what it tells you about the curve at $P$.",
+     "start": "This is the same method with $x$ replaced by the number 2.",
+     "lines": [
+      {
+       "w": "\\text{gradient of }PQ=\\dfrac{(2+h)^3-2^3}{h}",
+       "kind": "math",
+       "why": "Change in $y$ over change in $x$. The change in $x$ is $(2+h)-2=h$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{8+12h+6h^2+h^3-8}{h}=12+6h+h^2",
+       "kind": "math",
+       "why": "Expand with $x=2$, cancel the 8s and divide by $h$.",
+       "mark": "A1"
+      },
+      {
+       "w": "As $h\\to0$, $12+6h+h^2\\to12$. So the gradient of the curve at $P$ is 12.",
+       "kind": "text",
+       "why": "The gradient at $P$ is the limit of the chord gradients. Say “tends to”, not “equals”.",
+       "mark": "E1"
+      }
+     ],
+     "answer": "$12+6h+h^2$, so the gradient at $P$ is 12",
+     "check": "$\\mathrm{f}'(x)=3x^2$ gives $3\\times4=12$."
+    }
+   ]
+  },
+  {
+   "id": "powers",
+   "title": "Differentiating powers of x",
+   "codes": [
+    "1.07i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "First principles gives the same pattern every time."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$y$",
+      "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$"
+     ],
+     "rows": [
+      [
+       "$x^2$",
+       "$2x$"
+      ],
+      [
+       "$x^3$",
+       "$3x^2$"
+      ],
+      [
+       "$x^4$",
+       "$4x^3$"
+      ]
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Why the pattern holds for a whole number n",
+     "lines": [
+      {
+       "w": "(x+h)^n=x^n+nx^{n-1}h+(\\text{terms with }h^2\\text{ or higher})",
+       "kind": "math",
+       "why": "Binomial expansion. The second coefficient is always $n$."
+      },
+      {
+       "w": "\\dfrac{(x+h)^n-x^n}{h}=nx^{n-1}+(\\text{terms with }h\\text{ or higher})",
+       "kind": "math",
+       "why": "$x^n$ cancels. Dividing by $h$ lowers each power of $h$ by 1."
+      },
+      {
+       "w": "\\lim_{h\\to0}\\dfrac{(x+h)^n-x^n}{h}=nx^{n-1}",
+       "kind": "math",
+       "why": "Everything that still has an $h$ tends to 0."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The power rule",
+     "tex": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^n\\right)=nx^{n-1}",
+     "t": "Multiply by the power, then take 1 off the power. The proof above is for whole numbers. The rule is also true for negative and fractional $n$, and you may use it for those without proof.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Two more facts come from the chord. If you multiply $\\mathrm{f}(x)$ by a number, every chord gradient is multiplied by that number, so the derivative is too. If you add two functions, the changes in $y$ add, so the derivatives add. So you can differentiate one term at a time."
+    },
+    {
+     "k": "text",
+     "t": "A constant differentiates to 0, because $y=7$ is a horizontal line. And $5x$ differentiates to $5$, because $y=5x$ is a line with gradient 5."
+    },
+    {
+     "k": "text",
+     "t": "The rule only works on a multiple of a power of $x$. So rewrite roots and fractions first."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Written as",
+      "Rewrite as",
+      "Derivative"
+     ],
+     "rows": [
+      [
+       "$\\sqrt x$",
+       "$x^{\\frac12}$",
+       "$\\frac12x^{-\\frac12}=\\dfrac{1}{2\\sqrt x}$"
+      ],
+      [
+       "$\\dfrac{1}{x^2}$",
+       "$x^{-2}$",
+       "$-2x^{-3}=-\\dfrac{2}{x^3}$"
+      ],
+      [
+       "$\\dfrac{4}{3x}$",
+       "$\\frac43x^{-1}$",
+       "$-\\frac43x^{-2}=-\\dfrac{4}{3x^2}$"
+      ],
+      [
+       "$\\dfrac{6}{\\sqrt x}$",
+       "$6x^{-\\frac12}$",
+       "$-3x^{-\\frac32}$"
+      ],
+      [
+       "$x\\sqrt x$",
+       "$x^{\\frac32}$",
+       "$\\frac32x^{\\frac12}$"
+      ],
+      [
+       "$\\sqrt[3]{x^2}$",
+       "$x^{\\frac23}$",
+       "$\\frac23x^{-\\frac13}$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Mixed powers",
+     "q": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ when $y=\\dfrac{x^3}{6}-\\dfrac{3}{2x^2}+9\\sqrt[3]{x}+7$.",
+     "start": "There are fractions and a root, so write every term as a number times a power of $x$ before you differentiate.",
+     "lines": [
+      {
+       "w": "y=\\tfrac16x^3-\\tfrac32x^{-2}+9x^{\\frac13}+7",
+       "kind": "math",
+       "why": "The 2 under the fraction stays with the number: $\\dfrac{3}{2x^2}=\\frac32\\times x^{-2}$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\tfrac16x^3\\right)=\\tfrac12x^2",
+       "kind": "math",
+       "why": "$\\frac16\\times3=\\frac12$, and the power drops to 2.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(-\\tfrac32x^{-2}\\right)=3x^{-3}",
+       "kind": "math",
+       "why": "$-\\frac32\\times(-2)=+3$. Taking 1 from $-2$ gives $-3$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(9x^{\\frac13}\\right)=3x^{-\\frac23}",
+       "kind": "math",
+       "why": "$9\\times\\frac13=3$ and $\\frac13-1=-\\frac23$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac12x^2+3x^{-3}+3x^{-\\frac23}",
+       "kind": "math",
+       "why": "The 7 is a constant, so it gives 0 and disappears.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$\\dfrac12x^2+\\dfrac{3}{x^3}+\\dfrac{3}{\\sqrt[3]{x^2}}$",
+     "check": "At $x=1$ the formula gives $\\frac12+3+3=6.5$. The chord from $x=1$ to $x=1.0001$ has gradient $6.4995$ to 4 d.p."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^{-2}\\right)=-2x^{-1}$",
+     "right": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^{-2}\\right)=-2x^{-3}$",
+     "why": "Taking 1 off $-2$ gives $-3$. The power goes further from 0, not closer."
+    },
+    {
+     "k": "example",
+     "title": "Expand or split first",
+     "q": "Differentiate $y=\\dfrac{(x+3)^2}{\\sqrt x}$ for $x>0$.",
+     "start": "This is not yet a sum of powers. Expand the top, then divide each term by $x^{\\frac12}$.",
+     "lines": [
+      {
+       "w": "y=\\dfrac{x^2+6x+9}{x^{\\frac12}}",
+       "kind": "math",
+       "why": "$(x+3)^2=x^2+6x+9$."
+      },
+      {
+       "w": "y=x^{\\frac32}+6x^{\\frac12}+9x^{-\\frac12}",
+       "kind": "math",
+       "why": "Subtract $\\frac12$ from each power. This is allowed because the bottom is a single term.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac32x^{\\frac12}+3x^{-\\frac12}-\\tfrac92x^{-\\frac32}",
+       "kind": "math",
+       "why": "Power rule on each term. $9\\times\\left(-\\frac12\\right)=-\\frac92$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\frac32x^{\\frac12}+3x^{-\\frac12}-\\frac92x^{-\\frac32}$",
+     "check": "At $x=1$ this is $1.5+3-4.5=0$. The values $y(0.9)=16.033$, $y(1)=16$ and $y(1.1)=16.028$ show the curve is flat there."
+    },
+    {
+     "k": "example",
+     "title": "Finding unknown constants",
+     "q": "$\\mathrm{f}(x)=2x^3+ax^2+b$, where $a$ and $b$ are constants. Given that $\\mathrm{f}'(-1)=10$ and $\\mathrm{f}(-1)=1$, find $a$ and $b$.",
+     "start": "$\\mathrm{f}'(-1)$ is a value of the derivative, so differentiate first and only then put in $x=-1$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=6x^2+2ax",
+       "kind": "math",
+       "why": "$a$ is a constant, so $ax^2$ gives $2ax$. $b$ gives 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "6-2a=10\\ \\Rightarrow\\ a=-2",
+       "kind": "math",
+       "why": "Put in $x=-1$: $6(-1)^2=6$ and $2a(-1)=-2a$.",
+       "mark": "A1"
+      },
+      {
+       "w": "2(-1)^3-2(-1)^2+b=1\\ \\Rightarrow\\ -4+b=1\\ \\Rightarrow\\ b=5",
+       "kind": "math",
+       "why": "Use $\\mathrm{f}$, not $\\mathrm{f}'$, for the second fact.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$a=-2$, $b=5$",
+     "check": "$\\mathrm{f}'(x)=6x^2-4x$ gives $\\mathrm{f}'(-1)=10$."
+    },
+    {
+     "k": "text",
+     "t": "Once you have written a correct $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, do not divide it by a common factor. $12x^2-24$ and $x^2-2$ are different derivatives. You can divide by 12 only after you have written $12x^2-24=0$, because then both sides are divided."
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "title": "The derivative as a rate of change",
+   "codes": [
+    "1.07b",
+    "1.07a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A chord gradient compares two changes: how much $y$ changed for each 1 that $x$ changed. That is an average rate over the interval. The derivative is the limit as the interval shrinks to one moment, so $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is the rate of change of $y$ with respect to $x$ at that value of $x$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Derivative",
+      "Meaning",
+      "Units"
+     ],
+     "rows": [
+      [
+       "$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$, with $V$ in litres and $t$ in minutes",
+       "the rate of change of the volume with respect to time",
+       "litres per minute"
+      ],
+      [
+       "$\\dfrac{\\mathrm{d}C}{\\mathrm{d}v}$, with $C$ in pounds and $v$ in km per hour",
+       "the rate of change of the cost with respect to the speed",
+       "pounds per km per hour"
+      ],
+      [
+       "$\\dfrac{\\mathrm{d}h}{\\mathrm{d}x}$, with $h$ and $x$ in metres",
+       "the rate of change of the height with respect to the distance across",
+       "none, metres per metre"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The rate does not have to be with respect to time. The letter on the bottom tells you what is changing. A positive value means the top quantity is increasing. A negative value means it is decreasing."
+    },
+    {
+     "k": "example",
+     "title": "A tank being emptied",
+     "q": "The volume of water in a tank after $t$ minutes is $V=0.4t^2-12t+90$ litres, for $0\\le t\\le15$. Find $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ when $t=5$ and say what it means.",
+     "start": "“Rate” or $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ means differentiate. Then interpret the sign, the number and the units.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=0.8t-12",
+       "kind": "math",
+       "why": "Power rule, with $t$ in place of $x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=5:\\quad \\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=0.8\\times5-12=-8",
+       "kind": "math",
+       "why": "Put in $t=5$ after differentiating.",
+       "mark": "A1"
+      },
+      {
+       "w": "After 5 minutes, the volume of water is decreasing at a rate of 8 litres per minute.",
+       "kind": "text",
+       "why": "The minus sign becomes the word “decreasing”, so the number is then 8.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$-8$. The volume is decreasing at 8 litres per minute.",
+     "check": "From $t=5$ to $t=5.01$ the volume goes from $40$ to $39.92004$, a drop of about $0.08$ litres in $0.01$ minutes."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ is the change in volume over time.”",
+     "right": "“$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ is the rate of change of the volume of water with respect to time.”",
+     "why": "The word “rate” is what earns the mark. A change is an amount, such as 8 litres. A rate is an amount for each unit, such as 8 litres per minute. Name the real quantities, not only the letters."
+    },
+    {
+     "k": "text",
+     "t": "If you are asked for the “rate of decrease”, give the positive number. $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=-8$ means a rate of decrease of 8."
+    },
+    {
+     "k": "text",
+     "t": "You may have to describe a rate from a graph. Look at how steep the curve is, not how high it is. A curve that starts nearly flat, gets steeper and then levels off has a rate of growth that increases and then decreases. A curve that is steepest at the start has a rate of growth that decreases throughout, even though the quantity itself keeps growing."
+    },
+    {
+     "k": "example",
+     "title": "Turning words into a derivative",
+     "q": "At every point $P(x,y)$ on a curve, the gradient of the tangent is twice the gradient of the straight line from $A(1,4)$ to $P$. Write this as an equation.",
+     "start": "There are two gradients here. One is of a curve, so it is $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. The other is of a line through two points.",
+     "lines": [
+      {
+       "w": "\\text{gradient of the tangent at }P=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "This is the meaning of the derivative."
+      },
+      {
+       "w": "\\text{gradient of }AP=\\dfrac{y-4}{x-1}",
+       "kind": "math",
+       "why": "Change in $y$ over change in $x$, from $(1,4)$ to $(x,y)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{2(y-4)}{x-1}",
+       "kind": "math",
+       "why": "The first is twice the second.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{2(y-4)}{x-1}$",
+     "check": "Test it with $y=x^2-2x+5$, which is $(x-1)^2+4$. The left side is $2(x-1)$. The right side is $\\frac{2(x-1)^2}{x-1}=2(x-1)$."
+    }
+   ]
+  },
+  {
+   "id": "tangents",
+   "title": "Tangents and normals",
+   "codes": [
+    "1.07m",
+    "1.07a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The tangent is a straight line, so you need one point and one gradient. The gradient comes from the derivative. The normal at a point is the line through that point at right angles to the tangent. That is a definition."
+    },
+    {
+     "k": "text",
+     "t": "Perpendicular gradients multiply to $-1$. So if the tangent has gradient $m$, the normal has gradient $-\\dfrac1m$, as long as $m$ is not 0."
+    },
+    {
+     "k": "steps",
+     "title": "To find a tangent or a normal",
+     "items": [
+      "Find $y$ at the point, if you are not given it.",
+      "Differentiate.",
+      "Put the $x$ value into $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ to get a number.",
+      "For a normal, turn that number over and change its sign.",
+      "Use $y-y_1=m(x-x_1)$, then give the form the question asks for."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Both lines at one point",
+     "q": "A curve has equation $y=8\\sqrt x-\\dfrac{x^2}{2}$. Find the equations of the tangent and the normal at the point where $x=4$. Give the normal in the form $ax+by+c=0$, where $a$, $b$ and $c$ are integers.",
+     "start": "You need a point and a gradient. Only $x$ is given, so find $y$ first.",
+     "lines": [
+      {
+       "w": "y=8\\times2-\\dfrac{16}{2}=8",
+       "kind": "math",
+       "why": "The point is $(4,8)$.",
+       "mark": "B1"
+      },
+      {
+       "w": "y=8x^{\\frac12}-\\tfrac12x^2\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^{-\\frac12}-x",
+       "kind": "math",
+       "why": "Power rule. $8\\times\\frac12=4$ and $\\frac12\\times2=1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=4:\\quad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4}{2}-4=-2",
+       "kind": "math",
+       "why": "$4^{-\\frac12}=\\frac12$. Show this substitution.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{tangent: }y-8=-2(x-4)\\ \\Rightarrow\\ y=-2x+16",
+       "kind": "math",
+       "why": "Line through $(4,8)$ with gradient $-2$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{gradient of normal}=\\dfrac{-1}{-2}=\\dfrac12",
+       "kind": "math",
+       "why": "Turn $-2$ over and change the sign.",
+       "mark": "B1"
+      },
+      {
+       "w": "y-8=\\tfrac12(x-4)\\ \\Rightarrow\\ 2y-16=x-4",
+       "kind": "math",
+       "why": "Same point, new gradient. Multiply by 2 to clear the fraction.",
+       "mark": "M1"
+      },
+      {
+       "w": "x-2y+12=0",
+       "kind": "math",
+       "why": "Collect on one side. The question asks for “$=0$”, so it must be there.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Tangent $y=-2x+16$. Normal $x-2y+12=0$.",
+     "check": "Both lines contain $(4,8)$: $-8+16=8$ and $4-16+12=0$. The gradients multiply to $-2\\times\\frac12=-1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$y-8=\\left(4x^{-\\frac12}-x\\right)(x-4)$",
+     "right": "$y-8=-2(x-4)$",
+     "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ gives a different gradient at every $x$. A straight line has one gradient, so it must be a number before you write the line."
+    },
+    {
+     "k": "trap",
+     "wrong": "Finding $-1\\div\\left(4x^{-\\frac12}-x\\right)$ in letters",
+     "right": "Put in $x=4$ first to get $-2$, then turn it over",
+     "why": "The number is easy to turn over. The expression is not, and $\\dfrac{1}{a+b}$ is not $\\dfrac1a+\\dfrac1b$."
+    },
+    {
+     "k": "example",
+     "title": "When the tangent is flat",
+     "q": "The curve $y=x^2+8x+9$ has its minimum point at $(-4,-7)$. State the equations of the tangent and the normal there.",
+     "start": "At a minimum of a smooth curve the gradient is 0. So $-\\frac1m$ would be $-1\\div0$, which has no value. Think about the lines instead.",
+     "lines": [
+      {
+       "w": "\\text{tangent: }y=-7",
+       "kind": "math",
+       "why": "Gradient 0 means horizontal. Every point on the line has $y=-7$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{normal: }x=-4",
+       "kind": "math",
+       "why": "At right angles to a horizontal line is a vertical line. Every point on it has $x=-4$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "Tangent $y=-7$, normal $x=-4$",
+     "check": "The normal is also the line of symmetry of this parabola."
+    },
+    {
+     "k": "text",
+     "t": "If the question says “show detailed reasoning” or “determine”, write the derivative and the substitution. A gradient read from a calculator earns nothing on its own. If the line is printed, do not take its gradient from the printed answer."
+    }
+   ]
+  },
+  {
+   "id": "tangentproblems",
+   "title": "Harder tangent and normal problems",
+   "codes": [
+    "1.07m"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "These questions give you different facts and leave you to turn each one into an equation. A point on the curve gives one equation, from $y=\\mathrm{f}(x)$. A gradient gives another, from $\\mathrm{f}'(x)$. A line that meets the curve gives a pair of simultaneous equations."
+    },
+    {
+     "k": "example",
+     "title": "Unknown constants from a normal",
+     "q": "The line $x+5y=12$ is the normal to the curve $y=ax^2+\\dfrac bx$ at the point $(2,2)$. Find $a$ and $b$.",
+     "start": "There are two unknowns, so you need two equations. The point gives one. The gradient gives the other.",
+     "lines": [
+      {
+       "w": "4a+\\dfrac b2=2",
+       "kind": "math",
+       "why": "$(2,2)$ is on the curve, so put $x=2$ and $y=2$ into it.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2ax-bx^{-2}",
+       "kind": "math",
+       "why": "Write $\\frac bx$ as $bx^{-1}$ and differentiate.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=2:\\quad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4a-\\dfrac b4",
+       "kind": "math",
+       "why": "Put in $x=2$ at once, so only $a$ and $b$ are left.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=-\\tfrac15x+\\tfrac{12}5\\ \\Rightarrow\\ \\text{normal gradient }-\\tfrac15,\\ \\text{tangent gradient }5",
+       "kind": "math",
+       "why": "Rearrange the line to read its gradient. Then use perpendicular gradients.",
+       "mark": "M1"
+      },
+      {
+       "w": "4a-\\dfrac b4=5",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is the gradient of the tangent, so set it equal to 5, not $-\\frac15$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac b2+\\dfrac b4=2-5\\ \\Rightarrow\\ \\tfrac34b=-3\\ \\Rightarrow\\ b=-4",
+       "kind": "math",
+       "why": "Subtract the second equation from the first. $4a$ cancels.",
+       "mark": "A1"
+      },
+      {
+       "w": "4a-2=2\\ \\Rightarrow\\ a=1",
+       "kind": "math",
+       "why": "Put $b=-4$ into the first equation.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$a=1$, $b=-4$",
+     "check": "$y=x^2-\\frac4x$ gives $y=2$ at $x=2$, and $2x+\\frac4{x^2}=5$ there."
+    },
+    {
+     "k": "example",
+     "title": "Where a normal meets the curve again",
+     "q": "The normal to $y=x^2-4x+5$ at $P(3,2)$ meets the curve again at $Q$. Determine the coordinates of $Q$.",
+     "start": "Find the normal, then solve it with the curve. You already know one solution, $x=3$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x-4=2\\text{ at }x=3",
+       "kind": "math",
+       "why": "Differentiate and substitute.",
+       "mark": "M1"
+      },
+      {
+       "w": "y-2=-\\tfrac12(x-3)\\ \\Rightarrow\\ y=-\\tfrac12x+\\tfrac72",
+       "kind": "math",
+       "why": "The normal has gradient $-\\frac12$.",
+       "mark": "A1"
+      },
+      {
+       "w": "x^2-4x+5=-\\tfrac12x+\\tfrac72",
+       "kind": "math",
+       "why": "At $Q$ the line and the curve have the same $y$.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x^2-7x+3=0",
+       "kind": "math",
+       "why": "Multiply by 2 and collect.",
+       "mark": "A1"
+      },
+      {
+       "w": "(x-3)(2x-1)=0",
+       "kind": "math",
+       "why": "$x=3$ must be a root, because $P$ is on both. This gives you one bracket.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=\\tfrac12,\\quad y=-\\tfrac14+\\tfrac72=\\tfrac{13}4",
+       "kind": "math",
+       "why": "$x=3$ is $P$, so $Q$ is the other one. Use the line to get $y$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$Q\\left(\\frac12,\\ \\frac{13}4\\right)$",
+     "check": "On the curve, $\\frac14-2+5=\\frac{13}4$."
+    },
+    {
+     "k": "example",
+     "title": "Tangents from a point off the curve",
+     "q": "Find the equations of the two tangents to $y=x^2+3x$ that pass through $(-1,-6)$.",
+     "start": "$(-1,-6)$ is not on the curve, since $1-3=-2$. So you do not know where the tangents touch. Call that $x$ value $p$.",
+     "lines": [
+      {
+       "w": "\\text{at }x=p:\\quad y=p^2+3p,\\quad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2p+3",
+       "kind": "math",
+       "why": "Write the point of contact and the gradient using $p$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y-(p^2+3p)=(2p+3)(x-p)",
+       "kind": "math",
+       "why": "The tangent at that point.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=(2p+3)x-p^2",
+       "kind": "math",
+       "why": "Expand: $-p(2p+3)+p^2+3p=-p^2$.",
+       "mark": "A1"
+      },
+      {
+       "w": "-6=-(2p+3)-p^2",
+       "kind": "math",
+       "why": "$(-1,-6)$ is on the tangent, so it fits the equation of the line.",
+       "mark": "M1"
+      },
+      {
+       "w": "p^2+2p-3=0\\ \\Rightarrow\\ (p+3)(p-1)=0",
+       "kind": "math",
+       "why": "Collect and factorise."
+      },
+      {
+       "w": "p=1:\\ y=5x-1\\qquad p=-3:\\ y=-3x-9",
+       "kind": "math",
+       "why": "Put each $p$ into the tangent.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=5x-1$ and $y=-3x-9$",
+     "check": "Both contain $(-1,-6)$: $-5-1=-6$ and $3-9=-6$."
+    },
+    {
+     "k": "example",
+     "title": "A quicker way with two points",
+     "q": "The tangent to $y=ax^3+2$ at the point where $x=1$ passes through $(0,-4)$. Find $a$.",
+     "start": "You know two points on the tangent, so you can write its gradient in two ways and set them equal.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3ax^2=3a\\text{ at }x=1",
+       "kind": "math",
+       "why": "The gradient at the point of contact. Use $x=1$, not $x=0$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{(a+2)-(-4)}{1-0}=a+6",
+       "kind": "math",
+       "why": "The gradient of the line joining $(1,a+2)$ and $(0,-4)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "3a=a+6\\ \\Rightarrow\\ a=3",
+       "kind": "math",
+       "why": "They are gradients of the same line.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$a=3$",
+     "check": "$y=3x^3+2$ at $x=1$ is $5$ with gradient 9. The line $y=9x-4$ contains $(0,-4)$."
+    },
+    {
+     "k": "example",
+     "title": "A general point, with lengths",
+     "q": "$P(p,p^2)$ is a point on $y=x^2$ with $p>0$. The tangent at $P$ meets the $y$-axis at $T$ and the normal at $P$ meets it at $N$. Show that $PT:PN=2p:1$.",
+     "start": "Treat $p$ as a number. Find the two lines, then the two points, then the two lengths.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x=2p",
+       "kind": "math",
+       "why": "The gradient at $P$."
+      },
+      {
+       "w": "\\text{tangent: }y-p^2=2p(x-p);\\quad x=0:\\ y=-p^2",
+       "kind": "math",
+       "why": "$T$ is $(0,-p^2)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{normal: }y-p^2=-\\dfrac1{2p}(x-p);\\quad x=0:\\ y=p^2+\\tfrac12",
+       "kind": "math",
+       "why": "$-\\frac1{2p}\\times(-p)=\\frac12$. $N$ is $\\left(0,\\ p^2+\\frac12\\right)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "PT^2=p^2+(2p^2)^2=p^2(1+4p^2)",
+       "kind": "math",
+       "why": "Pythagoras: $p$ across and $2p^2$ down. Work with squares to avoid roots, and factorise.",
+       "mark": "A1"
+      },
+      {
+       "w": "PN^2=p^2+\\left(\\tfrac12\\right)^2=\\tfrac14(4p^2+1)",
+       "kind": "math",
+       "why": "$p$ across and $\\frac12$ up. Taking out $\\frac14$ leaves the same bracket as before.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{PT^2}{PN^2}=\\dfrac{p^2(1+4p^2)}{\\frac14(4p^2+1)}=4p^2",
+       "kind": "math",
+       "why": "The brackets are equal, so they cancel. Show both of them before you cancel."
+      },
+      {
+       "w": "\\dfrac{PT}{PN}=2p,\\ \\text{so }PT:PN=2p:1",
+       "kind": "math",
+       "why": "Take the positive root because $p>0$ and lengths are positive.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$PT:PN=2p:1$, as given",
+     "check": "With $p=1$: $PT=\\sqrt5$ and $PN=\\sqrt{1.25}=\\frac{\\sqrt5}{2}$, a ratio of $2:1$."
+    }
+   ]
+  },
+  {
+   "id": "increasing",
+   "title": "Increasing and decreasing functions",
+   "codes": [
+    "1.07o"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Increasing and decreasing",
+     "t": "A function is increasing on an interval if $y$ gets bigger as $x$ gets bigger, so the graph goes up from left to right. It is decreasing if $y$ gets smaller. These are definitions."
+    },
+    {
+     "k": "result",
+     "name": "The test",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}>0:\\ \\text{increasing}\\qquad\\qquad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}<0:\\ \\text{decreasing}",
+     "t": "A positive gradient everywhere on an interval means the graph is going up there. The test uses the first derivative, never the second.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Finding the intervals",
+     "q": "Find the values of $x$ for which $y=x^3-3x^2-24x+5$ is increasing.",
+     "start": "“Increasing” means $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}>0$. So differentiate and solve an inequality.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2-6x-24",
+       "kind": "math",
+       "why": "Power rule."
+      },
+      {
+       "w": "3x^2-6x-24>0",
+       "kind": "math",
+       "why": "State the condition. This shows the method.",
+       "mark": "M1"
+      },
+      {
+       "w": "3(x-4)(x+2)>0",
+       "kind": "math",
+       "why": "Take out 3, then factorise. The roots are $4$ and $-2$.",
+       "mark": "A1"
+      },
+      {
+       "w": "x<-2\\ \\text{ or }\\ x>4",
+       "kind": "math",
+       "why": "The graph of this quadratic is U-shaped, so it is above the axis outside the roots.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x<-2$ or $x>4$",
+     "check": "At $x=0$ the gradient is $-24$, so the curve is going down between the roots."
+    },
+    {
+     "k": "text",
+     "t": "In set notation this is $\\{x:x<-2\\}\\cup\\{x:x>4\\}$. The symbol $\\cup$ means “in one or the other”. Examiners accept $\\le$ and $\\ge$ here as well. If the question gives a domain such as $0\\le x\\le6$, your answer must stay inside it."
+    },
+    {
+     "k": "example",
+     "title": "Fractions and a restricted domain",
+     "q": "$\\mathrm{f}(x)=x+\\dfrac9x$ for $x>0$. Determine where $\\mathrm{f}$ is increasing.",
+     "start": "Set $\\mathrm{f}'(x)>0$. Multiplying by $x^2$ is safe because it is always positive here.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=1-\\dfrac{9}{x^2}",
+       "kind": "math",
+       "why": "$9x^{-1}$ gives $-9x^{-2}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "1-\\dfrac9{x^2}>0\\ \\Rightarrow\\ x^2>9",
+       "kind": "math",
+       "why": "Multiply both sides by $x^2$, which is positive, so the sign does not turn round.",
+       "mark": "M1"
+      },
+      {
+       "w": "x>3",
+       "kind": "math",
+       "why": "$x^2>9$ gives $x>3$ or $x<-3$, and the domain is $x>0$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x>3$",
+     "check": "$\\mathrm{f}(3)=6$, $\\mathrm{f}(4)=6.25$ and $\\mathrm{f}(2)=6.5$, so it falls to $x=3$ and then rises."
+    },
+    {
+     "k": "text",
+     "t": "Some questions ask you to show that a function is increasing for every $x$. A few test values prove nothing about the rest. You need an argument that covers them all. The usual one is that a square is never negative."
+    },
+    {
+     "k": "example",
+     "title": "Increasing for all x",
+     "q": "Show that $\\mathrm{f}(x)=x^3-6x^2+15x-2$ is increasing for all values of $x$.",
+     "start": "You must prove $\\mathrm{f}'(x)>0$ for every $x$. $\\mathrm{f}'(x)$ is a quadratic, so complete the square.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=3x^2-12x+15",
+       "kind": "math",
+       "why": "Power rule.",
+       "mark": "M1"
+      },
+      {
+       "w": "=3\\left(x^2-4x\\right)+15=3\\left[(x-2)^2-4\\right]+15",
+       "kind": "math",
+       "why": "Take 3 out of the first two terms and complete the square."
+      },
+      {
+       "w": "=3(x-2)^2+3",
+       "kind": "math",
+       "why": "$3\\times(-4)+15=3$.",
+       "mark": "A1"
+      },
+      {
+       "w": "(x-2)^2\\ge0\\ \\Rightarrow\\ \\mathrm{f}'(x)\\ge3>0",
+       "kind": "math",
+       "why": "A square can be 0, so use $\\ge$ for the square. Adding 3 makes the total positive.",
+       "mark": "M1"
+      },
+      {
+       "w": "$\\mathrm{f}'(x)>0$ for all $x$, so $\\mathrm{f}$ is increasing for all values of $x$.",
+       "kind": "text",
+       "why": "Finish with the statement you were asked to show.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "You could also use the discriminant: $144-180=-36<0$ and the $x^2$ coefficient is positive, so the quadratic is always above the axis. You need both facts."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes $\\mathrm{f}'(x)$ is a product. If one factor is always positive, the sign depends only on the other. The most common such factor is a power of $\\mathrm{e}$, because $\\mathrm{e}^{\\text{anything}}>0$."
+    },
+    {
+     "k": "example",
+     "title": "A factor that is always positive",
+     "q": "You are given that $\\mathrm{f}'(x)=\\mathrm{e}^{-x}(x^2-2x+5)$. Prove that $\\mathrm{f}$ is increasing for all $x$.",
+     "start": "Show that each factor is positive, one at a time.",
+     "lines": [
+      {
+       "w": "$\\mathrm{e}^{-x}>0$ for all $x$.",
+       "kind": "text",
+       "why": "Write “greater than 0”. “Never negative” would still allow 0.",
+       "mark": "B1"
+      },
+      {
+       "w": "x^2-2x+5=(x-1)^2+4\\ge4>0",
+       "kind": "math",
+       "why": "Complete the square to prove the quadratic is positive. Saying so is not enough.",
+       "mark": "M1"
+      },
+      {
+       "w": "Both factors are positive, so $\\mathrm{f}'(x)>0$ for all $x$. So $\\mathrm{f}$ is increasing for all $x$.",
+       "kind": "text",
+       "why": "Positive times positive is positive.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "At $x=1$, $\\mathrm{f}'(1)=4\\mathrm{e}^{-1}$, which is positive."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using $\\mathrm{f}''(x)>0$ to show a function is increasing",
+     "right": "Use $\\mathrm{f}'(x)>0$",
+     "why": "$\\mathrm{f}''(x)$ tells you how the gradient is changing, not whether it is positive."
+    },
+    {
+     "k": "beyond",
+     "t": "$y=x^3$ has gradient 0 at $x=0$, yet a bigger $x$ always gives a bigger $y$. So a function can be increasing even if its gradient is 0 at a single point. That is why both $>$ and $\\ge$ are accepted in answers."
+    }
+   ]
+  },
+  {
+   "id": "stationary",
+   "title": "Finding stationary points",
+   "codes": [
+    "1.07n"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Stationary point",
+     "t": "A stationary point is a point on a curve where $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$. The tangent there is horizontal. A turning point is a stationary point where the curve changes between going up and going down: a maximum or a minimum."
+    },
+    {
+     "k": "text",
+     "t": "A maximum here means higher than the points close by. The curve may be higher somewhere else. Some stationary points are neither a maximum nor a minimum. The next section shows how to tell."
+    },
+    {
+     "k": "steps",
+     "title": "To find stationary points",
+     "items": [
+      "Differentiate.",
+      "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ as a line of its own.",
+      "Solve it. Factorise so that no solution is lost.",
+      "If the question asks for coordinates, put each $x$ back into the equation of the curve, not into $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Three stationary points",
+     "q": "Find the coordinates of the stationary points of $y=x^4-8x^2+3$.",
+     "start": "Stationary means $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^3-16x",
+       "kind": "math",
+       "why": "Power rule."
+      },
+      {
+       "w": "4x^3-16x=0",
+       "kind": "math",
+       "why": "State the condition.",
+       "mark": "M1"
+      },
+      {
+       "w": "4x(x-2)(x+2)=0",
+       "kind": "math",
+       "why": "Take out $4x$, then use the difference of two squares.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=0,\\ 2\\ \\text{or}\\ -2",
+       "kind": "math",
+       "why": "Each factor can be 0.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=0:\\ y=3\\qquad x=\\pm2:\\ y=16-32+3=-13",
+       "kind": "math",
+       "why": "Use the curve for $y$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(0,3)$, $(2,-13)$ and $(-2,-13)$",
+     "check": "The curve has only even powers of $x$, so it is symmetrical about the $y$-axis. The answers are too."
+    },
+    {
+     "k": "trap",
+     "wrong": "Dividing $4x^3-16x=0$ by $x$ to get $4x^2-16=0$",
+     "right": "Factorise: $4x(x^2-4)=0$",
+     "why": "Dividing by $x$ assumes $x\\ne0$, and here $x=0$ is a solution. The same goes for dividing by a bracket such as $x-1$."
+    },
+    {
+     "k": "example",
+     "title": "Showing there are none",
+     "q": "Show that $y=2x^3+3x^2+5x-1$ has no stationary points.",
+     "start": "Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ has no real solution. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is a quadratic, so use its discriminant.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=6x^2+6x+5",
+       "kind": "math",
+       "why": "Power rule."
+      },
+      {
+       "w": "At a stationary point $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so $6x^2+6x+5=0$.",
+       "kind": "text",
+       "why": "Say why you are setting it to 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "b^2-4ac=6^2-4\\times6\\times5=-84",
+       "kind": "math",
+       "why": "Use the numbers from the derivative, not from the cubic."
+      },
+      {
+       "w": "$-84<0$, so the equation has no real roots. So the curve has no stationary points.",
+       "kind": "text",
+       "why": "Give the value, compare it with 0, then conclude.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Shown",
+     "check": "Completing the square gives $6\\left(x+\\frac12\\right)^2+\\frac72$, which is never 0."
+    },
+    {
+     "k": "text",
+     "t": "“It doesn’t factorise” is not a reason. $x^2-3=0$ doesn’t factorise with whole numbers, but it has two real roots. If there is no $x$ term you do not need a discriminant. For example, $x^2+2=0$ is impossible because $x^2\\ge0$, so $x^2+2\\ge2$."
+    },
+    {
+     "k": "example",
+     "title": "A factor that can never be 0",
+     "q": "A curve has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=(5-2x)\\mathrm{e}^{-3x}$. Show that it has exactly one stationary point, and find its $x$-coordinate.",
+     "start": "A product is 0 only if one of its factors is 0. Deal with each factor.",
+     "lines": [
+      {
+       "w": "(5-2x)\\mathrm{e}^{-3x}=0",
+       "kind": "math",
+       "why": "The condition for a stationary point.",
+       "mark": "M1"
+      },
+      {
+       "w": "$\\mathrm{e}^{-3x}>0$ for all $x$, so this factor is never 0.",
+       "kind": "text",
+       "why": "You need to say this. It is why there is only one solution.",
+       "mark": "B1"
+      },
+      {
+       "w": "5-2x=0\\ \\Rightarrow\\ x=\\tfrac52",
+       "kind": "math",
+       "why": "The only way left.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=\\frac52$ only",
+     "check": "The bracket is positive for $x<\\frac52$ and negative after it, so the curve goes up and then down."
+    },
+    {
+     "k": "example",
+     "title": "Reaching a printed equation",
+     "q": "A curve with $x>0$ has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x-\\dfrac{5}{x^2}+\\ln x$. Show that the $x$-coordinate of its stationary point satisfies $x=\\sqrt[3]{\\dfrac{5-x^2\\ln x}{2}}$.",
+     "start": "You cannot solve this exactly. You only have to set it to 0 and rearrange.",
+     "lines": [
+      {
+       "w": "2x-\\dfrac5{x^2}+\\ln x=0",
+       "kind": "math",
+       "why": "Write “$=0$” before you do anything else. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ itself cannot be multiplied up.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x^3-5+x^2\\ln x=0",
+       "kind": "math",
+       "why": "Multiply every term by $x^2$ to clear the fraction. The right side stays 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x^3=5-x^2\\ln x\\ \\Rightarrow\\ x^3=\\dfrac{5-x^2\\ln x}{2}",
+       "kind": "math",
+       "why": "Get the $x^3$ alone, because the target is a cube root."
+      },
+      {
+       "w": "x=\\sqrt[3]{\\dfrac{5-x^2\\ln x}{2}}",
+       "kind": "math",
+       "why": "Take cube roots.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "The solution is $x\\approx1.313$. Then $2x-\\frac5{x^2}+\\ln x\\approx2.627-2.899+0.272=0$."
+    },
+    {
+     "k": "example",
+     "title": "With a letter, and the range",
+     "q": "$\\mathrm{f}(x)=x^2-6ax+2a^2$, where $a$ is a positive constant and $x$ can be any real number. Find the range of $\\mathrm{f}$ in terms of $a$.",
+     "start": "The range is the set of values $\\mathrm{f}(x)$ can take. For a U-shaped quadratic, that is everything from the minimum value up.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=2x-6a=0\\ \\Rightarrow\\ x=3a",
+       "kind": "math",
+       "why": "$a$ is a constant, so $2a^2$ differentiates to 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}(3a)=9a^2-18a^2+2a^2=-7a^2",
+       "kind": "math",
+       "why": "Put $x=3a$ back into $\\mathrm{f}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "The $x^2$ coefficient is positive, so this is a minimum. The range is $\\mathrm{f}(x)\\ge-7a^2$.",
+       "kind": "text",
+       "why": "Say why it is a minimum, then write the range with $\\mathrm{f}(x)$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{f}(x)\\ge-7a^2$",
+     "check": "Completing the square gives $(x-3a)^2-7a^2$."
+    },
+    {
+     "k": "text",
+     "t": "If $x$ comes out as a decimal, keep the full value in your calculator when you work out $y$. Round both at the end."
+    },
+    {
+     "k": "text",
+     "t": "Past questions often use curves with $\\mathrm{e}^{2x}$, $\\ln x$ or $\\sin x$. The next page, on differentiation rules, shows how to differentiate those. Once you have $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, every step is the same as here."
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "title": "The second derivative, and classifying",
+   "codes": [
+    "1.07d",
+    "1.07e",
+    "1.07n"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Differentiate $y$ to get $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. Differentiate again and you get the second derivative, written $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ or $\\mathrm{f}''(x)$. For $y=x^3+4x$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2+4$ and $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6x$."
+    },
+    {
+     "k": "text",
+     "t": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is the rate of change of $y$. In the same way, $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ is the rate of change of the gradient. If it is positive, the gradient is increasing. If it is negative, the gradient is decreasing."
+    },
+    {
+     "k": "derive",
+     "title": "Why it separates maximum from minimum",
+     "lines": [
+      {
+       "w": "At a stationary point the gradient is 0.",
+       "kind": "text",
+       "why": "This is the definition."
+      },
+      {
+       "w": "If $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ there, the gradient is increasing as it passes through 0. So it goes from negative to positive.",
+       "kind": "text",
+       "why": "A quantity that is increasing through 0 was below 0 before and is above 0 after."
+      },
+      {
+       "w": "So the curve goes down, is flat, then goes up. That is a minimum.",
+       "kind": "text",
+       "why": "Negative gradient is down, positive is up."
+      },
+      {
+       "w": "If $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}<0$ there, the gradient goes from positive to negative. The curve goes up, is flat, then goes down. That is a maximum.",
+       "kind": "text",
+       "why": "The same argument with the signs swapped."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The second derivative test",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0\\text{ and }\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0:\\text{ minimum}\\qquad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0\\text{ and }\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}<0:\\text{ maximum}",
+     "t": "Positive goes with minimum. That feels the wrong way round, so remember $y=x^2$: its second derivative is 2 and it has a minimum.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Find and classify",
+     "q": "Find the stationary points of $y=x^3-6x^2+9x+1$ and determine the nature of each.",
+     "start": "“Nature” means maximum or minimum. Find the points, then test each one with $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2-12x+9=3(x-1)(x-3)=0",
+       "kind": "math",
+       "why": "Differentiate, set to 0 and factorise.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=1,\\ y=5\\qquad x=3,\\ y=1",
+       "kind": "math",
+       "why": "$1-6+9+1=5$ and $27-54+27+1=1$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6x-12",
+       "kind": "math",
+       "why": "Differentiate $3x^2-12x+9$.",
+       "mark": "M1"
+      },
+      {
+       "w": "At $x=1$, $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-6<0$, so $(1,5)$ is a maximum.",
+       "kind": "text",
+       "why": "Give the value, compare with 0, then name it.",
+       "mark": "A1"
+      },
+      {
+       "w": "At $x=3$, $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6>0$, so $(3,1)$ is a minimum.",
+       "kind": "text",
+       "why": "The same three parts.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Maximum $(1,5)$, minimum $(3,1)$",
+     "check": "A cubic with a positive $x^3$ term rises, falls, then rises. So the maximum comes first."
+    },
+    {
+     "k": "text",
+     "t": "If $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$ at a stationary point, the test tells you nothing. The point could be a minimum, a maximum or neither. Go back to the gradient and look at its sign on each side."
+    },
+    {
+     "k": "example",
+     "title": "When the test fails",
+     "q": "Find and classify the stationary points of $y=x^4-4x^3$.",
+     "start": "Use $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ first. Where it gives 0, use the sign of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ on both sides.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^3-12x^2=4x^2(x-3)=0\\ \\Rightarrow\\ x=0\\text{ or }x=3",
+       "kind": "math",
+       "why": "Differentiate and factorise.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=12x^2-24x:\\quad x=3\\text{ gives }36>0",
+       "kind": "math",
+       "why": "So $(3,-27)$ is a minimum.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=0\\text{ gives }\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0",
+       "kind": "math",
+       "why": "No conclusion yet.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=-1:\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-16\\qquad x=1:\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-8",
+       "kind": "math",
+       "why": "Choose values on each side, with no other stationary point in between. $4\\times1\\times(-4)=-16$ and $4\\times1\\times(-2)=-8$."
+      },
+      {
+       "w": "The gradient is negative on both sides, so $(0,0)$ is neither a maximum nor a minimum.",
+       "kind": "text",
+       "why": "The curve goes down, is flat for a moment, then goes down again.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Minimum $(3,-27)$. $(0,0)$ is neither.",
+     "check": "$y(-1)=5$, $y(0)=0$ and $y(1)=-3$, which falls all the way."
+    },
+    {
+     "k": "text",
+     "t": "The point $(0,0)$ here is called a stationary point of inflection. The page on curves explains it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Gradient before",
+      "At the point",
+      "Gradient after",
+      "Type"
+     ],
+     "rows": [
+      [
+       "negative",
+       "0",
+       "positive",
+       "minimum"
+      ],
+      [
+       "positive",
+       "0",
+       "negative",
+       "maximum"
+      ],
+      [
+       "same sign",
+       "0",
+       "same sign",
+       "neither"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Checking the sign of the gradient on each side works for every curve. It is the better choice when $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ would be hard to find."
+    },
+    {
+     "k": "example",
+     "title": "Every stationary point at once",
+     "q": "A curve satisfies $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=5\\mathrm{e}^{2x-y}$ at every point. What type are its stationary points?",
+     "start": "You do not know where they are. But the test only needs the sign of $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$.",
+     "lines": [
+      {
+       "w": "$\\mathrm{e}^{2x-y}>0$ for all $x$ and $y$, so $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ everywhere.",
+       "kind": "text",
+       "why": "Give the reason for the sign. “Minimum” alone would not earn the mark."
+      },
+      {
+       "w": "So every stationary point is a minimum.",
+       "kind": "text",
+       "why": "The second derivative test applies wherever they are.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "All minima",
+     "check": "This says what type any stationary point must be. It does not say that there is one."
+    },
+    {
+     "k": "text",
+     "t": "The same idea works for a quadratic. $y=ax^2+bx+c$ has $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=2a$. So it has a maximum if $a<0$ and a minimum if $a>0$."
+    }
+   ]
+  },
+  {
+   "id": "gradientgraph",
+   "title": "The graph of the gradient",
+   "codes": [
+    "1.07c",
+    "1.07o"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\mathrm{f}'(x)$ is a function too, so you can draw its graph. Its height at each $x$ is the gradient of $y=\\mathrm{f}(x)$ at that $x$. Everything about one graph can be read from the other."
+    },
+    {
+     "k": "table",
+     "head": [
+      "On $y=\\mathrm{f}(x)$",
+      "On $y=\\mathrm{f}'(x)$"
+     ],
+     "rows": [
+      [
+       "stationary point",
+       "meets or touches the $x$-axis"
+      ],
+      [
+       "going up",
+       "above the $x$-axis"
+      ],
+      [
+       "going down",
+       "below the $x$-axis"
+      ],
+      [
+       "maximum",
+       "crosses the axis from above to below"
+      ],
+      [
+       "minimum",
+       "crosses the axis from below to above"
+      ],
+      [
+       "steepest point on a stretch",
+       "turning point"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "A curve and its gradient graph",
+     "t": "Drag $x$. The dashed line is the tangent to $y=\\mathrm{f}(x)$. The point on $y=\\mathrm{f}'(x)$ has the gradient of that tangent as its height. When the tangent is flat, that point is on the $x$-axis.",
+     "x": [
+      -2.6,
+      2.6
+     ],
+     "y": [
+      -2.2,
+      4
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": -2.2,
+       "max": 2.2,
+       "step": 0.1,
+       "value": -1.6
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3/3-x+2",
+       "label": "f(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x^2-1",
+       "label": "f'(x)",
+       "color": "red"
+      },
+      {
+       "px": "a+t",
+       "py": "a^3/3-a+2+(a^2-1)*t",
+       "t": [
+        -0.6,
+        0.6
+       ],
+       "dash": true,
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "a^3/3-a+2",
+       "label": ""
+      },
+      {
+       "x": "a",
+       "y": "a^2-1",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient of the tangent",
+       "value": "a^2-1"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To sketch the gradient graph from the curve",
+     "items": [
+      "Mark each stationary point of the curve. Put a point on the $x$-axis directly below each one.",
+      "Between those, decide whether the curve goes up or down. That tells you if $\\mathrm{f}'$ is above or below the axis.",
+      "Find where the curve is steepest between stationary points. $\\mathrm{f}'$ turns there.",
+      "If you know the equation, use the power. A cubic has a quadratic gradient graph."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reading a gradient graph",
+     "q": "The diagram shows $y=\\mathrm{g}'(x)$, which touches the $x$-axis at $x=0$ and crosses it at $x=3$. For the function $\\mathrm{g}$, state the $x$-coordinates of the stationary points, the values of $x$ where $\\mathrm{g}$ is decreasing, and the type of the stationary point at $x=3$.",
+     "start": "Look at the axis label. This is the graph of the gradient, so read its height, not its slope.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}'(x)=0:\\quad x=0\\text{ and }x=3",
+       "kind": "math",
+       "why": "Stationary points of $\\mathrm{g}$ are where the drawn graph meets the $x$-axis. Touching counts.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mathrm{g}'(x)<0:\\quad x>3",
+       "kind": "math",
+       "why": "$\\mathrm{g}$ decreases where the drawn graph is below the $x$-axis.",
+       "mark": "B1"
+      },
+      {
+       "w": "At $x=3$ the gradient changes from positive to negative, so $\\mathrm{g}$ has a maximum there.",
+       "kind": "text",
+       "why": "The graph crosses from above the axis to below.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$x=0$ and $x=3$. Decreasing for $x>3$. Maximum at $x=3$.",
+     "check": "At $x=0$ the graph is above the axis on both sides, so $\\mathrm{g}$ keeps going up and $x=0$ is neither a maximum nor a minimum."
+    },
+    {
+     "k": "graph",
+     "title": "The graph for this example: $y=\\mathrm{g}'(x)$",
+     "t": "Drag along the $x$-axis and read the height each time. A positive height means $\\mathrm{g}$ is increasing at that $x$. Notice that the graph slopes down from $x=2$, but $\\mathrm{g}$ is still increasing until $x=3$.",
+     "x": [
+      -1.8,
+      4.2
+     ],
+     "y": [
+      -4,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": -1.1,
+       "max": 3.3,
+       "step": 0.1,
+       "value": 2.5
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2*(3-x)",
+       "label": "g'(x)",
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "a^2*(3-a)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "height of g'(x)",
+       "value": "a^2*(3-a)"
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\mathrm{g}$ is decreasing where the graph of $\\mathrm{g}'$ slopes down”",
+     "right": "“$\\mathrm{g}$ is decreasing where the graph of $\\mathrm{g}'$ is below the $x$-axis”",
+     "why": "The slope of the $\\mathrm{g}'$ graph is $\\mathrm{g}''$. Whether $\\mathrm{g}$ goes up or down depends on the sign of $\\mathrm{g}'$, which is the height."
+    },
+    {
+     "k": "text",
+     "t": "If a question asks how the graph of $\\mathrm{f}'$ shows that $\\mathrm{f}$ is increasing, talk about the graph. “$\\mathrm{f}'(x)>0$” is a true fact, but it does not say what to look for. Write “where the graph of $\\mathrm{f}'(x)$ is above the $x$-axis”."
+    },
+    {
+     "k": "example",
+     "title": "Coordinates on the gradient graph",
+     "q": "$\\mathrm{f}(x)=x^3-6x^2+5x$. Find the coordinates of the turning point of the graph of $y=\\mathrm{f}'(x)$.",
+     "start": "A turning point of $y=\\mathrm{f}'(x)$ is where the derivative of $\\mathrm{f}'$ is 0. That derivative is $\\mathrm{f}''$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=3x^2-12x+5,\\quad \\mathrm{f}''(x)=6x-12",
+       "kind": "math",
+       "why": "Differentiate twice.",
+       "mark": "M1"
+      },
+      {
+       "w": "6x-12=0\\ \\Rightarrow\\ x=2",
+       "kind": "math",
+       "why": "The drawn graph is flat where $\\mathrm{f}''(x)=0$."
+      },
+      {
+       "w": "\\mathrm{f}'(2)=12-24+5=-7",
+       "kind": "math",
+       "why": "The height on this graph is $\\mathrm{f}'(2)$, not $\\mathrm{f}(2)$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(2,-7)$",
+     "check": "Completing the square gives $3(x-2)^2-7$."
+    }
+   ]
+  },
+  {
+   "id": "optimise",
+   "title": "Finding the best value",
+   "codes": [
+    "1.07n",
+    "1.07m"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many questions ask for the largest or smallest value of something real. If the quantity depends on one variable, the best value is usually at a stationary point."
+    },
+    {
+     "k": "steps",
+     "title": "To find a maximum or minimum value",
+     "items": [
+      "Write the quantity as a function of one variable. If there are two variables, use the fixed fact in the question to replace one of them.",
+      "Differentiate and set the derivative equal to 0.",
+      "Solve. Reject values that make no sense, and say why.",
+      "Show it is a maximum or a minimum.",
+      "Read the question again. It may want the variable, the best value, or both."
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Shape",
+      "Fact you should know"
+     ],
+     "rows": [
+      [
+       "Cylinder with radius $r$ and height $h$",
+       "volume $\\pi r^2h$, curved surface $2\\pi rh$, each end $\\pi r^2$"
+      ],
+      [
+       "Prism",
+       "volume = area of cross-section × length"
+      ],
+      [
+       "Circle",
+       "area $\\pi r^2$, circumference $2\\pi r$"
+      ],
+      [
+       "Trapezium",
+       "area $\\frac12(a+b)h$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "An open box",
+     "q": "An open box has a square base of side $x$ cm, vertical sides and no lid. Its volume is $108$ cm³. Show that the surface area is $A=x^2+\\dfrac{432}{x}$. Find the minimum value of $A$ and prove that it is a minimum.",
+     "start": "The area depends on $x$ and the height. The volume is fixed, so use it to remove the height.",
+     "lines": [
+      {
+       "w": "x^2h=108\\ \\Rightarrow\\ h=\\dfrac{108}{x^2}",
+       "kind": "math",
+       "why": "The fixed fact, with $h$ as the height.",
+       "mark": "M1"
+      },
+      {
+       "w": "A=x^2+4xh=x^2+4x\\times\\dfrac{108}{x^2}=x^2+\\dfrac{432}x",
+       "kind": "math",
+       "why": "One base and four sides. There is no lid.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}x}=2x-432x^{-2}",
+       "kind": "math",
+       "why": "Write $\\frac{432}x$ as $432x^{-1}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x-\\dfrac{432}{x^2}=0\\ \\Rightarrow\\ x^3=216\\ \\Rightarrow\\ x=6",
+       "kind": "math",
+       "why": "Multiply by $x^2$, then divide by 2.",
+       "mark": "A1"
+      },
+      {
+       "w": "A=36+\\dfrac{432}6=108",
+       "kind": "math",
+       "why": "The question asks for the area, so do not stop at $x=6$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2A}{\\mathrm{d}x^2}=2+864x^{-3}=2+\\dfrac{864}{216}=6",
+       "kind": "math",
+       "why": "Differentiate again and put in $x=6$.",
+       "mark": "M1"
+      },
+      {
+       "w": "$6>0$, so $A$ is a minimum when $x=6$.",
+       "kind": "text",
+       "why": "State the value, its sign and the conclusion.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Minimum area 108 cm²",
+     "check": "$x=5$ gives $111.4$ and $x=7$ gives $110.7$, both larger."
+    },
+    {
+     "k": "text",
+     "t": "If the quantity is a square root, there is a shortcut. A bigger number has a bigger square root. So $\\sqrt{\\mathrm{f}(x)}$ is largest exactly where $\\mathrm{f}(x)$ is largest, and you can differentiate what is inside the root. A positive constant in front makes no difference either."
+    },
+    {
+     "k": "example",
+     "title": "A quantity under a root",
+     "q": "A rectangle of width $x$ cm is drawn inside a circle of diameter 10 cm, with its corners on the circle. Its area is $A=\\sqrt{100x^2-x^4}$. Find its greatest area.",
+     "start": "$A$ is greatest when $\\mathrm{f}(x)=100x^2-x^4$ is greatest. That is a sum of powers.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=200x-4x^3=4x(50-x^2)",
+       "kind": "math",
+       "why": "Differentiate the inside and factorise.",
+       "mark": "M1"
+      },
+      {
+       "w": "4x(50-x^2)=0\\ \\Rightarrow\\ x=0,\\ \\sqrt{50}\\text{ or }-\\sqrt{50}",
+       "kind": "math",
+       "why": "List every root.",
+       "mark": "A1"
+      },
+      {
+       "w": "$x=0$ gives no rectangle, and a width cannot be negative. So $x=\\sqrt{50}$.",
+       "kind": "text",
+       "why": "Give a reason for each value you reject.",
+       "mark": "B1"
+      },
+      {
+       "w": "A=\\sqrt{100\\times50-50^2}=\\sqrt{2500}=50",
+       "kind": "math",
+       "why": "$x^2=50$, so $x^4=2500$.",
+       "mark": "A1"
+      },
+      {
+       "w": "$\\mathrm{f}'(7)=28>0$ and $\\mathrm{f}'(7.1)=-11.6<0$, so this is a maximum.",
+       "kind": "text",
+       "why": "$\\sqrt{50}\\approx7.07$. The gradient goes from positive to negative."
+      }
+     ],
+     "answer": "50 cm²",
+     "check": "$x=\\sqrt{50}$ makes the height $\\sqrt{100-50}=\\sqrt{50}$ as well, so the best rectangle is a square."
+    },
+    {
+     "k": "example",
+     "title": "Read what is asked",
+     "q": "A ball is thrown so that its height is $y=1.5+2x-0.05x^2$ metres when it has travelled $x$ metres horizontally. Find its greatest height.",
+     "start": "The equation of the path is given, so use it. The highest point is where $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2-0.1x=0\\ \\Rightarrow\\ x=20",
+       "kind": "math",
+       "why": "This is a horizontal distance, not the height.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=1.5+40-20=21.5",
+       "kind": "math",
+       "why": "Put $x=20$ into the path.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "21.5 m",
+     "check": "The $x^2$ coefficient is negative, so the path is ∩-shaped and this is a maximum."
+    },
+    {
+     "k": "text",
+     "t": "Match your answer to the context. A number of people or animals must be a whole number. If a formula gives a greatest value of $87.6$ animals, write 87 or 88, not 87.6. If a model gives $t=12.4$ years, that is when the greatest value happens. It is not the greatest value."
+    },
+    {
+     "k": "beyond",
+     "t": "The greatest value on a limited interval can be at an end of the interval, where the gradient is not 0. On $0\\le x\\le5$, $y=x^2$ is greatest at $x=5$. If a question gives an interval, check the values at both ends as well as at the stationary points."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Differentiate a sum of powers",
+    "asked": "“Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$” or “differentiate with respect to $x$”, with roots or fractions.",
+    "do": [
+     "Rewrite every term as a number times a power of $x$.",
+     "Multiply by the power, then take 1 off it.",
+     "Drop the constants. Leave the answer without dividing by a common factor."
+    ],
+    "refs": [
+     "p2-jun2024 1(a)",
+     "p2-jun2024 1(b)",
+     "p2-jun2025 6(a)(i)",
+     "p2-specimen 2(a)"
+    ]
+   },
+   {
+    "name": "Prove a derivative from first principles",
+    "asked": "“Differentiate from first principles” or “use the definition to show that”.",
+    "do": [
+     "Write the definition with $\\lim$ and $h\\to0$.",
+     "Expand $\\mathrm{f}(x+h)$ and subtract $\\mathrm{f}(x)$ in a bracket.",
+     "Simplify, divide every term by $h$, then let $h$ tend to 0.",
+     "Do one step on each line and keep the limit notation until the end."
+    ],
+    "refs": [
+     "p1-jun2019 6",
+     "p1-jun2023 3(a)"
+    ]
+   },
+   {
+    "name": "Say what a derivative means",
+    "asked": "“Describe what $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ represents” or “describe the rate of growth”.",
+    "do": [
+     "Write “the rate of change of” the top quantity “with respect to” the bottom one.",
+     "Use the names of the quantities, not the letters.",
+     "From a graph, talk about how steep it is."
+    ],
+    "refs": [
+     "p1-jun2023 9(a)",
+     "p2-jun2019 4(a)"
+    ]
+   },
+   {
+    "name": "Tangent or normal at a point",
+    "asked": "“Find the equation of the normal at the point where $x=\\dots$”",
+    "do": [
+     "Differentiate and put in the $x$ value.",
+     "For a normal, turn the number over and change the sign.",
+     "Use $y-y_1=m(x-x_1)$ and give the form asked for.",
+     "If the gradient is 0, the tangent is $y=$ a number and the normal is $x=$ a number."
+    ],
+    "refs": [
+     "p1-jun2019 5(b)",
+     "p1-jun2025 10(c)",
+     "p3-jun2025 1(c)"
+    ]
+   },
+   {
+    "name": "Problems built on a tangent or normal",
+    "asked": "A tangent passes through another point, a normal meets the curve again, or you are told the line and must find the constants.",
+    "do": [
+     "Turn each fact into an equation: a point fits the curve or the line, and a gradient fits the derivative.",
+     "If you do not know where a tangent touches, call it $x=p$.",
+     "Compare tangent gradient with tangent gradient, never with a normal gradient.",
+     "For lengths, find the points and use Pythagoras."
+    ],
+    "refs": [
+     "p1-jun2024 5",
+     "p2-jun2023 4(a)",
+     "p1-jun2019 12(b)",
+     "p1-jun2022 12(b)",
+     "p1-specimen 12(b)",
+     "p1-specimen 10(b)"
+    ]
+   },
+   {
+    "name": "Use a value of the derivative",
+    "asked": "“Given that $\\mathrm{f}'(2)=\\dots$, find the constant.”",
+    "do": [
+     "Differentiate first.",
+     "Put the $x$ value into $\\mathrm{f}'$ and solve."
+    ],
+    "refs": [
+     "p3-jun2023 3(a)(i)"
+    ]
+   },
+   {
+    "name": "Increasing or decreasing",
+    "asked": "“Find the values of $x$ for which $\\mathrm{f}$ is increasing” or “show that $\\mathrm{f}$ is increasing for all $x$”.",
+    "do": [
+     "Write $\\mathrm{f}'(x)>0$ and solve it, staying inside the domain.",
+     "For “all $x$”, factorise $\\mathrm{f}'(x)$ and prove each factor is positive.",
+     "Complete the square on a quadratic factor. Then write a conclusion."
+    ],
+    "refs": [
+     "p1-jun2025 2(d)",
+     "p1-nov2020 8(b)",
+     "p2-jun2023 5(c)(ii)"
+    ]
+   },
+   {
+    "name": "Find stationary points",
+    "asked": "“Find the coordinates of the stationary points” or “show that it satisfies this equation”.",
+    "do": [
+     "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ on its own line.",
+     "Factorise. Say why any factor can never be 0.",
+     "Clear fractions only after the “$=0$” is there.",
+     "Find $y$ if coordinates are asked for."
+    ],
+    "refs": [
+     "p1-jun2023 6(a)",
+     "p2-jun2025 6(a)(ii)",
+     "p2-specimen 2(b)",
+     "p1-nov2021 7(a)"
+    ]
+   },
+   {
+    "name": "Show there are no stationary points",
+    "asked": "“Explain why the curve has no stationary points.”",
+    "do": [
+     "Say that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ at a stationary point.",
+     "Show that this has no real solution, with a discriminant or a square.",
+     "Finish with “so there are no stationary points”."
+    ],
+    "refs": [
+     "p1-jun2018 10(ii)",
+     "p2-jun2022 5(a)"
+    ]
+   },
+   {
+    "name": "Maximum or minimum?",
+    "asked": "“Determine the nature of the stationary point”, or “show that this is a minimum”.",
+    "do": [
+     "Find $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ and put in the $x$ value.",
+     "Write the value, its sign and the conclusion.",
+     "If it is 0, or hard to find, use the sign of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ on both sides."
+    ],
+    "refs": [
+     "p2-specimen 2(c)",
+     "p2-jun2018 6(iv)",
+     "p1-jun2024 11(c)(ii)"
+    ]
+   },
+   {
+    "name": "Read or label a gradient graph",
+    "asked": "A graph of $y=\\mathrm{f}'(x)$ is drawn and you are asked about $\\mathrm{f}$.",
+    "do": [
+     "Check the label on the axis.",
+     "Meets the axis: $\\mathrm{f}$ is stationary. Above: increasing. Below: decreasing.",
+     "Coordinates on this graph have $\\mathrm{f}'(x)$ as their height.",
+     "Turning points on this graph are where $\\mathrm{f}''(x)=0$."
+    ],
+    "refs": [
+     "p1-nov2021 5(b)(i)",
+     "p1-nov2021 5(b)(ii)",
+     "p2-jun2023 5(b)",
+     "p2-jun2023 5(c)(i)",
+     "p2-jun2023 5(a)(ii)"
+    ]
+   },
+   {
+    "name": "Greatest or least value in context",
+    "asked": "“Find the minimum surface area”, “find the greatest height” or “find the maximum volume”.",
+    "do": [
+     "Get the quantity in terms of one variable.",
+     "Differentiate, set to 0 and solve. Give reasons for rejecting values.",
+     "Show that it is a maximum or a minimum.",
+     "Go back and find the quantity that was asked for."
+    ],
+    "refs": [
+     "p1-nov2020 3(b)",
+     "p2-jun2019 5(b)",
+     "p3-jun2025 11(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "What a derivative represents",
+    "write": "$\\dfrac{\\mathrm{d}N}{\\mathrm{d}A}$ is the rate of change of the number of birds with respect to the area of the wood.",
+    "why": "It has the word “rate”, both quantities by name, and the right order."
+   },
+   {
+    "for": "Why there are no stationary points",
+    "write": "At a stationary point $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so $6x^2+6x+5=0$. The discriminant is $-84<0$, so there are no real roots. So the curve has no stationary points.",
+    "why": "Three links: what stationary means, why it is impossible, and the conclusion."
+   },
+   {
+    "for": "Why an exponential factor gives no solution",
+    "write": "$\\mathrm{e}^{-3x}>0$ for all $x$, so $\\mathrm{e}^{-3x}\\ne0$.",
+    "why": "It gives a true fact as the reason. “It gives a maths error” does not."
+   },
+   {
+    "for": "Why a function is increasing for all x",
+    "write": "$(x-2)^2\\ge0$, so $\\mathrm{f}'(x)=3(x-2)^2+3\\ge3>0$ for all $x$. So $\\mathrm{f}$ is increasing for all $x$.",
+    "why": "It uses $\\ge$ for the square and $>$ for the total, and it covers every $x$."
+   },
+   {
+    "for": "Why a point is a minimum",
+    "write": "At $x=6$, $\\dfrac{\\mathrm{d}^2A}{\\mathrm{d}x^2}=6>0$, so $A$ is a minimum.",
+    "why": "Value, sign, conclusion. “Minimum” with no value earns nothing."
+   },
+   {
+    "for": "Why a value is rejected",
+    "write": "$x=0$ is rejected because there would be no box. $x=-3$ is rejected because a length must be positive.",
+    "why": "Each rejected value has its own reason from the context."
+   },
+   {
+    "for": "How a gradient graph shows a function is increasing",
+    "write": "$\\mathrm{f}$ is increasing for the values of $x$ where the graph of $y=\\mathrm{f}'(x)$ is above the $x$-axis.",
+    "why": "It says what to look for on this graph."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Subtracting $\\mathrm{f}(x)$ without a bracket in a first principles proof",
+    "fix": "Write $-(3x^2-4x)$, then change every sign.",
+    "refs": [
+     "p1-jun2019 6",
+     "p1-jun2023 3(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out $\\lim$, $h\\to0$ or $\\mathrm{f}'(x)$",
+    "fix": "Copy the definition from the booklet and keep the limit on each line until you take it.",
+    "refs": [
+     "p1-jun2023 3(a)",
+     "p1-jun2019 6"
+    ]
+   },
+   {
+    "slip": "Leaving $x$ in the gradient of a tangent",
+    "fix": "Put the $x$ value in first. A line has one number as its gradient.",
+    "refs": [
+     "p1-jun2019 12(b)",
+     "p1-jun2019 5(b)",
+     "p1-jun2025 10(c)"
+    ]
+   },
+   {
+    "slip": "Setting $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to the gradient of the normal",
+    "fix": "Turn the normal gradient into the tangent gradient first.",
+    "refs": [
+     "p1-jun2024 5"
+    ]
+   },
+   {
+    "slip": "Using $-\\frac1m$ when $m=0$",
+    "fix": "At a stationary point the normal is vertical: $x=$ a number.",
+    "refs": [
+     "p3-jun2025 1(c)"
+    ]
+   },
+   {
+    "slip": "Stopping at $x$ when the question asks for the greatest or least value",
+    "fix": "Underline what is asked for. Put $x$ back into the quantity.",
+    "refs": [
+     "p1-nov2020 3(b)",
+     "p3-jun2025 11(b)"
+    ]
+   },
+   {
+    "slip": "Using $\\mathrm{f}''(x)$ to show that a function is increasing",
+    "fix": "Increasing is about $\\mathrm{f}'(x)>0$.",
+    "refs": [
+     "p1-nov2020 8(b)"
+    ]
+   },
+   {
+    "slip": "Saying a quadratic is always positive with no proof",
+    "fix": "Complete the square, or use the discriminant and the sign of the $x^2$ term.",
+    "refs": [
+     "p1-nov2020 8(b)",
+     "p2-jun2022 5(a)"
+    ]
+   },
+   {
+    "slip": "Reading a graph of $\\mathrm{f}'$ as if it were $\\mathrm{f}$",
+    "fix": "Look at the label. Use the height for increasing and decreasing, not the slope.",
+    "refs": [
+     "p1-nov2021 5(b)(i)",
+     "p1-nov2021 5(b)(ii)",
+     "p2-jun2023 5(c)(i)"
+    ]
+   },
+   {
+    "slip": "Giving only the $x$ value when coordinates are asked for",
+    "fix": "Coordinates are a pair. On the graph of $\\mathrm{f}'$, the height is $\\mathrm{f}'(x)$.",
+    "refs": [
+     "p2-jun2023 5(b)",
+     "p2-jun2018 6(iii)"
+    ]
+   },
+   {
+    "slip": "Naming a maximum or minimum without a reason",
+    "fix": "Write the value of the second derivative, or say why its sign never changes.",
+    "refs": [
+     "p1-jun2024 11(c)(ii)",
+     "p1-nov2020 3(b)"
+    ]
+   },
+   {
+    "slip": "Multiplying up a fraction before writing “$=0$”",
+    "fix": "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ on its own line, then clear the fraction.",
+    "refs": [
+     "p1-nov2021 7(a)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Differentiate $y=\\dfrac{x^2+4}{\\sqrt x}$. What do you do first?",
+   "options": [
+    "Differentiate the top and the bottom separately and divide",
+    "Write it as $x^{\\frac32}+4x^{-\\frac12}$",
+    "Square both sides",
+    "Put $y=0$"
+   ],
+   "right": 1,
+   "why": "Dividing each term by $x^{\\frac12}$ gives a sum of powers, which you can differentiate term by term.",
+   "wrong": {
+    "0": "The derivative of a fraction is not the derivative of the top over the derivative of the bottom.",
+    "2": "That gives $y^2$, which you cannot differentiate with the power rule.",
+    "3": "That finds where the curve meets the $x$-axis."
+   }
+  },
+  {
+   "q": "“Differentiate $x^2-7x$ from first principles.” What is the best first line?",
+   "options": [
+    "$\\mathrm{f}'(x)=2x-7$",
+    "$\\dfrac{x^2-7x}{h}$",
+    "$\\mathrm{f}'(x)=\\lim\\limits_{h\\to0}\\dfrac{(x+h)^2-7(x+h)-(x^2-7x)}{h}$",
+    "$(x+h)^2-7x$"
+   ],
+   "right": 2,
+   "why": "It uses the definition, replaces every $x$, and keeps $\\mathrm{f}(x)$ in a bracket.",
+   "wrong": {
+    "0": "True, but it uses the rule you are being asked to prove.",
+    "1": "This leaves out $\\mathrm{f}(x+h)$, so it is not the gradient of a chord.",
+    "3": "Only one of the two $x$s has been replaced."
+   }
+  },
+  {
+   "q": "The line $y=4x-3$ is the **normal** to $y=ax^2+bx$ at $(1,1)$. After using the point, what is the best way to use the gradient?",
+   "options": [
+    "Set $2a+b=4$",
+    "Set $2a+b=-\\frac14$",
+    "Set $2ax+b=4x-3$",
+    "Set $a+b=4$"
+   ],
+   "right": 1,
+   "why": "$2ax+b$ at $x=1$ is the gradient of the tangent, and the tangent is perpendicular to a line of gradient 4.",
+   "wrong": {
+    "0": "4 is the gradient of the normal. The derivative gives the tangent.",
+    "2": "This sets a gradient equal to the $y$ value on a line.",
+    "3": "$a+b$ is the $y$ value at $x=1$, not the gradient."
+   }
+  },
+  {
+   "q": "Show that $\\mathrm{f}(x)=x^3+3x^2+9x$ is increasing for all $x$. You have $\\mathrm{f}'(x)=3x^2+6x+9$. What do you do next?",
+   "options": [
+    "Find $\\mathrm{f}''(x)$",
+    "Solve $\\mathrm{f}(x)=0$",
+    "Work out $\\mathrm{f}'(0)$, $\\mathrm{f}'(1)$ and $\\mathrm{f}'(2)$",
+    "Write $\\mathrm{f}'(x)$ as $3(x+1)^2+6$"
+   ],
+   "right": 3,
+   "why": "A square is never negative, so this shows $\\mathrm{f}'(x)\\ge6$ for every $x$.",
+   "wrong": {
+    "0": "$\\mathrm{f}''$ says how the gradient changes, not whether it is positive.",
+    "1": "Where the curve meets the $x$-axis does not matter here.",
+    "2": "Three values cannot prove something for all $x$."
+   }
+  },
+  {
+   "q": "Find the coordinates of the stationary points of $y=x^3-12x$. You have $x=\\pm2$. What do you do next?",
+   "options": [
+    "Put $x=\\pm2$ into $y=x^3-12x$",
+    "Put $x=\\pm2$ into $3x^2-12$",
+    "Put $x=\\pm2$ into $6x$",
+    "Put $x=0$ into $y=x^3-12x$"
+   ],
+   "right": 0,
+   "why": "Coordinates need $y$, and $y$ comes from the equation of the curve.",
+   "wrong": {
+    "1": "That gives 0 both times. It is how you found $x$.",
+    "2": "That is $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$. It tells you the type of each point, not its height.",
+    "3": "That finds where the curve crosses the $y$-axis."
+   }
+  },
+  {
+   "q": "At $x=2$ a curve has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ and $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$. How do you decide what type of point it is?",
+   "options": [
+    "It must be a minimum",
+    "It must be neither a maximum nor a minimum",
+    "Find the sign of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ just before and just after $x=2$",
+    "Put $x=2$ into $y$"
+   ],
+   "right": 2,
+   "why": "The second derivative test gives no answer when the value is 0. The sign of the gradient always does.",
+   "wrong": {
+    "0": "Not always. $y=-(x-2)^4$ has a maximum there.",
+    "1": "Not always. $y=(x-2)^4$ has a minimum there.",
+    "3": "That gives the height of the point, not its type."
+   }
+  },
+  {
+   "q": "The graph drawn is $y=\\mathrm{f}'(x)$. Where is $\\mathrm{f}$ decreasing?",
+   "options": [
+    "Where the drawn graph slopes down",
+    "Where the drawn graph is below the $x$-axis",
+    "To the left of the $y$-axis",
+    "At the turning points of the drawn graph"
+   ],
+   "right": 1,
+   "why": "$\\mathrm{f}$ is decreasing where $\\mathrm{f}'(x)<0$, and $\\mathrm{f}'(x)$ is the height of this graph.",
+   "wrong": {
+    "0": "That is where $\\mathrm{f}''(x)<0$, so where the gradient is falling. $\\mathrm{f}$ could still be going up.",
+    "2": "That is where $x<0$, which is not connected.",
+    "3": "Those are where $\\mathrm{f}''(x)=0$."
+   }
+  },
+  {
+   "q": "A closed cylinder has volume $250\\pi$ cm³. Find the radius that gives the least surface area. What do you do first?",
+   "options": [
+    "Differentiate $2\\pi r^2+2\\pi rh$ with $h$ as a constant",
+    "Try values of $r$",
+    "Set $2\\pi r^2+2\\pi rh=0$",
+    "Use $\\pi r^2h=250\\pi$ to write $h$ in terms of $r$"
+   ],
+   "right": 3,
+   "why": "The area has two variables. The fixed volume lets you remove one, and then you can differentiate.",
+   "wrong": {
+    "0": "$h$ changes when $r$ changes, because the volume is fixed.",
+    "1": "This can only suggest an answer. It proves nothing.",
+    "2": "A minimum area is where the derivative is 0, not where the area is 0."
+   }
+  },
+  {
+   "q": "Find the tangents to $y=x^2+1$ that pass through $(0,-3)$. What do you do first?",
+   "options": [
+    "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x=0$",
+    "Write the tangent at a general point $(p,\\ p^2+1)$",
+    "Join $(0,-3)$ to $(0,1)$",
+    "Solve $x^2+1=-3$"
+   ],
+   "right": 1,
+   "why": "You do not know where the tangent touches, so give that point a letter. Then make the line go through $(0,-3)$.",
+   "wrong": {
+    "0": "$(0,-3)$ is not on the curve, so $x=0$ is not where the tangent touches.",
+    "2": "That line is vertical and is not a tangent.",
+    "3": "This asks where the curve has height $-3$. It never does."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What is $\\mathrm{f}'(x)$?",
+   "back": "The gradient of the tangent to $y=\\mathrm{f}(x)$ at $x$: the limit of the chord gradients as the second point moves in.",
+   "status": "learn"
+  },
+  {
+   "front": "First principles",
+   "back": "$\\mathrm{f}'(x)=\\lim\\limits_{h\\to0}\\dfrac{\\mathrm{f}(x+h)-\\mathrm{f}(x)}{h}$",
+   "status": "given"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(x^n)$",
+   "back": "$nx^{n-1}$, for any rational $n$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\dfrac{1}{x}\\right)$ and $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sqrt x)$",
+   "back": "$-\\dfrac1{x^2}$ and $\\dfrac{1}{2\\sqrt x}$, from $x^{-1}$ and $x^{\\frac12}$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in words",
+   "back": "The rate of change of $y$ with respect to $x$",
+   "status": "learn"
+  },
+  {
+   "front": "Gradient of a normal",
+   "back": "$-\\dfrac1m$, where $m$ is the gradient of the tangent. If $m=0$ the normal is vertical.",
+   "status": "learn"
+  },
+  {
+   "front": "Increasing and decreasing",
+   "back": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}>0$ is increasing. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}<0$ is decreasing.",
+   "status": "learn"
+  },
+  {
+   "front": "Stationary point",
+   "back": "A point where $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$",
+   "status": "learn"
+  },
+  {
+   "front": "Second derivative test",
+   "back": "At a stationary point: positive means minimum, negative means maximum, and 0 means no conclusion.",
+   "status": "derive"
+  },
+  {
+   "front": "What to do when $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$ at a stationary point",
+   "back": "Check the sign of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ on each side.",
+   "status": "learn"
+  },
+  {
+   "front": "Where $y=\\mathrm{f}'(x)$ meets the $x$-axis",
+   "back": "$\\mathrm{f}$ has a stationary point.",
+   "status": "derive"
+  },
+  {
+   "front": "To prove a quadratic is always positive",
+   "back": "Complete the square. Or show the discriminant is negative and the $x^2$ coefficient is positive.",
+   "status": "derive"
+  },
+  {
+   "front": "Cylinder",
+   "back": "Volume $\\pi r^2h$. Closed surface area $2\\pi r^2+2\\pi rh$.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 10(ii)": [
+   "stationary"
+  ],
+  "p1-jun2019 5(b)": [
+   "tangents"
+  ],
+  "p1-jun2019 6": [
+   "firstprinciples"
+  ],
+  "p1-jun2019 12(b)": [
+   "tangentproblems"
+  ],
+  "p1-jun2022 12(b)": [
+   "tangentproblems",
+   "tangents"
+  ],
+  "p1-jun2023 3(a)": [
+   "firstprinciples"
+  ],
+  "p1-jun2023 6(a)": [
+   "stationary"
+  ],
+  "p1-jun2023 9(a)": [
+   "rate"
+  ],
+  "p1-jun2024 5": [
+   "tangentproblems",
+   "powers"
+  ],
+  "p1-jun2024 11(c)(ii)": [
+   "second"
+  ],
+  "p1-jun2025 2(d)": [
+   "increasing"
+  ],
+  "p1-jun2025 10(c)": [
+   "tangents"
+  ],
+  "p1-jun2026 5": [
+   "tangentproblems",
+   "powers"
+  ],
+  "p1-jun2026 9(c)": [
+   "optimise",
+   "stationary"
+  ],
+  "p1-jun2026 10(b)": [
+   "stationary"
+  ],
+  "p1-jun2026 10(d)(ii)": [
+   "stationary"
+  ],
+  "p1-nov2020 3(b)": [
+   "optimise",
+   "second"
+  ],
+  "p1-nov2020 8(b)": [
+   "increasing"
+  ],
+  "p1-nov2021 5(b)(i)": [
+   "gradientgraph"
+  ],
+  "p1-nov2021 5(b)(ii)": [
+   "gradientgraph"
+  ],
+  "p1-specimen 10(b)": [
+   "tangents"
+  ],
+  "p1-specimen 12(b)": [
+   "tangentproblems"
+  ],
+  "p2-jun2018 6(iv)": [
+   "second"
+  ],
+  "p2-jun2019 5(b)": [
+   "optimise"
+  ],
+  "p2-jun2022 5(a)": [
+   "stationary"
+  ],
+  "p2-jun2023 4(a)": [
+   "tangentproblems"
+  ],
+  "p2-jun2023 5(a)(ii)": [
+   "second",
+   "gradientgraph"
+  ],
+  "p2-jun2023 5(b)": [
+   "gradientgraph"
+  ],
+  "p2-jun2023 5(c)(i)": [
+   "gradientgraph"
+  ],
+  "p2-jun2024 1(a)": [
+   "powers"
+  ],
+  "p2-jun2024 1(b)": [
+   "powers"
+  ],
+  "p2-jun2025 6(a)(i)": [
+   "powers"
+  ],
+  "p2-jun2025 6(a)(ii)": [
+   "stationary"
+  ],
+  "p2-jun2026 7(b)": [
+   "increasing"
+  ],
+  "p2-jun2026 7(c)": [
+   "gradientgraph"
+  ],
+  "p2-specimen 2(a)": [
+   "powers",
+   "second"
+  ],
+  "p2-specimen 2(b)": [
+   "stationary"
+  ],
+  "p2-specimen 2(c)": [
+   "second"
+  ],
+  "p3-jun2023 3(a)(i)": [
+   "powers"
+  ],
+  "p3-jun2025 1(c)": [
+   "tangents"
+  ],
+  "p3-jun2025 11(b)": [
+   "optimise"
+  ],
+  "p3-jun2026 4": [
+   "tangents",
+   "powers"
+  ],
+  "p1-jun2018 9(i)": [
+   "stationary"
+  ],
+  "p1-jun2018 10(i)": [
+   "powers"
+  ],
+  "p1-jun2018 12": [
+   "tangents"
+  ],
+  "p1-jun2022 8(b)(ii)": [
+   "rate"
+  ],
+  "p1-jun2022 12(a)": [
+   "tangents",
+   "tangentproblems"
+  ],
+  "p1-jun2024 11(b)": [
+   "stationary"
+  ],
+  "p1-jun2024 11(c)(i)": [
+   "second"
+  ],
+  "p1-jun2025 2(b)": [
+   "second"
+  ],
+  "p1-jun2025 7(a)": [
+   "tangents"
+  ],
+  "p1-nov2021 7(a)": [
+   "stationary"
+  ],
+  "p1-nov2021 7(d)": [
+   "stationary"
+  ],
+  "p1-nov2021 11(b)": [
+   "tangents"
+  ],
+  "p1-specimen 9(a)": [
+   "powers"
+  ],
+  "p1-specimen 9(d)": [
+   "stationary",
+   "tangents"
+  ],
+  "p1-specimen 11(a)": [
+   "stationary"
+  ],
+  "p1-specimen 13": [
+   "stationary"
+  ],
+  "p2-jun2018 6(iii)": [
+   "stationary"
+  ],
+  "p2-jun2019 3(b)": [
+   "tangents"
+  ],
+  "p2-jun2019 4(a)": [
+   "rate"
+  ],
+  "p2-jun2022 5(b)": [
+   "second"
+  ],
+  "p2-jun2023 5(c)(ii)": [
+   "increasing",
+   "gradientgraph"
+  ],
+  "p2-jun2024 4(b)": [
+   "stationary"
+  ],
+  "p2-jun2025 6(b)": [
+   "second",
+   "stationary"
+  ],
+  "p2-jun2026 6": [
+   "tangentproblems"
+  ],
+  "p2-jun2026 8(a)": [
+   "stationary"
+  ],
+  "p2-jun2026 8(b)": [
+   "stationary"
+  ],
+  "p3-jun2018 11(i)": [
+   "powers",
+   "rate"
+  ],
+  "p3-jun2019 4(a)": [
+   "stationary"
+  ],
+  "p3-jun2022 5(a)": [
+   "tangents"
+  ],
+  "p3-jun2022 5(c)": [
+   "powers"
+  ],
+  "p3-jun2022 5(d)": [
+   "powers"
+  ],
+  "p3-jun2023 4(b)": [
+   "tangents"
+  ],
+  "p3-jun2023 7(d)": [
+   "optimise"
+  ],
+  "p3-jun2025 5(e)": [
+   "gradient",
+   "rate"
+  ],
+  "p3-jun2026 9(a)": [
+   "powers"
+  ],
+  "p3-nov2020 5(a)": [
+   "stationary"
+  ],
+  "p3-nov2020 6(b)": [
+   "stationary",
+   "tangents"
+  ],
+  "p3-nov2020 8(b)": [
+   "powers",
+   "rate"
+  ],
+  "p3-nov2021 7(a)": [
+   "rate"
+  ],
+  "p3-specimen 6": [
+   "powers",
+   "stationary",
+   "second"
+  ]
+ }
+}

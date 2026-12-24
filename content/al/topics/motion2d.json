@@ -1,0 +1,2472 @@
+{
+ "id": "motion2d",
+ "title": "Motion in two dimensions",
+ "intro": "How things move on a flat surface or through the air. One idea runs through the page: split the motion into two directions at right angles, and treat each as motion in a line. Projectiles are among the biggest topics in the mechanics half of Paper 3.",
+ "before": [
+  {
+   "topic": "kinematics",
+   "what": "The constant acceleration formulae, signs for up and down, motion in stages, and calculus for changing acceleration."
+  },
+  {
+   "topic": "vectors",
+   "what": "Adding vectors in $\\mathbf i$, $\\mathbf j$ and column form, magnitude, and parallel vectors as multiples."
+  },
+  {
+   "topic": "parametric",
+   "what": "Removing the parameter from a pair of equations, and $\\dfrac{\\mathrm dy}{\\mathrm dx}=\\dfrac{\\mathrm dy}{\\mathrm dt}\\div\\dfrac{\\mathrm dx}{\\mathrm dt}$."
+  },
+  {
+   "topic": "trigid",
+   "what": "$\\sec^2\\theta=1+\\tan^2\\theta$ and $\\sin2\\theta=2\\sin\\theta\\cos\\theta$."
+  },
+  {
+   "topic": "trig",
+   "what": "Sine, cosine and tangent in a right-angled triangle, and bearings."
+  },
+  {
+   "topic": "forces",
+   "what": "A few exam parts on this topic also give a force. For those you need $\\mathbf F=m\\mathbf a$, which is on the next page."
+  }
+ ],
+ "sections": [
+  {
+   "id": "where",
+   "title": "Position, velocity and direction in two dimensions",
+   "codes": [
+    "3.02g",
+    "3.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "On a line, one number with a sign says where something is. On flat ground you need two numbers. So choose a fixed point $O$ and two directions at right angles. The vectors $\\mathbf i$ and $\\mathbf j$ have length 1 and point along those directions. They are often east and north, or horizontal and up."
+    },
+    {
+     "k": "text",
+     "t": "The **position vector** $\\mathbf r=3\\mathbf i-2\\mathbf j$ means 3 m along $\\mathbf i$ from $O$ and 2 m against $\\mathbf j$. The same vector in column form is $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. **Displacement** is new position minus old position. **Velocity** $\\mathbf v$ is the rate of change of position. It has one part for each direction, and they are called its components."
+    },
+    {
+     "k": "result",
+     "name": "Sizes, by Pythagoras",
+     "tex": "|x\\mathbf i+y\\mathbf j|=\\sqrt{x^2+y^2}",
+     "t": "The two parts are at right angles, so the length is a hypotenuse. The size of $\\mathbf r$ is the distance from $O$. The size of $\\mathbf v$ is the speed.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Distance moved, speed and bearing",
+     "q": "$\\mathbf i$ is east and $\\mathbf j$ is north. A boat moves from $3\\mathbf i-2\\mathbf j$ to $-5\\mathbf i+4\\mathbf j$ (in metres). Later its velocity is $(-5\\mathbf i+12\\mathbf j)$ m s⁻¹. Find the distance between the two positions, and the speed and bearing of the boat later on.",
+     "start": "Distance between two places is the size of the displacement. Speed and the direction of travel both come from the velocity.",
+     "lines": [
+      {
+       "w": "(-5\\mathbf i+4\\mathbf j)-(3\\mathbf i-2\\mathbf j)=-8\\mathbf i+6\\mathbf j",
+       "kind": "math",
+       "why": "New position minus old position. Subtracting $-2$ adds 2."
+      },
+      {
+       "w": "\\sqrt{(-8)^2+6^2}=10\\text{ m}",
+       "kind": "math",
+       "why": "The square of a negative number is positive."
+      },
+      {
+       "w": "\\text{speed}=\\sqrt{(-5)^2+12^2}=13\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "The size of the velocity. It is one number, with no $\\mathbf i$ or $\\mathbf j$."
+      },
+      {
+       "w": "\\tan\\alpha=\\frac{5}{12}\\;\\Rightarrow\\;\\alpha=22.6^\\circ",
+       "kind": "math",
+       "why": "The boat moves 5 west for every 12 north. Sketch that triangle. $\\alpha$ is the angle between north and the velocity."
+      },
+      {
+       "w": "360^\\circ-22.6^\\circ=337^\\circ",
+       "kind": "math",
+       "why": "A bearing goes clockwise from north. West of north is just short of a full turn."
+      }
+     ],
+     "answer": "10 m, 13 m s⁻¹, on a bearing of $337^\\circ$",
+     "check": "North-west would be $315^\\circ$. The boat moves more north than west, so the bearing should lie between $315^\\circ$ and $360^\\circ$."
+    },
+    {
+     "k": "text",
+     "t": "To turn a vector into a bearing, find $\\alpha=\\tan^{-1}\\dfrac{\\text{east or west part}}{\\text{north or south part}}$ using sizes only. This is the angle from the north–south line. Then use the sketch."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The vector points",
+      "Bearing"
+     ],
+     "rows": [
+      [
+       "north and east",
+       "$\\alpha$"
+      ],
+      [
+       "south and east",
+       "$180^\\circ-\\alpha$"
+      ],
+      [
+       "south and west",
+       "$180^\\circ+\\alpha$"
+      ],
+      [
+       "north and west",
+       "$360^\\circ-\\alpha$"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Leaving the velocity as the answer when the question says “speed”.",
+     "right": "Work out the size with Pythagoras.",
+     "why": "Velocity is a vector and speed is a number. The marks for the last step depend on it."
+    }
+   ]
+  },
+  {
+   "id": "constant",
+   "title": "Constant acceleration with vectors",
+   "codes": [
+    "3.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Suppose the acceleration $\\mathbf a$ is a constant vector. Then its $\\mathbf i$ part is constant and its $\\mathbf j$ part is constant. So each direction is ordinary straight-line motion with constant acceleration, and the usual formulae hold for each. Writing both directions together gives the vector versions."
+    },
+    {
+     "k": "derive",
+     "title": "Why the vector formula is true",
+     "lines": [
+      {
+       "w": "v_x=u_x+a_xt,\\qquad v_y=u_y+a_yt",
+       "kind": "math",
+       "why": "The straight-line formula, once for the $\\mathbf i$ parts and once for the $\\mathbf j$ parts. The time is the same for both."
+      },
+      {
+       "w": "v_x\\mathbf i+v_y\\mathbf j=(u_x\\mathbf i+u_y\\mathbf j)+(a_x\\mathbf i+a_y\\mathbf j)t",
+       "kind": "math",
+       "why": "Multiply the first by $\\mathbf i$ and the second by $\\mathbf j$, then add."
+      },
+      {
+       "w": "\\mathbf v=\\mathbf u+\\mathbf at",
+       "kind": "math",
+       "why": "Each bracket is one vector."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Constant acceleration in two dimensions",
+     "tex": "\\mathbf v=\\mathbf u+\\mathbf at,\\quad\\mathbf s=\\mathbf ut+\\tfrac12\\mathbf at^2,\\quad\\mathbf s=\\tfrac12(\\mathbf u+\\mathbf v)t,\\quad\\mathbf s=\\mathbf vt-\\tfrac12\\mathbf at^2",
+     "t": "$\\mathbf s$ is the displacement from the starting position. Time has no direction, so $t$ is an ordinary number.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "There is no vector version of $v^2=u^2+2as$ in this course, because you have no rule for multiplying two vectors. If you need it, use it for one direction at a time."
+    },
+    {
+     "k": "example",
+     "title": "Position and speed",
+     "q": "A particle has constant acceleration $(-\\mathbf i+2\\mathbf j)$ m s⁻². When $t=0$ its position is $(4\\mathbf i+\\mathbf j)$ m and its velocity is $(3\\mathbf i-2\\mathbf j)$ m s⁻¹. Find its position and its speed when $t=6$.",
+     "start": "“Constant acceleration” tells you to use the formulae, not calculus. You know $\\mathbf u$, $\\mathbf a$ and $t$.",
+     "lines": [
+      {
+       "w": "\\mathbf s=6(3\\mathbf i-2\\mathbf j)+\\tfrac12(6^2)(-\\mathbf i+2\\mathbf j)",
+       "kind": "math",
+       "why": "$\\mathbf s=\\mathbf ut+\\tfrac12\\mathbf at^2$. Keep each vector in brackets."
+      },
+      {
+       "w": "\\mathbf s=18\\mathbf i-12\\mathbf j-18\\mathbf i+36\\mathbf j=24\\mathbf j",
+       "kind": "math",
+       "why": "Multiply out, then collect the $\\mathbf i$ parts and the $\\mathbf j$ parts."
+      },
+      {
+       "w": "\\mathbf r=(4\\mathbf i+\\mathbf j)+24\\mathbf j=4\\mathbf i+25\\mathbf j",
+       "kind": "math",
+       "why": "It did not start at $O$. Position is starting position plus displacement."
+      },
+      {
+       "w": "\\mathbf v=(3\\mathbf i-2\\mathbf j)+6(-\\mathbf i+2\\mathbf j)=-3\\mathbf i+10\\mathbf j",
+       "kind": "math",
+       "why": "$\\mathbf v=\\mathbf u+\\mathbf at$."
+      },
+      {
+       "w": "\\text{speed}=\\sqrt{(-3)^2+10^2}=\\sqrt{109}=10.4\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Speed is the size of the velocity."
+      }
+     ],
+     "answer": "$(4\\mathbf i+25\\mathbf j)$ m and 10.4 m s⁻¹",
+     "check": "$\\mathbf s=\\tfrac12(\\mathbf u+\\mathbf v)t=3(0\\mathbf i+8\\mathbf j)=24\\mathbf j$, which agrees."
+    },
+    {
+     "k": "trap",
+     "wrong": "Giving $24\\mathbf j$ as the position.",
+     "right": "Add the starting position.",
+     "why": "The formulae give the displacement, which is the change in position."
+    },
+    {
+     "k": "example",
+     "title": "Working backwards",
+     "q": "A particle has constant acceleration $\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ m s⁻². When $t=3$ its velocity is $\\begin{pmatrix}4\\\\-7\\end{pmatrix}$ m s⁻¹. Find its speed when $t=0$, and the time when it moves in the direction of $\\begin{pmatrix}1\\\\-1\\end{pmatrix}$.",
+     "start": "You know $\\mathbf v$, $\\mathbf a$ and $t$, so $\\mathbf v=\\mathbf u+\\mathbf at$ has one unknown. For the second part, the velocity must be a positive multiple of the given vector.",
+     "lines": [
+      {
+       "w": "\\mathbf u=\\begin{pmatrix}4\\\\-7\\end{pmatrix}-3\\begin{pmatrix}2\\\\-1\\end{pmatrix}=\\begin{pmatrix}-2\\\\-4\\end{pmatrix}",
+       "kind": "math",
+       "why": "Rearrange. In the lower part, $-7-(-3)=-4$."
+      },
+      {
+       "w": "\\text{speed}=\\sqrt{4+16}=4.47\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Pythagoras."
+      },
+      {
+       "w": "\\mathbf v=\\begin{pmatrix}-2+2t\\\\-4-t\\end{pmatrix}=k\\begin{pmatrix}1\\\\-1\\end{pmatrix}",
+       "kind": "math",
+       "why": "The velocity at time $t$. The multiple $k$ is not known."
+      },
+      {
+       "w": "-2+2t=k,\\quad-4-t=-k\\;\\Rightarrow\\;-2+2t=4+t",
+       "kind": "math",
+       "why": "Compare the parts, then replace $k$."
+      },
+      {
+       "w": "t=6,\\quad k=10>0",
+       "kind": "math",
+       "why": "A positive $k$ means the same direction. A negative $k$ would mean exactly the opposite one."
+      }
+     ],
+     "answer": "4.47 m s⁻¹, and $t=6$",
+     "check": "At $t=6$ the velocity is $\\begin{pmatrix}10\\\\-10\\end{pmatrix}$."
+    },
+    {
+     "k": "example",
+     "title": "Do they collide?",
+     "q": "Particle $A$ starts from $O$ with constant velocity $(3\\mathbf i+\\mathbf j)$ m s⁻¹. At the same moment $B$ leaves $10\\mathbf i-5\\mathbf j$ with constant velocity $(-2\\mathbf i+k\\mathbf j)$ m s⁻¹. Find the value of $k$ for which they collide.",
+     "start": "To collide, they must be at the same place at the same time. So both parts of the positions must match for one value of $t$.",
+     "lines": [
+      {
+       "w": "A:\\ 3t\\mathbf i+t\\mathbf j,\\qquad B:\\ (10-2t)\\mathbf i+(kt-5)\\mathbf j",
+       "kind": "math",
+       "why": "Position is starting position plus velocity times time."
+      },
+      {
+       "w": "3t=10-2t\\;\\Rightarrow\\;t=2",
+       "kind": "math",
+       "why": "Match the $\\mathbf i$ parts first, because there is no $k$ in them."
+      },
+      {
+       "w": "2=2k-5\\;\\Rightarrow\\;k=3.5",
+       "kind": "math",
+       "why": "Match the $\\mathbf j$ parts at that same time."
+      }
+     ],
+     "answer": "$k=3.5$",
+     "check": "At $t=2$ both are at $6\\mathbf i+2\\mathbf j$."
+    },
+    {
+     "k": "beyond",
+     "t": "Beyond this course there is a way to multiply vectors, called the scalar product. It gives $\\mathbf v\\cdot\\mathbf v=\\mathbf u\\cdot\\mathbf u+2\\mathbf a\\cdot\\mathbf s$. The specification leaves it out, so you never need it."
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "title": "Differentiating a position vector",
+   "codes": [
+    "3.02g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the position is given by formulae in $t$, find the velocity by differentiating. The vectors $\\mathbf i$ and $\\mathbf j$ never change, so they behave like constant multipliers. Differentiate each part by itself."
+    },
+    {
+     "k": "result",
+     "name": "Motion with vectors and calculus",
+     "tex": "\\mathbf r=\\mathrm f(t)\\mathbf i+\\mathrm g(t)\\mathbf j,\\quad\\mathbf v=\\frac{\\mathrm d\\mathbf r}{\\mathrm dt}=\\mathrm f'(t)\\mathbf i+\\mathrm g'(t)\\mathbf j,\\quad\\mathbf a=\\frac{\\mathrm d\\mathbf v}{\\mathrm dt}=\\mathrm f''(t)\\mathbf i+\\mathrm g''(t)\\mathbf j",
+     "t": "These are not in the booklet. A dot above a letter also means differentiate with respect to $t$, so $\\mathbf v=\\dot{\\mathbf r}$ and $\\mathbf a=\\ddot{\\mathbf r}$. The position may be called $\\mathbf x$ or $\\mathbf s$ instead.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Velocity and acceleration",
+     "q": "A particle has position $\\mathbf r=(t^3-6t)\\mathbf i+(2t^2-5)\\mathbf j$ metres. Find its speed and the magnitude of its acceleration when $t=2$.",
+     "start": "Differentiate once for velocity and twice for acceleration. Put in the time last.",
+     "lines": [
+      {
+       "w": "\\mathbf v=(3t^2-6)\\mathbf i+4t\\mathbf j",
+       "kind": "math",
+       "why": "Differentiate each part. The constant $-5$ disappears."
+      },
+      {
+       "w": "\\mathbf a=6t\\mathbf i+4\\mathbf j",
+       "kind": "math",
+       "why": "Differentiate again."
+      },
+      {
+       "w": "t=2:\\ \\mathbf v=6\\mathbf i+8\\mathbf j,\\quad\\text{speed}=\\sqrt{36+64}=10\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Pythagoras on the velocity."
+      },
+      {
+       "w": "\\mathbf a=12\\mathbf i+4\\mathbf j,\\quad|\\mathbf a|=\\sqrt{144+16}=12.6\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Pythagoras on the acceleration."
+      }
+     ],
+     "answer": "10 m s⁻¹ and 12.6 m s⁻²",
+     "check": "The speed must come from $\\mathbf v$, not from $\\mathbf r=-4\\mathbf i+3\\mathbf j$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $\\mathbf a=-3\\mathbf i+4t+1\\mathbf j$.",
+     "right": "Write $\\mathbf a=-3\\mathbf i+(4t+1)\\mathbf j$.",
+     "why": "Without the bracket only the 1 is multiplied by $\\mathbf j$, so the line is not even a vector."
+    },
+    {
+     "k": "example",
+     "title": "A constant found from a size",
+     "q": "The velocity of a particle is $\\mathbf v=(pt^2+2t)\\mathbf i+(6t-1)\\mathbf j$, where $p$ is a positive constant. When $t=1$ the magnitude of its acceleration is 10 m s⁻². Find $p$.",
+     "start": "The fact is about the size of $\\mathbf a$. So differentiate, put in $t=1$, and then use Pythagoras as an equation.",
+     "lines": [
+      {
+       "w": "\\mathbf a=(2pt+2)\\mathbf i+6\\mathbf j",
+       "kind": "math",
+       "why": "$p$ is a constant, so $pt^2$ becomes $2pt$."
+      },
+      {
+       "w": "t=1:\\ (2p+2)^2+6^2=10^2",
+       "kind": "math",
+       "why": "The size is 10, so its square is 100."
+      },
+      {
+       "w": "(2p+2)^2=64\\;\\Rightarrow\\;2p+2=8\\text{ or }-8",
+       "kind": "math",
+       "why": "Take both square roots. Losing the negative one loses a possible answer."
+      },
+      {
+       "w": "p=3\\text{ or }-5,\\quad\\text{so }p=3",
+       "kind": "math",
+       "why": "The question says $p$ is positive."
+      }
+     ],
+     "answer": "$p=3$",
+     "check": "$\\mathbf a=8\\mathbf i+6\\mathbf j$ at $t=1$, and its size is 10."
+    },
+    {
+     "k": "text",
+     "t": "Some questions give the size of the **force** instead. Newton’s second law, $\\mathbf F=m\\mathbf a$, links them, and the Forces page explains it. Divide the force by the mass to get the acceleration, and divide both parts. After that, the work is what you see here."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "title": "Integrating back to velocity and position",
+   "codes": [
+    "3.02g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To go from acceleration to velocity, or from velocity to position, integrate each part. Each integration brings a constant for the $\\mathbf i$ part and another for the $\\mathbf j$ part. Together they make one constant **vector**, $\\mathbf c$."
+    },
+    {
+     "k": "example",
+     "title": "The constant from a later time",
+     "q": "A particle has acceleration $\\mathbf a=(6t-2)\\mathbf i+4\\mathbf j$. When $t=0$ its velocity is $-\\mathbf i+3\\mathbf j$. When $t=1$ its position is $-\\mathbf i+7\\mathbf j$. Units are metres and seconds, $\\mathbf i$ is east and $\\mathbf j$ is north. Find the bearing of the particle from $O$ when $t=2$.",
+     "start": "\"Bearing from $O$\" is about where it is, so you need $\\mathbf r$. That means integrating twice.",
+     "lines": [
+      {
+       "w": "\\mathbf v=(3t^2-2t)\\mathbf i+4t\\mathbf j+\\mathbf c,\\quad\\mathbf c=-\\mathbf i+3\\mathbf j",
+       "kind": "math",
+       "why": "Integrate each part, then use the velocity at $t=0$."
+      },
+      {
+       "w": "\\mathbf v=(3t^2-2t-1)\\mathbf i+(4t+3)\\mathbf j",
+       "kind": "math",
+       "why": "Collect the parts."
+      },
+      {
+       "w": "\\mathbf r=(t^3-t^2-t)\\mathbf i+(2t^2+3t)\\mathbf j+\\mathbf d",
+       "kind": "math",
+       "why": "Integrate again, with a new constant vector."
+      },
+      {
+       "w": "t=1:\\ -\\mathbf i+5\\mathbf j+\\mathbf d=-\\mathbf i+7\\mathbf j\\;\\Rightarrow\\;\\mathbf d=2\\mathbf j",
+       "kind": "math",
+       "why": "The known position is at $t=1$, so substitute 1 and not 0."
+      },
+      {
+       "w": "t=2:\\ \\mathbf r=2\\mathbf i+16\\mathbf j",
+       "kind": "math",
+       "why": "$8-4-2=2$ and $8+6+2=16$."
+      },
+      {
+       "w": "\\tan\\alpha=\\frac{2}{16}\\;\\Rightarrow\\;\\alpha=7.1^\\circ",
+       "kind": "math",
+       "why": "It is north and east of $O$. The angle is measured from north."
+      }
+     ],
+     "answer": "$007^\\circ$",
+     "check": "It is almost due north of $O$, so the bearing should be small. Bearings have three figures."
+    },
+    {
+     "k": "example",
+     "title": "How far apart are two positions?",
+     "q": "A particle has velocity $\\mathbf v=(2t-6)\\mathbf i+(3t^2-8t)\\mathbf j$ m s⁻¹. Find the distance between its positions at $t=1$ and $t=3$.",
+     "start": "The displacement is the integral of velocity between the two times. The starting position is not needed, because it cancels.",
+     "lines": [
+      {
+       "w": "\\int_1^3(2t-6)\\,\\mathrm dt=\\left[t^2-6t\\right]_1^3=-9-(-5)=-4",
+       "kind": "math",
+       "why": "The $\\mathbf i$ part of the displacement."
+      },
+      {
+       "w": "\\int_1^3(3t^2-8t)\\,\\mathrm dt=\\left[t^3-4t^2\\right]_1^3=-9-(-3)=-6",
+       "kind": "math",
+       "why": "The $\\mathbf j$ part."
+      },
+      {
+       "w": "\\sqrt{(-4)^2+(-6)^2}=\\sqrt{52}=7.21\\text{ m}",
+       "kind": "math",
+       "why": "The size of the displacement."
+      }
+     ],
+     "answer": "7.21 m",
+     "check": "Add the two parts and you get 10, which is not the distance. They are at right angles."
+    },
+    {
+     "k": "trap",
+     "wrong": "Taking the constant as zero because $t=0$ “gives zero”.",
+     "right": "Substitute the time and look.",
+     "why": "$\\int3(2t-1)^2\\,\\mathrm dt=\\tfrac12(2t-1)^3+c$, and at $t=0$ the first term is $-\\tfrac12$. An unexpanded bracket is not zero at $t=0$."
+    },
+    {
+     "k": "text",
+     "t": "A letter that stands for a constant is integrated like a number. So $\\int q\\,\\mathrm dt=qt$, and not $\\tfrac12q^2$."
+    },
+    {
+     "k": "beyond",
+     "t": "The distance between two positions is a straight line. The distance **travelled** along a curved path is longer. It is the integral of the speed. This exam does not normally ask for it in two dimensions, so read “how far apart” as a straight line."
+    }
+   ]
+  },
+  {
+   "id": "direction",
+   "title": "Which way is it moving?",
+   "codes": [
+    "3.02g",
+    "3.02e"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Two different directions",
+     "tex": "\\mathbf r\\text{ says where it is from }O,\\qquad\\mathbf v\\text{ says which way it is moving}",
+     "t": "Velocity is the rate of change of position, so it points along the path. The position vector usually does not.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Position and velocity at the same moment",
+     "t": "Drag the time. The position arrow always starts at O. The velocity arrow lies along the path, and it is drawn at half size.",
+     "x": [
+      -1.5,
+      9
+     ],
+     "y": [
+      -1,
+      6.5
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 4,
+       "step": 0.05,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "px": "4*t-t^2+t^2/2",
+       "py": "1.3*t",
+       "t": [
+        0,
+        4
+       ],
+       "label": "path",
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": "O"
+      }
+     ],
+     "read": [
+      {
+       "label": "velocity, i part (m/s)",
+       "value": "4-p"
+      },
+      {
+       "label": "velocity, j part (m/s)",
+       "value": "1.3"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "4*p-p^2/2",
+       "dy": "1.3*p",
+       "label": "position"
+      },
+      {
+       "x": "4*p-p^2/2",
+       "y": "1.3*p",
+       "dx": "(4-p)/2",
+       "dy": "0.65",
+       "label": "velocity"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "The question says",
+      "What it means"
+     ],
+     "rows": [
+      [
+       "at rest, or stationary",
+       "both parts of $\\mathbf v$ are 0 at the same $t$"
+      ],
+      [
+       "moving parallel to $\\mathbf i$",
+       "the $\\mathbf j$ part of $\\mathbf v$ is 0, and the $\\mathbf i$ part is not"
+      ],
+      [
+       "moving due north ($\\mathbf j$ is north)",
+       "the $\\mathbf i$ part of $\\mathbf v$ is 0, and the $\\mathbf j$ part is positive"
+      ],
+      [
+       "moving on a bearing of $045^\\circ$",
+       "the parts of $\\mathbf v$ are equal, and both are positive"
+      ],
+      [
+       "moving in the direction of $2\\mathbf i-3\\mathbf j$",
+       "$\\mathbf v=k(2\\mathbf i-3\\mathbf j)$ with $k>0$"
+      ],
+      [
+       "due north of $O$",
+       "the $\\mathbf i$ part of $\\mathbf r$ is 0, and the $\\mathbf j$ part is positive"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Moving on a given bearing",
+     "q": "The velocity of a particle is $\\mathbf v=(t^2-7)\\mathbf i+(12-6t)\\mathbf j$ for $t\\ge0$, with $\\mathbf i$ east and $\\mathbf j$ north. Find when it is moving on a bearing of $135^\\circ$.",
+     "start": "$135^\\circ$ is exactly south-east. So the east part is positive, and the north part is negative with the same size.",
+     "lines": [
+      {
+       "w": "t^2-7=-(12-6t)",
+       "kind": "math",
+       "why": "East part equals minus the north part."
+      },
+      {
+       "w": "t^2-6t+5=0\\;\\Rightarrow\\;(t-1)(t-5)=0",
+       "kind": "math",
+       "why": "Bring every term to one side and factorise."
+      },
+      {
+       "w": "t=5:\\ \\mathbf v=18\\mathbf i-18\\mathbf j",
+       "kind": "math",
+       "why": "East and south, as wanted."
+      },
+      {
+       "w": "t=1:\\ \\mathbf v=-6\\mathbf i+6\\mathbf j",
+       "kind": "math",
+       "why": "West and north. That is a bearing of $315^\\circ$, so reject it."
+      }
+     ],
+     "answer": "$t=5$",
+     "check": "The equation cannot tell a direction from its opposite. Only the signs can, so the check is part of the answer."
+    },
+    {
+     "k": "example",
+     "title": "Show that it is never at rest",
+     "q": "A particle has velocity $\\mathbf v=(t^2-4)\\mathbf i+(3t-9)\\mathbf j$ for $t\\ge0$. Show that it is never at rest.",
+     "start": "At rest needs both parts to be zero together. Solve the easier one, then test the other at that time.",
+     "lines": [
+      {
+       "w": "3t-9=0\\;\\Rightarrow\\;t=3",
+       "kind": "math",
+       "why": "This is the only time when the $\\mathbf j$ part is zero."
+      },
+      {
+       "w": "t=3:\\ t^2-4=5\\ne0",
+       "kind": "math",
+       "why": "The $\\mathbf i$ part is not zero at that time."
+      },
+      {
+       "w": "There is no value of $t$ for which both parts are zero, so the particle is never at rest.",
+       "kind": "text",
+       "why": "Finish with the statement you were asked to show. It carries a mark."
+      }
+     ],
+     "answer": "Shown",
+     "check": "The other part is zero only at $t=2$, where the $\\mathbf j$ part is $-3$."
+    },
+    {
+     "k": "text",
+     "t": "To find when a particle is closest to $O$, write $|\\mathbf r|^2$ in terms of $t$ and make its derivative zero. The square is smallest when the distance is smallest, and it has no root sign to differentiate."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "The projectile model",
+   "codes": [
+    "3.02h",
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A **projectile** is an object that has been thrown or launched and then moves under gravity alone. The model treats it as a particle and ignores air resistance. So the only force is its weight, which is vertical. That gives a constant acceleration vector."
+    },
+    {
+     "k": "result",
+     "name": "Acceleration of a projectile",
+     "tex": "\\mathbf a=-g\\mathbf j=\\begin{pmatrix}0\\\\-g\\end{pmatrix}",
+     "t": "Here $\\mathbf i$ is horizontal and $\\mathbf j$ is upwards. The horizontal part is zero.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Everything else follows from that zero. The horizontal velocity never changes. The vertical motion is the same as for a ball thrown straight up. Neither affects the other. A ball that rolls off a table lands at the same moment as one dropped from its edge."
+    },
+    {
+     "k": "derive",
+     "title": "Splitting the launch velocity",
+     "lines": [
+      {
+       "w": "The launch speed is $U$ at angle $\\theta$ above the horizontal. Draw a right-angled triangle with $U$ as the longest side.",
+       "kind": "text",
+       "why": "The horizontal and vertical parts of the velocity are the two shorter sides."
+      },
+      {
+       "w": "\\text{horizontal part}=U\\cos\\theta",
+       "kind": "math",
+       "why": "This side is next to the angle, and cos is adjacent over hypotenuse."
+      },
+      {
+       "w": "\\text{vertical part}=U\\sin\\theta",
+       "kind": "math",
+       "why": "This side is opposite the angle."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "",
+      "Horizontal",
+      "Vertical, up positive"
+     ],
+     "rows": [
+      [
+       "starting velocity",
+       "$U\\cos\\theta$",
+       "$U\\sin\\theta$"
+      ],
+      [
+       "acceleration",
+       "0",
+       "$-g$"
+      ],
+      [
+       "velocity at time $t$",
+       "$U\\cos\\theta$",
+       "$U\\sin\\theta-gt$"
+      ],
+      [
+       "displacement at time $t$",
+       "$x=(U\\cos\\theta)t$",
+       "$y=(U\\sin\\theta)t-\\tfrac12gt^2$"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "Any projectile question",
+     "items": [
+      "Write down the horizontal and vertical parts of the starting velocity.",
+      "Make two lists, one for each direction, and keep them apart.",
+      "Find the time from the direction where you know enough. The time is the only thing the two lists share.",
+      "Use that time in the other direction.",
+      "Keep full calculator values until the end."
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "The two parts of the velocity",
+     "t": "This ball leaves at 15 m s⁻¹, at 53° to the horizontal. Drag the time. The horizontal arrow never changes length. The vertical arrow shrinks, vanishes at the top, and grows downwards.",
+     "x": [
+      -1,
+      30
+     ],
+     "y": [
+      -7,
+      12
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 2.45,
+       "step": 0.05,
+       "value": 0.5
+      }
+     ],
+     "curves": [
+      {
+       "px": "9*t",
+       "py": "12*t-4.9*t^2",
+       "t": [
+        0,
+        2.449
+       ],
+       "label": "",
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "9*p",
+       "y": "12*p-4.9*p^2",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "horizontal velocity (m/s)",
+       "value": "9"
+      },
+      {
+       "label": "vertical velocity (m/s)",
+       "value": "12-9.8*p"
+      },
+      {
+       "label": "speed (m/s)",
+       "value": "sqrt(81+(12-9.8*p)^2)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "9*p",
+       "y": "12*p-4.9*p^2",
+       "dx": "4",
+       "dy": "0",
+       "label": "horizontal"
+      },
+      {
+       "x": "9*p",
+       "y": "12*p-4.9*p^2",
+       "dx": "0",
+       "dy": "(12-9.8*p)*4/9",
+       "label": "vertical"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Thrown horizontally",
+     "q": "A stone is thrown horizontally at 12 m s⁻¹ from the top of a vertical cliff, 40 m above the sea. Find how long it takes to reach the sea and how far from the foot of the cliff it lands.",
+     "start": "The stone starts with no vertical velocity. The vertical motion decides the time. Then the horizontal motion gives the distance.",
+     "lines": [
+      {
+       "w": "\\text{vertical: }-40=0-4.9t^2",
+       "kind": "math",
+       "why": "Up is positive, so the sea is at $-40$. The 12 m s⁻¹ is horizontal and does not belong here."
+      },
+      {
+       "w": "t=\\sqrt{\\frac{40}{4.9}}=2.857\\ldots=2.86\\text{ s}",
+       "kind": "math",
+       "why": "Time is positive."
+      },
+      {
+       "w": "\\text{horizontal: }x=12\\times2.857\\ldots=34.3\\text{ m}",
+       "kind": "math",
+       "why": "Distance is speed times time, because the horizontal velocity is constant."
+      }
+     ],
+     "answer": "2.86 s and 34.3 m",
+     "check": "Throw it faster and it lands further out, after the same 2.86 s."
+    },
+    {
+     "k": "text",
+     "t": "You may be given $\\tan\\theta=\\tfrac34$ and not the angle. Draw the triangle with sides 3, 4 and 5. Then $\\sin\\theta=\\tfrac35$ and $\\cos\\theta=\\tfrac45$ exactly. Or you may be given the velocity as $(8\\mathbf i+6\\mathbf j)$ m s⁻¹. Then the two parts are done for you."
+    },
+    {
+     "k": "text",
+     "t": "**Use $g=9.8$ unless the question gives another value, and look for one every time.** Projectile questions often say $g=10$. If you use 9.8 there, you lose marks, and if you use 9.81 from Physics you may lose one too."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the whole launch speed in a vertical equation.",
+     "right": "Use only the vertical part, $U\\sin\\theta$.",
+     "why": "The formulae hold for one direction at a time. The whole speed belongs to neither."
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "title": "Launch and landing at the same level",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "example",
+     "title": "Time, range and greatest height",
+     "q": "A ball is kicked from level ground at 25 m s⁻¹, at angle $\\theta$ above the horizontal, where $\\tan\\theta=\\tfrac34$. Find the time until it lands, how far away it lands, and its greatest height.",
+     "start": "From the 3, 4, 5 triangle the parts are $25\\times\\tfrac45=20$ across and $25\\times\\tfrac35=15$ up. When it lands the vertical displacement is 0. At the top the vertical velocity is 0.",
+     "lines": [
+      {
+       "w": "0=15t-4.9t^2=t(15-4.9t)",
+       "kind": "math",
+       "why": "Vertical displacement is zero on landing. Take out the factor $t$."
+      },
+      {
+       "w": "t=\\frac{15}{4.9}=3.061\\ldots=3.06\\text{ s}",
+       "kind": "math",
+       "why": "The other root, $t=0$, is the moment of the kick."
+      },
+      {
+       "w": "x=20\\times3.061\\ldots=61.2\\text{ m}",
+       "kind": "math",
+       "why": "Constant horizontal velocity."
+      },
+      {
+       "w": "0=15^2-2(9.8)H\\;\\Rightarrow\\;H=\\frac{225}{19.6}=11.5\\text{ m}",
+       "kind": "math",
+       "why": "Use $v^2=u^2+2as$ vertically, with $v=0$ at the top."
+      }
+     ],
+     "answer": "3.06 s, 61.2 m and 11.5 m",
+     "check": "The time to the top is $15\\div9.8=1.53$ s, half of the whole flight."
+    },
+    {
+     "k": "def",
+     "term": "range",
+     "t": "The horizontal distance from the launch point to the landing point on level ground."
+    },
+    {
+     "k": "derive",
+     "title": "The same thing with letters",
+     "lines": [
+      {
+       "w": "0=(U\\sin\\theta)t-\\tfrac12gt^2\\;\\Rightarrow\\;t=\\frac{2U\\sin\\theta}{g}",
+       "kind": "math",
+       "why": "Landing: vertical displacement 0. Divide by $t$, which is not 0 on landing."
+      },
+      {
+       "w": "R=U\\cos\\theta\\times\\frac{2U\\sin\\theta}{g}=\\frac{U^2\\sin2\\theta}{g}",
+       "kind": "math",
+       "why": "Horizontal velocity times time. Use $2\\sin\\theta\\cos\\theta=\\sin2\\theta$."
+      },
+      {
+       "w": "0=(U\\sin\\theta)^2-2gH\\;\\Rightarrow\\;H=\\frac{U^2\\sin^2\\theta}{2g}",
+       "kind": "math",
+       "why": "The top, where the vertical velocity is 0."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "These are not in the booklet. They hold only when launch and landing are at the same level. In the exam, set up the two directions and work from there. It is safer than quoting, and a “show that” needs it anyway."
+    },
+    {
+     "k": "text",
+     "t": "$\\sin2\\theta$ is never more than 1, and it equals 1 when $\\theta=45^\\circ$. So $45^\\circ$ gives the greatest range on level ground. Also $\\sin2\\theta$ is the same for $\\theta$ and $90^\\circ-\\theta$. So $30^\\circ$ and $60^\\circ$ give the same range."
+    },
+    {
+     "k": "graph",
+     "title": "Range and angle",
+     "t": "The launch speed is 25 m s⁻¹. Drag the angle. Find two angles that land in the same place, then find the one that goes furthest.",
+     "x": [
+      0,
+      70
+     ],
+     "y": [
+      0,
+      34
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "launch angle (°)",
+       "min": 5,
+       "max": 85,
+       "step": 1,
+       "value": 37
+      }
+     ],
+     "curves": [
+      {
+       "y": "x*tan(a*pi/180)-4.9*x^2/(625*cos(a*pi/180)^2)",
+       "to": "625*sin(2*a*pi/180)/9.8",
+       "from": "0",
+       "label": "path",
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "625*sin(2*a*pi/180)/9.8",
+       "y": "0",
+       "label": "lands"
+      }
+     ],
+     "read": [
+      {
+       "label": "range (m)",
+       "value": "625*sin(2*a*pi/180)/9.8"
+      },
+      {
+       "label": "greatest height (m)",
+       "value": "625*sin(a*pi/180)^2/19.6"
+      },
+      {
+       "label": "time in the air (s)",
+       "value": "50*sin(a*pi/180)/9.8"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "example",
+     "title": "Finding the launch from the flight",
+     "q": "A golf ball lands on level ground 45 m away after 3 s in the air. Find its speed and angle of projection.",
+     "start": "Work backwards. Each direction gives one part of the launch velocity.",
+     "lines": [
+      {
+       "w": "\\text{horizontal part}=45\\div3=15",
+       "kind": "math",
+       "why": "Constant velocity."
+      },
+      {
+       "w": "0=3u-4.9(3)^2\\;\\Rightarrow\\;u=14.7",
+       "kind": "math",
+       "why": "Vertical displacement is 0 after 3 s."
+      },
+      {
+       "w": "U=\\sqrt{15^2+14.7^2}=21.0\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Put the two parts together with Pythagoras."
+      },
+      {
+       "w": "\\tan\\theta=\\frac{14.7}{15}\\;\\Rightarrow\\;\\theta=44.4^\\circ",
+       "kind": "math",
+       "why": "Vertical part over horizontal part."
+      }
+     ],
+     "answer": "21.0 m s⁻¹ at $44.4^\\circ$ above the horizontal",
+     "check": "It takes 1.5 s to reach the top, and $9.8\\times1.5=14.7$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Putting $v=0$ with the time for the whole flight.",
+     "right": "$v=0$ goes with the time to the **top**. $s=0$ goes with the time for the **whole** flight.",
+     "why": "The ball is not at rest as it reaches the ground. Its vertical velocity there is $-14.7$."
+    }
+   ]
+  },
+  {
+   "id": "heights",
+   "title": "Landing at another level, or hitting something",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the ball lands below its starting point, its vertical displacement is negative. If it hits a wall, you know the horizontal distance at that moment. In both cases one direction gives the time, and the other finishes the job."
+    },
+    {
+     "k": "example",
+     "title": "From the top of a cliff",
+     "q": "A stone is thrown from the top of a vertical cliff 30 m high, at 18 m s⁻¹ and $25^\\circ$ above the horizontal. Find how far from the foot of the cliff it lands.",
+     "start": "You need the time first. The vertical displacement at landing is $-30$, with up as positive.",
+     "lines": [
+      {
+       "w": "-30=(18\\sin25^\\circ)t-4.9t^2",
+       "kind": "math",
+       "why": "The whole flight in one equation. There is no need to split it at the top."
+      },
+      {
+       "w": "4.9t^2-7.607\\ldots t-30=0",
+       "kind": "math",
+       "why": "$18\\sin25^\\circ=7.607\\ldots$ Bring every term to one side."
+      },
+      {
+       "w": "t=\\frac{7.607\\ldots+\\sqrt{7.607\\ldots^2+4(4.9)(30)}}{9.8}=3.369\\ldots",
+       "kind": "math",
+       "why": "Reject the negative root, because time starts at the throw."
+      },
+      {
+       "w": "x=18\\cos25^\\circ\\times3.369\\ldots=54.96\\ldots=55.0\\text{ m}",
+       "kind": "math",
+       "why": "Horizontal velocity times time, using the unrounded time."
+      }
+     ],
+     "answer": "55.0 m",
+     "check": "Dropped from 30 m, it would take 2.47 s. This stone goes up first, so 3.37 s is sensible."
+    },
+    {
+     "k": "text",
+     "t": "If the object is thrown **below** the horizontal, its vertical starting velocity is negative: $-U\\sin\\theta$ with up positive. Many people then prefer down as positive. Either works if every sign follows your choice."
+    },
+    {
+     "k": "example",
+     "title": "Does it clear the wall?",
+     "q": "A football is kicked from level ground at 22 m s⁻¹ and $40^\\circ$ to the horizontal, towards a wall 4 m high and 30 m away. Does it clear the wall, and by how much?",
+     "start": "At the wall, $x=30$. That gives the time. Then find the height at that time and compare it with 4 m.",
+     "lines": [
+      {
+       "w": "30=(22\\cos40^\\circ)t\\;\\Rightarrow\\;t=1.780\\ldots",
+       "kind": "math",
+       "why": "Horizontal. The time to the wall, not to the top or the ground."
+      },
+      {
+       "w": "y=(22\\sin40^\\circ)(1.780\\ldots)-4.9(1.780\\ldots)^2=9.646\\ldots",
+       "kind": "math",
+       "why": "Vertical, at the same time."
+      },
+      {
+       "w": "9.646\\ldots-4=5.646\\ldots=5.65\\text{ m}",
+       "kind": "math",
+       "why": "Compare the heights."
+      }
+     ],
+     "answer": "Yes, by 5.65 m",
+     "check": "It does reach the wall: the range is $\\dfrac{22^2\\sin80^\\circ}{9.8}=48.6$ m, which is more than 30 m."
+    },
+    {
+     "k": "text",
+     "t": "Watch what heights are measured from. If a ball leaves your hand 1.5 m above the ground and must hit a target 3.5 m above the ground, then $y=2$ in the equation. If you find the greatest rise, add the 1.5 to get the height above the ground."
+    },
+    {
+     "k": "example",
+     "title": "Two stages",
+     "q": "A tile slides from rest down a roof with constant acceleration 2 m s⁻². It travels 4 m to the edge. The roof slopes at $30^\\circ$ to the horizontal, and the edge is 6 m above the ground. Find the time from when the tile starts to move until it hits the ground.",
+     "start": "The acceleration changes when the tile leaves the roof. So do the roof first. Its speed at the edge is the launch speed, and it points down the slope.",
+     "lines": [
+      {
+       "w": "v^2=0+2(2)(4)\\;\\Rightarrow\\;v=4,\\qquad t_1=\\frac{4}{2}=2",
+       "kind": "math",
+       "why": "The roof: constant acceleration along a line."
+      },
+      {
+       "w": "\\text{vertical part}=-4\\sin30^\\circ=-2",
+       "kind": "math",
+       "why": "It leaves at $30^\\circ$ **below** the horizontal, and up is positive."
+      },
+      {
+       "w": "-6=-2t-4.9t^2\\;\\Rightarrow\\;4.9t^2+2t-6=0",
+       "kind": "math",
+       "why": "The flight. It ends 6 m below the edge."
+      },
+      {
+       "w": "t_2=\\frac{-2+\\sqrt{4+117.6}}{9.8}=0.921\\ldots",
+       "kind": "math",
+       "why": "Take the positive root."
+      },
+      {
+       "w": "2+0.921\\ldots=2.92\\text{ s}",
+       "kind": "math",
+       "why": "The question starts the clock on the roof, so add both times."
+      }
+     ],
+     "answer": "2.92 s",
+     "check": "Dropped from 6 m it would take 1.11 s. The tile is already moving down, so 0.92 s is right."
+    },
+    {
+     "k": "example",
+     "title": "Meeting something on the ground",
+     "q": "A ball is projected from $O$ on level ground with velocity $(10\\mathbf i+14.7\\mathbf j)$ m s⁻¹. At the same moment a toy car leaves $O$ along the ground in the direction of $\\mathbf i$. Its velocity is $(kt^2+4t)$ m s⁻¹. The ball lands on the car. Find $k$.",
+     "start": "They are at the same place at the same time. The ball gives both the time and the distance. The car’s acceleration changes, so its distance needs an integral.",
+     "lines": [
+      {
+       "w": "0=14.7t-4.9t^2\\;\\Rightarrow\\;t=3",
+       "kind": "math",
+       "why": "The ball lands."
+      },
+      {
+       "w": "x=10\\times3=30",
+       "kind": "math",
+       "why": "How far away."
+      },
+      {
+       "w": "\\int_0^3(kt^2+4t)\\,\\mathrm dt=\\left[\\tfrac13kt^3+2t^2\\right]_0^3=9k+18",
+       "kind": "math",
+       "why": "The car’s distance in 3 s."
+      },
+      {
+       "w": "9k+18=30\\;\\Rightarrow\\;k=\\tfrac43",
+       "kind": "math",
+       "why": "The distances are equal."
+      }
+     ],
+     "answer": "$k=\\tfrac43$",
+     "check": "The car’s distance is $9\\times\\tfrac43+18=30$ m."
+    }
+   ]
+  },
+  {
+   "id": "velocity",
+   "title": "Speed and direction during the flight",
+   "codes": [
+    "3.02i",
+    "3.02h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The velocity at any moment has a horizontal part that never changes and a vertical part that does. Find the vertical part, then combine the two. Pythagoras gives the speed and $\\tan$ gives the direction."
+    },
+    {
+     "k": "example",
+     "title": "After a given time",
+     "q": "A ball is thrown at 16 m s⁻¹ and $50^\\circ$ above the horizontal. Find its speed and direction of motion after 2 s.",
+     "start": "Direction of motion means the direction of the velocity. So find both parts of the velocity at $t=2$.",
+     "lines": [
+      {
+       "w": "v_x=16\\cos50^\\circ=10.284\\ldots",
+       "kind": "math",
+       "why": "Horizontal. It is the same at every moment."
+      },
+      {
+       "w": "v_y=16\\sin50^\\circ-9.8(2)=-7.343\\ldots",
+       "kind": "math",
+       "why": "Vertical. Negative means it is on the way down."
+      },
+      {
+       "w": "\\sqrt{10.284\\ldots^2+7.343\\ldots^2}=12.6\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "The two parts are at right angles."
+      },
+      {
+       "w": "\\tan\\theta=\\frac{7.343\\ldots}{10.284\\ldots}\\;\\Rightarrow\\;\\theta=35.5^\\circ",
+       "kind": "math",
+       "why": "Vertical part over horizontal part, using sizes."
+      },
+      {
+       "w": "It is moving at $35.5^\\circ$ below the horizontal.",
+       "kind": "text",
+       "why": "The minus sign on $v_y$ tells you to say below."
+      }
+     ],
+     "answer": "12.6 m s⁻¹ at $35.5^\\circ$ below the horizontal",
+     "check": "It is slower than at launch, so it should still be above its starting level. $y=24.5-19.6=4.91$ m, so it is."
+    },
+    {
+     "k": "trap",
+     "wrong": "Finding the direction with $\\tan^{-1}\\dfrac yx$.",
+     "right": "Use $\\tan^{-1}\\dfrac{v_y}{v_x}$.",
+     "why": "$\\dfrac yx$ uses the position, so it gives the angle of the line from the start to the ball. It is not the way the ball is moving."
+    },
+    {
+     "k": "text",
+     "t": "An angle on its own does not earn the mark. Write “above the horizontal” or “below the horizontal”. A diagram, a negative angle or a bearing is not enough."
+    },
+    {
+     "k": "derive",
+     "title": "Speed at a given height",
+     "lines": [
+      {
+       "w": "v_y^2=(U\\sin\\theta)^2-2gh",
+       "kind": "math",
+       "why": "Vertical direction only: $v^2=u^2+2as$ at height $h$ above the start."
+      },
+      {
+       "w": "v_x^2=(U\\cos\\theta)^2",
+       "kind": "math",
+       "why": "The horizontal part has not changed."
+      },
+      {
+       "w": "v_x^2+v_y^2=U^2-2gh",
+       "kind": "math",
+       "why": "Add them. $\\sin^2\\theta+\\cos^2\\theta=1$, so the angle has gone."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So at a given height the speed is the same going up and coming down. This looks like using $v^2=u^2+2as$ with whole speeds. It is a different result that happens to have the same form, and it says nothing about direction or time."
+    },
+    {
+     "k": "example",
+     "title": "A speed that is not vertical",
+     "q": "A ball leaves the ground with vertical velocity 14 m s⁻¹. When it is 5 m above the ground its speed is 12 m s⁻¹. Find the horizontal part of its velocity.",
+     "start": "The 12 is the whole speed, made of two parts. So find the vertical part at that height first.",
+     "lines": [
+      {
+       "w": "v_y^2=14^2-2(9.8)(5)=98",
+       "kind": "math",
+       "why": "Vertical motion only. The 12 must not go into this formula."
+      },
+      {
+       "w": "v_x^2+98=12^2",
+       "kind": "math",
+       "why": "Pythagoras at that moment."
+      },
+      {
+       "w": "v_x=\\sqrt{46}=6.78\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "This part is the same for the whole flight."
+      }
+     ],
+     "answer": "6.78 m s⁻¹",
+     "check": "The vertical part is $\\sqrt{98}=9.90$, which is less than 12, as it must be."
+    },
+    {
+     "k": "example",
+     "title": "At right angles to the launch",
+     "q": "A particle is projected with velocity $(9\\mathbf i+12\\mathbf j)$ m s⁻¹. Find the time when it is moving at right angles to its original direction.",
+     "start": "Later the velocity is $9\\mathbf i+w\\mathbf j$. Two lines at right angles have gradients that multiply to $-1$.",
+     "lines": [
+      {
+       "w": "\\frac{12}{9}\\times\\frac{w}{9}=-1\\;\\Rightarrow\\;w=-6.75",
+       "kind": "math",
+       "why": "The gradient of a direction is its vertical part over its horizontal part."
+      },
+      {
+       "w": "-6.75=12-9.8t\\;\\Rightarrow\\;t=1.91\\text{ s}",
+       "kind": "math",
+       "why": "Vertical: $v=u+at$."
+      }
+     ],
+     "answer": "1.91 s",
+     "check": "It started upwards, so it must be on the way down. The time to the top is 1.22 s."
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "title": "The equation of the path",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The two displacement equations both contain $t$. They are the parametric equations of the path, with $t$ as the parameter. Remove $t$ and you get one equation linking $x$ and $y$. It is called the equation of the trajectory."
+    },
+    {
+     "k": "derive",
+     "title": "Removing the time",
+     "lines": [
+      {
+       "w": "x=(U\\cos\\theta)t\\;\\Rightarrow\\;t=\\frac{x}{U\\cos\\theta}",
+       "kind": "math",
+       "why": "Use the horizontal equation, because it is the simpler one."
+      },
+      {
+       "w": "y=(U\\sin\\theta)\\left(\\frac{x}{U\\cos\\theta}\\right)-\\tfrac12g\\left(\\frac{x}{U\\cos\\theta}\\right)^2",
+       "kind": "math",
+       "why": "Replace every $t$ in the vertical equation. Keep the brackets."
+      },
+      {
+       "w": "y=x\\tan\\theta-\\frac{gx^2}{2U^2\\cos^2\\theta}",
+       "kind": "math",
+       "why": "$U$ cancels in the first term, and $\\sin\\theta\\div\\cos\\theta=\\tan\\theta$. In the second term the whole fraction is squared."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Equation of the trajectory",
+     "tex": "y=x\\tan\\theta-\\frac{gx^2}{2U^2\\cos^2\\theta}",
+     "t": "It is not in the booklet. Be ready to derive it. It is quadratic in $x$, so the path is a parabola. $x$ and $y$ are measured from the launch point.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "The path from numbers",
+     "q": "A ball is thrown from a point 2 m above level ground with velocity $(4\\mathbf i+10\\mathbf j)$ m s⁻¹. Take $g=10$. Show that its height $y$ metres above the ground is given by $y=2+2.5x-0.3125x^2$, where $x$ metres is the horizontal distance travelled. Find its greatest height.",
+     "start": "The target has no $t$, so write $x$ and $y$ in terms of $t$ and remove it. The question says $g=10$.",
+     "lines": [
+      {
+       "w": "x=4t,\\qquad y=2+10t-5t^2",
+       "kind": "math",
+       "why": "Horizontal and vertical. The 2 is the starting height."
+      },
+      {
+       "w": "t=\\frac x4",
+       "kind": "math",
+       "why": "Make $t$ the subject."
+      },
+      {
+       "w": "y=2+10\\left(\\frac x4\\right)-5\\left(\\frac x4\\right)^2",
+       "kind": "math",
+       "why": "Show this line. The answer is given, so the marks are for the steps."
+      },
+      {
+       "w": "y=2+2.5x-\\frac{5x^2}{16}=2+2.5x-0.3125x^2",
+       "kind": "math",
+       "why": "Square the top and the bottom. $5\\div16=0.3125$."
+      },
+      {
+       "w": "\\frac{\\mathrm dy}{\\mathrm dx}=2.5-0.625x=0\\;\\Rightarrow\\;x=4",
+       "kind": "math",
+       "why": "At the greatest height the path is flat."
+      },
+      {
+       "w": "y=2+10-5=7\\text{ m}",
+       "kind": "math",
+       "why": "Put $x=4$ into the equation."
+      }
+     ],
+     "answer": "Greatest height 7 m",
+     "check": "From the vertical motion: the rise is $\\dfrac{10^2}{2\\times10}=5$ m, and $2+5=7$."
+    },
+    {
+     "k": "text",
+     "t": "The gradient $\\dfrac{\\mathrm dy}{\\mathrm dx}$ of the path is $\\dfrac{\\mathrm dy}{\\mathrm dt}\\div\\dfrac{\\mathrm dx}{\\mathrm dt}$. That is the vertical velocity over the horizontal velocity. So the gradient gives the tangent of the angle of motion at any point. In the example, at $x=6$ the gradient is $2.5-3.75=-1.25$. The ball is moving at $\\tan^{-1}1.25=51.3^\\circ$ below the horizontal."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $\\left(\\dfrac x4\\right)^2$ as $\\dfrac{x^2}4$.",
+     "right": "$\\left(\\dfrac x4\\right)^2=\\dfrac{x^2}{16}$.",
+     "why": "Squaring a fraction squares the bottom as well."
+    },
+    {
+     "k": "text",
+     "t": "The path can also use the parts of the launch velocity, $U$ across and $V$ up. Then $y=\\dfrac{Vx}U-\\dfrac{gx^2}{2U^2}$. Check what each letter stands for in your question before you start."
+    }
+   ]
+  },
+  {
+   "id": "unknown",
+   "title": "Finding the launch speed or angle",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the launch speed or the angle is unknown, the time is usually unknown too. That is two unknowns, so write both equations and remove $t$. In other words, put a known point into the equation of the path."
+    },
+    {
+     "k": "example",
+     "title": "Unknown speed",
+     "q": "A ball is thrown from 2 m above the ground at $35^\\circ$ above the horizontal. It hits a target 20 m away, 5 m above the ground. Find the speed of projection.",
+     "start": "The ball rises $5-2=3$ m while it goes 20 m across.",
+     "lines": [
+      {
+       "w": "20=(U\\cos35^\\circ)t\\;\\Rightarrow\\;t=\\frac{20}{U\\cos35^\\circ}",
+       "kind": "math",
+       "why": "Horizontal."
+      },
+      {
+       "w": "3=(U\\sin35^\\circ)t-4.9t^2",
+       "kind": "math",
+       "why": "Vertical."
+      },
+      {
+       "w": "3=20\\tan35^\\circ-\\frac{4.9\\times400}{U^2\\cos^235^\\circ}",
+       "kind": "math",
+       "why": "Replace $t$. In the first term $U$ cancels."
+      },
+      {
+       "w": "3=14.004\\ldots-\\frac{2920.9\\ldots}{U^2}",
+       "kind": "math",
+       "why": "Work out the numbers. $1960\\div\\cos^235^\\circ=2920.9\\ldots$"
+      },
+      {
+       "w": "U^2=\\frac{2920.9\\ldots}{11.004\\ldots}=265.4\\ldots",
+       "kind": "math",
+       "why": "Move the fraction to the left and the 3 to the right. Then swap $U^2$ with $11.004\\ldots$"
+      },
+      {
+       "w": "U=16.3\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "A speed is positive."
+      }
+     ],
+     "answer": "16.3 m s⁻¹",
+     "check": "If $U$ were huge, the ball would arrive 14 m up. It arrives at 3 m, so gravity had time to pull it down 11 m."
+    },
+    {
+     "k": "example",
+     "title": "Unknown angle",
+     "q": "A ball is thrown at 20 m s⁻¹ and must hit a point 24 m away horizontally and 6 m higher. Find the two possible angles of projection.",
+     "start": "The unknown $\\theta$ appears in $\\tan$ and in $\\cos$. Use $\\dfrac1{\\cos^2\\theta}=\\sec^2\\theta=1+\\tan^2\\theta$, so that only $\\tan\\theta$ is left.",
+     "lines": [
+      {
+       "w": "6=24\\tan\\theta-\\frac{9.8\\times24^2}{2\\times20^2\\cos^2\\theta}",
+       "kind": "math",
+       "why": "Put $x=24$ and $y=6$ into the path. Derive the path first if you do not quote it."
+      },
+      {
+       "w": "6=24\\tan\\theta-7.056(1+\\tan^2\\theta)",
+       "kind": "math",
+       "why": "$9.8\\times576\\div800=7.056$."
+      },
+      {
+       "w": "7.056\\tan^2\\theta-24\\tan\\theta+13.056=0",
+       "kind": "math",
+       "why": "Multiply out and bring every term to the left. $6+7.056=13.056$. Always show this quadratic."
+      },
+      {
+       "w": "\\tan\\theta=\\frac{24\\pm\\sqrt{24^2-4(7.056)(13.056)}}{2(7.056)}=0.6799\\ldots\\text{ or }2.721\\ldots",
+       "kind": "math",
+       "why": "The quadratic formula, or your calculator."
+      },
+      {
+       "w": "\\theta=34.2^\\circ\\text{ or }69.8^\\circ",
+       "kind": "math",
+       "why": "Both are real throws: one low and fast, one high and slow."
+      }
+     ],
+     "answer": "$34.2^\\circ$ and $69.8^\\circ$",
+     "check": "If the question adds a condition such as $\\theta<45^\\circ$, give only the angle that fits."
+    },
+    {
+     "k": "graph",
+     "title": "Two angles hit the same point",
+     "t": "This is the throw at 20 m s⁻¹. Drag the angle until the path goes through the target. Then find the other angle.",
+     "x": [
+      0,
+      42
+     ],
+     "y": [
+      0,
+      20
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "launch angle (°)",
+       "min": 10,
+       "max": 80,
+       "step": 0.2,
+       "value": 50
+      }
+     ],
+     "curves": [
+      {
+       "y": "x*tan(a*pi/180)-4.9*x^2/(400*cos(a*pi/180)^2)",
+       "from": "0",
+       "to": "400*sin(2*a*pi/180)/9.8",
+       "label": "path",
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "24",
+       "y": "6",
+       "label": "target"
+      }
+     ],
+     "read": [
+      {
+       "label": "height when 24 m away (m)",
+       "value": "24*tan(a*pi/180)-7.056/cos(a*pi/180)^2"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "text",
+     "t": "If the quadratic in $\\tan\\theta$ has no real roots, no angle works. The target is out of reach at that speed. If it has one repeated root, the target is only just within reach."
+    },
+    {
+     "k": "example",
+     "title": "Two points on the path",
+     "q": "A particle is projected from the origin. Its path passes through $(10,6)$ and $(20,4)$, in metres. Find the angle and speed of projection.",
+     "start": "The path has the form $y=Px-Qx^2$. Here $P=\\tan\\theta$, and $Q=\\dfrac g{2u^2}$, where $u$ is the horizontal part of the velocity. Two points give two equations.",
+     "lines": [
+      {
+       "w": "6=10P-100Q,\\qquad4=20P-400Q",
+       "kind": "math",
+       "why": "Put each point into the path."
+      },
+      {
+       "w": "12=20P-200Q\\;\\Rightarrow\\;8=200Q\\;\\Rightarrow\\;Q=0.04",
+       "kind": "math",
+       "why": "Double the first and subtract the second."
+      },
+      {
+       "w": "10P=6+4\\;\\Rightarrow\\;P=1,\\quad\\theta=45^\\circ",
+       "kind": "math",
+       "why": "Go back to the first equation. $\\tan\\theta=1$."
+      },
+      {
+       "w": "\\frac{9.8}{2u^2}=0.04\\;\\Rightarrow\\;u^2=122.5",
+       "kind": "math",
+       "why": "Use the meaning of $Q$."
+      },
+      {
+       "w": "U=\\frac{u}{\\cos45^\\circ}=15.7\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "$u=U\\cos\\theta$."
+      }
+     ],
+     "answer": "$45^\\circ$ and 15.7 m s⁻¹",
+     "check": "$y=x-0.04x^2$ gives $10-4=6$ and $20-16=4$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using a distance “beyond the wall” as $x$.",
+     "right": "Measure $x$ from the launch point every time.",
+     "why": "If the wall is 10 m away and the ball lands 25 m beyond it, the landing point is $x=35$."
+    }
+   ]
+  },
+  {
+   "id": "letters",
+   "title": "Projectiles with letters",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some of the hardest marks are for the same steps with letters in place of numbers. Nothing new is needed. But name every part of the velocity, and say **where** it applies. The vertical velocity at launch and the vertical velocity at a later point are different quantities, so they need different letters."
+    },
+    {
+     "k": "text",
+     "t": "Often an unknown cancels. Suppose the horizontal velocity is $2d$ m s⁻¹ and a wall is $d$ metres away. Then the time to the wall is $\\dfrac d{2d}=0.5$ s, whatever $d$ is. So start with the horizontal equation even if it looks as if you do not know enough."
+    },
+    {
+     "k": "steps",
+     "title": "Keeping control of the letters",
+     "items": [
+      "Draw the path. Write the velocity parts at each named point on it.",
+      "Write one horizontal and one vertical equation for the stretch in the question.",
+      "List which letters the answer may contain. Remove the others one at a time.",
+      "When you use an earlier result, check that its letters mean the same thing at this point."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Starting again from a point on the path",
+     "q": "A particle is projected from $O$ on level ground. On its way up it passes $A$, at height $h$ above the ground, moving at angle $\\alpha$ to the horizontal, where $\\tan\\alpha=\\tfrac13$. On its way down it passes $B$, which is also at height $h$, and $AB=3h$. The horizontal part of its velocity is $p$. Find the speed of projection in terms of $g$ and $h$.",
+     "start": "The answer must not contain $p$. The distance $AB$ gives an equation for $p$. Treat $A$ as the start of a new flight, with the velocity it has **at $A$**.",
+     "lines": [
+      {
+       "w": "\\text{at }A:\\ \\text{horizontal }p,\\ \\text{vertical }w=\\tfrac13p",
+       "kind": "math",
+       "why": "The direction at $A$ comes from the velocity at $A$, so $\\dfrac wp=\\tfrac13$."
+      },
+      {
+       "w": "0=wT-\\tfrac12gT^2\\;\\Rightarrow\\;T=\\frac{2w}g=\\frac{2p}{3g}",
+       "kind": "math",
+       "why": "From $A$ to $B$ the height does not change. $T$ is the time from $A$ to $B$."
+      },
+      {
+       "w": "3h=pT=\\frac{2p^2}{3g}\\;\\Rightarrow\\;p^2=\\tfrac92gh",
+       "kind": "math",
+       "why": "Horizontal distance from $A$ to $B$. Multiply both sides by $3g$ and divide by 2."
+      },
+      {
+       "w": "w^2=V^2-2gh",
+       "kind": "math",
+       "why": "From $O$ to $A$, vertically. $V$ is the vertical part of the launch velocity."
+      },
+      {
+       "w": "V^2=\\tfrac19\\left(\\tfrac92gh\\right)+2gh=\\tfrac52gh",
+       "kind": "math",
+       "why": "$w^2=\\tfrac19p^2=\\tfrac12gh$."
+      },
+      {
+       "w": "\\text{speed}^2=p^2+V^2=\\tfrac92gh+\\tfrac52gh=7gh",
+       "kind": "math",
+       "why": "The horizontal part at $O$ is still $p$. Pythagoras."
+      },
+      {
+       "w": "\\text{speed}=\\sqrt{7gh}",
+       "kind": "math",
+       "why": "Take the positive root."
+      }
+     ],
+     "answer": "$\\sqrt{7gh}$",
+     "check": "Units: $gh$ is m s⁻² times m, which is m² s⁻². Its square root is a speed."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using $\\dfrac Vp$ for the direction at $A$, where $V$ is the vertical launch velocity.",
+     "right": "Use the vertical velocity at $A$, which is $\\sqrt{V^2-2gh}$.",
+     "why": "Gravity has been acting since $O$, so the vertical part is smaller at $A$."
+    },
+    {
+     "k": "text",
+     "t": "Do not bring in a time $t$ in your answer unless the question gave you $t$. If you know a height and want a velocity, use $v^2=u^2+2as$ vertically, which has no time in it. If you do need a new letter, define it in words."
+    },
+    {
+     "k": "text",
+     "t": "Squaring needs care. If $U=2\\sqrt{V^2-2gh}$, then $U^2=4(V^2-2gh)$. The 2 is squared as well."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Judging and improving the model",
+   "codes": [
+    "3.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "One-mark questions ask what the model leaves out, how that changes an answer, or how to improve it. The model assumes four things: the object is a particle, there is no air resistance, there is no wind, and $g$ is constant with the value given."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What is ignored",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "air resistance",
+       "acts against the motion. The ball rises less high and lands less far away than predicted"
+      ],
+      [
+       "wind",
+       "can push the ball either way. A following wind carries it further"
+      ],
+      [
+       "the size of the ball",
+       "it touches the ground or a target before its centre gets there. It can also touch a target at slightly different heights"
+      ],
+      [
+       "spin",
+       "can curve the path or give lift, so the ball lands somewhere else"
+      ],
+      [
+       "the rounded value of $g$",
+       "using 10 makes the model fall slightly too fast. The real time and range are slightly greater"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "Answering in one line",
+     "items": [
+      "Read which effects the question rules out. It often says “other than air resistance”.",
+      "Name **one** thing. If you list several and one is wrong, you can lose the mark.",
+      "Say what it does to the quantity in the question: greater or less, longer or shorter.",
+      "For an improvement, say what you would change: “include air resistance”, \"use $g=9.8$\"."
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "The mass, weight or shape of the ball has been ignored.",
+     "right": "Write about its size, its spin, or the value of $g$.",
+     "why": "With no air resistance, mass does not affect the motion at all. Leaving it out is not a weakness of this model, and examiners do not accept it."
+    },
+    {
+     "k": "trap",
+     "wrong": "The real ball went further than predicted because of air resistance.",
+     "right": "It went further because of a following wind, or because $g$ is a little less than 10.",
+     "why": "Air resistance makes the distance shorter. Your reason must push the answer the right way."
+    },
+    {
+     "k": "beyond",
+     "t": "With air resistance the path is no longer a parabola. The way down is steeper than the way up, and the greatest range is at less than $45^\\circ$. In OCR Physics A you describe those effects in words. In this maths course no calculation includes air resistance on a projectile, and no projectile lands on a slope."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Constant acceleration vectors",
+    "asked": "$\\mathbf a$ is a constant vector. Find a displacement, a position, a velocity or a speed.",
+    "do": [
+     "Pick the vector formula without the quantity you do not need.",
+     "Substitute with brackets and collect the $\\mathbf i$ and $\\mathbf j$ parts.",
+     "Add the starting position if a position is wanted. Use Pythagoras if a speed is wanted."
+    ],
+    "refs": [
+     "p3-jun2018 8(ii)",
+     "p3-jun2023 8",
+     "p3-jun2024 8(a)",
+     "p3-jun2024 8(b)",
+     "p3-jun2025 7(b)",
+     "p3-nov2020 7(a)",
+     "p3-nov2020 7(b)"
+    ]
+   },
+   {
+    "name": "Differentiate a vector",
+    "asked": "$\\mathbf r$ or $\\mathbf v$ is given in terms of $t$. Find $\\mathbf v$, $\\mathbf a$, or a constant from the size of $\\mathbf a$ or of a force.",
+    "do": [
+     "Differentiate each part, with brackets round each.",
+     "Put in the time.",
+     "For a force, multiply both parts by the mass. For a size, use Pythagoras.",
+     "Use any condition on the constant to choose between two roots."
+    ],
+    "refs": [
+     "p3-jun2019 10(a)",
+     "p3-jun2022 12(b)",
+     "p3-specimen 11(b)"
+    ]
+   },
+   {
+    "name": "Integrate a vector",
+    "asked": "Find a velocity or position from $\\mathbf a$ or $\\mathbf v$, or how far apart two positions are.",
+    "do": [
+     "Integrate each part and add a constant vector.",
+     "Find it from the known velocity or position, at the time given.",
+     "Finish: Pythagoras for a distance, a sketch for a bearing."
+    ],
+    "refs": [
+     "p3-jun2019 10(b)",
+     "p3-jun2022 12(d)",
+     "p3-nov2021 13(b)",
+     "p3-nov2021 13(c)"
+    ]
+   },
+   {
+    "name": "Direction of motion",
+    "asked": "Moving parallel to a vector, on a bearing, due north, or never at rest.",
+    "do": [
+     "Use $\\mathbf v$, not $\\mathbf r$.",
+     "Turn the words into an equation between the two parts.",
+     "Check the signs at each time, and write the conclusion."
+    ],
+    "refs": [
+     "p3-jun2022 12(a)",
+     "p3-jun2022 12(c)",
+     "p3-specimen 11(a)",
+     "p3-specimen 11(c)"
+    ]
+   },
+   {
+    "name": "Greatest height",
+    "asked": "Find the greatest height of a projectile, often above the ground.",
+    "do": [
+     "Vertical motion only, with $v=0$ at the top.",
+     "Use $v^2=u^2+2as$ with the vertical part of the launch velocity. Or use the maximum of the path equation.",
+     "Add the starting height if the answer is measured from the ground."
+    ],
+    "refs": [
+     "p3-jun2022 13(d)",
+     "p3-jun2023 12(a)",
+     "p3-jun2025 11(b)",
+     "p3-specimen 12(a)(i)"
+    ]
+   },
+   {
+    "name": "Time in the air and distance",
+    "asked": "Find when or where it lands, on the level or below the start. Or use the flight to find the launch velocity.",
+    "do": [
+     "Vertical equation for the time: $s=0$ on the level, $s$ negative below the start.",
+     "Reject the negative time or $t=0$, with a reason.",
+     "Horizontal velocity times that time gives the distance.",
+     "Add the time of any earlier stage if the question starts the clock there."
+    ],
+    "refs": [
+     "p3-jun2019 8(a)",
+     "p3-jun2019 8(b)",
+     "p3-jun2023 12(b)",
+     "p3-nov2021 11(a)",
+     "p3-nov2021 11(b)",
+     "p3-jun2024 13(b)",
+     "p3-nov2020 11(a)"
+    ]
+   },
+   {
+    "name": "Passing a wall, a hoop or a point",
+    "asked": "Find the height at a given horizontal distance.",
+    "do": [
+     "Horizontal equation for the time.",
+     "Vertical equation for the height at that time.",
+     "Compare with the wall or target, measuring both from the same level."
+    ],
+    "refs": [
+     "p3-jun2019 8(c)",
+     "p3-specimen 12(a)(ii)"
+    ]
+   },
+   {
+    "name": "Speed or direction in flight",
+    "asked": "Find the speed or the direction of motion at a time or place. Or use a known speed.",
+    "do": [
+     "Find the vertical part of the velocity then.",
+     "Combine it with the constant horizontal part.",
+     "State the direction as above or below the horizontal."
+    ],
+    "refs": [
+     "p3-jun2025 11(c)",
+     "p3-nov2021 11(c)",
+     "p3-jun2019 8(d)",
+     "p3-nov2020 11(b)"
+    ]
+   },
+   {
+    "name": "Equation of the path",
+    "asked": "Show that the path has a given equation.",
+    "do": [
+     "Write $x$ and $y$ in terms of $t$.",
+     "Make $t$ the subject of the horizontal equation and substitute, with brackets.",
+     "Show the squaring step, then tidy into the given form."
+    ],
+    "refs": [
+     "p3-jun2022 13(a)",
+     "p3-jun2025 11(a)"
+    ]
+   },
+   {
+    "name": "Find the launch speed or angle",
+    "asked": "The projectile passes through a known point, or two points.",
+    "do": [
+     "Put the point into the path, or remove $t$ from the two equations.",
+     "Unknown speed: rearrange for $U^2$.",
+     "Unknown angle: use $\\sec^2\\theta=1+\\tan^2\\theta$ and solve the quadratic in $\\tan\\theta$.",
+     "Two unknown parts: use $\\tan\\theta=\\dfrac VU$ and speed $=\\sqrt{U^2+V^2}$."
+    ],
+    "refs": [
+     "p3-specimen 12(b)",
+     "p3-jun2022 13(b)",
+     "p3-jun2022 13(c)"
+    ]
+   },
+   {
+    "name": "All in letters",
+    "asked": "Answers in terms of $U$, $V$, $g$, $h$ or $d$, often in linked parts.",
+    "do": [
+     "Give the velocity parts at each point their own letters.",
+     "Start a new flight at the point in the question.",
+     "Use the earlier parts, and remove the letters the answer may not contain."
+    ],
+    "refs": [
+     "p3-nov2020 11(a)",
+     "p3-nov2020 11(b)",
+     "p3-nov2020 11(c)",
+     "p3-nov2020 11(d)"
+    ]
+   },
+   {
+    "name": "A projectile meets something else",
+    "asked": "Another object moves along the ground and they meet.",
+    "do": [
+     "Same place, same time. Take the time and distance from the projectile.",
+     "If the other object’s velocity is a formula in $t$, integrate it."
+    ],
+    "refs": [
+     "p3-jun2023 12(d)"
+    ]
+   },
+   {
+    "name": "Comment on the model",
+    "asked": "A limitation, a refinement, or the effect of air resistance on an answer.",
+    "do": [
+     "Obey any exclusion in the question.",
+     "Give one idea about size, spin, wind, air resistance or $g$.",
+     "Say how it changes the quantity named."
+    ],
+    "refs": [
+     "p3-jun2022 13(e)",
+     "p3-jun2023 12(c)",
+     "p3-jun2025 11(d)",
+     "p3-nov2021 11(d)",
+     "p3-specimen 12(c)",
+     "p3-specimen 12(d)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "the direction in which a projectile is moving",
+    "write": "The ball is moving at $35.5^\\circ$ below the horizontal.",
+    "why": "“Below the horizontal” is needed. An angle alone, or one marked on a diagram, does not score."
+   },
+   {
+    "for": "why the horizontal velocity is constant",
+    "write": "There is no horizontal force on the ball, because air resistance is ignored. So there is no horizontal acceleration.",
+    "why": "It links the assumption to the result."
+   },
+   {
+    "for": "that a particle is never at rest",
+    "write": "There is no value of $t$ for which both components of the velocity are zero, so $P$ is never at rest.",
+    "why": "Finding the two times is not enough without this conclusion."
+   },
+   {
+    "for": "that a particle moves parallel to $\\mathbf i$",
+    "write": "When $t=3$ the $\\mathbf j$ component of the velocity is zero and the $\\mathbf i$ component is not. So $P$ is moving parallel to $\\mathbf i$.",
+    "why": "Show the substitution into both parts, then write this."
+   },
+   {
+    "for": "why both times are valid for a bearing of $045^\\circ$",
+    "write": "At both times the $\\mathbf i$ and $\\mathbf j$ components are equal and positive, so the particle is moving north-east.",
+    "why": "Equal negative parts would mean south-west."
+   },
+   {
+    "for": "the effect of air resistance on the greatest height",
+    "write": "Air resistance acts against the motion, so the greatest height would be less than 11.5 m.",
+    "why": "Name the quantity and say which way it changes."
+   },
+   {
+    "for": "a limitation other than air resistance",
+    "write": "The ball has been modelled as a particle, but it has size, so it reaches the ground before its centre does.",
+    "why": "Size, spin and the value of $g$ are accepted. Mass and shape are not."
+   },
+   {
+    "for": "why you reject a time",
+    "write": "$t=-1.82$ is before the stone was thrown, so $t=3.37$.",
+    "why": "It shows you chose the root for a reason."
+   },
+   {
+    "for": "an improvement to the model",
+    "write": "Include air resistance as a force that acts against the motion.",
+    "why": "Say what you would add or change. Do not repeat what is wrong."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Stopping at the velocity when the question asks for the speed.",
+    "fix": "Find the magnitude. The number of marks is a hint that there is another step.",
+    "refs": [
+     "p3-jun2023 8",
+     "p3-jun2024 8(b)",
+     "p3-nov2020 7(a)"
+    ]
+   },
+   {
+    "slip": "Giving the displacement when the position is wanted.",
+    "fix": "Add the starting position.",
+    "refs": [
+     "p3-jun2018 8(ii)"
+    ]
+   },
+   {
+    "slip": "Leaving out the constant vector, or assuming it is zero.",
+    "fix": "Write $+\\mathbf c$ and substitute the time you are given.",
+    "refs": [
+     "p3-jun2019 10(b)",
+     "p3-jun2022 12(d)"
+    ]
+   },
+   {
+    "slip": "Multiplying only one part of the vector by the mass, or keeping both roots for a constant.",
+    "fix": "Multiply both parts. Then use the condition in the question to choose.",
+    "refs": [
+     "p3-jun2019 10(a)"
+    ]
+   },
+   {
+    "slip": "Using $g=9.8$ when the question says $g=10$.",
+    "fix": "Look for a stated value of $g$ before you start.",
+    "refs": [
+     "p3-jun2025 11(a)",
+     "p3-jun2023 12(a)",
+     "p3-nov2021 11(a)"
+    ]
+   },
+   {
+    "slip": "Using the displacement to find a speed or a direction of motion.",
+    "fix": "Use the two parts of the velocity.",
+    "refs": [
+     "p3-jun2025 11(c)",
+     "p3-nov2021 11(c)"
+    ]
+   },
+   {
+    "slip": "Giving an angle without “below the horizontal”.",
+    "fix": "Finish with a sentence.",
+    "refs": [
+     "p3-jun2025 11(c)",
+     "p3-nov2021 11(c)"
+    ]
+   },
+   {
+    "slip": "Putting the full speed into a vertical equation.",
+    "fix": "Find the vertical part first. A speed in flight has two parts.",
+    "refs": [
+     "p3-jun2019 8(d)",
+     "p3-jun2022 13(d)"
+    ]
+   },
+   {
+    "slip": "Using $v=0$ with the time for the whole flight.",
+    "fix": "$v=0$ goes with the time to the top. $s=0$ goes with the whole flight.",
+    "refs": [
+     "p3-jun2019 8(b)"
+    ]
+   },
+   {
+    "slip": "Forgetting the height of the launch point.",
+    "fix": "Mark on a sketch where $y=0$ is. Then add or subtract.",
+    "refs": [
+     "p3-jun2023 12(a)",
+     "p3-specimen 12(a)(i)"
+    ]
+   },
+   {
+    "slip": "Using a distance beyond a wall as the distance from the start.",
+    "fix": "Add the distance to the wall first.",
+    "refs": [
+     "p3-jun2022 13(b)"
+    ]
+   },
+   {
+    "slip": "Leaving out an earlier stage of the motion.",
+    "fix": "Check when the question starts the clock.",
+    "refs": [
+     "p3-jun2024 13(b)"
+    ]
+   },
+   {
+    "slip": "Using the launch velocity at a later point.",
+    "fix": "Write a separate letter for the vertical velocity at that point.",
+    "refs": [
+     "p3-nov2020 11(c)",
+     "p3-nov2020 11(d)"
+    ]
+   },
+   {
+    "slip": "Mixing vectors and numbers in one equation, such as $2\\mathbf i-8\\mathbf j=u-20$.",
+    "fix": "Write one equation for each direction, or keep every term a vector.",
+    "refs": [
+     "p3-jun2025 11(a)"
+    ]
+   },
+   {
+    "slip": "Naming the mass of the ball, or several ideas at once, as a limitation.",
+    "fix": "Give one valid idea: size, spin, wind or the value of $g$.",
+    "refs": [
+     "p3-jun2022 13(e)",
+     "p3-jun2023 12(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A ball is thrown from a window and you want the distance from the building when it lands. You know the speed, the angle and the height of the window. What do you do first?",
+   "options": [
+    "Use the horizontal motion to find the time",
+    "Use the vertical motion to find the time",
+    "Multiply the launch speed by the cosine of the angle and stop",
+    "Find the greatest height"
+   ],
+   "right": 1,
+   "why": "You know the vertical displacement, starting velocity and acceleration, so the vertical motion gives the time. The horizontal motion then gives the distance.",
+   "wrong": {
+    "0": "Horizontally you know neither the distance nor the time.",
+    "2": "That is the horizontal velocity, not a distance. You still need the time.",
+    "3": "It can be made to work, but it is an extra step you do not need."
+   }
+  },
+  {
+   "q": "You are told the horizontal distance to a wall, the launch speed and the angle. You want the height at which the ball hits the wall. What do you do first?",
+   "options": [
+    "Set the vertical velocity equal to 0",
+    "Set the vertical displacement equal to 0",
+    "Use the horizontal motion to find the time",
+    "Use $v^2=u^2+2as$ vertically"
+   ],
+   "right": 2,
+   "why": "The horizontal distance and velocity are known, so they give the time to the wall.",
+   "wrong": {
+    "0": "That is the time to the top, which has nothing to do with the wall.",
+    "1": "That is when it lands on the ground.",
+    "3": "You do not know the vertical velocity at the wall."
+   }
+  },
+  {
+   "q": "A particle has $\\mathbf v=(3t^2-12)\\mathbf i+(t+4)\\mathbf j$. When is it moving due north ($\\mathbf j$ is north)? What do you do first?",
+   "options": [
+    "Set $t+4=0$",
+    "Set $3t^2-12=0$",
+    "Set $3t^2-12=t+4$",
+    "Integrate to find $\\mathbf r$"
+   ],
+   "right": 1,
+   "why": "Due north means no east or west part. Then check that the north part is positive.",
+   "wrong": {
+    "0": "That is when it has no north or south part.",
+    "2": "That is for moving north-east or south-west.",
+    "3": "Moving is about velocity, and you already have it."
+   }
+  },
+  {
+   "q": "The speed of a projectile at a certain point is 15 m s⁻¹. You know the height of the point and the launch velocity’s vertical part. You want the horizontal part. What do you do first?",
+   "options": [
+    "Put $v=15$ into $v^2=u^2-2gh$ with the vertical launch velocity",
+    "Divide 15 by the time",
+    "Use $\\tan\\theta$ with the displacements",
+    "Find the vertical velocity at that height"
+   ],
+   "right": 3,
+   "why": "15 is the whole speed. Take out the vertical part with Pythagoras, and the horizontal part is left.",
+   "wrong": {
+    "0": "15 is not a vertical velocity, so it cannot go into a vertical equation.",
+    "1": "That gives an acceleration, and no time is known.",
+    "2": "That gives the direction from the start, not the direction of motion."
+   }
+  },
+  {
+   "q": "A particle has constant acceleration $(2\\mathbf i-\\mathbf j)$ m s⁻². You know its velocity at $t=4$ and want its speed at $t=0$. What do you do first?",
+   "options": [
+    "Use $\\mathbf v=\\mathbf u+\\mathbf at$ to find $\\mathbf u$",
+    "Find the speed at $t=4$ and subtract $4|\\mathbf a|$",
+    "Use $v^2=u^2+2as$ with vectors",
+    "Differentiate the velocity"
+   ],
+   "right": 0,
+   "why": "One equation, one unknown vector. Then take its magnitude.",
+   "wrong": {
+    "1": "Sizes do not add or subtract unless the vectors point the same way.",
+    "2": "There is no vector form of this in the course, and $\\mathbf s$ is not known.",
+    "3": "That gives the acceleration, which you already know."
+   }
+  },
+  {
+   "q": "A ball is thrown at 18 m s⁻¹ and must hit a point 20 m away and 3 m higher. You want the angle. Which plan works?",
+   "options": [
+    "Use $\\tan\\theta=\\tfrac3{20}$",
+    "Set the vertical velocity to 0 at the point",
+    "Use the range formula with $R=20$",
+    "Remove $t$ and make a quadratic in $\\tan\\theta$"
+   ],
+   "right": 3,
+   "why": "The angle and the time are both unknown. Removing the time leaves an equation in $\\theta$ alone, and $\\sec^2\\theta=1+\\tan^2\\theta$ makes it a quadratic.",
+   "wrong": {
+    "0": "That aims straight at the point and ignores the fall due to gravity.",
+    "1": "Nothing says the point is at the top of the path.",
+    "2": "That formula is for landing at the starting level."
+   }
+  },
+  {
+   "q": "You must show that the path of a projectile is $y=3x-0.2x^2$. What do you do first?",
+   "options": [
+    "Differentiate $y$ with respect to $x$",
+    "Find the greatest height",
+    "Write $x$ and $y$ in terms of $t$",
+    "Substitute a value of $x$ to check it"
+   ],
+   "right": 2,
+   "why": "The path comes from removing $t$, so you need both equations with $t$ in them first.",
+   "wrong": {
+    "0": "This starts from the result you are meant to prove.",
+    "1": "The result needs the whole path, not one point of it.",
+    "3": "One point does not prove an equation."
+   }
+  },
+  {
+   "q": "$\\mathbf v$ is given in terms of $t$ and you want the bearing of the particle **from $O$** at $t=2$. What do you do first?",
+   "options": [
+    "Integrate $\\mathbf v$ and find the constant vector",
+    "Put $t=2$ into $\\mathbf v$ and use $\\tan^{-1}$",
+    "Differentiate $\\mathbf v$",
+    "Find the speed at $t=2$"
+   ],
+   "right": 0,
+   "why": "From $O$ means where it is. That needs the position vector.",
+   "wrong": {
+    "1": "That gives the direction it is moving in.",
+    "2": "That gives the acceleration.",
+    "3": "Speed has no direction."
+   }
+  },
+  {
+   "q": "A question asks for the direction of motion of a ball 2 s after launch. The launch was at 20 m s⁻¹ and $30^\\circ$. What do you find?",
+   "options": [
+    "$x$ and $y$ at 2 s, then $\\tan^{-1}\\dfrac yx$",
+    "The two parts of the velocity at 2 s, then $\\tan^{-1}\\dfrac{v_y}{v_x}$",
+    "The angle, which is still $30^\\circ$",
+    "The speed at 2 s only"
+   ],
+   "right": 1,
+   "why": "Direction of motion is the direction of the velocity.",
+   "wrong": {
+    "0": "That is the direction of the ball from the launch point.",
+    "2": "Gravity changes the vertical part, so the direction changes.",
+    "3": "A speed does not tell you a direction."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "The vector constant acceleration formulae",
+   "back": "$\\mathbf v=\\mathbf u+\\mathbf at$, $\\mathbf s=\\mathbf ut+\\tfrac12\\mathbf at^2$, $\\mathbf s=\\tfrac12(\\mathbf u+\\mathbf v)t$, $\\mathbf s=\\mathbf vt-\\tfrac12\\mathbf at^2$.",
+   "status": "given"
+  },
+  {
+   "front": "Velocity and acceleration from a position vector",
+   "back": "$\\mathbf v=\\dfrac{\\mathrm d\\mathbf r}{\\mathrm dt}$ and $\\mathbf a=\\dfrac{\\mathrm d\\mathbf v}{\\mathrm dt}$, one part at a time.",
+   "status": "learn"
+  },
+  {
+   "front": "Position from a velocity vector",
+   "back": "$\\mathbf r=\\int\\mathbf v\\,\\mathrm dt$, with a constant vector.",
+   "status": "learn"
+  },
+  {
+   "front": "Speed from $\\mathbf v=x\\mathbf i+y\\mathbf j$",
+   "back": "$\\sqrt{x^2+y^2}$",
+   "status": "derive"
+  },
+  {
+   "front": "Acceleration of a projectile",
+   "back": "$-g\\mathbf j$. The horizontal part is zero, so the horizontal velocity is constant.",
+   "status": "learn"
+  },
+  {
+   "front": "Parts of a launch velocity $U$ at angle $\\theta$ above the horizontal",
+   "back": "$U\\cos\\theta$ across and $U\\sin\\theta$ up.",
+   "status": "derive"
+  },
+  {
+   "front": "At the top of the path",
+   "back": "The vertical velocity is 0. The horizontal velocity is still $U\\cos\\theta$.",
+   "status": "derive"
+  },
+  {
+   "front": "Direction of a projectile’s motion",
+   "back": "$\\tan^{-1}\\dfrac{v_y}{v_x}$, stated as above or below the horizontal.",
+   "status": "derive"
+  },
+  {
+   "front": "How to derive the equation of the path",
+   "back": "$t=\\dfrac x{U\\cos\\theta}$ into $y=(U\\sin\\theta)t-\\tfrac12gt^2$ gives $y=x\\tan\\theta-\\dfrac{gx^2}{2U^2\\cos^2\\theta}$.",
+   "status": "derive"
+  },
+  {
+   "front": "Range on level ground, and the best angle",
+   "back": "$\\dfrac{U^2\\sin2\\theta}g$, greatest at $45^\\circ$. Derive it from the time of flight.",
+   "status": "derive"
+  },
+  {
+   "front": "Unknown angle of projection",
+   "back": "Use $\\dfrac1{\\cos^2\\theta}=1+\\tan^2\\theta$ and solve a quadratic in $\\tan\\theta$.",
+   "status": "derive"
+  },
+  {
+   "front": "Limitations examiners accept for a projectile",
+   "back": "Air resistance, wind, spin, the size of the ball, the value of $g$. Not its mass, weight or shape.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p3-jun2018 8(ii)": [
+   "constant"
+  ],
+  "p3-jun2024 8(a)": [
+   "constant"
+  ],
+  "p3-nov2020 7(b)": [
+   "constant"
+  ],
+  "p3-jun2025 7(b)": [
+   "constant"
+  ],
+  "p3-jun2023 8": [
+   "constant",
+   "where"
+  ],
+  "p3-jun2024 8(b)": [
+   "constant",
+   "where"
+  ],
+  "p3-nov2020 7(a)": [
+   "constant",
+   "where"
+  ],
+  "p3-jun2019 8(a)": [
+   "model",
+   "letters"
+  ],
+  "p3-jun2019 8(b)": [
+   "level"
+  ],
+  "p3-jun2019 8(c)": [
+   "heights",
+   "letters"
+  ],
+  "p3-jun2019 8(d)": [
+   "velocity",
+   "letters"
+  ],
+  "p3-jun2019 10(a)": [
+   "rates"
+  ],
+  "p3-jun2019 10(b)": [
+   "back"
+  ],
+  "p3-jun2022 12(a)": [
+   "direction"
+  ],
+  "p3-jun2022 12(b)": [
+   "rates"
+  ],
+  "p3-jun2022 12(c)": [
+   "direction",
+   "rates"
+  ],
+  "p3-jun2022 12(d)": [
+   "back",
+   "where"
+  ],
+  "p3-jun2022 13(a)": [
+   "path"
+  ],
+  "p3-jun2022 13(b)": [
+   "unknown",
+   "path",
+   "letters"
+  ],
+  "p3-jun2022 13(c)": [
+   "unknown",
+   "letters"
+  ],
+  "p3-jun2022 13(d)": [
+   "level",
+   "letters"
+  ],
+  "p3-jun2022 13(e)": [
+   "limits"
+  ],
+  "p3-jun2023 12(c)": [
+   "limits"
+  ],
+  "p3-jun2025 11(d)": [
+   "limits"
+  ],
+  "p3-nov2021 11(d)": [
+   "limits"
+  ],
+  "p3-specimen 12(c)": [
+   "limits"
+  ],
+  "p3-specimen 12(d)": [
+   "limits"
+  ],
+  "p3-jun2026 13(e)": [
+   "limits"
+  ],
+  "p3-jun2023 12(a)": [
+   "level",
+   "heights",
+   "model"
+  ],
+  "p3-jun2023 12(b)": [
+   "heights"
+  ],
+  "p3-jun2023 12(d)": [
+   "heights"
+  ],
+  "p3-jun2024 13(b)": [
+   "heights",
+   "model"
+  ],
+  "p3-jun2025 11(a)": [
+   "path",
+   "model"
+  ],
+  "p3-jun2025 11(b)": [
+   "path"
+  ],
+  "p3-jun2025 11(c)": [
+   "velocity",
+   "path"
+  ],
+  "p3-jun2026 9(a)": [
+   "rates"
+  ],
+  "p3-jun2026 9(b)": [
+   "direction"
+  ],
+  "p3-jun2026 9(c)": [
+   "rates"
+  ],
+  "p3-jun2026 11(b)": [
+   "level",
+   "model"
+  ],
+  "p3-jun2026 13(a)": [
+   "level",
+   "heights"
+  ],
+  "p3-jun2026 13(b)": [
+   "velocity",
+   "heights"
+  ],
+  "p3-jun2026 13(c)": [
+   "heights"
+  ],
+  "p3-jun2026 13(d)": [
+   "unknown"
+  ],
+  "p3-nov2020 11(a)": [
+   "level",
+   "letters"
+  ],
+  "p3-nov2020 11(b)": [
+   "letters",
+   "velocity"
+  ],
+  "p3-nov2020 11(c)": [
+   "letters"
+  ],
+  "p3-nov2020 11(d)": [
+   "letters",
+   "velocity"
+  ],
+  "p3-nov2021 11(a)": [
+   "heights"
+  ],
+  "p3-nov2021 11(b)": [
+   "heights"
+  ],
+  "p3-nov2021 11(c)": [
+   "velocity"
+  ],
+  "p3-nov2021 13(b)": [
+   "back",
+   "direction"
+  ],
+  "p3-nov2021 13(c)": [
+   "back"
+  ],
+  "p3-specimen 11(a)": [
+   "direction",
+   "rates",
+   "where"
+  ],
+  "p3-specimen 11(b)": [
+   "rates"
+  ],
+  "p3-specimen 11(c)": [
+   "direction"
+  ],
+  "p3-specimen 12(a)(i)": [
+   "level",
+   "heights"
+  ],
+  "p3-specimen 12(a)(ii)": [
+   "heights"
+  ],
+  "p3-specimen 12(b)": [
+   "unknown"
+  ]
+ }
+}

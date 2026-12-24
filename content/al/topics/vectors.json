@@ -1,0 +1,2592 @@
+{
+ "id": "vectors",
+ "title": "Vectors",
+ "intro": "A vector holds a size and a direction together. Vectors turn geometry, forces and motion into the same short piece of arithmetic, in two dimensions or three.",
+ "before": [
+  {
+   "topic": "lines",
+   "what": "Distance between two points, midpoints, gradients of parallel and perpendicular lines, and the equation of a circle."
+  },
+  {
+   "topic": "trig",
+   "what": "$\\sin$, $\\cos$ and $\\tan$ in a right-angled triangle, and exact values such as $\\cos30^\\circ=\\frac{\\sqrt3}2$."
+  },
+  {
+   "topic": "equations",
+   "what": "Solving two simultaneous equations, and rejecting a solution that breaks a condition."
+  },
+  {
+   "topic": "int",
+   "what": "Differentiating and integrating powers, and finding the constant. You need this only for the last section."
+  }
+ ],
+ "sections": [
+  {
+   "id": "what",
+   "title": "What a vector is",
+   "codes": [
+    "1.10a",
+    "1.10b",
+    "1.10e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "“Walk 5 km” does not tell you where you end up. “Walk 3 km east and 4 km north” does. The second one has a direction as well as a size."
+    },
+    {
+     "k": "def",
+     "term": "Vector and scalar",
+     "t": "A vector has a size and a direction. Displacement, velocity, acceleration and force are vectors. A scalar has only a size. Distance, speed, mass and time are scalars."
+    },
+    {
+     "k": "text",
+     "t": "To write a vector in numbers, split it into steps along the axes. Call a step of 1 in the $x$-direction $\\mathbf{i}$, a step of 1 in the $y$-direction $\\mathbf{j}$, and in three dimensions a step of 1 in the $z$-direction $\\mathbf{k}$."
+    },
+    {
+     "k": "def",
+     "term": "Components",
+     "t": "The numbers in front of $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$. They tell you how far to go in each direction, and a negative one means go backwards. $3\\mathbf{i}-4\\mathbf{j}$ and $\\begin{pmatrix}3\\\\-4\\end{pmatrix}$ are two ways to write the same vector."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You see",
+      "It means"
+     ],
+     "rows": [
+      [
+       "$\\overrightarrow{AB}$",
+       "the vector that goes from the point $A$ to the point $B$"
+      ],
+      [
+       "$\\mathbf{a}$, in bold print",
+       "a vector with a one-letter name. By hand you cannot write bold, so underline it: $\\underline a$"
+      ],
+      [
+       "$|\\mathbf{a}|$ or $|\\overrightarrow{AB}|$",
+       "the size (length) of the vector, which is a scalar"
+      ],
+      [
+       "$AB$, with no arrow",
+       "the length of the line from $A$ to $B$"
+      ]
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Equal vectors",
+     "t": "Two vectors are equal when all their components match. Then they have the same length and the same direction. Where they are drawn does not matter."
+    },
+    {
+     "k": "text",
+     "t": "If a letter is missing, its component is 0. So $5\\mathbf{i}-2\\mathbf{k}$ is $\\begin{pmatrix}5\\\\0\\\\-2\\end{pmatrix}$. In three dimensions, write that 0 in every time. Losing it is a very common way to lose marks."
+    },
+    {
+     "k": "example",
+     "title": "Use equal vectors to find unknowns",
+     "q": "$(p+1)\\mathbf{i}+3\\mathbf{j}=7\\mathbf{i}+(q-2)\\mathbf{j}$. Find $p$ and $q$.",
+     "start": "One vector equation in two dimensions is two ordinary equations: one for $\\mathbf{i}$ and one for $\\mathbf{j}$.",
+     "lines": [
+      {
+       "w": "p+1=7\\ \\Rightarrow\\ p=6",
+       "kind": "math",
+       "why": "The $\\mathbf{i}$ components must match."
+      },
+      {
+       "w": "3=q-2\\ \\Rightarrow\\ q=5",
+       "kind": "math",
+       "why": "The $\\mathbf{j}$ components must match."
+      }
+     ],
+     "answer": "$p=6$, $q=5$",
+     "check": "Both sides are $7\\mathbf{i}+3\\mathbf{j}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathbf{i}=7$",
+     "right": "The $\\mathbf{i}$ component is $7$",
+     "why": "$\\mathbf{i}$ is a vector and 7 is a number, so they cannot be equal. Never write a vector equal to a scalar."
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "title": "Adding, subtracting and scaling",
+   "codes": [
+    "1.10d",
+    "1.10b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To add two vectors, do one journey and then the other. $2\\mathbf{i}+3\\mathbf{j}$ followed by $4\\mathbf{i}-\\mathbf{j}$ takes you 6 across and 2 up altogether. So you add the matching components."
+    },
+    {
+     "k": "result",
+     "name": "Vector arithmetic",
+     "tex": "\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}+\\begin{pmatrix}d\\\\e\\\\f\\end{pmatrix}=\\begin{pmatrix}a+d\\\\b+e\\\\c+f\\end{pmatrix},\\qquad k\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}=\\begin{pmatrix}ka\\\\kb\\\\kc\\end{pmatrix}",
+     "t": "In two dimensions leave out the third row. Subtracting works the same way, row by row.",
+     "status": "learn"
+    },
+    {
+     "k": "def",
+     "term": "Resultant",
+     "t": "The single vector that has the same effect as several added together. Drawn nose to tail, it goes from the start of the first to the end of the last. Two vectors and their resultant make a triangle."
+    },
+    {
+     "k": "graph",
+     "title": "Nose to tail",
+     "t": "Vector $\\mathbf{a}$ (blue) is fixed at $4\\mathbf{i}+\\mathbf{j}$. Drag to change the $\\mathbf{i}$ component of $\\mathbf{b}$ (red). The green arrow is $\\mathbf{a}+\\mathbf{b}$. It always runs from the start of $\\mathbf{a}$ to the end of $\\mathbf{b}$.",
+     "x": [
+      -3,
+      9
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "p",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": 2
+      }
+     ],
+     "curves": [],
+     "points": [],
+     "read": [
+      {
+       "label": "across",
+       "value": "4+p"
+      },
+      {
+       "label": "up",
+       "value": "4"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "4",
+       "dy": "1",
+       "label": "a"
+      },
+      {
+       "x": "4",
+       "y": "1",
+       "dx": "p",
+       "dy": "3",
+       "label": "b"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "4+p",
+       "dy": "4",
+       "label": "a + b"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Multiplying by a number changes the length. $3\\mathbf{a}$ points the same way as $\\mathbf{a}$ and is three times as long. A negative number also reverses the direction, so $-\\mathbf{a}$ is $\\mathbf{a}$ walked backwards."
+    },
+    {
+     "k": "result",
+     "name": "Going backwards",
+     "tex": "\\overrightarrow{BA}=-\\overrightarrow{AB}",
+     "t": "The same steps, each in the opposite direction.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Combine vectors",
+     "q": "$\\mathbf{a}=\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ and $\\mathbf{b}=\\begin{pmatrix}4\\\\0\\\\-5\\end{pmatrix}$. Find $3\\mathbf{a}-2\\mathbf{b}$.",
+     "start": "Scale first, then combine row by row.",
+     "lines": [
+      {
+       "w": "3\\mathbf{a}=\\begin{pmatrix}6\\\\-3\\\\9\\end{pmatrix},\\qquad 2\\mathbf{b}=\\begin{pmatrix}8\\\\0\\\\-10\\end{pmatrix}",
+       "kind": "math",
+       "why": "The number multiplies every component."
+      },
+      {
+       "w": "3\\mathbf{a}-2\\mathbf{b}=\\begin{pmatrix}6-8\\\\-3-0\\\\9-(-10)\\end{pmatrix}",
+       "kind": "math",
+       "why": "Subtract row by row. Keep a bracket round the negative number."
+      },
+      {
+       "w": "=\\begin{pmatrix}-2\\\\-3\\\\19\\end{pmatrix}",
+       "kind": "math",
+       "why": "$9-(-10)=9+10$."
+      }
+     ],
+     "answer": "$-2\\mathbf{i}-3\\mathbf{j}+19\\mathbf{k}$",
+     "check": "Add $2\\mathbf{b}$ back on: $-2+8=6$, $-3+0=-3$ and $19-10=9$, which is $3\\mathbf{a}$."
+    },
+    {
+     "k": "text",
+     "t": "The same arithmetic works with letters. $(\\mathbf{a}+4\\mathbf{b})-(3\\mathbf{a}-\\mathbf{b})=-2\\mathbf{a}+5\\mathbf{b}$. Change every sign in the bracket you are subtracting, as in ordinary algebra."
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "title": "The length of a vector, and unit vectors",
+   "codes": [
+    "1.10c",
+    "1.10b",
+    "1.10e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The steps along the axes are at right angles. So $3\\mathbf{i}+4\\mathbf{j}$ is the longest side of a right-angled triangle with sides 3 and 4, and its length is 5."
+    },
+    {
+     "k": "derive",
+     "title": "Why three dimensions needs one more square",
+     "lines": [
+      {
+       "w": "d^2=x^2+y^2",
+       "kind": "math",
+       "why": "Go $x$ and $y$ along the floor. Here $d$ is the length of the floor diagonal, by Pythagoras."
+      },
+      {
+       "w": "r^2=d^2+z^2",
+       "kind": "math",
+       "why": "Now go up $z$. That is at right angles to the floor, so use Pythagoras again, with $r$ as the total length."
+      },
+      {
+       "w": "r^2=x^2+y^2+z^2",
+       "kind": "math",
+       "why": "Put the first line into the second."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Magnitude",
+     "tex": "|x\\mathbf{i}+y\\mathbf{j}|=\\sqrt{x^2+y^2},\\qquad |x\\mathbf{i}+y\\mathbf{j}+z\\mathbf{k}|=\\sqrt{x^2+y^2+z^2}",
+     "t": "Magnitude, modulus, size and length all mean this. The booklet does not give it.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "A length in three dimensions",
+     "q": "Find the exact magnitude of $2\\mathbf{i}-6\\mathbf{k}$.",
+     "start": "Three dimensions, but $\\mathbf{j}$ is missing. Write in the 0.",
+     "lines": [
+      {
+       "w": "|2\\mathbf{i}-6\\mathbf{k}|=\\sqrt{2^2+0^2+(-6)^2}",
+       "kind": "math",
+       "why": "Keep the bracket round $-6$, so that its square is positive.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\sqrt{40}=2\\sqrt{10}",
+       "kind": "math",
+       "why": "“Exact” means leave a surd. $40=4\\times10$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$2\\sqrt{10}$",
+     "check": "$2\\sqrt{10}=6.32$, a little more than the largest component, 6. It must be at least that."
+    },
+    {
+     "k": "derive",
+     "title": "The length of a multiple",
+     "lines": [
+      {
+       "w": "|k\\mathbf{a}|=\\sqrt{(kx)^2+(ky)^2}",
+       "kind": "math",
+       "why": "Every component is multiplied by $k$."
+      },
+      {
+       "w": "=\\sqrt{k^2(x^2+y^2)}=|k|\\,|\\mathbf{a}|",
+       "kind": "math",
+       "why": "$\\sqrt{k^2}$ is $|k|$, because a length cannot be negative."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So the length of $k(3\\mathbf{i}-4\\mathbf{k})$ is $5|k|$."
+    },
+    {
+     "k": "def",
+     "term": "Unit vector",
+     "t": "A vector of length 1. $\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$ are unit vectors."
+    },
+    {
+     "k": "result",
+     "name": "Unit vector in the direction of a",
+     "tex": "\\frac{1}{|\\mathbf{a}|}\\,\\mathbf{a}",
+     "t": "Dividing a vector by its own length leaves the direction alone and makes the length 1.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "A vector of a chosen length",
+     "q": "Find the vector of magnitude 21 in the direction of $2\\mathbf{i}-\\mathbf{j}+2\\mathbf{k}$.",
+     "start": "Make the length 1 first. Then multiply by the length you want.",
+     "lines": [
+      {
+       "w": "|2\\mathbf{i}-\\mathbf{j}+2\\mathbf{k}|=\\sqrt{4+1+4}=3",
+       "kind": "math",
+       "why": "Find the length it has now."
+      },
+      {
+       "w": "\\tfrac13(2\\mathbf{i}-\\mathbf{j}+2\\mathbf{k})",
+       "kind": "math",
+       "why": "This has length 1 and the right direction."
+      },
+      {
+       "w": "21\\times\\tfrac13(2\\mathbf{i}-\\mathbf{j}+2\\mathbf{k})=14\\mathbf{i}-7\\mathbf{j}+14\\mathbf{k}",
+       "kind": "math",
+       "why": "Scale it up to length 21."
+      }
+     ],
+     "answer": "$14\\mathbf{i}-7\\mathbf{j}+14\\mathbf{k}$",
+     "check": "$\\sqrt{196+49+196}=\\sqrt{441}=21$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$0.5\\mathbf{i}+0.5\\mathbf{j}$ is a unit vector because $0.5+0.5=1$",
+     "right": "$|0.5\\mathbf{i}+0.5\\mathbf{j}|=\\sqrt{0.25+0.25}=0.707\\ne1$, so it is not a unit vector",
+     "why": "Length comes from Pythagoras, not from adding components. When asked to decide, compare with 1 and say your conclusion."
+    }
+   ]
+  },
+  {
+   "id": "direction",
+   "title": "The direction of a vector in two dimensions",
+   "codes": [
+    "1.10c"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Direction",
+     "t": "The angle turned anticlockwise from the positive $x$-direction to the vector, from $0^\\circ$ up to but not including $360^\\circ$. This is a convention. It is not a bearing."
+    },
+    {
+     "k": "graph",
+     "title": "Turn the vector",
+     "t": "Drag $\\theta$. The green arrow has length 5. Blue is its step across, $5\\cos\\theta$, and red is its step up, $5\\sin\\theta$. Go past $90^\\circ$ and $180^\\circ$ and watch the signs change.",
+     "x": [
+      -6.5,
+      6.5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "θ",
+       "min": 0,
+       "max": 355,
+       "step": 5,
+       "value": 35
+      }
+     ],
+     "curves": [
+      {
+       "y": "0",
+       "color": "mute",
+       "dash": true
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "across",
+       "value": "5*cos(q*pi/180)"
+      },
+      {
+       "label": "up",
+       "value": "5*sin(q*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "5*cos(q*pi/180)",
+       "dy": "0",
+       "label": ""
+      },
+      {
+       "x": "5*cos(q*pi/180)",
+       "y": "0",
+       "dx": "0",
+       "dy": "5*sin(q*pi/180)",
+       "label": ""
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "5*cos(q*pi/180)",
+       "dy": "5*sin(q*pi/180)",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "From length and direction to components",
+     "tex": "x=r\\cos\\theta,\\qquad y=r\\sin\\theta",
+     "t": "For a vector of length $r$ and direction $\\theta$. It works in every quadrant, because $\\cos$ and $\\sin$ bring the right signs.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Find the components",
+     "q": "A vector has magnitude 10 and direction $210^\\circ$. Write it exactly in terms of $\\mathbf{i}$ and $\\mathbf{j}$.",
+     "start": "You have a length and an angle and want the two steps.",
+     "lines": [
+      {
+       "w": "x=10\\cos210^\\circ=-5\\sqrt3",
+       "kind": "math",
+       "why": "$210^\\circ$ is $30^\\circ$ past $180^\\circ$, so $\\cos210^\\circ=-\\cos30^\\circ=-\\frac{\\sqrt3}2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=10\\sin210^\\circ=-5",
+       "kind": "math",
+       "why": "$\\sin210^\\circ=-\\sin30^\\circ=-\\frac12$."
+      },
+      {
+       "w": "-5\\sqrt3\\,\\mathbf{i}-5\\mathbf{j}",
+       "kind": "math",
+       "why": "The question asks for $\\mathbf{i}$ and $\\mathbf{j}$, so do not leave a pair of coordinates.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-5\\sqrt3\\,\\mathbf{i}-5\\mathbf{j}$",
+     "check": "Length: $\\sqrt{75+25}=10$. Both signs are negative, which fits the third quadrant."
+    },
+    {
+     "k": "text",
+     "t": "If you are asked to draw such a vector, mark both its length and an angle on the sketch."
+    },
+    {
+     "k": "steps",
+     "title": "From components to direction",
+     "items": [
+      "Sketch the vector, so that you can see its quadrant.",
+      "Find the acute angle with the $x$-axis: $\\tan\\alpha=\\dfrac{\\text{size of the }\\mathbf{j}\\text{ part}}{\\text{size of the }\\mathbf{i}\\text{ part}}$, using positive numbers.",
+      "Turn $\\alpha$ into the angle from the positive $x$-direction: $\\alpha$, $180^\\circ-\\alpha$, $180^\\circ+\\alpha$ or $360^\\circ-\\alpha$ for quadrants 1 to 4."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find the direction",
+     "q": "Find the direction of $-5\\mathbf{i}+2\\mathbf{j}$.",
+     "start": "Left 5 and up 2, so it is in the second quadrant.",
+     "lines": [
+      {
+       "w": "\\tan\\alpha=\\tfrac25\\ \\Rightarrow\\ \\alpha=21.8^\\circ",
+       "kind": "math",
+       "why": "The acute angle between the vector and the negative $x$-axis.",
+       "mark": "M1"
+      },
+      {
+       "w": "180^\\circ-21.8^\\circ=158.2^\\circ",
+       "kind": "math",
+       "why": "Half a turn takes you to the negative $x$-axis. You stop $21.8^\\circ$ before it.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$158.2^\\circ$",
+     "check": "$\\cos158.2^\\circ$ is negative and $\\sin158.2^\\circ$ is positive, like the components."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\tan^{-1}\\left(\\frac{2}{-5}\\right)=-21.8^\\circ$, so the direction is $-21.8^\\circ$",
+     "right": "Sketch it, then give $158.2^\\circ$",
+     "why": "$\\tan^{-1}$ only gives angles between $-90^\\circ$ and $90^\\circ$. It cannot tell $-5\\mathbf{i}+2\\mathbf{j}$ from $5\\mathbf{i}-2\\mathbf{j}$."
+    },
+    {
+     "k": "text",
+     "t": "Other questions ask for the angle in another way. Read which one is wanted."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Asked for",
+      "Measure from",
+      "For $-3\\mathbf{i}-4\\mathbf{j}$"
+     ],
+     "rows": [
+      [
+       "direction of a vector",
+       "positive $x$-direction, anticlockwise",
+       "$233.1^\\circ$"
+      ],
+      [
+       "bearing, with $\\mathbf{i}$ east and $\\mathbf{j}$ north",
+       "north, clockwise, three figures",
+       "$217^\\circ$"
+      ],
+      [
+       "angle below the horizontal",
+       "the horizontal, going down",
+       "$53.1^\\circ$ below, to the left"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For the bearing, find the angle with the north-south line: $\\tan\\beta=\\frac34$ gives $36.9^\\circ$. The vector points south-west, so the bearing is $180^\\circ+36.9^\\circ=216.9^\\circ$."
+    },
+    {
+     "k": "text",
+     "t": "The angle between two vectors that start at the same point is the difference between their directions. If that is more than $180^\\circ$, take it from $360^\\circ$. Then triangle work such as $\\frac12ab\\sin C$ is available."
+    },
+    {
+     "k": "text",
+     "t": "In three dimensions you are asked only for the magnitude, not the direction."
+    }
+   ]
+  },
+  {
+   "id": "position",
+   "title": "Position vectors and the distance between points",
+   "codes": [
+    "1.10e",
+    "1.10f",
+    "1.10b"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Position vector",
+     "t": "The vector from the origin $O$ to a point. The position vector of $A$ is $\\overrightarrow{OA}$, usually called $\\mathbf{a}$. The point $(4,-1)$ has position vector $4\\mathbf{i}-\\mathbf{j}$."
+    },
+    {
+     "k": "derive",
+     "title": "The vector from A to B",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AB}=\\overrightarrow{AO}+\\overrightarrow{OB}",
+       "kind": "math",
+       "why": "To get from $A$ to $B$, go to the origin and then out to $B$."
+      },
+      {
+       "w": "=-\\mathbf{a}+\\mathbf{b}",
+       "kind": "math",
+       "why": "$\\overrightarrow{AO}$ is $\\overrightarrow{OA}$ backwards."
+      },
+      {
+       "w": "=\\mathbf{b}-\\mathbf{a}",
+       "kind": "math",
+       "why": "End minus start."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Displacement between two points",
+     "tex": "\\overrightarrow{AB}=\\mathbf{b}-\\mathbf{a}",
+     "t": "End minus start. The second letter is the end.",
+     "status": "learn"
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\overrightarrow{AB}=\\mathbf{a}+\\mathbf{b}$",
+     "right": "$\\overrightarrow{AB}=\\mathbf{b}-\\mathbf{a}$",
+     "why": "Test it with $A(1,0)$ and $B(3,0)$. The step from $A$ to $B$ is 2, not 4."
+    },
+    {
+     "k": "result",
+     "name": "Distance between two points",
+     "tex": "AB=|\\mathbf{b}-\\mathbf{a}|",
+     "t": "Find the vector, then its magnitude. This is the distance formula you know, and it works in three dimensions too.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "A distance in three dimensions",
+     "q": "$A$ and $B$ have position vectors $5\\mathbf{i}-\\mathbf{j}$ and $3\\mathbf{i}+2\\mathbf{j}-6\\mathbf{k}$. Find the distance $AB$.",
+     "start": "A distance needs a vector first, then a magnitude. $A$ has no $\\mathbf{k}$, so its third component is 0.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AB}=\\begin{pmatrix}3\\\\2\\\\-6\\end{pmatrix}-\\begin{pmatrix}5\\\\-1\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\3\\\\-6\\end{pmatrix}",
+       "kind": "math",
+       "why": "End minus start. $2-(-1)=3$.",
+       "mark": "M1"
+      },
+      {
+       "w": "AB=\\sqrt{(-2)^2+3^2+(-6)^2}=\\sqrt{49}=7",
+       "kind": "math",
+       "why": "Pythagoras on the three components.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$7$",
+     "check": "$\\overrightarrow{BA}$ would be $\\begin{pmatrix}2\\\\-3\\\\6\\end{pmatrix}$, with the same squares, so the same length."
+    },
+    {
+     "k": "example",
+     "title": "Find an unknown from a distance",
+     "q": "$A$ has position vector $2\\mathbf{i}-\\mathbf{j}$ and $B$ has position vector $7\\mathbf{i}+c\\mathbf{j}$. The distance $AB$ is 13. Determine the possible values of $c$.",
+     "start": "Write $\\overrightarrow{AB}$ in terms of $c$. Then the length gives an equation. Use lengths squared, so there is no root.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AB}=5\\mathbf{i}+(c+1)\\mathbf{j}",
+       "kind": "math",
+       "why": "$c-(-1)=c+1$."
+      },
+      {
+       "w": "5^2+(c+1)^2=13^2",
+       "kind": "math",
+       "why": "The squares of the components add to the length squared.",
+       "mark": "M1"
+      },
+      {
+       "w": "(c+1)^2=144",
+       "kind": "math",
+       "why": "$169-25$. There is no need to expand."
+      },
+      {
+       "w": "c+1=12\\ \\text{ or }\\ c+1=-12",
+       "kind": "math",
+       "why": "A positive number has two square roots.",
+       "mark": "A1"
+      },
+      {
+       "w": "c=11\\ \\text{ or }\\ c=-13",
+       "kind": "math",
+       "why": "Give both, unless the question rules one out.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$c=11$ or $c=-13$",
+     "check": "The $\\mathbf{j}$ steps are 12 and $-12$, and $5,12,13$ is a right-angled triangle."
+    },
+    {
+     "k": "text",
+     "t": "“$C$ is as far from $B$ as $A$ is” gives $BC^2=AB^2$ in the same way. If both components contain the unknown, expand both squares and solve the quadratic. Then answer what was asked: a position vector is wanted in $\\mathbf{i}$, $\\mathbf{j}$ or a column, not as the value of the letter."
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "title": "Midpoints and ratios",
+   "codes": [
+    "1.10d",
+    "1.10e",
+    "1.10g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To reach a point part of the way along $AB$, go to $A$ and then do that fraction of $\\overrightarrow{AB}$."
+    },
+    {
+     "k": "derive",
+     "title": "The midpoint of AB",
+     "lines": [
+      {
+       "w": "\\overrightarrow{OM}=\\mathbf{a}+\\tfrac12(\\mathbf{b}-\\mathbf{a})",
+       "kind": "math",
+       "why": "Go to $A$, then half of the way to $B$."
+      },
+      {
+       "w": "=\\tfrac12\\mathbf{a}+\\tfrac12\\mathbf{b}",
+       "kind": "math",
+       "why": "$\\mathbf{a}-\\frac12\\mathbf{a}=\\frac12\\mathbf{a}$."
+      },
+      {
+       "w": "=\\tfrac12(\\mathbf{a}+\\mathbf{b})",
+       "kind": "math",
+       "why": "It is the average of the two position vectors."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Midpoint",
+     "tex": "\\overrightarrow{OM}=\\tfrac12(\\mathbf{a}+\\mathbf{b})",
+     "t": "The position vector of the midpoint of $AB$.",
+     "status": "learn"
+    },
+    {
+     "k": "trap",
+     "wrong": "The midpoint of $AB$ has position vector $\\frac12(\\mathbf{b}-\\mathbf{a})$",
+     "right": "$\\frac12(\\mathbf{a}+\\mathbf{b})$",
+     "why": "$\\frac12(\\mathbf{b}-\\mathbf{a})$ is $\\overrightarrow{AM}$. It starts at $A$, not at $O$. The midpoint is also not half of the length $AB$."
+    },
+    {
+     "k": "graph",
+     "title": "Moving along AB",
+     "t": "$\\mathbf{a}=\\mathbf{i}+4\\mathbf{j}$ and $\\mathbf{b}=7\\mathbf{i}+\\mathbf{j}$. Drag $t$, the fraction of the way from $A$ to $B$. The red arrow is $\\mathbf{a}+t(\\mathbf{b}-\\mathbf{a})$. At $t=0.5$ it is the average of $\\mathbf{a}$ and $\\mathbf{b}$.",
+     "x": [
+      -1,
+      9
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "params": [
+      {
+       "name": "t",
+       "label": "t",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "value": 0.5
+      }
+     ],
+     "curves": [
+      {
+       "px": "1+6*s",
+       "py": "4-3*s",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "1+6*t",
+       "y": "4-3*t",
+       "label": "P"
+      }
+     ],
+     "read": [
+      {
+       "label": "x of P",
+       "value": "1+6*t"
+      },
+      {
+       "label": "y of P",
+       "value": "4-3*t"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "1",
+       "dy": "4",
+       "label": "a"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "1+6*t",
+       "dy": "4-3*t",
+       "label": ""
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "7",
+       "dy": "1",
+       "label": "b"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A ratio must become a fraction. $AP:PB=2:3$ makes 5 equal parts, and $AP$ is 2 of them. So $\\overrightarrow{AP}=\\frac25\\overrightarrow{AB}$. The words “$AP=3PB$” mean the ratio $3:1$, so $AP$ is $\\frac34$ of $AB$."
+    },
+    {
+     "k": "result",
+     "name": "Dividing AB in the ratio m : n",
+     "tex": "\\overrightarrow{OP}=\\mathbf{a}+\\frac{m}{m+n}(\\mathbf{b}-\\mathbf{a})",
+     "t": "For $AP:PB=m:n$. Build it from a small sketch each time.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "A point in a given ratio",
+     "q": "$A$ is $(4,-2,1)$ and $B$ is $(-6,3,11)$. $P$ lies on $AB$ with $AP:PB=2:3$. Find the position vector of $P$.",
+     "start": "Turn the ratio into a fraction of $AB$, starting from $A$.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AB}=\\begin{pmatrix}-10\\\\5\\\\10\\end{pmatrix}",
+       "kind": "math",
+       "why": "End minus start."
+      },
+      {
+       "w": "\\overrightarrow{AP}=\\tfrac25\\overrightarrow{AB}=\\begin{pmatrix}-4\\\\2\\\\4\\end{pmatrix}",
+       "kind": "math",
+       "why": "2 parts out of $2+3=5$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\overrightarrow{OP}=\\overrightarrow{OA}+\\overrightarrow{AP}=\\begin{pmatrix}4\\\\-2\\\\1\\end{pmatrix}+\\begin{pmatrix}-4\\\\2\\\\4\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\\\5\\end{pmatrix}",
+       "kind": "math",
+       "why": "Go to $A$, then on to $P$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$5\\mathbf{k}$",
+     "check": "$\\overrightarrow{PB}=\\begin{pmatrix}-6\\\\3\\\\6\\end{pmatrix}$, which is $\\frac32$ of $\\overrightarrow{AP}$. That fits $2:3$."
+    },
+    {
+     "k": "text",
+     "t": "Instructions such as “$\\overrightarrow{BD}=3\\overrightarrow{BM}$” work the same way. Write a route from $O$: $\\overrightarrow{OD}=\\overrightarrow{OB}+3\\overrightarrow{BM}$."
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "title": "Parallel vectors and points in a line",
+   "codes": [
+    "1.10e",
+    "1.10g"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Parallel vectors",
+     "tex": "\\mathbf{a}\\text{ and }\\mathbf{b}\\text{ are parallel}\\ \\iff\\ \\mathbf{a}=k\\mathbf{b}\\text{ for some number }k\\ne0",
+     "t": "One is a multiple of the other. If $k>0$ they point the same way. If $k<0$ they point in opposite ways. (Neither may be the zero vector.)",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "$6\\mathbf{i}-9\\mathbf{j}$ and $-4\\mathbf{i}+6\\mathbf{j}$ are parallel, because the first is $-\\frac32$ times the second. In three dimensions the same $k$ must work for all three rows."
+    },
+    {
+     "k": "trap",
+     "wrong": "The resultant is parallel to $\\mathbf{i}+2\\mathbf{j}$, so it equals $\\mathbf{i}+2\\mathbf{j}$",
+     "right": "It equals $k(\\mathbf{i}+2\\mathbf{j})$, with $k$ unknown",
+     "why": "Parallel fixes the direction, not the length."
+    },
+    {
+     "k": "example",
+     "title": "Find unknowns from parallel vectors",
+     "q": "$p\\mathbf{i}+6\\mathbf{j}-4\\mathbf{k}$ is parallel to $\\mathbf{i}-3\\mathbf{j}+q\\mathbf{k}$. Find $p$ and $q$.",
+     "start": "“Parallel” means a multiple. The row with no unknowns gives the multiple.",
+     "lines": [
+      {
+       "w": "p\\mathbf{i}+6\\mathbf{j}-4\\mathbf{k}=k(\\mathbf{i}-3\\mathbf{j}+q\\mathbf{k})",
+       "kind": "math",
+       "why": "Set one equal to a multiple of the other."
+      },
+      {
+       "w": "6=-3k\\ \\Rightarrow\\ k=-2",
+       "kind": "math",
+       "why": "Compare the $\\mathbf{j}$ components.",
+       "mark": "M1"
+      },
+      {
+       "w": "p=-2",
+       "kind": "math",
+       "why": "Compare the $\\mathbf{i}$ components: $p=k$.",
+       "mark": "A1"
+      },
+      {
+       "w": "-4=-2q\\ \\Rightarrow\\ q=2",
+       "kind": "math",
+       "why": "Compare the $\\mathbf{k}$ components.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$p=-2$, $q=2$",
+     "check": "$-2(\\mathbf{i}-3\\mathbf{j}+2\\mathbf{k})=-2\\mathbf{i}+6\\mathbf{j}-4\\mathbf{k}$."
+    },
+    {
+     "k": "text",
+     "t": "In two dimensions you can compare ratios instead. If $x\\mathbf{i}+y\\mathbf{j}$ is parallel to $\\mathbf{i}-3\\mathbf{j}$ then $y=-3x$."
+    },
+    {
+     "k": "def",
+     "term": "Collinear",
+     "t": "Points are collinear when they all lie on one straight line."
+    },
+    {
+     "k": "result",
+     "name": "Test for a straight line",
+     "tex": "\\overrightarrow{AB}=k\\overrightarrow{BC}\\ \\Rightarrow\\ A,B,C\\text{ are collinear}",
+     "t": "Two things are needed: the vectors are parallel, and they share a point. Parallel lines with no common point never meet.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Show that three points are collinear",
+     "q": "Show that $A(1,-2,4)$, $B(3,1,3)$ and $C(9,10,0)$ lie on a straight line.",
+     "start": "Find two vectors that share a point and compare them.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AB}=\\begin{pmatrix}2\\\\3\\\\-1\\end{pmatrix},\\qquad \\overrightarrow{BC}=\\begin{pmatrix}6\\\\9\\\\-3\\end{pmatrix}",
+       "kind": "math",
+       "why": "End minus start, twice.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\overrightarrow{BC}=3\\overrightarrow{AB}",
+       "kind": "math",
+       "why": "The same multiple works in all three rows.",
+       "mark": "A1"
+      },
+      {
+       "w": "So $AB$ and $BC$ are parallel. They share the point $B$, so $A$, $B$ and $C$ are on one straight line.",
+       "kind": "text",
+       "why": "Say both facts. “Parallel” alone does not finish it.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "$\\overrightarrow{AC}=\\begin{pmatrix}8\\\\12\\\\-4\\end{pmatrix}=4\\overrightarrow{AB}$, which agrees."
+    },
+    {
+     "k": "text",
+     "t": "A line through the origin is a special case. Every point on it has a position vector that is a multiple of the same vector. So if $\\mathbf{c}$ is on the line through $O$ and $\\mathbf{a}$, then $\\mathbf{c}=k\\mathbf{a}$. The value of $k$ is not known, so do not assume $\\mathbf{c}=\\mathbf{a}$."
+    }
+   ]
+  },
+  {
+   "id": "letters",
+   "title": "Geometry with letters",
+   "codes": [
+    "1.10d",
+    "1.10g",
+    "1.10b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some questions give no numbers, only $\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$, and ask for other vectors in terms of these. Walk a route along vectors you know. Going against an arrow puts a minus in front."
+    },
+    {
+     "k": "example",
+     "title": "Follow a route",
+     "q": "$\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$. $C$ is on $AB$ with $AC:CB=1:2$, and $M$ is the midpoint of $OB$. Find $\\overrightarrow{MC}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "start": "Sketch it. From $M$ you can go to $O$, to $A$ and then along $AB$.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{AC}=\\tfrac13\\overrightarrow{AB}=\\tfrac13(\\mathbf{b}-\\mathbf{a})",
+       "kind": "math",
+       "why": "$1:2$ is 3 equal parts, and $AC$ is one of them.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{MC}=\\overrightarrow{MO}+\\overrightarrow{OA}+\\overrightarrow{AC}",
+       "kind": "math",
+       "why": "The letters join up: $M$ to $O$, $O$ to $A$, $A$ to $C$."
+      },
+      {
+       "w": "=-\\tfrac12\\mathbf{b}+\\mathbf{a}+\\tfrac13(\\mathbf{b}-\\mathbf{a})",
+       "kind": "math",
+       "why": "$\\overrightarrow{MO}$ goes against $\\mathbf{b}$, for half its length."
+      },
+      {
+       "w": "=\\tfrac23\\mathbf{a}-\\tfrac16\\mathbf{b}",
+       "kind": "math",
+       "why": "$1-\\frac13=\\frac23$ and $-\\frac12+\\frac13=-\\frac16$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$\\frac23\\mathbf{a}-\\frac16\\mathbf{b}$",
+     "check": "Another route: $\\overrightarrow{MC}=\\overrightarrow{OC}-\\overrightarrow{OM}=\\left(\\frac23\\mathbf{a}+\\frac13\\mathbf{b}\\right)-\\frac12\\mathbf{b}$. It gives the same."
+    },
+    {
+     "k": "text",
+     "t": "The next idea finds where lines meet. If $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel, moving along $\\mathbf{b}$ can never replace moving along $\\mathbf{a}$. So there is only one way to write a vector as so many $\\mathbf{a}$ plus so many $\\mathbf{b}$."
+    },
+    {
+     "k": "result",
+     "name": "Comparing coefficients",
+     "tex": "p\\mathbf{a}+q\\mathbf{b}=r\\mathbf{a}+s\\mathbf{b}\\ \\Rightarrow\\ p=r\\text{ and }q=s",
+     "t": "For non-zero $\\mathbf{a}$ and $\\mathbf{b}$ that are not parallel.",
+     "status": "learn"
+    },
+    {
+     "k": "steps",
+     "title": "Where two lines meet",
+     "items": [
+      "Write the position vector of the meeting point along one line, with an unknown number such as $\\lambda$.",
+      "Write it again along the other line, with a different letter such as $\\mu$.",
+      "Compare the coefficients of $\\mathbf{a}$, then of $\\mathbf{b}$, and solve.",
+      "Turn the value into the ratio or vector you were asked for."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find where two lines cross",
+     "q": "$\\overrightarrow{OA}=\\mathbf{a}$ and $\\overrightarrow{OB}=\\mathbf{b}$. $P$ is on $OA$ with $OP:PA=2:1$, and $Q$ is the midpoint of $AB$. The lines $OQ$ and $BP$ meet at $X$. Determine the ratio $OX:XQ$.",
+     "start": "$X$ is on both lines, so describe it in two ways.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{OX}=\\lambda\\overrightarrow{OQ}=\\tfrac{\\lambda}2(\\mathbf{a}+\\mathbf{b})",
+       "kind": "math",
+       "why": "$X$ is on $OQ$, so $\\overrightarrow{OX}$ is a multiple of $\\overrightarrow{OQ}$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{OX}=\\overrightarrow{OB}+\\mu\\overrightarrow{BP}=\\mathbf{b}+\\mu\\left(\\tfrac23\\mathbf{a}-\\mathbf{b}\\right)",
+       "kind": "math",
+       "why": "Go to $B$, then part of the way to $P$. $\\overrightarrow{OP}=\\frac23\\mathbf{a}$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mathbf{a}:\\ \\tfrac{\\lambda}2=\\tfrac23\\mu\\qquad \\mathbf{b}:\\ \\tfrac{\\lambda}2=1-\\mu",
+       "kind": "math",
+       "why": "Compare coefficients.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\tfrac23\\mu=1-\\mu\\ \\Rightarrow\\ \\mu=\\tfrac35",
+       "kind": "math",
+       "why": "Both are equal to $\\frac\\lambda2$."
+      },
+      {
+       "w": "\\lambda=\\tfrac43\\times\\tfrac35=\\tfrac45",
+       "kind": "math",
+       "why": "So $OX$ is $\\frac45$ of $OQ$, and $XQ$ is the other $\\frac15$.",
+       "mark": "A1"
+      },
+      {
+       "w": "OX:XQ=4:1",
+       "kind": "math",
+       "why": "Compare the lengths asked for, not $OX:OQ$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$4:1$",
+     "check": "Take $A(3,0)$, $B(0,3)$. Then $P(2,0)$, $Q(1.5,1.5)$, and $X(1.2,1.2)$ is on $BP$: $y=3-1.5x$ gives $1.2$."
+    },
+    {
+     "k": "text",
+     "t": "If one of the lines is $OA$ itself, even extended, there is a short cut. A point on it has a position vector with no $\\mathbf{b}$ in it, so set the coefficient of $\\mathbf{b}$ to 0."
+    },
+    {
+     "k": "example",
+     "title": "A line extended",
+     "q": "In the first example, the line $MC$ is extended to meet $OA$ extended at $D$. (a) Explain why $\\overrightarrow{MD}=k(4\\mathbf{a}-\\mathbf{b})$ for some $k$. (b) Hence show that $A$ is the midpoint of $OD$.",
+     "start": "$M$, $C$, $D$ are on one line, so $\\overrightarrow{MD}$ is a multiple of $\\overrightarrow{MC}$.",
+     "lines": [
+      {
+       "w": "$M$, $C$ and $D$ are on a straight line, so $\\overrightarrow{MD}$ is parallel to $\\overrightarrow{MC}$ and is a multiple of it.",
+       "kind": "text",
+       "why": "Give this reason in words. Use the word “multiple”.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{MD}=t\\left(\\tfrac23\\mathbf{a}-\\tfrac16\\mathbf{b}\\right)=\\tfrac t6(4\\mathbf{a}-\\mathbf{b})=k(4\\mathbf{a}-\\mathbf{b})",
+       "kind": "math",
+       "why": "Take out $\\frac16$, then call $\\frac t6$ a new constant $k$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{OD}=\\tfrac12\\mathbf{b}+k(4\\mathbf{a}-\\mathbf{b})=4k\\mathbf{a}+\\left(\\tfrac12-k\\right)\\mathbf{b}",
+       "kind": "math",
+       "why": "Go from $O$ to $M$, then to $D$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\tfrac12-k=0\\ \\Rightarrow\\ k=\\tfrac12",
+       "kind": "math",
+       "why": "$D$ is on the line $OA$, so $\\overrightarrow{OD}$ has no $\\mathbf{b}$ part.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\overrightarrow{OD}=2\\mathbf{a}=2\\overrightarrow{OA}",
+       "kind": "math",
+       "why": "So $OA=AD$, and $A$ is the midpoint of $OD$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "With $A(3,0)$ and $B(0,3)$: $M(0,1.5)$ and $C(2,1)$. The gradient is $-\\frac14$, so the line meets the $x$-axis at $x=6$."
+    },
+    {
+     "k": "text",
+     "t": "In three dimensions there are three letters, and the method is the same. In a box, parallel edges are equal vectors, so you can swap one for another."
+    },
+    {
+     "k": "example",
+     "title": "Diagonals of a box",
+     "q": "A box has edges $\\overrightarrow{OA}=\\mathbf{a}$, $\\overrightarrow{OB}=\\mathbf{b}$ and $\\overrightarrow{OC}=\\mathbf{c}$. $G$ is the corner furthest from $O$, and $H$ is the corner furthest from $A$. Show that $OG$ and $AH$ meet.",
+     "start": "Find a point that lies on both. Try the midpoint of each.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{OG}=\\mathbf{a}+\\mathbf{b}+\\mathbf{c},\\qquad \\overrightarrow{OH}=\\mathbf{b}+\\mathbf{c}",
+       "kind": "math",
+       "why": "Walk along edges, swapping each for the equal one at $O$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{midpoint of }OG:\\ \\tfrac12(\\mathbf{a}+\\mathbf{b}+\\mathbf{c})",
+       "kind": "math",
+       "why": "Half of $\\overrightarrow{OG}$."
+      },
+      {
+       "w": "\\text{midpoint of }AH:\\ \\tfrac12(\\overrightarrow{OA}+\\overrightarrow{OH})=\\tfrac12(\\mathbf{a}+\\mathbf{b}+\\mathbf{c})",
+       "kind": "math",
+       "why": "The average of the two ends."
+      },
+      {
+       "w": "The same point lies on $OG$ and on $AH$, so the two lines meet there.",
+       "kind": "text",
+       "why": "Say that the point is on both lines. That sentence is the proof.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "As required",
+     "check": "In a $2\\times2\\times2$ box this point is $(1,1,1)$, the centre."
+    },
+    {
+     "k": "trap",
+     "wrong": "$OM=\\sqrt{b^2+c^2}$ when $\\overrightarrow{OM}$ is asked for",
+     "right": "Give a vector, such as $\\frac12(\\mathbf{b}+\\mathbf{c})$",
+     "why": "Pythagoras gives a length. A question in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $\\mathbf{c}$ wants a vector."
+    }
+   ]
+  },
+  {
+   "id": "shapes",
+   "title": "Proving what shape it is",
+   "codes": [
+    "1.10g",
+    "1.10f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The letters of a shape go round its edge in order. In $ABCD$ the sides are $AB$, $BC$, $CD$ and $DA$, and the diagonals are $AC$ and $BD$. So $AB$ is opposite $DC$, and in a parallelogram $\\overrightarrow{AB}=\\overrightarrow{DC}$. Sketch it with the letters in order before you calculate."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Shape $ABCD$",
+      "Enough to prove it"
+     ],
+     "rows": [
+      [
+       "parallelogram",
+       "$\\overrightarrow{AB}=\\overrightarrow{DC}$: one pair of opposite sides equal and parallel"
+      ],
+      [
+       "trapezium",
+       "$\\overrightarrow{AB}=k\\overrightarrow{DC}$ with $k\\ne1$: one pair of parallel sides of different lengths"
+      ],
+      [
+       "rhombus",
+       "a parallelogram with $AB=BC$"
+      ],
+      [
+       "rectangle",
+       "a parallelogram with a right angle, or with equal diagonals"
+      ],
+      [
+       "square",
+       "a rhombus with a right angle"
+      ],
+      [
+       "kite",
+       "two pairs of equal adjacent sides: $AB=BC$ and $CD=DA$, with $AB\\\\ne CD$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find the fourth corner, then name the shape",
+     "q": "$A(1,0,2)$, $B(3,1,4)$ and $C(2,3,6)$ are three corners of a parallelogram $ABCD$. (a) Find the position vector of $D$. (b) Show that $ABCD$ is a rhombus but not a square.",
+     "start": "Go round in order. $D$ is next to $A$, and $\\overrightarrow{AD}$ matches $\\overrightarrow{BC}$.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{AD}=\\overrightarrow{OA}+\\overrightarrow{BC}",
+       "kind": "math",
+       "why": "Opposite sides of a parallelogram are equal vectors. Write this line: it carries a mark.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\overrightarrow{BC}=\\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix}\\ \\Rightarrow\\ \\overrightarrow{OD}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+\\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix}=\\begin{pmatrix}0\\\\2\\\\4\\end{pmatrix}",
+       "kind": "math",
+       "why": "End minus start, then add.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\overrightarrow{AB}=\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix},\\qquad AB=\\sqrt{4+1+4}=3",
+       "kind": "math",
+       "why": "Now compare two sides that meet."
+      },
+      {
+       "w": "BC=\\sqrt{1+4+4}=3",
+       "kind": "math",
+       "why": "$AB=BC$, and in a parallelogram opposite sides are equal. So all four sides are 3, and it is a rhombus.",
+       "mark": "M1"
+      },
+      {
+       "w": "AC^2=|\\mathbf{i}+3\\mathbf{j}+4\\mathbf{k}|^2=26,\\qquad AB^2+BC^2=18",
+       "kind": "math",
+       "why": "For a right angle at $B$, Pythagoras would make these equal."
+      },
+      {
+       "w": "$26\\ne18$, so angle $ABC$ is not $90^\\circ$ and $ABCD$ is not a square.",
+       "kind": "text",
+       "why": "One angle that is not a right angle is enough.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "(a) $2\\mathbf{j}+4\\mathbf{k}$ (b) as required",
+     "check": "The diagonals should share a midpoint: $\\frac12(\\mathbf{a}+\\mathbf{c})=\\frac12(\\mathbf{b}+\\mathbf{d})=\\left(\\frac32,\\frac32,4\\right)$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$AB$ is parallel to $DC$, so $ABCD$ is a parallelogram",
+     "right": "$\\overrightarrow{AB}=\\overrightarrow{DC}$, so $AB$ and $DC$ are equal in length and parallel. So $ABCD$ is a parallelogram",
+     "why": "A trapezium also has one pair of parallel sides. You need both words."
+    },
+    {
+     "k": "trap",
+     "wrong": "It is a kite because it has two pairs of equal sides",
+     "right": "$AB=BC=\\sqrt{20}$ and $CD=DA=\\sqrt{68}$, so there are two pairs of equal adjacent sides",
+     "why": "A parallelogram also has two pairs of equal sides, but they are opposite. Say “adjacent”, and give the lengths."
+    },
+    {
+     "k": "text",
+     "t": "If the question asks for a name and does not give one, work out all four side vectors. Equal vectors, multiples and equal lengths then show you which row of the table fits."
+    }
+   ]
+  },
+  {
+   "id": "rightangle",
+   "title": "Right angles and circles",
+   "codes": [
+    "1.10f",
+    "1.10g",
+    "1.10b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "There is no gradient in three dimensions. To use or prove a right angle, use Pythagoras with squared lengths."
+    },
+    {
+     "k": "result",
+     "name": "Right angle at P",
+     "tex": "\\angle APB=90^\\circ\\ \\iff\\ AP^2+BP^2=AB^2",
+     "t": "The middle letter is where the angle is. The hypotenuse is the side that does not touch it.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Find an unknown from a right angle",
+     "q": "$A$, $B$ and $C$ have position vectors $\\mathbf{i}+2\\mathbf{j}-\\mathbf{k}$, $3\\mathbf{i}+\\mathbf{j}+\\mathbf{k}$ and $c\\mathbf{i}+5\\mathbf{j}+2\\mathbf{k}$. Angle $ABC$ is $90^\\circ$. Determine $c$.",
+     "start": "The right angle is at $B$, so $AC$ is the hypotenuse. Write all three squared lengths.",
+     "lines": [
+      {
+       "w": "\\overrightarrow{BA}=\\begin{pmatrix}-2\\\\1\\\\-2\\end{pmatrix}\\ \\Rightarrow\\ BA^2=9",
+       "kind": "math",
+       "why": "Squared length. No root is needed."
+      },
+      {
+       "w": "\\overrightarrow{BC}=\\begin{pmatrix}c-3\\\\4\\\\1\\end{pmatrix}\\ \\Rightarrow\\ BC^2=(c-3)^2+17",
+       "kind": "math",
+       "why": "$16+1=17$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{AC}=\\begin{pmatrix}c-1\\\\3\\\\3\\end{pmatrix}\\ \\Rightarrow\\ AC^2=(c-1)^2+18",
+       "kind": "math",
+       "why": "$9+9=18$. Include every component."
+      },
+      {
+       "w": "9+(c-3)^2+17=(c-1)^2+18",
+       "kind": "math",
+       "why": "$BA^2+BC^2=AC^2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "c^2-6c+35=c^2-2c+19",
+       "kind": "math",
+       "why": "Expand both brackets and collect.",
+       "mark": "A1"
+      },
+      {
+       "w": "16=4c\\ \\Rightarrow\\ c=4",
+       "kind": "math",
+       "why": "The $c^2$ terms cancel here. In other questions a quadratic is left.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$c=4$",
+     "check": "$BC^2=1+17=18$ and $AC^2=9+18=27$. Then $9+18=27$."
+    },
+    {
+     "k": "text",
+     "t": "If a quadratic is left, solve it and check each root against the question. A root that puts two of the points in the same place gives no triangle. Never divide by the unknown: factorise, or you lose a root."
+    },
+    {
+     "k": "text",
+     "t": "Circles often hide a right angle. If $AB$ is a diameter and $P$ is on the circle, then $\\angle APB=90^\\circ$. You can also use the centre."
+    },
+    {
+     "k": "result",
+     "name": "Circle as a vector equation",
+     "tex": "|\\mathbf{p}-\\mathbf{c}|=r",
+     "t": "$|\\mathbf{p}-\\mathbf{c}|$ is the distance from $C$ to $P$. So this says that $P$ is always $r$ away from $C$: a circle with centre $\\mathbf{c}$ and radius $r$.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "A fixed distance from C",
+     "t": "$\\mathbf{c}=2\\mathbf{i}+\\mathbf{j}$ and $r=3$. Drag $\\theta$ to move $P$. The red arrow is $\\mathbf{p}-\\mathbf{c}$. It turns, but its length never changes.",
+     "x": [
+      -3,
+      7
+     ],
+     "y": [
+      -3,
+      5
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "θ",
+       "min": 0,
+       "max": 360,
+       "step": 5,
+       "value": 50
+      }
+     ],
+     "curves": [
+      {
+       "px": "2+3*cos(s)",
+       "py": "1+3*sin(s)",
+       "t": [
+        0,
+        6.2832
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "2+3*cos(q*pi/180)",
+       "y": "1+3*sin(q*pi/180)",
+       "label": "P"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "label": "O"
+      }
+     ],
+     "read": [
+      {
+       "label": "|p − c|",
+       "value": "sqrt((3*cos(q*pi/180))^2+(3*sin(q*pi/180))^2)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "2",
+       "dy": "1",
+       "label": "c"
+      },
+      {
+       "x": "2",
+       "y": "1",
+       "dx": "3*cos(q*pi/180)",
+       "dy": "3*sin(q*pi/180)",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A point on a circle",
+     "q": "$A$ and $B$ have position vectors $2\\mathbf{i}+\\mathbf{j}$ and $8\\mathbf{i}+3\\mathbf{j}$, and $AB$ is a diameter of a circle. The point $P$ with position vector $4\\mathbf{i}+t\\mathbf{j}$ is on the circle. Find the possible values of $t$.",
+     "start": "The centre is the midpoint of $AB$ and the radius is half of $AB$.",
+     "lines": [
+      {
+       "w": "\\mathbf{c}=\\tfrac12(\\mathbf{a}+\\mathbf{b})=5\\mathbf{i}+2\\mathbf{j}",
+       "kind": "math",
+       "why": "The average of the ends.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\overrightarrow{AB}=6\\mathbf{i}+2\\mathbf{j}\\ \\Rightarrow\\ r=\\tfrac12\\sqrt{40}\\ \\Rightarrow\\ r^2=10",
+       "kind": "math",
+       "why": "Halve the length before squaring: $\\frac14\\times40=10$.",
+       "mark": "M1"
+      },
+      {
+       "w": "(4-5)^2+(t-2)^2=10",
+       "kind": "math",
+       "why": "$|\\mathbf{p}-\\mathbf{c}|^2=r^2$. Measure from the centre, not from $O$.",
+       "mark": "M1"
+      },
+      {
+       "w": "t-2=\\pm3\\ \\Rightarrow\\ t=5\\text{ or }t=-1",
+       "kind": "math",
+       "why": "$(t-2)^2=9$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$t=5$ or $t=-1$",
+     "check": "With $t=5$: $AP^2=4+16=20$, $BP^2=16+4=20$, and $20+20=40=AB^2$."
+    },
+    {
+     "k": "text",
+     "t": "For the ordinary equation of this circle, put the same numbers into the form you know: $(x-5)^2+(y-2)^2=10$."
+    },
+    {
+     "k": "beyond",
+     "t": "The scalar product is a quicker test for a right angle: multiply matching components, add, and see whether the total is 0. It is in Further Maths, not this course. It is allowed if you use it correctly, but you never need it."
+    }
+   ]
+  },
+  {
+   "id": "forces",
+   "title": "Forces as vectors",
+   "codes": [
+    "1.10g",
+    "1.10c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Forces add like any other vectors. This section covers only the vector part. The laws of motion have their own page."
+    },
+    {
+     "k": "result",
+     "name": "Resultant and equilibrium",
+     "tex": "\\mathbf{R}=\\mathbf{F}_1+\\mathbf{F}_2+\\dots,\\qquad \\text{equilibrium: }\\mathbf{R}=\\mathbf{0}",
+     "t": "The resultant is the vector sum. In equilibrium it is zero, so each component is 0 separately.",
+     "status": "learn"
+    },
+    {
+     "k": "result",
+     "name": "Newton's second law in vectors",
+     "tex": "\\mathbf{F}=m\\mathbf{a}",
+     "t": "$\\mathbf{F}$ is the resultant force. The mass is a scalar, so the acceleration points the same way as the resultant. For the sizes alone, $|\\mathbf{F}|=m|\\mathbf{a}|$.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "If an object is under gravity and $\\mathbf{j}$ is upwards, its weight $-mg\\mathbf{j}$ is one of the forces. Leave it out only if the question says that the given forces are the only ones, or that the surface is horizontal and $\\mathbf{i}$, $\\mathbf{j}$ lie in it."
+    },
+    {
+     "k": "example",
+     "title": "Two forces given in components",
+     "q": "Forces $(3\\mathbf{i}+7\\mathbf{j})$ N and $(p\\mathbf{i}+q\\mathbf{j})$ N act on a particle of mass 2 kg. Their resultant is parallel to $\\mathbf{i}+2\\mathbf{j}$. (a) Show that $2p-q=1$. (b) Given that $p=1$, find the magnitude of the acceleration.",
+     "start": "“Resultant” means add. “Parallel” means a multiple, not equal.",
+     "lines": [
+      {
+       "w": "\\mathbf{R}=(3+p)\\mathbf{i}+(7+q)\\mathbf{j}=k(\\mathbf{i}+2\\mathbf{j})",
+       "kind": "math",
+       "why": "$k$ is unknown.",
+       "mark": "M1"
+      },
+      {
+       "w": "3+p=k,\\qquad 7+q=2k",
+       "kind": "math",
+       "why": "Compare components."
+      },
+      {
+       "w": "7+q=2(3+p)\\ \\Rightarrow\\ 2p-q=1",
+       "kind": "math",
+       "why": "Put the first into the second, to remove $k$.",
+       "mark": "A1"
+      },
+      {
+       "w": "p=1\\ \\Rightarrow\\ q=1,\\quad \\mathbf{R}=4\\mathbf{i}+8\\mathbf{j}",
+       "kind": "math",
+       "why": "Use part (a).",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathbf{a}=\\tfrac12\\mathbf{R}=2\\mathbf{i}+4\\mathbf{j}",
+       "kind": "math",
+       "why": "$\\mathbf{R}=m\\mathbf{a}$ with $m=2$."
+      },
+      {
+       "w": "|\\mathbf{a}|=\\sqrt{4+16}=2\\sqrt5\\ \\text{m s}^{-2}",
+       "kind": "math",
+       "why": "Magnitude means Pythagoras.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "(b) $2\\sqrt5=4.47$ m s$^{-2}$",
+     "check": "$4\\mathbf{i}+8\\mathbf{j}=4(\\mathbf{i}+2\\mathbf{j})$, so it is parallel. $|\\mathbf{R}|=4\\sqrt5$, and $4\\sqrt5\\div2=2\\sqrt5$."
+    },
+    {
+     "k": "example",
+     "title": "Two forces given by size and angle",
+     "q": "Forces of 10 N and 6 N act at a point. The angle between them is $120^\\circ$. Find the magnitude of the resultant, and the angle it makes with the 10 N force.",
+     "start": "You cannot add 10 and 6, because they point different ways. Choose $\\mathbf{i}$ along the 10 N force and split the other one.",
+     "lines": [
+      {
+       "w": "10\\mathbf{i}\\quad\\text{and}\\quad 6\\cos120^\\circ\\,\\mathbf{i}+6\\sin120^\\circ\\,\\mathbf{j}",
+       "kind": "math",
+       "why": "$r\\cos\\theta$ and $r\\sin\\theta$, with $\\theta$ measured from $\\mathbf{i}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathbf{R}=(10-3)\\mathbf{i}+3\\sqrt3\\,\\mathbf{j}=7\\mathbf{i}+5.196\\mathbf{j}",
+       "kind": "math",
+       "why": "Add the components.",
+       "mark": "A1"
+      },
+      {
+       "w": "|\\mathbf{R}|=\\sqrt{7^2+(3\\sqrt3)^2}=\\sqrt{76}=8.72\\text{ N}",
+       "kind": "math",
+       "why": "$49+27=76$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\tan\\alpha=\\dfrac{3\\sqrt3}{7}\\ \\Rightarrow\\ \\alpha=36.6^\\circ",
+       "kind": "math",
+       "why": "Keep the exact values until the end.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$8.72$ N at $36.6^\\circ$ to the 10 N force",
+     "check": "The resultant lies between the two forces and is closer to the larger one."
+    },
+    {
+     "k": "trap",
+     "wrong": "The angle between the forces is $120^\\circ$, and I use a triangle with $120^\\circ$ inside",
+     "right": "Nose to tail, the angle inside the triangle is $180^\\circ-120^\\circ=60^\\circ$",
+     "why": "The forces start from the same point, but in the triangle the second starts at the end of the first. Using components avoids this."
+    }
+   ]
+  },
+  {
+   "id": "motion",
+   "title": "Motion with vectors",
+   "codes": [
+    "1.10h",
+    "1.10g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Position, velocity and acceleration are vectors. The $\\mathbf{i}$ and $\\mathbf{j}$ parts behave separately and share the same time $t$. The question decides which method to use: constant acceleration, or changing velocity."
+    },
+    {
+     "k": "result",
+     "name": "Constant acceleration",
+     "tex": "\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t,\\quad \\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2,\\quad \\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t,\\quad \\mathbf{s}=\\mathbf{v}t-\\tfrac12\\mathbf{a}t^2",
+     "t": "$\\mathbf{s}$ is the displacement from the starting point. $\\mathbf{u}$ and $\\mathbf{v}$ are the first and last velocities.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "There is no vector version of $v^2=u^2+2as$ in the list, because you cannot square a vector. In a vector question use these four."
+    },
+    {
+     "k": "result",
+     "name": "Position",
+     "tex": "\\mathbf{r}=\\mathbf{r}_0+\\mathbf{s}",
+     "t": "$\\mathbf{r}_0$ is the starting position. If the object starts at the origin, $\\mathbf{r}=\\mathbf{s}$.",
+     "status": "derive"
+    },
+    {
+     "k": "def",
+     "term": "Speed",
+     "t": "The magnitude of the velocity. It is a scalar."
+    },
+    {
+     "k": "result",
+     "name": "Direction of motion",
+     "tex": "\\text{The direction of motion is the direction of }\\mathbf{v}",
+     "t": "Not of the position $\\mathbf{r}$, and not of the acceleration $\\mathbf{a}$.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Position and velocity point different ways",
+     "t": "A particle starts at $(2,1)$ with velocity $4\\mathbf{i}-\\mathbf{j}$ and acceleration $-\\mathbf{i}+2\\mathbf{j}$. Drag $t$. Blue is the position from $O$. Red is the velocity, drawn at half size. Red always points along the path. Blue does not.",
+     "x": [
+      -1,
+      13
+     ],
+     "y": [
+      -1,
+      12
+     ],
+     "params": [
+      {
+       "name": "t",
+       "label": "t",
+       "min": 0,
+       "max": 4,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "px": "2+4*s-s*s/2",
+       "py": "1-s+s*s",
+       "t": [
+        0,
+        4
+       ],
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": "O"
+      }
+     ],
+     "read": [
+      {
+       "label": "v across",
+       "value": "4-t"
+      },
+      {
+       "label": "v up",
+       "value": "2*t-1"
+      },
+      {
+       "label": "speed",
+       "value": "sqrt((4-t)^2+(2*t-1)^2)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "2+4*t-t*t/2",
+       "dy": "1-t+t*t",
+       "label": "r"
+      },
+      {
+       "x": "2+4*t-t*t/2",
+       "y": "1-t+t*t",
+       "dx": "(4-t)/2",
+       "dy": "(2*t-1)/2",
+       "label": "v"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Constant acceleration",
+     "q": "A particle starts at the point with position vector $(2\\mathbf{i}+\\mathbf{j})$ m, with velocity $(4\\mathbf{i}-\\mathbf{j})$ m s$^{-1}$ and constant acceleration $(-\\mathbf{i}+2\\mathbf{j})$ m s$^{-2}$. (a) Find its speed after 3 s. (b) Find its position vector after 3 s. (c) Find when it moves in the direction of $\\mathbf{i}+3\\mathbf{j}$.",
+     "start": "“Constant acceleration” means these formulas. Speed and direction of motion both need $\\mathbf{v}$.",
+     "lines": [
+      {
+       "w": "\\mathbf{v}=(4\\mathbf{i}-\\mathbf{j})+3(-\\mathbf{i}+2\\mathbf{j})=\\mathbf{i}+5\\mathbf{j}",
+       "kind": "math",
+       "why": "$\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t$.",
+       "mark": "M1"
+      },
+      {
+       "w": "|\\mathbf{v}|=\\sqrt{1+25}=5.10\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Speed is the size of $\\mathbf{v}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathbf{s}=3(4\\mathbf{i}-\\mathbf{j})+\\tfrac92(-\\mathbf{i}+2\\mathbf{j})=7.5\\mathbf{i}+6\\mathbf{j}",
+       "kind": "math",
+       "why": "$\\mathbf{s}=\\mathbf{u}t+\\frac12\\mathbf{a}t^2$, with $\\frac12\\times3^2=\\frac92$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathbf{r}=(2\\mathbf{i}+\\mathbf{j})+(7.5\\mathbf{i}+6\\mathbf{j})=9.5\\mathbf{i}+7\\mathbf{j}",
+       "kind": "math",
+       "why": "Add the starting position. $\\mathbf{s}$ is only the change.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathbf{v}=(4-t)\\mathbf{i}+(2t-1)\\mathbf{j}=k(\\mathbf{i}+3\\mathbf{j})",
+       "kind": "math",
+       "why": "Part (c) is about direction, so the velocity is a multiple.",
+       "mark": "M1"
+      },
+      {
+       "w": "2t-1=3(4-t)\\ \\Rightarrow\\ t=2.6",
+       "kind": "math",
+       "why": "The $\\mathbf{j}$ part is 3 times the $\\mathbf{i}$ part.",
+       "mark": "A1"
+      },
+      {
+       "w": "At $t=2.6$, $\\mathbf{v}=1.4\\mathbf{i}+4.2\\mathbf{j}=1.4(\\mathbf{i}+3\\mathbf{j})$. The multiple is positive, so the direction is right.",
+       "kind": "text",
+       "why": "A negative multiple would mean the opposite direction."
+      }
+     ],
+     "answer": "(a) $5.10$ m s$^{-1}$ (b) $(9.5\\mathbf{i}+7\\mathbf{j})$ m (c) $2.6$ s",
+     "check": "By $\\mathbf{s}=\\frac12(\\mathbf{u}+\\mathbf{v})t$: $\\frac32(5\\mathbf{i}+4\\mathbf{j})=7.5\\mathbf{i}+6\\mathbf{j}$."
+    },
+    {
+     "k": "text",
+     "t": "“Moving parallel to $\\mathbf{j}$” or “moving north” means that the $\\mathbf{i}$ part of $\\mathbf{v}$ is 0. “At rest” means both parts are 0 at the same time. To show that a particle is never at rest, find when one part is 0 and show that the other is not 0 then."
+    },
+    {
+     "k": "text",
+     "t": "If the velocity or force is given as an expression in $t$, the acceleration may change, so the formulas above do not apply. Differentiate or integrate each component instead."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To go from",
+      "to",
+      "do this"
+     ],
+     "rows": [
+      [
+       "position $\\mathbf{r}$",
+       "velocity $\\mathbf{v}$",
+       "differentiate each component"
+      ],
+      [
+       "velocity $\\mathbf{v}$",
+       "acceleration $\\mathbf{a}$",
+       "differentiate each component"
+      ],
+      [
+       "acceleration or velocity",
+       "velocity or position",
+       "integrate each component, and add a constant vector $\\mathbf{c}$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Velocity that changes with time",
+     "q": "A particle has velocity $\\mathbf{v}=(3t^2-6t)\\mathbf{i}+(2t-4)\\mathbf{j}$ m s$^{-1}$ at time $t$ s. At $t=0$ it is at the point $2\\mathbf{j}$. (a) Show that it is at rest once for $t>0$. (b) $\\mathbf{i}$ is east and $\\mathbf{j}$ is north. Find its distance and bearing from $O$ when $t=4$.",
+     "start": "At rest: both parts are 0. For a position, integrate.",
+     "lines": [
+      {
+       "w": "2t-4=0\\ \\Rightarrow\\ t=2",
+       "kind": "math",
+       "why": "Start with the simpler part. It gives the only possible time.",
+       "mark": "M1"
+      },
+      {
+       "w": "3(2)^2-6(2)=0",
+       "kind": "math",
+       "why": "The other part is 0 at the same time, so it is at rest at $t=2$ only.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathbf{r}=(t^3-3t^2)\\mathbf{i}+(t^2-4t)\\mathbf{j}+\\mathbf{c}",
+       "kind": "math",
+       "why": "Integrate each part. The constant is a vector.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=0:\\ \\mathbf{c}=2\\mathbf{j}",
+       "kind": "math",
+       "why": "Use the given position.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=4:\\ \\mathbf{r}=16\\mathbf{i}+2\\mathbf{j}",
+       "kind": "math",
+       "why": "$64-48=16$ and $16-16+2=2$.",
+       "mark": "A1"
+      },
+      {
+       "w": "|\\mathbf{r}|=\\sqrt{256+4}=16.1\\text{ m}",
+       "kind": "math",
+       "why": "The distance from $O$ is the size of $\\mathbf{r}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\tan\\beta=\\tfrac{16}2\\ \\Rightarrow\\ \\beta=82.9^\\circ",
+       "kind": "math",
+       "why": "$\\beta$ is measured from north: east part over north part. The bearing is $083^\\circ$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "(a) $t=2$ (b) $16.1$ m, on a bearing of $083^\\circ$",
+     "check": "Differentiate $\\mathbf{r}$: $(3t^2-6t)\\mathbf{i}+(2t-4)\\mathbf{j}$, which is $\\mathbf{v}$."
+    },
+    {
+     "k": "text",
+     "t": "If a force is asked for, find $\\mathbf{a}$ first and use $\\mathbf{F}=m\\mathbf{a}$. If the size of a force or speed is given, make an equation with squared components, as you did for distances."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Length, distance or unit vector",
+    "asked": "“Find the distance $AB$”, “find the exact magnitude”, “is this a unit vector?”",
+    "do": [
+     "For a distance, find $\\overrightarrow{AB}=\\mathbf{b}-\\mathbf{a}$ first.",
+     "Write a 0 for any missing component.",
+     "Square, add, square root. Leave a surd if it says exact.",
+     "For a unit vector, compare with 1 and state the conclusion."
+    ],
+    "refs": [
+     "p1-jun2023 4(a)",
+     "p1-jun2025 4(a)",
+     "p2-jun2018 2(i)",
+     "p2-jun2022 2(a)",
+     "p2-jun2023 2(a)",
+     "p1-specimen 2(a)",
+     "p2-jun2025 5"
+    ]
+   },
+   {
+    "name": "Between length and direction and components",
+    "asked": "A length and an angle are given, or “find the direction of...”",
+    "do": [
+     "Sketch it, with the angle anticlockwise from the positive $x$-direction.",
+     "To get components use $r\\cos\\theta$ and $r\\sin\\theta$, exactly if asked.",
+     "To get a direction, find the acute angle and then use the quadrant.",
+     "Give the form asked for: $\\mathbf{i}$ and $\\mathbf{j}$, or an angle from $0^\\circ$ to $360^\\circ$."
+    ],
+    "refs": [
+     "p1-jun2019 2(a)(i)",
+     "p1-jun2019 2(a)(ii)",
+     "p1-jun2019 2(b)",
+     "p1-jun2025 4(b)",
+     "p2-jun2024 2"
+    ]
+   },
+   {
+    "name": "Find an unknown from a length or a right angle",
+    "asked": "“$AB=5$”, “$BC=AB$”, “angle $OPB$ is $90^\\\\circ$”, “$P$ is on the circle with diameter $AB$”",
+    "do": [
+     "Write the vectors with the letter in them.",
+     "Write squared lengths, with every component.",
+     "Set up one equation: equal lengths, or Pythagoras with the right hypotenuse.",
+     "Solve, then reject any value that breaks a condition.",
+     "Finish with what was asked, such as a position vector."
+    ],
+    "refs": [
+     "p1-jun2023 4(b)",
+     "p1-jun2025 4(c)",
+     "p2-jun2022 2(b)",
+     "p2-jun2023 2(b)"
+    ]
+   },
+   {
+    "name": "Midpoints, ratios and journeys",
+    "asked": "“$M$ is the midpoint of...”, “$\\overrightarrow{MD}=2\\overrightarrow{BM}$”, “$\\overrightarrow{AD}=\\overrightarrow{BC}$. Find the position vector of $D$”",
+    "do": [
+     "Sketch it.",
+     "Write a route from $O$ in vector letters before any numbers.",
+     "Turn a ratio into a fraction of the whole line.",
+     "Add. If the answer is given, show the step in between."
+    ],
+    "refs": [
+     "p1-jun2019 2(c)",
+     "p1-jun2023 4(c)",
+     "p1-specimen 2(b)",
+     "p2-jun2018 2(ii)",
+     "p1-nov2020 5(a)",
+     "p2-nov2021 9(a)"
+    ]
+   },
+   {
+    "name": "Points in a line, and where lines meet",
+    "asked": "“Explain why $\\overrightarrow{PR}=k(\\\\dots)$”, “determine the ratio”, “hence show that the lines intersect”, “$R$ is on the line $L$ through $O$”",
+    "do": [
+     "Say that the vectors are parallel, so one is a multiple of the other.",
+     "For a meeting point, write its position vector in two ways, or set the unwanted coefficient to 0.",
+     "To show that lines meet, name a point and say that it is on both."
+    ],
+    "refs": [
+     "p1-nov2020 5(b)",
+     "p1-nov2020 5(c)",
+     "p2-nov2021 9(b)",
+     "p3-jun2019 10(c)"
+    ]
+   },
+   {
+    "name": "Name or prove a shape",
+    "asked": "“Show that $ABPQ$ is a parallelogram”, “what type of quadrilateral is it?”",
+    "do": [
+     "Keep the letters in order round the shape.",
+     "For a parallelogram, show that one pair of opposite sides are the same vector.",
+     "Otherwise find the side lengths.",
+     "Write the property in full, with the numbers."
+    ],
+    "refs": [
+     "p1-jun2023 4(d)",
+     "p2-jun2018 2(iii)"
+    ]
+   },
+   {
+    "name": "Say what a vector expression means",
+    "asked": "“State what $|\\mathbf{a}-\\mathbf{b}|$ represents”, “state the centre and radius of $|\\mathbf{p}-\\mathbf{c}|=r$”",
+    "do": [
+     "$|\\mathbf{a}-\\mathbf{b}|$ is the length $AB$. $\\frac12(\\mathbf{a}+\\mathbf{b})$ is the midpoint of $AB$.",
+     "Match the equation with $|\\mathbf{p}-\\mathbf{c}|=r$.",
+     "A radius is a length, so keep the modulus signs.",
+     "Use the points, in capital letters, in your answer."
+    ],
+    "refs": [
+     "p2-nov2020 7(a)",
+     "p2-nov2020 7(b)",
+     "p2-nov2020 7(c)(i)",
+     "p2-nov2020 7(c)(ii)",
+     "p2-nov2020 7(d)"
+    ]
+   },
+   {
+    "name": "Constant acceleration in vectors",
+    "asked": "“A particle moves with constant acceleration $(a\\mathbf{i}+b\\mathbf{j})$...”",
+    "do": [
+     "List $\\mathbf{u}$, $\\mathbf{v}$, $\\mathbf{a}$, $\\mathbf{s}$, $t$ and choose a formula from the booklet.",
+     "Work with whole vectors, in brackets.",
+     "For speed, find $\\mathbf{v}$ and then its magnitude.",
+     "For a position, add the starting position."
+    ],
+    "refs": [
+     "p3-jun2018 8(ii)",
+     "p3-jun2023 8",
+     "p3-jun2024 8(a)",
+     "p3-jun2024 8(b)",
+     "p3-jun2025 7(b)",
+     "p3-nov2020 7(a)"
+    ]
+   },
+   {
+    "name": "Vectors that change with time",
+    "asked": "$\\mathbf{r}$, $\\mathbf{v}$ or $\\mathbf{F}$ is an expression in $t$, with “never stationary”, “moving in the direction of”, “bearing” or “distance from $O$”",
+    "do": [
+     "Differentiate or integrate each component. Add a vector constant when you integrate.",
+     "At rest: both parts are 0 together.",
+     "Direction of motion: $\\mathbf{v}$ is a positive multiple of the given vector.",
+     "Bearing: sketch, then measure clockwise from north."
+    ],
+    "refs": [
+     "p3-jun2019 10(a)",
+     "p3-jun2019 10(b)",
+     "p3-jun2022 12(a)",
+     "p3-jun2022 12(c)",
+     "p3-jun2022 12(d)",
+     "p3-nov2021 13(c)",
+     "p3-specimen 11(a)"
+    ]
+   },
+   {
+    "name": "Resultant of forces",
+    "asked": "“Find the magnitude and direction of the resultant”, “the resultant is parallel to...”, “in equilibrium”",
+    "do": [
+     "Split each force into two perpendicular parts, unless they are already given.",
+     "Include the weight if gravity acts.",
+     "Add the parts.",
+     "Equilibrium: both totals are 0. Parallel: a multiple. Size: Pythagoras. Angle: $\\tan$ on a sketch."
+    ],
+    "refs": [
+     "p3-jun2018 8(i)",
+     "p3-jun2018 10(iii)(a)",
+     "p3-jun2018 10(iii)(b)",
+     "p3-jun2023 10(a)",
+     "p3-jun2023 10(b)",
+     "p3-jun2023 11(b)",
+     "p3-jun2024 9(a)",
+     "p3-nov2020 10(b)(ii)",
+     "p3-nov2021 13(a)",
+     "p3-specimen 9(a)",
+     "p3-specimen 9(b)"
+    ]
+   },
+   {
+    "name": "Speed and direction of a projectile",
+    "asked": "“Find the speed and direction of motion”, or a launch speed and angle in terms of components",
+    "do": [
+     "Find the horizontal and vertical parts of the velocity.",
+     "Speed: Pythagoras on the two parts.",
+     "Direction: $\\tan\\theta=\\dfrac{\\text{vertical}}{\\text{horizontal}}$, and say above or below the horizontal."
+    ],
+    "refs": [
+     "p3-jun2019 8(d)",
+     "p3-jun2022 13(b)",
+     "p3-jun2022 13(c)",
+     "p3-jun2025 11(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "State what $|\\mathbf{a}-\\mathbf{b}|$ means for the points $A$ and $B$",
+    "write": "“The length of the line $AB$.”",
+    "why": "“The magnitude of $\\mathbf{a}-\\mathbf{b}$” only repeats the symbols."
+   },
+   {
+    "for": "State what $\\frac12(\\mathbf{a}+\\mathbf{b})$ means for the points $A$ and $B$",
+    "write": "“The position vector of the midpoint of $AB$.”",
+    "why": "Use capital letters. $\\mathbf{a}$ and $\\mathbf{b}$ are vectors and have no midpoint."
+   },
+   {
+    "for": "Prove a parallelogram",
+    "write": "“$\\overrightarrow{AB}=\\overrightarrow{DC}$, so $AB$ and $DC$ are equal in length and parallel. So $ABCD$ is a parallelogram.”",
+    "why": "“Parallel” alone also fits a trapezium."
+   },
+   {
+    "for": "Prove points are on one line",
+    "write": "“$\\overrightarrow{BC}=3\\overrightarrow{AB}$, so $AB$ and $BC$ are parallel. They share the point $B$, so $A$, $B$ and $C$ are collinear.”",
+    "why": "The multiple, the word parallel, and the common point."
+   },
+   {
+    "for": "Explain why a vector is a multiple of another",
+    "write": "“$P$, $Q$ and $R$ are on a straight line, so $\\overrightarrow{PR}$ is in the same direction as $\\overrightarrow{PQ}$ and is a multiple of it.”",
+    "why": "Saying “parallel” without “multiple” leaves a gap."
+   },
+   {
+    "for": "Show that two lines meet",
+    "write": "“$X$ lies on $OF$ and $X$ lies on $AM$, so the lines intersect at $X$.”",
+    "why": "$\\overrightarrow{OF}=3\\overrightarrow{OX}$ by itself does not say this."
+   },
+   {
+    "for": "Show a particle is never at rest",
+    "write": "“The $\\mathbf{i}$ part is 0 only when $t=4$, and the $\\mathbf{j}$ part is then $7\\\\ne0$. So the velocity is never zero.”",
+    "why": "Both parts would have to be 0 at the same time."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Treating direction as a bearing",
+    "fix": "Measure anticlockwise from the positive $x$-direction, unless the question says bearing.",
+    "refs": [
+     "p1-jun2019 2(a)(i)",
+     "p1-jun2025 4(b)"
+    ]
+   },
+   {
+    "slip": "Using $\\frac12(\\mathbf{b}-\\mathbf{a})$ for the midpoint, or halving a length",
+    "fix": "Average the position vectors: $\\frac12(\\mathbf{a}+\\mathbf{b})$.",
+    "refs": [
+     "p1-jun2023 4(c)",
+     "p2-jun2018 2(ii)"
+    ]
+   },
+   {
+    "slip": "Taking the letters of a shape in the wrong order",
+    "fix": "Go round the shape in the order given, and sketch it.",
+    "refs": [
+     "p1-jun2019 2(c)"
+    ]
+   },
+   {
+    "slip": "Giving the vector when a length was asked for",
+    "fix": "Look for the words length, distance, magnitude and speed. Then use Pythagoras.",
+    "refs": [
+     "p1-jun2023 4(a)",
+     "p2-jun2023 2(a)",
+     "p2-jun2022 2(a)"
+    ]
+   },
+   {
+    "slip": "Losing a component that is 0",
+    "fix": "Write a column of three numbers every time in three dimensions.",
+    "refs": [
+     "p2-jun2022 2(b)"
+    ]
+   },
+   {
+    "slip": "Using the wrong side as the hypotenuse",
+    "fix": "The hypotenuse is opposite the right angle, so it does not include the middle letter.",
+    "refs": [
+     "p2-jun2023 2(b)"
+    ]
+   },
+   {
+    "slip": "Measuring from the origin instead of from the centre of the circle",
+    "fix": "Use $|\\mathbf{p}-\\mathbf{c}|$, not $|\\mathbf{p}|$.",
+    "refs": [
+     "p2-jun2022 2(b)"
+    ]
+   },
+   {
+    "slip": "Stopping at the value of the letter",
+    "fix": "Read the question again. It may want the position vector.",
+    "refs": [
+     "p1-jun2023 4(b)"
+    ]
+   },
+   {
+    "slip": "Showing a multiple but never saying what it proves",
+    "fix": "End with a sentence about the points and lines.",
+    "refs": [
+     "p2-nov2021 9(b)",
+     "p2-jun2018 2(iii)"
+    ]
+   },
+   {
+    "slip": "Making a vector equal to $2\\mathbf{i}-8\\mathbf{j}$ when it is only parallel to it",
+    "fix": "Use $k(2\\mathbf{i}-8\\mathbf{j})$ and find $k$.",
+    "refs": [
+     "p3-jun2019 10(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Find the direction of $-4\\mathbf{i}-3\\mathbf{j}$. What do you do first?",
+   "options": [
+    "Sketch it, to see the quadrant",
+    "Work out $\\sqrt{16+9}$",
+    "Give $\\tan^{-1}\\frac34$ as the answer",
+    "Measure clockwise from north"
+   ],
+   "right": 0,
+   "why": "It points left and down, so the direction is $180^\\circ+36.9^\\circ$.",
+   "wrong": {
+    "1": "That is the magnitude.",
+    "2": "$36.9^\\circ$ is the direction of $4\\mathbf{i}+3\\mathbf{j}$, the opposite way.",
+    "3": "That is a bearing."
+   }
+  },
+  {
+   "q": "$A$ is $(2,0,-1)$ and $B$ is $(5,-4,2)$. How do you start to find the distance $AB$?",
+   "options": [
+    "$\\mathbf{a}+\\mathbf{b}$",
+    "$|\\mathbf{a}|+|\\mathbf{b}|$",
+    "$\\mathbf{b}-\\mathbf{a}$",
+    "$|\\mathbf{b}|-|\\mathbf{a}|$"
+   ],
+   "right": 2,
+   "why": "The vector from $A$ to $B$, then its magnitude.",
+   "wrong": {
+    "0": "Adding does not give the step from $A$ to $B$.",
+    "1": "That is the distance from $A$ to $B$ going through $O$.",
+    "3": "The lengths alone do not know the directions."
+   }
+  },
+  {
+   "q": "Find the vector of magnitude 20 in the direction of $3\\mathbf{i}-4\\mathbf{j}$. What is the first step?",
+   "options": [
+    "Multiply by 20",
+    "Find $|3\\mathbf{i}-4\\mathbf{j}|$",
+    "Find $\\tan^{-1}\\frac43$",
+    "Add 20 to each component"
+   ],
+   "right": 1,
+   "why": "It is 5, so you multiply the vector by $\\frac{20}5=4$.",
+   "wrong": {
+    "0": "That gives a vector of length 100.",
+    "2": "The angle is not needed. The direction is already in the vector.",
+    "3": "That changes the direction."
+   }
+  },
+  {
+   "q": "$OABC$ is a parallelogram. You know $\\mathbf{a}$ and $\\mathbf{b}$. How do you find $\\overrightarrow{OC}$?",
+   "options": [
+    "$\\mathbf{a}+\\mathbf{b}$",
+    "$\\frac12(\\mathbf{a}+\\mathbf{b})$",
+    "$\\mathbf{a}-\\mathbf{b}$",
+    "$\\mathbf{b}-\\mathbf{a}$"
+   ],
+   "right": 3,
+   "why": "The letters go round in order, so $OC$ is opposite $AB$, and $\\overrightarrow{OC}=\\overrightarrow{AB}$.",
+   "wrong": {
+    "0": "This is the fourth corner of $OACB$, a different shape.",
+    "1": "That is the midpoint of $AB$.",
+    "2": "This is $\\overrightarrow{BA}$, which points the wrong way."
+   }
+  },
+  {
+   "q": "$OP:PA=3:2$ on the line $OA$. What is $\\overrightarrow{OP}$?",
+   "options": [
+    "$\\frac35\\mathbf{a}$",
+    "$\\frac32\\mathbf{a}$",
+    "$\\frac23\\mathbf{a}$",
+    "$\\frac25\\mathbf{a}$"
+   ],
+   "right": 0,
+   "why": "There are 5 parts, and $OP$ is 3 of them.",
+   "wrong": {
+    "1": "This is longer than $OA$, so $P$ would not be between $O$ and $A$.",
+    "2": "This compares the two pieces instead of using the whole.",
+    "3": "This is the other piece, $\\overrightarrow{PA}$."
+   }
+  },
+  {
+   "q": "Angle $ACB$ is $90^\\circ$ for three points in three dimensions, and one coordinate is unknown. Which equation do you write?",
+   "options": [
+    "$AB^2+BC^2=AC^2$",
+    "gradient of $AC$ $\\times$ gradient of $BC=-1$",
+    "$AC^2+BC^2=AB^2$",
+    "$AC=BC$"
+   ],
+   "right": 2,
+   "why": "The right angle is at $C$, so $AB$ is the hypotenuse.",
+   "wrong": {
+    "0": "This puts the right angle at $B$.",
+    "1": "There are no gradients in three dimensions.",
+    "3": "This says the sides are equal, not at right angles."
+   }
+  },
+  {
+   "q": "The lines $OQ$ and $BP$ meet at $X$. $\\overrightarrow{OQ}$ and $\\overrightarrow{BP}$ are known in terms of $\\mathbf{a}$ and $\\mathbf{b}$. How do you find $\\overrightarrow{OX}$?",
+   "options": [
+    "Take the midpoint of $OQ$",
+    "Write $\\overrightarrow{OX}$ along each line and compare coefficients",
+    "Set $\\overrightarrow{OQ}=\\overrightarrow{BP}$",
+    "Use Pythagoras"
+   ],
+   "right": 1,
+   "why": "$X$ is on both lines, so both expressions are equal.",
+   "wrong": {
+    "0": "Nothing says that $X$ is halfway.",
+    "2": "Two lines that cross are not equal vectors.",
+    "3": "No lengths or right angles are known."
+   }
+  },
+  {
+   "q": "Show that $ABCD$ is a parallelogram. Which single fact is enough?",
+   "options": [
+    "$AB=DC$",
+    "$AB$ is parallel to $DC$",
+    "$\\overrightarrow{AB}=\\overrightarrow{CD}$",
+    "$\\overrightarrow{AB}=\\overrightarrow{DC}$"
+   ],
+   "right": 3,
+   "why": "Equal vectors are equal in length and parallel.",
+   "wrong": {
+    "0": "Equal lengths need not be parallel.",
+    "1": "A trapezium has this too.",
+    "2": "$C$ to $D$ is the wrong way round. The shape would cross itself."
+   }
+  },
+  {
+   "q": "At time $t$ a particle has velocity $(6-2t)\\mathbf{i}+(t+1)\\mathbf{j}$. When is it moving parallel to $\\mathbf{j}$?",
+   "options": [
+    "When $t+1=0$",
+    "When $6-2t=t+1$",
+    "When $6-2t=0$",
+    "When $|\\mathbf{v}|=0$"
+   ],
+   "right": 2,
+   "why": "There must be no $\\mathbf{i}$ part. Then $t=3$ and $\\mathbf{v}=4\\mathbf{j}$.",
+   "wrong": {
+    "0": "This removes the $\\mathbf{j}$ part, so the motion would be parallel to $\\mathbf{i}$.",
+    "1": "This gives motion parallel to $\\mathbf{i}+\\mathbf{j}$.",
+    "3": "That would mean it is at rest."
+   }
+  },
+  {
+   "q": "A particle has $\\mathbf{u}=2\\mathbf{i}-\\mathbf{j}$ and constant acceleration $\\mathbf{i}+3\\mathbf{j}$. How do you find its speed at $t=4$?",
+   "options": [
+    "Find $\\mathbf{v}=\\mathbf{u}+4\\mathbf{a}$, then $|\\mathbf{v}|$",
+    "Find $|\\mathbf{u}|+4|\\mathbf{a}|$",
+    "Use $v^2=u^2+2as$",
+    "Find $\\mathbf{s}$ and divide by 4"
+   ],
+   "right": 0,
+   "why": "Add the vectors first. Speed is the size of the result.",
+   "wrong": {
+    "1": "You can add sizes like this only when the vectors point the same way.",
+    "2": "There is no such formula for vectors here, and $s$ is not known.",
+    "3": "That is the average velocity, not the velocity at $t=4$."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$\\overrightarrow{AB}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$",
+   "back": "$\\mathbf{b}-\\mathbf{a}$. End minus start.",
+   "status": "learn"
+  },
+  {
+   "front": "Magnitude of $x\\mathbf{i}+y\\mathbf{j}+z\\mathbf{k}$",
+   "back": "$\\sqrt{x^2+y^2+z^2}$",
+   "status": "learn"
+  },
+  {
+   "front": "Direction of a vector",
+   "back": "The angle anticlockwise from the positive $x$-direction, $0^\\circ\\le\\theta<360^\\circ$.",
+   "status": "learn"
+  },
+  {
+   "front": "Components of length $r$ in direction $\\theta$",
+   "back": "$r\\cos\\theta$ and $r\\sin\\theta$",
+   "status": "learn"
+  },
+  {
+   "front": "Unit vector in the direction of $\\mathbf{a}$",
+   "back": "$\\dfrac{1}{|\\mathbf{a}|}\\mathbf{a}$. It has length 1.",
+   "status": "derive"
+  },
+  {
+   "front": "Position vector of the midpoint of $AB$",
+   "back": "$\\frac12(\\mathbf{a}+\\mathbf{b})$",
+   "status": "learn"
+  },
+  {
+   "front": "$P$ on $AB$ with $AP:PB=m:n$",
+   "back": "$\\overrightarrow{OP}=\\mathbf{a}+\\dfrac{m}{m+n}(\\mathbf{b}-\\mathbf{a})$",
+   "status": "derive"
+  },
+  {
+   "front": "Parallel vectors",
+   "back": "One is a multiple of the other: $\\mathbf{a}=k\\mathbf{b}$. The same $k$ for every component.",
+   "status": "learn"
+  },
+  {
+   "front": "How to prove three points are collinear",
+   "back": "Show $\\overrightarrow{AB}=k\\overrightarrow{BC}$, and say that they share the point $B$.",
+   "status": "derive"
+  },
+  {
+   "front": "How to prove a parallelogram $ABCD$",
+   "back": "$\\overrightarrow{AB}=\\overrightarrow{DC}$: equal in length and parallel.",
+   "status": "derive"
+  },
+  {
+   "front": "$|\\mathbf{p}-\\mathbf{c}|=r$",
+   "back": "A circle with centre $\\mathbf{c}$ and radius $r$.",
+   "status": "derive"
+  },
+  {
+   "front": "Right angle in three dimensions",
+   "back": "Pythagoras with squared lengths. The hypotenuse is opposite the right angle.",
+   "status": "derive"
+  },
+  {
+   "front": "Vector formulas for constant acceleration",
+   "back": "$\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t$, $\\mathbf{s}=\\mathbf{u}t+\\frac12\\mathbf{a}t^2$, $\\mathbf{s}=\\frac12(\\mathbf{u}+\\mathbf{v})t$, $\\mathbf{s}=\\mathbf{v}t-\\frac12\\mathbf{a}t^2$",
+   "status": "given"
+  },
+  {
+   "front": "Direction of motion",
+   "back": "The direction of $\\mathbf{v}$. To move in the direction of $\\mathbf{d}$, $\\mathbf{v}=k\\mathbf{d}$ with $k>0$.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2019 2(a)(i)": [
+   "direction"
+  ],
+  "p1-jun2019 2(a)(ii)": [
+   "direction"
+  ],
+  "p1-jun2019 2(b)": [
+   "direction"
+  ],
+  "p1-jun2025 4(b)": [
+   "direction"
+  ],
+  "p2-jun2024 2": [
+   "direction"
+  ],
+  "p3-jun2022 13(b)": [
+   "direction"
+  ],
+  "p1-jun2025 4(a)": [
+   "size"
+  ],
+  "p2-jun2023 2(a)": [
+   "size"
+  ],
+  "p3-jun2019 8(d)": [
+   "size"
+  ],
+  "p3-jun2022 13(c)": [
+   "size"
+  ],
+  "p3-jun2025 11(c)": [
+   "size",
+   "direction",
+   "motion"
+  ],
+  "p3-jun2026 13(b)": [
+   "size",
+   "direction",
+   "motion"
+  ],
+  "p1-jun2019 2(c)": [
+   "shapes"
+  ],
+  "p1-jun2023 4(d)": [
+   "shapes"
+  ],
+  "p2-jun2018 2(iii)": [
+   "shapes"
+  ],
+  "p1-specimen 2(b)": [
+   "points",
+   "shapes"
+  ],
+  "p1-jun2023 4(a)": [
+   "position"
+  ],
+  "p1-jun2023 4(b)": [
+   "position"
+  ],
+  "p1-jun2025 4(c)": [
+   "position"
+  ],
+  "p2-jun2018 2(i)": [
+   "position"
+  ],
+  "p2-jun2022 2(a)": [
+   "position"
+  ],
+  "p2-jun2025 5": [
+   "position"
+  ],
+  "p1-jun2023 4(c)": [
+   "points"
+  ],
+  "p2-jun2018 2(ii)": [
+   "points"
+  ],
+  "p1-specimen 2(a)": [
+   "points",
+   "size"
+  ],
+  "p2-nov2020 7(b)": [
+   "points",
+   "rightangle"
+  ],
+  "p1-jun2026 3(a)": [
+   "add",
+   "position"
+  ],
+  "p1-jun2026 3(b)(i)": [
+   "position",
+   "letters"
+  ],
+  "p1-jun2026 3(b)(ii)": [
+   "parallel",
+   "shapes"
+  ],
+  "p1-nov2020 5(a)": [
+   "letters"
+  ],
+  "p1-nov2020 5(c)": [
+   "letters"
+  ],
+  "p2-nov2021 9(b)": [
+   "letters"
+  ],
+  "p1-nov2020 5(b)": [
+   "letters",
+   "parallel"
+  ],
+  "p2-nov2021 9(a)": [
+   "points",
+   "letters"
+  ],
+  "p2-jun2022 2(b)": [
+   "rightangle"
+  ],
+  "p2-jun2023 2(b)": [
+   "rightangle"
+  ],
+  "p2-nov2020 7(c)(i)": [
+   "rightangle"
+  ],
+  "p2-nov2020 7(c)(ii)": [
+   "rightangle"
+  ],
+  "p2-nov2020 7(d)": [
+   "rightangle"
+  ],
+  "p2-nov2020 7(a)": [
+   "position",
+   "rightangle"
+  ],
+  "p3-jun2018 8(i)": [
+   "forces"
+  ],
+  "p3-jun2018 10(iii)(a)": [
+   "forces"
+  ],
+  "p3-jun2023 10(b)": [
+   "forces"
+  ],
+  "p3-nov2021 13(a)": [
+   "forces"
+  ],
+  "p3-specimen 9(a)": [
+   "forces"
+  ],
+  "p3-jun2023 11(b)": [
+   "forces"
+  ],
+  "p3-jun2018 10(iii)(b)": [
+   "forces",
+   "direction"
+  ],
+  "p3-jun2024 9(a)": [
+   "forces",
+   "direction"
+  ],
+  "p3-nov2020 10(b)(ii)": [
+   "forces",
+   "direction"
+  ],
+  "p3-specimen 9(b)": [
+   "forces",
+   "direction"
+  ],
+  "p3-jun2023 10(a)": [
+   "forces",
+   "parallel"
+  ],
+  "p3-jun2018 8(ii)": [
+   "motion"
+  ],
+  "p3-jun2019 10(b)": [
+   "motion"
+  ],
+  "p3-jun2022 12(a)": [
+   "motion"
+  ],
+  "p3-jun2023 8": [
+   "motion"
+  ],
+  "p3-jun2024 8(a)": [
+   "motion"
+  ],
+  "p3-jun2024 8(b)": [
+   "motion"
+  ],
+  "p3-jun2025 7(b)": [
+   "motion"
+  ],
+  "p3-jun2026 9(b)": [
+   "motion"
+  ],
+  "p3-nov2020 7(a)": [
+   "motion"
+  ],
+  "p3-nov2021 13(c)": [
+   "motion"
+  ],
+  "p3-jun2019 10(c)": [
+   "parallel"
+  ],
+  "p3-jun2019 10(a)": [
+   "motion",
+   "forces"
+  ],
+  "p3-jun2022 12(c)": [
+   "motion",
+   "forces"
+  ],
+  "p3-jun2026 9(c)": [
+   "motion",
+   "forces"
+  ],
+  "p3-jun2022 12(d)": [
+   "motion",
+   "direction"
+  ],
+  "p3-specimen 11(a)": [
+   "motion",
+   "direction"
+  ]
+ }
+}

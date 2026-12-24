@@ -1,0 +1,3440 @@
+{
+ "id": "numerical",
+ "title": "Numerical methods",
+ "intro": "Many equations cannot be solved exactly, and many functions cannot be integrated exactly. This page shows how to get a decimal answer as accurate as you like, and how to prove how accurate it is.",
+ "before": [
+  {
+   "topic": "diffrules",
+   "what": "Differentiating $\\mathrm{e}^{kx}$, $\\ln x$, $\\sin x$, $\\cos x$ and $\\tan x$, with the chain, product and quotient rules."
+  },
+  {
+   "topic": "int",
+   "what": "$\\displaystyle\\int_a^b y\\,\\mathrm{d}x$ is the area between a curve above the $x$-axis and the axis, from $x=a$ to $x=b$."
+  },
+  {
+   "topic": "curves",
+   "what": "Convex means the gradient is increasing, so $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\ge0$. Concave means it is decreasing. The change happens at a point of inflection."
+  },
+  {
+   "topic": "radians",
+   "what": "Radians, exact trig values, and the small angle approximation $\\sin\\theta\\approx\\theta$."
+  },
+  {
+   "topic": "functions",
+   "what": "Inverse functions, and why their graphs are reflections in $y=x$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "zero",
+   "title": "Trapping a root with a change of sign",
+   "codes": [
+    "1.09a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You can solve $x^2-4x+1=0$ exactly. You cannot do that with $3\\cos x=x$: no rearranging leaves $x$ alone on one side. A numerical method finds the answer as a decimal instead. The first step is to trap it between two numbers."
+    },
+    {
+     "k": "def",
+     "term": "Root",
+     "t": "A root of $\\mathrm{f}(x)=0$ is a value of $x$ that makes $\\mathrm{f}(x)$ equal 0. On a graph it is where $y=\\mathrm{f}(x)$ meets the $x$-axis."
+    },
+    {
+     "k": "def",
+     "term": "Continuous",
+     "t": "A function is continuous on an interval if its graph there has no breaks or jumps. You could draw it without lifting the pen."
+    },
+    {
+     "k": "result",
+     "name": "Change of sign",
+     "tex": "\\mathrm{f}\\text{ continuous on }[a,b]\\text{, and }\\mathrm{f}(a),\\ \\mathrm{f}(b)\\text{ of opposite sign}\\ \\Rightarrow\\ \\text{a root lies between }a\\text{ and }b",
+     "t": "A graph with no breaks cannot pass from below the axis to above it without meeting it on the way. Both conditions are needed.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "The test looks for $\\mathrm{f}(x)=0$, so the equation must have 0 on one side. Move everything over before you put any numbers in."
+    },
+    {
+     "k": "example",
+     "title": "Show that a root lies in an interval",
+     "q": "Show that the equation $3\\cos x=x$, with $x$ in radians, has a root between $1.1$ and $1.2$.",
+     "start": "“Has a root between” is the signal for a change of sign. Neither side is 0 yet, so subtract $x$ first.",
+     "lines": [
+      {
+       "w": "\\text{Let }\\mathrm{f}(x)=3\\cos x-x",
+       "kind": "math",
+       "why": "The root of the equation is where $\\mathrm{f}(x)=0$. Give the function a name, so you can refer to it."
+      },
+      {
+       "w": "\\mathrm{f}(1.1)=3\\cos1.1-1.1=0.2608",
+       "kind": "math",
+       "why": "Set the calculator to radians. Write the value, not only its sign.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}(1.2)=3\\cos1.2-1.2=-0.1129",
+       "kind": "math",
+       "why": "Now the other end of the interval."
+      },
+      {
+       "w": "$\\mathrm{f}(1.1)>0$ and $\\mathrm{f}(1.2)<0$. There is a change of sign and $\\mathrm{f}$ is continuous, so there is a root between $1.1$ and $1.2$.",
+       "kind": "text",
+       "why": "Four things: the signs, the words “change of sign”, continuous, and the conclusion you were asked for.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "Compare the two sides. At $1.1$, $3\\cos x=1.36$ is more than $x$. At $1.2$ it is $1.09$, less than $x$. So they are equal somewhere between."
+    },
+    {
+     "k": "trap",
+     "wrong": "Working out $3\\cos1.1=1.36$ and $3\\cos1.2=1.09$, then looking for a change of sign",
+     "right": "Work out $3\\cos x-x$ at each end",
+     "why": "$3\\cos x$ is never 0 here. The root is where it equals $x$, so you must compare the two sides."
+    },
+    {
+     "k": "text",
+     "t": "Choose $\\mathrm{f}$ to match what you want to find. For where a curve meets the $x$-axis, use $y$ itself. For a stationary point, use $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. For a point where the gradient is 2, use $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-2$. For where two curves meet, subtract one from the other."
+    },
+    {
+     "k": "trap",
+     "wrong": "Leaving the calculator in degrees",
+     "right": "Use radians whenever a trig function is mixed with plain numbers or calculus",
+     "why": "In degrees $3\\cos1.1-1.1$ is $1.90$ and $3\\cos1.2-1.2$ is $1.80$, so you see no change of sign. On the fx-991CW press [SETTINGS], then Calc Settings, Angle Unit, Radian. A small R shows at the top."
+    }
+   ]
+  },
+  {
+   "id": "accuracy",
+   "title": "Finding and proving a rounded answer",
+   "codes": [
+    "1.09a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To say a root is $1.170$ to 3 decimal places is to say that it rounds to $1.170$. The numbers that round to $1.170$ run from $1.1695$ up to $1.1705$. So trap the root between those two numbers and the rounding is proved."
+    },
+    {
+     "k": "result",
+     "name": "Bounds for a rounded answer",
+     "tex": "\\text{rounded value}\\ \\pm\\ \\text{half of one unit in its last place}",
+     "t": "For 3 decimal places the last place is worth $0.001$, so go $0.0005$ each way. For 4 significant figures, find the last figure given and do the same.",
+     "status": "derive"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Claimed root",
+      "Test at",
+      "and at"
+     ],
+     "rows": [
+      [
+       "$0.79$ (2 d.p.)",
+       "$0.785$",
+       "$0.795$"
+      ],
+      [
+       "$2.4$ (1 d.p.)",
+       "$2.35$",
+       "$2.45$"
+      ],
+      [
+       "$-1.36$ (2 d.p.)",
+       "$-1.365$",
+       "$-1.355$"
+      ],
+      [
+       "$13.62$ (4 s.f.)",
+       "$13.615$",
+       "$13.625$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Verify a root",
+     "q": "Show that the root of $3\\cos x=x$ near $1.2$ is $1.170$, correct to 3 decimal places.",
+     "start": "“Correct to 3 decimal places” gives you the interval. Then it is the same change of sign test.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=3\\cos x-x",
+       "kind": "math",
+       "why": "Zero on one side, as before."
+      },
+      {
+       "w": "1.1695\\le\\text{root}<1.1705",
+       "kind": "math",
+       "why": "These are the numbers that round to $1.170$."
+      },
+      {
+       "w": "\\mathrm{f}(1.1695)=0.0023",
+       "kind": "math",
+       "why": "Lower bound, in radians.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}(1.1705)=-0.0014",
+       "kind": "math",
+       "why": "Upper bound. One significant figure is enough for the value, but it must be right.",
+       "mark": "A1"
+      },
+      {
+       "w": "There is a change of sign and $\\mathrm{f}$ is continuous, so the root lies between $1.1695$ and $1.1705$. Every number between these rounds to $1.170$, so the root is $1.170$ to 3 decimal places.",
+       "kind": "text",
+       "why": "The last sentence links the interval to the accuracy. Without it the proof is not finished.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "The root is $1.17012\\ldots$, which is inside the interval."
+    },
+    {
+     "k": "trap",
+     "wrong": "Testing $1.169$ and $1.171$",
+     "right": "Test $1.1695$ and $1.1705$",
+     "why": "The wider interval also contains numbers such as $1.1692$, which rounds to $1.169$. So it does not prove the answer."
+    },
+    {
+     "k": "text",
+     "t": "The values at the bounds can be tiny. A display of $-2.9\\times10^{-5}$ means $-0.000029$. It is negative, and that is what matters."
+    },
+    {
+     "k": "text",
+     "t": "If you are told to use a change of sign to find the root, not only to check it, keep narrowing the interval. The size of $\\mathrm{f}(x)$ is a hint about where to look next. It does not prove anything."
+    },
+    {
+     "k": "example",
+     "title": "Hunt for a root",
+     "q": "Use the sign change method to find, to 2 decimal places, the root of $\\ln x+x^2-3=0$ that lies between 1 and 2.",
+     "start": "Zero is already on one side. Narrow the interval to one decimal place, then to two, then finish with rounding bounds.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(1)=-2,\\qquad\\mathrm{f}(2)=1.693",
+       "kind": "math",
+       "why": "A change of sign, and $\\ln x+x^2-3$ is continuous for $x>0$. So a root is in here.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}(1.5)=-0.345,\\qquad\\mathrm{f}(1.6)=0.030",
+       "kind": "math",
+       "why": "Try values between. The root is in $1.5$ to $1.6$, and $\\mathrm{f}$ is far closer to 0 at $1.6$."
+      },
+      {
+       "w": "\\mathrm{f}(1.59)=-0.0082",
+       "kind": "math",
+       "why": "So the root is between $1.59$ and $1.60$. It could still round to either."
+      },
+      {
+       "w": "\\mathrm{f}(1.595)=0.0109",
+       "kind": "math",
+       "why": "The halfway value decides it. The sign changes between $1.59$ and $1.595$.",
+       "mark": "A1"
+      },
+      {
+       "w": "$\\mathrm{f}$ is continuous and changes sign between $1.59$ and $1.595$. All the numbers between them round to $1.59$, so the root is $1.59$ to 2 decimal places.",
+       "kind": "text",
+       "why": "Any interval inside $1.585$ to $1.595$ would do.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$x=1.59$ (2 d.p.)",
+     "check": "The root is $1.5921\\ldots$"
+    },
+    {
+     "k": "text",
+     "t": "The Table app on the fx-991CW is quick for this. Press [HOME], choose Table, then [TOOLS] and Define f(x)/g(x). Set the range with [TOOLS], Table Range. Start at 1, end at 2, step $0.1$, then narrow it. Copy the values that show the change of sign."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the first estimate comes from an approximation. If the root is a small angle, replace $\\sin\\theta$ by $\\theta$. For example $4\\sin\\theta=1-6\\theta$ becomes $4\\theta=1-6\\theta$, so $\\theta\\approx0.1$. To say how accurate that is, compare it with the true root, $0.1001$ (4 d.p.). They agree to 3 decimal places: both round to $0.100$."
+    }
+   ]
+  },
+  {
+   "id": "signfail",
+   "title": "When change of sign fails",
+   "codes": [
+    "1.09b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The test needs a continuous graph that actually crosses the axis, once, between your two values. Break any part of that and it can mislead you, in either direction."
+    },
+    {
+     "k": "graph",
+     "title": "Two roots, one root, no roots",
+     "t": "Drag $c$ from 1 to 3 and watch between $x=0$ and $x=2$. At $c=1$ there are two roots there. At $c=2$ the curve touches the axis once. At $c=3$ there are none. The two readings stay positive all the way through, so testing 0 and 2 cannot tell these apart.",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -3,
+      6
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": 1,
+       "max": 3,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x+c",
+       "label": "y = f(x)"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "c",
+       "label": "x = 0"
+      },
+      {
+       "x": "2",
+       "y": "2+c",
+       "label": "x = 2"
+      }
+     ],
+     "read": [
+      {
+       "label": "f(0)",
+       "value": "c"
+      },
+      {
+       "label": "f(2)",
+       "value": "2+c"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the graph does",
+      "What the test shows",
+      "What is true"
+     ],
+     "rows": [
+      [
+       "Touches the $x$-axis, as at a repeated root",
+       "Same sign on both sides",
+       "There is a root, but the test misses it"
+      ],
+      [
+       "Crosses twice between your values",
+       "Same sign at both ends",
+       "There are two roots, and the test misses both"
+      ],
+      [
+       "Has a vertical asymptote between your values",
+       "Can change sign",
+       "There may be no root there at all"
+      ],
+      [
+       "Crosses, and also has an asymptote between your values",
+       "Can have the same sign at both ends",
+       "There is a root, and the test misses it"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A change of sign with no root",
+     "q": "$\\mathrm{f}(x)=\\dfrac{1}{x-2}$. Show that $\\mathrm{f}(1)$ and $\\mathrm{f}(3)$ have opposite signs. Explain why this does not mean that $\\mathrm{f}(x)=0$ has a root between 1 and 3.",
+     "start": "Work out the values, then check the condition people forget: is $\\mathrm{f}$ continuous here?",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(1)=\\dfrac1{-1}=-1,\\qquad\\mathrm{f}(3)=\\dfrac11=1",
+       "kind": "math",
+       "why": "Opposite signs."
+      },
+      {
+       "w": "$\\mathrm{f}$ is not defined at $x=2$. The graph has a vertical asymptote there, between 1 and 3, so $\\mathrm{f}$ is not continuous on the interval and the test does not apply.",
+       "kind": "text",
+       "why": "Name the break and say that it is inside the interval. Both matter."
+      }
+     ],
+     "answer": "The graph jumps from below the axis to above it at $x=2$ without meeting it",
+     "check": "A fraction is 0 only when its top is 0. Here the top is 1, so there is no root anywhere."
+    },
+    {
+     "k": "text",
+     "t": "When you explain a failure, talk about the sign of $\\mathrm{f}(x)$. “The curve touches the axis” describes the picture. Add what it does to the test: $\\mathrm{f}(x)$ is positive on both sides of the root, so there is no change of sign."
+    },
+    {
+     "k": "trap",
+     "wrong": "The gradient does not change sign, so the method fails",
+     "right": "$\\mathrm{f}(x)$ does not change sign, so the method fails",
+     "why": "The test is about the height of the curve. At a point where a curve touches the axis the gradient usually does change sign."
+    }
+   ]
+  },
+  {
+   "id": "rearrange",
+   "title": "Rearranging into x = g(x)",
+   "codes": [
+    "1.09c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The next method needs the equation written with a single $x$ on the left and everything else, including more $x$ terms, on the right. This form is called $x=\\mathrm{g}(x)$. Getting there does not solve the equation. It sets up a formula you can repeat."
+    },
+    {
+     "k": "text",
+     "t": "Look at the target, or decide which $x$ you will leave on the left. Then undo what has been done to that $x$, outermost operation first."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To undo",
+      "Do this to both sides"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{e}^{\\ldots}$",
+       "take $\\ln$"
+      ],
+      [
+       "$\\ln(\\ldots)$",
+       "raise $\\mathrm{e}$ to each side"
+      ],
+      [
+       "$\\sin^{-1}(\\ldots)$, also written $\\arcsin(\\ldots)$",
+       "take $\\sin$"
+      ],
+      [
+       "$\\sin(\\ldots)$",
+       "take $\\sin^{-1}$"
+      ],
+      [
+       "$(\\ldots)^2$ and $(\\ldots)^3$",
+       "square root (choose the sign) and cube root"
+      ],
+      [
+       "Two terms that share a factor",
+       "factorise, then divide by the bracket"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reach a given form",
+     "q": "Show that $\\mathrm{e}^{2x}+3x-8=0$ can be written as $x=\\frac12\\ln(8-3x)$.",
+     "start": "The target has $\\ln$, so the $x$ to free is the one in the power. Get $\\mathrm{e}^{2x}$ alone first.",
+     "lines": [
+      {
+       "w": "\\mathrm{e}^{2x}=8-3x",
+       "kind": "math",
+       "why": "Subtract $3x$ and add 8, so the exponential is on its own."
+      },
+      {
+       "w": "2x=\\ln(8-3x)",
+       "kind": "math",
+       "why": "Take $\\ln$ of both sides. It undoes $\\mathrm{e}$."
+      },
+      {
+       "w": "x=\\tfrac12\\ln(8-3x)",
+       "kind": "math",
+       "why": "Divide by 2."
+      }
+     ],
+     "answer": "As required",
+     "check": "Going back: double, raise $\\mathrm{e}$ to each side, and you have $\\mathrm{e}^{2x}=8-3x$ again."
+    },
+    {
+     "k": "example",
+     "title": "Undo an inverse trig function",
+     "q": "The equation $3\\arctan(x-1)=2-x$ can be written as $x=p+\\tan(q+rx)$. Find $p$, $q$ and $r$.",
+     "start": "$\\arctan$ is another way to write $\\tan^{-1}$. Get it alone before you take $\\tan$.",
+     "lines": [
+      {
+       "w": "\\arctan(x-1)=\\dfrac{2-x}{3}",
+       "kind": "math",
+       "why": "Divide by 3 first. While the 3 is still multiplying, $\\tan$ does not undo anything."
+      },
+      {
+       "w": "x-1=\\tan\\left(\\dfrac{2-x}{3}\\right)",
+       "kind": "math",
+       "why": "Take $\\tan$ of both sides."
+      },
+      {
+       "w": "x=1+\\tan\\left(\\tfrac23-\\tfrac13x\\right)",
+       "kind": "math",
+       "why": "Add 1, and split the fraction to match the form."
+      }
+     ],
+     "answer": "$p=1$, $q=\\frac23$, $r=-\\frac13$",
+     "check": "The root is $1.25394$. Then $\\tan(\\frac23-0.41798)=\\tan0.24869=0.2539$, and adding 1 gives $1.2539$."
+    },
+    {
+     "k": "example",
+     "title": "Factorise, then choose a sign",
+     "q": "Show that the positive root of $x^3+4x^2-10=0$ satisfies $x=\\sqrt{\\dfrac{10}{x+4}}$.",
+     "start": "The target has $x+4$ underneath, so look for a common factor that leaves $x+4$.",
+     "lines": [
+      {
+       "w": "x^3+4x^2=10",
+       "kind": "math",
+       "why": "Move the constant."
+      },
+      {
+       "w": "x^2(x+4)=10",
+       "kind": "math",
+       "why": "$x^2$ is a factor of both terms."
+      },
+      {
+       "w": "x^2=\\dfrac{10}{x+4}",
+       "kind": "math",
+       "why": "Divide by the bracket, which is not 0 when $x$ is positive."
+      },
+      {
+       "w": "x=\\sqrt{\\dfrac{10}{x+4}}",
+       "kind": "math",
+       "why": "Square root. Take the positive one because the root you want is positive."
+      }
+     ],
+     "answer": "As required",
+     "check": "The root is $1.36523$, and $\\sqrt{10\\div5.36523}=1.36523$."
+    },
+    {
+     "k": "text",
+     "t": "One equation has many such forms. From $\\mathrm{e}^{2x}+3x-8=0$ you could also free the other $x$, which gives $x=\\frac13(8-\\mathrm{e}^{2x})$. All are true at the root. Not all of them work as a method, and you will see how to tell."
+    }
+   ]
+  },
+  {
+   "id": "iterate",
+   "title": "Repeating a formula to find a root",
+   "codes": [
+    "1.09c",
+    "1.09d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take $x=2+\\ln x$. Guess $x=3$ and put it into the right side: $2+\\ln3=3.0986$. That is not 3, so 3 is not the root. Now put $3.0986$ in: $3.1310$. Again: $3.1413$. The numbers are settling down."
+    },
+    {
+     "k": "def",
+     "term": "Iteration",
+     "t": "Using the same formula again and again, each time on the last answer. It is written $x_{n+1}=\\mathrm{g}(x_n)$. Here $x_n$ is the value you have now and $x_{n+1}$ is the next one. Each value is called an iterate."
+    },
+    {
+     "k": "derive",
+     "title": "Why the settled value is a root",
+     "lines": [
+      {
+       "w": "x_{n+1}=\\mathrm{g}(x_n)",
+       "kind": "math",
+       "why": "The rule you repeat."
+      },
+      {
+       "w": "x_n\\to\\alpha\\quad\\text{and}\\quad x_{n+1}\\to\\alpha",
+       "kind": "math",
+       "why": "Suppose the values settle on a number $\\alpha$. Then the next value settles on the same number."
+      },
+      {
+       "w": "\\alpha=\\mathrm{g}(\\alpha)",
+       "kind": "math",
+       "why": "So $\\alpha$ fits $x=\\mathrm{g}(x)$ exactly. This needs $\\mathrm{g}$ to be continuous there."
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "On the fx-991CW",
+     "items": [
+      "If the formula has a trig function, set radians.",
+      "Set decimals: [SETTINGS], Calc Settings, Input/Output, MathI/DecimalO.",
+      "Type the starting value and press [EXE]. It is now stored in Ans.",
+      "Type the formula with [Ans] wherever you see $x_n$. Press [EXE].",
+      "Keep pressing [EXE]. Each press gives the next iterate. Write every one down."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Iterate to a given accuracy",
+     "q": "Use $x_{n+1}=2+\\ln x_n$ with $x_1=3$ to find a root of $x=2+\\ln x$ to 4 significant figures. Show the result of each iteration.",
+     "start": "The formula and the start are given. Write more figures than you need, and stop when the rounded value has settled.",
+     "lines": [
+      {
+       "w": "x_2=2+\\ln3=3.09861",
+       "kind": "math",
+       "why": "Type 3 [EXE], then $2+\\ln(\\text{Ans})$ [EXE].",
+       "mark": "B1"
+      },
+      {
+       "w": "x_3=3.13095,\\quad x_4=3.14134,\\quad x_5=3.14465",
+       "kind": "math",
+       "why": "To 4 s.f. these are still changing: $3.131$, $3.141$, $3.145$.",
+       "mark": "M1"
+      },
+      {
+       "w": "x_6=3.14570,\\quad x_7=3.14604,\\quad x_8=3.14614",
+       "kind": "math",
+       "why": "All three round to $3.146$. The steps are now about $0.0001$ and shrinking."
+      },
+      {
+       "w": "The root is $x=3.146$ to 4 significant figures.",
+       "kind": "text",
+       "why": "Say it about $x$, the root. Ending with “$x_8=3.146$” can lose the mark, because $x_8$ is only one of the iterates.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=3.146$ (4 s.f.)",
+     "check": "$2+\\ln3.1455=3.14597$ is more than $3.1455$, and $2+\\ln3.1465=3.14629$ is less than $3.1465$. So the root is between them."
+    },
+    {
+     "k": "trap",
+     "wrong": "Stopping at the first value that looks right",
+     "right": "Go on until at least two iterates in a row agree to the accuracy asked, and the steps are shrinking",
+     "why": "Iterates that jump above and below the root can round to $1.18$, then $1.17$, then $1.18$ before they settle."
+    },
+    {
+     "k": "text",
+     "t": "If no starting value is given, use the interval from an earlier part or a sketch. Do not swap to a different method when a formula is named, even if you like it better."
+    },
+    {
+     "k": "example",
+     "title": "The exact limit",
+     "q": "The iteration $x_{n+1}=\\sqrt{2x_n+7}$, with $x_1=4$, converges to $\\alpha$. Find the exact value of $\\alpha$.",
+     "start": "“Converges” means the values settle, so $\\alpha$ fits the formula exactly. No iterating is needed.",
+     "lines": [
+      {
+       "w": "\\alpha=\\sqrt{2\\alpha+7}",
+       "kind": "math",
+       "why": "Replace both $x_{n+1}$ and $x_n$ with $\\alpha$."
+      },
+      {
+       "w": "\\alpha^2-2\\alpha-7=0",
+       "kind": "math",
+       "why": "Square both sides and collect the terms."
+      },
+      {
+       "w": "\\alpha=\\dfrac{2\\pm\\sqrt{4+28}}{2}=1\\pm2\\sqrt2",
+       "kind": "math",
+       "why": "Quadratic formula, and $\\sqrt{32}=4\\sqrt2$."
+      },
+      {
+       "w": "\\alpha=1+2\\sqrt2",
+       "kind": "math",
+       "why": "A square root is never negative, so $\\alpha$ is positive."
+      }
+     ],
+     "answer": "$\\alpha=1+2\\sqrt2$",
+     "check": "$1+2\\sqrt2=3.8284$, and from 4 the iterates are $3.8730$, $3.8400$, $3.8314$, $3.8292$."
+    },
+    {
+     "k": "beyond",
+     "t": "Two iterates agreeing is the rule the exam uses for stopping. It is not a proof. If an iteration creeps along very slowly, two values can agree to 3 decimal places while the root is still further away. A change of sign at the rounding bounds is a proof."
+    }
+   ]
+  },
+  {
+   "id": "diagrams",
+   "title": "Staircase and cobweb diagrams",
+   "codes": [
+    "1.09c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The root of $x=\\mathrm{g}(x)$ is where the curve $y=\\mathrm{g}(x)$ meets the line $y=x$. The iteration can be drawn on that picture. It shows whether the values approach the root, and how."
+    },
+    {
+     "k": "steps",
+     "title": "To draw the diagram",
+     "items": [
+      "Draw $y=\\mathrm{g}(x)$ and the line $y=x$. Without the line there is no root to aim at.",
+      "Mark $x_1$ on the $x$-axis. Go vertically to the curve. Its height there is $\\mathrm{g}(x_1)$, which is $x_2$.",
+      "Go horizontally to the line $y=x$. On that line the two coordinates are equal, so you are now above $x_2$ on the $x$-axis.",
+      "Repeat: vertically to the curve, horizontally to the line. Draw at least two or three steps, and mark $x_2$ and $x_3$ on the $x$-axis."
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "A staircase: $x_{n+1}=2+\\ln x_n$",
+     "t": "Drag $x_1$. From the left the steps climb to the root, $3.146$. From the right they come down to it. Either way every value stays on the same side of the root as the one before. The line and curve also cross near $0.16$, but the steps never go there.",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x₁",
+       "min": 0.5,
+       "max": 5.5,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "2+ln(x)",
+       "label": "y = g(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "label": "y = x",
+       "color": "ink"
+      },
+      {
+       "px": "a",
+       "py": "(0)+(((2+ln(a)))-(0))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(a)+(((2+ln(a)))-(a))*t",
+       "py": "(2+ln(a))",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+ln(a))",
+       "py": "((2+ln(a)))+(((2+ln((2+ln(a)))))-((2+ln(a))))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+ln(a)))+(((2+ln((2+ln(a)))))-((2+ln(a))))*t",
+       "py": "(2+ln((2+ln(a))))",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+ln((2+ln(a))))",
+       "py": "((2+ln((2+ln(a)))))+(((2+ln((2+ln((2+ln(a)))))))-((2+ln((2+ln(a))))))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+ln((2+ln(a)))))+(((2+ln((2+ln((2+ln(a)))))))-((2+ln((2+ln(a))))))*t",
+       "py": "(2+ln((2+ln((2+ln(a))))))",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+ln((2+ln((2+ln(a))))))",
+       "py": "((2+ln((2+ln((2+ln(a)))))))+(((2+ln((2+ln((2+ln((2+ln(a)))))))))-((2+ln((2+ln((2+ln(a))))))))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+ln((2+ln((2+ln(a)))))))+(((2+ln((2+ln((2+ln((2+ln(a)))))))))-((2+ln((2+ln((2+ln(a))))))))*t",
+       "py": "(2+ln((2+ln((2+ln((2+ln(a))))))))",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+ln((2+ln((2+ln((2+ln(a))))))))",
+       "py": "((2+ln((2+ln((2+ln((2+ln(a)))))))))+(((2+ln((2+ln((2+ln((2+ln((2+ln(a)))))))))))-((2+ln((2+ln((2+ln((2+ln(a))))))))))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+ln((2+ln((2+ln((2+ln(a)))))))))+(((2+ln((2+ln((2+ln((2+ln((2+ln(a)))))))))))-((2+ln((2+ln((2+ln((2+ln(a))))))))))*t",
+       "py": "(2+ln((2+ln((2+ln((2+ln((2+ln(a))))))))))",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "3.1462",
+       "y": "3.1462",
+       "label": "root"
+      }
+     ],
+     "read": [
+      {
+       "label": "x₂",
+       "value": "2+ln(a)"
+      },
+      {
+       "label": "x₃",
+       "value": "2+ln(2+ln(a))"
+      },
+      {
+       "label": "x₄",
+       "value": "2+ln(2+ln(2+ln(a)))"
+      }
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "A cobweb: $x_{n+1}=\\sqrt[3]{7-2x_n}$",
+     "t": "Here the curve slopes down. Drag $x_1$ and look at the readings. If $x_1$ is below the root, $x_2$ is above it, $x_3$ is below, and so on. The path winds round the root, $1.569$.",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      2.4
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x₁",
+       "min": 0,
+       "max": 2.9,
+       "step": 0.1,
+       "value": 0.2
+      }
+     ],
+     "curves": [
+      {
+       "y": "(7-2*x)^(1/3)",
+       "label": "y = g(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "label": "y = x",
+       "color": "ink"
+      },
+      {
+       "px": "a",
+       "py": "(0)+(((7-2*(a))^(1/3))-(0))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(a)+(((7-2*(a))^(1/3))-(a))*t",
+       "py": "(7-2*(a))^(1/3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(7-2*(a))^(1/3)",
+       "py": "((7-2*(a))^(1/3))+(((7-2*((7-2*(a))^(1/3)))^(1/3))-((7-2*(a))^(1/3)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((7-2*(a))^(1/3))+(((7-2*((7-2*(a))^(1/3)))^(1/3))-((7-2*(a))^(1/3)))*t",
+       "py": "(7-2*((7-2*(a))^(1/3)))^(1/3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(7-2*((7-2*(a))^(1/3)))^(1/3)",
+       "py": "((7-2*((7-2*(a))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*(a))^(1/3)))^(1/3)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((7-2*((7-2*(a))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*(a))^(1/3)))^(1/3)))*t",
+       "py": "(7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)",
+       "py": "((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))*t",
+       "py": "(7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)",
+       "py": "((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3))+(((7-2*((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)))^(1/3))-((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)))*t",
+       "py": "(7-2*((7-2*((7-2*((7-2*((7-2*(a))^(1/3)))^(1/3)))^(1/3)))^(1/3)))^(1/3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "1.56895",
+       "y": "1.56895",
+       "label": "root"
+      }
+     ],
+     "read": [
+      {
+       "label": "x₂",
+       "value": "(7-2*a)^(1/3)"
+      },
+      {
+       "label": "x₃",
+       "value": "(7-2*(7-2*a)^(1/3))^(1/3)"
+      },
+      {
+       "label": "x₄",
+       "value": "(7-2*(7-2*(7-2*a)^(1/3))^(1/3))^(1/3)"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Diagram",
+      "What the iterates do",
+      "Slope of $y=\\mathrm{g}(x)$ at the root"
+     ],
+     "rows": [
+      [
+       "Staircase",
+       "All stay on one side of the root",
+       "Positive"
+      ],
+      [
+       "Cobweb",
+       "Go alternately above and below the root",
+       "Negative"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You can also tell the type from a list of numbers. $1,\\ 1.710,\\ 1.530,\\ 1.579,\\ 1.566$ goes up, down, up, down, so it is a cobweb. The words staircase and cobweb are the ones to use. For the reason, say what the values do or give the sign of the gradient. “It spirals in” only describes the drawing."
+    },
+    {
+     "k": "trap",
+     "wrong": "Going from the curve straight down to the $x$-axis and starting again",
+     "right": "Go across to $y=x$ first",
+     "why": "The new input must be $x_2$. The line $y=x$ is what turns the height $x_2$ into a position $x_2$."
+    }
+   ]
+  },
+  {
+   "id": "converge",
+   "title": "Will an iteration converge?",
+   "codes": [
+    "1.09e",
+    "1.09c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Converge means settle on the root. Diverge means move away from it. What decides it is the gradient of $y=\\mathrm{g}(x)$ at the root. Look at $x_{n+1}=2+\\ln x_n$ again, with root $\\alpha=3.1462$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x_n$",
+      "Distance from the root, $x_n-\\alpha$",
+      "Distance ÷ the one before"
+     ],
+     "rows": [
+      [
+       "$3$",
+       "$-0.1462$",
+       ""
+      ],
+      [
+       "$3.0986$",
+       "$-0.0476$",
+       "$0.33$"
+      ],
+      [
+       "$3.1310$",
+       "$-0.0152$",
+       "$0.32$"
+      ],
+      [
+       "$3.1413$",
+       "$-0.0049$",
+       "$0.32$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Each step multiplies the distance by about $0.32$. Now $\\mathrm{g}(x)=2+\\ln x$ gives $\\mathrm{g}'(x)=\\frac1x$, and at the root this is $\\frac1{3.1462}=0.32$. That is not a coincidence."
+    },
+    {
+     "k": "derive",
+     "title": "Why the gradient decides",
+     "lines": [
+      {
+       "w": "\\mathrm{g}'(\\alpha)\\approx\\dfrac{\\mathrm{g}(x_n)-\\mathrm{g}(\\alpha)}{x_n-\\alpha}",
+       "kind": "math",
+       "why": "The gradient at $\\alpha$ is close to the gradient of a short chord from $\\alpha$ to a nearby $x_n$."
+      },
+      {
+       "w": "\\mathrm{g}(x_n)-\\mathrm{g}(\\alpha)\\approx \\mathrm{g}'(\\alpha)\\,(x_n-\\alpha)",
+       "kind": "math",
+       "why": "Multiply up."
+      },
+      {
+       "w": "x_{n+1}-\\alpha\\approx \\mathrm{g}'(\\alpha)\\,(x_n-\\alpha)",
+       "kind": "math",
+       "why": "$\\mathrm{g}(x_n)$ is $x_{n+1}$, and $\\mathrm{g}(\\alpha)=\\alpha$ because $\\alpha$ is the root."
+      },
+      {
+       "w": "Each step multiplies the distance to the root by about $\\mathrm{g}'(\\alpha)$.",
+       "kind": "text",
+       "why": "If its size is below 1 the distance shrinks. If its size is above 1 the distance grows. If it is negative the distance changes sign, so the values jump across the root."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Condition for convergence",
+     "tex": "|\\mathrm{g}'(\\alpha)|<1,\\ \\text{ that is }\\ -1<\\mathrm{g}'(\\alpha)<1",
+     "t": "With this, and a start close enough to $\\alpha$, $x_{n+1}=\\mathrm{g}(x_n)$ converges to $\\alpha$. If $|\\mathrm{g}'(\\alpha)|>1$ it does not converge to $\\alpha$.",
+     "status": "learn"
+    },
+    {
+     "k": "table",
+     "head": [
+      "$\\mathrm{g}'(\\alpha)$",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "between $0$ and $1$",
+       "staircase towards the root"
+      ],
+      [
+       "between $-1$ and $0$",
+       "cobweb towards the root"
+      ],
+      [
+       "more than $1$",
+       "staircase away from the root"
+      ],
+      [
+       "less than $-1$",
+       "cobweb away from the root"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "The gradient decides",
+     "t": "Here $y=\\mathrm{g}(x)$ is a straight line of gradient $k$ through the root at 2, and $x_1=3$. Drag $k$. At $k=0.7$ it steps in. At $k=-0.7$ it winds in. Go past 1 or past $-1$ and it moves away.",
+     "x": [
+      0,
+      4.4
+     ],
+     "y": [
+      0,
+      4.4
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": -1.2,
+       "max": 1.2,
+       "step": 0.1,
+       "value": -0.7
+      }
+     ],
+     "curves": [
+      {
+       "y": "2+k*(x-2)",
+       "label": "y = g(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "label": "y = x",
+       "color": "ink"
+      },
+      {
+       "px": "3",
+       "py": "(0)+(((2+k^1))-(0))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(3)+(((2+k^1))-(3))*t",
+       "py": "(2+k^1)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+k^1)",
+       "py": "((2+k^1))+(((2+k^2))-((2+k^1)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+k^1))+(((2+k^2))-((2+k^1)))*t",
+       "py": "(2+k^2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+k^2)",
+       "py": "((2+k^2))+(((2+k^3))-((2+k^2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+k^2))+(((2+k^3))-((2+k^2)))*t",
+       "py": "(2+k^3)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+k^3)",
+       "py": "((2+k^3))+(((2+k^4))-((2+k^3)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+k^3))+(((2+k^4))-((2+k^3)))*t",
+       "py": "(2+k^4)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+k^4)",
+       "py": "((2+k^4))+(((2+k^5))-((2+k^4)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+k^4))+(((2+k^5))-((2+k^4)))*t",
+       "py": "(2+k^5)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(2+k^5)",
+       "py": "((2+k^5))+(((2+k^6))-((2+k^5)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "((2+k^5))+(((2+k^6))-((2+k^5)))*t",
+       "py": "(2+k^6)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "2",
+       "y": "2",
+       "label": "root"
+      }
+     ],
+     "read": [
+      {
+       "label": "x₂",
+       "value": "2+k"
+      },
+      {
+       "label": "x₃",
+       "value": "2+k^2"
+      },
+      {
+       "label": "x₄",
+       "value": "2+k^3"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "One rearrangement works and one does not",
+     "q": "$\\mathrm{e}^{2x}+3x-8=0$ has a root $\\alpha$ close to $0.8$. By considering gradients at $0.8$, decide whether each iteration converges to $\\alpha$: (a) $x_{n+1}=\\frac12\\ln(8-3x_n)$, (b) $x_{n+1}=\\frac13(8-\\mathrm{e}^{2x_n})$.",
+     "start": "“By considering gradients” means find $\\mathrm{g}'$ for each right side, put in $0.8$, and compare the size with 1.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}'(x)=\\tfrac12\\times\\dfrac{-3}{8-3x}",
+       "kind": "math",
+       "why": "(a) Chain rule: the derivative of the inside over the inside.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{g}'(0.8)=\\dfrac{-3}{2(5.6)}=-0.268",
+       "kind": "math",
+       "why": "$8-3(0.8)=5.6$."
+      },
+      {
+       "w": "$|\\mathrm{g}'(0.8)|=0.268<1$, so (a) converges to $\\alpha$.",
+       "kind": "text",
+       "why": "Compare the size with 1, and say what it means.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{g}'(x)=-\\tfrac23\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "(b) The constant goes. $\\mathrm{e}^{2x}$ gives $2\\mathrm{e}^{2x}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{g}'(0.8)=-\\tfrac23\\mathrm{e}^{1.6}=-3.30",
+       "kind": "math",
+       "why": "Put in $0.8$."
+      },
+      {
+       "w": "$|\\mathrm{g}'(0.8)|=3.30>1$, so (b) does not converge to $\\alpha$.",
+       "kind": "text",
+       "why": "The reason is the size, not the minus sign.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "(a) converges, (b) does not",
+     "check": "From $0.9$, (b) gives $0.650$, $1.443$, $-3.311$: moving away. From 1, (a) gives $0.805$, $0.860$, $0.845$: closing in."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{g}'(\\alpha)<1$, so it converges",
+     "right": "$|\\mathrm{g}'(\\alpha)|<1$, so it converges",
+     "why": "A gradient of $-3.3$ is also less than 1. You must rule out large negative gradients, so write the modulus or write $-1<\\mathrm{g}'(\\alpha)<1$."
+    },
+    {
+     "k": "example",
+     "title": "When you know only an interval",
+     "q": "$\\mathrm{e}^x+x=6$ has one root $\\alpha$, and $1<\\alpha<2$. Show that $x_{n+1}=6-\\mathrm{e}^{x_n}$ will not converge to $\\alpha$, whatever starting value near $\\alpha$ is used.",
+     "start": "“Whatever starting value” cannot be shown by trying a few. Use the gradient, and the interval in place of the exact root.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}'(x)=-\\mathrm{e}^x",
+       "kind": "math",
+       "why": "Differentiate the right side.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\alpha>1\\ \\Rightarrow\\ \\mathrm{e}^\\alpha>\\mathrm{e}\\ \\Rightarrow\\ -\\mathrm{e}^\\alpha<-\\mathrm{e}",
+       "kind": "math",
+       "why": "$\\mathrm{e}^x$ increases, so a bigger $x$ gives a bigger value. Multiplying by $-1$ reverses the inequality."
+      },
+      {
+       "w": "\\mathrm{g}'(\\alpha)<-\\mathrm{e}<-1",
+       "kind": "math",
+       "why": "$\\mathrm{e}=2.718\\ldots$"
+      },
+      {
+       "w": "So $|\\mathrm{g}'(\\alpha)|>1$ at the root, and the iteration cannot converge to $\\alpha$.",
+       "kind": "text",
+       "why": "This covers every start at once.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "As required",
+     "check": "The root is $1.5033$. From $1.6$ the values are $1.047$, $3.151$, $-17.36$."
+    },
+    {
+     "k": "example",
+     "title": "Using the condition backwards",
+     "q": "The graph of $y=\\mathrm{g}(x)$ slopes downwards everywhere, and $x_{n+1}=\\mathrm{g}(x_n)$ converged to $\\alpha$ from a start near it. What does this tell you about $\\mathrm{g}'(\\alpha)$?",
+     "start": "There are two facts. Each one gives one end of an interval.",
+     "lines": [
+      {
+       "w": "\\mathrm{g}'(\\alpha)<0",
+       "kind": "math",
+       "why": "The graph slopes downwards."
+      },
+      {
+       "w": "-1<\\mathrm{g}'(\\alpha)<1",
+       "kind": "math",
+       "why": "The iteration converged to $\\alpha$, so the gradient at $\\alpha$ is not above 1 in size."
+      },
+      {
+       "w": "-1<\\mathrm{g}'(\\alpha)<0",
+       "kind": "math",
+       "why": "Both together. Say “the gradient at $\\alpha$”, not “$\\alpha$”, is between these."
+      }
+     ],
+     "answer": "$-1<\\mathrm{g}'(\\alpha)<0$",
+     "check": "This matches a cobweb closing in on the root."
+    },
+    {
+     "k": "text",
+     "t": "Two rearrangements that free different $x$ terms are often inverse functions of each other. Their graphs are reflections in $y=x$, so at the root their gradients multiply to 1. If one is $-0.27$, the other is about $-3.6$. So when one of them fails, the other usually works. You can sketch it too: reflect the curve you have in $y=x$, then draw the steps. For example $y=\\sin^{-1}x$ is $y=\\sin x$ reflected. It leaves the origin, gets steeper all the way, and stops at $\\left(1,\\frac{\\pi}2\\right)$."
+    },
+    {
+     "k": "graph",
+     "title": "Steps that move away: $x_{n+1}=\\mathrm{e}^{x_n-2}$",
+     "t": "This is $x=2+\\ln x$ rearranged the other way. At the root $3.146$ the curve is steeper than $y=x$. Drag $x_1$ a little below the root, then a little above it. Both times the steps leave. From below they settle on the other root, $0.159$, where the curve is flat enough.",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x₁",
+       "min": 0,
+       "max": 3.6,
+       "step": 0.1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "exp(x-2)",
+       "label": "y = g(x)",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "label": "y = x",
+       "color": "ink"
+      },
+      {
+       "px": "a",
+       "py": "(0)+((exp((a)-2))-(0))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(a)+((exp((a)-2))-(a))*t",
+       "py": "exp((a)-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "exp((a)-2)",
+       "py": "(exp((a)-2))+((exp((exp((a)-2))-2))-(exp((a)-2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(exp((a)-2))+((exp((exp((a)-2))-2))-(exp((a)-2)))*t",
+       "py": "exp((exp((a)-2))-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "exp((exp((a)-2))-2)",
+       "py": "(exp((exp((a)-2))-2))+((exp((exp((exp((a)-2))-2))-2))-(exp((exp((a)-2))-2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(exp((exp((a)-2))-2))+((exp((exp((exp((a)-2))-2))-2))-(exp((exp((a)-2))-2)))*t",
+       "py": "exp((exp((exp((a)-2))-2))-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "exp((exp((exp((a)-2))-2))-2)",
+       "py": "(exp((exp((exp((a)-2))-2))-2))+((exp((exp((exp((exp((a)-2))-2))-2))-2))-(exp((exp((exp((a)-2))-2))-2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(exp((exp((exp((a)-2))-2))-2))+((exp((exp((exp((exp((a)-2))-2))-2))-2))-(exp((exp((exp((a)-2))-2))-2)))*t",
+       "py": "exp((exp((exp((exp((a)-2))-2))-2))-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "exp((exp((exp((exp((a)-2))-2))-2))-2)",
+       "py": "(exp((exp((exp((exp((a)-2))-2))-2))-2))+((exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))-(exp((exp((exp((exp((a)-2))-2))-2))-2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(exp((exp((exp((exp((a)-2))-2))-2))-2))+((exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))-(exp((exp((exp((exp((a)-2))-2))-2))-2)))*t",
+       "py": "exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2)",
+       "py": "(exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))+((exp((exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))-2))-(exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2)))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "(exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))+((exp((exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))-2))-(exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2)))*t",
+       "py": "exp((exp((exp((exp((exp((exp((a)-2))-2))-2))-2))-2))-2)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "3.1462",
+       "y": "3.1462",
+       "label": "root"
+      }
+     ],
+     "read": [
+      {
+       "label": "x₂",
+       "value": "exp(a-2)"
+      },
+      {
+       "label": "x₃",
+       "value": "exp(exp(a-2)-2)"
+      },
+      {
+       "label": "gradient at the root",
+       "value": "exp(1.1462)"
+      }
+     ]
+    },
+    {
+     "k": "beyond",
+     "t": "The condition is about starts near $\\alpha$. A start far away may converge to a different root, or leave the domain and stop. If the gradient is exactly 1 or $-1$ at the root, this test does not decide. And if $|\\mathrm{g}'(\\alpha)|>1$, an iterate that lands exactly on $\\alpha$ stays there. In the exam, “$|\\mathrm{g}'(\\alpha)|>1$, so it does not converge to $\\alpha$” is what is wanted."
+    }
+   ]
+  },
+  {
+   "id": "newton",
+   "title": "The Newton-Raphson method",
+   "codes": [
+    "1.09d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "This method also repeats a formula, but the formula comes from tangents. Take a guess $x_1$. Go up to the curve $y=\\mathrm{f}(x)$, draw the tangent there, and follow it down to the $x$-axis. Where it lands is usually a much better guess."
+    },
+    {
+     "k": "derive",
+     "title": "Where the formula comes from",
+     "lines": [
+      {
+       "w": "y-\\mathrm{f}(x_n)=\\mathrm{f}'(x_n)\\,(x-x_n)",
+       "kind": "math",
+       "why": "The tangent at $(x_n,\\mathrm{f}(x_n))$ has gradient $\\mathrm{f}'(x_n)$. This is $y-y_1=m(x-x_1)$."
+      },
+      {
+       "w": "0-\\mathrm{f}(x_n)=\\mathrm{f}'(x_n)\\,(x_{n+1}-x_n)",
+       "kind": "math",
+       "why": "It meets the $x$-axis where $y=0$. Call that point $x_{n+1}$."
+      },
+      {
+       "w": "-\\dfrac{\\mathrm{f}(x_n)}{\\mathrm{f}'(x_n)}=x_{n+1}-x_n",
+       "kind": "math",
+       "why": "Divide by the gradient. This needs $\\mathrm{f}'(x_n)\\ne0$."
+      },
+      {
+       "w": "x_{n+1}=x_n-\\dfrac{\\mathrm{f}(x_n)}{\\mathrm{f}'(x_n)}",
+       "kind": "math",
+       "why": "Add $x_n$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Newton-Raphson",
+     "tex": "x_{n+1}=x_n-\\dfrac{\\mathrm{f}(x_n)}{\\mathrm{f}'(x_n)}",
+     "t": "This solves $\\mathrm{f}(x)=0$. So the equation must have 0 on one side before you read off $\\mathrm{f}$.",
+     "status": "given"
+    },
+    {
+     "k": "graph",
+     "title": "Follow the tangent",
+     "t": "The curve is $y=x^3-3x-1$. Drag $x_1$. Near a root the tangent lands very close to it. Move $x_1$ towards 1 and watch: the tangent flattens and $x_2$ flies off. At exactly 1 there is no $x_2$. Values just below 1 land on the far side, near a different root.",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      8
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x₁",
+       "min": -2.6,
+       "max": 2.6,
+       "step": 0.1,
+       "value": 2.5
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x-1",
+       "label": "y = f(x)",
+       "color": "blue"
+      },
+      {
+       "px": "a+((a-(a^3-3*a-1)/(3*a^2-3))-a)*t",
+       "py": "(a^3-3*a-1)*(1-t)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "a",
+       "py": "(a^3-3*a-1)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "0",
+       "label": "x₁"
+      },
+      {
+       "x": "(a-(a^3-3*a-1)/(3*a^2-3))",
+       "y": "0",
+       "label": "x₂"
+      }
+     ],
+     "read": [
+      {
+       "label": "f(x₁)",
+       "value": "(a^3-3*a-1)"
+      },
+      {
+       "label": "gradient at x₁",
+       "value": "3*a^2-3"
+      },
+      {
+       "label": "x₂",
+       "value": "(a-(a^3-3*a-1)/(3*a^2-3))"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find a root",
+     "q": "Use the Newton-Raphson method with $x_1=1$ to find the root of $x^3+2x=5$ correct to 4 decimal places. Show each iteration.",
+     "start": "The method is named and the formula is in the booklet. Get 0 on one side, then find $\\mathrm{f}'(x)$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=x^3+2x-5,\\qquad \\mathrm{f}'(x)=3x^2+2",
+       "kind": "math",
+       "why": "Subtract 5 first, then differentiate.",
+       "mark": "B1"
+      },
+      {
+       "w": "x_{n+1}=x_n-\\dfrac{x_n^3+2x_n-5}{3x_n^2+2}",
+       "kind": "math",
+       "why": "Write this line. It is the evidence that you used the method, and a bare answer can score 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "x_2=1-\\dfrac{-2}{5}=1.4",
+       "kind": "math",
+       "why": "$\\mathrm{f}(1)=1+2-5=-2$ and $\\mathrm{f}'(1)=5$. Subtracting a negative adds."
+      },
+      {
+       "w": "x_3=1.330964,\\quad x_4=1.328273",
+       "kind": "math",
+       "why": "Type 1 [EXE], then the formula with [Ans] for $x_n$. Put brackets round the whole top and the whole bottom.",
+       "mark": "A1"
+      },
+      {
+       "w": "x_5=1.328269,\\quad x_6=1.328269",
+       "kind": "math",
+       "why": "Settled. Show at least one more decimal place than you need."
+      },
+      {
+       "w": "x=1.3283\\ (4\\text{ d.p.})",
+       "kind": "math",
+       "why": "Exactly as many places as asked, and about $x$, not $x_6$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=1.3283$",
+     "check": "$\\mathrm{f}(1.32825)=-0.00014$ and $\\mathrm{f}(1.32835)=0.00059$. The sign changes, so the rounding is right."
+    },
+    {
+     "k": "text",
+     "t": "Negative starts need brackets on the calculator. Type $(-3)^2$, because $-3^2$ gives $-9$. Starting with $-3$ [EXE] and then using [Ans] avoids this."
+    },
+    {
+     "k": "def",
+     "term": "When it fails",
+     "t": "If $\\mathrm{f}'(x_n)=0$, the formula divides by 0, so there is no next value. On the graph $x_n$ is at a stationary point. The tangent is horizontal, so it never meets the $x$-axis."
+    },
+    {
+     "k": "example",
+     "title": "Explain a failure",
+     "q": "$\\mathrm{f}(x)=x^3-6x^2+9x+1$ has one real root. Explain why the Newton-Raphson method with $x_1=1$ will not find it.",
+     "start": "The method divides by $\\mathrm{f}'(x_1)$, so work that out first.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=3x^2-12x+9",
+       "kind": "math",
+       "why": "Differentiate."
+      },
+      {
+       "w": "\\mathrm{f}'(1)=3-12+9=0",
+       "kind": "math",
+       "why": "Show the calculation.",
+       "mark": "B1"
+      },
+      {
+       "w": "The formula would divide by 0, so $x_2$ does not exist. $x=1$ is a stationary point, and the tangent there is horizontal, so it never meets the $x$-axis.",
+       "kind": "text",
+       "why": "The number and what it does to the method.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$\\mathrm{f}'(1)=0$, so $x_2$ is undefined",
+     "check": "$\\mathrm{f}(1)=5$, so the tangent is the line $y=5$."
+    },
+    {
+     "k": "text",
+     "t": "A start close to a stationary point is also poor. The tangent is nearly flat, so $x_2$ is far away. It may then find a different root, or land where $\\mathrm{f}$ is not defined. For $\\mathrm{f}(x)=\\ln x$ with $x_1=4$, the formula gives $x_2=4-4\\ln4=-1.55$, and $\\ln$ of a negative number does not exist. The cure is a start closer to the root."
+    },
+    {
+     "k": "beyond",
+     "t": "Newton-Raphson is itself an iteration $x_{n+1}=\\mathrm{g}(x_n)$. Differentiating its $\\mathrm{g}$ gives $\\mathrm{g}'(x)=\\dfrac{\\mathrm{f}(x)\\,\\mathrm{f}''(x)}{(\\mathrm{f}'(x))^2}$, which is 0 at a root where $\\mathrm{f}'(x)\\ne0$. That is why it closes in so quickly there."
+    }
+   ]
+  },
+  {
+   "id": "newtonuse",
+   "title": "Choosing f, and showing a Newton-Raphson formula",
+   "codes": [
+    "1.09d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The most expensive mistake with this method is using the wrong $\\mathrm{f}$. Ask what is equal to 0 at the point you want."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You want",
+      "Take f(x) to be"
+     ],
+     "rows": [
+      [
+       "Where the curve meets the $x$-axis",
+       "$y$"
+      ],
+      [
+       "A stationary point",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, or the equation you found from it"
+      ],
+      [
+       "Where the gradient is $m$",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-m$"
+      ],
+      [
+       "Where two curves meet",
+       "one expression minus the other"
+      ],
+      [
+       "A solution of “the equation in part (a)”",
+       "the side of that equation that equals 0"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A stationary point, both coordinates",
+     "q": "The curve $y=x^2+3\\cos x$ has a stationary point near $x=1.5$. Use the Newton-Raphson method to find its coordinates to 3 decimal places.",
+     "start": "Stationary means $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is the $\\mathrm{f}$ to use. Then differentiate that again. Radians.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x-3\\sin x",
+       "kind": "math",
+       "why": "This is 0 at the point you want. $y$ itself is not.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mathrm{f}'(x)=2-3\\cos x",
+       "kind": "math",
+       "why": "Differentiate again."
+      },
+      {
+       "w": "x_{n+1}=x_n-\\dfrac{2x_n-3\\sin x_n}{2-3\\cos x_n}",
+       "kind": "math",
+       "why": "Substitute into the booklet formula.",
+       "mark": "M1"
+      },
+      {
+       "w": "x_1=1.5,\\quad x_2=1.495797,\\quad x_3=1.495782,\\quad x_4=1.495782",
+       "kind": "math",
+       "why": "Settled.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=1.496\\ (3\\text{ d.p.})",
+       "kind": "math",
+       "why": "Keep the unrounded value in the calculator for $y$.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=(1.495782)^2+3\\cos(1.495782)=2.462",
+       "kind": "math",
+       "why": "Go back to the curve for $y$. Coordinates means both.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$(1.496,\\ 2.462)$",
+     "check": "$\\mathrm{f}(1.4955)=-0.0005$ and $\\mathrm{f}(1.4965)=0.0013$, so the sign changes round $1.496$."
+    },
+    {
+     "k": "text",
+     "t": "You may be asked to show that the formula can be written as one fraction. Give $x_n$ the same denominator, then subtract. The whole of $\\mathrm{f}(x_n)$ is being subtracted, so it stays in a bracket until its signs are changed."
+    },
+    {
+     "k": "example",
+     "title": "Show that the formula simplifies",
+     "q": "Show that the Newton-Raphson formula for $x\\mathrm{e}^x=5$ can be written as $x_{n+1}=\\dfrac{x_n^2\\mathrm{e}^{x_n}+5}{\\mathrm{e}^{x_n}(x_n+1)}$.",
+     "start": "Get 0 on one side. $x\\mathrm{e}^x$ is a product, so it needs the product rule.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=x\\mathrm{e}^x-5",
+       "kind": "math",
+       "why": "Subtract 5."
+      },
+      {
+       "w": "\\mathrm{f}'(x)=\\mathrm{e}^x+x\\mathrm{e}^x=\\mathrm{e}^x(x+1)",
+       "kind": "math",
+       "why": "Product rule, then take out $\\mathrm{e}^x$.",
+       "mark": "B1"
+      },
+      {
+       "w": "x_{n+1}=x_n-\\dfrac{x_n\\mathrm{e}^{x_n}-5}{\\mathrm{e}^{x_n}(x_n+1)}",
+       "kind": "math",
+       "why": "The booklet formula with both put in.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{x_n\\mathrm{e}^{x_n}(x_n+1)-(x_n\\mathrm{e}^{x_n}-5)}{\\mathrm{e}^{x_n}(x_n+1)}",
+       "kind": "math",
+       "why": "Multiply $x_n$ by the denominator to put it over the same bottom. Keep the bracket."
+      },
+      {
+       "w": "=\\dfrac{x_n^2\\mathrm{e}^{x_n}+x_n\\mathrm{e}^{x_n}-x_n\\mathrm{e}^{x_n}+5}{\\mathrm{e}^{x_n}(x_n+1)}",
+       "kind": "math",
+       "why": "Expand. The minus changes $-5$ into $+5$. Show this line.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{x_n^2\\mathrm{e}^{x_n}+5}{\\mathrm{e}^{x_n}(x_n+1)}",
+       "kind": "math",
+       "why": "The middle terms cancel. Keep the subscripts.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "At $x_n=1$ the first form gives $1-\\frac{\\mathrm{e}-5}{2\\mathrm{e}}=1.4197$ and the last gives $\\frac{\\mathrm{e}+5}{2\\mathrm{e}}=1.4197$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the curve $y=x^2+3\\cos x$ as $\\mathrm{f}$ to find its stationary point",
+     "right": "Use $2x-3\\sin x$",
+     "why": "With $\\mathrm{f}=y$ the method looks for where the curve meets the $x$-axis."
+    },
+    {
+     "k": "text",
+     "t": "For a trig function such as $\\tan$, take the start close to the root and on the same branch. A start on the wrong side of an asymptote leads somewhere else. Type $\\sec^2x$ as $1\\div(\\cos x)^2$."
+    }
+   ]
+  },
+  {
+   "id": "rectangles",
+   "title": "Trapping an area with rectangles",
+   "codes": [
+    "1.09f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Some functions cannot be integrated with the rules you know. You can still find the area under the curve as closely as you want. Cut it into strips of equal width and replace each strip by a rectangle."
+    },
+    {
+     "k": "result",
+     "name": "Strip width",
+     "tex": "h=\\dfrac{b-a}{n}",
+     "t": "The interval from $a$ to $b$ is cut into $n$ equal strips. $n$ strips have $n+1$ edges, so there are $n+1$ heights: $y_0,y_1,\\dots,y_n$.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "On each strip, a rectangle as tall as the lowest point of the curve fits underneath it. One as tall as the highest point covers it. Add up the first kind and you have a number the area cannot be below: a lower bound. Add up the second kind and you have an upper bound."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Curve",
+      "Lower bound uses",
+      "Upper bound uses"
+     ],
+     "rows": [
+      [
+       "Increasing",
+       "left-hand heights, $y_0$ to $y_{n-1}$",
+       "right-hand heights, $y_1$ to $y_n$"
+      ],
+      [
+       "Decreasing",
+       "right-hand heights, $y_1$ to $y_n$",
+       "left-hand heights, $y_0$ to $y_{n-1}$"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "More rectangles, closer bounds",
+     "t": "The curve is $y=x^2+1$ from 0 to 2. Drag $n$. The lower rectangles are shaded and the dashed steps show the upper ones. As $n$ grows, both totals close in on the true area, $\\frac{14}3=4.67$.",
+     "x": [
+      -0.2,
+      2.2
+     ],
+     "y": [
+      -0.4,
+      5.6
+     ],
+     "params": [
+      {
+       "name": "n",
+       "label": "n",
+       "min": 1,
+       "max": 30,
+       "step": 1,
+       "value": 4
+      }
+     ],
+     "curves": [
+      {
+       "y": "(1+4/(n^2)*(floor(x*n/2))^2)",
+       "from": 0,
+       "to": 1.9999,
+       "fill": [
+        0,
+        2
+       ],
+       "color": "red"
+      },
+      {
+       "y": "(1+4/(n^2)*(floor(x*n/2)+1)^2)",
+       "from": 0,
+       "to": 1.9999,
+       "dash": true,
+       "color": "ok"
+      },
+      {
+       "y": "x^2+1",
+       "label": "y = x² + 1",
+       "color": "blue",
+       "from": 0,
+       "to": 2
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "Lower bound",
+       "value": "(2+8*(n-1)*(2*n-1)/(6*n^2))"
+      },
+      {
+       "label": "Upper bound",
+       "value": "(2+8*(n+1)*(2*n+1)/(6*n^2))"
+      },
+      {
+       "label": "Difference",
+       "value": "8/n"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Bounds for a decreasing curve",
+     "q": "Use four rectangles to find a lower bound and an upper bound for $\\displaystyle\\int_1^2\\frac1x\\,\\mathrm{d}x$, to 3 significant figures.",
+     "start": "Find the width and the heights. Then ask whether the curve goes up or down: $\\frac1x$ goes down.",
+     "lines": [
+      {
+       "w": "h=\\dfrac{2-1}{4}=0.25,\\qquad x=1,\\ 1.25,\\ 1.5,\\ 1.75,\\ 2",
+       "kind": "math",
+       "why": "Four strips, five edges."
+      },
+      {
+       "w": "y=1,\\ 0.8,\\ 0.66667,\\ 0.57143,\\ 0.5",
+       "kind": "math",
+       "why": "Keep about 5 figures."
+      },
+      {
+       "w": "\\text{Lower}=0.25(0.8+0.66667+0.57143+0.5)",
+       "kind": "math",
+       "why": "The curve is decreasing, so the right-hand end of each strip is its lowest point. Leave out the first height.",
+       "mark": "M1"
+      },
+      {
+       "w": "=0.635",
+       "kind": "math",
+       "why": "$0.25\\times2.53810=0.63452$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{Upper}=0.25(1+0.8+0.66667+0.57143)",
+       "kind": "math",
+       "why": "Left-hand heights this time. Leave out the last one.",
+       "mark": "M1"
+      },
+      {
+       "w": "=0.760",
+       "kind": "math",
+       "why": "$0.25\\times3.03810=0.75952$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$0.635$ and $0.760$",
+     "check": "The true value is $\\ln2=0.693$, which is between them."
+    },
+    {
+     "k": "text",
+     "t": "Rounding can push a bound to the wrong side. Here $0.63452$ rounds up to $0.635$. The scheme accepts normal rounding. A strictly safe statement rounds the lower bound down and the upper bound up: between $0.634$ and $0.760$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using all five heights for four rectangles",
+     "right": "Four rectangles use four heights",
+     "why": "Each rectangle has one height. The two bounds leave out different ends."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the trapezium rule when asked for bounds",
+     "right": "Use rectangles, twice",
+     "why": "One trapezium estimate is a single number. It does not tell you what the area must lie between."
+    },
+    {
+     "k": "derive",
+     "title": "How far apart the bounds are",
+     "lines": [
+      {
+       "w": "\\text{Right-hand sum}=h(y_1+y_2+\\dots+y_n)",
+       "kind": "math",
+       "why": "For an increasing curve this is the upper bound."
+      },
+      {
+       "w": "\\text{Left-hand sum}=h(y_0+y_1+\\dots+y_{n-1})",
+       "kind": "math",
+       "why": "And this is the lower bound."
+      },
+      {
+       "w": "\\text{Difference}=h(y_n-y_0)",
+       "kind": "math",
+       "why": "Every middle height cancels. This is also a quick check on your arithmetic."
+      },
+      {
+       "w": "=\\dfrac{b-a}{n}\\,(y_n-y_0)",
+       "kind": "math",
+       "why": "So the gap shrinks towards 0 as $n$ grows. Both sums tend to the area, which is what the integral means. For a decreasing curve use $y_0-y_n$."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reading a table of bounds",
+     "q": "Rectangles are used to estimate an area $A$. With 10 rectangles the bounds are $4.28$ and $5.08$. With 100 they are $4.627$ and $4.707$. With 1000 they are $4.663$ and $4.671$. Estimate $A$ to 2 significant figures and justify your answer.",
+     "start": "The bounds are closing in on $A$. The last pair is the best information, so use only that.",
+     "lines": [
+      {
+       "w": "4.663<A<4.671",
+       "kind": "math",
+       "why": "The narrowest rectangles give the tightest bounds."
+      },
+      {
+       "w": "$A\\approx4.7$, because both of these bounds round to $4.7$, so everything between them does too.",
+       "kind": "text",
+       "why": "“About halfway between the last two bounds, which are getting closer together” is also a good reason."
+      }
+     ],
+     "answer": "$4.7$",
+     "check": "The pair for 100 would not be enough. $4.627$ rounds to $4.6$ and $4.707$ rounds to $4.7$."
+    },
+    {
+     "k": "example",
+     "title": "A curve that goes up and then down",
+     "q": "Use four rectangles of width 1 to find a lower and an upper bound for the area under $y=x(4-x)$ from $x=0$ to $x=4$.",
+     "start": "The curve rises to $x=2$ and then falls. So decide strip by strip which end is lower.",
+     "lines": [
+      {
+       "w": "y=0,\\ 3,\\ 4,\\ 3,\\ 0\\ \\text{ at }\\ x=0,\\ 1,\\ 2,\\ 3,\\ 4",
+       "kind": "math",
+       "why": "The highest point, $x=2$, is at the edge of a strip, so the ends are enough."
+      },
+      {
+       "w": "\\text{Lower}=1(0+3+3+0)=6",
+       "kind": "math",
+       "why": "The smaller height of each strip."
+      },
+      {
+       "w": "\\text{Upper}=1(3+4+4+3)=14",
+       "kind": "math",
+       "why": "The larger height of each strip."
+      }
+     ],
+     "answer": "$6<A<14$",
+     "check": "The exact area is $\\frac{32}3=10.7$."
+    }
+   ]
+  },
+  {
+   "id": "trapezium",
+   "title": "The trapezium rule",
+   "codes": [
+    "1.09f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Rectangles have flat tops and leave big gaps. Join the two heights of each strip with a straight line instead. Each strip becomes a trapezium, and the slanted top follows the curve much better."
+    },
+    {
+     "k": "derive",
+     "title": "Where the rule comes from",
+     "lines": [
+      {
+       "w": "\\text{Area of one strip}\\approx\\tfrac12h(y_0+y_1)",
+       "kind": "math",
+       "why": "The area of a trapezium is half the sum of the parallel sides, times the distance between them. The parallel sides are the two heights."
+      },
+      {
+       "w": "\\tfrac12h(y_0+y_1)+\\tfrac12h(y_1+y_2)+\\dots+\\tfrac12h(y_{n-1}+y_n)",
+       "kind": "math",
+       "why": "Add all $n$ strips."
+      },
+      {
+       "w": "=\\tfrac12h\\{(y_0+y_n)+2(y_1+y_2+\\dots+y_{n-1})\\}",
+       "kind": "math",
+       "why": "Each middle height is an edge of two strips, so it is counted twice. The two ends are counted once."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Trapezium rule",
+     "tex": "\\int_a^by\\,\\mathrm{d}x\\approx\\tfrac12h\\{(y_0+y_n)+2(y_1+y_2+\\dots+y_{n-1})\\},\\quad h=\\dfrac{b-a}n",
+     "t": "Ends once, middles twice, all inside one big bracket.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "A decimal estimate",
+     "q": "Use the trapezium rule with 4 strips to estimate $\\displaystyle\\int_0^2\\sqrt{1+x^3}\\,\\mathrm{d}x$, to 3 significant figures.",
+     "start": "The method and the number of strips are given. Find $h$, list the five $x$-values, then the heights.",
+     "lines": [
+      {
+       "w": "h=\\dfrac{2-0}{4}=0.5,\\qquad x=0,\\ 0.5,\\ 1,\\ 1.5,\\ 2",
+       "kind": "math",
+       "why": "4 strips, so 5 heights."
+      },
+      {
+       "w": "y=1,\\ 1.06066,\\ 1.41421,\\ 2.09165,\\ 3",
+       "kind": "math",
+       "why": "Put each $x$ into $\\sqrt{1+x^3}$. The Table app does this with start 0, end 2, step $0.5$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\tfrac12(0.5)\\{(1+3)+2(1.06066+1.41421+2.09165)\\}",
+       "kind": "math",
+       "why": "Write this line in full. If the question says “determine”, an answer without it can score 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "=0.25\\{4+9.13304\\}=3.28326",
+       "kind": "math",
+       "why": "Work inside the big bracket first."
+      },
+      {
+       "w": "=3.28\\ (3\\text{ s.f.})",
+       "kind": "math",
+       "why": "Round once, at the end.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$3.28$",
+     "check": "The calculator's own integral gives $3.24$, which is close. It is a check, not an answer: the question asked for the rule."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\frac12(0.5)(1+3)+2(1.06066+1.41421+2.09165)$",
+     "right": "$\\frac12(0.5)\\{(1+3)+2(1.06066+1.41421+2.09165)\\}$",
+     "why": "Without the big bracket, $\\frac12h$ multiplies only the ends. Here that gives $10.1$ instead of $3.28$."
+    },
+    {
+     "k": "text",
+     "t": "If a height is 0, include it and count it as one of the heights. Work each one out: $x^2\\mathrm{e}^x$ is 0 at $x=0$, but $\\mathrm{e}^x$ is 1 there."
+    },
+    {
+     "k": "example",
+     "title": "An exact estimate",
+     "q": "Use the trapezium rule with 2 strips to show that $\\displaystyle\\int_0^{\\pi/3}\\tan x\\,\\mathrm{d}x\\approx\\dfrac{5\\sqrt3}{36}\\pi$.",
+     "start": "The target has $\\sqrt3$ and $\\pi$, so keep every value exact. Decimals can never prove an exact result.",
+     "lines": [
+      {
+       "w": "h=\\tfrac12\\times\\tfrac{\\pi}{3}=\\tfrac{\\pi}{6},\\qquad x=0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{\\pi}{3}",
+       "kind": "math",
+       "why": "2 strips, 3 heights.",
+       "mark": "B1"
+      },
+      {
+       "w": "y_0=0,\\quad y_1=\\tan\\tfrac{\\pi}{6}=\\tfrac{1}{\\sqrt3},\\quad y_2=\\tan\\tfrac{\\pi}{3}=\\sqrt3",
+       "kind": "math",
+       "why": "Exact values."
+      },
+      {
+       "w": "\\tfrac12\\times\\tfrac{\\pi}{6}\\left\\{(0+\\sqrt3)+2\\times\\tfrac1{\\sqrt3}\\right\\}",
+       "kind": "math",
+       "why": "Substitute into the rule.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac{\\pi}{12}\\left\\{\\sqrt3+\\tfrac{2\\sqrt3}{3}\\right\\}",
+       "kind": "math",
+       "why": "Rationalise: multiply top and bottom of $\\frac{2}{\\sqrt3}$ by $\\sqrt3$. Show it, because the answer is printed.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\tfrac{\\pi}{12}\\times\\tfrac{5\\sqrt3}{3}",
+       "kind": "math",
+       "why": "$\\sqrt3=\\frac{3\\sqrt3}{3}$, and $3+2=5$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{5\\sqrt3}{36}\\pi",
+       "kind": "math",
+       "why": "$12\\times3=36$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "This is $0.756$. The true value is $\\ln2=0.693$, so the size is sensible."
+    },
+    {
+     "k": "text",
+     "t": "If a denominator looks like $3+\\sqrt2$, multiply top and bottom by $3-\\sqrt2$. If the heights are logs, combine them with the log laws. For $y=\\ln x$ from 1 to 5 with 4 strips, the rule gives $\\frac12\\{\\ln5+2(\\ln2+\\ln3+\\ln4)\\}=\\frac12\\ln(5\\times24^2)=\\frac12\\ln2880$."
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "title": "Too big or too small?",
+   "codes": [
+    "1.09f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The top of each trapezium is a straight line joining two points on the curve. A line like that is called a chord. Whether the estimate is too big or too small depends only on which side of the curve the chords lie."
+    },
+    {
+     "k": "graph",
+     "title": "The chord and the curve",
+     "t": "The curve is $y=x^3-3x^2+4$ and one strip is shaded. Drag $a$. For $a$ above 1 the curve is convex and the chord is above it, so the trapezium is too big. At $a=0$ the curve is concave across the strip, so the chord is below it and the trapezium is too small. In between, the strip contains the point of inflection at $x=1$.",
+     "x": [
+      -0.4,
+      3
+     ],
+     "y": [
+      -0.6,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": 0,
+       "max": 2,
+       "step": 0.1,
+       "value": 1.5
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x^2+4",
+       "label": "y = f(x)",
+       "color": "blue",
+       "fill": [
+        "a",
+        "a+0.8"
+       ]
+      },
+      {
+       "px": "a+0.8*t",
+       "py": "((a)^3-3*(a)^2+4)+((((a+0.8))^3-3*((a+0.8))^2+4)-((a)^3-3*(a)^2+4))*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "a",
+       "py": "((a)^3-3*(a)^2+4)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      },
+      {
+       "px": "a+0.8",
+       "py": "(((a+0.8))^3-3*((a+0.8))^2+4)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "Trapezium",
+       "value": "0.4*(((a)^3-3*(a)^2+4)+(((a+0.8))^3-3*((a+0.8))^2+4))"
+      },
+      {
+       "label": "True area",
+       "value": "(((a+0.8))^4/4-((a+0.8))^3+4*((a+0.8)))-((a)^4/4-(a)^3+4*(a))"
+      },
+      {
+       "label": "Trapezium minus true",
+       "value": "0.4*(((a)^3-3*(a)^2+4)+(((a+0.8))^3-3*((a+0.8))^2+4))-((((a+0.8))^4/4-((a+0.8))^3+4*((a+0.8)))-((a)^4/4-(a)^3+4*(a)))"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Shape over the whole interval",
+      "Chords",
+      "Estimate"
+     ],
+     "rows": [
+      [
+       "Convex: gradient increasing",
+       "above the curve",
+       "over-estimate"
+      ],
+      [
+       "Concave: gradient decreasing",
+       "below the curve",
+       "under-estimate"
+      ],
+      [
+       "Both",
+       "some above, some below",
+       "cannot tell from the shape"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "The curve is increasing, so it is an over-estimate",
+     "right": "The gradient is increasing, so it is an over-estimate",
+     "why": "Going up or down does not matter. $\\sqrt x$ and $x^2$ both go up, but $\\sqrt x$ is concave and $x^2$ is convex."
+    },
+    {
+     "k": "example",
+     "title": "Decide with the second derivative",
+     "q": "The trapezium rule is used to estimate $\\displaystyle\\int_1^5\\ln x\\,\\mathrm{d}x$. Without working out the integral, explain whether the estimate is too big or too small.",
+     "start": "There is no diagram to look at, so use $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ to find the shape.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1x,\\qquad\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\dfrac1{x^2}",
+       "kind": "math",
+       "why": "Differentiate twice."
+      },
+      {
+       "w": "-\\dfrac1{x^2}<0\\ \\text{ for }\\ 1\\le x\\le5",
+       "kind": "math",
+       "why": "$x^2$ is positive, so this is negative on the whole interval."
+      },
+      {
+       "w": "The curve is concave, so the tops of the trapezia lie below the curve. The estimate is too small: an under-estimate.",
+       "kind": "text",
+       "why": "Give the shape, what it does to the trapezia, and the conclusion."
+      }
+     ],
+     "answer": "Under-estimate",
+     "check": "With 4 strips the rule gives $\\frac12\\ln2880=3.98$. The true value is $4.05$."
+    },
+    {
+     "k": "text",
+     "t": "If the curve has a point of inflection inside the interval, it is convex on one side and concave on the other. Some trapezia are too big and some are too small, and the shape does not show which effect wins. Say both halves of that: what the curve does, then what that does to the trapezia."
+    },
+    {
+     "k": "text",
+     "t": "If you have already found the exact value, “hence” means compare the two as decimals. For example: $3.98<4.05$, so it is an under-estimate. The numbers are the reason."
+    },
+    {
+     "k": "result",
+     "name": "A better estimate",
+     "tex": "\\text{more strips, each narrower, over the same interval}",
+     "t": "Over a narrow strip the curve is nearly straight, so the chord lies closer to it. Say that the interval stays the same. “Use a smaller interval” sounds as if you are changing the limits.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Reuse an estimate",
+     "q": "The trapezium rule gives $\\displaystyle\\int_0^2\\sqrt{1+x^3}\\,\\mathrm{d}x\\approx3.283$. Use this to estimate (a) $\\displaystyle\\int_0^2\\left(5+2\\sqrt{1+x^3}\\right)\\mathrm{d}x$ and (b) $\\displaystyle\\int_0^2\\sqrt{9+9x^3}\\,\\mathrm{d}x$.",
+     "start": "“Use this” means do not start again. Rewrite each integral so that the known one appears.",
+     "lines": [
+      {
+       "w": "\\int_0^2 5\\,\\mathrm{d}x+2\\int_0^2\\sqrt{1+x^3}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "(a) Integrate the parts separately, and take the 2 out."
+      },
+      {
+       "w": "\\approx10+2(3.283)=16.6",
+       "kind": "math",
+       "why": "The first part is a rectangle, $5\\times2$."
+      },
+      {
+       "w": "\\sqrt{9(1+x^3)}=3\\sqrt{1+x^3}",
+       "kind": "math",
+       "why": "(b) Take out 9, whose square root is 3."
+      },
+      {
+       "w": "\\approx3(3.283)=9.85",
+       "kind": "math",
+       "why": "Multiply the estimate by 3."
+      }
+     ],
+     "answer": "(a) $16.6$, (b) $9.85$",
+     "check": "The calculator integrals are $16.48$ and $9.72$. Both estimates are slightly high, as the first one was."
+    },
+    {
+     "k": "text",
+     "t": "The three estimates fit together. Trapezium $=\\frac12h(y_0+y_1)$ on each strip, which is halfway between $hy_0$ and $hy_1$. So the trapezium estimate is always the mean of the left-hand and right-hand rectangle totals. For a curve that only goes up, or only goes down, it lies halfway between the bounds."
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "title": "Using these methods in real problems",
+   "codes": [
+    "1.09g",
+    "1.09d",
+    "1.09f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "In a problem with a story the method is the same. The extra work is at the two ends: turn the words into an equation, and turn the decimal into an answer that fits the question."
+    },
+    {
+     "k": "example",
+     "title": "When the answer must be a whole number",
+     "q": "A car is worth $£18\\,000\\,\\mathrm{e}^{-0.2t}$ after $t$ years. Sam has savings of $£(3000+800t)$. (a) Show that the two are equal when $t=5\\ln\\left(\\dfrac{18}{3+0.8t}\\right)$. (b) Use an iteration with $t_1=4$ to find the first whole number of years after which the savings are more than the value of the car.",
+     "start": "“Equal” gives the equation. The target has $\\ln$, so free the $t$ in the power.",
+     "lines": [
+      {
+       "w": "18\\,000\\,\\mathrm{e}^{-0.2t}=3000+800t",
+       "kind": "math",
+       "why": "(a) Set them equal."
+      },
+      {
+       "w": "\\mathrm{e}^{-0.2t}=\\dfrac{3+0.8t}{18}",
+       "kind": "math",
+       "why": "Divide by 18 000, then divide top and bottom by 1000."
+      },
+      {
+       "w": "-0.2t=\\ln\\left(\\dfrac{3+0.8t}{18}\\right)",
+       "kind": "math",
+       "why": "Take $\\ln$."
+      },
+      {
+       "w": "t=-5\\ln\\left(\\dfrac{3+0.8t}{18}\\right)=5\\ln\\left(\\dfrac{18}{3+0.8t}\\right)",
+       "kind": "math",
+       "why": "Dividing by $-0.2$ is multiplying by $-5$. Then $-\\ln\\frac pq=\\ln\\frac qp$."
+      },
+      {
+       "w": "t_2=5.329,\\ t_3=4.538,\\ t_4=4.994,\\ t_5=4.726",
+       "kind": "math",
+       "why": "(b) Write each one down."
+      },
+      {
+       "w": "t_6=4.881,\\ t_7=4.791,\\ t_8=4.843",
+       "kind": "math",
+       "why": "A cobweb, settling at about $4.82$. You only need to know which whole numbers it is between."
+      },
+      {
+       "w": "t=4:\\ 8088>6200,\\qquad t=5:\\ 6622<7000",
+       "kind": "math",
+       "why": "Check the whole numbers in the original expressions: car value, then savings."
+      },
+      {
+       "w": "After 5 years the savings are first more than the value of the car.",
+       "kind": "text",
+       "why": "$4.82$ is not a whole number of years, and 4 is too early."
+      }
+     ],
+     "answer": "5 years",
+     "check": "The two are equal at $t=4.824$, and 5 is the next whole number."
+    },
+    {
+     "k": "trap",
+     "wrong": "Giving $4.82$, or rounding it to the nearest whole number without thinking",
+     "right": "Ask which whole number first makes the statement true, and check it",
+     "why": "With an answer of $4.2$ you would still need 5. The context decides, not the rounding rule."
+    },
+    {
+     "k": "example",
+     "title": "An equation from geometry",
+     "q": "An arc of a circle subtends an angle $\\theta$ radians at the centre. The arc is $1.5$ times as long as the chord joining its ends. Show that $\\theta=3\\sin\\frac{\\theta}{2}$, and use $\\theta_1=3$ to find $\\theta$ to 3 significant figures.",
+     "start": "Write both lengths in terms of $r$ and $\\theta$. The radius should cancel.",
+     "lines": [
+      {
+       "w": "\\text{arc}=r\\theta",
+       "kind": "math",
+       "why": "Radians."
+      },
+      {
+       "w": "\\text{chord}=2r\\sin\\tfrac{\\theta}{2}",
+       "kind": "math",
+       "why": "Split the triangle in half. Each half is right-angled with hypotenuse $r$ and angle $\\frac{\\theta}{2}$."
+      },
+      {
+       "w": "r\\theta=1.5\\times2r\\sin\\tfrac{\\theta}{2}\\ \\Rightarrow\\ \\theta=3\\sin\\tfrac{\\theta}{2}",
+       "kind": "math",
+       "why": "Use the fact in the question, then divide by $r$."
+      },
+      {
+       "w": "\\theta_2=2.99248,\\quad\\theta_3=2.99167,\\quad\\theta_4=2.99157",
+       "kind": "math",
+       "why": "Iterate in radians."
+      },
+      {
+       "w": "\\theta=2.99\\ (3\\text{ s.f.})",
+       "kind": "math",
+       "why": "All of these round to $2.99$."
+      }
+     ],
+     "answer": "$\\theta=2.99$ radians",
+     "check": "$3\\sin(1.4958)=2.9916$. The equation also has the root $\\theta=0$, but then there is no arc."
+    },
+    {
+     "k": "example",
+     "title": "An area from measurements",
+     "q": "A river is 10 m wide. Its depth is measured every 2 m from one bank to the other: $0,\\ 1.3,\\ 2.1,\\ 2.4,\\ 1.6,\\ 0$ metres. The water flows at $0.6$ m s$^{-1}$. Estimate the volume of water passing each second.",
+     "start": "There is no equation, only heights at equal spacing. That is what the trapezium rule needs.",
+     "lines": [
+      {
+       "w": "h=2,\\quad5\\text{ strips},\\ 6\\text{ heights}",
+       "kind": "math",
+       "why": "The spacing is given. $10\\div2=5$."
+      },
+      {
+       "w": "\\text{Area}\\approx\\tfrac12(2)\\{(0+0)+2(1.3+2.1+2.4+1.6)\\}",
+       "kind": "math",
+       "why": "The ends are both 0."
+      },
+      {
+       "w": "=14.8\\text{ m}^2",
+       "kind": "math",
+       "why": "The middle depths add to $7.4$."
+      },
+      {
+       "w": "14.8\\times0.6=8.88",
+       "kind": "math",
+       "why": "In one second the water moves $0.6$ m, so the volume is area times $0.6$."
+      }
+     ],
+     "answer": "About $8.9$ m$^3$ each second",
+     "check": "The river is 10 m wide and about $1.5$ m deep on average, so $15$ m$^2$ is about right."
+    },
+    {
+     "k": "text",
+     "t": "With measured data you cannot differentiate to check the shape. You could improve the estimate by measuring at closer points. In a speed-time table, the same rule gives the distance travelled."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Show that a root lies between two values",
+    "asked": "“Show by calculation that the root lies between $1.1$ and $1.2$”, often after a part that gives you the equation.",
+    "do": [
+     "Write the equation with 0 on one side and call the other side $\\mathrm{f}(x)$.",
+     "Work out $\\mathrm{f}$ at both ends, in radians if there is a trig function. Write both values.",
+     "Write: change of sign, $\\mathrm{f}$ is continuous, so there is a root between them."
+    ],
+    "refs": [
+     "p3-nov2020 4(b)",
+     "p3-jun2022 5(b)",
+     "p3-jun2025 5(c)",
+     "p3-nov2021 6(a)"
+    ]
+   },
+   {
+    "name": "Verify or find a rounded root",
+    "asked": "“Use a change of sign to show that the root is $1.382$ to 4 significant figures”, or “use the sign change method to determine the root to 2 decimal places”.",
+    "do": [
+     "Go half a unit of the last place each way to get the two bounds.",
+     "Work out $\\mathrm{f}$ at each bound and write both values.",
+     "Conclude: change of sign, so the root is between these, and everything between them rounds to the answer.",
+     "If you have to find the root first, narrow the interval one decimal place at a time."
+    ],
+    "refs": [
+     "p1-jun2019 10(d)",
+     "p2-jun2024 4(a)",
+     "p3-nov2020 4(d)",
+     "p1-specimen 9(c)"
+    ]
+   },
+   {
+    "name": "Explain why change of sign fails",
+    "asked": "“Explain why the sign change method would not find this root”, usually with a graph.",
+    "do": [
+     "Look at the root: does the curve touch, or is there an asymptote or a second root in the interval?",
+     "Say what the sign of $\\mathrm{f}(x)$ is on each side, with values if two numbers are given.",
+     "Finish with: so there is no change of sign. Or: so $\\mathrm{f}$ is not continuous between these values."
+    ],
+    "refs": [
+     "p1-jun2023 10(a)",
+     "p2-nov2021 2"
+    ]
+   },
+   {
+    "name": "Rearrange to $x=\\mathrm{g}(x)$",
+    "asked": "“Show that the equation can be written as $x=\\dots$”, or find the constants in a given form.",
+    "do": [
+     "Find which $x$ is left alone in the target.",
+     "Get the term containing it by itself, then undo it: $\\ln$ for $\\mathrm{e}$, $\\sin$ for $\\arcsin$, a root for a power.",
+     "Match the constants, and test with the root if you know it."
+    ],
+    "refs": [
+     "p1-jun2023 10(b)",
+     "p3-nov2021 6(b)"
+    ]
+   },
+   {
+    "name": "Use an iterative formula",
+    "asked": "“Use the iterative formula with $x_1=\\dots$ to find the root to 4 significant figures. Show the result of each iteration.”",
+    "do": [
+     "Set radians if needed. Type the start, press [EXE], then the formula with [Ans].",
+     "Write every iterate, with at least one more figure than you need.",
+     "Stop when the rounded value has settled.",
+     "Write “$x=\\dots$” to exactly the accuracy asked. If the answer must be a whole number, choose it from the context."
+    ],
+    "refs": [
+     "p1-jun2023 10(c)",
+     "p1-jun2019 10(c)",
+     "p3-jun2025 5(d)",
+     "p1-jun2022 10(b)",
+     "p3-jun2023 7(c)",
+     "p3-jun2024 5(a)(ii)",
+     "p3-nov2021 6(c)",
+     "p1-nov2020 7(c)"
+    ]
+   },
+   {
+    "name": "Draw or name the diagram",
+    "asked": "“Use the diagram to show how the iteration converges, and state the type of convergence.”",
+    "do": [
+     "Draw $y=x$ first, and mark where it crosses $y=\\mathrm{g}(x)$.",
+     "From $x_1$: vertically to the curve, horizontally to the line, and repeat.",
+     "One side only: staircase. Alternating: cobweb.",
+     "For a diagram that shows failure, draw steps that leave the crossing point."
+    ],
+    "refs": [
+     "p1-jun2022 10(c)",
+     "p1-jun2022 10(d)"
+    ]
+   },
+   {
+    "name": "Explain why an iteration converges or does not",
+    "asked": "“By considering $\\mathrm{F}'(0.3)$, explain why the iteration does not converge to $\\alpha$”, or “show that it cannot converge whatever the starting value”.",
+    "do": [
+     "Differentiate the right-hand side of the formula.",
+     "Put in the value given. If you only know an interval for $\\alpha$, use an inequality.",
+     "Compare the size with 1, using the modulus.",
+     "Say converges or does not converge to $\\alpha$."
+    ],
+    "refs": [
+     "p1-jun2019 10(b)",
+     "p1-jun2023 10(d)",
+     "p3-jun2022 5(c)",
+     "p3-jun2025 5(e)"
+    ]
+   },
+   {
+    "name": "Use the Newton-Raphson method",
+    "asked": "“Use the Newton-Raphson method to find the $x$-coordinate of the maximum to 4 decimal places.”",
+    "do": [
+     "Decide what is 0 at the point you want. That is $\\mathrm{f}$.",
+     "Differentiate it, and write the formula with both put in.",
+     "Choose a start near the root if none is given. Write every iterate.",
+     "State $x$ to the accuracy asked. For coordinates, put the unrounded $x$ into the curve."
+    ],
+    "refs": [
+     "p3-jun2022 5(d)",
+     "p3-jun2019 4(b)",
+     "p3-nov2020 4(c)",
+     "p1-nov2021 7(d)",
+     "p1-nov2021 7(c)",
+     "p1-specimen 9(b)"
+    ]
+   },
+   {
+    "name": "Show a Newton-Raphson formula",
+    "asked": "“Show that the Newton-Raphson formula for this equation can be written as $x_{n+1}=\\dots$”",
+    "do": [
+     "Write $\\mathrm{f}(x_n)$ and $\\mathrm{f}'(x_n)$ into the booklet formula.",
+     "Put $x_n$ over the same denominator.",
+     "Subtract with a bracket, then change every sign inside it. Show that line.",
+     "Collect terms. Keep $x_{n+1}$ on the left and the subscripts."
+    ],
+    "refs": [
+     "p1-specimen 9(a)",
+     "p1-nov2021 7(b)"
+    ]
+   },
+   {
+    "name": "Explain why Newton-Raphson fails",
+    "asked": "“Explain why the method will not work with $x_1=-1$.”",
+    "do": [
+     "Work out $\\mathrm{f}'(x_1)$ and show that it is 0.",
+     "Say that the formula divides by 0, so $x_2$ does not exist. The tangent is horizontal and never meets the $x$-axis."
+    ],
+    "refs": [
+     "p1-specimen 9(d)"
+    ]
+   },
+   {
+    "name": "Bounds from rectangles",
+    "asked": "“Use four rectangles to find a lower and an upper bound”, or a table of bounds to interpret.",
+    "do": [
+     "Find $h$ and all the heights.",
+     "Decide whether the curve rises or falls. That tells you which end height to leave out.",
+     "Work out $h$ times the sum, once for each bound, and show both sums.",
+     "With a table, use only the last pair of bounds."
+    ],
+    "refs": [
+     "p2-jun2025 3(a)(ii)",
+     "p1-nov2020 10(a)",
+     "p2-nov2021 6(a)",
+     "p2-nov2021 6(b)"
+    ]
+   },
+   {
+    "name": "Use the trapezium rule",
+    "asked": "“Use the trapezium rule with 4 strips to estimate”, or “show that the estimate is” an exact value.",
+    "do": [
+     "$h=\\frac{b-a}{n}$, and one more height than strips.",
+     "List the $x$-values and the heights. Keep them exact if the answer has surds, $\\pi$ or logs.",
+     "Write the rule with the numbers in and the big bracket.",
+     "Round once at the end, or show each step to the printed form."
+    ],
+    "refs": [
+     "p2-jun2025 3(a)(i)",
+     "p1-jun2018 2(i)",
+     "p1-jun2022 1(a)",
+     "p1-jun2024 1(a)",
+     "p3-specimen 2(a)",
+     "p3-jun2018 5(i)",
+     "p3-jun2019 4(c)"
+    ]
+   },
+   {
+    "name": "Too big, too small, or better",
+    "asked": "“State whether this is an over-estimate or an under-estimate, giving a reason”, “explain why you cannot tell”, or “explain how to improve it”.",
+    "do": [
+     "Shape first: convex, concave or both.",
+     "Then the trapezia: above the curve, below it, or some of each.",
+     "With “hence”, compare the two decimal values.",
+     "To improve: more strips, each narrower, over the same interval."
+    ],
+    "refs": [
+     "p1-jun2022 1(b)",
+     "p1-jun2024 1(c)",
+     "p3-jun2019 4(d)(ii)",
+     "p3-jun2019 4(d)(iii)",
+     "p1-jun2018 2(ii)",
+     "p1-jun2022 1(c)",
+     "p1-jun2024 1(b)",
+     "p3-specimen 2(b)"
+    ]
+   },
+   {
+    "name": "A first estimate from small angles",
+    "asked": "“Hence find an approximate solution”, or “comment on the accuracy” of one.",
+    "do": [
+     "Replace $\\sin\\theta$ by $\\theta$ and solve what is left.",
+     "Reject any value that is not small.",
+     "To judge accuracy, write it next to the true root and say how many decimal places they share when rounded."
+    ],
+    "refs": [
+     "p1-nov2020 1(b)",
+     "p3-jun2024 4(b)(ii)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a root lies between two values",
+    "write": "$\\mathrm{f}(1.1)=0.26>0$ and $\\mathrm{f}(1.2)=-0.11<0$. There is a change of sign and $\\mathrm{f}$ is continuous, so there is a root between $1.1$ and $1.2$.",
+    "why": "It has the values, the change of sign and the conclusion. Leaving any of these out can lose the last mark."
+   },
+   {
+    "for": "Why a rounded root is correct",
+    "write": "There is a change of sign between $1.1695$ and $1.1705$, so the root is between them. Every number between them rounds to $1.170$, so the root is $1.170$ to 3 decimal places.",
+    "why": "It says why those two numbers prove the rounding."
+   },
+   {
+    "for": "Why change of sign misses a root",
+    "write": "The curve touches the $x$-axis at this root without crossing it. So $\\mathrm{f}(x)$ is positive on both sides and there is no change of sign.",
+    "why": "It describes the graph and then links it to the sign of $\\mathrm{f}(x)$."
+   },
+   {
+    "for": "Why an iteration converges",
+    "write": "$|\\mathrm{g}'(\\alpha)|=0.27<1$, so the iteration converges to $\\alpha$.",
+    "why": "It gives the value and the full condition, with the modulus."
+   },
+   {
+    "for": "Why an iteration does not converge",
+    "write": "$|\\mathrm{g}'(\\alpha)|=3.3>1$, so the iteration does not converge to $\\alpha$.",
+    "why": "The reason is the size. A negative gradient alone is not a reason."
+   },
+   {
+    "for": "Why it is a cobweb",
+    "write": "Cobweb, because the iterates are alternately above and below the root.",
+    "why": "It says what the values do. For a staircase: the iterates all stay on one side of the root and get closer to it."
+   },
+   {
+    "for": "Why Newton-Raphson fails at a start value",
+    "write": "$\\mathrm{f}'(1)=0$, so the formula divides by 0 and $x_2$ is not defined. The tangent at $x=1$ is horizontal and does not meet the $x$-axis.",
+    "why": "It gives the calculation and the effect."
+   },
+   {
+    "for": "Why a trapezium estimate is too small",
+    "write": "Under-estimate, because the curve is concave, so the tops of the trapezia lie below the curve.",
+    "why": "It gives the shape and what that does. For convex: over-estimate, tops above the curve."
+   },
+   {
+    "for": "Why you cannot tell",
+    "write": "The curve is convex at first and then concave. So some trapezia are above the curve and some are below it, and it is not clear which effect is greater.",
+    "why": "Two marks usually means both ideas: the shape and its effect."
+   },
+   {
+    "for": "How to improve the estimate",
+    "write": "Use more trapezia of smaller width over the same interval.",
+    "why": "It names the change and keeps the limits fixed."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Working out only one side of $x=\\mathrm{g}(x)$ and finding no change of sign",
+    "fix": "Test $x-\\mathrm{g}(x)$, or compare the two sides at each end.",
+    "refs": [
+     "p1-jun2019 10(d)"
+    ]
+   },
+   {
+    "slip": "Using bounds that are too wide, such as $1.381$ and $1.383$ for $1.382$",
+    "fix": "Go half a unit in the last place: $1.3815$ and $1.3825$.",
+    "refs": [
+     "p1-jun2019 10(d)",
+     "p3-nov2020 4(d)",
+     "p2-jun2024 4(a)"
+    ]
+   },
+   {
+    "slip": "Saying the sign changes without giving values",
+    "fix": "Write both values. One significant figure is enough if it is right.",
+    "refs": [
+     "p3-nov2020 4(b)",
+     "p3-jun2022 5(b)"
+    ]
+   },
+   {
+    "slip": "Writing about the sign of the gradient when explaining a failure",
+    "fix": "The method is about the sign of $\\mathrm{f}(x)$.",
+    "refs": [
+     "p2-nov2021 2"
+    ]
+   },
+   {
+    "slip": "Calculator in degrees",
+    "fix": "Look for the R at the top of the screen before any trig iteration, sign change or integral.",
+    "refs": [
+     "p3-nov2021 6(a)",
+     "p3-nov2021 6(c)",
+     "p3-jun2025 5(d)"
+    ]
+   },
+   {
+    "slip": "Ending with “$x_8=0.2885$”",
+    "fix": "State the root itself, to the accuracy asked.",
+    "refs": [
+     "p1-jun2023 10(c)",
+     "p3-jun2024 5(a)(ii)",
+     "p3-jun2025 5(d)"
+    ]
+   },
+   {
+    "slip": "Writing $\\mathrm{g}'(\\alpha)<1$ for convergence",
+    "fix": "Write $|\\mathrm{g}'(\\alpha)|<1$.",
+    "refs": [
+     "p1-jun2019 10(b)",
+     "p1-jun2023 10(d)"
+    ]
+   },
+   {
+    "slip": "Trying starting values to show that an iteration never converges",
+    "fix": "Use the gradient. No list of trials can cover every start.",
+    "refs": [
+     "p3-jun2022 5(c)"
+    ]
+   },
+   {
+    "slip": "Drawing the steps without the line $y=x$",
+    "fix": "Draw the line first. The root is where it meets the curve.",
+    "refs": [
+     "p1-jun2022 10(c)"
+    ]
+   },
+   {
+    "slip": "Using the curve as $\\mathrm{f}$ when you want its maximum",
+    "fix": "Use the equation that is 0 at the maximum.",
+    "refs": [
+     "p3-jun2019 4(b)",
+     "p1-nov2021 7(b)",
+     "p3-jun2022 5(d)"
+    ]
+   },
+   {
+    "slip": "Giving only $x$ when coordinates are asked for",
+    "fix": "Put the unrounded $x$ into the curve to get $y$.",
+    "refs": [
+     "p3-jun2022 5(d)"
+    ]
+   },
+   {
+    "slip": "Using 4 heights for 4 strips",
+    "fix": "Four strips have five edges, so five heights.",
+    "refs": [
+     "p1-jun2022 1(a)",
+     "p2-jun2025 3(a)(i)"
+    ]
+   },
+   {
+    "slip": "Losing the big bracket, so $\\frac12h$ multiplies only the ends",
+    "fix": "Write the curly bracket and work inside it first.",
+    "refs": [
+     "p1-jun2018 2(i)",
+     "p1-jun2024 1(a)"
+    ]
+   },
+   {
+    "slip": "Using decimals when an exact form is printed",
+    "fix": "Look at the target first. Surds or $\\pi$ in it mean exact heights.",
+    "refs": [
+     "p3-jun2019 4(c)",
+     "p3-jun2018 5(i)"
+    ]
+   },
+   {
+    "slip": "Using the trapezium rule when rectangles are asked for",
+    "fix": "Bounds need two rectangle sums, one from each end.",
+    "refs": [
+     "p1-nov2020 10(a)",
+     "p2-nov2021 6(b)"
+    ]
+   },
+   {
+    "slip": "Saying the curve is increasing or decreasing as the reason for over or under",
+    "fix": "Talk about the gradient increasing or decreasing, or convex and concave.",
+    "refs": [
+     "p1-jun2024 1(c)",
+     "p1-jun2022 1(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Show that $\\cos x=x^2$ has a root between $0.8$ and $0.9$. What do you do first?",
+   "options": [
+    "Work out $\\cos0.8$ and $\\cos0.9$",
+    "Let $\\mathrm{f}(x)=\\cos x-x^2$",
+    "Differentiate $\\cos x-x^2$",
+    "Set the calculator to degrees"
+   ],
+   "right": 1,
+   "why": "A change of sign finds where a function is 0, so everything must be on one side.",
+   "wrong": {
+    "0": "Both are positive. On their own they show nothing about where $\\cos x$ equals $x^2$.",
+    "2": "The gradient is not needed to show that a root exists.",
+    "3": "$x$ is also a plain number here, so it is in radians."
+   }
+  },
+  {
+   "q": "Show that a root is $2.46$ correct to 2 decimal places. Which values do you test?",
+   "options": [
+    "$2.45$ and $2.47$",
+    "$2.4$ and $2.5$",
+    "$2.455$ and $2.465$",
+    "$2.46$ only"
+   ],
+   "right": 2,
+   "why": "These are the ends of the numbers that round to $2.46$.",
+   "wrong": {
+    "0": "A root at $2.452$ would also give a change of sign here, and it rounds to $2.45$.",
+    "1": "Much too wide. It proves only that the root is between $2.4$ and $2.5$.",
+    "3": "A value close to 0 proves nothing about the rounding."
+   }
+  },
+  {
+   "q": "$\\mathrm{f}(x)=x+\\dfrac{3}{x-2}$, so $\\mathrm{f}(1)=-2$ and $\\mathrm{f}(3)=6$. Does this show a root between 1 and 3? What do you check first?",
+   "options": [
+    "Whether $\\mathrm{f}(2)$ is close to 0",
+    "Whether $\\mathrm{f}$ is continuous between 1 and 3",
+    "Whether $\\mathrm{f}'(1)$ is 0",
+    "Whether 6 is bigger than 2"
+   ],
+   "right": 1,
+   "why": "The bottom is 0 at $x=2$, which is inside the interval. So the test does not apply. In fact there is no root.",
+   "wrong": {
+    "0": "$\\mathrm{f}(2)$ does not exist. That is the problem.",
+    "2": "That matters for Newton-Raphson, not for a change of sign.",
+    "3": "Only the signs matter, not the sizes."
+   }
+  },
+  {
+   "q": "Show that $4\\arcsin(x-1)=x$ can be written as $x=1+\\sin\\frac x4$. What is the first step?",
+   "options": [
+    "Take $\\sin$ of both sides",
+    "Add 1 to both sides",
+    "Divide both sides by 4",
+    "Square both sides"
+   ],
+   "right": 2,
+   "why": "$\\arcsin$ must be alone before $\\sin$ can undo it.",
+   "wrong": {
+    "0": "$\\sin$ does not undo $4\\arcsin$. The 4 is in the way.",
+    "1": "The $-1$ is inside the $\\arcsin$, so it comes out last.",
+    "3": "There is no square root to remove."
+   }
+  },
+  {
+   "q": "By considering a gradient, explain why $x_{n+1}=\\ln(5-x_n)$ converges to its root near $1.3$. What do you do first?",
+   "options": [
+    "Solve $\\ln(5-x)=0$",
+    "Work out ten iterates",
+    "Differentiate $x-\\ln(5-x)$",
+    "Differentiate $\\ln(5-x)$ and put in $1.3$"
+   ],
+   "right": 3,
+   "why": "The condition is $|\\mathrm{g}'(\\alpha)|<1$, where $\\mathrm{g}$ is the right-hand side of the formula. Here $\\mathrm{g}'(1.3)=-0.27$.",
+   "wrong": {
+    "0": "That finds where the curve meets the axis, not the root of $x=\\ln(5-x)$.",
+    "1": "It shows what happens, but you were told to use a gradient.",
+    "2": "That is the $\\mathrm{f}$ for a change of sign. The condition is about $\\mathrm{g}$ alone."
+   }
+  },
+  {
+   "q": "Use Newton-Raphson to find the minimum point of $y=x^4-3x+\\mathrm{e}^x$. Which function is $\\mathrm{f}$?",
+   "options": [
+    "$4x^3-3+\\mathrm{e}^x$",
+    "$x^4-3x+\\mathrm{e}^x$",
+    "$12x^2+\\mathrm{e}^x$",
+    "$x-(4x^3-3+\\mathrm{e}^x)$"
+   ],
+   "right": 0,
+   "why": "At a minimum $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so that is the function whose root you want.",
+   "wrong": {
+    "1": "This finds where the curve meets the $x$-axis.",
+    "2": "This is $\\mathrm{f}'$, which goes on the bottom of the formula.",
+    "3": "This mixes the method up with $x=\\mathrm{g}(x)$."
+   }
+  },
+  {
+   "q": "Explain why Newton-Raphson fails for $\\mathrm{f}(x)=x^3-12x+3$ with $x_1=2$. What do you work out first?",
+   "options": [
+    "$\\mathrm{f}(2)$",
+    "$\\mathrm{f}'(2)$",
+    "The exact roots",
+    "$|\\mathrm{f}(2)|<1$"
+   ],
+   "right": 1,
+   "why": "The method divides by $\\mathrm{f}'(x_1)$. Here it is $12-12=0$.",
+   "wrong": {
+    "0": "$\\mathrm{f}(2)=-13$ causes no trouble by itself.",
+    "2": "You do not need them, and they are hard to find.",
+    "3": "The condition with 1 is for $x_{n+1}=\\mathrm{g}(x_n)$, and it uses a gradient."
+   }
+  },
+  {
+   "q": "Use four rectangles to find an upper bound for $\\displaystyle\\int_0^2\\mathrm{e}^{-x}\\,\\mathrm{d}x$. You have the five heights. What next?",
+   "options": [
+    "Use the trapezium rule",
+    "Add all five heights and multiply by $0.5$",
+    "Use the four right-hand heights",
+    "Use the four left-hand heights"
+   ],
+   "right": 3,
+   "why": "$\\mathrm{e}^{-x}$ decreases, so the left end of each strip is the highest point.",
+   "wrong": {
+    "0": "That gives one estimate, not a bound.",
+    "1": "Four rectangles have four heights.",
+    "2": "On a falling curve these give the lower bound."
+   }
+  },
+  {
+   "q": "Use the trapezium rule with 5 strips on $\\displaystyle\\int_1^3\\ln x\\,\\mathrm{d}x$. What is the first thing to find?",
+   "options": [
+    "$h=\\frac{3-1}{5}=0.4$",
+    "$h=\\frac{3-1}{4}=0.5$",
+    "$h=\\frac35=0.6$",
+    "$\\ln5$"
+   ],
+   "right": 0,
+   "why": "The width of the interval divided by the number of strips. Then there are 6 heights.",
+   "wrong": {
+    "1": "This divides by one too few. 5 strips have 6 heights.",
+    "2": "This forgets to subtract the lower limit.",
+    "3": "5 is the number of strips, not an $x$-value."
+   }
+  },
+  {
+   "q": "Show that a trapezium estimate equals $\\dfrac{\\pi}{8}(2+\\sqrt2)$. How do you work out the heights?",
+   "options": [
+    "To 3 decimal places",
+    "To 8 decimal places",
+    "With the calculator's integral key",
+    "As exact values with surds"
+   ],
+   "right": 3,
+   "why": "An exact answer needs exact values all the way.",
+   "wrong": {
+    "0": "This can only show that the two are close.",
+    "1": "More places is still not exact.",
+    "2": "That gives the integral, not the trapezium estimate."
+   }
+  },
+  {
+   "q": "Is the trapezium estimate for $\\displaystyle\\int_1^4\\sqrt x\\,\\mathrm{d}x$ too big or too small? What decides it?",
+   "options": [
+    "Whether $\\sqrt x$ is increasing",
+    "Whether $\\sqrt x$ is convex or concave",
+    "How many strips there are",
+    "Whether $\\sqrt x$ is positive"
+   ],
+   "right": 1,
+   "why": "Concave means the chords are below the curve, so the estimate is too small.",
+   "wrong": {
+    "0": "$x^2$ also increases, but its estimate is too big.",
+    "2": "More strips make the error smaller but do not change its sign here.",
+    "3": "This matters for area below the axis, not for over or under."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Change of sign test",
+   "back": "If $\\mathrm{f}$ is continuous on $[a,b]$ and $\\mathrm{f}(a)$, $\\mathrm{f}(b)$ have opposite signs, there is a root between $a$ and $b$.",
+   "status": "learn"
+  },
+  {
+   "front": "Bounds to prove $2.37$ to 2 d.p.",
+   "back": "$2.365$ and $2.375$. Half a unit in the last place each way.",
+   "status": "derive"
+  },
+  {
+   "front": "Four ways a change of sign misleads",
+   "back": "The curve touches the axis; there are two roots in the interval; there is an asymptote and no root; there is an asymptote and also a root.",
+   "status": "derive"
+  },
+  {
+   "front": "Staircase or cobweb?",
+   "back": "Staircase: iterates stay on one side of the root, and $\\mathrm{g}'(\\alpha)>0$. Cobweb: they alternate above and below, and $\\mathrm{g}'(\\alpha)<0$.",
+   "status": "learn"
+  },
+  {
+   "front": "When does $x_{n+1}=\\mathrm{g}(x_n)$ converge to $\\alpha$?",
+   "back": "When $|\\mathrm{g}'(\\alpha)|<1$ and $x_1$ is close enough to $\\alpha$. Each step multiplies the distance from the root by about $\\mathrm{g}'(\\alpha)$.",
+   "status": "learn"
+  },
+  {
+   "front": "Newton-Raphson formula",
+   "back": "$x_{n+1}=x_n-\\dfrac{\\mathrm{f}(x_n)}{\\mathrm{f}'(x_n)}$. It is where the tangent at $x_n$ meets the $x$-axis.",
+   "status": "given"
+  },
+  {
+   "front": "When does Newton-Raphson fail?",
+   "back": "When $\\mathrm{f}'(x_n)=0$. The tangent is horizontal and never meets the axis. Near a stationary point it can jump far away.",
+   "status": "learn"
+  },
+  {
+   "front": "Newton-Raphson for a stationary point of $y$",
+   "back": "Take $\\mathrm{f}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. Then put $x$ back into $y$ for the other coordinate.",
+   "status": "derive"
+  },
+  {
+   "front": "Trapezium rule",
+   "back": "$\\frac12h\\{(y_0+y_n)+2(y_1+\\dots+y_{n-1})\\}$ with $h=\\dfrac{b-a}{n}$",
+   "status": "given"
+  },
+  {
+   "front": "Strips and heights",
+   "back": "$n$ strips have $n+1$ heights. $n$ rectangles use $n$ of them.",
+   "status": "derive"
+  },
+  {
+   "front": "Rectangle bounds for an increasing curve",
+   "back": "Lower: left-hand heights. Upper: right-hand heights. They differ by $h(y_n-y_0)$. For a decreasing curve swap them.",
+   "status": "derive"
+  },
+  {
+   "front": "Trapezium rule: over or under?",
+   "back": "Convex: over. Concave: under. Both: cannot tell from the shape.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 2(i)": [
+   "trapezium"
+  ],
+  "p1-jun2022 1(a)": [
+   "trapezium"
+  ],
+  "p1-jun2024 1(a)": [
+   "trapezium"
+  ],
+  "p2-jun2025 3(a)(i)": [
+   "trapezium"
+  ],
+  "p3-jun2018 5(i)": [
+   "trapezium"
+  ],
+  "p3-jun2019 4(c)": [
+   "trapezium"
+  ],
+  "p3-specimen 2(a)": [
+   "trapezium"
+  ],
+  "p3-jun2026 3(b)": [
+   "trapezium"
+  ],
+  "p1-jun2018 2(ii)": [
+   "shape"
+  ],
+  "p1-jun2022 1(b)": [
+   "shape"
+  ],
+  "p1-jun2022 1(c)": [
+   "shape"
+  ],
+  "p1-jun2024 1(b)": [
+   "shape"
+  ],
+  "p1-jun2024 1(c)": [
+   "shape"
+  ],
+  "p3-jun2019 4(d)(ii)": [
+   "shape"
+  ],
+  "p3-jun2019 4(d)(iii)": [
+   "shape"
+  ],
+  "p3-specimen 2(b)": [
+   "shape"
+  ],
+  "p3-jun2026 3(c)": [
+   "shape"
+  ],
+  "p1-nov2020 10(a)": [
+   "rectangles"
+  ],
+  "p2-jun2025 3(a)(ii)": [
+   "rectangles"
+  ],
+  "p2-nov2021 6(a)": [
+   "rectangles"
+  ],
+  "p2-nov2021 6(b)": [
+   "rectangles"
+  ],
+  "p3-jun2026 3(a)": [
+   "rectangles"
+  ],
+  "p1-jun2019 10(b)": [
+   "converge"
+  ],
+  "p1-jun2023 10(d)": [
+   "converge"
+  ],
+  "p3-jun2022 5(c)": [
+   "converge"
+  ],
+  "p3-jun2025 5(e)": [
+   "converge"
+  ],
+  "p1-jun2019 10(c)": [
+   "iterate"
+  ],
+  "p1-jun2022 10(b)": [
+   "iterate"
+  ],
+  "p1-jun2023 10(c)": [
+   "iterate"
+  ],
+  "p1-jun2026 10(d)(i)": [
+   "iterate"
+  ],
+  "p3-jun2023 7(c)": [
+   "iterate"
+  ],
+  "p3-jun2024 5(a)(ii)": [
+   "iterate"
+  ],
+  "p3-jun2025 5(d)": [
+   "iterate"
+  ],
+  "p3-nov2021 6(c)": [
+   "iterate"
+  ],
+  "p1-nov2020 7(c)": [
+   "iterate",
+   "context"
+  ],
+  "p1-jun2019 10(d)": [
+   "accuracy"
+  ],
+  "p1-specimen 9(c)": [
+   "accuracy"
+  ],
+  "p2-jun2024 4(a)": [
+   "accuracy"
+  ],
+  "p3-nov2020 4(d)": [
+   "accuracy"
+  ],
+  "p1-nov2020 1(b)": [
+   "accuracy"
+  ],
+  "p3-jun2024 4(b)(ii)": [
+   "accuracy"
+  ],
+  "p1-jun2026 10(c)": [
+   "zero"
+  ],
+  "p3-jun2022 5(b)": [
+   "zero"
+  ],
+  "p3-jun2025 5(c)": [
+   "zero"
+  ],
+  "p3-nov2020 4(b)": [
+   "zero"
+  ],
+  "p3-nov2021 6(a)": [
+   "zero"
+  ],
+  "p1-jun2023 10(a)": [
+   "signfail"
+  ],
+  "p2-nov2021 2": [
+   "signfail"
+  ],
+  "p1-jun2022 10(c)": [
+   "diagrams"
+  ],
+  "p1-jun2026 10(e)": [
+   "diagrams"
+  ],
+  "p1-jun2022 10(d)": [
+   "diagrams",
+   "converge"
+  ],
+  "p1-jun2023 10(b)": [
+   "rearrange"
+  ],
+  "p3-nov2021 6(b)": [
+   "rearrange"
+  ],
+  "p1-nov2021 7(b)": [
+   "newtonuse"
+  ],
+  "p1-specimen 9(a)": [
+   "newtonuse"
+  ],
+  "p1-nov2021 7(c)": [
+   "newton"
+  ],
+  "p1-specimen 9(b)": [
+   "newton"
+  ],
+  "p1-specimen 9(d)": [
+   "newton"
+  ],
+  "p3-nov2020 4(c)": [
+   "newton"
+  ],
+  "p1-nov2021 7(d)": [
+   "newton",
+   "newtonuse"
+  ],
+  "p3-jun2019 4(b)": [
+   "newton",
+   "newtonuse"
+  ],
+  "p3-jun2022 5(d)": [
+   "newton",
+   "newtonuse"
+  ]
+ }
+}

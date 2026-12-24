@@ -1,0 +1,2251 @@
+{
+ "id": "kinematics",
+ "title": "Motion in a straight line",
+ "intro": "How to describe an object moving along a line, and how to find where it is, how fast it is going and when. Projectiles, forces and pulleys all use what is on this page.",
+ "before": [
+  {
+   "topic": "int",
+   "what": "Integrating powers of $t$, finding the constant, and definite integrals as areas."
+  },
+  {
+   "topic": "diff",
+   "what": "Differentiating powers, and using $\\dfrac{\\mathrm dy}{\\mathrm dx}=0$ to find a maximum or minimum."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Solving a quadratic by factorising or with the formula, and sketching it."
+  },
+  {
+   "topic": "diffrules",
+   "what": "Differentiating $e^{kt}$. One example here uses it."
+  },
+  {
+   "topic": "intmethods",
+   "what": "Integrating $e^{kt}$. One example here uses it."
+  }
+ ],
+ "sections": [
+  {
+   "id": "words",
+   "title": "Position, distance and speed",
+   "codes": [
+    "3.01a",
+    "3.01b",
+    "3.02a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Everything on this page happens along one straight line. First choose a fixed point on the line, usually called $O$. Then choose which way along the line counts as positive. Both are your choice, so state them. Once they are fixed, a single number with a sign says where the object is."
+    },
+    {
+     "k": "text",
+     "t": "Here is a concrete case. You stand at $O$ on a straight path, with right as positive. You walk 8 m right and then 5 m left. You are now 3 m to the right of $O$, but you have walked 13 m. Those are two different quantities, so they need two names."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "What it means",
+      "Has a direction?",
+      "Unit"
+     ],
+     "rows": [
+      [
+       "position",
+       "where the object is, measured from $O$",
+       "yes, shown by the sign",
+       "m"
+      ],
+      [
+       "displacement, $s$",
+       "the change in position. Above it is $+3$",
+       "yes",
+       "m"
+      ],
+      [
+       "distance travelled",
+       "the total length of path covered. Above it is 13",
+       "no",
+       "m"
+      ],
+      [
+       "velocity, $v$",
+       "the rate of change of position",
+       "yes",
+       "m s⁻¹"
+      ],
+      [
+       "speed",
+       "the size of the velocity",
+       "no",
+       "m s⁻¹"
+      ],
+      [
+       "acceleration, $a$",
+       "the rate of change of velocity",
+       "yes",
+       "m s⁻²"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A quantity with a size and a direction is called a vector. A quantity with only a size is called a scalar. So displacement, velocity and acceleration are vectors. Distance and speed are scalars, and they are never negative."
+    },
+    {
+     "k": "def",
+     "term": "SI units",
+     "t": "The international system of units. Length in metres (m), time in seconds (s) and mass in kilograms (kg) are base units. They are defined separately, and none can be made from the others. Other units are built from them, so they are called derived units. Velocity is metres divided by seconds, written m s⁻¹ or m/s. Acceleration is velocity divided by time, so its unit is m s⁻². Force and weight are in newtons, where 1 N is 1 kg m s⁻²."
+    },
+    {
+     "k": "derive",
+     "title": "Changing km h⁻¹ into m s⁻¹",
+     "lines": [
+      {
+       "w": "72\\text{ km in 1 hour}=72\\,000\\text{ m in }3600\\text{ s}",
+       "kind": "math",
+       "why": "1 km is 1000 m. One hour is $60\\times60=3600$ s."
+      },
+      {
+       "w": "\\frac{72\\,000}{3600}=20\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Speed is distance divided by time."
+      },
+      {
+       "w": "So divide by 3.6 to go from km h⁻¹ to m s⁻¹, and multiply by 3.6 to go back.",
+       "kind": "text",
+       "why": "$1000\\div3600$ is the same as $1\\div3.6$."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Convert before you calculate. If you mix kilometres, minutes and seconds in one formula, the answer is meaningless."
+    },
+    {
+     "k": "example",
+     "title": "Average speed and average velocity",
+     "q": "Asha runs 200 m along a straight track in 40 s. Then she walks 80 m back in 35 s. Find her average speed and her average velocity.",
+     "start": "Average speed uses the distance travelled. Average velocity uses the displacement. Each is divided by the total time. Take her running direction as positive.",
+     "lines": [
+      {
+       "w": "\\text{distance}=200+80=280\\text{ m},\\qquad\\text{displacement}=200-80=120\\text{ m}",
+       "kind": "math",
+       "why": "Distance counts every metre. Displacement counts the walk back as negative."
+      },
+      {
+       "w": "\\text{time}=40+35=75\\text{ s}",
+       "kind": "math",
+       "why": "Use the whole time."
+      },
+      {
+       "w": "\\text{average speed}=\\frac{280}{75}=3.73\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Total distance divided by total time."
+      },
+      {
+       "w": "\\text{average velocity}=\\frac{120}{75}=1.6\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Displacement divided by total time."
+      }
+     ],
+     "answer": "3.73 m s⁻¹, and 1.6 m s⁻¹ in the direction she ran",
+     "check": "She turned round, so the average velocity should be the smaller. It is."
+    },
+    {
+     "k": "trap",
+     "wrong": "Adding the two speeds and halving.",
+     "right": "Total distance divided by total time.",
+     "why": "The speeds were 5 m s⁻¹ and 2.29 m s⁻¹, with a mean of 3.64. That is not the average speed, because the two stages did not last equally long."
+    },
+    {
+     "k": "text",
+     "t": "**Deceleration** means the speed is falling. If an object moving in the positive direction decelerates at 2 m s⁻², its acceleration is $-2$ m s⁻². But a negative acceleration does not always mean slowing down. If $v$ is also negative, a negative $a$ makes $v$ more negative, so the object speeds up. In general the object speeds up when $v$ and $a$ have the same sign, and slows down when their signs differ."
+    },
+    {
+     "k": "example",
+     "title": "A given speed, in either direction",
+     "q": "A particle has velocity $v=12-3t$ m s⁻¹ at time $t$ s, for $t\\ge0$. Find the times when its speed is 6 m s⁻¹.",
+     "start": "Speed is the size of the velocity. So a speed of 6 could be $v=6$ or $v=-6$.",
+     "lines": [
+      {
+       "w": "12-3t=6\\;\\Rightarrow\\;t=2",
+       "kind": "math",
+       "why": "Moving in the positive direction."
+      },
+      {
+       "w": "12-3t=-6\\;\\Rightarrow\\;t=6",
+       "kind": "math",
+       "why": "Moving in the negative direction, at the same speed."
+      }
+     ],
+     "answer": "$t=2$ and $t=6$",
+     "check": "At $t=6$, $v=12-18=-6$. Its size is 6."
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "title": "What motion graphs tell you",
+   "codes": [
+    "3.02b",
+    "3.02c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Put time on the horizontal axis. A displacement–time graph shows where the object is. A velocity–time graph shows how fast it is going, and which way. The shapes can look alike, so read the label on the vertical axis first."
+    },
+    {
+     "k": "derive",
+     "title": "Why gradients and areas have a meaning",
+     "lines": [
+      {
+       "w": "\\text{gradient}=\\frac{\\text{change up}}{\\text{change across}}",
+       "kind": "math",
+       "why": "This is what the gradient of a line means."
+      },
+      {
+       "w": "\\text{displacement–time: }\\frac{\\text{change in }s}{\\text{change in }t}=\\text{velocity}",
+       "kind": "math",
+       "why": "Velocity is defined as the rate of change of displacement."
+      },
+      {
+       "w": "\\text{velocity–time: }\\frac{\\text{change in }v}{\\text{change in }t}=\\text{acceleration}",
+       "kind": "math",
+       "why": "Acceleration is defined as the rate of change of velocity."
+      },
+      {
+       "w": "At a constant 5 m s⁻¹ for 4 s you move $5\\times4=20$ m. On the velocity–time graph, that is a rectangle of height 5 and width 4.",
+       "kind": "text",
+       "why": "Displacement is velocity times time when the velocity is constant."
+      },
+      {
+       "w": "If the velocity changes, cut the time into very thin strips. In each strip the velocity hardly changes, so its displacement is the area of a thin rectangle.",
+       "kind": "text",
+       "why": "The thinner the strips, the smaller the error. This is how integration is defined."
+      },
+      {
+       "w": "Adding the strips gives the whole area between the graph and the time axis.",
+       "kind": "text",
+       "why": "The total displacement is the sum of the small displacements."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Reading motion graphs",
+     "tex": "\\begin{aligned}\\text{gradient of displacement–time}&=\\text{velocity}\\\\\\text{gradient of velocity–time}&=\\text{acceleration}\\\\\\text{area under velocity–time}&=\\text{displacement}\\end{aligned}",
+     "t": "These are not in the formulae booklet. For a curve, the gradient at a point is the gradient of the tangent there.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Below the time axis the velocity is negative, so the object is moving backwards. That area counts as negative displacement. For the distance travelled, count every area as positive."
+    },
+    {
+     "k": "graph",
+     "title": "Displacement and distance from one graph",
+     "t": "This is $v=6-2t$. Drag the time. Until $t=3$ the two totals agree. After that the object is coming back, so its displacement falls while its distance keeps growing.",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      -7,
+      8
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 6,
+       "step": 0.1,
+       "value": 4
+      }
+     ],
+     "curves": [
+      {
+       "y": "6-2*x",
+       "label": "v",
+       "fill": [
+        "0",
+        "p"
+       ],
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "6-2*p",
+       "label": "now"
+      }
+     ],
+     "read": [
+      {
+       "label": "velocity (m/s)",
+       "value": "6-2*p"
+      },
+      {
+       "label": "displacement (m)",
+       "value": "6*p-p^2"
+      },
+      {
+       "label": "distance travelled (m)",
+       "value": "min(p,3)*(6-min(p,3))+(max(p,3)-3)^2"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "table",
+     "head": [
+      "Shape",
+      "On a displacement–time graph",
+      "On a velocity–time graph"
+     ],
+     "rows": [
+      [
+       "horizontal line",
+       "at rest",
+       "constant velocity"
+      ],
+      [
+       "sloping straight line",
+       "constant velocity",
+       "constant acceleration"
+      ],
+      [
+       "curve",
+       "velocity is changing",
+       "acceleration is changing"
+      ],
+      [
+       "meets the time axis",
+       "the object is at $O$",
+       "the object is at rest for an instant"
+      ],
+      [
+       "highest point of a smooth curve",
+       "at rest for an instant, furthest from $O$ on that side",
+       "acceleration is zero, greatest velocity"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Reading a velocity–time graph",
+     "q": "A velocity–time graph is made of two straight lines. They join $(0,6)$ to $(4,6)$, and then $(4,6)$ to $(10,-6)$. Find the acceleration in the second stage, the time when the object is at rest, its displacement after 10 s, and the distance it travels.",
+     "start": "Acceleration is a gradient. Displacement and distance are areas. Sketch the graph and mark where it crosses the axis, because the area must be split there.",
+     "lines": [
+      {
+       "w": "a=\\frac{-6-6}{10-4}=-2\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Change in velocity divided by change in time. Here $t$ goes from 4 to 10, so divide by 6 and not by 10."
+      },
+      {
+       "w": "0=6-2T\\;\\Rightarrow\\;T=3,\\quad t=4+3=7\\text{ s}",
+       "kind": "math",
+       "why": "Let $T$ be the time after $t=4$. The velocity falls by 2 each second."
+      },
+      {
+       "w": "\\text{above: }4\\times6+\\tfrac12\\times3\\times6=33",
+       "kind": "math",
+       "why": "A rectangle up to $t=4$, then a triangle up to $t=7$."
+      },
+      {
+       "w": "\\text{below: }\\tfrac12\\times3\\times6=9",
+       "kind": "math",
+       "why": "A triangle from $t=7$ to $t=10$."
+      },
+      {
+       "w": "\\text{displacement}=33-9=24\\text{ m}",
+       "kind": "math",
+       "why": "The area below counts as negative."
+      },
+      {
+       "w": "\\text{distance}=33+9=42\\text{ m}",
+       "kind": "math",
+       "why": "Every metre counts, in either direction."
+      }
+     ],
+     "answer": "$-2$ m s⁻², $t=7$, 24 m and 42 m",
+     "check": "The object goes 33 m forwards and 9 m back. That leaves it 24 m from the start."
+    },
+    {
+     "k": "trap",
+     "wrong": "Reading the acceleration as $v\\div t$.",
+     "right": "Use the change in $v$ divided by the change in $t$.",
+     "why": "A line that starts at a velocity of 6 does not start at the origin, so $v\\div t$ is not its gradient."
+    }
+   ]
+  },
+  {
+   "id": "journeys",
+   "title": "Journeys in several stages",
+   "codes": [
+    "3.02b",
+    "3.02c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many questions describe a journey in words. A quick velocity–time sketch turns the words into shapes whose areas you know."
+    },
+    {
+     "k": "steps",
+     "title": "Sketching a velocity–time graph",
+     "items": [
+      "Draw and label the axes: $t$ across and $v$ up. Label the origin.",
+      "Draw each stage. Constant acceleration is a sloping straight line. Constant speed is a horizontal line.",
+      "Join the stages with no gaps, because velocity cannot jump in an instant.",
+      "Mark every key value on the axes: the times where stages change, and the velocities there."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Marks are usually split between the shape and the labels. A sketch with no numbers on it loses the second kind."
+    },
+    {
+     "k": "example",
+     "title": "Finding a missing time",
+     "q": "A tram starts from rest and accelerates at 0.8 m s⁻² until its speed is 12 m s⁻¹. It keeps that speed for $T$ seconds. Then it decelerates at 1.2 m s⁻² until it stops. The whole journey is 1110 m. Find $T$ and the average speed.",
+     "start": "The graph is a trapezium. Find the times of the two sloping stages first. Then the total area is 1110, and $T$ is the only unknown.",
+     "lines": [
+      {
+       "w": "12\\div0.8=15\\text{ s},\\qquad12\\div1.2=10\\text{ s}",
+       "kind": "math",
+       "why": "The speed rises by 0.8 each second, and later falls by 1.2 each second."
+      },
+      {
+       "w": "\\tfrac12\\times15\\times12=90,\\qquad\\tfrac12\\times10\\times12=60",
+       "kind": "math",
+       "why": "The areas of the two triangles."
+      },
+      {
+       "w": "90+12T+60=1110",
+       "kind": "math",
+       "why": "The middle stage is a rectangle, 12 high and $T$ wide."
+      },
+      {
+       "w": "12T=960\\;\\Rightarrow\\;T=80",
+       "kind": "math",
+       "why": "Subtract 150 and divide by 12."
+      },
+      {
+       "w": "\\frac{1110}{15+80+10}=\\frac{1110}{105}=10.6\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Average speed is total distance divided by total time."
+      }
+     ],
+     "answer": "$T=80$ and the average speed is 10.6 m s⁻¹",
+     "check": "The average is a little below the top speed of 12, because the tram spends most of its time at top speed."
+    },
+    {
+     "k": "text",
+     "t": "The same area can be found as one trapezium: $\\tfrac12(\\text{sum of parallel sides})\\times\\text{height}$. Here the parallel sides are the times, 105 and 80, and the height is 12. So $\\tfrac12(105+80)\\times12=1110$."
+    },
+    {
+     "k": "text",
+     "t": "A displacement–time sketch of the same journey starts flat, curves upwards while the tram speeds up, is a straight line at constant speed, and then flattens as it stops. It has no corners, because its gradient is the velocity and velocity does not jump."
+    },
+    {
+     "k": "trap",
+     "wrong": "Multiplying the top speed by the time shown at the end of the stage.",
+     "right": "Use the length of the stage. From $t=15$ to $t=95$ is 80 s.",
+     "why": "The area of the rectangle depends on its own width, not on when it ends."
+    }
+   ]
+  },
+  {
+   "id": "formulae",
+   "title": "Where the constant acceleration formulae come from",
+   "codes": [
+    "3.02d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Suppose the acceleration does not change. Then five quantities describe the motion. $s$ is the displacement from the starting point. $u$ is the velocity at the start and $v$ is the velocity at the end. $a$ is the acceleration and $t$ is the time taken. The formulae that link them are often called suvat, after the letters."
+    },
+    {
+     "k": "text",
+     "t": "They are given in the formulae booklet. The specification also says you may be asked to derive them, by three routes. The only premise is that $a$ is constant."
+    },
+    {
+     "k": "derive",
+     "title": "Route 1: from the velocity–time graph",
+     "lines": [
+      {
+       "w": "Draw a straight line from $(0,u)$ to $(t,v)$.",
+       "kind": "text",
+       "why": "Constant acceleration means constant gradient, so the graph is a straight line."
+      },
+      {
+       "w": "a=\\frac{v-u}{t}\\;\\Rightarrow\\;v=u+at",
+       "kind": "math",
+       "why": "The gradient is the acceleration. Multiply by $t$ and add $u$."
+      },
+      {
+       "w": "s=\\tfrac12(u+v)t",
+       "kind": "math",
+       "why": "The area is a trapezium. Its parallel sides are $u$ and $v$, and its width is $t$."
+      }
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Route 2: by putting one formula into another",
+     "lines": [
+      {
+       "w": "s=\\tfrac12\\big(u+(u+at)\\big)t=ut+\\tfrac12at^2",
+       "kind": "math",
+       "why": "Replace $v$ by $u+at$ and multiply out."
+      },
+      {
+       "w": "s=\\tfrac12\\big((v-at)+v\\big)t=vt-\\tfrac12at^2",
+       "kind": "math",
+       "why": "Replace $u$ by $v-at$ instead."
+      },
+      {
+       "w": "t=\\frac{v-u}{a}\\;\\Rightarrow\\;s=\\frac{(u+v)(v-u)}{2a}",
+       "kind": "math",
+       "why": "To remove $t$, make it the subject and put it into $s=\\tfrac12(u+v)t$. This needs $a\\ne0$."
+      },
+      {
+       "w": "2as=v^2-u^2\\;\\Rightarrow\\;v^2=u^2+2as",
+       "kind": "math",
+       "why": "Multiply by $2a$. The brackets are a difference of two squares. (If $a=0$ then $v=u$, and the formula is still true.)"
+      }
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Route 3: by integration",
+     "lines": [
+      {
+       "w": "v=\\int a\\,\\mathrm dt=at+c",
+       "kind": "math",
+       "why": "Velocity is the integral of acceleration, and $a$ is a constant."
+      },
+      {
+       "w": "t=0,\\ v=u\\;\\Rightarrow\\;c=u,\\quad v=u+at",
+       "kind": "math",
+       "why": "Use the velocity at the start to find the constant."
+      },
+      {
+       "w": "s=\\int(u+at)\\,\\mathrm dt=ut+\\tfrac12at^2+k",
+       "kind": "math",
+       "why": "Displacement is the integral of velocity."
+      },
+      {
+       "w": "t=0,\\ s=0\\;\\Rightarrow\\;k=0,\\quad s=ut+\\tfrac12at^2",
+       "kind": "math",
+       "why": "$s$ is measured from the starting point."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "The five constant acceleration formulae",
+     "tex": "\\begin{aligned}v&=u+at\\\\s&=ut+\\tfrac12at^2\\\\s&=\\tfrac12(u+v)t\\\\v^2&=u^2+2as\\\\s&=vt-\\tfrac12at^2\\end{aligned}",
+     "t": "Each one leaves out exactly one of the five letters. In that order they leave out $s$, $v$, $a$, $t$ and $u$.",
+     "status": "given"
+    },
+    {
+     "k": "trap",
+     "wrong": "Using these formulae whenever $t$, $v$ and $s$ appear.",
+     "right": "First ask whether the acceleration is constant.",
+     "why": "Every route above used a constant $a$. If the velocity is given as a formula such as $v=3t^2+1$, its gradient changes, so these formulae are false. Use calculus."
+    }
+   ]
+  },
+  {
+   "id": "choosing",
+   "title": "Using the formulae",
+   "codes": [
+    "3.02d"
+   ],
+   "blocks": [
+    {
+     "k": "steps",
+     "title": "One stage of constant acceleration",
+     "items": [
+      "Choose the positive direction.",
+      "List $s,u,v,a,t$. Fill in the ones you know, with signs. Put a question mark by the one you want.",
+      "Look for the letter that is neither known nor wanted. Use the formula without it.",
+      "Substitute, solve, and check that the answer makes sense."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Words hide values. “From rest” means $u=0$. “Comes to rest” means $v=0$. “Returns to its starting point” means $s=0$."
+    },
+    {
+     "k": "example",
+     "title": "Braking",
+     "q": "A lorry travelling at 25 m s⁻¹ brakes with constant deceleration and stops in 125 m. Find the deceleration, and its speed 45 m before it stops.",
+     "start": "You know $u=25$, $v=0$ and $s=125$. Time is not mentioned, so use the formula without $t$.",
+     "lines": [
+      {
+       "w": "0^2=25^2+2a(125)",
+       "kind": "math",
+       "why": "Substitute into $v^2=u^2+2as$."
+      },
+      {
+       "w": "a=-\\frac{625}{250}=-2.5",
+       "kind": "math",
+       "why": "The minus sign shows it is slowing down. The deceleration is 2.5 m s⁻²."
+      },
+      {
+       "w": "s=125-45=80",
+       "kind": "math",
+       "why": "Now take a new stage, from the start of braking to the point 45 m before the end."
+      },
+      {
+       "w": "v^2=25^2+2(-2.5)(80)=225\\;\\Rightarrow\\;v=15",
+       "kind": "math",
+       "why": "The acceleration is the same throughout. Take the positive root, because the lorry is still moving forwards."
+      }
+     ],
+     "answer": "2.5 m s⁻², and 15 m s⁻¹",
+     "check": "From 15 m s⁻¹ to rest at 2.5 m s⁻² takes $\\dfrac{15^2}{2\\times2.5}=45$ m."
+    },
+    {
+     "k": "trap",
+     "wrong": "Pairing a distance with a speed from a different stretch.",
+     "right": "For each stage, $u$, $v$, $s$ and $t$ must all describe the same start and the same end.",
+     "why": "If 125 m is the distance to where it stops, then $v$ must be the speed where it stops."
+    },
+    {
+     "k": "example",
+     "title": "When time has two answers",
+     "q": "A particle passes $O$ with velocity 10 m s⁻¹. Its acceleration is $-4$ m s⁻². Find the times when it is 8 m from $O$ on the positive side.",
+     "start": "You know $s=8$, $u=10$ and $a=-4$, and want $t$. The formula without $v$ gives a quadratic.",
+     "lines": [
+      {
+       "w": "8=10t+\\tfrac12(-4)t^2",
+       "kind": "math",
+       "why": "Substitute into $s=ut+\\tfrac12at^2$."
+      },
+      {
+       "w": "2t^2-10t+8=0\\;\\Rightarrow\\;t^2-5t+4=0",
+       "kind": "math",
+       "why": "Bring every term to one side, then divide by 2."
+      },
+      {
+       "w": "(t-1)(t-4)=0\\;\\Rightarrow\\;t=1\\text{ or }t=4",
+       "kind": "math",
+       "why": "Factorise. Both times are positive, so both count."
+      }
+     ],
+     "answer": "$t=1$ and $t=4$",
+     "check": "It goes past the point, slows, stops and comes back past it. At those times $v$ is $6$ and $-6$."
+    },
+    {
+     "k": "text",
+     "t": "If a time comes out negative, reject it and say why: it is before the motion started. If the question asks for the first time, take the smaller positive root."
+    },
+    {
+     "k": "example",
+     "title": "Two unknowns, so two equations",
+     "q": "A cyclist has constant acceleration. She travels 22 m in 4 s, and a further 46 m in the next 4 s. Find her acceleration and her speed at the start.",
+     "start": "Neither stretch has three known values on its own. So start both at the same point. That way $u$ and $a$ mean the same thing in both equations.",
+     "lines": [
+      {
+       "w": "t=4:\\quad22=4u+8a",
+       "kind": "math",
+       "why": "$s=ut+\\tfrac12at^2$ for the first stretch."
+      },
+      {
+       "w": "t=8:\\quad68=8u+32a",
+       "kind": "math",
+       "why": "For the whole 8 s, the distance is $22+46=68$."
+      },
+      {
+       "w": "44=8u+16a",
+       "kind": "math",
+       "why": "Double the first equation so that the $u$ terms match."
+      },
+      {
+       "w": "24=16a\\;\\Rightarrow\\;a=1.5",
+       "kind": "math",
+       "why": "Subtract it from the second equation."
+      },
+      {
+       "w": "4u=22-12=10\\;\\Rightarrow\\;u=2.5",
+       "kind": "math",
+       "why": "Put $a$ back into the first equation."
+      }
+     ],
+     "answer": "1.5 m s⁻² and 2.5 m s⁻¹",
+     "check": "Her speed at $t=4$ is $2.5+6=8.5$. Then $8.5\\times4+\\tfrac12(1.5)(16)=46$."
+    },
+    {
+     "k": "example",
+     "title": "Working with letters",
+     "q": "A block is released from rest and moves with constant acceleration $\\tfrac27g$. Show that its speed is $\\sqrt{0.4g}$ when it has moved 0.7 m.",
+     "start": "Treat $g$ as a number you have not written out. You know $u$, $a$ and $s$ and want $v$, so use the formula without $t$. The answer is given, so show the substitution.",
+     "lines": [
+      {
+       "w": "v^2=0^2+2\\left(\\tfrac27g\\right)(0.7)",
+       "kind": "math",
+       "why": "$v^2=u^2+2as$ with $u=0$."
+      },
+      {
+       "w": "v^2=\\tfrac47g\\times0.7=0.4g",
+       "kind": "math",
+       "why": "$4\\div7\\times0.7=0.4$."
+      },
+      {
+       "w": "v=\\sqrt{0.4g}",
+       "kind": "math",
+       "why": "Speed is positive, so take the positive root."
+      }
+     ],
+     "answer": "$\\sqrt{0.4g}$, as required",
+     "check": "With $g=9.8$ this is $\\sqrt{3.92}=1.98$ m s⁻¹."
+    }
+   ]
+  },
+  {
+   "id": "gravity",
+   "title": "Moving up and down under gravity",
+   "codes": [
+    "3.02d",
+    "3.01b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Drop a coin and a stone together and they land together, unless air gets in the way. Experiment shows that near the Earth’s surface every falling object has the same downward acceleration, whatever its mass. It is called $g$. So for vertical motion with no air resistance you already know $a$, and the constant acceleration formulae apply."
+    },
+    {
+     "k": "text",
+     "t": "**In the maths exam use $g=9.8$ m s⁻²**, unless the question gives another value. Some questions say to use $g=10$. In OCR Physics A you use 9.81, from the data sheet. In a maths paper 9.81 can change the third figure and lose the accuracy mark."
+    },
+    {
+     "k": "text",
+     "t": "Choose the positive direction and keep it for the whole motion. With up as positive, $a=-9.8$ all the time: on the way up, at the top and on the way down. Points below the start have negative $s$. If an object is only falling, down as positive is easier."
+    },
+    {
+     "k": "example",
+     "title": "Thrown up from a balcony",
+     "q": "A ball is thrown straight up at 14 m s⁻¹ from a point 8 m above the ground. Find its greatest height above the ground, the time until it lands, and its speed as it lands.",
+     "start": "Take up as positive, so $u=14$ and $a=-9.8$. At the highest point $v=0$. On landing, the ball is 8 m below where it began, so $s=-8$.",
+     "lines": [
+      {
+       "w": "0^2=14^2+2(-9.8)s\\;\\Rightarrow\\;s=\\frac{196}{19.6}=10",
+       "kind": "math",
+       "why": "Highest point. Use the formula without $t$."
+      },
+      {
+       "w": "10+8=18\\text{ m}",
+       "kind": "math",
+       "why": "$s$ is measured from the balcony, so add its height."
+      },
+      {
+       "w": "-8=14t-4.9t^2",
+       "kind": "math",
+       "why": "Landing. One equation covers the whole flight, because $a$ never changes. $\\tfrac12\\times9.8=4.9$."
+      },
+      {
+       "w": "4.9t^2-14t-8=0",
+       "kind": "math",
+       "why": "Bring every term to one side."
+      },
+      {
+       "w": "t=\\frac{14+\\sqrt{14^2+4(4.9)(8)}}{9.8}=3.345\\ldots=3.35\\text{ s}",
+       "kind": "math",
+       "why": "Use the quadratic formula. The other root is negative, which is before the throw."
+      },
+      {
+       "w": "v^2=14^2+2(-9.8)(-8)=352.8\\;\\Rightarrow\\;\\text{speed}=18.8\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "Two minus signs make a plus. The velocity is $-18.8$ and the speed is its size."
+      }
+     ],
+     "answer": "18 m, 3.35 s and 18.8 m s⁻¹",
+     "check": "$v=14-9.8(3.345\\ldots)=-18.78\\ldots$, which agrees."
+    },
+    {
+     "k": "graph",
+     "title": "Height of the ball",
+     "t": "Drag the time. The velocity falls steadily by 9.8 every second. At the top it is zero for an instant, but the acceleration is still $-9.8$.",
+     "x": [
+      0,
+      3.4
+     ],
+     "y": [
+      0,
+      20
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 3.34,
+       "step": 0.02,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "8+14*x-4.9*x^2",
+       "label": "height above the ground",
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "8+14*p-4.9*p^2",
+       "label": "ball"
+      }
+     ],
+     "read": [
+      {
+       "label": "height (m)",
+       "value": "8+14*p-4.9*p^2"
+      },
+      {
+       "label": "velocity, up positive (m/s)",
+       "value": "14-9.8*p"
+      },
+      {
+       "label": "acceleration (m/s²)",
+       "value": "-9.8"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "trap",
+     "wrong": "At the highest point the acceleration is zero.",
+     "right": "At the highest point the velocity is zero and the acceleration is still 9.8 m s⁻² downwards.",
+     "why": "If both were zero, the ball would stay up there."
+    },
+    {
+     "k": "example",
+     "title": "How long is it above a given height?",
+     "q": "A ball is projected straight up from the ground at 21 m s⁻¹. For how long is it more than 10 m above the ground?",
+     "start": "It passes 10 m twice: going up and coming down. Find both times and subtract.",
+     "lines": [
+      {
+       "w": "10=21t-4.9t^2\\;\\Rightarrow\\;4.9t^2-21t+10=0",
+       "kind": "math",
+       "why": "$s=ut+\\tfrac12at^2$ with $s=10$ and $a=-9.8$."
+      },
+      {
+       "w": "t=\\frac{21\\pm\\sqrt{441-196}}{9.8}",
+       "kind": "math",
+       "why": "The quadratic formula, with $4\\times4.9\\times10=196$."
+      },
+      {
+       "w": "\\frac{2\\sqrt{245}}{9.8}=3.194\\ldots=3.19\\text{ s}",
+       "kind": "math",
+       "why": "Subtract the two roots. The 21 cancels."
+      }
+     ],
+     "answer": "3.19 s",
+     "check": "The whole flight lasts $42\\div9.8=4.29$ s, so 3.19 s is reasonable."
+    },
+    {
+     "k": "text",
+     "t": "Ignoring air resistance makes the motion the same going up as coming down. So it returns to the starting level with the speed it left with, and the time up equals the time down. You can see this in $v^2=u^2+2as$: when $s=0$, $v^2=u^2$."
+    },
+    {
+     "k": "text",
+     "t": "A question may ask what you have assumed, or why the real motion differs. The assumptions are: the object is a **particle**, so its size is ignored and it does not spin; there is **no air resistance**; and $g$ is constant. Air resistance acts against the motion. So a real ball rises less high and lands more slowly than the model says."
+    },
+    {
+     "k": "beyond",
+     "t": "$g$ is not the same everywhere. It is about 9.78 at the equator and 9.83 at the poles, and it gets smaller as you go up. It is safe to treat it as constant only near the Earth’s surface. Because 9.8 has two figures, long decimals mean nothing. Give 3 significant figures unless the question asks for something else."
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "title": "Two stages, or two objects",
+   "codes": [
+    "3.02d",
+    "3.02c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The formulae need one constant acceleration. If the acceleration changes partway, they cannot be used across the change. Treat each stage separately. The link is that the velocity at the end of one stage is the velocity at the start of the next."
+    },
+    {
+     "k": "example",
+     "title": "A load is released while rising",
+     "q": "A drone rises from rest on the ground with acceleration 1.2 m s⁻². After 5 s it lets go of a parcel. Air resistance can be ignored. Find how long the parcel takes to reach the ground after it is let go.",
+     "start": "There are two stages. While it is carried, the parcel has acceleration 1.2 upwards. Once it is free, its acceleration is 9.8 downwards. Find its height and velocity at the join.",
+     "lines": [
+      {
+       "w": "v=0+1.2(5)=6",
+       "kind": "math",
+       "why": "Stage 1, up positive. This is the parcel’s velocity at the moment of release."
+      },
+      {
+       "w": "s=\\tfrac12(1.2)(5)^2=15",
+       "kind": "math",
+       "why": "Its height at that moment."
+      },
+      {
+       "w": "-15=6t-4.9t^2",
+       "kind": "math",
+       "why": "Stage 2. It is still moving up at 6 m s⁻¹, and it must end 15 m below."
+      },
+      {
+       "w": "4.9t^2-6t-15=0",
+       "kind": "math",
+       "why": "Rearrange."
+      },
+      {
+       "w": "t=\\frac{6+\\sqrt{36+294}}{9.8}=2.465\\ldots=2.47\\text{ s}",
+       "kind": "math",
+       "why": "Take the positive root. The time in this stage starts from 0 at the release."
+      }
+     ],
+     "answer": "2.47 s",
+     "check": "Dropped from rest at 15 m it would take 1.75 s. It rises first, so the time should be longer."
+    },
+    {
+     "k": "trap",
+     "wrong": "Taking $u=0$ for a thing that is let go or whose string breaks.",
+     "right": "It keeps the velocity it had at that moment.",
+     "why": "Letting go removes a force. That changes the acceleration at once, but velocity can only change over time."
+    },
+    {
+     "k": "text",
+     "t": "For two objects, write the position of each from the **same** point, using the **same** clock. They are level when the positions are equal. Being level is not the same as having equal speeds."
+    },
+    {
+     "k": "example",
+     "title": "Catching up",
+     "q": "At $t=0$ a van passes a motorbike that is at rest. The van keeps a constant 14 m s⁻¹. The bike sets off at once with acceleration 2.5 m s⁻² until it reaches 20 m s⁻¹, and then keeps that speed. Find when the bike catches the van, and the greatest distance between them before that.",
+     "start": "Sketch both velocity–time graphs on one set of axes. The bike’s motion has two stages, so check which stage it is in when they are level.",
+     "lines": [
+      {
+       "w": "20\\div2.5=8\\text{ s},\\qquad\\tfrac12\\times8\\times20=80\\text{ m}",
+       "kind": "math",
+       "why": "The time and the distance for the bike’s first stage."
+      },
+      {
+       "w": "t=8:\\ \\text{van }14\\times8=112>80",
+       "kind": "math",
+       "why": "The van is still ahead, so the bike catches it in the second stage."
+      },
+      {
+       "w": "\\text{bike: }80+20(t-8)",
+       "kind": "math",
+       "why": "After 8 s it travels at 20 m s⁻¹ for the extra $t-8$ seconds."
+      },
+      {
+       "w": "14t=80+20(t-8)",
+       "kind": "math",
+       "why": "Level means equal distances from the same point."
+      },
+      {
+       "w": "14t=20t-80\\;\\Rightarrow\\;t=\\tfrac{80}{6}=13.3\\text{ s}",
+       "kind": "math",
+       "why": "Multiply out: $80-160=-80$. Then collect the $t$ terms."
+      },
+      {
+       "w": "2.5t=14\\;\\Rightarrow\\;t=5.6",
+       "kind": "math",
+       "why": "The gap grows while the van is faster and shrinks once the bike is faster. So it is greatest when the speeds are equal."
+      },
+      {
+       "w": "14(5.6)-\\tfrac12(2.5)(5.6)^2=78.4-39.2=39.2\\text{ m}",
+       "kind": "math",
+       "why": "The van’s distance take away the bike’s distance."
+      }
+     ],
+     "answer": "13.3 s after $t=0$, and 39.2 m",
+     "check": "At $t=8$ the gap is 32 m and closes at 6 m s⁻¹. That takes 5.33 s, and $8+5.33=13.3$."
+    },
+    {
+     "k": "graph",
+     "title": "The van and the bike",
+     "t": "Drag the time. Each distance is the area under that line, so the shaded area is the bike’s. The gap is widest at 5.6 s, where the lines cross. The bike is level much later.",
+     "x": [
+      0,
+      16
+     ],
+     "y": [
+      0,
+      24
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 16,
+       "step": 0.1,
+       "value": 5.6
+      }
+     ],
+     "curves": [
+      {
+       "y": "14+0*x",
+       "label": "van",
+       "color": "red"
+      },
+      {
+       "y": "min(2.5*x,20)",
+       "label": "bike",
+       "color": "blue",
+       "fill": [
+        "0",
+        "p"
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "min(2.5*p,20)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "van’s distance (m)",
+       "value": "14*p"
+      },
+      {
+       "label": "bike’s distance (m)",
+       "value": "1.25*min(p,8)^2+20*(max(p,8)-8)"
+      },
+      {
+       "label": "van ahead by (m)",
+       "value": "14*p-1.25*min(p,8)^2-20*(max(p,8)-8)"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "example",
+     "title": "Meeting in the air",
+     "q": "Stone $A$ is dropped from rest 30 m above the ground. At the same moment stone $B$ is thrown straight up at 20 m s⁻¹ from the ground directly below. Find when and where they meet.",
+     "start": "Measure both heights from the ground with up positive. $A$ starts at height 30.",
+     "lines": [
+      {
+       "w": "A:\\ h=30-4.9t^2,\\qquad B:\\ h=20t-4.9t^2",
+       "kind": "math",
+       "why": "Height is starting height plus $s$. Both have acceleration $-9.8$."
+      },
+      {
+       "w": "30-4.9t^2=20t-4.9t^2\\;\\Rightarrow\\;t=1.5",
+       "kind": "math",
+       "why": "They meet when the heights are equal. The $4.9t^2$ terms cancel."
+      },
+      {
+       "w": "h=30-4.9(1.5)^2=18.975=19.0\\text{ m}",
+       "kind": "math",
+       "why": "Put the time into either height."
+      }
+     ],
+     "answer": "After 1.5 s, 19.0 m above the ground",
+     "check": "$20(1.5)-4.9(1.5)^2=18.975$ as well."
+    },
+    {
+     "k": "text",
+     "t": "If one object starts 3 s later than the other, let $t$ be the time for the first. Then the second has been moving for $t-3$ seconds. Use $t-3$ in its formula."
+    }
+   ]
+  },
+  {
+   "id": "calculus",
+   "title": "When the acceleration changes",
+   "codes": [
+    "3.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If velocity is given by a formula such as $v=0.6t^2+2t$, the graph is a curve and its gradient changes. The constant acceleration formulae are no longer true. But the definitions still hold, and a rate of change is a derivative."
+    },
+    {
+     "k": "result",
+     "name": "Motion with calculus",
+     "tex": "v=\\frac{\\mathrm ds}{\\mathrm dt},\\qquad a=\\frac{\\mathrm dv}{\\mathrm dt}=\\frac{\\mathrm d^2s}{\\mathrm dt^2},\\qquad s=\\int v\\,\\mathrm dt,\\qquad v=\\int a\\,\\mathrm dt",
+     "t": "These follow from the definitions, and they are always true. They are not in the booklet. A question may use $x$ or $r$ for the position.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "So differentiate to go from $s$ to $v$ to $a$. Integrate to go back from $a$ to $v$ to $s$. Every integration brings a constant, and you need one known fact to find it."
+    },
+    {
+     "k": "example",
+     "title": "From acceleration to position",
+     "q": "A particle moves on a line through $O$. At time $t$ s its acceleration is $(6t-4)$ m s⁻². When $t=0$ it is 2 m from $O$ on the positive side, moving at 3 m s⁻¹ in the positive direction. Find its position when $t=3$.",
+     "start": "Acceleration contains $t$, so it is not constant. Integrate twice, and find each constant from the facts at $t=0$.",
+     "lines": [
+      {
+       "w": "v=\\int(6t-4)\\,\\mathrm dt=3t^2-4t+c",
+       "kind": "math",
+       "why": "Add 1 to each power and divide by the new power."
+      },
+      {
+       "w": "t=0,\\ v=3\\;\\Rightarrow\\;c=3",
+       "kind": "math",
+       "why": "Use the velocity at the start."
+      },
+      {
+       "w": "x=\\int(3t^2-4t+3)\\,\\mathrm dt=t^3-2t^2+3t+k",
+       "kind": "math",
+       "why": "Integrate again. Use a new letter for the new constant."
+      },
+      {
+       "w": "t=0,\\ x=2\\;\\Rightarrow\\;k=2",
+       "kind": "math",
+       "why": "It starts 2 m from $O$."
+      },
+      {
+       "w": "x=27-18+9+2=20\\text{ m}",
+       "kind": "math",
+       "why": "Put $t=3$ into $x=t^3-2t^2+3t+2$."
+      }
+     ],
+     "answer": "20 m from $O$ on the positive side",
+     "check": "Differentiate $t^3-2t^2+3t+2$ twice and you get $6t-4$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Leaving out the constant when it turns out to be zero.",
+     "right": "Write $+c$, then \"$s=0$ when $t=0$, so $c=0$\".",
+     "why": "Saying why it is zero earns a mark of its own. If you use a definite integral with limits, no constant is needed."
+    },
+    {
+     "k": "text",
+     "t": "The constant is not always zero, even when the object starts from $O$. If a term such as $e^{-2t}$ or $(t+1)^3$ is in your integral, it is not zero at $t=0$. So always substitute $t=0$ and see."
+    },
+    {
+     "k": "example",
+     "title": "Finding constants in a formula",
+     "q": "The position of a particle is $x=t^3+pt^2+qt$ metres, where $p$ and $q$ are constants. It is at rest when $t=1$. When $t=3$ its acceleration is 3 m s⁻². Find $p$ and $q$.",
+     "start": "Turn each fact into an equation, using the right quantity. “At rest” is about $v$. The second fact is about $a$.",
+     "lines": [
+      {
+       "w": "v=3t^2+2pt+q",
+       "kind": "math",
+       "why": "Differentiate $x$. The letters $p$ and $q$ are constants."
+      },
+      {
+       "w": "a=6t+2p",
+       "kind": "math",
+       "why": "Differentiate $v$."
+      },
+      {
+       "w": "18+2p=3\\;\\Rightarrow\\;p=-7.5",
+       "kind": "math",
+       "why": "Put $t=3$ and $a=3$. This equation has only one unknown, so use it first."
+      },
+      {
+       "w": "3+2(-7.5)+q=0\\;\\Rightarrow\\;q=12",
+       "kind": "math",
+       "why": "Put $t=1$ and $v=0$."
+      }
+     ],
+     "answer": "$p=-7.5$ and $q=12$",
+     "check": "$v=3t^2-15t+12=3(t-1)(t-4)$, which is 0 at $t=1$."
+    },
+    {
+     "k": "text",
+     "t": "If a question says the object is decelerating at 0.5 m s⁻² while moving forwards, the equation is $a=-0.5$. With $+0.5$ you lose the final mark."
+    },
+    {
+     "k": "example",
+     "title": "Reach a given acceleration, then find the distance",
+     "q": "A particle starts from $O$ and its velocity is $v=4+6\\sqrt t$ m s⁻¹ for $t\\ge0$. Find how far it has travelled when its acceleration has fallen to 1.5 m s⁻². Show detailed reasoning.",
+     "start": "Two steps. Differentiate to find the time. Then integrate to find the distance.",
+     "lines": [
+      {
+       "w": "a=\\frac{\\mathrm dv}{\\mathrm dt}=3t^{-\\frac12}=\\frac3{\\sqrt t}",
+       "kind": "math",
+       "why": "$\\sqrt t=t^{\\frac12}$. Multiply by $\\tfrac12$ and take 1 from the power."
+      },
+      {
+       "w": "\\frac3{\\sqrt t}=1.5\\;\\Rightarrow\\;\\sqrt t=2\\;\\Rightarrow\\;t=4",
+       "kind": "math",
+       "why": "Solve for the time."
+      },
+      {
+       "w": "$v>0$ for all $t\\ge0$, so the particle never turns back and distance equals displacement.",
+       "kind": "text",
+       "why": "Both terms of $v$ are positive or zero."
+      },
+      {
+       "w": "s=\\int_0^4\\left(4+6t^{\\frac12}\\right)\\mathrm dt=\\left[4t+4t^{\\frac32}\\right]_0^4",
+       "kind": "math",
+       "why": "Add 1 to the power, then divide by $\\tfrac32$: $6\\div\\tfrac32=4$."
+      },
+      {
+       "w": "=(16+32)-0=48\\text{ m}",
+       "kind": "math",
+       "why": "Show the numbers going in. In detailed reasoning questions this line has its own mark."
+      }
+     ],
+     "answer": "48 m",
+     "check": "The velocity rises from 4 to 16. A distance of 48 m in 4 s means an average of 12, which lies between them."
+    },
+    {
+     "k": "example",
+     "title": "A constant found from a distance",
+     "q": "The velocity of a particle is $v=3kt^2+4t$ m s⁻¹, where $k$ is a constant. It travels 44 m in the first 4 seconds, always moving forwards. Find its acceleration when $t=4$.",
+     "start": "You need $k$ before you can find the acceleration. The distance gives an equation for $k$.",
+     "lines": [
+      {
+       "w": "\\int_0^4(3kt^2+4t)\\,\\mathrm dt=\\left[kt^3+2t^2\\right]_0^4=64k+32",
+       "kind": "math",
+       "why": "Treat $k$ as a number while you integrate."
+      },
+      {
+       "w": "64k+32=44\\;\\Rightarrow\\;k=\\tfrac{12}{64}=\\tfrac3{16}",
+       "kind": "math",
+       "why": "The displacement is 44 m."
+      },
+      {
+       "w": "a=6kt+4",
+       "kind": "math",
+       "why": "Differentiate the velocity."
+      },
+      {
+       "w": "a=6\\left(\\tfrac3{16}\\right)(4)+4=8.5\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Now use $t=4$. Finding $k$ was not the end of the question."
+      }
+     ],
+     "answer": "8.5 m s⁻²",
+     "check": "$v=\\tfrac9{16}t^2+4t$, and at $t=4$ its gradient is $4.5+4$."
+    },
+    {
+     "k": "example",
+     "title": "A velocity that levels off",
+     "q": "A skydiver’s downward velocity is modelled by $v=49(1-e^{-0.2t})$ m s⁻¹. Find the acceleration when $t=0$, the velocity it approaches, and the distance fallen in the first 5 s.",
+     "start": "Same rules, with an exponential. Differentiating $e^{-0.2t}$ multiplies by $-0.2$. Integrating it divides by $-0.2$.",
+     "lines": [
+      {
+       "w": "a=49\\times0.2e^{-0.2t}=9.8e^{-0.2t}",
+       "kind": "math",
+       "why": "The two minus signs make a plus."
+      },
+      {
+       "w": "t=0:\\ a=9.8\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "$e^0=1$."
+      },
+      {
+       "w": "t\\to\\infty:\\ e^{-0.2t}\\to0,\\ v\\to49\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "The exponential shrinks towards zero as $t$ grows."
+      },
+      {
+       "w": "s=\\int_0^5 49(1-e^{-0.2t})\\,\\mathrm dt=\\left[49t+245e^{-0.2t}\\right]_0^5",
+       "kind": "math",
+       "why": "$-49\\div(-0.2)=245$."
+      },
+      {
+       "w": "=(245+245e^{-1})-(0+245)=90.13\\ldots=90.1\\text{ m}",
+       "kind": "math",
+       "why": "At $t=0$ the bracket is 245, not 0."
+      }
+     ],
+     "answer": "9.8 m s⁻², 49 m s⁻¹ and 90.1 m",
+     "check": "At $t=0$ there is no air resistance yet, so the acceleration is $g$. Falling freely for 5 s gives 122.5 m. Air resistance makes it less."
+    },
+    {
+     "k": "text",
+     "t": "If one stage has a formula in $t$ and the next has constant acceleration, use calculus for the first and the constant acceleration formulae for the second. Join them with the velocity at the change, as in the last section."
+    }
+   ]
+  },
+  {
+   "id": "turning",
+   "title": "At rest, turning back and total distance",
+   "codes": [
+    "3.02f",
+    "3.02a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An object is at rest at an instant when $v=0$. It turns round only if $v$ also changes sign there. For example $v=(t-3)^2$ is zero at $t=3$ but positive on both sides. That object stops for an instant and then carries on the same way."
+    },
+    {
+     "k": "text",
+     "t": "Integrating velocity from start to finish gives displacement, because backward parts count as negative and cancel forward parts. To find the **distance travelled**, you must split the time wherever the object turns."
+    },
+    {
+     "k": "steps",
+     "title": "Total distance travelled",
+     "items": [
+      "Solve $v=0$ to find when it is at rest.",
+      "Keep the times inside the interval, and see where the sign of $v$ changes. A quick sketch of $v$ shows this.",
+      "Find the displacement for each part separately, using those times as limits.",
+      "Make each one positive, then add."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Distance when it turns twice",
+     "q": "A particle has position $x=2t^3-15t^2+24t$ metres for $0\\le t\\le5$. Find the total distance it travels.",
+     "start": "“Total distance” means find where it turns. You are given $x$, so differentiate for $v$. Then compare positions, with no need to integrate.",
+     "lines": [
+      {
+       "w": "v=6t^2-30t+24=6(t-1)(t-4)",
+       "kind": "math",
+       "why": "Differentiate and factorise."
+      },
+      {
+       "w": "v=0\\text{ at }t=1\\text{ and }t=4",
+       "kind": "math",
+       "why": "The curve is U-shaped, so $v$ is positive, then negative, then positive. It turns both times."
+      },
+      {
+       "w": "x(0)=0,\\quad x(1)=11,\\quad x(4)=-16,\\quad x(5)=-5",
+       "kind": "math",
+       "why": "Positions at the start, at each turn and at the end."
+      },
+      {
+       "w": "11+27+11=49\\text{ m}",
+       "kind": "math",
+       "why": "From 0 to 11, from 11 to $-16$, then from $-16$ to $-5$. Count each length as positive."
+      }
+     ],
+     "answer": "49 m",
+     "check": "The displacement is only $-5$ m. The distance must be at least as big as its size."
+    },
+    {
+     "k": "graph",
+     "title": "Following the same particle",
+     "t": "This is $v=6(t-1)(t-4)$. Drag the time. Displacement goes up, down and up again. Distance only ever goes up.",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      -16,
+      27
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 5,
+       "step": 0.05,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "6*(x-1)*(x-4)",
+       "label": "v",
+       "fill": [
+        "0",
+        "p"
+       ],
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "6*(p-1)*(p-4)",
+       "label": "now"
+      }
+     ],
+     "read": [
+      {
+       "label": "displacement (m)",
+       "value": "2*p^3-15*p^2+24*p"
+      },
+      {
+       "label": "distance travelled (m)",
+       "value": "(2*min(p,1)^3-15*min(p,1)^2+24*min(p,1))+11-(2*max(1,min(p,4))^3-15*max(1,min(p,4))^2+24*max(1,min(p,4)))+(2*max(p,4)^3-15*max(p,4)^2+24*max(p,4)+16)"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "example",
+     "title": "Starting from the velocity",
+     "q": "The velocity of a particle is $v=3t^2-12t+9$ m s⁻¹. Show detailed reasoning to find the distance it travels from $t=0$ to $t=3$.",
+     "start": "Check for a turn before you integrate.",
+     "lines": [
+      {
+       "w": "3(t-1)(t-3)=0\\;\\Rightarrow\\;t=1\\text{ or }3",
+       "kind": "math",
+       "why": "So it turns at $t=1$, inside the interval."
+      },
+      {
+       "w": "\\int(3t^2-12t+9)\\,\\mathrm dt=t^3-6t^2+9t",
+       "kind": "math",
+       "why": "Show the integrated expression."
+      },
+      {
+       "w": "\\left[t^3-6t^2+9t\\right]_0^1=(1-6+9)-0=4",
+       "kind": "math",
+       "why": "Moving forwards."
+      },
+      {
+       "w": "\\left[t^3-6t^2+9t\\right]_1^3=(27-54+27)-(1-6+9)=-4",
+       "kind": "math",
+       "why": "Moving back. The answer is negative because $v$ is."
+      },
+      {
+       "w": "4+4=8\\text{ m}",
+       "kind": "math",
+       "why": "Add the sizes."
+      }
+     ],
+     "answer": "8 m",
+     "check": "Integrating from 0 to 3 in one go gives 0. That is the displacement: it is back where it began."
+    },
+    {
+     "k": "text",
+     "t": "When a question says “show detailed reasoning”, write the integrated expression and the numbers substituted for each limit. When it only says “find”, you may write the integral with its limits and use the calculator."
+    },
+    {
+     "k": "text",
+     "t": "A largest or smallest velocity **inside** an interval happens where $a=0$, because the graph of $v$ is flat there. The ends of the interval can also give the largest value, so compare them."
+    },
+    {
+     "k": "example",
+     "title": "Greatest velocity in an interval",
+     "q": "For $0\\le t\\le6$ a particle has velocity $v=t^3-9t^2+24t+2$ m s⁻¹. Find the time in $0\\le t\\le4$ when its velocity is greatest, and its greatest velocity in $0\\le t\\le6$.",
+     "start": "Set $a=0$ for the possible times. Then use the shape of the graph, or the second derivative, to tell a peak from a dip.",
+     "lines": [
+      {
+       "w": "a=3t^2-18t+24=3(t-2)(t-4)=0\\;\\Rightarrow\\;t=2\\text{ or }4",
+       "kind": "math",
+       "why": "Two times, and only one of them is the peak."
+      },
+      {
+       "w": "\\frac{\\mathrm da}{\\mathrm dt}=6t-18:\\quad t=2\\text{ gives }-6,\\quad t=4\\text{ gives }6",
+       "kind": "math",
+       "why": "Negative means a maximum. Positive means a minimum. On a graph of this cubic you would see the peak come first."
+      },
+      {
+       "w": "v(0)=2,\\quad v(2)=22,\\quad v(4)=18,\\quad v(6)=38",
+       "kind": "math",
+       "why": "Compare the peak and the ends."
+      }
+     ],
+     "answer": "$t=2$ in the first interval. In the second, the greatest velocity is 38 m s⁻¹, at $t=6$",
+     "check": "The curve rises again after $t=4$, so the end of the longer interval beats the peak."
+    },
+    {
+     "k": "text",
+     "t": "Do not confuse the two conditions. For the greatest **velocity**, solve $a=0$. For the greatest **displacement**, solve $v=0$."
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "title": "Velocity given in pieces",
+   "codes": [
+    "3.02b",
+    "3.02c",
+    "3.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Sometimes one formula holds up to a certain time and a different one holds after it. Each formula is a separate curve on the velocity–time graph. Work on each piece separately."
+    },
+    {
+     "k": "steps",
+     "title": "Sketching a velocity given in pieces",
+     "items": [
+      "For each piece, name the shape: a straight line, a quadratic, a curve like $\\dfrac1{t^2}$.",
+      "Find where it crosses the $t$-axis, by solving $v=0$.",
+      "Put the joining time into **both** formulae. If the values agree, the pieces meet with no gap.",
+      "Draw curves as curves. Mark the crossing points and the joining time on the $t$-axis."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For a quadratic with two crossing points, the lowest or highest point is halfway between them, because a parabola is symmetrical. The acceleration is zero there."
+    },
+    {
+     "k": "example",
+     "title": "Two formulae and an unknown constant",
+     "q": "The velocity of a particle is $v=k(2t-4)$ for $0\\le t\\le4$, and $v=\\dfrac{8k}{\\sqrt t}$ for $4\\le t\\le9$, where $k$ is a positive constant. Describe the velocity–time graph. The total distance travelled is 36 m. Find $k$. Show detailed reasoning.",
+     "start": "“Total distance” means areas count as positive. The line starts below the axis, so find where it crosses.",
+     "lines": [
+      {
+       "w": "2t-4=0\\;\\Rightarrow\\;t=2",
+       "kind": "math",
+       "why": "The first piece is a straight line. It is negative before $t=2$ and positive after it."
+      },
+      {
+       "w": "t=4:\\quad k(8-4)=4k,\\qquad\\frac{8k}{\\sqrt4}=4k",
+       "kind": "math",
+       "why": "The two formulae agree, so there is no gap."
+      },
+      {
+       "w": "The graph is a line from $(0,-4k)$ through $(2,0)$ to $(4,4k)$. Then a curve falls from $(4,4k)$, getting less steep, to $\\left(9,\\tfrac83k\\right)$.",
+       "kind": "text",
+       "why": "$\\dfrac{8k}{\\sqrt9}=\\tfrac83k$, which is still above the axis."
+      },
+      {
+       "w": "\\tfrac12\\times2\\times4k=4k\\text{ below},\\qquad\\tfrac12\\times2\\times4k=4k\\text{ above}",
+       "kind": "math",
+       "why": "These are two triangles. For a straight line, an area formula is enough."
+      },
+      {
+       "w": "\\int_4^9 8kt^{-\\frac12}\\,\\mathrm dt=\\left[16kt^{\\frac12}\\right]_4^9",
+       "kind": "math",
+       "why": "Add 1 to the power to get $\\tfrac12$, then divide by $\\tfrac12$."
+      },
+      {
+       "w": "=48k-32k=16k",
+       "kind": "math",
+       "why": "$\\sqrt9=3$ and $\\sqrt4=2$."
+      },
+      {
+       "w": "4k+4k+16k=24k",
+       "kind": "math",
+       "why": "For distance, the part below the axis is added and not subtracted."
+      },
+      {
+       "w": "24k=36\\;\\Rightarrow\\;k=1.5",
+       "kind": "math",
+       "why": "The total distance is given."
+      }
+     ],
+     "answer": "$k=1.5$",
+     "check": "The displacement would be $16k=24$ m. That is less than 36 m, because it moves backwards at first."
+    },
+    {
+     "k": "graph",
+     "title": "The two pieces with $k=1.5$",
+     "t": "Drag the time. Look at the corner at $t=4$. The gradient jumps there from 3 to a negative value, so the acceleration is never zero.",
+     "x": [
+      0,
+      9
+     ],
+     "y": [
+      -7,
+      8
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 9,
+       "step": 0.1,
+       "value": 4
+      }
+     ],
+     "curves": [
+      {
+       "y": "3*x-6",
+       "label": "first formula",
+       "from": "0",
+       "to": "4",
+       "fill": [
+        "0",
+        "p"
+       ],
+       "color": "blue"
+      },
+      {
+       "y": "12/sqrt(x)",
+       "label": "second formula",
+       "from": "4",
+       "to": "9",
+       "fill": [
+        "4",
+        "p"
+       ],
+       "color": "red"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "min(3*p-6,12/sqrt(max(p,0.01)))",
+       "label": "now"
+      }
+     ],
+     "read": [
+      {
+       "label": "velocity (m/s)",
+       "value": "min(3*p-6,12/sqrt(max(p,0.01)))"
+      },
+      {
+       "label": "distance travelled (m)",
+       "value": "6-1.5*(min(p,2)-2)^2+1.5*(max(2,min(p,4))-2)^2+24*(sqrt(max(p,4))-2)"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "trap",
+     "wrong": "The graph has its highest point at the join, so the acceleration is zero there.",
+     "right": "Acceleration is zero where the graph is flat. At a sharp corner it is not flat.",
+     "why": "The gradient is positive just before the corner and negative just after it. It jumps past zero without ever being zero."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Sketch or read a velocity–time graph",
+    "asked": "Sketch the graph for a journey. Or read an acceleration or a distance from one.",
+    "do": [
+     "Split the journey into stages, and find the velocity at each join.",
+     "Draw lines for constant acceleration and flat lines for constant speed. Label the values.",
+     "Gradient gives acceleration. Area gives distance."
+    ],
+    "refs": [
+     "p3-jun2019 7(a)",
+     "p3-jun2019 7(b)",
+     "p3-jun2022 9(a)"
+    ]
+   },
+   {
+    "name": "One stage of constant acceleration",
+    "asked": "Given three of the five quantities, find another, or show a given result.",
+    "do": [
+     "List $s,u,v,a,t$ with signs, all for the same stretch.",
+     "Use the formula without the letter you neither know nor want.",
+     "For “show that”, write the substitution before the answer."
+    ],
+    "refs": [
+     "p3-nov2020 9(a)",
+     "p3-nov2021 9(a)",
+     "p3-nov2021 9(b)",
+     "p3-specimen 13(b)",
+     "p3-jun2019 9(a)",
+     "p3-jun2024 13(a)"
+    ]
+   },
+   {
+    "name": "Vertical motion under gravity",
+    "asked": "Find a greatest height, a time in the air, or a launch speed. In this exam it is often the vertical half of a projectile.",
+    "do": [
+     "Choose up as positive, so $a=-9.8$ or the value given.",
+     "Highest point: $v=0$. Back at the same level: $s=0$. Below the start: $s$ is negative.",
+     "Add the starting height if the height above the ground is wanted."
+    ],
+    "refs": [
+     "p3-jun2019 8(b)",
+     "p3-jun2022 13(d)",
+     "p3-jun2023 12(a)",
+     "p3-nov2021 11(a)",
+     "p3-specimen 12(a)(i)",
+     "p3-nov2020 11(a)",
+     "p3-nov2020 11(b)",
+     "p3-nov2020 11(c)"
+    ]
+   },
+   {
+    "name": "Velocity or height at a known time or place",
+    "asked": "Often the vertical half of a projectile question: find the vertical velocity or height at a given moment.",
+    "do": [
+     "Get the time from the other information.",
+     "Use $v=u+at$ for the velocity and $s=ut+\\tfrac12at^2$ for the height."
+    ],
+    "refs": [
+     "p3-jun2019 8(c)",
+     "p3-jun2019 8(d)",
+     "p3-jun2025 11(c)",
+     "p3-specimen 12(a)(ii)"
+    ]
+   },
+   {
+    "name": "The motion changes partway",
+    "asked": "A string breaks, an object lands, or one kind of motion follows another.",
+    "do": [
+     "Find the velocity at the change. It starts the next stage.",
+     "Find the new acceleration. Never carry the old one over.",
+     "Work out each stage, then add times or distances."
+    ],
+    "refs": [
+     "p3-jun2018 11(ii)",
+     "p3-nov2020 9(d)",
+     "p3-jun2023 13(b)",
+     "p3-jun2024 13(b)"
+    ]
+   },
+   {
+    "name": "One object catches another",
+    "asked": "Two objects are level at one time. Find when they are level again.",
+    "do": [
+     "Write each distance from the same point with the same clock.",
+     "If one changes its motion, check where each is at that moment.",
+     "Set the distances equal, not the speeds."
+    ],
+    "refs": [
+     "p3-jun2022 9(b)"
+    ]
+   },
+   {
+    "name": "Find a constant in a formula",
+    "asked": "A formula for $v$ or $s$ contains unknown letters, and facts are given.",
+    "do": [
+     "Decide whether each fact is about $s$, $v$ or $a$.",
+     "Differentiate or integrate to reach that quantity, then substitute.",
+     "Solve. Then answer what was asked, which may be one step further."
+    ],
+    "refs": [
+     "p3-jun2018 11(i)",
+     "p3-nov2020 8(a)",
+     "p3-nov2020 8(b)",
+     "p3-jun2023 12(d)"
+    ]
+   },
+   {
+    "name": "Distance by integrating",
+    "asked": "The velocity is a formula in $t$. Find the distance travelled.",
+    "do": [
+     "If the end time is not given, find it from the fact in the question.",
+     "Integrate $v$ with limits, or find the constant and say why it has that value.",
+     "Show the substitution if detailed reasoning is asked for."
+    ],
+    "refs": [
+     "p3-jun2018 11(ii)",
+     "p3-nov2020 8(c)",
+     "p3-jun2025 9"
+    ]
+   },
+   {
+    "name": "Changing direction and pieces",
+    "asked": "Sketch $v$, find when $a=0$, or find a total distance when the particle moves backwards for part of the time.",
+    "do": [
+     "Solve $v=0$ and see where the sign changes.",
+     "Integrate each part separately and add the sizes.",
+     "For zero acceleration, look for where the curve is flat. A corner does not count."
+    ],
+    "refs": [
+     "p3-jun2024 12(a)",
+     "p3-jun2024 12(b)",
+     "p3-jun2024 12(c)",
+     "p3-jun2023 7(d)"
+    ]
+   },
+   {
+    "name": "Speed, not velocity",
+    "asked": "Find when the speed has a given value, in either direction. Or find a speed from a velocity.",
+    "do": [
+     "Speed is the size of the velocity, so solve $v=+k$ and $v=-k$.",
+     "Reject negative times.",
+     "In two dimensions the size comes from Pythagoras. That is on the next page."
+    ],
+    "refs": [
+     "p3-nov2021 5(b)",
+     "p3-jun2024 8(b)",
+     "p3-nov2020 7(a)",
+     "p3-nov2020 7(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "why the constant acceleration formulae cannot be used",
+    "write": "The acceleration depends on $t$, so it is not constant.",
+    "why": "Name the condition that fails. Quote the acceleration if you have it."
+   },
+   {
+    "for": "why a constant of integration is zero",
+    "write": "When $t=0$, $s=0$, so $c=0$.",
+    "why": "The mark is for the reason, not for the zero."
+   },
+   {
+    "for": "why distance equals displacement",
+    "write": "$v>0$ for all $t\\ge0$, so the particle does not change direction.",
+    "why": "It shows you checked for a turn before integrating."
+   },
+   {
+    "for": "what you assumed about a falling object",
+    "write": "The ball is modelled as a particle and air resistance is ignored, so its acceleration is constant and equal to $g$.",
+    "why": "Give the assumption, and what it lets you do."
+   },
+   {
+    "for": "the effect of air resistance on your answer",
+    "write": "Air resistance acts against the motion, so the actual greatest height would be less than 18 m.",
+    "why": "Say which way the answer changes, about the quantity in the question."
+   },
+   {
+    "for": "why you reject a root",
+    "write": "$t=-0.49$ is before the ball was thrown, so $t=3.35$.",
+    "why": "A quadratic gives two roots, and the choice needs a reason from the situation."
+   },
+   {
+    "for": "why a model for velocity is unsuitable for large times",
+    "write": "The model predicts a velocity that keeps increasing without limit, which is not possible for a real car.",
+    "why": "Work out what the formula does as $t$ grows, then compare with the real object."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Using one constant acceleration formula across a point where the acceleration changes.",
+    "fix": "Split the motion at that point. Use the velocity there to join the stages.",
+    "refs": [
+     "p3-jun2022 9(b)"
+    ]
+   },
+   {
+    "slip": "Using constant acceleration formulae when $v$ is a formula with $t^2$ in it.",
+    "fix": "Differentiate or integrate instead.",
+    "refs": [
+     "p3-nov2020 8(b)",
+     "p3-nov2020 8(c)",
+     "p3-jun2025 9",
+     "p3-jun2023 12(d)"
+    ]
+   },
+   {
+    "slip": "Not mentioning the constant of integration because it is zero.",
+    "fix": "Write it, and give the starting fact that makes it zero.",
+    "refs": [
+     "p3-jun2018 11(ii)"
+    ]
+   },
+   {
+    "slip": "Integrating straight through a time when the particle turns back.",
+    "fix": "Split at $v=0$ and add the sizes.",
+    "refs": [
+     "p3-jun2024 12(c)"
+    ]
+   },
+   {
+    "slip": "Writing the answer to a detailed reasoning integral with no substitution shown.",
+    "fix": "Write the integrated expression, then the numbers put into it.",
+    "refs": [
+     "p3-jun2025 9",
+     "p3-jun2024 12(c)"
+    ]
+   },
+   {
+    "slip": "Writing a deceleration of 0.12 as $a=+0.12$.",
+    "fix": "Deceleration while moving forwards means $a$ is negative.",
+    "refs": [
+     "p3-nov2020 8(b)"
+    ]
+   },
+   {
+    "slip": "Drawing every velocity–time graph with straight lines, or leaving out the values.",
+    "fix": "Look at the formula. Only a formula with $t$ to the power 1 gives a line. Mark the key values.",
+    "refs": [
+     "p3-jun2024 12(a)",
+     "p3-jun2019 7(a)"
+    ]
+   },
+   {
+    "slip": "Saying the acceleration is zero at a sharp peak.",
+    "fix": "Find where the gradient is zero, on a smooth part of the curve.",
+    "refs": [
+     "p3-jun2024 12(b)"
+    ]
+   },
+   {
+    "slip": "Choosing the wrong one of two times when $a=0$.",
+    "fix": "Look at the graph, or use the second derivative, to see which is the maximum.",
+    "refs": [
+     "p3-jun2023 7(d)"
+    ]
+   },
+   {
+    "slip": "Setting the speeds equal to find when two objects are level.",
+    "fix": "Set the distances equal. Equal speeds give the greatest gap.",
+    "refs": [
+     "p3-jun2022 9(b)"
+    ]
+   },
+   {
+    "slip": "Keeping the old acceleration after a string goes slack.",
+    "fix": "The forces have changed, so find the new acceleration first.",
+    "refs": [
+     "p3-nov2020 9(d)"
+    ]
+   },
+   {
+    "slip": "Stopping when the constant $k$ has been found.",
+    "fix": "Read the question again. It may want an acceleration or a distance.",
+    "refs": [
+     "p3-jun2023 12(d)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A particle has $v=5+2t+0.9t^2$. You want the distance travelled by the time its acceleration is 11. What do you do first?",
+   "options": [
+    "Put 11 into $v^2=u^2+2as$",
+    "Differentiate $v$ and set the result equal to 11",
+    "Integrate $v$ from 0 to 11",
+    "Solve $5+2t+0.9t^2=11$"
+   ],
+   "right": 1,
+   "why": "The fact is about acceleration, which is the derivative of $v$. It gives the time, and that is the limit you need for the integral.",
+   "wrong": {
+    "0": "The acceleration changes with $t$, so this formula does not hold.",
+    "2": "11 is an acceleration, not a time.",
+    "3": "That finds when the velocity is 11, not the acceleration."
+   }
+  },
+  {
+   "q": "A question asks for the total distance travelled from $t=0$ to $t=6$, with $v=t^2-7t+10$. What do you do first?",
+   "options": [
+    "Integrate $v$ from 0 to 6",
+    "Differentiate $v$ and set it equal to 0",
+    "Solve $v=0$",
+    "Find $v$ at $t=6$ and multiply by 6"
+   ],
+   "right": 2,
+   "why": "$v=0$ at $t=2$ and $t=5$, both inside the interval. The particle turns there, so the integral must be split.",
+   "wrong": {
+    "0": "That gives displacement. The backward part would cancel some of the forward part.",
+    "1": "That finds where the velocity is least, not where the particle turns.",
+    "3": "The velocity is not constant."
+   }
+  },
+  {
+   "q": "A car passes $A$, then $B$, then $C$ with constant acceleration. You know the speeds at $B$ and $C$, the time from $B$ to $C$, and the distance $AB$. You want the speed at $A$. What do you do first?",
+   "options": [
+    "Use $v^2=u^2+2as$ from $A$ to $B$",
+    "Use $v=u+at$ from $B$ to $C$",
+    "Use $s=\\tfrac12(u+v)t$ from $B$ to $C$",
+    "Use $v^2=u^2+2as$ with the speed at $C$ and the distance $AB$"
+   ],
+   "right": 1,
+   "why": "From $B$ to $C$ you know three quantities, so you can find $a$. The same $a$ then works from $A$ to $B$.",
+   "wrong": {
+    "0": "You need this next. But $a$ and $u$ are both unknown, so it cannot come first.",
+    "2": "It gives the distance $BC$, which you do not need.",
+    "3": "The speed at $C$ does not belong to the stretch $AB$."
+   }
+  },
+  {
+   "q": "Two cars are level at $t=0$. One slows down for 20 s and then keeps a steady speed. The other has constant speed throughout. You want to know when they are next level. What do you do first?",
+   "options": [
+    "Set their speeds equal",
+    "Use $s=ut+\\tfrac12at^2$ for the first car at time $t$",
+    "Find how far each has gone at $t=20$",
+    "Find the average of the two speeds"
+   ],
+   "right": 2,
+   "why": "This tells you who is ahead when the motion changes. So you know which stage they are level in, and can write the right equation.",
+   "wrong": {
+    "0": "That gives the moment when the gap is greatest.",
+    "1": "That formula holds only for the first 20 s, and you do not yet know whether they are level by then.",
+    "3": "It has no connection to when they meet."
+   }
+  },
+  {
+   "q": "A ball is thrown up from the top of a 12 m cliff and lands at the bottom. Up is positive. You want the time in the air. What do you do first?",
+   "options": [
+    "Write $s=-12$ and use $s=ut+\\tfrac12at^2$ for the whole flight",
+    "Write $s=12$ and use $s=ut+\\tfrac12at^2$",
+    "Write $v=0$ when it lands",
+    "Write $s=0$ and solve for $t$"
+   ],
+   "right": 0,
+   "why": "The acceleration is the same all the way, so one equation covers the flight. The end is 12 m below the start.",
+   "wrong": {
+    "1": "That is a point 12 m above the cliff top.",
+    "2": "$v$ is the velocity just before landing, which is not zero.",
+    "3": "That gives the time when it passes the cliff top again."
+   }
+  },
+  {
+   "q": "A particle’s velocity is $v=pt^2+qt$. At $t=4$ it is decelerating at 2 m s⁻². What equation do you write?",
+   "options": [
+    "$16p+4q=-2$",
+    "$8p+q=2$",
+    "$16p+4q=2$",
+    "$8p+q=-2$"
+   ],
+   "right": 3,
+   "why": "The fact is about acceleration, so differentiate to get $a=2pt+q$. Decelerating means $a$ is negative.",
+   "wrong": {
+    "0": "This puts the acceleration in place of the velocity.",
+    "1": "The derivative is right but the sign is not.",
+    "2": "This uses $v$ and also has the wrong sign."
+   }
+  },
+  {
+   "q": "A weight is being pulled up at 3 m s⁻¹ when its rope breaks. You want the greatest height it reaches. How do you begin?",
+   "options": [
+    "Take $u=0$ and $a=9.8$",
+    "Take $u=3$ upwards, with the acceleration it had before",
+    "Take $u=3$ and $a=-9.8$, with up positive",
+    "Take $u=-3$ and $a=-9.8$, with up positive"
+   ],
+   "right": 2,
+   "why": "Its velocity cannot change in an instant, so it starts the new stage at 3 upwards. Only gravity acts now.",
+   "wrong": {
+    "0": "It is still moving upwards when the rope breaks.",
+    "1": "The rope’s pull has gone, so the acceleration has changed.",
+    "3": "With up positive, an upward velocity is $+3$."
+   }
+  },
+  {
+   "q": "You are asked for the times when the speed of a particle is 4, where $v=t^2-5t$. What do you solve?",
+   "options": [
+    "$t^2-5t=4$ only",
+    "$2t-5=4$",
+    "$t^2-5t=0$",
+    "$t^2-5t=4$ and $t^2-5t=-4$"
+   ],
+   "right": 3,
+   "why": "Speed is the size of the velocity, so the velocity can be 4 or $-4$.",
+   "wrong": {
+    "0": "This misses the times when it moves backwards at speed 4.",
+    "1": "That sets the acceleration equal to 4.",
+    "2": "That finds when it is at rest."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "The five constant acceleration formulae",
+   "back": "$v=u+at$, $s=ut+\\tfrac12at^2$, $s=\\tfrac12(u+v)t$, $v^2=u^2+2as$, $s=vt-\\tfrac12at^2$. They need constant acceleration.",
+   "status": "given"
+  },
+  {
+   "front": "Gradient of a displacement–time graph",
+   "back": "Velocity.",
+   "status": "learn"
+  },
+  {
+   "front": "Gradient of a velocity–time graph",
+   "back": "Acceleration.",
+   "status": "learn"
+  },
+  {
+   "front": "Area between a velocity–time graph and the time axis",
+   "back": "Displacement. Areas below the axis are negative. Count them as positive for distance.",
+   "status": "learn"
+  },
+  {
+   "front": "$v$ and $a$ as derivatives",
+   "back": "$v=\\dfrac{\\mathrm ds}{\\mathrm dt}$ and $a=\\dfrac{\\mathrm dv}{\\mathrm dt}=\\dfrac{\\mathrm d^2s}{\\mathrm dt^2}$.",
+   "status": "learn"
+  },
+  {
+   "front": "$s$ and $v$ as integrals",
+   "back": "$s=\\int v\\,\\mathrm dt$ and $v=\\int a\\,\\mathrm dt$, each with a constant found from a known fact.",
+   "status": "learn"
+  },
+  {
+   "front": "Derive $v^2=u^2+2as$",
+   "back": "Put $t=\\dfrac{v-u}a$ into $s=\\tfrac12(u+v)t$. Then $2as=(v+u)(v-u)=v^2-u^2$.",
+   "status": "derive"
+  },
+  {
+   "front": "Value of $g$ in the maths exam",
+   "back": "9.8 m s⁻², unless the question gives another value. (Physics uses 9.81.)",
+   "status": "learn"
+  },
+  {
+   "front": "At the highest point of a vertical throw",
+   "back": "$v=0$, and the acceleration is still $g$ downwards.",
+   "status": "derive"
+  },
+  {
+   "front": "Finding total distance when $v$ is a formula",
+   "back": "Solve $v=0$, split the time where $v$ changes sign, integrate each part and add the sizes.",
+   "status": "derive"
+  },
+  {
+   "front": "km h⁻¹ to m s⁻¹",
+   "back": "Divide by 3.6, because $1000\\div3600=1\\div3.6$.",
+   "status": "derive"
+  },
+  {
+   "front": "Average speed",
+   "back": "Total distance divided by total time.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p3-jun2018 11(i)": [
+   "calculus"
+  ],
+  "p3-jun2018 11(ii)": [
+   "calculus",
+   "stages",
+   "choosing"
+  ],
+  "p3-jun2019 7(a)": [
+   "journeys"
+  ],
+  "p3-jun2019 7(b)": [
+   "journeys",
+   "graphs"
+  ],
+  "p3-jun2019 8(b)": [
+   "gravity"
+  ],
+  "p3-nov2021 11(a)": [
+   "gravity"
+  ],
+  "p3-specimen 12(a)(ii)": [
+   "gravity"
+  ],
+  "p3-jun2026 13(c)": [
+   "gravity"
+  ],
+  "p3-jun2019 8(c)": [
+   "gravity"
+  ],
+  "p3-jun2019 8(d)": [
+   "gravity",
+   "formulae"
+  ],
+  "p3-jun2025 11(c)": [
+   "gravity",
+   "formulae"
+  ],
+  "p3-jun2026 13(b)": [
+   "gravity",
+   "formulae"
+  ],
+  "p3-jun2019 9(a)": [
+   "choosing"
+  ],
+  "p3-jun2022 9(a)": [
+   "graphs",
+   "choosing"
+  ],
+  "p3-jun2022 9(b)": [
+   "stages",
+   "graphs"
+  ],
+  "p3-jun2022 13(d)": [
+   "gravity",
+   "choosing"
+  ],
+  "p3-nov2020 11(a)": [
+   "gravity",
+   "choosing"
+  ],
+  "p3-nov2020 11(b)": [
+   "gravity",
+   "choosing"
+  ],
+  "p3-nov2020 11(c)": [
+   "gravity",
+   "choosing"
+  ],
+  "p3-jun2023 7(d)": [
+   "turning",
+   "graphs"
+  ],
+  "p3-jun2023 12(a)": [
+   "gravity"
+  ],
+  "p3-specimen 12(a)(i)": [
+   "gravity"
+  ],
+  "p3-jun2026 13(a)": [
+   "gravity"
+  ],
+  "p3-jun2023 12(d)": [
+   "calculus"
+  ],
+  "p3-jun2023 13(b)": [
+   "stages",
+   "choosing",
+   "gravity"
+  ],
+  "p3-nov2020 9(d)": [
+   "stages",
+   "choosing",
+   "gravity"
+  ],
+  "p3-jun2024 13(b)": [
+   "stages",
+   "choosing",
+   "gravity"
+  ],
+  "p3-jun2026 11(b)": [
+   "stages",
+   "choosing",
+   "gravity"
+  ],
+  "p3-jun2024 8(b)": [
+   "words",
+   "formulae",
+   "choosing"
+  ],
+  "p3-nov2020 7(a)": [
+   "words",
+   "formulae",
+   "choosing"
+  ],
+  "p3-nov2020 7(b)": [
+   "words",
+   "formulae",
+   "choosing"
+  ],
+  "p3-jun2024 12(a)": [
+   "pieces"
+  ],
+  "p3-jun2024 12(b)": [
+   "pieces",
+   "turning"
+  ],
+  "p3-jun2024 12(c)": [
+   "pieces",
+   "turning"
+  ],
+  "p3-jun2024 13(a)": [
+   "choosing"
+  ],
+  "p3-nov2020 9(a)": [
+   "choosing"
+  ],
+  "p3-nov2021 9(a)": [
+   "choosing"
+  ],
+  "p3-nov2021 9(b)": [
+   "choosing"
+  ],
+  "p3-specimen 13(b)": [
+   "choosing"
+  ],
+  "p3-jun2025 9": [
+   "calculus"
+  ],
+  "p3-jun2026 10(a)": [
+   "graphs"
+  ],
+  "p3-jun2026 10(b)": [
+   "pieces",
+   "journeys",
+   "calculus",
+   "turning"
+  ],
+  "p3-nov2020 8(a)": [
+   "calculus"
+  ],
+  "p3-nov2020 8(b)": [
+   "calculus"
+  ],
+  "p3-nov2020 8(c)": [
+   "calculus"
+  ],
+  "p3-nov2021 5(b)": [
+   "words"
+  ]
+ }
+}

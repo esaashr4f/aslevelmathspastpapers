@@ -1,0 +1,2203 @@
+{
+ "id": "int",
+ "title": "Integration",
+ "intro": "Integration does two jobs. It undoes differentiation, and it finds areas. This page shows what each one means, why the same calculation does both, and how to find any region an exam draws.",
+ "before": [
+  {
+   "topic": "diff",
+   "what": "$x^n$ differentiates to $nx^{n-1}$. The equations of tangents and normals."
+  },
+  {
+   "topic": "algebra",
+   "what": "Negative and fractional powers: $\\dfrac1{x^2}=x^{-2}$ and $\\sqrt x=x^{\\frac12}$."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising to find where curves meet."
+  },
+  {
+   "topic": "diffrules",
+   "what": "The product rule and $\\ln x$. Needed for one example only."
+  },
+  {
+   "topic": "radians",
+   "what": "Area of a sector, $\\frac12r^2\\theta$. Needed for one example only."
+  }
+ ],
+ "sections": [
+  {
+   "id": "reverse",
+   "title": "Undoing differentiation",
+   "codes": [
+    "1.08a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Differentiating takes a function and gives its gradient. Integrating goes the other way. You are given the gradient, and you find the function it came from."
+    },
+    {
+     "k": "text",
+     "t": "Take $3x^2$. What differentiates to it? $x^3$ does. So does $x^3+5$, and so does $x^3-2$. Adding a constant moves a graph up or down and does not change its gradient anywhere. So the full answer is $x^3+c$, where $c$ can be any number."
+    },
+    {
+     "k": "def",
+     "term": "Integral",
+     "t": "$\\mathrm{F}(x)$ is an integral of $\\mathrm{f}(x)$ if $\\mathrm{F}(x)$ differentiates to $\\mathrm{f}(x)$. This is a definition."
+    },
+    {
+     "k": "def",
+     "term": "Constant of integration",
+     "t": "The $+c$ on the end. It stands for any constant, because every constant differentiates to 0."
+    },
+    {
+     "k": "result",
+     "name": "Integration reverses differentiation",
+     "tex": "\\int\\mathrm{f}(x)\\,\\mathrm{d}x=\\mathrm{F}(x)+c\\ \\Leftrightarrow\\ \\mathrm{f}(x)=\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\mathrm{F}(x)\\big)",
+     "t": "Read the left side as “the integral of $\\mathrm{f}(x)$ with respect to $x$”. The $\\,\\mathrm{d}x$ says which letter is the variable. The arrow $\\Leftrightarrow$ means each side tells you the other. So you can check any integral by differentiating it.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "An integral written like this, with $+c$, is called indefinite. Later you will put numbers on the integral sign. That is called a definite integral, and it has no $+c$."
+    },
+    {
+     "k": "example",
+     "title": "Two answers that look different",
+     "q": "Mia and Sol both work out $\\int4x(x^2+1)\\,\\mathrm{d}x$. Mia gets $x^4+2x^2+c$. Sol gets $(x^2+1)^2+c$. Is one of them wrong?",
+     "start": "Put both answers in the same form, then compare them.",
+     "lines": [
+      {
+       "w": "(x^2+1)^2+c=x^4+2x^2+1+c",
+       "kind": "math",
+       "why": "Expand Sol’s bracket."
+      },
+      {
+       "w": "The two answers differ only by the constant 1.",
+       "kind": "text",
+       "why": "The $x^4$ and $2x^2$ terms are the same."
+      },
+      {
+       "w": "$c$ stands for any constant, so $1+c$ is also any constant. Both answers are right.",
+       "kind": "text",
+       "why": "Saying “both are right” is not enough. The reason is the constant."
+      }
+     ],
+     "answer": "No. They differ only by a constant, which can be part of $c$.",
+     "check": "Both differentiate to $4x^3+4x=4x(x^2+1)$."
+    },
+    {
+     "k": "beyond",
+     "t": "Could something else, not only a constant, share the same derivative? On one unbroken stretch of $x$ values, no. If the function has a gap, as $\\frac1{x^2}$ does at $x=0$, the constant can be different on each side of the gap. The exam uses one $c$."
+    }
+   ]
+  },
+  {
+   "id": "powers",
+   "title": "Integrating powers of x",
+   "codes": [
+    "1.08b"
+   ],
+   "blocks": [
+    {
+     "k": "derive",
+     "title": "Where the rule comes from",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^{n+1}\\right)=(n+1)x^n",
+       "kind": "math",
+       "why": "Differentiate: multiply by the power, then reduce the power by 1."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\dfrac{x^{n+1}}{n+1}\\right)=x^n",
+       "kind": "math",
+       "why": "Divide both sides by $n+1$. Dividing by a constant does not affect the differentiation."
+      },
+      {
+       "w": "\\int x^n\\,\\mathrm{d}x=\\dfrac{x^{n+1}}{n+1}+c",
+       "kind": "math",
+       "why": "Read the last line backwards."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Integral of a power",
+     "tex": "\\int x^n\\,\\mathrm{d}x=\\dfrac{x^{n+1}}{n+1}+c,\\qquad n\\ne-1",
+     "t": "Add 1 to the power, then divide by the new power. It works for negative and fractional $n$ too. It fails for $n=-1$, because you would divide by 0. That one case, $\\int\\frac1x\\,\\mathrm{d}x$, has a different answer, found on the Integration methods page.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Differentiation treats a sum one term at a time and leaves constant multiples alone. So integration does the same. For example $\\int(6x^2+4)\\,\\mathrm{d}x=2x^3+4x+c$. One $c$ is enough, because several constants add up to one constant."
+    },
+    {
+     "k": "steps",
+     "title": "To integrate a sum of powers",
+     "items": [
+      "Write every term as a number times a power of $x$. Roots and fractions must become powers.",
+      "Add 1 to each power and divide by the new power.",
+      "Write $+c$.",
+      "Differentiate your answer in your head to check it."
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Term",
+      "As a power",
+      "Its integral"
+     ],
+     "rows": [
+      [
+       "$7$",
+       "$7x^0$",
+       "$7x$"
+      ],
+      [
+       "$\\dfrac5{x^2}$",
+       "$5x^{-2}$",
+       "$-5x^{-1}=-\\dfrac5x$"
+      ],
+      [
+       "$\\sqrt x$",
+       "$x^{\\frac12}$",
+       "$\\frac23x^{\\frac32}$"
+      ],
+      [
+       "$\\dfrac1{\\sqrt x}$",
+       "$x^{-\\frac12}$",
+       "$2x^{\\frac12}$"
+      ],
+      [
+       "$\\dfrac3{4x^3}$",
+       "$\\frac34x^{-3}$",
+       "$-\\frac38x^{-2}$"
+      ],
+      [
+       "$x\\sqrt x$",
+       "$x^{\\frac32}$",
+       "$\\frac25x^{\\frac52}$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Roots and fractions",
+     "q": "Find $\\displaystyle\\int\\left(6x^2-\\frac4{x^3}+5\\sqrt x\\right)\\,\\mathrm{d}x$.",
+     "start": "The rule works only on powers of $x$, so rewrite first.",
+     "lines": [
+      {
+       "w": "\\int\\left(6x^2-4x^{-3}+5x^{\\frac12}\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$\\frac1{x^3}=x^{-3}$ and $\\sqrt x=x^{\\frac12}$."
+      },
+      {
+       "w": "=\\dfrac{6x^3}{3}-\\dfrac{4x^{-2}}{-2}+\\dfrac{5x^{\\frac32}}{\\frac32}+c",
+       "kind": "math",
+       "why": "Add 1 to each power: $2\\to3$, $-3\\to-2$ and $\\frac12\\to\\frac32$. Divide by the new power.",
+       "mark": "M1"
+      },
+      {
+       "w": "=2x^3+2x^{-2}+\\tfrac{10}3x^{\\frac32}+c",
+       "kind": "math",
+       "why": "Dividing by $\\frac32$ is multiplying by $\\frac23$. Two minus signs make a plus.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$2x^3+\\dfrac2{x^2}+\\dfrac{10}3x^{\\frac32}+c$",
+     "check": "Differentiate: $6x^2-4x^{-3}+5x^{\\frac12}$."
+    },
+    {
+     "k": "text",
+     "t": "There is no rule for integrating a product or a quotient piece by piece. If brackets are multiplied together, expand them. If everything is over a single power of $x$, divide each term by it."
+    },
+    {
+     "k": "example",
+     "title": "Expand and divide first",
+     "q": "Find $\\displaystyle\\int\\frac{(x^2-3)^2}{x^2}\\,\\mathrm{d}x$.",
+     "start": "Turn it into a sum of powers before integrating anything.",
+     "lines": [
+      {
+       "w": "\\dfrac{(x^2-3)^2}{x^2}=\\dfrac{x^4-6x^2+9}{x^2}",
+       "kind": "math",
+       "why": "Expand the top. The middle term is $2\\times x^2\\times(-3)$."
+      },
+      {
+       "w": "=x^2-6+9x^{-2}",
+       "kind": "math",
+       "why": "Divide each term on the top by $x^2$."
+      },
+      {
+       "w": "\\int\\left(x^2-6+9x^{-2}\\right)\\,\\mathrm{d}x=\\dfrac{x^3}3-6x-9x^{-1}+c",
+       "kind": "math",
+       "why": "$\\dfrac{9x^{-1}}{-1}=-9x^{-1}$."
+      }
+     ],
+     "answer": "$\\dfrac{x^3}3-6x-\\dfrac9x+c$",
+     "check": "Differentiate: $x^2-6+9x^{-2}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\int x(x+2)\\,\\mathrm{d}x=\\dfrac{x^2}2\\left(\\dfrac{x^2}2+2x\\right)+c$",
+     "right": "$\\int(x^2+2x)\\,\\mathrm{d}x=\\dfrac{x^3}3+x^2+c$",
+     "why": "The derivative of a product is not the product of the derivatives. So you cannot undo a product one bracket at a time."
+    }
+   ]
+  },
+  {
+   "id": "findc",
+   "title": "Finding the curve from its gradient",
+   "codes": [
+    "1.08b",
+    "1.08a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A gradient function belongs to a whole family of curves, one for each $c$. Each is the same curve moved up or down. One known point picks out one curve."
+    },
+    {
+     "k": "graph",
+     "title": "One gradient, many curves",
+     "t": "Every curve here has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x-2$. Drag $c$. The shape never changes and only the height does. Which $c$ makes the curve pass through $(3,5)$?",
+     "x": [
+      -2,
+      5
+     ],
+     "y": [
+      -4,
+      8
+     ],
+     "params": [
+      {
+       "name": "c",
+       "label": "c",
+       "min": -3,
+       "max": 5,
+       "step": 0.5,
+       "value": -1
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2-2*x+c"
+      }
+     ],
+     "points": [
+      {
+       "x": "3",
+       "y": "5",
+       "label": "(3, 5)"
+      }
+     ],
+     "read": [
+      {
+       "label": "height at x = 3",
+       "value": "3+c"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Using a point",
+     "q": "A curve has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=6x^2-4x+1$ and passes through $(2,9)$. Find its equation.",
+     "start": "You have the gradient and want $y$, so integrate. Then the point gives $c$.",
+     "lines": [
+      {
+       "w": "y=\\int(6x^2-4x+1)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$y$ is the function whose derivative is given."
+      },
+      {
+       "w": "y=2x^3-2x^2+x+c",
+       "kind": "math",
+       "why": "Integrate each term. Here the $+c$ matters.",
+       "mark": "M1"
+      },
+      {
+       "w": "9=2(8)-2(4)+2+c=10+c",
+       "kind": "math",
+       "why": "Put in $x=2$ and $y=9$. The point is on the curve.",
+       "mark": "M1"
+      },
+      {
+       "w": "c=-1",
+       "kind": "math",
+       "why": "Subtract 10."
+      },
+      {
+       "w": "y=2x^3-2x^2+x-1",
+       "kind": "math",
+       "why": "The question asks for an equation, so it must start “$y=$”.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=2x^3-2x^2+x-1$",
+     "check": "At $x=2$: $16-8+2-1=9$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using $y=mx+c$ with $m$ as the gradient function",
+     "right": "Integrate the gradient function",
+     "why": "$y=mx+c$ is a straight line, whose gradient is one fixed number. Here the gradient changes with $x$."
+    },
+    {
+     "k": "example",
+     "title": "Integrating twice",
+     "q": "A curve has $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=12x-4$ and a stationary point at $(1,3)$. Find its equation.",
+     "start": "Two integrations bring two constants, so look for two facts. “Stationary” gives $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ at $x=1$. The point gives $y=3$ at $x=1$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=6x^2-4x+k",
+       "kind": "math",
+       "why": "Integrate once. Use a different letter for each constant."
+      },
+      {
+       "w": "0=6-4+k\\ \\Rightarrow\\ k=-2",
+       "kind": "math",
+       "why": "The gradient is 0 at $x=1$."
+      },
+      {
+       "w": "y=2x^3-2x^2-2x+c",
+       "kind": "math",
+       "why": "Integrate $6x^2-4x-2$."
+      },
+      {
+       "w": "3=2-2-2+c\\ \\Rightarrow\\ c=5",
+       "kind": "math",
+       "why": "The curve passes through $(1,3)$."
+      },
+      {
+       "w": "y=2x^3-2x^2-2x+5",
+       "kind": "math",
+       "why": "Put both constants in."
+      }
+     ],
+     "answer": "$y=2x^3-2x^2-2x+5$",
+     "check": "At $x=1$: $2-2-2+5=3$, and the gradient is $6-4-2=0$."
+    },
+    {
+     "k": "text",
+     "t": "The letters can be anything. The letter straight after the $\\mathrm{d}$ is the variable. Every other letter is treated as a constant. So $\\int N\\,\\mathrm{d}N=\\frac12N^2+c$, and $\\int(4t-q)\\,\\mathrm{d}t=2t^2-qt+c$ when $q$ is a constant."
+    },
+    {
+     "k": "text",
+     "t": "In mechanics you integrate velocity to get position, and position at one time gives $c$. If the velocity is a vector, integrate each component separately. The constant is then a vector as well."
+    },
+    {
+     "k": "example",
+     "title": "With vectors",
+     "q": "A particle has velocity $\\mathbf v=6t^2\\mathbf i+(4t-q)\\mathbf j$, where $q$ is a constant. When $t=0$ its position is $\\mathbf r=3\\mathbf i-\\mathbf j$. Find $\\mathbf r$ in terms of $t$ and $q$.",
+     "start": "$\\mathbf i$ and $\\mathbf j$ mark the across and up parts. Integrate each part with respect to $t$.",
+     "lines": [
+      {
+       "w": "\\mathbf r=2t^3\\mathbf i+(2t^2-qt)\\mathbf j+\\mathbf c",
+       "kind": "math",
+       "why": "$q$ is a constant, so it integrates to $qt$."
+      },
+      {
+       "w": "3\\mathbf i-\\mathbf j=\\mathbf 0+\\mathbf c",
+       "kind": "math",
+       "why": "Put $t=0$. Every other term is 0."
+      },
+      {
+       "w": "\\mathbf r=(2t^3+3)\\mathbf i+(2t^2-qt-1)\\mathbf j",
+       "kind": "math",
+       "why": "Add the constants to the matching parts."
+      }
+     ],
+     "answer": "$\\mathbf r=(2t^3+3)\\mathbf i+(2t^2-qt-1)\\mathbf j$",
+     "check": "Differentiate each part: $6t^2$ and $4t-q$."
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "title": "Area as the limit of a sum",
+   "codes": [
+    "1.08g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Now the second job of integration. How do you find an area with a curved edge? You know the area of a rectangle. So fill the region with thin rectangles and add them."
+    },
+    {
+     "k": "text",
+     "t": "Take the area under $y=x^2$ from $x=0$ to $x=2$. Use 4 strips, each $0.5$ wide. The curve rises, so a rectangle using the height at the left of its strip is too small. One using the height at the right is too big."
+    },
+    {
+     "k": "text",
+     "t": "Left heights: $0.5(0+0.25+1+2.25)=1.75$. Right heights: $0.5(0.25+1+2.25+4)=3.75$. So the area is between $1.75$ and $3.75$. Thinner strips trap it more tightly."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Strips",
+      "Width",
+      "Lower total",
+      "Upper total"
+     ],
+     "rows": [
+      [
+       "4",
+       "0.5",
+       "1.75",
+       "3.75"
+      ],
+      [
+       "10",
+       "0.2",
+       "2.28",
+       "3.08"
+      ],
+      [
+       "100",
+       "0.02",
+       "2.6268",
+       "2.7068"
+      ],
+      [
+       "1000",
+       "0.002",
+       "2.6627",
+       "2.6707"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Rectangles closing in on an area",
+     "t": "Drag the number of strips. The shaded rectangles use the left height of each strip. Watch the lower and upper totals approach the same number.",
+     "x": [
+      -0.2,
+      2.3
+     ],
+     "y": [
+      -0.4,
+      4.5
+     ],
+     "params": [
+      {
+       "name": "n",
+       "label": "strips",
+       "min": 1,
+       "max": 40,
+       "step": 1,
+       "value": 4
+      }
+     ],
+     "curves": [
+      {
+       "y": "(2/n*floor(x*n/2))^2",
+       "from": "0",
+       "to": "1.9999",
+       "fill": [
+        "0",
+        "2"
+       ],
+       "color": "blue"
+      },
+      {
+       "y": "x^2",
+       "color": "ink"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "lower total",
+       "value": "8*(n-1)*(2*n-1)/(6*n^2)"
+      },
+      {
+       "label": "upper total",
+       "value": "8*(n+1)*(2*n+1)/(6*n^2)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The gap between the totals can be made as small as you like, and only one number is always between them. That number is the area. It is called the limit of the sums. Here it is $\\frac83=2.666\\dots$, which the next section finds in two lines."
+    },
+    {
+     "k": "text",
+     "t": "The notation says exactly this. Call the strip width $\\delta x$, read “delta $x$”, meaning a small change in $x$. A strip of height $y$ has area $y\\,\\delta x$. The sign $\\sum$ means “add them all up”. The sign $\\lim$ means “the number this approaches”."
+    },
+    {
+     "k": "result",
+     "name": "Integration as the limit of a sum",
+     "tex": "\\int_a^by\\,\\mathrm{d}x=\\lim_{\\delta x\\to0}\\ \\sum_{x=a}^{b}y\\,\\delta x",
+     "t": "This defines the definite integral from $a$ to $b$. Leibniz chose the sign $\\int$ in 1675 as a long S, for “sum”. The $\\sum$ becomes $\\int$, and the $\\delta x$ becomes $\\mathrm{d}x$.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Writing the limit",
+     "q": "Write the exact area between $y=\\sqrt{1+x^3}$, the $x$-axis, $x=1$ and $x=4$ as the limit of a sum, in terms of $x$.",
+     "start": "Describe one rectangle, add them, then let the width shrink.",
+     "lines": [
+      {
+       "w": "\\sqrt{1+x^3}\\;\\delta x",
+       "kind": "math",
+       "why": "One rectangle: height times width. The question says in terms of $x$, so do not leave $y$."
+      },
+      {
+       "w": "\\sum_{x=1}^{4}\\sqrt{1+x^3}\\;\\delta x",
+       "kind": "math",
+       "why": "Add from $x=1$ to $x=4$. Write “$x=$” under the sum."
+      },
+      {
+       "w": "\\lim_{\\delta x\\to0}\\ \\sum_{x=1}^{4}\\sqrt{1+x^3}\\;\\delta x",
+       "kind": "math",
+       "why": "The sum is only approximate until the width shrinks to 0."
+      }
+     ],
+     "answer": "$\\displaystyle\\lim_{\\delta x\\to0}\\sum_{x=1}^{4}\\sqrt{1+x^3}\\;\\delta x$",
+     "check": "It has all four pieces: limit, sum with both ends, height, width."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $\\displaystyle\\int_1^4\\sqrt{1+x^3}\\,\\mathrm{d}x$ when asked for the limit of a sum",
+     "right": "Write the $\\lim$ and the $\\sum$",
+     "why": "The integral has the same value. But the question is testing whether you know what an integral means."
+    },
+    {
+     "k": "example",
+     "title": "Bounds from rectangles, falling curve",
+     "q": "Use four strips to find a lower and an upper bound for the area under $y=\\dfrac{12}x$ from $x=2$ to $x=4$. Then estimate the area.",
+     "start": "Find the five heights. The curve falls, so the left height is now the larger one in each strip.",
+     "lines": [
+      {
+       "w": "\\text{width}=\\dfrac{4-2}4=0.5",
+       "kind": "math",
+       "why": "Share the interval between four strips."
+      },
+      {
+       "w": "y=6,\\ 4.8,\\ 4,\\ 3.4286,\\ 3",
+       "kind": "math",
+       "why": "Heights at $x=2,\\ 2.5,\\ 3,\\ 3.5,\\ 4$. Four strips have five edges."
+      },
+      {
+       "w": "\\text{Upper}=0.5(6+4.8+4+3.4286)=9.11",
+       "kind": "math",
+       "why": "Left heights reach above a falling curve."
+      },
+      {
+       "w": "\\text{Lower}=0.5(4.8+4+3.4286+3)=7.61",
+       "kind": "math",
+       "why": "Right heights stay below it."
+      },
+      {
+       "w": "\\text{Estimate}=\\dfrac{7.61+9.11}2=8.36",
+       "kind": "math",
+       "why": "Half way between the bounds is the natural estimate."
+      }
+     ],
+     "answer": "$7.61<\\text{area}<9.11$, and about $8.4$",
+     "check": "The exact area is $8.318$ to 3 decimal places, which is between the bounds."
+    },
+    {
+     "k": "text",
+     "t": "If you are given bounds for several strip widths, use the pair for the thinnest strips, because it is the tightest. If the curve rises and falls inside the interval, find the smallest and largest height in each strip separately."
+    }
+   ]
+  },
+  {
+   "id": "definite",
+   "title": "Why reversing gives area",
+   "codes": [
+    "1.08a",
+    "1.08d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Adding thousands of rectangles is slow. The next argument shows that undoing differentiation gives the same number. That is a surprising fact, so it needs a reason."
+    },
+    {
+     "k": "derive",
+     "title": "Area comes from an integral",
+     "lines": [
+      {
+       "w": "Let $A(x)$ be the area under a rising curve $y=\\mathrm{f}(x)$, from a fixed start $a$ up to $x$.",
+       "kind": "text",
+       "why": "The area depends on where you stop, so it is a function of $x$."
+      },
+      {
+       "w": "Move the right-hand edge on by $\\delta x$. The area grows by a thin strip, $\\delta A$.",
+       "kind": "text",
+       "why": "The height goes from $y$ at its left to $y+\\delta y$ at its right."
+      },
+      {
+       "w": "y\\,\\delta x<\\delta A<(y+\\delta y)\\,\\delta x",
+       "kind": "math",
+       "why": "The strip is bigger than the short rectangle and smaller than the tall one."
+      },
+      {
+       "w": "y<\\dfrac{\\delta A}{\\delta x}<y+\\delta y",
+       "kind": "math",
+       "why": "Divide by $\\delta x$, which is positive."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}x}=y",
+       "kind": "math",
+       "why": "As $\\delta x\\to0$, $\\delta y\\to0$ too. So $\\dfrac{\\delta A}{\\delta x}$ is squeezed onto $y$. The rate at which area grows is the height."
+      },
+      {
+       "w": "A(x)=\\mathrm{F}(x)+c",
+       "kind": "math",
+       "why": "So $A$ is an integral of $\\mathrm{f}$, by the definition."
+      },
+      {
+       "w": "0=\\mathrm{F}(a)+c\\ \\Rightarrow\\ c=-\\mathrm{F}(a)",
+       "kind": "math",
+       "why": "At the start, $x=a$, there is no area yet."
+      },
+      {
+       "w": "A(b)=\\mathrm{F}(b)-\\mathrm{F}(a)",
+       "kind": "math",
+       "why": "Put $x=b$. This is the area from $a$ to $b$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Fundamental theorem of calculus",
+     "tex": "\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x=\\Big[\\mathrm{F}(x)\\Big]_a^b=\\mathrm{F}(b)-\\mathrm{F}(a)",
+     "t": "$a$ and $b$ are called the limits. Integrate, put in the top limit, then subtract what you get from the bottom limit. A falling curve gives the same result with the inequality signs reversed.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Test it on the last section: $\\displaystyle\\int_0^2x^2\\,\\mathrm{d}x=\\left[\\frac{x^3}3\\right]_0^2=\\frac83-0=\\frac83$. This is the number the rectangles were closing in on."
+    },
+    {
+     "k": "text",
+     "t": "There is no $+c$ in a definite integral, because it would cancel: $(\\mathrm{F}(b)+c)-(\\mathrm{F}(a)+c)$. The answer is a number, or an expression in letters if a limit is a letter."
+    },
+    {
+     "k": "example",
+     "title": "An exact value",
+     "q": "Evaluate $\\displaystyle\\int_1^4\\left(3\\sqrt x-\\frac2{x^2}\\right)\\,\\mathrm{d}x$.",
+     "start": "Integrate as usual, keep the result in square brackets, then use the limits.",
+     "lines": [
+      {
+       "w": "\\int_1^4\\left(3x^{\\frac12}-2x^{-2}\\right)\\,\\mathrm{d}x=\\Big[2x^{\\frac32}+2x^{-1}\\Big]_1^4",
+       "kind": "math",
+       "why": "$3\\div\\frac32=2$, and $-2\\div(-1)=2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\left(2\\times8+\\tfrac24\\right)-\\left(2+2\\right)",
+       "kind": "math",
+       "why": "Top limit first. $4^{\\frac32}=(\\sqrt4)^3=8$. Show both brackets.",
+       "mark": "M1"
+      },
+      {
+       "w": "=16.5-4=12.5",
+       "kind": "math",
+       "why": "Subtract the whole of the second bracket.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$12.5$",
+     "check": "The integrand rises from 1 to about 5.9 over a width of 3. So an answer between 3 and 17.6 makes sense."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The bottom limit is 0, so it contributes nothing”",
+     "right": "Always put it in and write down the value",
+     "why": "If $\\mathrm{F}(x)=(x+1)^3$ then $\\mathrm{F}(0)=1$. Powers of $x$ vanish at 0, but brackets, $\\cos x$ and $\\mathrm{e}^x$ do not."
+    },
+    {
+     "k": "example",
+     "title": "Letters as limits",
+     "q": "Show that $\\displaystyle\\int_{-a}^{a}(x^3+6x^2)\\,\\mathrm{d}x=4a^3$.",
+     "start": "Nothing changes. Put the letters in where you would put numbers, with brackets.",
+     "lines": [
+      {
+       "w": "\\left[\\dfrac{x^4}4+2x^3\\right]_{-a}^{a}",
+       "kind": "math",
+       "why": "Integrate each term."
+      },
+      {
+       "w": "=\\left(\\dfrac{a^4}4+2a^3\\right)-\\left(\\dfrac{(-a)^4}4+2(-a)^3\\right)",
+       "kind": "math",
+       "why": "Keep $-a$ in brackets."
+      },
+      {
+       "w": "=\\left(\\dfrac{a^4}4+2a^3\\right)-\\left(\\dfrac{a^4}4-2a^3\\right)",
+       "kind": "math",
+       "why": "$(-a)^4=a^4$ but $(-a)^3=-a^3$. Show this line, because the answer is given."
+      },
+      {
+       "w": "=4a^3",
+       "kind": "math",
+       "why": "The $a^4$ terms cancel and $2a^3+2a^3=4a^3$."
+      }
+     ],
+     "answer": "As printed",
+     "check": "With $a=1$: $\\left(\\frac14+2\\right)-\\left(\\frac14-2\\right)=4$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Fact about limits",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "$\\displaystyle\\int_b^a\\mathrm{f}(x)\\,\\mathrm{d}x=-\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x$",
+       "$\\mathrm{F}(a)-\\mathrm{F}(b)$ is minus $\\mathrm{F}(b)-\\mathrm{F}(a)$"
+      ],
+      [
+       "$\\displaystyle\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x+\\int_b^d\\mathrm{f}(x)\\,\\mathrm{d}x=\\int_a^d\\mathrm{f}(x)\\,\\mathrm{d}x$",
+       "The two $\\mathrm{F}(b)$ terms cancel"
+      ],
+      [
+       "$\\displaystyle\\int_a^b5\\mathrm{f}(x)\\,\\mathrm{d}x=5\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x$",
+       "A constant multiple comes outside"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "From a sum to a number",
+     "q": "Evaluate $\\displaystyle\\lim_{\\delta x\\to0}\\sum_{x=1}^{3}(3x^2+1)\\,\\delta x$.",
+     "start": "This is the definition of a definite integral, so write it as one.",
+     "lines": [
+      {
+       "w": "=\\int_1^3(3x^2+1)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$\\sum$ becomes $\\int$ and $\\delta x$ becomes $\\mathrm{d}x$. The ends become the limits."
+      },
+      {
+       "w": "=\\Big[x^3+x\\Big]_1^3=30-2=28",
+       "kind": "math",
+       "why": "$27+3=30$ and $1+1=2$."
+      }
+     ],
+     "answer": "28",
+     "check": "The height goes from 4 to 28 over a width of 2, so the area is between 8 and 56."
+    },
+    {
+     "k": "text",
+     "t": "Your calculator can work out a definite integral. If a question is worth one mark and says “evaluate”, use it, in radians if there is a trig function. If it says “show detailed reasoning”, “show that” or “exact”, you must write the integrated expression and both limits. Then use the calculator to check."
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "title": "Areas above and below the axis",
+   "codes": [
+    "1.08e",
+    "1.08d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Each strip adds $y\\,\\delta x$, and $y$ is negative below the $x$-axis. So those strips count as negative. A definite integral gives the area above the axis minus the area below it. An area itself is never negative."
+    },
+    {
+     "k": "graph",
+     "title": "The integral is not always the area",
+     "t": "The curve is $y=x^2-4x+3$. Drag the right-hand limit $b$. Past $b=1$ the integral starts to fall, but the area keeps growing.",
+     "x": [
+      -0.5,
+      5.5
+     ],
+     "y": [
+      -2,
+      8
+     ],
+     "params": [
+      {
+       "name": "b",
+       "label": "b",
+       "min": 0,
+       "max": 5,
+       "step": 0.1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^2-4*x+3",
+       "fill": [
+        "0",
+        "b"
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "b",
+       "y": "b^2-4*b+3",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "integral from 0 to b",
+       "value": "b^3/3-2*b^2+3*b"
+      },
+      {
+       "label": "total area",
+       "value": "min(b,1)^3/3-2*min(b,1)^2+3*min(b,1)+4/3-(min(max(b,1),3)^3/3-2*min(max(b,1),3)^2+3*min(max(b,1),3))+max(b,3)^3/3-2*max(b,3)^2+3*max(b,3)"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To find a total area",
+     "items": [
+      "Solve $y=0$ to find where the curve crosses the axis.",
+      "Mark the crossings that lie inside the interval. Sketch which parts are above and below.",
+      "Integrate each part separately.",
+      "Make each negative result positive, and say why.",
+      "Add."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A cubic",
+     "q": "In this question you must show detailed reasoning. Find the total area enclosed by $y=x^3-x^2-6x$ and the $x$-axis.",
+     "start": "“Total area” is a warning that some of it may be below the axis. Start with the crossings.",
+     "lines": [
+      {
+       "w": "x(x^2-x-6)=x(x-3)(x+2)=0",
+       "kind": "math",
+       "why": "Take out $x$, then factorise.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=-2,\\ 0,\\ 3",
+       "kind": "math",
+       "why": "So there are two regions: $-2$ to $0$ and $0$ to $3$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{F}(x)=\\dfrac{x^4}4-\\dfrac{x^3}3-3x^2",
+       "kind": "math",
+       "why": "Integrate once and use it twice.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\int_{-2}^0y\\,\\mathrm{d}x=0-\\left(4+\\tfrac83-12\\right)=\\tfrac{16}3",
+       "kind": "math",
+       "why": "$\\frac{16}4=4$ and $-\\frac{-8}3=+\\frac83$. Positive, so above the axis.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\int_0^3y\\,\\mathrm{d}x=\\left(\\tfrac{81}4-9-27\\right)-0=-\\tfrac{63}4",
+       "kind": "math",
+       "why": "Negative, so this region is below the axis."
+      },
+      {
+       "w": "The second region is below the $x$-axis, so its area is $\\frac{63}4$.",
+       "kind": "text",
+       "why": "Say this. Dropping a minus sign with no reason can lose the mark."
+      },
+      {
+       "w": "\\text{Total}=\\tfrac{16}3+\\tfrac{63}4=\\tfrac{64+189}{12}=\\tfrac{253}{12}",
+       "kind": "math",
+       "why": "Add the two areas over a common denominator.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{253}{12}$",
+     "check": "About 21.1. One integral from $-2$ to $3$ gives $-\\frac{125}{12}$, which cannot be an area."
+    },
+    {
+     "k": "text",
+     "t": "So what does it mean if an integral is 0? The area above the axis equals the area below it. This happens for any curve with half-turn symmetry about the origin, integrated from $-a$ to $a$. It does not mean there is no area."
+    },
+    {
+     "k": "example",
+     "title": "Finding a limit from an area",
+     "q": "The region under $y=\\dfrac6{x^2}$ between $x=2$ and $x=a$, where $a>2$, has area 2 square units. Find $a$.",
+     "start": "The curve is above the axis, so the area is the integral. Work it out with $a$ in it, then set it equal to 2.",
+     "lines": [
+      {
+       "w": "\\int_2^a6x^{-2}\\,\\mathrm{d}x=\\left[-\\dfrac6x\\right]_2^a",
+       "kind": "math",
+       "why": "Integrate. $6x^{-1}\\div(-1)=-\\frac6x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=-\\dfrac6a+3",
+       "kind": "math",
+       "why": "Subtract $-\\frac62=-3$."
+      },
+      {
+       "w": "3-\\dfrac6a=2",
+       "kind": "math",
+       "why": "The area is 2. “Square units” is only the unit, so do not square anything.",
+       "mark": "M1"
+      },
+      {
+       "w": "a=6",
+       "kind": "math",
+       "why": "$\\frac6a=1$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$a=6$",
+     "check": "$-1+3=2$. If you are told to show working, finding 6 by trying values does not earn the marks."
+    },
+    {
+     "k": "example",
+     "title": "Total area with a logarithm",
+     "q": "(a) Show that $\\frac12x^2\\ln x-\\frac14x^2$ differentiates to $x\\ln x$. (b) Find the total area between $y=x\\ln x$, the $x$-axis, $x=\\frac12$ and $x=2$. Write it as $p\\ln2-q$.",
+     "start": "Part (a) gives you the integral, because integration reverses differentiation. Then look for a crossing, since $\\ln x$ is negative when $x<1$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\tfrac12x^2\\ln x-\\tfrac14x^2\\right)=x\\ln x+\\tfrac12x^2\\times\\tfrac1x-\\tfrac12x=x\\ln x",
+       "kind": "math",
+       "why": "Product rule on the first term. The last two terms cancel."
+      },
+      {
+       "w": "x\\ln x=0\\ \\Rightarrow\\ \\ln x=0\\ \\Rightarrow\\ x=1",
+       "kind": "math",
+       "why": "$x=0$ is outside the interval. So split at 1."
+      },
+      {
+       "w": "\\mathrm{F}(2)=2\\ln2-1,\\quad\\mathrm{F}(1)=-\\tfrac14",
+       "kind": "math",
+       "why": "$\\ln1=0$, but the other term is not 0."
+      },
+      {
+       "w": "\\mathrm{F}\\left(\\tfrac12\\right)=\\tfrac18\\ln\\tfrac12-\\tfrac1{16}=-\\tfrac18\\ln2-\\tfrac1{16}",
+       "kind": "math",
+       "why": "$\\ln\\frac12=\\ln2^{-1}=-\\ln2$."
+      },
+      {
+       "w": "\\int_1^2y\\,\\mathrm{d}x=2\\ln2-1+\\tfrac14=2\\ln2-\\tfrac34",
+       "kind": "math",
+       "why": "Top minus bottom."
+      },
+      {
+       "w": "\\int_{1/2}^1y\\,\\mathrm{d}x=-\\tfrac14+\\tfrac18\\ln2+\\tfrac1{16}=\\tfrac18\\ln2-\\tfrac3{16}",
+       "kind": "math",
+       "why": "About $-0.10$. Negative, because the curve is below the axis here."
+      },
+      {
+       "w": "\\text{Area}=2\\ln2-\\tfrac34-\\left(\\tfrac18\\ln2-\\tfrac3{16}\\right)",
+       "kind": "math",
+       "why": "Subtracting a negative integral adds its area."
+      },
+      {
+       "w": "=\\tfrac{15}8\\ln2-\\tfrac9{16}",
+       "kind": "math",
+       "why": "$2-\\frac18=\\frac{15}8$ and $-\\frac34+\\frac3{16}=-\\frac9{16}$."
+      }
+     ],
+     "answer": "$\\dfrac{15}8\\ln2-\\dfrac9{16}$",
+     "check": "About 0.737, from parts of 0.636 and 0.101."
+    },
+    {
+     "k": "text",
+     "t": "On a velocity–time graph a strip $v\\,\\delta t$ is a distance. So $\\int v\\,\\mathrm{d}t$ is displacement, which counts backward motion as negative. For the total distance, split wherever $v=0$ and add the sizes, as you do for areas. If $v$ has different formulas at different times, integrate each formula over its own times."
+    },
+    {
+     "k": "text",
+     "t": "If the velocity is a vector, integrate each component between the two times. That gives the displacement vector $a\\mathbf i+b\\mathbf j$. The straight-line distance between the two positions is its length, $\\sqrt{a^2+b^2}$."
+    }
+   ]
+  },
+  {
+   "id": "between",
+   "title": "The area between two graphs",
+   "codes": [
+    "1.08f"
+   ],
+   "blocks": [
+    {
+     "k": "derive",
+     "title": "Top minus bottom",
+     "lines": [
+      {
+       "w": "At each $x$, a thin strip runs from the lower graph up to the upper one.",
+       "kind": "text",
+       "why": "Use the same thin strips as before."
+      },
+      {
+       "w": "\\text{height}=y_{\\text{top}}-y_{\\text{bottom}}",
+       "kind": "math",
+       "why": "A length is the difference of the two $y$-values."
+      },
+      {
+       "w": "\\text{Area}=\\int_a^b\\left(y_{\\text{top}}-y_{\\text{bottom}}\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Add up height times width, and let the width shrink."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You do not have to worry about the $x$-axis here. Moving both graphs up by the same amount does not change the height of any strip. So the formula works even when the region is partly or wholly below the axis."
+    },
+    {
+     "k": "graph",
+     "title": "One strip between two graphs",
+     "t": "The curve is $y=4x-x^2$ and the line is $y=x$. Drag the strip across. Its height is 0 where the graphs meet, and those two $x$-values are the limits.",
+     "x": [
+      -0.6,
+      4.4
+     ],
+     "y": [
+      -0.8,
+      4.6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": 0,
+       "max": 3,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "y": "4*x-x^2",
+       "color": "blue"
+      },
+      {
+       "y": "x",
+       "color": "red"
+      },
+      {
+       "px": "a+0*t",
+       "py": "a+t*(3*a-a^2)",
+       "t": [
+        "0",
+        "1"
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "top",
+       "value": "4*a-a^2"
+      },
+      {
+       "label": "bottom",
+       "value": "a"
+      },
+      {
+       "label": "height of strip",
+       "value": "3*a-a^2"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To find an area between graphs",
+     "items": [
+      "Sketch both. Mark the region.",
+      "Set the two $y$’s equal to find where they meet. These are usually the limits.",
+      "Test one $x$ between them to see which graph is on top.",
+      "Integrate top $-$ bottom, with a bracket round the bottom."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A region below the axis",
+     "q": "Find the area enclosed by $y=x^2-4x$ and $y=x-4$.",
+     "start": "“Enclosed” means the graphs’ own crossings are the limits.",
+     "lines": [
+      {
+       "w": "x^2-4x=x-4",
+       "kind": "math",
+       "why": "At a crossing the heights are equal."
+      },
+      {
+       "w": "x^2-5x+4=(x-1)(x-4)=0\\ \\Rightarrow\\ x=1,\\ 4",
+       "kind": "math",
+       "why": "Collect on one side and factorise."
+      },
+      {
+       "w": "x=2:\\ \\text{curve}=-4,\\ \\text{line}=-2",
+       "kind": "math",
+       "why": "The line is on top."
+      },
+      {
+       "w": "\\text{Area}=\\int_1^4\\left((x-4)-(x^2-4x)\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Top minus bottom, in brackets."
+      },
+      {
+       "w": "=\\int_1^4\\left(-x^2+5x-4\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$-(x^2-4x)=-x^2+4x$."
+      },
+      {
+       "w": "=\\left[-\\dfrac{x^3}3+\\dfrac{5x^2}2-4x\\right]_1^4",
+       "kind": "math",
+       "why": "Integrate."
+      },
+      {
+       "w": "=\\tfrac83-\\left(-\\tfrac{11}6\\right)=\\tfrac92",
+       "kind": "math",
+       "why": "At 4: $-\\frac{64}3+40-16=\\frac83$. At 1: $-\\frac13+\\frac52-4=-\\frac{11}6$."
+      }
+     ],
+     "answer": "$\\dfrac92$",
+     "check": "The answer is positive although the whole region is below the axis."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x-4-x^2-4x$",
+     "right": "$x-4-(x^2-4x)=x-4-x^2+4x$",
+     "why": "The minus sign applies to every term of the lower graph."
+    },
+    {
+     "k": "text",
+     "t": "If the graphs cross inside the region, top and bottom swap there. Split at the crossing. For $y=x^3$ and $y=4x$ they meet at $-2$, $0$ and $2$. The curve is on top from $-2$ to $0$ and the line is on top from $0$ to $2$. Each part has area 4, so the total is 8. One integral from $-2$ to $2$ would give 0."
+    },
+    {
+     "k": "text",
+     "t": "The sides of a region can also be vertical lines such as $x=1$ or the $y$-axis, which is $x=0$. Then those are the limits. A horizontal line $y=k$ is a graph like any other, with height $k$ everywhere."
+    },
+    {
+     "k": "example",
+     "title": "A curve, its tangent and the y-axis",
+     "q": "The tangent to $y=x^3+1$ at $P(1,2)$, the curve and the $y$-axis enclose a region. Find its area.",
+     "start": "You need the line before you can subtract. The left side is the $y$-axis, so $x$ goes from 0 to 1.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2=3\\text{ at }x=1",
+       "kind": "math",
+       "why": "Gradient of the tangent."
+      },
+      {
+       "w": "y-2=3(x-1)\\ \\Rightarrow\\ y=3x-1",
+       "kind": "math",
+       "why": "Line through $(1,2)$."
+      },
+      {
+       "w": "x=0:\\ \\text{curve}=1,\\ \\text{line}=-1",
+       "kind": "math",
+       "why": "The curve is on top, and they touch at $P$."
+      },
+      {
+       "w": "\\text{Area}=\\int_0^1\\left((x^3+1)-(3x-1)\\right)\\,\\mathrm{d}x=\\int_0^1(x^3-3x+2)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Top minus bottom."
+      },
+      {
+       "w": "=\\left[\\dfrac{x^4}4-\\dfrac{3x^2}2+2x\\right]_0^1=\\tfrac14-\\tfrac32+2=\\tfrac34",
+       "kind": "math",
+       "why": "Every term is 0 at $x=0$."
+      }
+     ],
+     "answer": "$\\dfrac34$",
+     "check": "Stopping at $\\int_0^1(x^3+1)\\,\\mathrm{d}x=\\frac54$ would give the area down to the $x$-axis, which is a different region."
+    },
+    {
+     "k": "text",
+     "t": "When the lower graph is a line starting on the axis, you can subtract a triangle instead of integrating the line. If the line runs from the origin to $(1,h)$, the triangle has area $\\frac12\\times1\\times h$. Both ways are accepted."
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "Regions made of several pieces",
+   "codes": [
+    "1.08e",
+    "1.08f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Harder questions join pieces together. Before integrating, sketch the region. Then move from left to right and ask two questions at each $x$. What is the top edge? What is the bottom edge? Wherever either answer changes, start a new piece."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What you see",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "The top edge changes from one curve to another",
+       "Two integrals, split where they meet"
+      ],
+      [
+       "A straight sloping edge down to the axis",
+       "A triangle, with no need to integrate"
+      ],
+      [
+       "Part of a circle",
+       "A sector, with triangles added or taken away"
+      ],
+      [
+       "The shape is copied or reflected",
+       "Find one copy, then multiply. Count any shared middle once"
+      ],
+      [
+       "The region is against the $y$-axis",
+       "Strips across, $\\int x\\,\\mathrm{d}y$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The top edge changes",
+     "q": "A region is bounded by $y=\\sqrt x$, $y=6-x$ and the $x$-axis. Find its area.",
+     "start": "Moving right, the top edge is first the curve, then the line. Find where they meet.",
+     "lines": [
+      {
+       "w": "\\sqrt x=6-x\\ \\Rightarrow\\ x=4",
+       "kind": "math",
+       "why": "$\\sqrt4=2=6-4$. Squaring gives $x^2-13x+36=0$. Its other root, 9, fails because $6-9$ is negative."
+      },
+      {
+       "w": "\\int_0^4x^{\\frac12}\\,\\mathrm{d}x=\\left[\\tfrac23x^{\\frac32}\\right]_0^4=\\tfrac{16}3",
+       "kind": "math",
+       "why": "Under the curve, from the origin to the meeting point."
+      },
+      {
+       "w": "\\text{Triangle}=\\tfrac12\\times2\\times2=2",
+       "kind": "math",
+       "why": "The line goes from $(4,2)$ down to $(6,0)$."
+      },
+      {
+       "w": "\\text{Area}=\\tfrac{16}3+2=\\tfrac{22}3",
+       "kind": "math",
+       "why": "Add the pieces."
+      }
+     ],
+     "answer": "$\\dfrac{22}3$",
+     "check": "The region fits inside a rectangle 6 wide and 2 high, with area 12, so about 7.3 is sensible."
+    },
+    {
+     "k": "example",
+     "title": "A curve and its normal",
+     "q": "The normal to $y=\\frac12x^2$ at $P(2,2)$ meets the $x$-axis at $Q$. Find the area enclosed by the curve, the normal and the $x$-axis.",
+     "start": "Sketch it. The curve rises from the origin to $P$, then the normal slopes down to $Q$. So: area under a curve, plus a triangle.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x=2\\text{ at }P\\ \\Rightarrow\\ \\text{normal gradient}=-\\tfrac12",
+       "kind": "math",
+       "why": "A normal is perpendicular to the tangent."
+      },
+      {
+       "w": "0-2=-\\tfrac12(x-2)\\ \\Rightarrow\\ x=6",
+       "kind": "math",
+       "why": "Put $y=0$ in the equation of the normal. So $Q$ is $(6,0)$."
+      },
+      {
+       "w": "\\int_0^2\\tfrac12x^2\\,\\mathrm{d}x=\\left[\\dfrac{x^3}6\\right]_0^2=\\tfrac43",
+       "kind": "math",
+       "why": "Area under the curve, from the origin to $P$."
+      },
+      {
+       "w": "\\text{Triangle}=\\tfrac12\\times(6-2)\\times2=4",
+       "kind": "math",
+       "why": "Its base runs from $x=2$ to $x=6$, not from 0."
+      },
+      {
+       "w": "\\text{Area}=\\tfrac43+4=\\tfrac{16}3",
+       "kind": "math",
+       "why": "Add."
+      }
+     ],
+     "answer": "$\\dfrac{16}3$",
+     "check": "If the normal had gone below the axis instead, the triangle would hang below and still be added."
+    },
+    {
+     "k": "example",
+     "title": "A tangent from a point off the curve",
+     "q": "A tangent to $y=\\sqrt x$ passes through $(-1,0)$. Find the area enclosed by the tangent, the curve and the $x$-axis.",
+     "start": "You do not know where it touches. Call that point $x=a$ and write the gradient in two ways.",
+     "lines": [
+      {
+       "w": "Let the tangent touch at $T(a,\\sqrt a)$.",
+       "kind": "text",
+       "why": "Naming the unknown point turns the words into an equation."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac12x^{-\\frac12}\\ \\Rightarrow\\ \\text{gradient at }T=\\dfrac1{2\\sqrt a}",
+       "kind": "math",
+       "why": "First way: the derivative at $T$."
+      },
+      {
+       "w": "\\text{gradient}=\\dfrac{\\sqrt a-0}{a-(-1)}=\\dfrac{\\sqrt a}{a+1}",
+       "kind": "math",
+       "why": "Second way: rise over run between $(-1,0)$ and $T$."
+      },
+      {
+       "w": "\\dfrac{\\sqrt a}{a+1}=\\dfrac1{2\\sqrt a}\\ \\Rightarrow\\ 2a=a+1\\ \\Rightarrow\\ a=1",
+       "kind": "math",
+       "why": "Cross-multiply. So $T$ is $(1,1)$."
+      },
+      {
+       "w": "\\text{Triangle}=\\tfrac12\\times2\\times1=1",
+       "kind": "math",
+       "why": "Under the tangent, from $x=-1$ to $x=1$."
+      },
+      {
+       "w": "\\int_0^1x^{\\frac12}\\,\\mathrm{d}x=\\tfrac23",
+       "kind": "math",
+       "why": "Under the curve. It only starts at $x=0$."
+      },
+      {
+       "w": "\\text{Area}=1-\\tfrac23=\\tfrac13",
+       "kind": "math",
+       "why": "The region is under the tangent and outside the curve."
+      }
+     ],
+     "answer": "$\\dfrac13$",
+     "check": "The tangent is $y=\\frac12x+\\frac12$, which is above $\\sqrt x$ everywhere except $x=1$."
+    },
+    {
+     "k": "example",
+     "title": "Part of a circle",
+     "q": "Find the exact area inside the circle $x^2+y^2=2$ and above the curve $y=x^2$.",
+     "start": "The top edge is an arc. Its area comes from a sector and triangles, using angles at the centre $O$.",
+     "lines": [
+      {
+       "w": "y+y^2=2\\ \\Rightarrow\\ (y+2)(y-1)=0\\ \\Rightarrow\\ y=1,\\ x=\\pm1",
+       "kind": "math",
+       "why": "Replace $x^2$ by $y$. $y=-2$ is impossible because $y=x^2\\ge0$."
+      },
+      {
+       "w": "Let $A(-1,1)$ and $B(1,1)$. The angle $AOB$ is $\\dfrac\\pi2$.",
+       "kind": "text",
+       "why": "$OB$ is at $45^\\circ$ to the $x$-axis and so is $OA$, on the other side."
+      },
+      {
+       "w": "\\text{Sector}=\\tfrac12r^2\\theta=\\tfrac12\\times2\\times\\tfrac\\pi2=\\tfrac\\pi2",
+       "kind": "math",
+       "why": "$r^2=2$, and the angle must be in radians."
+      },
+      {
+       "w": "\\text{Two triangles}=2\\times\\tfrac12\\times1\\times1=1",
+       "kind": "math",
+       "why": "They fill the gaps between the sector and the $x$-axis."
+      },
+      {
+       "w": "\\text{Under the arc}=\\tfrac\\pi2+1",
+       "kind": "math",
+       "why": "From $x=-1$ to $x=1$, down to the axis."
+      },
+      {
+       "w": "\\int_{-1}^1x^2\\,\\mathrm{d}x=\\tfrac23",
+       "kind": "math",
+       "why": "Under the lower curve."
+      },
+      {
+       "w": "\\text{Area}=\\tfrac\\pi2+1-\\tfrac23=\\tfrac\\pi2+\\tfrac13",
+       "kind": "math",
+       "why": "Top minus bottom. Leave $\\pi$ in, because the answer is exact."
+      }
+     ],
+     "answer": "$\\dfrac\\pi2+\\dfrac13$",
+     "check": "About 1.90. The whole circle has area $2\\pi\\approx6.28$."
+    },
+    {
+     "k": "text",
+     "t": "Some regions sit against the $y$-axis. Then use thin strips going across. Each has length $x$ and thickness $\\delta y$, so the area is $\\int x\\,\\mathrm{d}y$. Write $x$ in terms of $y$, and use $y$-values as limits."
+    },
+    {
+     "k": "example",
+     "title": "Strips going across",
+     "q": "Find the area between $y=\\sqrt x-1$, the $y$-axis and the lines $y=0$ and $y=2$.",
+     "start": "The region touches the $y$-axis, so make $x$ the subject.",
+     "lines": [
+      {
+       "w": "\\sqrt x=y+1\\ \\Rightarrow\\ x=(y+1)^2",
+       "kind": "math",
+       "why": "Add 1, then square both sides."
+      },
+      {
+       "w": "\\int_0^2(y^2+2y+1)\\,\\mathrm{d}y",
+       "kind": "math",
+       "why": "Length $x$ times thickness. The limits are $y$-values."
+      },
+      {
+       "w": "=\\left[\\dfrac{y^3}3+y^2+y\\right]_0^2=\\tfrac83+4+2=\\tfrac{26}3",
+       "kind": "math",
+       "why": "Integrate with respect to $y$."
+      }
+     ],
+     "answer": "$\\dfrac{26}3$",
+     "check": "The rectangle from the origin to $(9,2)$ has area 18. Take away $\\int_1^9(\\sqrt x-1)\\,\\mathrm{d}x=\\frac{28}3$ to get $\\frac{26}3$."
+    },
+    {
+     "k": "text",
+     "t": "Symmetry saves work. If a curve is reflected in $y=x$, it meets its reflection on the line $y=x$ itself. For $y=x^2$ and its reflection $x=y^2$, that is at $(0,0)$ and $(1,1)$. The line $y=x$ cuts the region between them into two equal halves, so its area is $2\\int_0^1(x-x^2)\\,\\mathrm{d}x=\\frac13$."
+    },
+    {
+     "k": "text",
+     "t": "If several copies surround a central shape, such as a square, find one copy down to the edge of the square only. Then add all the copies and the square once."
+    }
+   ]
+  },
+  {
+   "id": "param",
+   "title": "When the curve is given by a parameter",
+   "codes": [
+    "1.08f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Sometimes $x$ and $y$ are each given in terms of a third number, $t$, called a parameter. Each $t$ gives one point. For $x=\\frac4t$, $y=t^2+1$, the value $t=2$ gives $(2,5)$. The area is still $\\int y\\,\\mathrm{d}x$, but $y$ is in terms of $t$. So everything must be changed to $t$."
+    },
+    {
+     "k": "derive",
+     "title": "Changing $\\mathrm{d}x$",
+     "lines": [
+      {
+       "w": "\\delta x\\approx\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\delta t",
+       "kind": "math",
+       "why": "A small change in $x$ is its rate of change with $t$, times the small change in $t$."
+      },
+      {
+       "w": "\\sum y\\,\\delta x\\approx\\sum y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\delta t",
+       "kind": "math",
+       "why": "Replace the width of each strip."
+      },
+      {
+       "w": "\\int_{x_1}^{x_2}y\\,\\mathrm{d}x=\\int_{t_1}^{t_2}y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Let the widths shrink. $t_1$ is the value of $t$ at $x_1$, and $t_2$ is the value at $x_2$."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Limits in reverse order",
+     "q": "A curve has $x=\\dfrac4t$, $y=t^2+1$ for $t>0$. Find the area under it from $x=1$ to $x=4$.",
+     "start": "Three things change: $y$, the $\\mathrm{d}x$ and the limits.",
+     "lines": [
+      {
+       "w": "x=4t^{-1}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=-\\dfrac4{t^2}",
+       "kind": "math",
+       "why": "Differentiate $x$ with respect to $t$."
+      },
+      {
+       "w": "x=1:\\ t=4\\qquad x=4:\\ t=1",
+       "kind": "math",
+       "why": "Solve for $t$ at each end."
+      },
+      {
+       "w": "\\text{Area}=\\int_4^1(t^2+1)\\left(-\\dfrac4{t^2}\\right)\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "The $t$ for the left end goes at the bottom, even though it is larger."
+      },
+      {
+       "w": "=\\int_1^4\\left(4+4t^{-2}\\right)\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Swapping the limits changes the sign. That is what removes the minus."
+      },
+      {
+       "w": "=\\Big[4t-4t^{-1}\\Big]_1^4=(16-1)-(4-4)=15",
+       "kind": "math",
+       "why": "Integrate with respect to $t$."
+      }
+     ],
+     "answer": "15",
+     "check": "Without $t$: $y=\\frac{16}{x^2}+1$, and $\\left[-\\frac{16}x+x\\right]_1^4=0-(-15)=15$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Deleting the minus sign “because an area is positive”",
+     "right": "Swap the limits, and show that you did",
+     "why": "The answer comes out right but the argument has a false line in it. In a “show that” question this loses a mark."
+    },
+    {
+     "k": "example",
+     "title": "A region against the y-axis",
+     "q": "A curve has $x=3-t^2$, $y=t^3$ for $0\\le t\\le1$. Find the area between the curve and the $y$-axis from $y=0$ to $y=1$.",
+     "start": "Against the $y$-axis, the area is $\\int x\\,\\mathrm{d}y$. So it is $\\mathrm{d}y$ that you change.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=3t^2",
+       "kind": "math",
+       "why": "Differentiate $y$ this time."
+      },
+      {
+       "w": "y=0:\\ t=0\\qquad y=1:\\ t=1",
+       "kind": "math",
+       "why": "Change the $y$-limits to $t$. If an equation gives two values, keep the one in the given interval and say why."
+      },
+      {
+       "w": "\\text{Area}=\\int_0^1(3-t^2)\\,3t^2\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "$x$ times $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$."
+      },
+      {
+       "w": "=\\int_0^1(9t^2-3t^4)\\,\\mathrm{d}t=\\Big[3t^3-\\tfrac35t^5\\Big]_0^1=\\tfrac{12}5",
+       "kind": "math",
+       "why": "Expand, then integrate."
+      }
+     ],
+     "answer": "$\\dfrac{12}5$",
+     "check": "The region is 1 high and between 2 and 3 across, so an area of 2.4 fits."
+    },
+    {
+     "k": "text",
+     "t": "In a “show that” question, write the limits and the $\\mathrm{d}t$ on every line. If the area is given, set the integral equal to it. The Parametric and implicit curves page goes further with parameters."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Find a curve from its gradient",
+    "asked": "“Find the equation of the curve”, given $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ and a point. Or position from velocity.",
+    "do": [
+     "Integrate and write $+c$.",
+     "Put in the point to find $c$.",
+     "Write the whole equation, starting “$y=$”."
+    ],
+    "refs": [
+     "p1-jun2023 3(b)",
+     "p2-nov2020 1(c)",
+     "p3-jun2019 10(b)"
+    ]
+   },
+   {
+    "name": "Compare two answers to the same integral",
+    "asked": "“Do you agree that one of them must be wrong?”",
+    "do": [
+     "Put both in the same form.",
+     "Say that they differ only by a constant, which can be part of $c$."
+    ],
+    "refs": [
+     "p2-jun2022 3(a)"
+    ]
+   },
+   {
+    "name": "Evaluate a definite integral",
+    "asked": "“Find the exact value”, or the integral with a letter as a limit.",
+    "do": [
+     "Decide whether working is wanted. One mark with no “exact” means use the calculator.",
+     "Write the integrated expression in square brackets.",
+     "Show both limits going in, top minus bottom.",
+     "Give the form asked for, such as a single fraction."
+    ],
+    "refs": [
+     "p2-jun2022 3(b)(i)",
+     "p3-jun2019 4(d)(i)",
+     "p3-jun2025 9",
+     "p3-nov2020 8(c)"
+    ]
+   },
+   {
+    "name": "Find a limit from an area",
+    "asked": "“The area is 3. Find $a$”, or “show that $a$ satisfies…”",
+    "do": [
+     "Find the area as an expression in $a$.",
+     "Set it equal to the area you are told.",
+     "Solve with algebra. Show each step if the result is given."
+    ],
+    "refs": [
+     "p2-jun2022 3(b)(ii)",
+     "p3-jun2025 5(b)"
+    ]
+   },
+   {
+    "name": "Total area, or total distance",
+    "asked": "“Find the total area between the curve and the $x$-axis”, or a shaded region on both sides of the axis.",
+    "do": [
+     "Find every crossing inside the interval.",
+     "Integrate each part separately.",
+     "Give a reason when you change a negative sign.",
+     "Add the areas."
+    ],
+    "refs": [
+     "p1-jun2019 11(c)",
+     "p3-jun2019 6",
+     "p3-jun2024 5(b)",
+     "p3-jun2024 12(c)"
+    ]
+   },
+   {
+    "name": "Area between a curve and a line",
+    "asked": "“Find the area of the region bounded by the curve, the tangent at $P$ and the $y$-axis.”",
+    "do": [
+     "Find the equation of the line first.",
+     "Find the limits from crossings and vertical edges.",
+     "Integrate top minus bottom, or subtract a triangle."
+    ],
+    "refs": [
+     "p1-jun2025 10(d)",
+     "p3-nov2021 8(b)"
+    ]
+   },
+   {
+    "name": "A region in several pieces",
+    "asked": "A diagram with a shaded shape made from curves, normals, arcs or reflections.",
+    "do": [
+     "Write a plan in words: which piece plus or minus which.",
+     "Find the points where pieces join.",
+     "Work out each piece on its own line.",
+     "Combine them, and keep exact values."
+    ],
+    "refs": [
+     "p1-jun2018 12",
+     "p1-nov2021 11(b)",
+     "p2-jun2018 7",
+     "p2-specimen 5(b)",
+     "p3-jun2022 6",
+     "p2-jun2023 3"
+    ]
+   },
+   {
+    "name": "Limit of a sum, and bounds",
+    "asked": "“Write the exact area as the limit of a sum”, or “use the rectangles to find bounds”.",
+    "do": [
+     "For the limit: write $\\lim$, $\\sum$ with “$x=$”, the height and $\\delta x$.",
+     "For bounds: use the smaller height in each strip for the lower bound and the larger for the upper.",
+     "For an estimate, use the middle of the tightest pair and say so."
+    ],
+    "refs": [
+     "p2-jun2025 3(b)",
+     "p2-nov2021 6(a)",
+     "p2-nov2021 6(b)",
+     "p2-nov2021 6(c)",
+     "p1-nov2020 10(a)"
+    ]
+   },
+   {
+    "name": "Area with a parameter",
+    "asked": "“Show that the area is $\\int_a^b\\dots\\,\\mathrm{d}t$, and state $a$ and $b$.”",
+    "do": [
+     "Choose $\\int y\\,\\mathrm{d}x$ or $\\int x\\,\\mathrm{d}y$ from the axis the region touches.",
+     "Replace $\\mathrm{d}x$ or $\\mathrm{d}y$ using a rate.",
+     "Change the limits, with a reason for any value rejected.",
+     "Swap the limits if you need to remove a minus sign."
+    ],
+    "refs": [
+     "p1-jun2024 12(a)",
+     "p3-jun2023 5(a)",
+     "p3-nov2020 5(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why two different answers can both be right",
+    "write": "The two answers differ only by the constant $\\frac12$. Since $c$ can be any constant, both are correct integrals.",
+    "why": "It names the difference and links it to $c$. “Both are correct” alone earns nothing."
+   },
+   {
+    "for": "Why you change a negative integral to a positive area",
+    "write": "The integral is negative because the region is below the $x$-axis, so its area is $\\frac{63}4$.",
+    "why": "The change of sign has a reason."
+   },
+   {
+    "for": "What an integral of 0 tells you",
+    "write": "Between $x=-k$ and $x=k$, the area above the $x$-axis is equal to the area below it.",
+    "why": "“Equal” is the word that matters. Saying the curve is above and below the axis is not enough."
+   },
+   {
+    "for": "Why a total is a lower bound",
+    "write": "The curve is increasing, so using the height at the left of each strip puts every rectangle under the curve.",
+    "why": "It says which height is used, and why that makes the rectangles too small."
+   },
+   {
+    "for": "Why you reject a value of $t$",
+    "write": "$t=-2$ is rejected because $t\\ge0$.",
+    "why": "It uses the interval in the question."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Using one integral across a crossing, or adding a negative part without changing its sign",
+    "fix": "Split at every crossing. Turn each negative integral into a positive area, then add.",
+    "refs": [
+     "p1-jun2019 11(c)"
+    ]
+   },
+   {
+    "slip": "Using $y=mx+c$ for a curve",
+    "fix": "If $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ contains $x$, integrate it.",
+    "refs": [
+     "p1-jun2023 3(b)"
+    ]
+   },
+   {
+    "slip": "Leaving out “$y=$”",
+    "fix": "An equation needs both sides.",
+    "refs": [
+     "p1-jun2023 3(b)",
+     "p2-nov2020 1(c)"
+    ]
+   },
+   {
+    "slip": "Finding only the area under the curve when a line cuts the region",
+    "fix": "Shade the region, then ask what its bottom edge is.",
+    "refs": [
+     "p1-jun2025 10(d)",
+     "p3-nov2021 8(b)"
+    ]
+   },
+   {
+    "slip": "Taking the value at the bottom limit as 0",
+    "fix": "Put it in and write the value. Exponentials, cosines and brackets are not 0 at $x=0$.",
+    "refs": [
+     "p1-nov2021 11(b)",
+     "p3-jun2022 6",
+     "p1-jun2025 10(d)"
+    ]
+   },
+   {
+    "slip": "Giving a decimal when the question says exact",
+    "fix": "Keep surds, $\\pi$, $\\mathrm{e}$ and $\\ln$.",
+    "refs": [
+     "p1-jun2025 10(d)",
+     "p2-jun2023 3"
+    ]
+   },
+   {
+    "slip": "Using where the curve crosses the axis as limits, when the region stops somewhere else",
+    "fix": "Use the points where the edges of the region meet.",
+    "refs": [
+     "p2-jun2018 7"
+    ]
+   },
+   {
+    "slip": "Writing the integral when asked for the limit of a sum",
+    "fix": "Write $\\lim$ and $\\sum$, with $\\delta x$.",
+    "refs": [
+     "p2-jun2025 3(b)",
+     "p2-nov2021 6(c)"
+    ]
+   },
+   {
+    "slip": "Integrating $y$ with respect to $t$ and forgetting $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$",
+    "fix": "The strip has width $\\delta x$, so the rate must appear.",
+    "refs": [
+     "p3-jun2023 5(a)"
+    ]
+   },
+   {
+    "slip": "Dropping a minus sign because area is positive",
+    "fix": "Swap the limits to remove it.",
+    "refs": [
+     "p3-nov2020 5(b)"
+    ]
+   },
+   {
+    "slip": "Reading “area is $a$ square units” as $a^2$",
+    "fix": "“Square units” is the unit. The number is $a$.",
+    "refs": [
+     "p3-jun2025 5(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Find $\\displaystyle\\int\\frac{x^3+4}{x^2}\\,\\mathrm{d}x$. What do you do first?",
+   "options": [
+    "Integrate the top and the bottom separately",
+    "Write it as $x+4x^{-2}$",
+    "Differentiate the fraction",
+    "Write it as $(x^3+4)+x^{-2}$"
+   ],
+   "right": 1,
+   "why": "Dividing each term by $x^2$ gives a sum of powers, which you can integrate term by term.",
+   "wrong": {
+    "0": "There is no rule that integrates a fraction as one integral over another.",
+    "2": "That is the opposite process.",
+    "3": "Dividing by $x^2$ means multiplying by $x^{-2}$, not adding it."
+   }
+  },
+  {
+   "q": "A curve has $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=8x-3$ and passes through $(1,7)$. You want its equation. What do you do first?",
+   "options": [
+    "Write $y-7=5(x-1)$",
+    "Put $x=1$ into $8x-3$",
+    "Put $8x-3=0$",
+    "Integrate $8x-3$ and write $+c$"
+   ],
+   "right": 3,
+   "why": "The curve is the function whose derivative is $8x-3$. The point then gives $c$.",
+   "wrong": {
+    "0": "That is the tangent at $(1,7)$, not the curve.",
+    "1": "That gives the gradient at the point, which you do not need.",
+    "2": "That finds the stationary point."
+   }
+  },
+  {
+   "q": "Find the total area between $y=x^2-9$ and the $x$-axis from $x=0$ to $x=5$. What do you do first?",
+   "options": [
+    "Find where the curve crosses the axis",
+    "Work out $\\int_0^5(x^2-9)\\,\\mathrm{d}x$",
+    "Differentiate to find the minimum",
+    "Work out $\\int_{-3}^3(x^2-9)\\,\\mathrm{d}x$"
+   ],
+   "right": 0,
+   "why": "It crosses at $x=3$, inside the interval, so the area needs two integrals.",
+   "wrong": {
+    "1": "This subtracts the part below the axis from the part above it.",
+    "2": "The lowest point does not split the region.",
+    "3": "Those are both roots, but the region goes from 0 to 5."
+   }
+  },
+  {
+   "q": "Find the area enclosed by $y=x^2$ and $y=2x+3$. What do you do first?",
+   "options": [
+    "Work out $\\int x^2\\,\\mathrm{d}x$ and $\\int(2x+3)\\,\\mathrm{d}x$ with no limits",
+    "Find where each graph crosses the $x$-axis",
+    "Solve $x^2=2x+3$",
+    "Find the gradient of each graph"
+   ],
+   "right": 2,
+   "why": "The region ends where the graphs meet, so this gives the limits.",
+   "wrong": {
+    "0": "You will need integrals, but without limits they give no area.",
+    "1": "The region is between the graphs. The axis is not one of its edges.",
+    "3": "Gradients do not locate the region."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int_0^a\\mathrm{f}(x)\\,\\mathrm{d}x=-5$, and the curve does not cross the $x$-axis between $0$ and $a$. What is the area of the region?",
+   "options": [
+    "$-5$",
+    "$5$",
+    "$0$",
+    "It cannot be found"
+   ],
+   "right": 1,
+   "why": "The curve is below the axis, so the integral is minus the area.",
+   "wrong": {
+    "0": "An area cannot be negative.",
+    "2": "The integral would be 0 only if areas above and below cancelled.",
+    "3": "There is no crossing, so nothing cancels. The size of the integral is the area."
+   }
+  },
+  {
+   "q": "The normal to a curve at $P$ meets the $x$-axis at $Q$. You want the area under the curve from $O$ to $P$ and then under the normal to $Q$. You know $P$. What do you do first?",
+   "options": [
+    "Integrate the equation of the normal from $O$ to $Q$",
+    "Use a triangle with base $OQ$",
+    "Find where the curve crosses the axis again",
+    "Find the gradient of the curve at $P$"
+   ],
+   "right": 3,
+   "why": "It gives the normal, which gives $Q$, which gives the triangle.",
+   "wrong": {
+    "0": "The normal is an edge only from $P$ to $Q$.",
+    "1": "The triangle’s base starts below $P$, not at $O$.",
+    "2": "The region leaves the curve at $P$, so what happens later does not matter."
+   }
+  },
+  {
+   "q": "“Write the area as the limit of a sum.” The curve is $y=x^3$ from $x=2$ to $x=5$. Which is it?",
+   "options": [
+    "$\\displaystyle\\lim_{\\delta x\\to0}\\sum_{x=2}^{5}x^3\\,\\delta x$",
+    "$\\displaystyle\\int_2^5x^3\\,\\mathrm{d}x$",
+    "$\\displaystyle\\sum_{x=2}^{5}x^3$",
+    "$\\displaystyle\\left[\\frac{x^4}4\\right]_2^5$"
+   ],
+   "right": 0,
+   "why": "Height times width, added up, with the width shrinking to 0.",
+   "wrong": {
+    "1": "It has the right value, but it is not written as a limit of a sum.",
+    "2": "This adds heights, not areas, and has no limit.",
+    "3": "This is how you work the value out, not what was asked."
+   }
+  },
+  {
+   "q": "A curve has $x=t^2$, $y=6-t$ for $t\\ge0$. Find the area under it from $x=1$ to $x=9$. What do you do first?",
+   "options": [
+    "Work out $\\int_1^9(6-t)\\,\\mathrm{d}t$",
+    "Work out $\\int_1^3(6-t)\\,\\mathrm{d}t$",
+    "Write $\\int_1^3(6-t)\\,2t\\,\\mathrm{d}t$",
+    "Write $\\int_1^9(6-t)\\,2t\\,\\mathrm{d}t$"
+   ],
+   "right": 2,
+   "why": "$\\mathrm{d}x$ becomes $2t\\,\\mathrm{d}t$, and $x=1,\\,9$ become $t=1,\\,3$.",
+   "wrong": {
+    "0": "Neither $\\mathrm{d}x$ nor the limits have been changed.",
+    "1": "The limits are right, but $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ is missing.",
+    "3": "The limits are still values of $x$."
+   }
+  },
+  {
+   "q": "The region between $y=x^2$ and the $y$-axis, from $y=1$ to $y=4$ with $x\\ge0$. Which integral gives its area?",
+   "options": [
+    "$\\displaystyle\\int_1^4x^2\\,\\mathrm{d}x$",
+    "$\\displaystyle\\int_1^4\\sqrt y\\,\\mathrm{d}y$",
+    "$\\displaystyle\\int_1^2x^2\\,\\mathrm{d}x$",
+    "$\\displaystyle\\int_1^4y\\,\\mathrm{d}y$"
+   ],
+   "right": 1,
+   "why": "Strips go across, with length $x=\\sqrt y$ and thickness $\\delta y$.",
+   "wrong": {
+    "0": "This is an area down to the $x$-axis, and uses $y$-values as if they were $x$-values.",
+    "2": "The limits match, but this is the region below the curve, not beside it.",
+    "3": "The length of a strip is $x$, not $y$."
+   }
+  },
+  {
+   "q": "$\\displaystyle\\int_{-3}^{3}\\mathrm{f}(x)\\,\\mathrm{d}x=0$. What can you be sure of?",
+   "options": [
+    "The curve is the $x$-axis",
+    "There is no region between the curve and the axis",
+    "The curve has a root at $x=0$",
+    "The areas above and below the axis are equal"
+   ],
+   "right": 3,
+   "why": "Area below counts as negative, and the two amounts cancel.",
+   "wrong": {
+    "0": "The line $y=0$ is one case, but many other curves give 0 too.",
+    "1": "There can be plenty of area. It cancels in the integral.",
+    "2": "This often happens, but it does not have to. For example, $\\int_{-3}^3(x^2-3)\\,\\mathrm{d}x=0$, and at $x=0$ this curve is at $-3$."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$\\displaystyle\\int x^n\\,\\mathrm{d}x$",
+   "back": "$\\dfrac{x^{n+1}}{n+1}+c$, for $n\\ne-1$. Differentiate it to check.",
+   "status": "learn"
+  },
+  {
+   "front": "What does the $+c$ stand for?",
+   "back": "Any constant. Every constant differentiates to 0, so the derivative cannot tell you which one it was.",
+   "status": "learn"
+  },
+  {
+   "front": "Definite integral as the limit of a sum",
+   "back": "$\\displaystyle\\int_a^by\\,\\mathrm{d}x=\\lim_{\\delta x\\to0}\\sum_{x=a}^by\\,\\delta x$",
+   "status": "learn"
+  },
+  {
+   "front": "$\\displaystyle\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x$",
+   "back": "$\\mathrm{F}(b)-\\mathrm{F}(a)$, where $\\mathrm{F}$ differentiates to $\\mathrm{f}$. No $+c$.",
+   "status": "learn"
+  },
+  {
+   "front": "Why does an integral give area?",
+   "back": "Move the right edge by $\\delta x$ and the area grows by about $y\\,\\delta x$. So $\\dfrac{\\mathrm{d}A}{\\mathrm{d}x}=y$.",
+   "status": "derive"
+  },
+  {
+   "front": "Total area when the curve crosses the axis",
+   "back": "Split at each crossing, integrate each part, make negative results positive, add.",
+   "status": "derive"
+  },
+  {
+   "front": "Area between two graphs",
+   "back": "$\\displaystyle\\int_a^b(\\text{top}-\\text{bottom})\\,\\mathrm{d}x$. It works below the axis too.",
+   "status": "derive"
+  },
+  {
+   "front": "Area between a curve and the $y$-axis",
+   "back": "$\\displaystyle\\int x\\,\\mathrm{d}y$, with $y$-values as limits.",
+   "status": "derive"
+  },
+  {
+   "front": "What happens if you swap the limits?",
+   "back": "The sign changes.",
+   "status": "derive"
+  },
+  {
+   "front": "Area when $x$ and $y$ depend on $t$",
+   "back": "$\\displaystyle\\int y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t$, with the $t$ for the left end at the bottom.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 12": [
+   "regions",
+   "area"
+  ],
+  "p1-jun2018 13(i)(b)": [
+   "findc"
+  ],
+  "p1-jun2019 8(b)": [
+   "powers",
+   "findc"
+  ],
+  "p1-jun2019 11(c)": [
+   "area",
+   "definite"
+  ],
+  "p1-jun2022 9": [
+   "definite"
+  ],
+  "p1-jun2023 3(b)": [
+   "findc"
+  ],
+  "p1-jun2023 12(b)": [
+   "powers",
+   "definite"
+  ],
+  "p1-jun2024 12(a)": [
+   "param",
+   "regions"
+  ],
+  "p1-jun2024 12(b)": [
+   "powers",
+   "definite"
+  ],
+  "p1-jun2025 10(d)": [
+   "between",
+   "definite"
+  ],
+  "p1-jun2026 6(a)(i)": [
+   "powers",
+   "definite"
+  ],
+  "p1-jun2026 6(a)(ii)": [
+   "definite"
+  ],
+  "p1-jun2026 6(b)": [
+   "area"
+  ],
+  "p1-jun2026 6(c)": [
+   "area"
+  ],
+  "p1-nov2020 10(a)": [
+   "sum"
+  ],
+  "p1-nov2020 10(b)(ii)": [
+   "definite"
+  ],
+  "p1-nov2021 11(a)": [
+   "powers"
+  ],
+  "p1-nov2021 11(b)": [
+   "regions",
+   "definite"
+  ],
+  "p2-jun2018 7": [
+   "regions",
+   "definite"
+  ],
+  "p2-jun2022 3(a)": [
+   "reverse"
+  ],
+  "p2-jun2022 3(b)(i)": [
+   "definite"
+  ],
+  "p2-jun2022 3(b)(ii)": [
+   "area"
+  ],
+  "p2-jun2022 3(c)": [
+   "definite"
+  ],
+  "p2-jun2023 3": [
+   "area",
+   "definite"
+  ],
+  "p2-jun2024 4(c)": [
+   "area",
+   "definite"
+  ],
+  "p2-jun2025 3(b)": [
+   "sum"
+  ],
+  "p2-jun2025 8": [
+   "definite"
+  ],
+  "p2-jun2026 6": [
+   "between",
+   "regions"
+  ],
+  "p2-nov2020 1(c)": [
+   "findc"
+  ],
+  "p2-nov2021 6(a)": [
+   "sum"
+  ],
+  "p2-nov2021 6(b)": [
+   "sum"
+  ],
+  "p2-nov2021 6(c)": [
+   "sum"
+  ],
+  "p2-specimen 4(b)": [
+   "definite"
+  ],
+  "p2-specimen 5(b)": [
+   "regions"
+  ],
+  "p3-jun2018 5(ii)": [
+   "definite"
+  ],
+  "p3-jun2018 7": [
+   "powers",
+   "findc"
+  ],
+  "p3-jun2018 11(ii)": [
+   "findc",
+   "definite"
+  ],
+  "p3-jun2019 4(d)(i)": [
+   "definite"
+  ],
+  "p3-jun2019 6": [
+   "area"
+  ],
+  "p3-jun2019 10(b)": [
+   "findc"
+  ],
+  "p3-jun2022 6": [
+   "regions",
+   "definite"
+  ],
+  "p3-jun2023 5(a)": [
+   "param"
+  ],
+  "p3-jun2023 5(b)": [
+   "definite"
+  ],
+  "p3-jun2023 12(d)": [
+   "definite",
+   "area"
+  ],
+  "p3-jun2024 5(b)": [
+   "area"
+  ],
+  "p3-jun2024 12(c)": [
+   "area"
+  ],
+  "p3-jun2025 5(b)": [
+   "area"
+  ],
+  "p3-jun2025 9": [
+   "definite",
+   "area"
+  ],
+  "p3-jun2026 10(b)": [
+   "regions",
+   "definite",
+   "area"
+  ],
+  "p3-nov2020 5(b)": [
+   "param"
+  ],
+  "p3-nov2020 5(c)": [
+   "definite"
+  ],
+  "p3-nov2020 8(c)": [
+   "definite",
+   "area"
+  ],
+  "p3-nov2021 8(b)": [
+   "between",
+   "definite"
+  ],
+  "p3-nov2021 13(c)": [
+   "findc",
+   "definite",
+   "area"
+  ]
+ }
+}
