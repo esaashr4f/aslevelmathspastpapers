@@ -5,6 +5,7 @@ J = lambda f: json.load(open(f)); W = lambda f, d: json.dump(d, open(f'{out}/{f}
 R = lambda f: open('app-al/src/' + f).read(); open(out + '/index.html', 'w').write(R('index.html').replace('/*CSS*/', R('style.css')).replace('/*JS*/', R('app.js').replace('</script', '<\\/script')))
 topics = J('spec/topics-h240.json'); page = {c: t['id'] for t in topics for c in t['codes']}; reg = J('analysis/al/regions.json'); stats = {t['id']: t['mean'] for t in J('analysis/al/stats.json')['topics']}
 order = ['specimen', 'jun2018', 'jun2019', 'nov2020', 'nov2021', 'jun2022', 'jun2023', 'jun2024', 'jun2025', 'jun2026']; label = lambda s: 'Sample paper' if s == 'specimen' else {'jun': 'June ', 'nov': 'November '}[s[:3]] + s[3:]
+wide = J('app-al/wide.json')  # pages where a question runs into the usual margins
 notes = J('app-al/notes.json') if os.path.exists('app-al/notes.json') else {}
 papers = []
 for s in sorted(reg, key=lambda s: (order.index(s[3:]), s)):
@@ -15,7 +16,8 @@ for s in sorted(reg, key=lambda s: (order.index(s[3:]), s)):
         for k in ('summary', 'comment', 'what', 'note', 'text'): 
             if x.get(k): return x[k] if isinstance(x[k], str) else ' '.join(x[k])
         m = x.get('mistakes') or x.get('errors') or []; m = [i if isinstance(i, str) else i.get('what') or i.get('mistake') or i.get('text') or '' for i in m]; return ' '.join(m) or None
-    W(f'data/paper/{s}.json', dict(qp=reg[s]['qp'], ms=reg[s]['ms'], sol={q: {k: v[k] for k in ('start', 'lines', 'answer', 'check', 'trap', 'alt', 'dispute') if v.get(k)} for q, v in sol.items()}, ex={q: said(v) for q, v in ex.items() if said(v)}, note=notes.get(s, {})))
+    for q, n in notes.get(s, {}).items(): sol[q]['dispute'] = sol[q].get('dispute') or n
+    W(f'data/paper/{s}.json', dict(qp={**reg[s]['qp'], 'wide': wide.get(s, {})}, ms=reg[s]['ms'], sol={q: {k: v[k] for k in ('start', 'lines', 'answer', 'check', 'trap', 'alt', 'dispute') if v.get(k)} for q, v in sol.items()}, ex={q: said(v) for q, v in ex.items() if said(v)}))
     for k in ('qp', 'ms'):
         f = reg[s][k]['file']; shutil.copy('past-papers/ocr-a-h240/' + f, f'{out}/pdf/{f}')
 first, cards, dr = [], [], ['window.DRILLS={};']; T = []
