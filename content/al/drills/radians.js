@@ -80,7 +80,7 @@ module.exports = [
 } },
 { id: 'small-quad', section: 'small', name: 'Approximate an expression for small θ', level: 2, make(r) {
   const a = 2 * r.nz(-4, 4), b = r.int(1, 5), c = r.pick([1, -1]), f = r.pick(['sin', 'tan']); // a cosθ + (b + c f)^2
-  const A = a + b * b, B = 2 * b * c, C = 1 - a / 2, h = 1e-3; must(near(a * Math.cos(h) + (b + c * FN[f](h)) ** 2, A + B * h + C * h * h, 1e-7), 'approximation');
+  const A = a + b * b, B = 2 * b * c, C = 1 - a / 2, h = 1e-3; if (C === 0) return this.make(r); must(near(a * Math.cos(h) + (b + c * FN[f](h)) ** 2, A + B * h + C * h * h, 1e-7), 'approximation');
   return out(`$θ$ is small. Find an approximation for $${sum([[a, '\\cosθ']])}+(${b}${c > 0 ? '+' : '-'}\\${f}θ)²$ in the form $p+qθ+rθ²$.`, `$${poly(A, B, C)}$`, m(`≈${sum([[a, '']])}\\left(1-½θ²\\right)+(${b}${c > 0 ? '+' : '-'}θ)²`, `Replace $\\cosθ$ and $\\${f}θ$. Show this line.`), m(`=${poly(a, 0, -a / 2)}+${poly(b * b, B, 1)}`, 'Expand both brackets. Do not forget the middle term.'), m(`=${poly(A, B, C)}`, 'Collect like terms.'));
 } },
 { id: 'small-four', section: 'small', name: 'Approximate when a θ⁴ term appears', level: 3, make(r) {

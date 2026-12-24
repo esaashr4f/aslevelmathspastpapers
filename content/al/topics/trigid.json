@@ -518,6 +518,10 @@
     },
     {
      "k": "text",
+     "t": "A question may want the equation in $\\sin\\theta$ and not in $\\operatorname{cosec}\\theta$. Write $\\operatorname{cosec}\\theta$ as $\\frac{1}{\\sin\\theta }$ and multiply every term by $\\sin^2\\theta$. The quadratic above, $2\\operatorname{cosec}^2\\theta -5\\operatorname{cosec}\\theta -3=0$, becomes $\\frac{2}{\\sin^2\\theta }-\\frac{5}{\\sin\\theta }-3=0$, then $2-5\\sin\\theta -3\\sin^2\\theta =0$. Show both of these lines."
+    },
+    {
+     "k": "text",
      "t": "A term such as $\\frac{5}{\\cos^2\\theta }$ is $5\\sec^2\\theta$, so it can become $5(1+\\tan^2\\theta )$. Do not square a sum term by term to remove a function. $(a+b)^2$ is not $a^2+b^2$. If a printed answer is a quadratic in tan, dividing by cos is the usual route."
     },
     {
@@ -775,36 +779,40 @@
      "title": "A second proof, using areas",
      "lines": [
       {
-       "w": "In triangle $ABC$, draw the height $h$ from $C$ to the point $D$ on $AB$. It splits angle $C$ into $x$ and $y$. Let $AC=b$ and $BC=a$.",
+       "w": "Draw a triangle of height 1. From the top corner, the height splits the angle there into $x$ and $y$, both acute.",
        "kind": "text",
-       "why": "$x$ is angle $ACD$ and $y$ is angle $BCD$, both acute."
+       "why": "The size of the triangle does not matter, so choose the easiest height."
       },
       {
-       "w": "h=a\\cos y,\\qquad h=b\\cos x",
+       "w": "\\text{sloping sides}=\\dfrac{1}{\\cos x}\\ \\text{ and }\\ \\dfrac{1}{\\cos y}",
        "kind": "math",
-       "why": "Each comes from one of the right-angled triangles."
+       "why": "The height is next to each angle, and each sloping side is a hypotenuse."
       },
       {
-       "w": "\\text{triangle }ACD=\\tfrac12 bh\\sin x=\\tfrac12 b(a\\cos y)\\sin x",
+       "w": "\\text{base}=\\tan x+\\tan y",
        "kind": "math",
-       "why": "$\\tfrac12 \\times$ two sides $\\times$ sine of the angle between. Choose the version of $h$ that brings in the other letter."
+       "why": "The height meets the base at a right angle. Each part of the base is opposite one of the angles."
       },
       {
-       "w": "\\text{triangle }BCD=\\tfrac12 ah\\sin y=\\tfrac12 a(b\\cos x)\\sin y",
+       "w": "\\tfrac12 \\times \\dfrac{1}{\\cos x}\\times \\dfrac{1}{\\cos y}\\times \\sin(x+y)=\\tfrac12 (\\tan x+\\tan y)\\times 1",
        "kind": "math",
-       "why": "Here use the other version."
+       "why": "The same area in two ways: two sides and the angle between them, then half base times height."
       },
       {
-       "w": "\\tfrac12 ab\\sin(x+y)=\\tfrac12 ab\\sin x\\cos y+\\tfrac12 ab\\cos x\\sin y",
+       "w": "\\sin(x+y)=\\cos x\\cos y\\left(\\dfrac{\\sin x}{\\cos x}+\\dfrac{\\sin y}{\\cos y}\\right)",
        "kind": "math",
-       "why": "The whole triangle is the two parts together."
+       "why": "Multiply both sides by $2\\cos x\\cos y$, and write tan as sin over cos."
       },
       {
        "w": "\\sin(x+y)=\\sin x\\cos y+\\cos x\\sin y",
        "kind": "math",
-       "why": "Divide by $\\tfrac12 ab$."
+       "why": "Expand the bracket."
       }
      ]
+    },
+    {
+     "k": "text",
+     "t": "A question may give the sloping sides as letters, such as $m$ next to $x$ and $n$ next to $y$. Then the height can be written in two ways, $m\\cos x$ and $n\\cos y$. The small triangle containing $x$ has area $\\tfrac12 \\times m\\times \\text{height}\\times \\sin x$. Use $n\\cos y$ for the height here, so that both letters appear: $\\tfrac12 mn\\sin x\\cos y$. In the other small triangle use $m\\cos x$. Add the two areas and put them equal to the whole, $\\tfrac12 mn\\sin(x+y)$. Then $\\tfrac12 mn$ cancels."
     },
     {
      "k": "beyond",
@@ -969,6 +977,38 @@
      ],
      "answer": "As printed",
      "check": "$C=90^\\circ$, $D=0^\\circ$: the left is 1 and the right is $2\\times \\frac{1}{\\sqrt 2}\\times \\frac{1}{\\sqrt 2}=1$. Three more like this come from adding or subtracting the other pairs."
+    },
+    {
+     "k": "example",
+     "title": "Multiplying two expansions",
+     "q": "Show that $\\sin(\\theta +45^\\circ )\\sin(\\theta -45^\\circ )=\\sin^2\\theta -\\frac12$.",
+     "start": "Expand each sine first. The answer has only $\\sin\\theta$, so remove $\\cos^2\\theta$ at the end.",
+     "lines": [
+      {
+       "w": "\\left(\\tfrac{\\sqrt 2}{2}\\sin\\theta +\\tfrac{\\sqrt 2}{2}\\cos\\theta \\right)\\left(\\tfrac{\\sqrt 2}{2}\\sin\\theta -\\tfrac{\\sqrt 2}{2}\\cos\\theta \\right)",
+       "kind": "math",
+       "why": "Both formulas, with $\\sin45^\\circ =\\cos45^\\circ =\\frac{\\sqrt 2}{2}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac12\\sin^2\\theta -\\tfrac12\\cos^2\\theta",
+       "kind": "math",
+       "why": "A difference of two squares. If you multiply out in full, check that the two middle terms really are equal and opposite."
+      },
+      {
+       "w": "=\\tfrac12\\sin^2\\theta -\\tfrac12(1-\\sin^2\\theta )",
+       "kind": "math",
+       "why": "Replace $\\cos^2\\theta$, with a bracket."
+      },
+      {
+       "w": "=\\sin^2\\theta -\\tfrac12",
+       "kind": "math",
+       "why": "Expand and collect.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "$\\theta =45^\\circ$: the left is $\\sin90^\\circ \\times \\sin0^\\circ =0$ and the right is $\\frac12-\\frac12=0$."
     },
     {
      "k": "text",
@@ -1728,38 +1768,47 @@
     },
     {
      "k": "example",
-     "title": "Balanced forces and a double angle",
-     "q": "Three forces act on a particle at rest. One of 10 N acts to the right at $\\theta$ to the upward vertical. One of 7 N acts to the left at $2\\theta$ to the upward vertical. The third acts vertically downwards with size $W$ N. Find $\\cos\\theta$, and the exact value of $W$.",
-     "start": "The particle is at rest, so the forces balance in each direction. Start with the horizontal, where $W$ has no part.",
+     "title": "A lamp on two wires",
+     "q": "A lamp of weight $W$ N hangs at rest from two wires. One wire pulls up and to the left with 7 N, at $\\theta$ above the horizontal. The other pulls up and to the right with 20 N, at $2\\theta$ above the horizontal. Both angles are acute. Find $\\cos\\theta$ and $W$ exactly.",
+     "start": "The lamp is at rest, so the forces balance in each direction. Start with the horizontal, because the weight has no part in it.",
      "lines": [
       {
-       "w": "7\\sin2\\theta =10\\sin\\theta",
+       "w": "7\\cos\\theta =20\\cos2\\theta",
        "kind": "math",
-       "why": "The angles are from the vertical, so the horizontal parts use sine."
+       "why": "The angles are measured from the horizontal, so the horizontal parts use cosine."
       },
       {
-       "w": "14\\sin\\theta \\cos\\theta =10\\sin\\theta",
+       "w": "7\\cos\\theta =20(2\\cos^2\\theta -1)",
        "kind": "math",
-       "why": "Double angle formula."
+       "why": "The other term is in $\\cos\\theta$, so use the form with only cosine."
       },
       {
-       "w": "\\cos\\theta =\\dfrac{10}{14}=\\dfrac57",
+       "w": "40\\cos^2\\theta -7\\cos\\theta -20=0",
        "kind": "math",
-       "why": "$\\sin\\theta \\ne 0$, because the 10 N force is not vertical. So you can divide by it here, with the reason."
+       "why": "Expand and collect."
       },
       {
-       "w": "\\cos2\\theta =2\\times \\left(\\dfrac57\\right)^2-1=\\dfrac{1}{49}",
+       "w": "(5\\cos\\theta -4)(8\\cos\\theta +5)=0\\ \\ \\Rightarrow\\ \\ \\cos\\theta =\\tfrac45",
+       "kind": "math",
+       "why": "Reject $\\cos\\theta =-\\frac58$, because $\\theta$ is acute."
+      },
+      {
+       "w": "\\sin\\theta =\\tfrac35,\\qquad\\sin2\\theta =2\\times \\tfrac35\\times \\tfrac45=\\tfrac{24}{25}",
        "kind": "math",
        "why": "No calculator angle is needed."
       },
       {
-       "w": "W=10\\cos\\theta +7\\cos2\\theta =\\dfrac{50}{7}+\\dfrac17=\\dfrac{51}{7}",
+       "w": "W=7\\sin\\theta +20\\sin2\\theta =\\dfrac{21}{5}+\\dfrac{96}{5}=\\dfrac{117}{5}",
        "kind": "math",
        "why": "Balance the vertical forces."
       }
      ],
-     "answer": "$\\cos\\theta =\\frac57$, $W=\\frac{51}{7}$",
-     "check": "$\\theta =44.4^\\circ$ and $2\\theta =88.8^\\circ$, so the 7 N force is almost level and adds little."
+     "answer": "$\\cos\\theta =\\frac45$, $W=\\frac{117}{5}$",
+     "check": "The horizontal parts are $7\\times \\frac45=5.6$ and $20\\left(\\frac{32}{25}-1\\right)=5.6$."
+    },
+    {
+     "k": "text",
+     "t": "If the angles are measured from the vertical, the horizontal parts use sine and the vertical parts use cosine. The horizontal equation may then have a factor $\\sin\\theta$ in every term. You can divide by it if you say why it is not 0: a force that is not vertical has $\\sin\\theta \\ne 0$."
     },
     {
      "k": "example",
@@ -1954,7 +2003,7 @@
    },
    {
     "name": "Turn an equation into a quadratic",
-    "asked": "“Show that the equation can be written as $5\\sin^2x+\\dots=0$.”",
+    "asked": "“Show that the equation can be written as” a quadratic in one trig function.",
     "do": [
      "Look at which function is in the printed answer.",
      "Replace the squared partner, or divide by cos.",
@@ -1968,7 +2017,7 @@
    },
    {
     "name": "Equation with a double angle",
-    "asked": "“Solve $5\\sin2x=3\\cos x$.”",
+    "asked": "An equation such as $3\\sin2x=4\\sin x$.",
     "do": [
      "Use the double angle formula.",
      "Bring to one side and factorise. Do not cancel.",
@@ -1980,7 +2029,7 @@
    },
    {
     "name": "Match exact roots to angles",
-    "asked": "“Show that $\\cos15^\\circ =\\dots$”, after solving a cubic.",
+    "asked": "“Show that” the sine or cosine of an angle is a given surd, after solving a cubic.",
     "do": [
      "Write which angles give the roots.",
      "Compare signs, then sizes.",
@@ -2010,7 +2059,7 @@
    },
    {
     "for": "Rejecting a root by the size of the angle",
-    "write": "$\\theta$ is obtuse, so $\\tan\\theta <0$. Therefore reject $-2+\\sqrt 5$, which is positive.",
+    "write": "$\\theta$ is acute, so $\\tan\\theta >0$. Therefore reject $-1-\\sqrt 2$, which is negative.",
     "why": "It uses the fact about the angle and the sign of the root."
    },
    {
@@ -2036,8 +2085,8 @@
   ],
   "mistakes": [
    {
-    "slip": "Writing $\\cos\\alpha =3$ and $\\sin\\alpha =4$",
-    "fix": "Write $R\\cos\\alpha =3$ and $R\\sin\\alpha =4$.",
+    "slip": "Writing $\\cos\\alpha =8$ and $\\sin\\alpha =15$",
+    "fix": "Write $R\\cos\\alpha =8$ and $R\\sin\\alpha =15$.",
     "refs": [
      "p1-jun2025 9(a)",
      "p3-jun2023 2(a)"
@@ -2178,29 +2227,29 @@
     "$1-2\\sin^2x$",
     "$2\\cos x$",
     "$2\\cos^2x-1$",
-    "$\\cos^2x-\\sin^2x$"
+    "$2\\cos^2x+1$"
    ],
    "right": 2,
    "why": "The rest of the equation has only $\\cos x$, so this gives a quadratic in $\\cos x$.",
    "wrong": {
     "0": "It is true, but it brings in sine, so there would be two functions.",
     "1": "Doubling the angle does not double the cosine.",
-    "3": "It is true, but you would still have to replace $\\sin^2x$. That is one step more."
+    "3": "The sign is wrong. At $x=0$ this gives 3, but $\\cos0=1$."
    }
   },
   {
    "q": "Solve $7\\sin x=2\\cos x$. What do you do first?",
    "options": [
-    "Write it as $R\\sin(x-\\alpha )$",
+    "Write $\\tan x=\\frac72$",
     "Divide by $\\cos x$ to get $\\tan x$",
-    "Square both sides",
+    "Put $\\sin x=0$ and $\\cos x=0$",
     "Write $\\sin x=\\cos x$"
    ],
    "right": 1,
    "why": "There is no extra number, so $\\tan x=\\frac27$ in one step.",
    "wrong": {
-    "0": "This works after moving terms, but it takes much longer.",
-    "2": "This can work, but it brings in false solutions that you must check.",
+    "0": "Dividing by $\\cos x$ gives $7\\tan x=2$, so the 2 goes on top.",
+    "2": "The two sides can be equal without being 0. Sine and cosine are never both 0.",
     "3": "This ignores the 7 and the 2."
    }
   },

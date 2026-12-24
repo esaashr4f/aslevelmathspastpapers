@@ -106,7 +106,7 @@ module.exports = [
     steps: [t(`The line always goes through $(0,${k})$. The V has its vertex at $(${h},0)$ and meets the $y$-axis at $(0,${b})$, which is higher.`, 'Sketch the V and imagine turning the line.'), m(`a<${m0}`, `If $a=${m0}$ the line is parallel to the right arm and never meets it.`), m(`0=${h === 1 ? '' : h}a+${k}\\ \\Rightarrow\\ a=${fr(-k, h)}`, 'This line passes through the vertex and meets the V once.'), m(`${fr(-k, h)}<a<${m0}`, 'Leave out both end values, because each gives only one crossing.')] };
 } },
 { id: 'x-mod', section: 'products', name: 'Solve x|x − p| = −k', level: 3, make(r) {
-  const p = r.int(1, 8), s = r.int(1, 6), k = s * (s + p), o = p + s; must(-s * abs(-s - p) === -k && o * abs(o - p) !== -k && s * s + p * s - k === 0, 'root');
+  const p = r.int(2, 8), s = r.int(1, 6), k = s * (s + p), o = p + s; must(-s * abs(-s - p) === -k && o * abs(o - p) !== -k && s * s + p * s - k === 0, 'root');
   return { q: `Solve $x|x-${p}|=-${k}$.`, a: `$x=-${s}$`,
     steps: [t('The modulus is not negative and the product is negative, so $x<0$.', 'Find the sign of $x$ before you remove the bars.'), m(`|x-${p}|=${p}-x`, `When $x<0$, $x-${p}$ is negative, so change its signs.`), m(`x(${p}-x)=-${k}\\ \\Rightarrow\\ ${quad(1, -p, -k)}=0`, 'Expand and rearrange.'), m(`(${lin(1, -o)})(${lin(1, s)})=0\\ \\Rightarrow\\ x=${o}\\ \\text{ or }\\ x=-${s}`, 'Factorise.'), m(`x=-${s}`, `Reject ${o}, because we need $x<0$.`)] };
 } },

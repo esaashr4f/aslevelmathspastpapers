@@ -54,9 +54,9 @@ module.exports = [
     steps: [m(`\\dfrac{${a}${B(1, q)}-${b}${B(1, p)}}{${B(1, p)}${B(1, q)}}`, 'Multiply each top by the other bottom.'), m(`${lin(a, a * q)}${lin(-b, -b * p)}=${lin(...T)}`, 'Expand the top. The minus acts on both terms of the second bracket.'), m(`\\dfrac{${lin(...T)}}{${B(1, p)}${B(1, q)}}`, 'Leave the bottom in factors.')] };
 } },
 { id: 'nested', section: 'combine', name: 'Clear fractions inside a fraction', level: 2, make(r) {
-  const [a, b, c, d] = until(() => [r.int(1, 6), r.nz(-7, 7), r.int(2, 6), r.nz(-7, 7)], ([a, b, c, d]) => gcd(gcd(a, abs(b)), gcd(c, abs(d))) === 1);
+  const [a, b, c, d] = until(() => [r.int(1, 6), r.nz(-7, 7), r.int(2, 6), r.nz(-7, 7)], ([a, b, c, d]) => gcd(gcd(a, abs(b)), gcd(c, abs(d))) === 1 && a * d * d + b * c * c !== 0);
   const N = [a, 0, b], D = [c, d, 0], X = 13; must(near((a + b / X ** 2) / (c + d / X), ev(N, X) / ev(D, X)), 'value'); const f = (k, z) => (k < 0 ? '-' : '+') + `\\frac{${abs(k)}}{${z}}`;
-  must(!(b % d === 0 && near(ev(N, -d / c), 0)), 'cancels');
+  must(!near(ev(N, -d / c), 0), 'nothing cancels');
   return { q: `Simplify $\\dfrac{${a}${f(b, 'x^2')}}{${c}${f(d, 'x')}}$.`, a: `$\\dfrac{${poly(N)}}{${poly(D)}}$`,
     steps: [t('Multiply the whole top and the whole bottom by $x^2$.', 'This clears both small fractions, and keeps the value the same.'), m(`x^2\\left(${a}${f(b, 'x^2')}\\right)=${poly(N)}`, 'Multiply every term on the top.'), m(`x^2\\left(${c}${f(d, 'x')}\\right)=${poly(D)}`, 'Multiply every term on the bottom.')] };
 } },
@@ -108,7 +108,7 @@ module.exports = [
     steps: [m(`${lin(n, c)}\\equiv A${B(1, p)}${B(1, q)}+Bx${B(1, q)}+Cx${B(1, p)}`, `The form is $\\dfrac Ax+\\dfrac{B}{${lin(1, p)}}+\\dfrac{C}{${lin(1, q)}}$. Multiply by the whole bottom.`), m(`x=0:\\ ${c}=${co(p * q, 'A')}\\ \\Rightarrow\\ A=${A}`, 'The other two terms contain $x$.'), m(`x=${-p}:\\ ${-n * p + c}=${co(-p * (q - p), 'B')}\\ \\Rightarrow\\ B=${C}`, `This makes $${B(1, p)}$ equal to 0.`), m(`x=${-q}:\\ ${-n * q + c}=${co(-q * (p - q), 'C')}\\ \\Rightarrow\\ C=${D}`, `This makes $${B(1, q)}$ equal to 0.`), m(ans, 'Write out the fractions. The three constants add up to 0, as they should here.')] };
 } },
 { id: 'pf-repeated', section: 'repeated', name: 'Partial fractions with a repeated bracket', level: 3, make(r) {
-  const [A, p, a, q, C] = until(() => [r.nz(-4, 4), r.nz(-4, 4), r.pick([1, 1, 2, 3]), r.nz(-4, 4), r.nz(-6, 6)], ([A, p, a, q, C]) => gcd(a, abs(q)) === 1 && q !== a * p && A * a * q - A * a * a * p + C && A * q * q - A * a * p * q + C * p), Bc = -A * a;
+  const [A, p, a, q, C] = until(() => [r.nz(-4, 4), r.nz(-4, 4), r.pick([1, 1, 2, 3]), r.nz(-4, 4), r.nz(-6, 6)], ([A, p, a, q, C]) => gcd(a, abs(q)) === 1 && q !== a * p && !(a === 2 && abs(q) === 1 && p === 2) && A * a * q - A * a * a * p + C && A * q * q - A * a * p * q + C * p), Bc = -A * a;
   const n = 2 * A * a * q + Bc * (q + a * p) + C, c = A * q * q + Bc * p * q + C * p; must(n !== 0 && c !== 0 && near((n * 6 + c) / ((6 + p) * (6 * a + q) ** 2), A / (6 + p) + Bc / (6 * a + q) + C / (6 * a + q) ** 2), 'value');
   const S = `${B(a, q)}^2`, ans = `${over(A, lin(1, p), true)}${over(Bc, lin(a, q))}${over(C, S)}`, w = (q - a * p) ** 2, co = (v, L) => (v === 1 ? '' : v === -1 ? '-' : v) + L;
   return { q: `Express $\\dfrac{${lin(n, c)}}{${B(1, p)}${S}}$ in partial fractions.`, a: `$${ans}$`,

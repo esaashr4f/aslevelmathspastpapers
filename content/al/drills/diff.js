@@ -56,7 +56,7 @@ module.exports = [
   const p = r.pick([-2, -1, 1, 2, 3]), a = r.nz(-5, 5), b = r.nz(-9, 9), k = r.int(1, 3), f = x => k * x ** 3 + a * x * x + b, g = 3 * k * p * p + 2 * a * p, v = f(p);
   must(near(slope(f, p), g, 1e-5), 'constants');
   return { q: `$${F}(x)=${sum([[k, 'x^3']])}+ax^2+b$. Given that $${F}'(${p})=${g}$ and $${F}(${p})=${v}$, find $a$ and $b$.`, a: `$a=${a}$, $b=${b}$`,
-    steps: [m(`${F}'(x)=${3 * k}x^2+2ax`, 'Differentiate before you substitute. $b$ gives 0.'), m(`${sum([[3 * k * p * p, ''], [2 * p, 'a']])}=${g}\\ \\Rightarrow\\ a=${a}`, `Put $x=${p}$ into $${F}'$.`), m(`${k * p ** 3 + a * p * p === 0 ? '' : k * p ** 3 + a * p * p + '+'}b=${v}\\ \\Rightarrow\\ b=${b}`, `Put $x=${p}$ and $a=${a}$ into $${F}$.`)] };
+    steps: [m(`${F}'(x)=${3 * k}x^2+2ax`, 'Differentiate before you substitute. $b$ gives 0.'), m(`${sum([[3 * k * p * p, ''], [2 * p, 'a']])}=${g}\\ \\Rightarrow\\ a=${a}`, `Put $x=${p}$ into $${F}'$.`), m(`${k * p ** 3 + a * p * p === 0 ? '0+' : k * p ** 3 + a * p * p + '+'}b=${v}\\ \\Rightarrow\\ b=${b}`, `Put $x=${p}$ and $a=${a}$ into $${F}$.`)] };
 } },
 { id: 'rate', section: 'rate', name: 'Find a rate and say what it means', level: 1, make(r) {
   const a = r.int(1, 4), t0 = r.int(2, 6), b = 2 * a * (t0 + r.int(1, 6)), c = a * 0 + b * 8, g = 2 * a * t0 - b, up = r.pick([true, false]); must(g < 0, 'sign');
@@ -89,7 +89,7 @@ module.exports = [
     steps: [m(`${sum([[p * p, 'a'], [[1, p], 'b']])}=${y0}`, 'The point is on the curve.'), m(`${Y}=2ax-bx^{-2}=${sum([[2 * p, 'a'], [[-1, p * p], 'b']])}\\text{ at }x=${p}`, 'Differentiate and substitute straight away.'), m(`\\text{normal gradient }${fr(-1, g)}\\ \\Rightarrow\\ \\text{tangent gradient }${g}`, 'Rearrange the line to $y=\\dots$ to read its gradient. Then turn it over and change the sign.'), m(`${sum([[2 * p, 'a'], [[-1, p * p], 'b']])}=${g}`, 'The derivative is the gradient of the tangent.'), m(`a=${a},\\quad b=${b}`, 'Solve the two equations together.')] };
 } },
 { id: 'external', section: 'tangentproblems', name: 'Find both tangents from a point off the curve', level: 3, make(r) {
-  let u, v; do { u = r.int(-4, 3); v = r.int(u + 1, 5); } while ((u + v) % 2 || u === 0 || v === 0); const b = r.nz(-4, 4), X = (u + v) / 2, Yy = u * v + b * X; // tangent at p: y=(2p+b)x-p^2
+  let u, v; do { u = r.int(-4, 3); v = r.int(u + 1, 5); } while ((u + v) % 2 || u + v === 0 || u === 0 || v === 0); const b = r.nz(-4, 4), X = (u + v) / 2, Yy = u * v + b * X; // tangent at p: y=(2p+b)x-p^2
   for (const p of [u, v]) must(near((2 * p + b) * X - p * p, Yy), 'ext'); const T = p => 'y=' + sum([[2 * p + b, 'x'], [-p * p, '']]);
   return { q: `Find the equations of the two tangents to $y=${sum([[1, 'x^2'], [b, 'x']])}$ that pass through $(${X},${Yy})$.`, a: `$${T(u)}$ and $${T(v)}$`,
     steps: [m(`\\text{at }x=p:\\quad y=${sum([[1, 'p^2'], [b, 'p']])},\\quad ${Y}=${sum([[2, 'p'], [b, '']])}`, 'You do not know where they touch, so call it $p$.'), m(`y=(${sum([[2, 'p'], [b, '']])})x-p^2`, 'The tangent at that point, simplified.'), m(`${Yy}=${X === 1 ? '' : X === 0 ? '0' : X === -1 ? '-' : X}${X === 0 ? '' : `(${sum([[2, 'p'], [b, '']])})`}-p^2`, 'The given point is on the line.'), m(`${sum([[1, 'p^2'], [-(u + v), 'p'], [u * v, '']])}=0\\ \\Rightarrow\\ p=${u}\\text{ or }p=${v}`, 'Collect and solve.'), m(`${T(u)}\\qquad ${T(v)}`, 'Put each $p$ into the tangent.')] };

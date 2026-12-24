@@ -72,7 +72,7 @@ module.exports = [
     steps: [m(`${Y}=${l}${e}+${c}`, 'Chain rule.'), m(`${Y2}=2${e}+${l}^2${e}=\\left[${l}^2+2\\right]${e}`, `Product rule. The ${c} differentiates to 0.`), t(`$${l}^2\\ge0$, so the bracket is at least 2. Also $${e}>0$.`, 'Give the sign of each factor.'), t(`So $${Y2}>0$ for all $x$ and the curve is convex.`, 'A positive times a positive is positive.')] };
 } },
 { id: 'xekx', section: 'finding', name: 'Inflection of x times an exponential', level: 2, make(r) {
-  const k = r.nz(-6, 6), a = r.int(1, 5), f = x => a * x * Math.exp(k * x), [n, d] = red(-2, k); ok2(f, x => a * k * (2 + k * x) * Math.exp(k * x), [0.1, 0.4], 'xe');
+  const k = r.nz(-6, 6), a = r.int(2, 6), f = x => a * x * Math.exp(k * x), [n, d] = red(-2, k); ok2(f, x => a * k * (2 + k * x) * Math.exp(k * x), [0.1, 0.4], 'xe');
   const e = `${E}^{${sum([[k, 'x']])}}`, A = a === 1 ? '' : a, X = fr(n, d), ak = sum([[a * k, 'Z']]).replace('Z', ''), yv = Math.abs(2 * a) === Math.abs(k) ? `${k > 0 ? '-' : ''}${E}^{-2}` : `${fr(-2 * a, k)}${E}^{-2}`;
   return { q: `Find the exact coordinates of the point of inflection of $y=${A}x${e}$.`, a: `$\\left(${X},\\ ${yv}\\right)$`,
     steps: [m(`${Y}=${A}(${sum([[1, ''], [k, 'x']])})${e}`, 'Product rule, then factorise.'), m(`${Y2}=${ak}(${sum([[2, ''], [k, 'x']])})${e}`, 'Product rule again.'), m(`${sum([[2, ''], [k, 'x']])}=0\\ \\Rightarrow\\ x=${X}`, `$${e}$ is never 0.`), t('The bracket is linear, so it changes sign there. This is a point of inflection.', 'You need the change of sign as well as the 0.'), m(`y=${A ? A + '\\times' : ''}${n < 0 ? `\\left(${X}\\right)` : X}\\times${E}^{-2}=${yv}`, 'Put $x$ into the curve. The power is $-2$ there.')] };

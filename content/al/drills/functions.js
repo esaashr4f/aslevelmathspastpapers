@@ -94,7 +94,7 @@ module.exports = [
     steps: [m(`y(${Bt})=${T}`, 'Multiply both sides by the whole bottom.'), m(`${sum([[c, 'xy'], [d, 'y']])}=${T}`, 'Expand.'), m(`${sum([[c, 'xy'], [-a, 'x']])}=${num('y')}`, 'Collect every $x$ term on the left.'), m(`x(${lin(c, -a, 'y')})=${num('y')}`, 'Take out $x$, so that it appears once.'), m(`${F}^{-1}(x)=\\dfrac{${num('x')}}{${lin(c, -a)}}`, 'Divide by the bracket and change the letter.'), m(`x\\ne${fr(a, c)}`, 'The bottom cannot be 0.')] };
 } },
 { id: 'inv-quadratic', section: 'exists', name: 'Find the inverse of half a quadratic', level: 3, make(r) {
-  const h = r.nz(-6, 6), k = r.nz(-9, 9), right = r.pick([true, false]), d = r.int(1, 4), x0 = right ? h + d : h - d, f = x => (x - h) ** 2 + k, g = y => h + (right ? 1 : -1) * Math.sqrt(y - k);
+  const [h, k] = until(() => [r.nz(-6, 6), r.nz(-9, 9)], ([h, k]) => h !== 4 || k !== 2), right = r.pick([true, false]), d = r.int(1, 4), x0 = right ? h + d : h - d, f = x => (x - h) ** 2 + k, g = y => h + (right ? 1 : -1) * Math.sqrt(y - k);
   must(near(g(f(x0)), x0), 'inverse');
   const s = right ? '+' : '-', c = right ? '\\ge' : '\\le', wd = right ? 'least' : 'greatest';
   return { q: `$${F}(x)=${quad(1, -2 * h, h * h + k)}$ for $x${c} k$ has an inverse. State the ${wd} possible value of $k$. For this value, find $${F}^{-1}(x)$ and its domain.`, a: `$k=${h}$, and $${F}^{-1}(x)=${h}${s}\\sqrt{${lin(1, -k)}}$ for $x\\ge${k}$`,

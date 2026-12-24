@@ -54,7 +54,7 @@ module.exports = [
     steps: [m(`${sum([[a, `\\sin${p}x`]])}\\ \\to\\ ${sum([[a * p, `\\cos${p}x`]])}`, `Multiply by ${p}.`), m(`${sum([[b, `\\cos${q}x`]])}\\ \\to\\ ${sum([[-b * q, `\\sin${q}x`]])}`, `Multiply by ${q} and change the sign.`), m(`${sum([[c, `\\tan${k}x`]])}\\ \\to\\ ${sum([[c * k, `\\sec^2${k}x`]])}`, 'This rule is in the booklet.')] };
 } },
 { id: 'trig-zero', section: 'trig', name: 'Solve a trig derivative equal to zero', level: 3, make(r) {
-  const [T, n, d] = r.pick([['1', 1, 4], ['\\sqrt{3}', 1, 3], ['\\dfrac{1}{\\sqrt{3}}', 1, 6]]), sg = r.pick([1, -1]), c = r.int(1, 4), v = Math.tan(n * Math.PI / d);
+  const [T, n, d] = r.pick([['1', 1, 4], ['\\sqrt{3}', 1, 3], ['\\dfrac{1}{\\sqrt{3}}', 1, 6]]), sg = r.pick([1, -1]), c = r.int(2, 5), v = Math.tan(n * Math.PI / d);
   // f = c(sg*tan*sin x + cos x)*scale, written with whole surds
   const [P, Q, ps, qs] = d === 4 ? [1, 1, '', ''] : d === 3 ? [Math.sqrt(3), 1, '\\sqrt{3}', ''] : [1, Math.sqrt(3), '', '\\sqrt{3}'];
   const C = c === 1 ? '' : c, f = x => c * (sg * P * Math.sin(x) + Q * Math.cos(x)), df = x => c * (sg * P * Math.cos(x) - Q * Math.sin(x)); ok(f, df, [0.3, 1], 'f');
@@ -108,10 +108,10 @@ module.exports = [
     steps: [m(`${Y}=(${d})\\ln x+(${u})\\times\\dfrac{1}{x}`, '$\\ln x$ differentiates to $\\dfrac{1}{x}$.'), m(`=(${d})\\ln x+${sum([[1, p], [b, '']])}`, 'Divide each term of the second bracket by $x$.')] };
 } },
 { id: 'prod-root', section: 'product', name: 'Combine a root into one fraction', level: 3, make(r) {
-  const a = 2 * r.int(1, 5), b = r.int(1, 9), h = a / 2, u = lin(a, b); ok(x => x * Math.sqrt(a * x + b), x => (3 * h * x + b) / Math.sqrt(a * x + b), [1, 2], 'pr');
-  const R = `\\sqrt{${u}}`;
-  return { q: `Given that $y=x${R}$, show that $${Y}=\\dfrac{${lin(3 * h, b)}}{${R}}$.`, a: `$\\dfrac{${lin(3 * h, b)}}{${R}}$, as required`,
-    steps: [m(`\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(${u})^{\\frac12}=\\tfrac12(${u})^{-\\frac12}\\times${a}=\\dfrac{${h}}{${R}}`, 'Chain rule for the root.'), m(`${Y}=${R}+\\dfrac{${sum([[h, 'x']])}}{${R}}`, 'Product rule.'), m(`=\\dfrac{${u}}{${R}}+\\dfrac{${sum([[h, 'x']])}}{${R}}`, 'Give the first term the same bottom. A root times itself loses the root.'), m(`=\\dfrac{${lin(3 * h, b)}}{${R}}`, 'Add the tops.')] };
+  const a = 2 * r.int(1, 5), b = r.int(1, 9), c = r.int(2, 6), h = a / 2, u = lin(a, b), N = 3 * h, C = b + h * c; ok(x => (x + c) * Math.sqrt(a * x + b), x => (N * x + C) / Math.sqrt(a * x + b), [1, 2], 'pr');
+  const R = `\\sqrt{${u}}`, T = h === 1 ? `x+${c}` : `${h}(x+${c})`;
+  return { q: `Given that $y=(x+${c})${R}$, show that $${Y}=\\dfrac{${lin(N, C)}}{${R}}$.`, a: `$\\dfrac{${lin(N, C)}}{${R}}$, as required`,
+    steps: [m(`\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(${u})^{\\frac12}=\\tfrac12(${u})^{-\\frac12}\\times${a}=\\dfrac{${h}}{${R}}`, 'Chain rule for the root.'), m(`${Y}=${R}+\\dfrac{${T}}{${R}}`, `Product rule. $x+${c}$ differentiates to 1.`), m(`=\\dfrac{${u}}{${R}}+\\dfrac{${T}}{${R}}`, 'Give the first term the same bottom. A root times itself loses the root.'), m(`=\\dfrac{${u}+${lin(h, h * c)}}{${R}}=\\dfrac{${lin(N, C)}}{${R}}`, 'Add the tops and collect.')] };
 } },
 { id: 'quot-alg', section: 'quotient', name: 'Quotient rule with algebra', level: 1, make(r) {
   const a = r.int(1, 6), b = r.nz(-9, 9), c = r.int(2, 6); let d = r.nz(-9, 9); if (a * d === b * c) d += d === 9 || d === -1 ? -1 : 1; if (a * d === b * c || !d) d = b * c > 0 ? -7 : 7;
@@ -126,7 +126,7 @@ module.exports = [
     steps: [m(`${Y}=\\dfrac{${k}${ex(k)}(${v})-${c === 1 ? '' : c}${ex(k)}}{(${v})^2}`, `The top differentiates to $${k}${ex(k)}$ and the bottom to ${c}.`), m(`=\\dfrac{${ex(k)}(${lin(k * c, k * d - c)})}{(${v})^2}`, `Take $${ex(k)}$ out of both terms on top.`)] };
 } },
 { id: 'st-exp', section: 'stationary', name: 'Stationary point of a product', level: 2, make(r) {
-  const k = r.int(2, 6), c = r.int(1, 9), df = x => (1 - k * x) * Math.exp(c - k * x); ok(x => x * Math.exp(c - k * x), df, [0.5], 'se'); must(near(df(1 / k), 0), 'root');
+  const k = r.int(2, 6), c = r.int(2, 9), df = x => (1 - k * x) * Math.exp(c - k * x); ok(x => x * Math.exp(c - k * x), df, [0.5], 'se'); must(near(df(1 / k), 0), 'root');
   const e = `${E}^{${c}-${k}x}`, yv = c === 1 ? `\\dfrac{1}{${k}}` : `\\dfrac{1}{${k}}${E}^{${c - 1 === 1 ? '' : c - 1}}`.replace('^{}', '');
   return { q: `Find the exact coordinates of the stationary point of $y=x${e}$.`, a: `$\\left(\\dfrac{1}{${k}},\\ ${yv}\\right)$`,
     steps: [m(`${Y}=${e}-${k}x${e}`, 'Product rule. The exponential differentiates to itself times $-' + k + '$.'), m(`${e}(1-${k}x)=0`, 'Factorise and set equal to 0.'), t(`$${e}>0$ for all $x$, so $1-${k}x=0$ and $x=\\dfrac{1}{${k}}$.`, 'Say why the exponential gives no solution.'), m(`y=\\dfrac{1}{${k}}${E}^{${c}-1}${c === 2 || c === 1 ? '=' + yv : '=' + yv}`, 'Put $x$ back into the curve.')] };
@@ -138,9 +138,9 @@ module.exports = [
     steps: [m(`${Y}=${k}-\\dfrac{${a}}{x}=0`, '$\\ln x$ differentiates to $\\dfrac{1}{x}$.'), m(`x=\\dfrac{${a}}{${k}}=${q},\\quad y=${y}`, q === 1 ? '$\\ln1=0$.' : `Leave $\\ln${q}$ as it is, because the question says exact.`), m(`${Y2}=\\dfrac{${a}}{x^2}>0`, 'A positive number over a square.'), t('So the stationary point is a minimum.', 'Sign, then conclusion.')] };
 } },
 { id: 'st-tan', section: 'stationary', name: 'Show that a turning point fits a tan equation', level: 3, make(r) {
-  const a = r.int(2, 9), k = r.int(2, 6); ok(x => a * x * Math.sin(k * x), x => a * Math.sin(k * x) + a * k * x * Math.cos(k * x), [0.3], 'stt');
-  return { q: `Show that the $x$-coordinates of the stationary points of $y=${a}x\\sin${k}x$ satisfy $\\tan${k}x+${k}x=0$.`, a: `$\\tan${k}x+${k}x=0$, as required`,
-    steps: [m(`${Y}=${a}\\sin${k}x+${a * k}x\\cos${k}x=0`, 'Product rule, then set equal to 0.'), m(`\\sin${k}x+${k}x\\cos${k}x=0`, `Divide by ${a}.`), t(`$\\cos${k}x\\ne0$, because otherwise $\\sin${k}x$ would have to be 0 as well.`, 'Give the reason before you divide.'), m(`\\dfrac{\\sin${k}x}{\\cos${k}x}+\\dfrac{${k}x\\cos${k}x}{\\cos${k}x}=0`, 'Show every term being divided.'), m(`\\tan${k}x+${k}x=0`, 'This is the printed equation.')] };
+  const a = r.int(2, 9), k = r.int(2, 6); ok(x => a * x * Math.cos(k * x), x => a * Math.cos(k * x) - a * k * x * Math.sin(k * x), [0.3], 'stt');
+  return { q: `Show that the $x$-coordinates of the stationary points of $y=${a}x\\cos${k}x$ satisfy $${k}x\\tan${k}x=1$.`, a: `$${k}x\\tan${k}x=1$, as required`,
+    steps: [m(`${Y}=${a}\\cos${k}x-${a * k}x\\sin${k}x=0`, 'Product rule, then set equal to 0.'), m(`\\cos${k}x-${k}x\\sin${k}x=0`, `Divide by ${a}.`), t(`If $\\cos${k}x$ were 0, then $${k}x\\sin${k}x$ would have to be 0 too. But then $\\sin${k}x=\\pm1$ and $x\\ne0$, so $\\cos${k}x\\ne0$.`, 'Give the reason before you divide.'), m(`\\dfrac{\\cos${k}x}{\\cos${k}x}-\\dfrac{${k}x\\sin${k}x}{\\cos${k}x}=0`, 'Show every term being divided.'), m(`1-${k}x\\tan${k}x=0\\ \\Rightarrow\\ ${k}x\\tan${k}x=1`, 'This is the printed equation.')] };
 } },
 { id: 'normal-root', section: 'lines', name: 'Tangent to a root curve', level: 2, make(r) {
   const s = r.int(2, 6), a = 2 * r.int(1, 4), x0 = r.int(1, 5), b = s * s - a * x0, u = b ? lin(a, b) : `${a}x`; must(near(slope(x => Math.sqrt(a * x + b), x0), a / 2 / s, 1e-5), 'nr');
