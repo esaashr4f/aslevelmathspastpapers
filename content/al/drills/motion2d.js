@@ -176,7 +176,7 @@ module.exports = [
       a: `$${f3(U)}$ m s⁻¹`,
       steps: [m(`t=\\frac{${d}}{U\\cos${th}^\\circ}`, 'Horizontal motion, with $U$ for the unknown speed.'),
         m(`${y}=${d}\\tan${th}^\\circ-\\frac{4.9\\times${d}^2}{U^2\\cos^2${th}^\\circ}`, 'Vertical motion with this $t$. In the first term $U$ cancels.'),
-        m(`\\frac{${f4(W)}}{U^2}=${f4(k)}${y < 0 ? '+' : '-'}${Math.abs(y)}=${f4(k - y)}`, 'Work out the numbers and get the $U^2$ term alone.'),
+        m(`\\frac{${f4(W)}}{U^2}=${f4(k)}${y ? `${y < 0 ? '+' : '-'}${Math.abs(y)}=${f4(k - y)}` : ''}`, 'Work out the numbers and get the $U^2$ term alone.'),
         m(`U=\\sqrt{\\frac{${f4(W)}}{${f4(k - y)}}}=${f3(U)}\\text{ m s}^{-1}`, 'Rearrange and take the positive root.')] };
   } },
 { id: 'motion2d-unknown-angle', section: 'unknown', name: 'Find the two angles that hit a target', level: 3,

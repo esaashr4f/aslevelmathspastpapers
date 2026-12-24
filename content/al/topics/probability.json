@@ -1,0 +1,2057 @@
+{
+ "id": "probability",
+ "title": "Probability",
+ "intro": "How to find the chance of something from equally likely results, trees, Venn diagrams and tables. Then how that chance changes when you are told part of the answer.",
+ "before": [
+  {
+   "topic": "binomial",
+   "what": "Only for one short part: $\\binom nr$ counts the ways to choose $r$ places out of $n$."
+  },
+  {
+   "topic": "sequences",
+   "what": "Adding a series. One example here uses the sum to infinity of a geometric series, $\\frac{a}{1-r}$. A few exam questions also need the sum of an arithmetic series."
+  }
+ ],
+ "sections": [
+  {
+   "id": "basics",
+   "title": "Equally likely results",
+   "codes": [
+    "2.03a",
+    "2.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When a fair coin is tossed twice, there are four equally likely results: HH, HT, TH and TT. “One head and one tail” is two of them, so its probability is $\\frac24$, not $\\frac13$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word or symbol",
+      "Meaning (definitions)"
+     ],
+     "rows": [
+      [
+       "Sample space",
+       "The full list of results that could happen"
+      ],
+      [
+       "Event, $A$",
+       "Some of the results, such as “one head and one tail”"
+      ],
+      [
+       "$\\mathrm{P}(A)$",
+       "The probability of $A$: from 0 (impossible) to 1 (certain)"
+      ],
+      [
+       "$A'$",
+       "“Not $A$“: all the other results"
+      ],
+      [
+       "$\\mathrm{P}(X=2)$",
+       "The probability that a quantity $X$ takes the value 2"
+      ]
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Equally likely results",
+     "tex": "\\mathrm{P}(A)=\\frac{\\text{number of results in }A}{\\text{number of results in the sample space}}",
+     "t": "This works **only** if every result in your list is equally likely. For the coins, that means treating HT and TH as different.",
+     "status": "learn"
+    },
+    {
+     "k": "result",
+     "name": "Not A",
+     "tex": "\\mathrm{P}(A')=1-\\mathrm{P}(A)",
+     "t": "Either $A$ happens or it does not, so the two probabilities add to 1.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "With two dice, spinners or cards, a grid is a safe way to list every result. It is called a **sample space diagram**."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Product",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "**1**",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      [
+       "**2**",
+       "2",
+       "4",
+       "6",
+       "8"
+      ],
+      [
+       "**3**",
+       "3",
+       "6",
+       "9",
+       "12"
+      ],
+      [
+       "**4**",
+       "4",
+       "8",
+       "12",
+       "16"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Use a grid",
+     "q": "Two fair spinners are each numbered 1 to 4. The grid shows the product of the scores. Find the probability that the product is (a) at least 8, (b) less than 8.",
+     "start": "Each of the 16 cells is equally likely. Count cells, not different products.",
+     "lines": [
+      {
+       "w": "The cells with at least 8 are 8 in row 2, then 9 and 12 in row 3, then 8, 12 and 16 in row 4. That is 6 cells.",
+       "kind": "text",
+       "why": "Go row by row, so that none is missed. “At least 8” includes 8."
+      },
+      {
+       "w": "\\text{(a)}\\quad\\mathrm{P}(\\text{at least }8)=\\frac{6}{16}=\\frac38",
+       "kind": "math",
+       "why": "Cells in the event over all the cells."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\mathrm{P}(\\text{less than }8)=1-\\frac38=\\frac58",
+       "kind": "math",
+       "why": "“Less than 8” is “not at least 8”."
+      }
+     ],
+     "answer": "(a) $\\frac38$, (b) $\\frac58$",
+     "check": "The other 10 cells are 1, 2, 3, 4, 2, 4, 6, 3, 6 and 4."
+    },
+    {
+     "k": "trap",
+     "wrong": "There are 9 different products and 4 of them are at least 8, so the probability is $\\frac49$.",
+     "right": "There are 16 equally likely cells and 6 of them are at least 8, so it is $\\frac38$.",
+     "why": "The products are not equally likely. For example, 4 appears three times and 16 appears once."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes no calculation is needed. If an event cannot happen, its probability is 0. If you are asked to “write down” a probability for one mark, check first whether the event is impossible or certain."
+    }
+   ]
+  },
+  {
+   "id": "andor",
+   "title": "And, or, and two words to keep apart",
+   "codes": [
+    "2.03a",
+    "2.03c"
+   ],
+   "blocks": [
+    {
+     "k": "table",
+     "head": [
+      "Symbol",
+      "Say",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "$A\\cap B$",
+       "$A$ and $B$",
+       "Both happen"
+      ],
+      [
+       "$A\\cup B$",
+       "$A$ or $B$",
+       "At least one happens, and both is allowed"
+      ],
+      [
+       "$A\\mid B$",
+       "$A$ given $B$",
+       "$A$ happens, when you know that $B$ does"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In a group of 20 people, 9 have a dog, 6 have a cat and 2 of these have both. How many have a dog or a cat? $9+6$ counts the 2 people with both twice, so take them off once: $9+6-2=13$. Dividing each number by 20 gives the general rule."
+    },
+    {
+     "k": "result",
+     "name": "Addition rule",
+     "tex": "\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)",
+     "t": "The overlap has been counted twice, so it is subtracted once.",
+     "status": "given"
+    },
+    {
+     "k": "def",
+     "term": "Mutually exclusive",
+     "t": "Two events that cannot both happen, so $\\mathrm{P}(A\\cap B)=0$. Then you can add: $\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)$."
+    },
+    {
+     "k": "def",
+     "term": "Independent",
+     "t": "Two events are independent when knowing that one happens does not change the probability of the other. Then you can multiply: $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\times\\mathrm{P}(B)$."
+    },
+    {
+     "k": "text",
+     "t": "Why multiply? Suppose $\\mathrm{P}(A)=0.4$ and $\\mathrm{P}(B)=0.7$. In 100 tries, $A$ happens about 40 times. If $B$ is not affected by $A$, it happens in 70% of those 40, which is 28. So both happen in about $0.4\\times0.7=0.28$ of the tries."
+    },
+    {
+     "k": "example",
+     "title": "Find the overlap, then test",
+     "q": "$\\mathrm{P}(A)=0.45$, $\\mathrm{P}(B)=0.3$ and $\\mathrm{P}(A\\cup B)=0.6$. Find $\\mathrm{P}(A\\cap B)$. Determine whether $A$ and $B$ are (a) mutually exclusive, (b) independent.",
+     "start": "Three of the four numbers in the addition rule are given. The answer decides both tests.",
+     "lines": [
+      {
+       "w": "0.6=0.45+0.3-\\mathrm{P}(A\\cap B)\\ \\Rightarrow\\ \\mathrm{P}(A\\cap B)=0.15",
+       "kind": "math",
+       "why": "Put the numbers into the addition rule and rearrange."
+      },
+      {
+       "w": "(a) $0.15\\ne0$, so they are not mutually exclusive.",
+       "kind": "text",
+       "why": "Mutually exclusive would need an overlap of 0."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\mathrm{P}(A)\\times\\mathrm{P}(B)=0.45\\times0.3=0.135",
+       "kind": "math",
+       "why": "This is what the overlap would be if they were independent."
+      },
+      {
+       "w": "$0.135\\ne0.15$, so $A$ and $B$ are not independent.",
+       "kind": "text",
+       "why": "Write both numbers and compare them. The comparison is the proof."
+      }
+     ],
+     "answer": "$\\mathrm{P}(A\\cap B)=0.15$. Not mutually exclusive and not independent.",
+     "check": "The overlap, 0.15, is less than both $\\mathrm{P}(A)$ and $\\mathrm{P}(B)$, as it must be."
+    },
+    {
+     "k": "trap",
+     "wrong": "$A$ and $B$ cannot both happen, so they are independent.",
+     "right": "$A$ and $B$ cannot both happen, so knowing that $A$ happens tells you that $B$ does not. They are **not** independent.",
+     "why": "The two words are close to opposites. “Mutually exclusive” is about whether both can happen. “Independent” is about whether one affects the other."
+    },
+    {
+     "k": "text",
+     "t": "Do not multiply $\\mathrm{P}(A)$ and $\\mathrm{P}(B)$ unless you know that the events are independent. The question may say so, or the situation may show it, as with separate dice."
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "title": "Several choices, and their orders",
+   "codes": [
+    "2.03a",
+    "2.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Each time a machine is used, it shows a number $X$. The table gives the probabilities. The results are independent of each other."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$",
+      "1",
+      "2",
+      "4"
+     ],
+     "rows": [
+      [
+       "$\\mathrm{P}(X=x)$",
+       "0.5",
+       "0.3",
+       "0.2"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Here the numbers are not equally likely, so you cannot count. Use this method, which covers most questions of this kind."
+    },
+    {
+     "k": "steps",
+     "title": "Find the probability of a total, or any rule about several values",
+     "items": [
+      "List every combination that fits the rule.",
+      "Count the orders each combination can come in.",
+      "Multiply the probabilities for one order.",
+      "Multiply by the number of orders, then add the combinations."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two values, then three",
+     "q": "Find the probability that (a) two values are equal, (b) two values add to 5, (c) three values add to 6.",
+     "start": "List the combinations before you calculate anything.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 0.5^2+0.3^2+0.2^2=0.38",
+       "kind": "math",
+       "why": "Both 1, or both 2, or both 4. Each has only one order."
+      },
+      {
+       "w": "\\text{(b)}\\quad 2\\times0.5\\times0.2=0.2",
+       "kind": "math",
+       "why": "The total 5 needs a 1 and a 4. They can come as 1, 4 or as 4, 1."
+      },
+      {
+       "w": "(c) The combinations are 1, 1, 4 and 2, 2, 2.",
+       "kind": "text",
+       "why": "Work in order from the smallest number, so that none is missed."
+      },
+      {
+       "w": "3\\times0.5\\times0.5\\times0.2+0.3^3=0.15+0.027=0.177",
+       "kind": "math",
+       "why": "1, 1, 4 has 3 orders, because the 4 can be first, second or third. 2, 2, 2 has 1."
+      }
+     ],
+     "answer": "(a) 0.38, (b) 0.2, (c) 0.177",
+     "check": "All these are between 0 and 1, and (c) is smaller than you might guess because three things must all go right."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Three values",
+      "Example",
+      "Orders"
+     ],
+     "rows": [
+      [
+       "All different",
+       "1, 2, 4",
+       "$3\\times2\\times1=6$"
+      ],
+      [
+       "Two the same",
+       "1, 1, 4",
+       "3"
+      ],
+      [
+       "All the same",
+       "2, 2, 2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For longer lists, count the **places**. Two 4s among five values can go in $\\binom52=10$ pairs of places. Then the 1s fill the rest."
+    },
+    {
+     "k": "example",
+     "title": "When it must end",
+     "q": "The machine is used until it has shown a 4 for the third time. Find the probability that this takes exactly five uses.",
+     "start": "It stops at the third 4, so the last value must be a 4. Treat the last use separately.",
+     "lines": [
+      {
+       "w": "The fifth value is a 4. The first four values contain exactly two 4s.",
+       "kind": "text",
+       "why": "These two statements together say the same as the question."
+      },
+      {
+       "w": "\\binom42\\times0.2^2\\times0.8^2=6\\times0.04\\times0.64=0.1536",
+       "kind": "math",
+       "why": "The two 4s can be in any 2 of the first 4 places. The other values are “not 4”, with probability 0.8."
+      },
+      {
+       "w": "0.1536\\times0.2=0.0307\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "Then the fifth must be a 4."
+      }
+     ],
+     "answer": "0.0307",
+     "check": "Using $\\binom53$ would include orders that end with “not 4”, when the machine would already have stopped."
+    },
+    {
+     "k": "example",
+     "title": "Group the numbers first",
+     "q": "Two whole numbers from 1 to 80 are chosen at random, and they may be the same. Determine the probability that their sum is a multiple of 4.",
+     "start": "There are 6400 pairs, which is too many to list. Only the remainder after dividing by 4 matters.",
+     "lines": [
+      {
+       "w": "80 is a multiple of 4, so there are 20 numbers with each remainder 0, 1, 2 and 3. Each remainder has probability $\\frac14$.",
+       "kind": "text",
+       "why": "Say why they are equally likely. It would fail for 1 to 79."
+      },
+      {
+       "w": "The sum is a multiple of 4 when the remainders are 0, 0 or 2, 2 or 1, 3 or 3, 1.",
+       "kind": "text",
+       "why": "The remainders must add to 0 or 4. Remember that 1, 3 and 3, 1 are different."
+      },
+      {
+       "w": "4\\times\\tfrac14\\times\\tfrac14=\\tfrac14",
+       "kind": "math",
+       "why": "There are four orders, and each has probability $\\frac1{16}$."
+      }
+     ],
+     "answer": "$\\frac14$",
+     "check": "Whatever the first number is, exactly one remainder for the second works. That gives $\\frac14$ at once."
+    },
+    {
+     "k": "trap",
+     "wrong": "A 1 and a 4: $0.5\\times0.2=0.1$",
+     "right": "A 1 and a 4 in either order: $2\\times0.5\\times0.2=0.2$",
+     "why": "Forgetting an order is the most common slip in these questions. Ask “could this come in another order?” every time."
+    }
+   ]
+  },
+  {
+   "id": "trees",
+   "title": "Tree diagrams",
+   "codes": [
+    "2.03b",
+    "2.03c",
+    "2.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A tree diagram shows choices that happen one after another. A bag holds 5 red and 3 green counters. Two are taken out, and the first is not put back."
+    },
+    {
+     "k": "graph",
+     "title": "Two counters without replacement",
+     "t": "Start at the left. The top pair of branches at each step is red first, then green. After a red, only 4 of the 7 counters left are red.",
+     "x": [
+      -0.6,
+      8
+     ],
+     "y": [
+      -4.2,
+      4.4
+     ],
+     "params": [],
+     "noaxes": true,
+     "curves": [
+      {
+       "px": "0+(3)*t",
+       "py": "0+(2.2)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "0+(3)*t",
+       "py": "0+(-2.2)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "3+(3)*t",
+       "py": "2.2+(1.0999999999999996)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "3+(3)*t",
+       "py": "2.2+(-1.1)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "3+(3)*t",
+       "py": "-2.2+(1.1)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "3+(3)*t",
+       "py": "-2.2+(-1.0999999999999996)*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      },
+      {
+       "x": "3",
+       "y": "2.2",
+       "label": "red 5/8"
+      },
+      {
+       "x": "3",
+       "y": "-2.2",
+       "label": "green 3/8"
+      },
+      {
+       "x": "6",
+       "y": "3.3",
+       "label": "red 4/7"
+      },
+      {
+       "x": "6",
+       "y": "1.1",
+       "label": "green 3/7"
+      },
+      {
+       "x": "6",
+       "y": "-1.1",
+       "label": "red 5/7"
+      },
+      {
+       "x": "6",
+       "y": "-3.3",
+       "label": "green 2/7"
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Along a path",
+     "tex": "\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\times\\mathrm{P}(B\\mid A)",
+     "t": "The second branch shows the probability of $B$ **given** that $A$ has happened. Of all the tries, a fraction $\\mathrm{P}(A)$ take the first branch, and then a fraction $\\mathrm{P}(B\\mid A)$ of those take the second.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "So multiply along a path. Different paths cannot both happen, so add the paths you want. The branches from any one point add to 1."
+    },
+    {
+     "k": "example",
+     "title": "Without replacement",
+     "q": "For the bag of 5 red and 3 green counters, find the probability of (a) one of each colour, (b) at least one green.",
+     "start": "For “at least one”, the opposite is “none”, which is a single path.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad\\frac58\\times\\frac37+\\frac38\\times\\frac57=\\frac{15}{56}+\\frac{15}{56}=\\frac{15}{28}",
+       "kind": "math",
+       "why": "Red then green, or green then red. The second fraction is out of 7, because one counter has gone."
+      },
+      {
+       "w": "\\text{(b)}\\quad1-\\frac58\\times\\frac47=1-\\frac{20}{56}=\\frac{9}{14}",
+       "kind": "math",
+       "why": "At least one green means “not both red”."
+      }
+     ],
+     "answer": "(a) $\\frac{15}{28}$, (b) $\\frac{9}{14}$",
+     "check": "Adding the path for two greens to (a): $\\frac{15}{28}+\\frac{6}{56}=\\frac{18}{28}=\\frac9{14}$."
+    },
+    {
+     "k": "text",
+     "t": "**Trees that stop early.** After each branch, ask whether it is over. Draw more branches only if it is not."
+    },
+    {
+     "k": "example",
+     "title": "A tree that stops",
+     "q": "Kim has at most three attempts to score, and stops as soon as she does. She scores on the first with probability 0.4. If she needs a second attempt, it is 0.5, and for a third it is 0.6. Find the probability that (a) she takes exactly two attempts, (b) she scores.",
+     "start": "Only a miss has further branches. So the tree is one long path with a “score” branch at each step.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 0.6\\times0.5=0.3",
+       "kind": "math",
+       "why": "Miss, then score. She would stop there."
+      },
+      {
+       "w": "\\text{(b)}\\quad 1-0.6\\times0.5\\times0.4=1-0.12=0.88",
+       "kind": "math",
+       "why": "She fails to score only by missing all three. The third miss has probability $1-0.6=0.4$."
+      }
+     ],
+     "answer": "(a) 0.3, (b) 0.88",
+     "check": "Adding paths: $0.4+0.3+0.6\\times0.5\\times0.6=0.88$."
+    },
+    {
+     "k": "example",
+     "title": "Two in a row",
+     "q": "Sami hits a target with probability 0.3 on each throw, independently. He has four throws. Determine the probability that he gets two hits in a row at some point.",
+     "start": "Many orders work, and they overlap. Split them by **when the first pair of hits finishes**, so that nothing is counted twice.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(\\text{HH}\\ldots)=0.3^2=0.09",
+       "kind": "math",
+       "why": "Finished after two throws. What follows does not matter, so it needs no factor."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{MHH}\\ldots)=0.7\\times0.3^2=0.063",
+       "kind": "math",
+       "why": "Finished after three. The first must be a miss, or it would have been finished earlier."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{?MHH})=1\\times0.7\\times0.3^2=0.063",
+       "kind": "math",
+       "why": "Finished after four. The second must be a miss. The first can be anything."
+      },
+      {
+       "w": "0.09+0.063+0.063=0.216",
+       "kind": "math",
+       "why": "The three cases cannot happen together, so add."
+      }
+     ],
+     "answer": "0.216",
+     "check": "Taking $3\\times0.3^2=0.27$ would count HHH and similar orders more than once."
+    },
+    {
+     "k": "trap",
+     "wrong": "Right number, no working",
+     "right": "Name the paths, write each product, then add.",
+     "why": "“Determine” and “show that” need the method. A correct number with no reason, or with a wrong one, can score nothing."
+    },
+    {
+     "k": "example",
+     "title": "A game that may go on forever",
+     "q": "In each round, Ana wins the game with probability 0.2 and loses it with probability 0.5. Otherwise they play another round in the same way. Find the probability that Ana wins the game in the end.",
+     "start": "She can win in round 1, or 2, or 3 and so on. To reach round 2, nobody can have won round 1.",
+     "lines": [
+      {
+       "w": "1-0.2-0.5=0.3",
+       "kind": "math",
+       "why": "The probability that another round is needed."
+      },
+      {
+       "w": "0.2+0.3\\times0.2+0.3^2\\times0.2+\\cdots",
+       "kind": "math",
+       "why": "Win in round 1; or go on once and win; or go on twice and win."
+      },
+      {
+       "w": "S_\\infty=\\frac{0.2}{1-0.3}=\\frac27",
+       "kind": "math",
+       "why": "A geometric series with first term 0.2 and ratio 0.3."
+      }
+     ],
+     "answer": "$\\frac27$",
+     "check": "Of the rounds that decide the game, Ana wins 0.2 out of 0.7, which is also $\\frac27$."
+    }
+   ]
+  },
+  {
+   "id": "venn",
+   "title": "Venn diagrams",
+   "codes": [
+    "2.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A Venn diagram has a circle for each group inside a rectangle for everybody. Each person belongs in exactly **one** region. So the regions add up to the total."
+    },
+    {
+     "k": "text",
+     "t": "Read the words with care. “16 play tennis” is the whole circle. “16 play **only** tennis” is one region of it."
+    },
+    {
+     "k": "example",
+     "title": "One unknown",
+     "q": "In a group of 40 people, 6 drink both tea and coffee and 10 drink neither. Twice as many drink only tea as drink only coffee. Find the probability that a person chosen at random drinks tea.",
+     "start": "There are four regions. Two are known, and the other two depend on one number, so call the smaller one $x$.",
+     "lines": [
+      {
+       "w": "Overlap: 6. Outside both circles: 10. Coffee only: $x$. Tea only: $2x$.",
+       "kind": "text",
+       "why": "Taking $x$ as the smaller avoids fractions."
+      },
+      {
+       "w": "2x+6+x+10=40\\ \\Rightarrow\\ 3x=24\\ \\Rightarrow\\ x=8",
+       "kind": "math",
+       "why": "The four regions make the whole group."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{tea})=\\frac{2\\times8+6}{40}=\\frac{22}{40}=\\frac{11}{20}",
+       "kind": "math",
+       "why": "“Drinks tea” includes the people who also drink coffee."
+      }
+     ],
+     "answer": "$\\frac{11}{20}$",
+     "check": "The regions are $16+6+8+10=40$."
+    },
+    {
+     "k": "graph",
+     "title": "The same group",
+     "t": "The left circle is tea and the right circle is coffee. Drag to change $x$, the number who drink only coffee. Only one value makes the total 40.",
+     "x": [
+      -4.4,
+      4.4
+     ],
+     "y": [
+      -2.6,
+      2.6
+     ],
+     "noaxes": true,
+     "equal": true,
+     "params": [
+      {
+       "name": "n",
+       "label": "only coffee, $x$",
+       "min": 1,
+       "max": 14,
+       "step": 1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "px": "-1+1.9*cos(t)",
+       "py": "1.9*sin(t)",
+       "t": [
+        0,
+        "2*pi"
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "1+1.9*cos(t)",
+       "py": "1.9*sin(t)",
+       "t": [
+        0,
+        "2*pi"
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "-2.4",
+       "y": "-0.2",
+       "label": "2x"
+      },
+      {
+       "x": "-0.2",
+       "y": "-0.2",
+       "label": "6"
+      },
+      {
+       "x": "1.7",
+       "y": "-0.2",
+       "label": "x"
+      },
+      {
+       "x": "3.3",
+       "y": "-2.1",
+       "label": "10"
+      }
+     ],
+     "read": [
+      {
+       "label": "only tea, $2x$",
+       "value": "2*n"
+      },
+      {
+       "label": "total of the four regions",
+       "value": "3*n+16"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "With three groups, start in the **middle** and work outwards. Everybody in the middle has also been counted in each pair."
+    },
+    {
+     "k": "example",
+     "title": "Three groups",
+     "q": "Of 50 members of a sports centre, 24 swim, 26 use the gym and 19 do yoga. 12 swim and use the gym, 8 use the gym and do yoga, 9 swim and do yoga. 5 do none of these. How many do all three?",
+     "start": "The middle is unknown, so call it $x$. Then fill in the pairs, and then the “only” regions.",
+     "lines": [
+      {
+       "w": "Swim and gym only: $12-x$. Gym and yoga only: $8-x$. Swim and yoga only: $9-x$.",
+       "kind": "text",
+       "why": "The 12 includes the $x$ people who also do yoga."
+      },
+      {
+       "w": "\\text{swim only}=24-(12-x)-(9-x)-x=x+3",
+       "kind": "math",
+       "why": "Take the other three regions from the swimming circle."
+      },
+      {
+       "w": "\\text{gym only}=26-(12-x)-(8-x)-x=x+6",
+       "kind": "math",
+       "why": "The same for the gym."
+      },
+      {
+       "w": "\\text{yoga only}=19-(8-x)-(9-x)-x=x+2",
+       "kind": "math",
+       "why": "The same for yoga."
+      },
+      {
+       "w": "(x+3)+(x+6)+(x+2)+(12-x)+(8-x)+(9-x)+x+5=50",
+       "kind": "math",
+       "why": "All eight regions make 50. Remember the 5 outside."
+      },
+      {
+       "w": "x+45=50\\ \\Rightarrow\\ x=5",
+       "kind": "math",
+       "why": "$x$ appears four times with a plus and three times with a minus."
+      },
+      {
+       "w": "So 5 members do all three activities.",
+       "kind": "text",
+       "why": "Finish in words. “$x=5$“ alone does not answer the question."
+      }
+     ],
+     "answer": "5 members",
+     "check": "The regions are $8+11+7+7+3+4+5+5=50$, and none is negative."
+    },
+    {
+     "k": "trap",
+     "wrong": "Put 12 in the region for swim and gym but not yoga.",
+     "right": "Put $12-x$ there.",
+     "why": "“12 swim and use the gym” says nothing about yoga, so it includes the people who do all three."
+    }
+   ]
+  },
+  {
+   "id": "given",
+   "title": "Conditional probability",
+   "codes": [
+    "2.03c",
+    "2.03d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A clinic looks at how 120 patients booked."
+    },
+    {
+     "k": "table",
+     "head": [
+      "",
+      "Online",
+      "By phone",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Under 40",
+       "36",
+       "12",
+       "48"
+      ],
+      [
+       "40 or over",
+       "27",
+       "45",
+       "72"
+      ],
+      [
+       "Total",
+       "63",
+       "57",
+       "120"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Choose a patient at random. The probability that they booked online is $\\frac{63}{120}$. Now suppose you are told that the patient is under 40. Only the first row is left: 48 people, of whom 36 booked online. So the probability is now $\\frac{36}{48}=\\frac34$."
+    },
+    {
+     "k": "text",
+     "t": "**That is all “given” means.** The known fact becomes the new total. Everything outside it is ignored."
+    },
+    {
+     "k": "derive",
+     "title": "From counting to a formula",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(A\\mid B)=\\frac{n(A\\cap B)}{n(B)}",
+       "kind": "math",
+       "why": "Here $n$ means “the number in”. Look only inside $B$, and count how many are also in $A$."
+      },
+      {
+       "w": "=\\frac{n(A\\cap B)/N}{n(B)/N}=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}",
+       "kind": "math",
+       "why": "Divide top and bottom by $N$, the number of people altogether. Now it needs only probabilities."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Conditional probability",
+     "tex": "\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}",
+     "t": "The top is the probability of **both**. The bottom is the probability of the fact you are **given**.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "The order matters",
+     "q": "For the clinic, find these probabilities. (a) A patient booked online, given that they are under 40. (b) A patient is under 40, given that they booked online. (c) Are “under 40” and “online” independent?",
+     "start": "For each one, say what is known. That is the bottom of the fraction.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad\\frac{36}{48}=\\frac34",
+       "kind": "math",
+       "why": "Known: under 40. So use the row total."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\frac{36}{63}=\\frac47",
+       "kind": "math",
+       "why": "Known: online. So use the column total. The top is the same 36 people."
+      },
+      {
+       "w": "(c) $\\mathrm{P}(\\text{online})=\\frac{63}{120}=0.525$, but $\\mathrm{P}(\\text{online}\\mid\\text{under }40)=0.75$. These are different, so the events are not independent.",
+       "kind": "text",
+       "why": "If they were independent, being told the age would not change the probability."
+      }
+     ],
+     "answer": "(a) $\\frac34$, (b) $\\frac47$, (c) not independent",
+     "check": "With the formula, (a) is $\\frac{36}{120}\\div\\frac{48}{120}=\\frac{36}{48}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\frac{36}{120}$ is the probability of online, given under 40.",
+     "right": "$\\frac{36}{120}$ is the probability of online **and** under 40. Given under 40, it is $\\frac{36}{48}$.",
+     "why": "“And” keeps the whole group underneath. “Given” changes what goes underneath."
+    },
+    {
+     "k": "text",
+     "t": "**Two tests for independence.** Show that $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$, or show that $\\mathrm{P}(A\\mid B)=\\mathrm{P}(A)$. They are the same test, because the second is the first divided by $\\mathrm{P}(B)$."
+    },
+    {
+     "k": "example",
+     "title": "One event inside another",
+     "q": "The probability that a parcel weighs more than 5 kg is 0.36. The probability that it weighs more than 8 kg is 0.09. A parcel weighs more than 5 kg. Find the probability that it weighs more than 8 kg.",
+     "start": "The second sentence of the question is the given fact, even without the word “given”. Ask what “both” means here.",
+     "lines": [
+      {
+       "w": "Every parcel over 8 kg is also over 5 kg. So “over 8 and over 5” means “over 8”.",
+       "kind": "text",
+       "why": "One event is inside the other, so the overlap is the smaller event."
+      },
+      {
+       "w": "\\mathrm{P}(>8\\mid{>5})=\\frac{0.09}{0.36}=\\frac14",
+       "kind": "math",
+       "why": "Both over the given fact."
+      }
+     ],
+     "answer": "$\\frac14$",
+     "check": "Multiplying $0.09\\times0.36$ would treat the events as independent, and they are not."
+    }
+   ]
+  },
+  {
+   "id": "treegiven",
+   "title": "Working back along a tree",
+   "codes": [
+    "2.03c",
+    "2.03d",
+    "2.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A filter checks emails. 20% of the emails are spam. The filter flags 90% of the spam, but it also flags 4% of the good emails. An email has been flagged. How likely is it to be spam?"
+    },
+    {
+     "k": "text",
+     "t": "The 90% answers a different question: how likely is a flag, **given** spam? To turn it round, imagine 1000 emails."
+    },
+    {
+     "k": "table",
+     "head": [
+      "",
+      "Flagged",
+      "Not flagged",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Spam",
+       "180",
+       "20",
+       "200"
+      ],
+      [
+       "Good",
+       "32",
+       "768",
+       "800"
+      ],
+      [
+       "Total",
+       "212",
+       "788",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "212 emails are flagged and 180 of those are spam. So the probability is $\\frac{180}{212}=0.849$. The tree gives the same thing without choosing a number of emails."
+    },
+    {
+     "k": "steps",
+     "title": "Given the second step of a tree, find the first",
+     "items": [
+      "Find every path that ends in the given fact. Multiply along each.",
+      "Add them. This goes on the bottom.",
+      "Put the one path you want on the top."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Use the tree",
+     "q": "Determine the probability that (a) a flagged email is spam, (b) an email that was not flagged is spam.",
+     "start": "The first probabilities on the tree are 0.2 for spam and 0.8 for good. There are two ways to be flagged.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad\\mathrm{P}(\\text{spam and flagged})=0.2\\times0.9=0.18",
+       "kind": "math",
+       "why": "The path you want."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{flagged})=0.2\\times0.9+0.8\\times0.04=0.18+0.032=0.212",
+       "kind": "math",
+       "why": "Both paths that end in “flagged”."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{spam}\\mid\\text{flagged})=\\frac{0.18}{0.212}=0.849",
+       "kind": "math",
+       "why": "Both over given."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\mathrm{P}(\\text{spam}\\mid\\text{not flagged})=\\frac{0.2\\times0.1}{1-0.212}=\\frac{0.02}{0.788}=0.0254",
+       "kind": "math",
+       "why": "The given fact is now “not flagged”, so both the top and the bottom change."
+      }
+     ],
+     "answer": "(a) 0.849, (b) 0.0254 (3 s.f.)",
+     "check": "The table of 1000 gives $\\frac{180}{212}$ and $\\frac{20}{788}$, which agree."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{P}(\\text{spam}\\mid\\text{flagged})=0.2\\times0.9=0.18$",
+     "right": "$\\frac{0.18}{0.212}=0.849$",
+     "why": "0.18 is the probability of spam **and** flagged. You still have to divide by the probability of the given fact."
+    },
+    {
+     "k": "graph",
+     "title": "How much it depends on the starting proportion",
+     "t": "The filter stays the same. Drag the proportion of emails that are spam. When spam is rare, most flagged emails are good ones, although the filter catches 90% of spam.",
+     "x": [
+      -0.06,
+      1.04
+     ],
+     "y": [
+      -0.12,
+      1.12
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "proportion that is spam",
+       "min": 0.01,
+       "max": 0.99,
+       "step": 0.01,
+       "value": 0.2
+      }
+     ],
+     "curves": [
+      {
+       "y": "0.9*x/(0.9*x+0.04*(1-x))",
+       "from": 0.0005,
+       "to": 1,
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "0.9*p/(0.9*p+0.04*(1-p))",
+       "label": "spam, given flagged"
+      }
+     ],
+     "read": [
+      {
+       "label": "P(flagged)",
+       "value": "0.9*p+0.04*(1-p)"
+      },
+      {
+       "label": "P(spam, given flagged)",
+       "value": "0.9*p/(0.9*p+0.04*(1-p))"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "When the starting proportion is unknown",
+     "q": "At another company, the same filter flagged 25% of a large sample of emails. Determine an estimate for the proportion of that company’s emails that are spam.",
+     "start": "25% is the total for “flagged”, not a branch. So put a letter on the first branch and make an equation.",
+     "lines": [
+      {
+       "w": "Let $p$ be the proportion that is spam. Then $1-p$ is good.",
+       "kind": "text",
+       "why": "The first pair of branches must add to 1."
+      },
+      {
+       "w": "0.9p+0.04(1-p)=0.25",
+       "kind": "math",
+       "why": "The two flagged paths make the total."
+      },
+      {
+       "w": "0.86p=0.21\\ \\Rightarrow\\ p=0.244",
+       "kind": "math",
+       "why": "Expand, collect the $p$ terms, and divide."
+      },
+      {
+       "w": "About 24% of this company’s emails are spam.",
+       "kind": "text",
+       "why": "Finish in context. Write “about”, because 25% came from a sample."
+      }
+     ],
+     "answer": "About 24%",
+     "check": "Check: $0.9\\times0.244+0.04\\times0.756=0.25$."
+    },
+    {
+     "k": "beyond",
+     "t": "There is a formula that goes straight from $\\mathrm{P}(B\\mid A)$ to $\\mathrm{P}(A\\mid B)$, called Bayes’ theorem. This course leaves it out. The tree does the same job, one step at a time."
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": "Conditions on lists and totals",
+   "codes": [
+    "2.03c",
+    "2.03d",
+    "2.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The formula is the same when the results come from a list or a table of probabilities. The work is in two lists. First, everything that fits the **given** fact. Then the ones on that list that also fit what you want."
+    },
+    {
+     "k": "example",
+     "title": "Two values from a distribution",
+     "q": "$X$ takes the values 1, 2 and 4 with probabilities 0.5, 0.3 and 0.2. Two independent values are chosen. Given that their total is at least 5, find the probability that they are equal.",
+     "start": "Make the longer list first: all the pairs with total 5 or more.",
+     "lines": [
+      {
+       "w": "(1,4),(4,1):\\ 2\\times0.5\\times0.2=0.2",
+       "kind": "math",
+       "why": "Total 5, in two orders."
+      },
+      {
+       "w": "(2,4),(4,2):\\ 2\\times0.3\\times0.2=0.12",
+       "kind": "math",
+       "why": "Total 6, in two orders."
+      },
+      {
+       "w": "(4,4):\\ 0.2^2=0.04",
+       "kind": "math",
+       "why": "Total 8, in one order."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{total}\\ge5)=0.2+0.12+0.04=0.36",
+       "kind": "math",
+       "why": "This is the given fact, so it goes on the bottom."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{equal}\\mid\\text{total}\\ge5)=\\frac{0.04}{0.36}=\\frac19",
+       "kind": "math",
+       "why": "Only $(4,4)$ on the list has equal values."
+      }
+     ],
+     "answer": "$\\frac19$",
+     "check": "Equal pairs such as $(1,1)$ are not on the list, so they do not count."
+    },
+    {
+     "k": "example",
+     "title": "Find the probabilities first",
+     "q": "$X$ takes the values 1, 2 and 3 with probabilities $p$, $2p^2$ and $\\frac58$. $X_1$ and $X_2$ are two independent values of $X$. Determine $\\mathrm{P}(X_1=1\\mid X_2>X_1)$.",
+     "start": "Nothing can be found until $p$ is known. All the probabilities add to 1.",
+     "lines": [
+      {
+       "w": "p+2p^2+\\tfrac58=1\\ \\Rightarrow\\ 16p^2+8p-3=0",
+       "kind": "math",
+       "why": "Multiply by 8 and collect the terms on one side."
+      },
+      {
+       "w": "(4p-1)(4p+3)=0\\ \\Rightarrow\\ p=\\tfrac14\\ \\text{ or }\\ p=-\\tfrac34",
+       "kind": "math",
+       "why": "Solve the quadratic."
+      },
+      {
+       "w": "$p$ is a probability, so it cannot be negative. So $p=\\frac14$.",
+       "kind": "text",
+       "why": "Write down the other root and reject it with a reason. This can carry a mark."
+      },
+      {
+       "w": "\\mathrm{P}(1)=\\tfrac14,\\quad\\mathrm{P}(2)=2\\times\\tfrac1{16}=\\tfrac18,\\quad\\mathrm{P}(3)=\\tfrac58",
+       "kind": "math",
+       "why": "List them all. They add to 1."
+      },
+      {
+       "w": "\\mathrm{P}(X_2>X_1)=\\tfrac14\\times\\tfrac18+\\tfrac14\\times\\tfrac58+\\tfrac18\\times\\tfrac58=\\tfrac{2+10+5}{64}=\\tfrac{17}{64}",
+       "kind": "math",
+       "why": "The pairs $(X_1,X_2)$ are $(1,2)$, $(1,3)$ and $(2,3)$. $X_1$ comes first, so do not double."
+      },
+      {
+       "w": "\\mathrm{P}(X_1=1\\mid X_2>X_1)=\\frac{12/64}{17/64}=\\frac{12}{17}",
+       "kind": "math",
+       "why": "The first two pairs have $X_1=1$."
+      }
+     ],
+     "answer": "$\\frac{12}{17}$",
+     "check": "Keep fractions to the end. Rounding the top and bottom first can change the last figure."
+    },
+    {
+     "k": "text",
+     "t": "**Splitting by the first difference.** To compare numbers, look at the first digit, and go to the next digit only if the first is equal."
+    },
+    {
+     "k": "example",
+     "title": "Digits on cards",
+     "q": "The cards 2, 3, 5, 6 and 8 are shuffled and three are placed in a row to make a three-digit number. (a) Show that the probability that it is greater than 562 is $\\frac{29}{60}$. (b) Given that the number is greater than 500, find the probability that it is greater than 562.",
+     "start": "A number can beat 562 at the first, second or third digit. These three cases cannot overlap.",
+     "lines": [
+      {
+       "w": "\\text{first digit 6 or 8: }\\ \\frac25",
+       "kind": "math",
+       "why": "Whatever follows, the number is greater than 562."
+      },
+      {
+       "w": "\\text{starts 58: }\\ \\frac15\\times\\frac14=\\frac1{20}",
+       "kind": "math",
+       "why": "The first digits are equal, and the second is greater than 6. There are 4 cards left for it."
+      },
+      {
+       "w": "\\text{starts 56, then 3 or 8: }\\ \\frac15\\times\\frac14\\times\\frac23=\\frac1{30}",
+       "kind": "math",
+       "why": "The cards left are 2, 3 and 8. A 2 makes 562, which is not greater."
+      },
+      {
+       "w": "\\frac25+\\frac1{20}+\\frac1{30}=\\frac{24+3+2}{60}=\\frac{29}{60}",
+       "kind": "math",
+       "why": "Add the cases. This is the given answer, reached from the start."
+      },
+      {
+       "w": "\\text{(b)}\\quad\\mathrm{P}(>500)=\\frac35,\\qquad\\frac{29/60}{3/5}=\\frac{29}{36}",
+       "kind": "math",
+       "why": "The first digit is 5, 6 or 8. Every number over 562 is also over 500, so the top is $\\frac{29}{60}$."
+      }
+     ],
+     "answer": "(a) shown, (b) $\\frac{29}{36}$",
+     "check": "There are 60 numbers and 36 of them are over 500. Counting gives 29 out of 36."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\frac{29}{60}-\\frac25=\\frac1{12}$, so the other cases make $\\frac1{12}$.",
+     "right": "Find each other case from the cards, then add.",
+     "why": "In “show that”, you cannot use the answer to find a missing piece."
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "title": "Choosing two people from a group",
+   "codes": [
+    "2.03c",
+    "2.03d",
+    "2.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When two different people are chosen, the second is chosen from one fewer. What the first person was like can also change what is left. So split into cases by the **first** person, or list the kinds of pair."
+    },
+    {
+     "k": "example",
+     "title": "The first person changes what is left",
+     "q": "In the sports centre of 50 members, 24 swim, 26 use the gym and 12 do both. Two different members are chosen. The first one swims. Find the probability that exactly one of the two uses the gym.",
+     "start": "The first person is one of the 24 swimmers. Whether that person uses the gym decides what you need from the second.",
+     "lines": [
+      {
+       "w": "\\text{first uses the gym, second does not: }\\ \\frac{12}{24}\\times\\frac{24}{49}",
+       "kind": "math",
+       "why": "12 of the 24 swimmers use the gym. Then 24 of the other 49 members do not."
+      },
+      {
+       "w": "\\text{first does not, second does: }\\ \\frac{12}{24}\\times\\frac{26}{49}",
+       "kind": "math",
+       "why": "All 26 gym users are still there."
+      },
+      {
+       "w": "\\frac{12}{49}+\\frac{13}{49}=\\frac{25}{49}=0.510",
+       "kind": "math",
+       "why": "The two cases cannot both happen, so add."
+      }
+     ],
+     "answer": "$\\frac{25}{49}$ or 0.510 (3 s.f.)",
+     "check": "The first fractions are out of 24, because the first person is known to swim. The second are out of 49."
+    },
+    {
+     "k": "example",
+     "title": "A condition on the pair",
+     "q": "In the group of 40 people, 16 drink only tea, 8 only coffee, 6 both and 10 neither. Two different people are chosen at random. Given that exactly one of them drinks tea, determine the probability that at least one of them drinks coffee.",
+     "start": "The condition is about the pair. So find the probability of each kind of pair, starting with the given fact.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(\\text{exactly one drinks tea})=2\\times\\frac{22}{40}\\times\\frac{18}{39}=\\frac{792}{1560}",
+       "kind": "math",
+       "why": "22 drink tea and 18 do not. The tea drinker can be first or second, so double."
+      },
+      {
+       "w": "At least one drinks coffee, unless the pair is one “tea only” and one “neither”.",
+       "kind": "text",
+       "why": "The opposite is a single kind of pair, so it is quicker."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{one tea, no coffee})=2\\times\\frac{16}{40}\\times\\frac{10}{39}=\\frac{320}{1560}",
+       "kind": "math",
+       "why": "Again double for the two orders."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{one tea, at least one coffee})=\\frac{792-320}{1560}=\\frac{472}{1560}",
+       "kind": "math",
+       "why": "The rest of the pairs with exactly one tea drinker."
+      },
+      {
+       "w": "\\frac{472/1560}{792/1560}=\\frac{472}{792}=\\frac{59}{99}=0.596",
+       "kind": "math",
+       "why": "Both over given."
+      }
+     ],
+     "answer": "$\\frac{59}{99}$ or 0.596 (3 s.f.)",
+     "check": "Listing the pairs that do contain coffee: $16\\times8+6\\times8+6\\times10=236$ out of $22\\times18=396$, which is $\\frac{59}{99}$."
+    },
+    {
+     "k": "text",
+     "t": "**Count pairs of regions.** “Exactly one drinks tea and exactly one drinks coffee” can happen in two ways. One is a “tea only” with a “coffee only”. The other is a “both” with a “neither”. The second way is easy to miss, so check every pair of regions."
+    },
+    {
+     "k": "trap",
+     "wrong": "$2\\times\\frac{22}{40}\\times\\frac{18}{40}$",
+     "right": "$2\\times\\frac{22}{40}\\times\\frac{18}{39}$",
+     "why": "The same person cannot be chosen twice, so there are 39 left for the second choice."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Is the model realistic?",
+   "codes": [
+    "2.03e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A **model** is a simplified description that you can calculate with. Most probability models make two assumptions: that a probability stays **constant**, and that events are **independent**. Exam questions ask whether these are realistic, and what would change if they were not."
+    },
+    {
+     "k": "example",
+     "title": "Criticise, then say which way the answer moves",
+     "q": "The probability of rain on any April day in a town is 0.4. A model assumes that days are independent. (a) Use it to find the probability that two days in a row are dry. (b) Explain why the assumption may not be realistic. (c) What is the likely effect on the answer to (a) of a more realistic assumption?",
+     "start": "For (b), use a fact about weather. For (c), follow that fact through the tree.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 0.6\\times0.6=0.36",
+       "kind": "math",
+       "why": "Independent, so multiply."
+      },
+      {
+       "w": "(b) Weather often lasts for several days. If one day is dry, the next is more likely to be dry.",
+       "kind": "text",
+       "why": "Say what could make one event affect the other, in context."
+      },
+      {
+       "w": "(c) Then the second branch is more than 0.6, so the probability of two dry days is greater than 0.36.",
+       "kind": "text",
+       "why": "Only one number on the path changes. Say whether it goes up or down, and so does the answer."
+      }
+     ],
+     "answer": "(a) 0.36. (b) Dry days tend to come together. (c) The true probability is likely to be greater than 0.36.",
+     "check": "If the probability of dry after dry were 0.8, the answer would be $0.6\\times0.8=0.48$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Assumption",
+      "Why it may fail"
+     ],
+     "rows": [
+      [
+       "The probability is constant",
+       "People improve with practice or get tired. Conditions change with the season or the time of day."
+      ],
+      [
+       "The events are independent",
+       "Something shared affects both: the same weather, the same machine, people from one family."
+      ],
+      [
+       "All results are equally likely",
+       "The dice or the choice may not be fair."
+      ],
+      [
+       "There is a largest possible value",
+       "In real life the count might go on further."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Always name the event and the reason. “The probability may not be constant” is only half of an answer. Add “because the road is busier at weekends”, or whatever fits."
+    },
+    {
+     "k": "example",
+     "title": "Choose between two models",
+     "q": "Lee calls a busy helpline until somebody answers. In model A, the number of calls is 1, 2, 3 or 4, and each value is less likely than the one before. In model B, it can be any whole number from 1, and each value is half as likely as the one before. Which is more suitable? Give a reason.",
+     "start": "Find a **difference** between the models. In both, the probabilities get smaller, so that cannot decide it.",
+     "lines": [
+      {
+       "w": "Model B, because Lee might need more than 4 calls, and model A does not allow that.",
+       "kind": "text",
+       "why": "Name the model and use the feature that only one of them has."
+      }
+     ],
+     "answer": "Model B: more than 4 calls is possible.",
+     "check": "“Model A, because he would give up after 4 calls” would also be a good reason. The choice needs a reason that fits it."
+    },
+    {
+     "k": "trap",
+     "wrong": "Model B, because the probabilities go down.",
+     "right": "Model B, because it has no largest value, and Lee might need more than 4 calls.",
+     "why": "A reason that is true of both models does not choose between them."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Total, equal or bigger: several values",
+    "asked": "Two values of $X$ are chosen; find the probability that the total is 7, or that one is greater.",
+    "do": [
+     "List the combinations that fit",
+     "Count the orders for each",
+     "Multiply for one order, multiply by the orders, add",
+     "Look for a short cut, such as odd and even, or remainders"
+    ],
+    "refs": [
+     "p2-jun2018 12(ii)",
+     "p2-jun2018 12(iii)",
+     "p2-jun2019 12(c)(i)",
+     "p2-jun2022 7(b)",
+     "p2-jun2025 15",
+     "p2-nov2021 14(c)",
+     "p2-nov2021 14(d)",
+     "p2-nov2020 15(c)",
+     "p2-jun2025 14(a)",
+     "p2-specimen 7(a)"
+    ]
+   },
+   {
+    "name": "Games and trees",
+    "asked": "Complete the tree; find the probability that B wins; that it lasts three points; that nobody wins.",
+    "do": [
+     "Draw branches only while the game goes on",
+     "Name each path that fits",
+     "Multiply along, then add",
+     "For a game that repeats, look for a geometric series"
+    ],
+    "refs": [
+     "p2-nov2020 13(a)(i)",
+     "p2-nov2020 13(a)(ii)",
+     "p2-nov2020 13(b)",
+     "p2-nov2021 12(a)",
+     "p2-nov2021 12(b)",
+     "p2-nov2021 12(c)",
+     "p2-nov2021 12(d)"
+    ]
+   },
+   {
+    "name": "Venn diagram with an unknown",
+    "asked": "Draw a Venn diagram; how many do all three?",
+    "do": [
+     "Put $x$ in one region, or in the middle",
+     "Write the other regions using $x$, from the inside out",
+     "Add all the regions, including the outside, and solve",
+     "Answer the question in words"
+    ],
+    "refs": [
+     "p2-jun2022 13(a)",
+     "p2-specimen 11(a)"
+    ]
+   },
+   {
+    "name": "Given that, from a table, Venn diagram or tree",
+    "asked": "Given that the result is positive, find the probability that the tree is diseased.",
+    "do": [
+     "Say what the given fact is",
+     "Find its probability, using every path or region",
+     "Find the probability of both",
+     "Divide: both over given"
+    ],
+    "refs": [
+     "p2-specimen 11(b)",
+     "p2-jun2023 14(a)",
+     "p2-nov2021 12(e)",
+     "p2-jun2025 12(b)"
+    ]
+   },
+   {
+    "name": "Given that, from a list or distribution",
+    "asked": "Given that the total is odd, find the probability that it is more than 8.",
+    "do": [
+     "Find any unknown probability first, and reject impossible roots in writing",
+     "List everything that fits the given fact, with orders",
+     "Pick out the ones that also fit the event",
+     "Divide"
+    ],
+    "refs": [
+     "p2-jun2018 12(iv)",
+     "p2-jun2019 12(c)(ii)",
+     "p2-jun2024 14",
+     "p2-nov2020 15(b)",
+     "p2-specimen 14(b)"
+    ]
+   },
+   {
+    "name": "Two people from a group, with a condition",
+    "asked": "Two different students are chosen; given that exactly one studies English, find ...",
+    "do": [
+     "The second choice is out of one fewer",
+     "List the pairs of regions that fit",
+     "Double if the two can come in either order",
+     "Divide by the probability of the given fact"
+    ],
+    "refs": [
+     "p2-jun2022 13(b)",
+     "p2-specimen 11(c)"
+    ]
+   },
+   {
+    "name": "Find an unknown proportion",
+    "asked": "You are told what percentage of a sample test positive. Estimate the proportion that have the disease.",
+    "do": [
+     "Put $p$ and $1-p$ on the first branches",
+     "Add the paths and set them equal to the total",
+     "Solve, then answer in context with “about”"
+    ],
+    "refs": [
+     "p2-jun2023 14(b)"
+    ]
+   },
+   {
+    "name": "Split into cases by digits or cards",
+    "asked": "Show that the probability that the number is greater than ... is ...",
+    "do": [
+     "Compare the first digit, then the second, then the third",
+     "Find each case without replacement",
+     "Add, showing each piece"
+    ],
+    "refs": [
+     "p2-jun2025 12(a)(i)",
+     "p2-jun2025 12(a)(ii)"
+    ]
+   },
+   {
+    "name": "Is it random, is it realistic?",
+    "asked": "Show that this choice is not random; state an assumption that may not hold; which model is better?",
+    "do": [
+     "Find two probabilities that differ, or name the assumption",
+     "Give a reason from the situation",
+     "For two models, use a feature that only one has"
+    ],
+    "refs": [
+     "p2-jun2024 12(a)",
+     "p2-jun2024 12(b)(ii)",
+     "p2-jun2025 11(b)",
+     "p2-jun2018 12(vi)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "why events are not independent",
+    "write": "$\\mathrm{P}(A)\\times\\mathrm{P}(B)=0.135$ but $\\mathrm{P}(A\\cap B)=0.15$. These are not equal, so $A$ and $B$ are not independent.",
+    "why": "Two numbers and a comparison make the proof."
+   },
+   {
+    "for": "a rejected root",
+    "write": "$p$ is a probability, so it cannot be negative. So $p=\\frac14$.",
+    "why": "The mark is for showing that you saw the other root and had a reason."
+   },
+   {
+    "for": "an estimate from a sample",
+    "write": "About 24% of the company’s emails are spam.",
+    "why": "It has “about”, and it says what the number means."
+   },
+   {
+    "for": "why independence may fail",
+    "write": "If one day is dry, the next day is more likely to be dry, so the days may not be independent.",
+    "why": "It says how one event affects the other."
+   },
+   {
+    "for": "why a constant probability may fail",
+    "write": "The probability of a hit may go down as the player gets tired, so it may not be constant.",
+    "why": "The assumption is named, with a reason from the situation."
+   },
+   {
+    "for": "the choice of a model",
+    "write": "Model B, because more than 4 calls may be needed and model A does not allow this.",
+    "why": "The reason is true of only one of the models."
+   },
+   {
+    "for": "a Venn diagram answer",
+    "write": "So 5 members do all three activities.",
+    "why": "“$x=5$“ may lose the last mark, because it does not say what $x$ is."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Counting one order only",
+    "fix": "Ask whether the values could come in another order. Two different values have 2 orders.",
+    "refs": [
+     "p2-jun2018 12(iii)",
+     "p2-jun2018 12(iv)",
+     "p2-jun2019 12(c)(ii)"
+    ]
+   },
+   {
+    "slip": "Treating combinations as equally likely",
+    "fix": "Three different values have 6 orders, and three equal values have 1.",
+    "refs": [
+     "p2-jun2022 7(b)",
+     "p2-nov2020 15(b)"
+    ]
+   },
+   {
+    "slip": "Stopping at “both” when the question says “given”",
+    "fix": "Divide by the probability of the given fact.",
+    "refs": [
+     "p2-jun2023 14(a)"
+    ]
+   },
+   {
+    "slip": "Multiplying two answers to find “both”",
+    "fix": "Only do this for independent events. Otherwise use the paths on the tree.",
+    "refs": [
+     "p2-nov2021 12(e)",
+     "p2-jun2025 12(b)"
+    ]
+   },
+   {
+    "slip": "Using the same total for a second person",
+    "fix": "Take one off, because the same person cannot be chosen twice.",
+    "refs": [
+     "p2-jun2022 13(b)"
+    ]
+   },
+   {
+    "slip": "Missing the pair “both” with “neither”",
+    "fix": "List every pair of regions that fits.",
+    "refs": [
+     "p2-jun2022 13(b)"
+    ]
+   },
+   {
+    "slip": "Leaving out one path on the bottom",
+    "fix": "Include every way that the given fact can happen.",
+    "refs": [
+     "p2-jun2023 14(a)",
+     "p2-nov2020 15(b)"
+    ]
+   },
+   {
+    "slip": "Multiplying a given total by a branch",
+    "fix": "If a total such as 43% is given, put $p$ on the branch and write an equation.",
+    "refs": [
+     "p2-jun2023 14(b)"
+    ]
+   },
+   {
+    "slip": "Not mentioning a negative root",
+    "fix": "Write it down and reject it, with the reason.",
+    "refs": [
+     "p2-jun2024 14"
+    ]
+   },
+   {
+    "slip": "Drawing branches after the game is over",
+    "fix": "Check after each branch whether it has ended.",
+    "refs": [
+     "p2-nov2021 12(b)"
+    ]
+   },
+   {
+    "slip": "Using the given answer in “show that”",
+    "fix": "Find every case from the start, then add.",
+    "refs": [
+     "p2-jun2025 12(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Giving a reason that fits both models",
+    "fix": "Use something that only one model has, such as a largest value.",
+    "refs": [
+     "p2-jun2018 12(vi)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "70% of a school’s pupils eat lunch there. Of those, 40% have the hot meal. A pupil who does not eat there cannot have it. What is 0.4?",
+   "options": [
+    "$\\mathrm{P}(\\text{hot meal})$",
+    "$\\mathrm{P}(\\text{hot meal}\\mid\\text{eats there})$",
+    "$\\mathrm{P}(\\text{hot meal}\\cap\\text{eats there})$",
+    "$\\mathrm{P}(\\text{eats there}\\mid\\text{hot meal})$"
+   ],
+   "right": 1,
+   "why": "“Of those” means that 40% is a share of the pupils who eat there.",
+   "wrong": {
+    "0": "This would be a share of all the pupils, which is $0.7\\times0.4$.",
+    "2": "“And” is also a share of all the pupils, 0.28.",
+    "3": "This is the other way round. Here it would be 1."
+   }
+  },
+  {
+   "q": "Three independent values of $X$ add to 7. $X$ can be 1, 2, 3 or 4 with unequal probabilities. What do you do first?",
+   "options": [
+    "Count the results out of $4^3=64$",
+    "Find the mean of $X$ and multiply by 3",
+    "Multiply $\\mathrm{P}(1)\\times\\mathrm{P}(2)\\times\\mathrm{P}(4)$",
+    "List the sets of three values that add to 7, with the number of orders of each"
+   ],
+   "right": 3,
+   "why": "The sets are 1, 2, 4; 1, 3, 3; and 2, 2, 3. They have 6, 3 and 3 orders.",
+   "wrong": {
+    "0": "The 64 results are not equally likely, because the probabilities differ.",
+    "1": "An average total does not give the probability of one total.",
+    "2": "This is one order of one set."
+   }
+  },
+  {
+   "q": "A test is positive for 92% of people with an illness and 3% of people without it. 5% have the illness. A person tests positive. What goes on the bottom of the fraction for the probability that they are ill?",
+   "options": [
+    "$0.05\\times0.92+0.95\\times0.03$",
+    "$0.05$",
+    "$0.05\\times0.92$",
+    "$0.92+0.03$"
+   ],
+   "right": 0,
+   "why": "The given fact is “positive”, and it can happen in two ways.",
+   "wrong": {
+    "1": "This is the probability of being ill. The given fact is a positive test.",
+    "2": "This is the top: ill and positive.",
+    "3": "Each must first be multiplied by the proportion of people it applies to."
+   }
+  },
+  {
+   "q": "Of 60 students, 9 take both art and music, 21 take neither, and four times as many take only art as only music. How do you set up the Venn diagram?",
+   "options": [
+    "Art $4x$ and music $x$, with $5x+9+21=60$",
+    "Only art $x$ and only music $4x$",
+    "Only music $x$, only art $4x$, and all four regions add to 60",
+    "Only music $x$, only art $4x$, and $5x+9=60$"
+   ],
+   "right": 2,
+   "why": "One unknown describes both missing regions.",
+   "wrong": {
+    "0": "“Only” describes regions. If art is the whole circle, the overlap is counted twice.",
+    "1": "This is the wrong way round. More students take only art.",
+    "3": "The 21 outside the circles are also in the 60."
+   }
+  },
+  {
+   "q": "Two of 30 people are chosen. 12 wear glasses. Find the probability that exactly one of the two wears glasses.",
+   "options": [
+    "$\\frac{12}{30}\\times\\frac{18}{29}$",
+    "$2\\times\\frac{12}{30}\\times\\frac{18}{29}$",
+    "$2\\times\\frac{12}{30}\\times\\frac{18}{30}$",
+    "$1-\\frac{12}{30}\\times\\frac{11}{29}$"
+   ],
+   "right": 1,
+   "why": "One with glasses and one without, in either order, and the second is out of 29.",
+   "wrong": {
+    "0": "This is one order only.",
+    "2": "The same person cannot be chosen twice, so the second is out of 29.",
+    "3": "This is “not both”, which includes neither of them wearing glasses."
+   }
+  },
+  {
+   "q": "$\\mathrm{P}(T>20)=0.3$ and $\\mathrm{P}(T>25)=0.12$. Find $\\mathrm{P}(T>25\\mid T>20)$. What is on the top?",
+   "options": [
+    "$0.3\\times0.12$",
+    "$0.3-0.12$",
+    "0.3",
+    "0.12"
+   ],
+   "right": 3,
+   "why": "Everything over 25 is also over 20, so “both” means “over 25”.",
+   "wrong": {
+    "0": "This would need the events to be independent. Here one is inside the other.",
+    "1": "This is the probability of being between 20 and 25.",
+    "2": "This is the given fact, which goes on the bottom."
+   }
+  },
+  {
+   "q": "“Determine whether $A$ and $B$ are independent.” You know $\\mathrm{P}(A)$, $\\mathrm{P}(B)$ and $\\mathrm{P}(A\\cap B)$. What do you do?",
+   "options": [
+    "Compare $\\mathrm{P}(A)\\times\\mathrm{P}(B)$ with $\\mathrm{P}(A\\cap B)$",
+    "Check whether $\\mathrm{P}(A\\cap B)=0$",
+    "Check whether $\\mathrm{P}(A)+\\mathrm{P}(B)=1$",
+    "Check whether $\\mathrm{P}(A)=\\mathrm{P}(B)$"
+   ],
+   "right": 0,
+   "why": "They are equal exactly when the events are independent.",
+   "wrong": {
+    "1": "That tests whether they are mutually exclusive.",
+    "2": "This has nothing to do with independence.",
+    "3": "Independent events can have any probabilities."
+   }
+  },
+  {
+   "q": "A player wins each point with probability 0.35. The game ends when somebody is two points ahead or after four points. You need the probability that it lasts exactly two points. What do you look for?",
+   "options": [
+    "WL and LW",
+    "WW only",
+    "WW and LL",
+    "All the paths with two branches, with a total of 1"
+   ],
+   "right": 2,
+   "why": "After two points, somebody is two ahead only if the same player won both.",
+   "wrong": {
+    "0": "After these the score is level, so the game goes on.",
+    "1": "The other player could also win both points.",
+    "3": "This includes the games that go on."
+   }
+  },
+  {
+   "q": "“An archer hits with probability 0.8 on each of 10 shots, independently. State one reason why this model may not be realistic.” Which answer is best?",
+   "options": [
+    "The probability may not be constant.",
+    "She may get tired, so the probability of a hit may go down in later shots.",
+    "She may hit more or fewer than 8.",
+    "10 shots is not enough."
+   ],
+   "right": 1,
+   "why": "It names an assumption, constant probability, and gives a reason about archery.",
+   "wrong": {
+    "0": "It names the assumption but gives no reason.",
+    "2": "The model already allows that.",
+    "3": "The number of shots is a fact of the situation, not an assumption about the probability."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$\\mathrm{P}(A')$",
+   "back": "$1-\\mathrm{P}(A)$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(\\text{at least one})$",
+   "back": "$1-\\mathrm{P}(\\text{none})$",
+   "status": "derive"
+  },
+  {
+   "front": "Addition rule",
+   "back": "$\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)$",
+   "status": "given"
+  },
+  {
+   "front": "Mutually exclusive",
+   "back": "Cannot both happen: $\\mathrm{P}(A\\cap B)=0$",
+   "status": "learn"
+  },
+  {
+   "front": "Independent",
+   "back": "One does not affect the other: $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$",
+   "status": "learn"
+  },
+  {
+   "front": "Conditional probability",
+   "back": "$\\mathrm{P}(A\\mid B)=\\dfrac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}$: both over given",
+   "status": "given"
+  },
+  {
+   "front": "Along a path of a tree",
+   "back": "Multiply: $\\mathrm{P}(A)\\times\\mathrm{P}(B\\mid A)$",
+   "status": "given"
+  },
+  {
+   "front": "Orders of three values",
+   "back": "All different: 6. Two the same: 3. All the same: 1.",
+   "status": "derive"
+  },
+  {
+   "front": "$A$ is inside $B$. What is $A\\cap B$?",
+   "back": "$A$, the smaller event. So $\\mathrm{P}(A\\mid B)=\\dfrac{\\mathrm{P}(A)}{\\mathrm{P}(B)}$.",
+   "status": "derive"
+  },
+  {
+   "front": "Three-circle Venn diagram",
+   "back": "Put $x$ in the middle, then the pairs, then the “only” regions. Include the people outside.",
+   "status": "learn"
+  },
+  {
+   "front": "Choosing two different people",
+   "back": "The second fraction is out of one fewer. Double if either could be first.",
+   "status": "learn"
+  },
+  {
+   "front": "Two assumptions to question in a model",
+   "back": "The probability is constant. The events are independent.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p2-jun2018 12(ii)": [
+   "orders"
+  ],
+  "p2-jun2018 12(iii)": [
+   "orders"
+  ],
+  "p2-jun2019 12(c)(i)": [
+   "orders"
+  ],
+  "p2-jun2022 7(b)": [
+   "orders"
+  ],
+  "p2-jun2025 15": [
+   "orders"
+  ],
+  "p2-jun2026 10(b)": [
+   "orders"
+  ],
+  "p2-nov2021 14(c)": [
+   "orders"
+  ],
+  "p2-nov2021 14(d)": [
+   "orders"
+  ],
+  "p2-nov2020 15(c)": [
+   "orders"
+  ],
+  "p2-jun2018 12(iv)": [
+   "cases",
+   "orders"
+  ],
+  "p2-jun2019 12(c)(ii)": [
+   "cases",
+   "orders"
+  ],
+  "p2-nov2020 15(b)": [
+   "cases",
+   "orders"
+  ],
+  "p2-jun2024 14": [
+   "cases",
+   "orders"
+  ],
+  "p2-specimen 14(b)": [
+   "cases",
+   "given"
+  ],
+  "p2-jun2025 12(b)": [
+   "cases",
+   "given"
+  ],
+  "p2-jun2018 12(vi)": [
+   "model"
+  ],
+  "p2-jun2025 11(b)": [
+   "model"
+  ],
+  "p2-jun2022 13(a)": [
+   "venn"
+  ],
+  "p2-specimen 11(a)": [
+   "venn"
+  ],
+  "p2-jun2022 13(b)": [
+   "two"
+  ],
+  "p2-specimen 11(c)": [
+   "two"
+  ],
+  "p2-jun2023 14(a)": [
+   "treegiven"
+  ],
+  "p2-jun2023 14(b)": [
+   "treegiven"
+  ],
+  "p2-jun2026 12(b)": [
+   "treegiven"
+  ],
+  "p2-nov2021 12(e)": [
+   "treegiven",
+   "trees"
+  ],
+  "p2-jun2025 12(a)(i)": [
+   "cases"
+  ],
+  "p2-jun2025 12(a)(ii)": [
+   "cases"
+  ],
+  "p2-jun2026 12(a)": [
+   "trees"
+  ],
+  "p2-nov2020 13(a)(i)": [
+   "trees"
+  ],
+  "p2-nov2020 13(a)(ii)": [
+   "trees"
+  ],
+  "p2-nov2020 13(b)": [
+   "trees"
+  ],
+  "p2-nov2021 12(b)": [
+   "trees"
+  ],
+  "p2-nov2021 12(c)": [
+   "trees"
+  ],
+  "p2-nov2021 12(d)": [
+   "trees"
+  ],
+  "p2-nov2021 12(a)": [
+   "basics",
+   "trees"
+  ],
+  "p2-specimen 11(b)": [
+   "given",
+   "venn"
+  ],
+  "p2-jun2024 12(a)": [
+   "basics"
+  ],
+  "p2-jun2024 12(b)(ii)": [
+   "basics"
+  ],
+  "p2-jun2025 14(a)": [
+   "andor",
+   "orders"
+  ],
+  "p2-specimen 7(a)": [
+   "andor",
+   "orders"
+  ]
+ }
+}

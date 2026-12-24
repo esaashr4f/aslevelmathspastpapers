@@ -35,7 +35,7 @@ module.exports = [
   } },
 { id: 'forces-second-law', section: 'second', name: 'Use F = ma along a level road', level: 1,
   make(r) {
-    const M = r.int(8, 20) * 100, a = r.int(2, 30) / 10, res = r.int(2, 12) * 50, D = res + M * a, u = r.int(3, 15), T = r.int(3, 12); need(near((D - res) / M, a));
+    const M = r.int(8, 20) * 100, a = r.int(2, 25) / 10, res = r.int(2, 12) * 50, D = res + M * a, u = r.int(3, 15), T = r.int(3, 8); need(near((D - res) / M, a));
     return { q: `A car of mass ${M} kg moves on a level road with driving force ${ex(D)} N and total resistance ${res} N. It passes a sign at ${u} m s⁻¹. Find its acceleration, and its speed ${T} s later.`,
       a: `$${ex(a)}$ m s⁻² and $${ex(u + a * T)}$ m s⁻¹`,
       steps: [m(`${ex(D)}-${res}=${M}a`, 'Resultant force equals mass times acceleration.'),
@@ -44,7 +44,7 @@ module.exports = [
   } },
 { id: 'forces-stopping', section: 'second', name: 'Find a force from the motion', level: 2,
   make(r) {
-    const M = r.int(2, 40) / 10, u = r.int(2, 12), s = r.int(2, 30), a = u * u / (2 * s); need(near(u * u - 2 * a * s, 0));
+    const M = r.int(2, 40) / 10, u = r.int(2, 12), s = r.int(2, 30), a = u * u / (2 * s); if (a > 7) return redo('forces-stopping', r); need(near(u * u - 2 * a * s, 0));
     return { q: `A block of mass ${ex(M)} kg slides along a level surface. Its speed falls from ${u} m s⁻¹ to 0 in ${s} m. Find the friction, assuming that it is constant.`, a: `$${f3(M * a)}$ N`,
       steps: [m(`0=${u}^2+2a(${s})\\;\\Rightarrow\\;a=-${f4(a)}`, 'Use $v^2=u^2+2as$. Negative means slowing down.'),
         m(`-F=${ex(M)}\\times(-${f4(a)})`, 'Friction is the only horizontal force, and it acts backwards.'),
@@ -115,7 +115,7 @@ module.exports = [
   } },
 { id: 'forces-table', section: 'pulleys', name: 'A block on a table and a hanging particle', level: 2,
   make(r) {
-    const A = r.int(1, 8), B = r.int(1, 6), F = r.int(0, Math.min(20, Math.floor(B * G) - 2)), a = (B * G - F) / (A + B), T = B * (G - a); need(near(T - F, A * a) && a > 0);
+    const A = r.int(1, 8), B = r.int(1, 6), F = r.int(0, Math.min(20, Math.floor(B * G) - 2, Math.floor(0.7 * A * G))), a = (B * G - F) / (A + B), T = B * (G - a); need(near(T - F, A * a) && a > 0);
     return { q: `A block of mass ${A} kg lies on a ${F ? 'rough' : 'smooth'} level table. A light inextensible string joins it, over a smooth pulley at the edge, to a hanging particle of mass ${B} kg.${F ? ` The friction on the block is ${F} N.` : ''} Find the acceleration and the tension when they move.`, a: `$${f3(a)}$ m s⁻² and $${f3(T)}$ N`,
       steps: [m(`T${F ? `-${F}` : ''}=${co(A, 'a')},\\qquad ${co(B, 'g')}-T=${co(B, 'a')}`, 'The block horizontally, and the particle vertically with down positive.'),
         m(`${ex(B * G)}${F ? `-${F}` : ''}=${A + B}a\\;\\Rightarrow\\;a=${f4(a)}`, 'Add them. The tension cancels.'),

@@ -1,0 +1,3045 @@
+{
+ "id": "lines",
+ "title": "Lines and circles",
+ "intro": "Coordinates turn shapes into equations, so you can find lengths, angles and crossing points by algebra. This page builds up the straight line first, then uses it to work with circles.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Expanding brackets, simplifying surds and solving simultaneous equations."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Completing the square, factorising, and what the discriminant $b^2-4ac$ tells you."
+  }
+ ],
+ "sections": [
+  {
+   "id": "gradient",
+   "title": "Gradient: how steep a line is",
+   "codes": [
+    "1.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take two points on a line, such as $A(1,2)$ and $B(4,11)$. From $A$ to $B$ you go 3 across and 9 up. That is 3 up for every 1 across."
+    },
+    {
+     "k": "def",
+     "term": "Gradient",
+     "t": "How far a line goes up for each 1 unit across. It is the change in $y$ divided by the change in $x$. If the line goes down, the change in $y$ is negative."
+    },
+    {
+     "k": "result",
+     "name": "Gradient from two points",
+     "tex": "m=\\dfrac{y_2-y_1}{x_2-x_1}",
+     "t": "This is the definition written for $(x_1,y_1)$ and $(x_2,y_2)$. It does not matter which point comes first, as long as both subtractions use the same order. It is not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Any two points on a straight line give the same answer. Draw the “across and up” triangle for each pair. The triangles have equal angles, so they are enlargements of each other, and up divided by across is the same in each."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Line",
+      "Gradient"
+     ],
+     "rows": [
+      [
+       "Going up to the right",
+       "Positive"
+      ],
+      [
+       "Going down to the right",
+       "Negative"
+      ],
+      [
+       "Horizontal, such as $y=4$",
+       "$0$, because $y$ does not change"
+      ],
+      [
+       "Vertical, such as $x=-2$",
+       "None. The change in $x$ is 0, and you cannot divide by 0"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So to show that a line is parallel to the $x$-axis, show that two of its points have the same $y$-coordinate."
+    },
+    {
+     "k": "example",
+     "title": "Find a missing coordinate",
+     "q": "The line through $A(2,-3)$ and $B(k,9)$ has gradient $-4$. Find $k$.",
+     "start": "You know the gradient and most of the two points. Put everything into the gradient formula, then solve.",
+     "lines": [
+      {
+       "w": "\\dfrac{9-(-3)}{k-2}=-4",
+       "kind": "math",
+       "why": "Change in $y$ on top, change in $x$ below. Both are $B$ minus $A$."
+      },
+      {
+       "w": "12=-4(k-2)",
+       "kind": "math",
+       "why": "$9-(-3)=12$. Multiply both sides by $k-2$."
+      },
+      {
+       "w": "-3=k-2",
+       "kind": "math",
+       "why": "Divide both sides by $-4$."
+      },
+      {
+       "w": "k=-1",
+       "kind": "math",
+       "why": "Add 2."
+      }
+     ],
+     "answer": "$k=-1$",
+     "check": "From $(2,-3)$ to $(-1,9)$ is 3 left and 12 up. $12\\div(-3)=-4$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{k-2}{9-(-3)}=-4$",
+     "right": "$\\dfrac{9-(-3)}{k-2}=-4$",
+     "why": "Gradient is up divided by across. Change in $y$ always goes on top."
+    },
+    {
+     "k": "example",
+     "title": "Show that three points are on one line",
+     "q": "Show that $A(-1,-4)$, $B(3,8)$ and $C(8,23)$ lie on a straight line.",
+     "start": "If the gradients of $AB$ and $BC$ are equal, the direction never changes at $B$.",
+     "lines": [
+      {
+       "w": "m_{AB}=\\dfrac{8-(-4)}{3-(-1)}=\\dfrac{12}{4}=3",
+       "kind": "math",
+       "why": "$B$ minus $A$, top and bottom."
+      },
+      {
+       "w": "m_{BC}=\\dfrac{23-8}{8-3}=\\dfrac{15}{5}=3",
+       "kind": "math",
+       "why": "$C$ minus $B$."
+      },
+      {
+       "w": "The gradients are equal and both lines pass through $B$. So $A$, $B$ and $C$ are on one straight line.",
+       "kind": "text",
+       "why": "Equal gradients alone would only show that the lines are parallel. The shared point finishes the argument."
+      }
+     ],
+     "answer": "Both gradients are 3, and $B$ is shared",
+     "check": "$AC$ should also have gradient 3. $\\dfrac{23+4}{8+1}=\\dfrac{27}{9}=3$."
+    },
+    {
+     "k": "text",
+     "t": "The formula works with letters too. The line from $(4,-1)$ to a general point $P(x,y)$ has gradient $\\dfrac{y-(-1)}{x-4}=\\dfrac{y+1}{x-4}$. The next section uses exactly this idea."
+    }
+   ]
+  },
+  {
+   "id": "equation",
+   "title": "The equation of a line",
+   "codes": [
+    "1.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A line is fixed by one point on it and its gradient. Its equation is a rule that is true for every point on the line and for no others."
+    },
+    {
+     "k": "derive",
+     "title": "Where the equation comes from",
+     "lines": [
+      {
+       "w": "\\dfrac{y-y_1}{x-x_1}=m",
+       "kind": "math",
+       "why": "Let the line pass through $(x_1,y_1)$ with gradient $m$. Let $(x,y)$ be any other point on it. The gradient between the two points must be $m$."
+      },
+      {
+       "w": "y-y_1=m(x-x_1)",
+       "kind": "math",
+       "why": "Multiply both sides by $x-x_1$. This form also works at $(x_1,y_1)$ itself, where both sides are 0."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Line through a known point",
+     "tex": "y-y_1=m(x-x_1)",
+     "t": "Use this first, almost every time. Put in the numbers for $m$, $x_1$ and $y_1$, but keep $x$ and $y$ as letters.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "If the known point is $(0,c)$, this becomes $y-c=mx$, which is $y=mx+c$. So $m$ is the gradient and $c$ is where the line crosses the $y$-axis."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Form",
+      "What it is good for"
+     ],
+     "rows": [
+      [
+       "$y-y_1=m(x-x_1)$",
+       "Writing the equation from a point and a gradient"
+      ],
+      [
+       "$y=mx+c$",
+       "Reading the gradient and the $y$-intercept"
+      ],
+      [
+       "$ax+by+c=0$",
+       "A tidy final answer with whole numbers. Here $c$ is not the $y$-intercept"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Line through two points",
+     "q": "Find the equation of the line through $(-2,5)$ and $(4,-4)$. Give it as $ax+by+c=0$, where $a$, $b$ and $c$ are integers.",
+     "start": "A line needs a point and a gradient. You have the points, so find the gradient first.",
+     "lines": [
+      {
+       "w": "m=\\dfrac{-4-5}{4-(-2)}=\\dfrac{-9}{6}=-\\dfrac32",
+       "kind": "math",
+       "why": "Change in $y$ over change in $x$, then cancel by 3."
+      },
+      {
+       "w": "y-5=-\\dfrac32\\,(x-(-2))=-\\dfrac32\\,(x+2)",
+       "kind": "math",
+       "why": "Use $y-y_1=m(x-x_1)$ with $(-2,5)$."
+      },
+      {
+       "w": "2(y-5)=-3(x+2)",
+       "kind": "math",
+       "why": "Multiply both sides by 2 to clear the fraction before expanding."
+      },
+      {
+       "w": "2y-10=-3x-6",
+       "kind": "math",
+       "why": "Expand both brackets."
+      },
+      {
+       "w": "3x+2y-4=0",
+       "kind": "math",
+       "why": "Bring everything to one side, as the question asks."
+      }
+     ],
+     "answer": "$3x+2y-4=0$",
+     "check": "Test the point you did not use. $3\\times4+2\\times(-4)-4=12-8-4=0$."
+    },
+    {
+     "k": "text",
+     "t": "Any multiple, such as $6x+4y-8=0$, is the same line. If the question fixes a form, your final line must be in that form."
+    },
+    {
+     "k": "example",
+     "title": "Read the gradient from any form",
+     "q": "Find the gradient of $5x-3y=12$, and where the line meets each axis.",
+     "start": "The gradient is the number in front of $x$ only when $y$ is alone. So rearrange first.",
+     "lines": [
+      {
+       "w": "3y=5x-12",
+       "kind": "math",
+       "why": "Add $3y$ and subtract 12."
+      },
+      {
+       "w": "y=\\dfrac53x-4",
+       "kind": "math",
+       "why": "Divide every term by 3. Now read $m=\\frac53$ and $c=-4$."
+      },
+      {
+       "w": "y=0:\\ 5x=12\\ \\Rightarrow\\ x=\\dfrac{12}5",
+       "kind": "math",
+       "why": "Every point on the $x$-axis has $y=0$."
+      }
+     ],
+     "answer": "Gradient $\\frac53$. It meets the axes at $(0,-4)$ and $\\left(\\frac{12}5,0\\right)$",
+     "check": "From $(0,-4)$ to $\\left(\\frac{12}5,0\\right)$ is 4 up and $\\frac{12}5$ across. $4\\div\\frac{12}5=\\frac{20}{12}=\\frac53$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$5x-3y=12$ has gradient 5",
+     "right": "Its gradient is $\\frac53$",
+     "why": "The number in front of $x$ is the gradient only in the form $y=mx+c$."
+    },
+    {
+     "k": "text",
+     "t": "Two kinds of line need no working. On a horizontal line every point has the same height, so its equation is $y=\\text{a number}$. On a vertical line every point has the same $x$, so its equation is $x=\\text{a number}$. A vertical line has no gradient, so $y=mx+c$ cannot describe it."
+    },
+    {
+     "k": "steps",
+     "title": "To draw a line from its equation",
+     "items": [
+      "Find two points on it. The two axis crossings are often quickest.",
+      "Find a third point as a check.",
+      "Draw with a ruler, right across the space you are given.",
+      "If curves are already drawn, test the points where they cross. If those points fit your equation, the line must pass through them."
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To find the equation from a drawn line",
+     "items": [
+      "Choose two points that you can read exactly, as far apart as possible.",
+      "Find the gradient from them.",
+      "Read $c$ if the $y$-axis is shown from $x=0$. If not, use $y-y_1=m(x-x_1)$."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "segments",
+   "title": "Midpoints and distances",
+   "codes": [
+    "1.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The part of a line between two points is called a line segment. Take $A(x_1,y_1)$ and $B(x_2,y_2)$."
+    },
+    {
+     "k": "derive",
+     "title": "The midpoint",
+     "lines": [
+      {
+       "w": "x_1+\\tfrac12(x_2-x_1)",
+       "kind": "math",
+       "why": "To get halfway, start at $A$ and go half of the way across. The whole way across is $x_2-x_1$."
+      },
+      {
+       "w": "=\\tfrac12x_1+\\tfrac12x_2=\\dfrac{x_1+x_2}2",
+       "kind": "math",
+       "why": "Expand and collect. The $y$-coordinate works in the same way."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Midpoint",
+     "tex": "\\left(\\dfrac{x_1+x_2}2,\\ \\dfrac{y_1+y_2}2\\right)",
+     "t": "It is the average of the $x$ values and the average of the $y$ values. It is a point, so write it with brackets and a comma, not as a column vector.",
+     "status": "derive"
+    },
+    {
+     "k": "derive",
+     "title": "The distance",
+     "lines": [
+      {
+       "w": "\\text{across}=x_2-x_1,\\qquad\\text{up}=y_2-y_1",
+       "kind": "math",
+       "why": "These are the two short sides of a right-angled triangle. $AB$ is its longest side."
+      },
+      {
+       "w": "AB^2=(x_2-x_1)^2+(y_2-y_1)^2",
+       "kind": "math",
+       "why": "Pythagoras’ theorem. Squaring removes any minus sign, so the order does not matter."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Distance between two points",
+     "tex": "AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+     "t": "This is Pythagoras’ theorem with coordinates. It is not in the formulae booklet.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Both formulae",
+     "q": "$A$ is $(-4,7)$ and $B$ is $(2,-5)$. Find the midpoint of $AB$ and the exact length of $AB$.",
+     "start": "Average for the midpoint. Pythagoras for the length. “Exact” means leave a surd.",
+     "lines": [
+      {
+       "w": "\\left(\\dfrac{-4+2}2,\\ \\dfrac{7+(-5)}2\\right)=(-1,1)",
+       "kind": "math",
+       "why": "Add the coordinates, then halve."
+      },
+      {
+       "w": "AB^2=(2-(-4))^2+(-5-7)^2=6^2+(-12)^2=180",
+       "kind": "math",
+       "why": "Now subtract. $36+144=180$."
+      },
+      {
+       "w": "AB=\\sqrt{180}=\\sqrt{36\\times5}=6\\sqrt5",
+       "kind": "math",
+       "why": "Take out the largest square factor, 36."
+      }
+     ],
+     "answer": "Midpoint $(-1,1)$ and $AB=6\\sqrt5$",
+     "check": "The midpoint should be half of $6\\sqrt5$ from $A$. $\\sqrt{3^2+(-6)^2}=\\sqrt{45}=3\\sqrt5$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Midpoint $=\\left(\\dfrac{x_2-x_1}2,\\ \\dfrac{y_2-y_1}2\\right)$",
+     "right": "$\\left(\\dfrac{x_1+x_2}2,\\ \\dfrac{y_1+y_2}2\\right)$",
+     "why": "Subtracting gives half of the step from one point to the other. It does not give a position."
+    },
+    {
+     "k": "example",
+     "title": "From the midpoint to the other end",
+     "q": "$M(1.5,-2)$ is the midpoint of $PQ$, and $P$ is $(5,4)$. Find $Q$.",
+     "start": "The step from $P$ to $M$ is the same as the step from $M$ to $Q$. So find it, then repeat it.",
+     "lines": [
+      {
+       "w": "P\\text{ to }M:\\quad 1.5-5=-3.5,\\qquad -2-4=-6",
+       "kind": "math",
+       "why": "Middle minus start."
+      },
+      {
+       "w": "Q=(1.5-3.5,\\ -2-6)=(-2,-8)",
+       "kind": "math",
+       "why": "Make the same step again, starting from $M$."
+      }
+     ],
+     "answer": "$Q$ is $(-2,-8)$",
+     "check": "The midpoint of $(5,4)$ and $(-2,-8)$ is $\\left(\\frac32,\\frac{-4}2\\right)=(1.5,-2)$."
+    },
+    {
+     "k": "example",
+     "title": "A distance that is given",
+     "q": "The distance from $A(1,3)$ to $B(k,-1)$ is $2\\sqrt{13}$. Find the possible values of $k$.",
+     "start": "Work with $AB^2$, so that there is no square root to deal with.",
+     "lines": [
+      {
+       "w": "(k-1)^2+(-1-3)^2=(2\\sqrt{13})^2",
+       "kind": "math",
+       "why": "Both sides are $AB^2$."
+      },
+      {
+       "w": "(k-1)^2+16=52",
+       "kind": "math",
+       "why": "$(2\\sqrt{13})^2=4\\times13$. Square the 2 as well."
+      },
+      {
+       "w": "(k-1)^2=36\\ \\Rightarrow\\ k-1=\\pm6",
+       "kind": "math",
+       "why": "Both square roots count, because $k-1$ can be negative."
+      },
+      {
+       "w": "k=7\\ \\text{ or }\\ k=-5",
+       "kind": "math",
+       "why": "Add 1 each time."
+      }
+     ],
+     "answer": "$k=7$ or $k=-5$",
+     "check": "The two points are $(7,-1)$ and $(-5,-1)$. Each is 6 across from $A$ and 4 down."
+    }
+   ]
+  },
+  {
+   "id": "perpendicular",
+   "title": "Parallel and perpendicular lines",
+   "codes": [
+    "1.03b",
+    "1.03a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Parallel lines go in the same direction. For the same step across they go up by the same amount, so their gradients are equal. In the other direction, two different lines with equal gradients never meet."
+    },
+    {
+     "k": "text",
+     "t": "Perpendicular lines meet at right angles. Their gradients are connected too."
+    },
+    {
+     "k": "derive",
+     "title": "Why the gradients multiply to $-1$",
+     "lines": [
+      {
+       "w": "Start with a line that goes $p$ across and $q$ up, where neither is 0. Its gradient is $\\dfrac qp$.",
+       "kind": "text",
+       "why": "This describes any line that is not horizontal or vertical."
+      },
+      {
+       "w": "Turn that step through a right angle, anticlockwise. The step across becomes a step up of $p$. The step up becomes a step left of $q$.",
+       "kind": "text",
+       "why": "A turn of $90^\\circ$ takes “right” to “up”, and “up” to “left”."
+      },
+      {
+       "w": "m_2=\\dfrac{p}{-q}=-\\dfrac pq",
+       "kind": "math",
+       "why": "The turned line goes $-q$ across and $p$ up."
+      },
+      {
+       "w": "m_1m_2=\\dfrac qp\\times\\left(-\\dfrac pq\\right)=-1",
+       "kind": "math",
+       "why": "Everything cancels except the minus sign."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Parallel and perpendicular",
+     "tex": "\\begin{array}{ll}\\text{parallel}&m_1=m_2\\\\\\text{perpendicular}&m_1m_2=-1\\end{array}",
+     "t": "So for a perpendicular gradient, turn the fraction upside down and change its sign. It works in reverse too: if $m_1m_2=-1$, the lines are perpendicular. Neither rule is in the formulae booklet.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Turn a line through a right angle",
+     "t": "The solid line has gradient $m$ and the dashed line has gradient $-\\frac1m$. Drag $m$. When one line gets steeper the other gets flatter, and the angle between them stays at $90^\\circ$.",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "m",
+       "min": 0.25,
+       "max": 4,
+       "step": 0.25,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "m*x"
+      },
+      {
+       "y": "-x/m",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient of dashed line",
+       "value": "-1/m"
+      },
+      {
+       "label": "product",
+       "value": "m*(-1/m)"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "A perpendicular line",
+     "q": "Find the line through $(6,-1)$ that is perpendicular to $3x-4y=8$. Give integer coefficients.",
+     "start": "You have a point. The other line gives the gradient, once $y$ is alone.",
+     "lines": [
+      {
+       "w": "4y=3x-8\\ \\Rightarrow\\ y=\\dfrac34x-2",
+       "kind": "math",
+       "why": "Make $y$ the subject to read the gradient $\\frac34$."
+      },
+      {
+       "w": "m=-\\dfrac43",
+       "kind": "math",
+       "why": "Turn $\\frac34$ upside down and change the sign. $\\frac34\\times\\left(-\\frac43\\right)=-1$."
+      },
+      {
+       "w": "y+1=-\\dfrac43(x-6)",
+       "kind": "math",
+       "why": "Use the point $(6,-1)$. $y-(-1)=y+1$."
+      },
+      {
+       "w": "3y+3=-4x+24",
+       "kind": "math",
+       "why": "Multiply both sides by 3, then expand."
+      },
+      {
+       "w": "4x+3y=21",
+       "kind": "math",
+       "why": "Collect $x$ and $y$ on one side."
+      }
+     ],
+     "answer": "$4x+3y=21$",
+     "check": "$(6,-1)$ gives $24-3=21$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Perpendicular to gradient $\\frac23$ is $\\frac32$, or $-\\frac23$",
+     "right": "$-\\frac32$",
+     "why": "You need both changes. Multiply the two gradients as a check: the answer must be $-1$."
+    },
+    {
+     "k": "text",
+     "t": "Horizontal and vertical lines are perpendicular, but $m_1m_2=-1$ cannot show it, because the vertical line has no gradient. So if a line is horizontal, a line perpendicular to it is $x=\\text{a number}$."
+    },
+    {
+     "k": "text",
+     "t": "This matters for curves. The normal to a curve at a point is the line through that point at right angles to the tangent there. Once differentiation gives you the tangent’s gradient $m$, the normal has gradient $-\\frac1m$. If the tangent is horizontal, the normal is vertical."
+    },
+    {
+     "k": "def",
+     "term": "Perpendicular bisector",
+     "t": "The line that passes through the midpoint of a segment at right angles to it."
+    },
+    {
+     "k": "example",
+     "title": "Find a perpendicular bisector",
+     "q": "Find the perpendicular bisector of $PQ$, where $P$ is $(-3,1)$ and $Q$ is $(5,-3)$.",
+     "start": "“Bisector” gives a point: the midpoint. “Perpendicular” gives a gradient.",
+     "lines": [
+      {
+       "w": "\\text{midpoint}=\\left(\\dfrac{-3+5}2,\\ \\dfrac{1+(-3)}2\\right)=(1,-1)",
+       "kind": "math",
+       "why": "Average the coordinates."
+      },
+      {
+       "w": "m_{PQ}=\\dfrac{-3-1}{5-(-3)}=\\dfrac{-4}8=-\\dfrac12",
+       "kind": "math",
+       "why": "$Q$ minus $P$."
+      },
+      {
+       "w": "m=2",
+       "kind": "math",
+       "why": "$-\\frac12\\times2=-1$."
+      },
+      {
+       "w": "y+1=2(x-1)\\ \\Rightarrow\\ y=2x-3",
+       "kind": "math",
+       "why": "Use the midpoint, not $P$ or $Q$."
+      }
+     ],
+     "answer": "$y=2x-3$",
+     "check": "$(3,3)$ is on this line. It is $\\sqrt{6^2+2^2}$ from $P$ and $\\sqrt{2^2+6^2}$ from $Q$, which are equal."
+    },
+    {
+     "k": "text",
+     "t": "That check is no accident. Let $M$ be the midpoint of $PQ$, and let $X$ be on the perpendicular bisector. Then $XP^2=XM^2+MP^2$ and $XQ^2=XM^2+MQ^2$ by Pythagoras. Since $MP=MQ$, these are equal. So every point on the perpendicular bisector is the same distance from both ends. Every point with that property is on it too. Circles will use this."
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "title": "Where lines meet, and shapes",
+   "codes": [
+    "1.03a",
+    "1.03b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A point on two lines makes both equations true. So to find where two lines meet, solve their equations together. If the gradients are equal and the lines are different, there is no solution, because they are parallel."
+    },
+    {
+     "k": "example",
+     "title": "Where two lines meet",
+     "q": "Find where $3x+2y=7$ and $x-4y=21$ meet.",
+     "start": "In the second equation $x$ is easy to get alone, so substitute for $x$.",
+     "lines": [
+      {
+       "w": "x=21+4y",
+       "kind": "math",
+       "why": "Add $4y$ to both sides of the second equation."
+      },
+      {
+       "w": "3(21+4y)+2y=7",
+       "kind": "math",
+       "why": "Put this in place of $x$ in the first equation."
+      },
+      {
+       "w": "63+14y=7\\ \\Rightarrow\\ y=-4",
+       "kind": "math",
+       "why": "Expand and collect. $14y=-56$."
+      },
+      {
+       "w": "x=21+4(-4)=5",
+       "kind": "math",
+       "why": "Put $y$ back in."
+      }
+     ],
+     "answer": "$(5,-4)$",
+     "check": "$3\\times5+2\\times(-4)=7$ and $5-4\\times(-4)=21$."
+    },
+    {
+     "k": "text",
+     "t": "Questions about triangles and quadrilaterals use the same three tools: gradient, distance and midpoint."
+    },
+    {
+     "k": "table",
+     "head": [
+      "To show",
+      "Do this"
+     ],
+     "rows": [
+      [
+       "A right angle",
+       "Show that two gradients multiply to $-1$, or that $a^2+b^2=c^2$ for the three sides"
+      ],
+      [
+       "An isosceles triangle",
+       "Show that two sides are equal in length"
+      ],
+      [
+       "A parallelogram",
+       "Show that both pairs of opposite sides have equal gradients"
+      ],
+      [
+       "A rectangle",
+       "Show that it is a parallelogram with one right angle"
+      ],
+      [
+       "An area",
+       "Find a base and the perpendicular height to it. A right angle gives you both"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A right-angled triangle",
+     "q": "$A(-1,2)$, $B(3,4)$ and $C(5,0)$. Show that angle $ABC$ is $90^\\circ$, and find the area of the triangle.",
+     "start": "The angle is at $B$, so use the two lines that meet at $B$.",
+     "lines": [
+      {
+       "w": "m_{AB}=\\dfrac{4-2}{3-(-1)}=\\dfrac12,\\qquad m_{BC}=\\dfrac{0-4}{5-3}=-2",
+       "kind": "math",
+       "why": "Find each gradient."
+      },
+      {
+       "w": "\\dfrac12\\times(-2)=-1",
+       "kind": "math",
+       "why": "So $AB$ and $BC$ are perpendicular, and angle $ABC=90^\\circ$."
+      },
+      {
+       "w": "AB=\\sqrt{4^2+2^2}=\\sqrt{20},\\qquad BC=\\sqrt{2^2+(-4)^2}=\\sqrt{20}",
+       "kind": "math",
+       "why": "The two sides next to the right angle are the base and the height."
+      },
+      {
+       "w": "\\text{Area}=\\dfrac12\\times\\sqrt{20}\\times\\sqrt{20}=10",
+       "kind": "math",
+       "why": "$\\sqrt{20}\\times\\sqrt{20}=20$."
+      }
+     ],
+     "answer": "Area 10 square units",
+     "check": "$AC^2=6^2+(-2)^2=40=20+20$, so Pythagoras agrees."
+    },
+    {
+     "k": "example",
+     "title": "Lengths with a letter in them",
+     "q": "$P$ is $(p,3p)$, where $p>0$. The line through $P$ with gradient $-\\dfrac1p$ meets the $x$-axis at $A$ and the $y$-axis at $B$. Find $PA:PB$ in its simplest form.",
+     "start": "A length needs two end points. So find the equation of the line, then $A$ and $B$, then the lengths. Treat $p$ as a number you do not know.",
+     "lines": [
+      {
+       "w": "y-3p=-\\dfrac1p(x-p)",
+       "kind": "math",
+       "why": "The line through $P$ with the given gradient."
+      },
+      {
+       "w": "A:\\ -3p=-\\dfrac1p(x-p)\\ \\Rightarrow\\ 3p^2=x-p\\ \\Rightarrow\\ x=p+3p^2",
+       "kind": "math",
+       "why": "Put $y=0$, then multiply both sides by $-p$."
+      },
+      {
+       "w": "B:\\ y-3p=-\\dfrac1p(0-p)=1\\ \\Rightarrow\\ y=3p+1",
+       "kind": "math",
+       "why": "Put $x=0$."
+      },
+      {
+       "w": "PA^2=(3p^2)^2+(-3p)^2=9p^4+9p^2=9p^2(p^2+1)",
+       "kind": "math",
+       "why": "From $P(p,3p)$ to $A(p+3p^2,0)$. Factorise, because you are looking for something that cancels."
+      },
+      {
+       "w": "PB^2=(-p)^2+1^2=p^2+1",
+       "kind": "math",
+       "why": "From $P(p,3p)$ to $B(0,3p+1)$."
+      },
+      {
+       "w": "PA^2:PB^2=9p^2:1\\ \\Rightarrow\\ PA:PB=3p:1",
+       "kind": "math",
+       "why": "Divide both parts by $p^2+1$. Then take square roots, using $p>0$."
+      }
+     ],
+     "answer": "$PA:PB=3p:1$",
+     "check": "Try $p=1$. $P(1,3)$, $A(4,0)$ and $B(0,4)$ give $PA=\\sqrt{18}$ and $PB=\\sqrt2$. The ratio is $3:1$."
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "title": "Straight-line models",
+   "codes": [
+    "1.03c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If something changes by the same amount in every unit of time, its graph is a straight line. Then $y=mx+c$ describes it, and both numbers have a meaning."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Part of the model",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Gradient $m$",
+       "The rate of change: how much $y$ changes for each 1 unit of $x$. Its units are “$y$ units per $x$ unit”"
+      ],
+      [
+       "Intercept $c$",
+       "The value of $y$ when $x=0$, often a starting value or a fixed charge"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Build a model from two facts",
+     "q": "A candle burns at a steady rate. It is 19 cm tall after 2 hours and 14.5 cm tall after 5 hours. The model is $L=mt+c$, where $L$ cm is the height after $t$ hours. Find $m$ and $c$, say what each means, and find when the candle burns out.",
+     "start": "Each fact is a point $(t,L)$ on the line: $(2,19)$ and $(5,14.5)$.",
+     "lines": [
+      {
+       "w": "m=\\dfrac{14.5-19}{5-2}=\\dfrac{-4.5}3=-1.5",
+       "kind": "math",
+       "why": "The gradient between the two points."
+      },
+      {
+       "w": "19=-1.5\\times2+c\\ \\Rightarrow\\ c=22",
+       "kind": "math",
+       "why": "Put one point into $L=-1.5t+c$."
+      },
+      {
+       "w": "The candle gets 1.5 cm shorter each hour. It was 22 cm tall when it was lit.",
+       "kind": "text",
+       "why": "State both with units. The words “shorter” and “each hour” explain the minus sign and the rate."
+      },
+      {
+       "w": "0=-1.5t+22\\ \\Rightarrow\\ t=\\dfrac{22}{1.5}\\approx14.7",
+       "kind": "math",
+       "why": "Burnt out means $L=0$."
+      }
+     ],
+     "answer": "$L=-1.5t+22$. It burns out after about 14.7 hours",
+     "check": "$t=5$ gives $-7.5+22=14.5$, the fact that was not used to find $c$."
+    },
+    {
+     "k": "text",
+     "t": "You can also write each fact as an equation, $2m+c=19$ and $5m+c=14.5$. Then solve them together. It is the same work."
+    },
+    {
+     "k": "example",
+     "title": "Two charges, and a free allowance",
+     "q": "Hall A costs £24 plus £20 an hour. Hall B costs £60, which includes the first 2 hours. After that it is £22 for each extra hour. For a booking of $h$ hours, where $h>2$, when do they cost the same?",
+     "start": "Write each cost as a fixed part plus a rate times the hours that are charged.",
+     "lines": [
+      {
+       "w": "A=24+20h",
+       "kind": "math",
+       "why": "Fixed charge plus rate times hours."
+      },
+      {
+       "w": "B=60+22(h-2)=16+22h",
+       "kind": "math",
+       "why": "Only $h-2$ hours are charged at £22, because 2 are included."
+      },
+      {
+       "w": "24+20h=16+22h",
+       "kind": "math",
+       "why": "“Cost the same” means that the two expressions are equal."
+      },
+      {
+       "w": "8=2h\\ \\Rightarrow\\ h=4",
+       "kind": "math",
+       "why": "This is above 2, so the formula for $B$ is allowed here."
+      }
+     ],
+     "answer": "A 4-hour booking costs the same",
+     "check": "$A=24+80=104$ and $B=60+22\\times2=104$, both in pounds."
+    },
+    {
+     "k": "trap",
+     "wrong": "Mixing pence and pounds, such as $40+5t$ for £40 plus 5p a minute",
+     "right": "$40+0.05t$, in pounds",
+     "why": "Choose one unit and turn everything into it before you write the expression."
+    },
+    {
+     "k": "def",
+     "term": "Average rate of change",
+     "t": "Between two values of $x$, the change in $y$ divided by the change in $x$. It is the gradient of the straight line that joins the two points on the graph."
+    },
+    {
+     "k": "example",
+     "title": "Average rate of change on a curve",
+     "q": "The volume of water in a tank is $V=40+3t^2$ litres after $t$ minutes. Find the average rate of change of $V$ from $t=2$ to $t=6$.",
+     "start": "Average rate of change is a gradient between two points, so find the two values of $V$.",
+     "lines": [
+      {
+       "w": "t=2:\\ V=40+12=52,\\qquad t=6:\\ V=40+108=148",
+       "kind": "math",
+       "why": "Substitute both times."
+      },
+      {
+       "w": "\\dfrac{148-52}{6-2}=\\dfrac{96}4=24",
+       "kind": "math",
+       "why": "Change in $V$ over change in $t$."
+      }
+     ],
+     "answer": "24 litres per minute",
+     "check": "From $t=2$ to $t=3$ the volume rises by 15, and from $t=5$ to $t=6$ by 33. 24 is between them."
+    },
+    {
+     "k": "text",
+     "t": "For a straight-line graph every average rate is the same. For a curve it depends on which two points you choose."
+    },
+    {
+     "k": "example",
+     "title": "Read a line whose axes do not start at 0",
+     "q": "A graph shows $Y$ against $X$ as a straight line through $(2,3.1)$ and $(10,4.7)$. The horizontal axis starts at $X=2$. Find $Y$ in terms of $X$.",
+     "start": "The letters are not $x$ and $y$, but the line still has the form $Y=mX+c$. The left edge of this graph is $X=2$, so $c$ cannot be read from it.",
+     "lines": [
+      {
+       "w": "m=\\dfrac{4.7-3.1}{10-2}=\\dfrac{1.6}8=0.2",
+       "kind": "math",
+       "why": "Use the two points."
+      },
+      {
+       "w": "3.1=0.2\\times2+c\\ \\Rightarrow\\ c=2.7",
+       "kind": "math",
+       "why": "Work out where the line would be at $X=0$."
+      }
+     ],
+     "answer": "$Y=0.2X+2.7$",
+     "check": "$X=10$ gives $2+2.7=4.7$."
+    },
+    {
+     "k": "text",
+     "t": "The same steps work whatever is on the axes. Later you will plot a logarithm on the vertical axis, find $m$ and $c$ like this, and only then undo the logarithm."
+    },
+    {
+     "k": "text",
+     "t": "A model is a simplification. A question may ask you to use it, criticise it or compare it with another. To criticise, say what the line predicts and why that cannot be right in this situation."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What to look for",
+      "A sentence that says something"
+     ],
+     "rows": [
+      [
+       "Far outside the data",
+       "“The data only go up to 10 weeks, so the rate may not stay the same after that.”"
+      ],
+      [
+       "Impossible values",
+       "“After 15 hours the model gives a negative height, which is impossible.”"
+      ],
+      [
+       "No limit",
+       "“The line keeps rising, but the tank has a maximum volume.”"
+      ],
+      [
+       "A stated assumption",
+       "“The assumption says that sales fall when the price is high, but this line keeps going up.”"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "title": "The equation of a circle",
+   "codes": [
+    "1.03d"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Circle",
+     "t": "All the points that are a fixed distance from a fixed point. The fixed point is the centre. The fixed distance is the radius."
+    },
+    {
+     "k": "derive",
+     "title": "Turn the definition into an equation",
+     "lines": [
+      {
+       "w": "\\sqrt{(x-a)^2+(y-b)^2}=r",
+       "kind": "math",
+       "why": "Let the centre be $(a,b)$ and the radius $r$. A point $(x,y)$ is on the circle when its distance from the centre is $r$."
+      },
+      {
+       "w": "(x-a)^2+(y-b)^2=r^2",
+       "kind": "math",
+       "why": "Square both sides. Both are positive, so nothing is lost or added."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Circle with centre $(a,b)$ and radius $r$",
+     "tex": "(x-a)^2+(y-b)^2=r^2",
+     "t": "With centre $(0,0)$ this is $x^2+y^2=r^2$. It is not in the formulae booklet.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "Read the centre and radius",
+     "q": "Write down the centre and radius of $(x+5)^2+(y-2)^2=48$.",
+     "start": "Compare each bracket with $x-a$ and $y-b$, and compare 48 with $r^2$.",
+     "lines": [
+      {
+       "w": "(x-(-5))^2+(y-2)^2=48",
+       "kind": "math",
+       "why": "$x+5$ is $x-(-5)$, so $a=-5$."
+      },
+      {
+       "w": "\\text{centre }(-5,2),\\qquad r=\\sqrt{48}=\\sqrt{16\\times3}=4\\sqrt3",
+       "kind": "math",
+       "why": "48 is $r^2$, so take the square root. A radius is positive, so do not write $\\pm$."
+      }
+     ],
+     "answer": "Centre $(-5,2)$, radius $4\\sqrt3$",
+     "check": "The centre is the point that makes both brackets 0."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(x+5)^2+(y-2)^2=48$ has centre $(5,-2)$ and radius 48",
+     "right": "Centre $(-5,2)$ and radius $\\sqrt{48}$",
+     "why": "The signs in the brackets are the opposite of the signs in the centre. The number on the right is the radius squared."
+    },
+    {
+     "k": "example",
+     "title": "From a centre and a point",
+     "q": "A circle has centre $(4,-3)$ and passes through $(-1,9)$. Find its equation.",
+     "start": "You have the centre. The distance from it to any point on the circle is the radius.",
+     "lines": [
+      {
+       "w": "r^2=(-1-4)^2+(9-(-3))^2=25+144=169",
+       "kind": "math",
+       "why": "The equation needs $r^2$, so there is no need for a square root."
+      },
+      {
+       "w": "(x-4)^2+(y+3)^2=169",
+       "kind": "math",
+       "why": "Put in the centre with its signs changed."
+      }
+     ],
+     "answer": "$(x-4)^2+(y+3)^2=169$",
+     "check": "$(-1,9)$ gives $(-5)^2+12^2=169$."
+    },
+    {
+     "k": "graph",
+     "title": "Move a circle",
+     "t": "Drag $a$ and $b$ to move the centre, and $r$ to change the size. The numbers show where the circle meets the vertical line and the horizontal line through its centre. Those four points are enough to draw it by hand.",
+     "x": [
+      -9,
+      9
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -4,
+       "max": 4,
+       "step": 0.5,
+       "value": 2
+      },
+      {
+       "name": "b",
+       "label": "b",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "name": "r",
+       "label": "r",
+       "min": 1,
+       "max": 4,
+       "step": 0.5,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "px": "a+r*cos(t)",
+       "py": "b+r*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "b",
+       "label": "centre"
+      },
+      {
+       "x": "a+r",
+       "y": "b",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "left",
+       "value": "a-r"
+      },
+      {
+       "label": "right",
+       "value": "a+r"
+      },
+      {
+       "label": "bottom",
+       "value": "b-r"
+      },
+      {
+       "label": "top",
+       "value": "b+r"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "Where a circle meets the axes",
+     "q": "Find where $(x-4)^2+(y+3)^2=25$ meets the axes.",
+     "start": "On the $x$-axis $y=0$. On the $y$-axis $x=0$.",
+     "lines": [
+      {
+       "w": "y=0:\\ (x-4)^2+9=25\\ \\Rightarrow\\ (x-4)^2=16",
+       "kind": "math",
+       "why": "$(0+3)^2=9$. Keep the bracket, because it is already a square."
+      },
+      {
+       "w": "x-4=\\pm4\\ \\Rightarrow\\ x=0\\text{ or }x=8",
+       "kind": "math",
+       "why": "Two square roots give two crossings."
+      },
+      {
+       "w": "x=0:\\ 16+(y+3)^2=25\\ \\Rightarrow\\ y+3=\\pm3",
+       "kind": "math",
+       "why": "$(0-4)^2=16$."
+      },
+      {
+       "w": "y=0\\text{ or }y=-6",
+       "kind": "math",
+       "why": "Subtract 3."
+      }
+     ],
+     "answer": "$(0,0)$, $(8,0)$ and $(0,-6)$",
+     "check": "All three are 5 from the centre $(4,-3)$. For example, $(8,0)$ is 4 across and 3 up."
+    },
+    {
+     "k": "text",
+     "t": "To decide whether a point is on, inside or outside a circle, find its squared distance from the centre and compare it with $r^2$. If it is equal, the point is on the circle. If it is smaller, the point is inside. If it is larger, it is outside. To verify that a point is on two curves, test it in both equations."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes both sides are divided by $r^2$, which gives $\\dfrac{(x-a)^2}{r^2}+\\dfrac{(y-b)^2}{r^2}=1$. In a circle both squares are over the same number. So if $\\dfrac{(x-a)^2}{c^2}+\\dfrac{(y-5)^2}{36}=1$ is a circle, then $c^2=36$ and the radius is 6. But $c$ itself can be $6$ or $-6$. If the centre depends on $c$, each value gives its own centre."
+    },
+    {
+     "k": "text",
+     "t": "Later topics write a circle in other ways. A vector equation $|\\mathbf p-\\mathbf c|=r$ says that the distance between the points with position vectors $\\mathbf p$ and $\\mathbf c$ is $r$. So it is a circle with centre $\\mathbf c$ and radius $r$. A pair such as $x=a+r\\cos\\theta$, $y=b+r\\sin\\theta$ is a circle too, because $\\cos^2\\theta+\\sin^2\\theta=1$. An equation in $x$ and $y$ only is called a cartesian equation."
+    }
+   ]
+  },
+  {
+   "id": "complete",
+   "title": "Finding the centre by completing the square",
+   "codes": [
+    "1.03e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Expand $(x-5)^2+(y+2)^2=12$ and you get $x^2+y^2-10x+4y+17=0$. It is the same circle, but the centre is hidden. Completing the square twice brings it back."
+    },
+    {
+     "k": "example",
+     "title": "Centre and radius from the expanded form",
+     "q": "Find the centre and radius of $x^2+y^2-10x+4y+17=0$.",
+     "start": "There are $x^2$ and $y^2$ terms with equal numbers in front. So aim for $(x-a)^2+(y-b)^2=r^2$, and complete the square in $x$ and in $y$.",
+     "lines": [
+      {
+       "w": "x^2-10x=(x-5)^2-25",
+       "kind": "math",
+       "why": "Halve $-10$ to get $-5$. Subtract the 25 that the bracket adds."
+      },
+      {
+       "w": "y^2+4y=(y+2)^2-4",
+       "kind": "math",
+       "why": "Do the same for $y$."
+      },
+      {
+       "w": "(x-5)^2-25+(y+2)^2-4+17=0",
+       "kind": "math",
+       "why": "Put both into the equation. Keep the 17."
+      },
+      {
+       "w": "(x-5)^2+(y+2)^2=12",
+       "kind": "math",
+       "why": "$-25-4+17=-12$. Move it across."
+      },
+      {
+       "w": "\\text{centre }(5,-2),\\qquad r=\\sqrt{12}=2\\sqrt3",
+       "kind": "math",
+       "why": "Read them off."
+      }
+     ],
+     "answer": "Centre $(5,-2)$, radius $2\\sqrt3$",
+     "check": "The centre is minus half of each coefficient. $-\\frac{-10}2=5$ and $-\\frac42=-2$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$(x-5)^2+(y+2)^2+17=0$",
+     "right": "$(x-5)^2-25+(y+2)^2-4+17=0$",
+     "why": "$(x-5)^2$ is 25 more than $x^2-10x$. If you do not subtract the 25, you have changed the equation."
+    },
+    {
+     "k": "example",
+     "title": "Numbers in front, and fractions",
+     "q": "Find the centre and radius of $2x^2+2y^2+6x-10y-1=0$.",
+     "start": "The square needs $x^2$ and $y^2$ alone. So divide every term by 2 first.",
+     "lines": [
+      {
+       "w": "x^2+y^2+3x-5y-\\dfrac12=0",
+       "kind": "math",
+       "why": "Divide the $-1$ by 2 as well."
+      },
+      {
+       "w": "\\left(x+\\dfrac32\\right)^2-\\dfrac94+\\left(y-\\dfrac52\\right)^2-\\dfrac{25}4-\\dfrac12=0",
+       "kind": "math",
+       "why": "Half of 3 is $\\frac32$, and half of $-5$ is $-\\frac52$."
+      },
+      {
+       "w": "\\left(x+\\dfrac32\\right)^2+\\left(y-\\dfrac52\\right)^2=\\dfrac94+\\dfrac{25}4+\\dfrac24=9",
+       "kind": "math",
+       "why": "Over 4 the total is $\\frac{36}4$."
+      },
+      {
+       "w": "\\text{centre }\\left(-\\dfrac32,\\dfrac52\\right),\\qquad r=3",
+       "kind": "math",
+       "why": "Read them off."
+      }
+     ],
+     "answer": "Centre $\\left(-\\frac32,\\frac52\\right)$, radius 3",
+     "check": "The top of the circle should be $\\left(-\\frac32,\\frac{11}2\\right)$. It gives $\\frac92+\\frac{121}2-9-55-1=0$."
+    },
+    {
+     "k": "derive",
+     "title": "The general case",
+     "lines": [
+      {
+       "w": "x^2+y^2+2gx+2fy+c=0",
+       "kind": "math",
+       "why": "The 2s are there to make the halving easy."
+      },
+      {
+       "w": "(x+g)^2-g^2+(y+f)^2-f^2+c=0",
+       "kind": "math",
+       "why": "Complete both squares."
+      },
+      {
+       "w": "(x+g)^2+(y+f)^2=g^2+f^2-c",
+       "kind": "math",
+       "why": "So the centre is $(-g,-f)$ and $r^2=g^2+f^2-c$."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You can quote this, but completing the square is safer and shows your method. The equation of a circle always has equal numbers in front of $x^2$ and $y^2$, and no $xy$ term."
+    },
+    {
+     "k": "text",
+     "t": "Not every equation like this is a circle. The left side of $(x-a)^2+(y-b)^2=\\dots$ is a sum of squares, so it is never negative. If the right side is negative, no points fit. If it is 0, only the centre fits. So a circle needs the right side to be greater than 0."
+    },
+    {
+     "k": "example",
+     "title": "When is it a circle?",
+     "q": "$x^2+y^2+4x-14y+k=0$ is a circle with radius less than 5. Find the possible values of $k$.",
+     "start": "Complete the square to get $r^2$ in terms of $k$. Then write what you know about $r^2$.",
+     "lines": [
+      {
+       "w": "(x+2)^2-4+(y-7)^2-49+k=0",
+       "kind": "math",
+       "why": "Treat $k$ like any other number."
+      },
+      {
+       "w": "(x+2)^2+(y-7)^2=53-k",
+       "kind": "math",
+       "why": "So $r^2=53-k$."
+      },
+      {
+       "w": "53-k>0\\ \\Rightarrow\\ k<53",
+       "kind": "math",
+       "why": "It is a circle only if $r^2>0$."
+      },
+      {
+       "w": "53-k<25\\ \\Rightarrow\\ k>28",
+       "kind": "math",
+       "why": "$r<5$ and $r$ is positive, so $r^2<25$."
+      }
+     ],
+     "answer": "$28<k<53$",
+     "check": "$k=40$ gives $r^2=13$, so $r\\approx3.6$. $k=28$ gives $r=5$ exactly, which is not allowed."
+    },
+    {
+     "k": "example",
+     "title": "A letter in the middle term",
+     "q": "Show that $x^2+y^2-2kx+4y+3k=0$ is a circle for every real value of $k$, and state its centre.",
+     "start": "“For every $k$” means that $r^2$ must be positive whatever $k$ is. So find $r^2$ first.",
+     "lines": [
+      {
+       "w": "(x-k)^2-k^2+(y+2)^2-4+3k=0",
+       "kind": "math",
+       "why": "Half of $-2k$ is $-k$, and its square is $k^2$."
+      },
+      {
+       "w": "(x-k)^2+(y+2)^2=k^2-3k+4",
+       "kind": "math",
+       "why": "So $r^2=k^2-3k+4$."
+      },
+      {
+       "w": "k^2-3k+4=\\left(k-\\dfrac32\\right)^2+\\dfrac74",
+       "kind": "math",
+       "why": "Complete the square again, this time in $k$. $4-\\frac94=\\frac74$."
+      },
+      {
+       "w": "A square is never negative, so $r^2\\ge\\frac74>0$ for every $k$. So it is always a circle, with centre $(k,-2)$.",
+       "kind": "text",
+       "why": "Finish with the statement you were asked to show."
+      }
+     ],
+     "answer": "Centre $(k,-2)$, and $r^2$ is always positive",
+     "check": "$k=0$ gives $x^2+(y+2)^2=4$, a circle of radius 2."
+    },
+    {
+     "k": "text",
+     "t": "If a question gives a condition on the radius, turn it into an inequality for $r^2$ in the same way. It may be a quadratic inequality. Solve that from a sketch."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Finding a circle from points on it",
+   "codes": [
+    "1.03d",
+    "1.03f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A circle’s equation needs a centre and a radius. Questions often give you points, and you have to find those two things."
+    },
+    {
+     "k": "example",
+     "title": "From the ends of a diameter",
+     "q": "$A(-1,6)$ and $B(4,3)$ are the ends of a diameter. Find the equation of the circle in the form $x^2+y^2+ax+by+c=0$, where $a$, $b$ and $c$ are integers.",
+     "start": "The centre is in the middle of any diameter. The radius is half of its length.",
+     "lines": [
+      {
+       "w": "\\text{centre}=\\left(\\dfrac{-1+4}2,\\ \\dfrac{6+3}2\\right)=\\left(\\dfrac32,\\dfrac92\\right)",
+       "kind": "math",
+       "why": "Midpoint of $AB$."
+      },
+      {
+       "w": "AB^2=5^2+(-3)^2=34",
+       "kind": "math",
+       "why": "This is the diameter squared."
+      },
+      {
+       "w": "r=\\dfrac{AB}2\\ \\Rightarrow\\ r^2=\\dfrac{34}4",
+       "kind": "math",
+       "why": "Halving a length divides its square by 4."
+      },
+      {
+       "w": "\\left(x-\\dfrac32\\right)^2+\\left(y-\\dfrac92\\right)^2=\\dfrac{34}4",
+       "kind": "math",
+       "why": "Centre and radius into the equation."
+      },
+      {
+       "w": "x^2-3x+\\dfrac94+y^2-9y+\\dfrac{81}4-\\dfrac{34}4=0",
+       "kind": "math",
+       "why": "Expand each bracket with its middle term."
+      },
+      {
+       "w": "x^2+y^2-3x-9y+14=0",
+       "kind": "math",
+       "why": "$\\frac{9+81-34}4=\\frac{56}4=14$."
+      }
+     ],
+     "answer": "$x^2+y^2-3x-9y+14=0$",
+     "check": "$A$ gives $1+36+3-54+14=0$. $B$ gives $16+9-12-27+14=0$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$AB^2=34$, so $r^2=34$ or $r^2=17$",
+     "right": "$r^2=\\frac{34}4$",
+     "why": "$AB$ is the diameter. $\\left(\\frac{AB}2\\right)^2=\\frac{AB^2}4$, because the 2 is squared as well."
+    },
+    {
+     "k": "text",
+     "t": "Next, a circle fact you will know from GCSE. Coordinates prove it."
+    },
+    {
+     "k": "derive",
+     "title": "The angle in a semicircle is a right angle",
+     "lines": [
+      {
+       "w": "Put the centre at the origin, so that the diameter runs from $A(-r,0)$ to $B(r,0)$. Let $P(x,y)$ be any other point on the circle.",
+       "kind": "text",
+       "why": "Any circle can be placed like this without changing its angles."
+      },
+      {
+       "w": "m_{AP}\\times m_{BP}=\\dfrac{y}{x+r}\\times\\dfrac{y}{x-r}=\\dfrac{y^2}{x^2-r^2}",
+       "kind": "math",
+       "why": "Multiply the gradients of the two lines that meet at $P$."
+      },
+      {
+       "w": "x^2+y^2=r^2\\ \\Rightarrow\\ x^2-r^2=-y^2",
+       "kind": "math",
+       "why": "$P$ is on the circle."
+      },
+      {
+       "w": "m_{AP}\\times m_{BP}=\\dfrac{y^2}{-y^2}=-1",
+       "kind": "math",
+       "why": "So $AP$ and $BP$ are perpendicular. When $P$ is directly above or below $A$ or $B$ it is $A$ or $B$ itself, which is excluded."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Angle in a semicircle",
+     "tex": "AB\\text{ is a diameter and }P\\text{ is on the circle}\\ \\Rightarrow\\ \\angle APB=90^\\circ",
+     "t": "The reverse is true too. If $\\angle APB=90^\\circ$, then $P$ is on the circle that has $AB$ as a diameter.",
+     "status": "learn"
+    },
+    {
+     "k": "graph",
+     "title": "The angle at the edge",
+     "t": "$AB$ is a diameter. Drag $P$ round the circle. The two gradients keep changing, but their product stays at $-1$, so the angle at $P$ stays at $90^\\circ$.",
+     "x": [
+      -7,
+      7
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "position",
+       "min": 0.3,
+       "max": 2.8,
+       "step": 0.1,
+       "value": 1.1
+      }
+     ],
+     "curves": [
+      {
+       "px": "4*cos(t)",
+       "py": "4*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      },
+      {
+       "px": "-4*cos(t)",
+       "py": "0",
+       "t": [
+        0,
+        3.1416
+       ],
+       "dash": true
+      },
+      {
+       "px": "-4+(4*cos(q)+4)*t",
+       "py": "4*sin(q)*t",
+       "t": [
+        0,
+        1
+       ]
+      },
+      {
+       "px": "4+(4*cos(q)-4)*t",
+       "py": "4*sin(q)*t",
+       "t": [
+        0,
+        1
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "4*cos(q)",
+       "y": "4*sin(q)",
+       "label": "P"
+      },
+      {
+       "x": "-4",
+       "y": "0",
+       "label": "A"
+      },
+      {
+       "x": "4",
+       "y": "0",
+       "label": "B"
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient AP",
+       "value": "sin(q)/(cos(q)+1)"
+      },
+      {
+       "label": "gradient BP",
+       "value": "sin(q)/(cos(q)-1)"
+      },
+      {
+       "label": "product",
+       "value": "sin(q)^2/(cos(q)^2-1)"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "Use the right angle",
+     "q": "$A(1,2)$ and $B(9,6)$ are the ends of a diameter. $P(p,8)$ is on the circle. Find the possible values of $p$.",
+     "start": "$P$ is on the circle and $AB$ is a diameter, so angle $APB$ is $90^\\circ$. Pythagoras then gives $AP^2+BP^2=AB^2$.",
+     "lines": [
+      {
+       "w": "AP^2=(p-1)^2+6^2,\\qquad BP^2=(p-9)^2+2^2",
+       "kind": "math",
+       "why": "Squared distances, so no roots are needed."
+      },
+      {
+       "w": "AB^2=8^2+4^2=80",
+       "kind": "math",
+       "why": "$AB$ is opposite the right angle, so it is the longest side."
+      },
+      {
+       "w": "(p-1)^2+36+(p-9)^2+4=80",
+       "kind": "math",
+       "why": "Pythagoras’ theorem."
+      },
+      {
+       "w": "2p^2-20p+122=80\\ \\Rightarrow\\ p^2-10p+21=0",
+       "kind": "math",
+       "why": "$1+36+81+4=122$. Subtract 80, then divide by 2."
+      },
+      {
+       "w": "(p-3)(p-7)=0\\ \\Rightarrow\\ p=3\\text{ or }p=7",
+       "kind": "math",
+       "why": "Factorise."
+      }
+     ],
+     "answer": "$p=3$ or $p=7$",
+     "check": "For $P(3,8)$ the gradients are $\\frac62=3$ and $\\frac{2}{-6}=-\\frac13$. Their product is $-1$."
+    },
+    {
+     "k": "text",
+     "t": "Pythagoras has an advantage over gradients. It still works in three dimensions, where a line has no single gradient."
+    },
+    {
+     "k": "text",
+     "t": "Now suppose you have three points and no diameter. The centre is the same distance from all of them. So it lies on the perpendicular bisector of the segment joining any two of them. Two bisectors cross at the centre."
+    },
+    {
+     "k": "example",
+     "title": "Three points on a circle",
+     "q": "Find the equation of the circle through $A(5,5)$, $B(-2,4)$ and $C(5,-3)$.",
+     "start": "Find two perpendicular bisectors. $AC$ is vertical, so its bisector is easy. Use $AB$ for the other.",
+     "lines": [
+      {
+       "w": "AC:\\ \\text{midpoint }(5,1)\\ \\Rightarrow\\ y=1",
+       "kind": "math",
+       "why": "$AC$ is vertical, so its perpendicular bisector is horizontal."
+      },
+      {
+       "w": "AB:\\ \\text{midpoint }\\left(\\dfrac32,\\dfrac92\\right),\\quad m_{AB}=\\dfrac{4-5}{-2-5}=\\dfrac17",
+       "kind": "math",
+       "why": "Midpoint and gradient."
+      },
+      {
+       "w": "y-\\dfrac92=-7\\left(x-\\dfrac32\\right)\\ \\Rightarrow\\ y=15-7x",
+       "kind": "math",
+       "why": "Perpendicular gradient $-7$, through the midpoint. $\\frac92+\\frac{21}2=15$."
+      },
+      {
+       "w": "1=15-7x\\ \\Rightarrow\\ x=2",
+       "kind": "math",
+       "why": "The centre is on both bisectors, so it is $(2,1)$."
+      },
+      {
+       "w": "r^2=(5-2)^2+(5-1)^2=25",
+       "kind": "math",
+       "why": "The distance from the centre to $A$."
+      },
+      {
+       "w": "(x-2)^2+(y-1)^2=25",
+       "kind": "math",
+       "why": "Write the equation."
+      }
+     ],
+     "answer": "$(x-2)^2+(y-1)^2=25$",
+     "check": "$B$ gives $(-4)^2+3^2=25$. $C$ gives $3^2+(-4)^2=25$."
+    },
+    {
+     "k": "text",
+     "t": "There is a quicker way when two of the sides are perpendicular. If angle $ABC$ is $90^\\circ$, then $AC$ is a diameter, so its midpoint is the centre. You must show the right angle first. Saying that $AC$ looks like a diameter earns nothing."
+    }
+   ]
+  },
+  {
+   "id": "lines-circles",
+   "title": "A line and a circle",
+   "codes": [
+    "1.03f",
+    "1.03d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A line can cross a circle twice, touch it once or miss it. Points where they meet fit both equations. So substitute the line into the circle. You get a quadratic, and its discriminant $b^2-4ac$ counts the points."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The quadratic",
+      "The picture",
+      "The word"
+     ],
+     "rows": [
+      [
+       "$b^2-4ac>0$, two different roots",
+       "The line cuts the circle at two points",
+       "The part between them is a chord"
+      ],
+      [
+       "$b^2-4ac=0$, one repeated root",
+       "The line touches the circle at one point",
+       "The line is a tangent"
+      ],
+      [
+       "$b^2-4ac<0$, no real roots",
+       "The line does not meet the circle",
+       ""
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Find the meeting points",
+     "q": "The line $x+y=8$ meets the circle $x^2+y^2-4x+2y-20=0$ at $A$ and $B$. Find $A$, $B$ and the exact length $AB$.",
+     "start": "Get $y$ alone in the line, then put it in place of every $y$ in the circle.",
+     "lines": [
+      {
+       "w": "y=8-x",
+       "kind": "math",
+       "why": "The line is the easier equation to rearrange."
+      },
+      {
+       "w": "x^2+(8-x)^2-4x+2(8-x)-20=0",
+       "kind": "math",
+       "why": "Use brackets each time $y$ is replaced."
+      },
+      {
+       "w": "x^2+64-16x+x^2-4x+16-2x-20=0",
+       "kind": "math",
+       "why": "$(8-x)^2=64-16x+x^2$."
+      },
+      {
+       "w": "2x^2-22x+60=0\\ \\Rightarrow\\ x^2-11x+30=0",
+       "kind": "math",
+       "why": "Collect terms, then divide by 2."
+      },
+      {
+       "w": "(x-5)(x-6)=0\\ \\Rightarrow\\ x=5\\text{ or }x=6",
+       "kind": "math",
+       "why": "Factorise."
+      },
+      {
+       "w": "A(5,3),\\quad B(6,2)",
+       "kind": "math",
+       "why": "Use the line $y=8-x$ to find each $y$."
+      },
+      {
+       "w": "AB=\\sqrt{1^2+(-1)^2}=\\sqrt2",
+       "kind": "math",
+       "why": "Distance between the two points."
+      }
+     ],
+     "answer": "$(5,3)$ and $(6,2)$, with $AB=\\sqrt2$",
+     "check": "In the circle, $(6,2)$ gives $36+4-24+4-20=0$."
+    },
+    {
+     "k": "graph",
+     "title": "Slide a line across a circle",
+     "t": "The circle is $x^2+y^2=20$ and the line is $y=2x+k$. Drag $k$. The line touches the circle when the discriminant is 0, at $k=10$ and $k=-10$. The marked point is where the line is nearest to the centre. When there is a chord, it is the midpoint of the chord.",
+     "x": [
+      -12,
+      12
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": -14,
+       "max": 14,
+       "step": 1,
+       "value": 5
+      }
+     ],
+     "curves": [
+      {
+       "px": "sqrt(20)*cos(t)",
+       "py": "sqrt(20)*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      },
+      {
+       "y": "2*x+k"
+      }
+     ],
+     "points": [
+      {
+       "x": "-2*k/5",
+       "y": "k/5",
+       "label": ""
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "label": "C"
+      }
+     ],
+     "read": [
+      {
+       "label": "discriminant",
+       "value": "400-4*k^2"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "When does it touch, and when does it miss?",
+     "q": "Find the values of $k$ for which $y=2x+k$ is a tangent to $x^2+y^2=20$, and those for which it does not meet the circle.",
+     "start": "Both questions are about how many points there are. So substitute and use the discriminant.",
+     "lines": [
+      {
+       "w": "x^2+(2x+k)^2=20",
+       "kind": "math",
+       "why": "Substitute the line."
+      },
+      {
+       "w": "5x^2+4kx+(k^2-20)=0",
+       "kind": "math",
+       "why": "$(2x+k)^2=4x^2+4kx+k^2$. Collect by powers of $x$."
+      },
+      {
+       "w": "b^2-4ac=(4k)^2-4\\times5\\times(k^2-20)=400-4k^2",
+       "kind": "math",
+       "why": "$16k^2-20k^2+400$. The letter $k$ stays in, and $x$ does not appear."
+      },
+      {
+       "w": "400-4k^2=0\\ \\Rightarrow\\ k=\\pm10",
+       "kind": "math",
+       "why": "One repeated root, so a tangent."
+      },
+      {
+       "w": "400-4k^2<0\\ \\Rightarrow\\ k^2>100\\ \\Rightarrow\\ k<-10\\text{ or }k>10",
+       "kind": "math",
+       "why": "No real roots, so the line misses."
+      }
+     ],
+     "answer": "Tangent when $k=\\pm10$. No meeting when $k<-10$ or $k>10$",
+     "check": "At $k=10$ the quadratic is $5x^2+40x+80=5(x+4)^2$, which has one repeated root."
+    },
+    {
+     "k": "example",
+     "title": "An unknown gradient",
+     "q": "The line $y=mx-1$ does not meet the circle $(x-4)^2+(y-1)^2=4$. Find the possible values of $m$.",
+     "start": "“Does not meet” means that the quadratic has no real roots.",
+     "lines": [
+      {
+       "w": "(x-4)^2+(mx-2)^2=4",
+       "kind": "math",
+       "why": "$y-1=mx-1-1=mx-2$."
+      },
+      {
+       "w": "x^2-8x+16+m^2x^2-4mx+4=4",
+       "kind": "math",
+       "why": "Expand both brackets."
+      },
+      {
+       "w": "(1+m^2)x^2-(8+4m)x+16=0",
+       "kind": "math",
+       "why": "Collect. Here $a=1+m^2$, $b=-(8+4m)$ and $c=16$."
+      },
+      {
+       "w": "(8+4m)^2-4(1+m^2)(16)<0",
+       "kind": "math",
+       "why": "$b^2-4ac<0$. Squaring $b$ removes its minus sign."
+      },
+      {
+       "w": "64+64m+16m^2-64-64m^2<0",
+       "kind": "math",
+       "why": "Expand."
+      },
+      {
+       "w": "64m-48m^2<0\\ \\Rightarrow\\ 16m(4-3m)<0",
+       "kind": "math",
+       "why": "Collect, then factorise."
+      },
+      {
+       "w": "m<0\\ \\text{ or }\\ m>\\dfrac43",
+       "kind": "math",
+       "why": "The roots are $0$ and $\\frac43$. The graph of $16m(4-3m)$ is a $\\cap$ shape, so it is below 0 outside them."
+      }
+     ],
+     "answer": "$m<0$ or $m>\\frac43$",
+     "check": "At $m=0$ the line is $y=-1$. The lowest point of the circle is $(4,-1)$, so it touches there, as it should."
+    },
+    {
+     "k": "text",
+     "t": "If a question asks for a geometrical meaning, describe the line and the circle. “The discriminant is negative” is algebra. “The line does not meet the circle” is geometry. The circle is still there, so do not call the case impossible."
+    }
+   ]
+  },
+  {
+   "id": "chords",
+   "title": "Chords and the centre",
+   "codes": [
+    "1.03f"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Chord",
+     "t": "A line segment that joins two points on a circle."
+    },
+    {
+     "k": "derive",
+     "title": "The perpendicular from the centre cuts a chord in half",
+     "lines": [
+      {
+       "w": "Let $AB$ be a chord and $C$ the centre. Let $M$ be the point on $AB$ where $CM$ is perpendicular to $AB$.",
+       "kind": "text",
+       "why": "This makes two right-angled triangles, $CMA$ and $CMB$."
+      },
+      {
+       "w": "AM^2=CA^2-CM^2=r^2-CM^2",
+       "kind": "math",
+       "why": "Pythagoras in $CMA$. $CA$ is a radius."
+      },
+      {
+       "w": "BM^2=CB^2-CM^2=r^2-CM^2",
+       "kind": "math",
+       "why": "Pythagoras in $CMB$. $CB$ is a radius too."
+      },
+      {
+       "w": "AM=BM",
+       "kind": "math",
+       "why": "Both squares are equal and both lengths are positive. So $M$ is the midpoint."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Centre and chord",
+     "tex": "CM\\perp AB\\ \\Leftrightarrow\\ M\\text{ is the midpoint of }AB\\qquad AM^2=r^2-CM^2",
+     "t": "It works both ways: the line from the centre to the midpoint of a chord is perpendicular to the chord. Here the chord is not a diameter. The triangle $CMA$ connects the radius, the distance to the chord and half of the chord.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "From the midpoint to the chord",
+     "q": "A circle has centre $C(3,-2)$ and radius $\\sqrt{40}$. $M(5,2)$ is the midpoint of the chord $AB$. Find the equation of the line $AB$ and the length $AB$.",
+     "start": "$CM$ is perpendicular to $AB$. That gives the gradient of $AB$, and a right-angled triangle for the length.",
+     "lines": [
+      {
+       "w": "m_{CM}=\\dfrac{2-(-2)}{5-3}=2\\ \\Rightarrow\\ m_{AB}=-\\dfrac12",
+       "kind": "math",
+       "why": "The line from the centre to the midpoint of a chord is perpendicular to the chord."
+      },
+      {
+       "w": "y-2=-\\dfrac12(x-5)\\ \\Rightarrow\\ x+2y=9",
+       "kind": "math",
+       "why": "$M$ is on $AB$. Multiply by 2 and collect."
+      },
+      {
+       "w": "CM^2=2^2+4^2=20",
+       "kind": "math",
+       "why": "The squared distance from the centre to the chord."
+      },
+      {
+       "w": "AM^2=40-20=20",
+       "kind": "math",
+       "why": "$AM^2=r^2-CM^2$."
+      },
+      {
+       "w": "AB=2\\sqrt{20}=4\\sqrt5",
+       "kind": "math",
+       "why": "$AB$ is twice $AM$."
+      }
+     ],
+     "answer": "$x+2y=9$ and $AB=4\\sqrt5$",
+     "check": "$(9,0)$ and $(1,4)$ are on the line and the circle. The distance between them is $\\sqrt{64+16}=\\sqrt{80}=4\\sqrt5$."
+    },
+    {
+     "k": "text",
+     "t": "So there are two ways to find the length of a chord. Find $A$ and $B$ and use the distance formula, or use the triangle $CMA$. When a letter is involved, the triangle is usually shorter."
+    },
+    {
+     "k": "example",
+     "title": "A chord with an unknown circle",
+     "q": "The line $y=2x$ cuts the circle $x^2+y^2-10x+k=0$ at $A$ and $B$. The centre is $C$. (a) Show that $AB=2\\sqrt{5-k}$. (b) Find the area of triangle $ABC$ when $k=1$. (c) Describe what happens when $k=5$ and when $k=10$.",
+     "start": "Plan first. The midpoint $M$ of $AB$ gives the height $CM$, and the triangle $CMA$ gives $AM$.",
+     "lines": [
+      {
+       "w": "(x-5)^2+y^2=25-k\\ \\Rightarrow\\ C(5,0),\\ r^2=25-k",
+       "kind": "math",
+       "why": "Complete the square."
+      },
+      {
+       "w": "x^2+(2x)^2-10x+k=0\\ \\Rightarrow\\ 5x^2-10x+k=0",
+       "kind": "math",
+       "why": "Substitute the line to find $A$ and $B$."
+      },
+      {
+       "w": "x_M=\\dfrac12\\left(\\dfrac{10+\\sqrt{100-20k}}{10}+\\dfrac{10-\\sqrt{100-20k}}{10}\\right)=1",
+       "kind": "math",
+       "why": "Average the two roots from the quadratic formula. The square roots cancel. So $M$ is $(1,2)$, because it is on $y=2x$."
+      },
+      {
+       "w": "CM^2=(5-1)^2+(0-2)^2=20",
+       "kind": "math",
+       "why": "$CM$ is perpendicular to $AB$, because $M$ is the midpoint of a chord."
+      },
+      {
+       "w": "AM^2=(25-k)-20=5-k",
+       "kind": "math",
+       "why": "$AM^2=r^2-CM^2$."
+      },
+      {
+       "w": "AB=2AM=2\\sqrt{5-k}",
+       "kind": "math",
+       "why": "This is the printed result, so part (a) is finished."
+      },
+      {
+       "w": "k=1:\\ \\text{Area}=\\dfrac12\\times AB\\times CM=\\dfrac12\\times4\\times2\\sqrt5=4\\sqrt5",
+       "kind": "math",
+       "why": "$AB=2\\sqrt4=4$ and $CM=\\sqrt{20}=2\\sqrt5$."
+      },
+      {
+       "w": "When $k=5$, $AB=0$. $A$ and $B$ are the same point, so the line is a tangent to the circle.",
+       "kind": "text",
+       "why": "Say what the line and the circle do."
+      },
+      {
+       "w": "When $k=10$, $5-k$ is negative, so there are no real points $A$ and $B$. The line does not meet the circle.",
+       "kind": "text",
+       "why": "The circle still exists, because $r^2=25-10=15$ is positive."
+      }
+     ],
+     "answer": "(b) $4\\sqrt5$. (c) Tangent when $k=5$, no meeting when $k=10$",
+     "check": "At $k=0$ the line meets the circle at $(0,0)$ and $(2,4)$. The distance is $\\sqrt{20}=2\\sqrt5$, which matches $2\\sqrt{5-0}$."
+    }
+   ]
+  },
+  {
+   "id": "tangents",
+   "title": "Tangents to a circle",
+   "codes": [
+    "1.03f",
+    "1.03b"
+   ],
+   "blocks": [
+    {
+     "k": "derive",
+     "title": "Why the radius is perpendicular to the tangent",
+     "lines": [
+      {
+       "w": "A tangent touches the circle at one point $T$. Every other point on the tangent is outside the circle.",
+       "kind": "text",
+       "why": "A line that had a point inside the circle would have to cross it twice."
+      },
+      {
+       "w": "So every other point on the tangent is further than $r$ from the centre $C$. So $T$ is the point on the line that is nearest to $C$.",
+       "kind": "text",
+       "why": "$CT=r$, and all the others are further away."
+      },
+      {
+       "w": "The shortest route from a point to a line is the perpendicular one. So $CT$ is perpendicular to the tangent.",
+       "kind": "text",
+       "why": "Any other route is the longest side of a right-angled triangle that has the perpendicular as a shorter side."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Radius and tangent",
+     "tex": "CT\\perp\\text{tangent at }T",
+     "t": "So you can find a tangent to a circle without differentiating.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "The tangent at a point",
+     "q": "$P(7,1)$ is on the circle $(x-2)^2+(y+1)^2=29$. Find the equation of the tangent at $P$.",
+     "start": "You have a point. For the gradient, find the gradient of the radius and use the perpendicular rule.",
+     "lines": [
+      {
+       "w": "C=(2,-1),\\qquad m_{CP}=\\dfrac{1-(-1)}{7-2}=\\dfrac25",
+       "kind": "math",
+       "why": "Read the centre, then find the gradient of the radius."
+      },
+      {
+       "w": "m=-\\dfrac52",
+       "kind": "math",
+       "why": "The tangent is perpendicular to the radius."
+      },
+      {
+       "w": "y-1=-\\dfrac52(x-7)",
+       "kind": "math",
+       "why": "The line through $P$."
+      },
+      {
+       "w": "5x+2y=37",
+       "kind": "math",
+       "why": "Multiply by 2: $2y-2=-5x+35$."
+      }
+     ],
+     "answer": "$5x+2y=37$",
+     "check": "$(7,1)$ gives $35+2=37$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the gradient of the radius as the gradient of the tangent",
+     "right": "Change it with $m_1m_2=-1$ first",
+     "why": "Sketch the circle and the point. The radius goes in to the centre, and the tangent goes across it."
+    },
+    {
+     "k": "example",
+     "title": "Points where the tangent has a given gradient",
+     "q": "Find the points on $(x-1)^2+(y+2)^2=45$ where the tangent has gradient 2.",
+     "start": "At such a point the radius has gradient $-\\frac12$. So the points are on the line through the centre with that gradient.",
+     "lines": [
+      {
+       "w": "y+2=-\\dfrac12(x-1)",
+       "kind": "math",
+       "why": "The line through the centre $(1,-2)$ with gradient $-\\frac12$."
+      },
+      {
+       "w": "(x-1)^2+\\dfrac14(x-1)^2=45",
+       "kind": "math",
+       "why": "Substitute for $y+2$. $\\left(-\\frac12\\right)^2=\\frac14$."
+      },
+      {
+       "w": "\\dfrac54(x-1)^2=45\\ \\Rightarrow\\ (x-1)^2=36",
+       "kind": "math",
+       "why": "Multiply by 4, then divide by 5."
+      },
+      {
+       "w": "x=7\\text{ or }x=-5",
+       "kind": "math",
+       "why": "$x-1=\\pm6$."
+      },
+      {
+       "w": "y=-2-\\dfrac12\\times6=-5\\quad\\text{or}\\quad y=-2+3=1",
+       "kind": "math",
+       "why": "Use the line, not the circle, so that each $x$ gets the correct $y$."
+      }
+     ],
+     "answer": "$(7,-5)$ and $(-5,1)$",
+     "check": "They are the two ends of a diameter. Their midpoint is $(1,-2)$, the centre."
+    },
+    {
+     "k": "text",
+     "t": "From a point $P$ outside the circle you can draw two tangents, touching at $S$ and $T$. The angles at $S$ and $T$ are right angles. The triangles $PSC$ and $PTC$ have the same longest side $PC$, and $CS=CT=r$. So they are identical. This gives $PS=PT$, and $PC$ cuts the angle between the tangents in half."
+    },
+    {
+     "k": "example",
+     "title": "Tangents from an outside point",
+     "q": "Tangents are drawn from $P(0,10)$ to the circle $x^2+y^2=20$. They touch it at $S$ and $T$. (a) Find the equations of the tangents. (b) Find the length $PT$. (c) Find $\\tan\\angle CPT$, where $C$ is the centre.",
+     "start": "You do not know the points of contact. So write a line through $P$ with an unknown gradient, and use the discriminant. For the length, use the right angle at $T$.",
+     "lines": [
+      {
+       "w": "y=mx+10",
+       "kind": "math",
+       "why": "Every line through $P$ that is not vertical."
+      },
+      {
+       "w": "x^2+(mx+10)^2=20\\ \\Rightarrow\\ (1+m^2)x^2+20mx+80=0",
+       "kind": "math",
+       "why": "Substitute and collect."
+      },
+      {
+       "w": "(20m)^2-4(1+m^2)(80)=0",
+       "kind": "math",
+       "why": "A tangent gives equal roots."
+      },
+      {
+       "w": "400m^2-320-320m^2=0\\ \\Rightarrow\\ m^2=4\\ \\Rightarrow\\ m=\\pm2",
+       "kind": "math",
+       "why": "$80m^2=320$."
+      },
+      {
+       "w": "y=2x+10\\quad\\text{and}\\quad y=-2x+10",
+       "kind": "math",
+       "why": "One tangent for each value."
+      },
+      {
+       "w": "PT^2=PC^2-r^2=100-20=80\\ \\Rightarrow\\ PT=4\\sqrt5",
+       "kind": "math",
+       "why": "The right angle is at $T$, so $PC$ is the longest side."
+      },
+      {
+       "w": "\\tan\\angle CPT=\\dfrac{CT}{PT}=\\dfrac{\\sqrt{20}}{\\sqrt{80}}=\\dfrac12",
+       "kind": "math",
+       "why": "Opposite over adjacent in triangle $CPT$."
+      }
+     ],
+     "answer": "(a) $y=\\pm2x+10$. (b) $4\\sqrt5$. (c) $\\frac12$",
+     "check": "$y=2x+10$ gives $5x^2+40x+80=5(x+4)^2=0$. So it touches at $(-4,2)$, and the distance from $(0,10)$ is $\\sqrt{16+64}=\\sqrt{80}$."
+    },
+    {
+     "k": "text",
+     "t": "The angle between the two tangents is twice $\\angle CPT$. A formula from trigonometry, met later, turns $\\tan\\angle CPT$ into the exact tangent of the double angle."
+    },
+    {
+     "k": "text",
+     "t": "For other curves the idea is similar. Write the equation of the tangent at a general point of the curve. If the tangent must pass through $(2,6)$, put $x=2$ and $y=6$ into that equation. What you get is an equation for the point of contact."
+    }
+   ]
+  },
+  {
+   "id": "two-circles",
+   "title": "Two circles",
+   "codes": [
+    "1.03f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "How two circles meet depends on three lengths: the distance $d$ between the centres, and the radii $r_1$ and $r_2$. Picture the straight line that joins the centres."
+    },
+    {
+     "k": "derive",
+     "title": "When do they touch?",
+     "lines": [
+      {
+       "w": "Outside each other: go $r_1$ from one centre to the point where they touch, then $r_2$ on to the other centre. So $d=r_1+r_2$.",
+       "kind": "text",
+       "why": "At the point where they touch, both radii are perpendicular to the same tangent. So the centres and this point are on one straight line."
+      },
+      {
+       "w": "One inside the other: go the larger radius out to the point where they touch, then the smaller radius back. So $d$ is the larger radius minus the smaller.",
+       "kind": "text",
+       "why": "Both centres are now on the same side of the point."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Distance between the centres",
+      "Picture"
+     ],
+     "rows": [
+      [
+       "$d>r_1+r_2$",
+       "Apart, with no meeting"
+      ],
+      [
+       "$d=r_1+r_2$",
+       "Touch at one point, outside each other"
+      ],
+      [
+       "Between $r_1-r_2$ and $r_1+r_2$, where $r_1\\ge r_2$",
+       "Cross at two points"
+      ],
+      [
+       "$d=r_1-r_2$, and this is not 0",
+       "Touch at one point, one inside the other"
+      ],
+      [
+       "$d<r_1-r_2$",
+       "One completely inside the other, with no meeting"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Slide one circle past another",
+     "t": "The radii are 4 and 2. Drag $d$, the distance between the centres. The circles touch at $d=6$ and at $d=2$. They cross for every value between.",
+     "x": [
+      -6,
+      11
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "params": [
+      {
+       "name": "d",
+       "label": "d",
+       "min": 0,
+       "max": 8,
+       "step": 0.25,
+       "value": 5
+      }
+     ],
+     "curves": [
+      {
+       "px": "4*cos(t)",
+       "py": "4*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      },
+      {
+       "px": "d+2*cos(t)",
+       "py": "2*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      },
+      {
+       "x": "d",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "sum of radii",
+       "value": "6"
+      },
+      {
+       "label": "difference of radii",
+       "value": "2"
+      }
+     ],
+     "equal": true
+    },
+    {
+     "k": "example",
+     "title": "Show that two circles touch",
+     "q": "Show that $(x+2)^2+(y-1)^2=16$ and $(x-7)^2+(y-13)^2=121$ touch, and find the point where they touch.",
+     "start": "Compare the distance between the centres with the radii.",
+     "lines": [
+      {
+       "w": "\\text{centres }(-2,1)\\text{ and }(7,13),\\qquad\\text{radii }4\\text{ and }11",
+       "kind": "math",
+       "why": "Read them from the equations. Take square roots for the radii."
+      },
+      {
+       "w": "d=\\sqrt{9^2+12^2}=\\sqrt{225}=15",
+       "kind": "math",
+       "why": "The distance between the centres."
+      },
+      {
+       "w": "4+11=15",
+       "kind": "math",
+       "why": "$d=r_1+r_2$, so the circles touch, outside each other."
+      },
+      {
+       "w": "\\left(-2+\\dfrac4{15}\\times9,\\ 1+\\dfrac4{15}\\times12\\right)=\\left(\\dfrac25,\\dfrac{21}5\\right)",
+       "kind": "math",
+       "why": "The point is 4 along the line of length 15 from the first centre. So take $\\frac4{15}$ of the whole step."
+      }
+     ],
+     "answer": "They touch at $\\left(\\frac25,\\frac{21}5\\right)$",
+     "check": "In the first circle, $\\left(\\frac{12}5\\right)^2+\\left(\\frac{16}5\\right)^2=\\frac{144+256}{25}=16$."
+    },
+    {
+     "k": "example",
+     "title": "Find the range for a radius",
+     "q": "A circle has centre $(1,2)$ and radius 3. Another has centre $(9,8)$ and radius $R$. For which values of $R$ do they meet at two points?",
+     "start": "Find $d$. Then use the condition for crossing at two points.",
+     "lines": [
+      {
+       "w": "d=\\sqrt{8^2+6^2}=10",
+       "kind": "math",
+       "why": "The distance between the centres."
+      },
+      {
+       "w": "10<R+3\\ \\Rightarrow\\ R>7",
+       "kind": "math",
+       "why": "$d$ must be less than the sum of the radii."
+      },
+      {
+       "w": "10>R-3\\ \\Rightarrow\\ R<13",
+       "kind": "math",
+       "why": "$d$ must be more than the difference. $R$ is the larger radius here, because $R>7$."
+      }
+     ],
+     "answer": "$7<R<13$",
+     "check": "At $R=7$ they touch outside each other. At $R=13$ the small circle touches the large one from inside."
+    },
+    {
+     "k": "example",
+     "title": "Find where two circles meet",
+     "q": "Find where $x^2+y^2=25$ and $x^2+y^2+4x+2y-45=0$ meet.",
+     "start": "Both equations contain $x^2+y^2$. Subtracting removes every square and leaves a straight line.",
+     "lines": [
+      {
+       "w": "(x^2+y^2+4x+2y-45)-(x^2+y^2-25)=0",
+       "kind": "math",
+       "why": "A point on both circles makes both expressions 0, so their difference is 0."
+      },
+      {
+       "w": "4x+2y-20=0\\ \\Rightarrow\\ y=10-2x",
+       "kind": "math",
+       "why": "The points where the circles meet are on this line."
+      },
+      {
+       "w": "x^2+(10-2x)^2=25\\ \\Rightarrow\\ 5x^2-40x+75=0",
+       "kind": "math",
+       "why": "Substitute into the simpler circle."
+      },
+      {
+       "w": "x^2-8x+15=(x-3)(x-5)=0",
+       "kind": "math",
+       "why": "Divide by 5 and factorise."
+      },
+      {
+       "w": "(3,4)\\quad\\text{and}\\quad(5,0)",
+       "kind": "math",
+       "why": "Use $y=10-2x$."
+      }
+     ],
+     "answer": "$(3,4)$ and $(5,0)$",
+     "check": "In the second circle, $(3,4)$ gives $9+16+12+8-45=0$ and $(5,0)$ gives $25+20-45=0$."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Find the equation of a line",
+    "asked": "“Find the equation of the line through … perpendicular to …, in the form $ax+by=c$”, “find the perpendicular bisector”, or “find the equation of the normal.”",
+    "do": [
+     "Write the gradient you are given, or find it from two points.",
+     "If the line is perpendicular, turn the gradient upside down and change its sign.",
+     "Put the point into $y-y_1=m(x-x_1)$. For a bisector, use the midpoint.",
+     "Clear fractions and finish in the form asked for."
+    ],
+    "refs": [
+     "p1-jun2018 1",
+     "p1-jun2019 5(b)",
+     "p1-jun2024 5",
+     "p2-nov2021 5(a)",
+     "p2-jun2023 4(a)",
+     "p3-jun2025 1(c)"
+    ]
+   },
+   {
+    "name": "Use coordinates and unknowns",
+    "asked": "“The gradient of $AB$ is 2. Find $h$”, “find $C$”, “find the ratio $PA:PB$”, or “show that $AB$ is parallel to the $x$-axis.”",
+    "do": [
+     "Turn each fact into an equation, using gradient, midpoint or distance.",
+     "Work with squared lengths, and take the root at the end.",
+     "Test any line you find with the point you have not used.",
+     "A gradient to a general point is allowed. Use $(x,y)$ for that point."
+    ],
+    "refs": [
+     "p1-jun2024 7(a)",
+     "p1-jun2024 7(b)",
+     "p1-jun2022 12(b)",
+     "p2-jun2018 6(ii)",
+     "p1-specimen 12(b)",
+     "p3-nov2021 7(a)"
+    ]
+   },
+   {
+    "name": "Draw a line and see where it meets a curve",
+    "asked": "“On the diagram, draw the line $y=\\dots$”, or “the line meets the curve at two distinct points.”",
+    "do": [
+     "Find two exact points on the line, and test any crossing points you already know.",
+     "To find where it meets a curve, put the two expressions for $y$ equal.",
+     "Use the discriminant if the question is about how many points there are."
+    ],
+    "refs": [
+     "p1-jun2022 3(b)",
+     "p1-jun2024 7(c)"
+    ]
+   },
+   {
+    "name": "Build, use or criticise a linear model",
+    "asked": "“Find the values of $a$ and $b$”, “find the cost”, “for how many minutes do they cost the same?”, or “which assumption does this model not fit?”",
+    "do": [
+     "Write a fixed part plus a rate times the amount that is charged. Keep to one unit.",
+     "Two facts give two points, so find the gradient or solve two equations.",
+     "To compare models, put them equal and check that the answer is in the allowed range.",
+     "To criticise, say what the line does and why the situation does not."
+    ],
+    "refs": [
+     "p1-jun2025 5(a)",
+     "p1-jun2025 5(b)(i)",
+     "p1-nov2021 2(a)",
+     "p1-nov2021 2(b)",
+     "p1-jun2023 11(b)",
+     "p2-specimen 3(a)"
+    ]
+   },
+   {
+    "name": "Centre and radius",
+    "asked": "“Find the centre and radius”, “find the possible values of $k$ for a circle”, or “find the possible centres.”",
+    "do": [
+     "Complete the square in $x$ and in $y$.",
+     "Read the centre with the signs changed, and take the square root for $r$.",
+     "For a condition, use $r^2>0$.",
+     "If the squares are over numbers, those numbers must be equal. Then use every value of the letter."
+    ],
+    "refs": [
+     "p1-jun2018 5(i)",
+     "p3-jun2018 1(i)",
+     "p3-jun2018 1(ii)",
+     "p3-jun2019 2(a)(i)",
+     "p3-jun2019 2(a)(ii)",
+     "p3-jun2023 4(a)",
+     "p2-jun2019 3(a)(ii)",
+     "p3-jun2024 6(b)(i)",
+     "p3-jun2024 6(b)(ii)"
+    ]
+   },
+   {
+    "name": "Find the equation of a circle",
+    "asked": "“$PQ$ is a diameter”, “find the circle through $A$, $B$ and $C$”, or “find the cartesian equation.”",
+    "do": [
+     "Find the centre: the midpoint of a diameter, or where two perpendicular bisectors cross.",
+     "Find $r^2$ from the centre to a point on the circle, or as diameter squared divided by 4.",
+     "Write $(x-a)^2+(y-b)^2=r^2$, then expand only if asked."
+    ],
+    "refs": [
+     "p3-jun2022 3",
+     "p2-nov2021 5(b)",
+     "p2-nov2020 7(c)(i)",
+     "p2-nov2020 7(c)(ii)",
+     "p2-nov2020 7(d)",
+     "p2-jun2019 3(a)(i)",
+     "p2-specimen 5(a)"
+    ]
+   },
+   {
+    "name": "A line and a circle",
+    "asked": "“Find where the line meets the circle”, “what can you deduce?”, “find $AB$”, or “the line does not intersect or touch the circle.”",
+    "do": [
+     "Substitute the line into the circle and collect a quadratic.",
+     "Solve it, or use its discriminant.",
+     "For lengths and areas, use the midpoint $M$ of the chord and $AM^2=r^2-CM^2$.",
+     "For a meaning, say what the line and the circle do."
+    ],
+    "refs": [
+     "p1-jun2018 5(ii)",
+     "p1-jun2018 5(iii)",
+     "p1-nov2020 11(a)(i)",
+     "p2-jun2023 6(a)",
+     "p2-jun2023 6(b)(i)",
+     "p2-jun2023 6(b)(ii)",
+     "p2-jun2023 6(c)",
+     "p2-jun2025 5",
+     "p3-jun2019 2(b)"
+    ]
+   },
+   {
+    "name": "Tangents and right angles in a circle",
+    "asked": "“Find the equation of the tangent”, “find the angle between the tangents”, “$P$ is on the sphere with diameter $AB$”, or “find the points where the tangent has gradient …”",
+    "do": [
+     "Draw the radius to the point of contact and mark the right angle.",
+     "Use perpendicular gradients for an equation, or Pythagoras for a length.",
+     "For a tangent from an outside point, use an unknown gradient and discriminant 0.",
+     "If a diameter is given, mark the right angle at the third point."
+    ],
+    "refs": [
+     "p1-nov2020 11(a)(ii)",
+     "p1-nov2020 11(b)",
+     "p2-jun2022 2(b)",
+     "p3-jun2023 4(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "What one repeated root tells you",
+    "write": "“The line meets the circle at exactly one point, so it is a tangent to the circle.”",
+    "why": "The mark is for the word tangent, or for saying that it touches."
+   },
+   {
+    "for": "What no real roots tells you",
+    "write": "“There are no points of intersection, so the line does not meet the circle.”",
+    "why": "“Impossible” or “no solutions” says nothing about the line and the circle."
+   },
+   {
+    "for": "Why a chord’s midpoint gives a right angle",
+    "write": "“The line from the centre to the midpoint of a chord is perpendicular to the chord.”",
+    "why": "Name the fact before you use it."
+   },
+   {
+    "for": "Why three points give a diameter",
+    "write": "“The gradients multiply to $-1$, so angle $ABC=90^\\circ$. The angle in a semicircle is a right angle, so $AC$ is a diameter.”",
+    "why": "The right angle has to be shown first."
+   },
+   {
+    "for": "What a gradient means in a model",
+    "write": "“The cost rises by £2.50 for each extra kilometre.”",
+    "why": "It gives the size, the direction, and the units of both quantities."
+   },
+   {
+    "for": "A limitation of a linear model",
+    "write": "“The model predicts a negative depth after 20 days, which is impossible.”",
+    "why": "It says what the model does and why that does not fit the situation."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Reading the centre of $(x+4)^2+(y-1)^2=24$ as $(4,-1)$",
+    "fix": "Find the values that make each bracket 0.",
+    "refs": [
+     "p3-jun2018 1(i)",
+     "p3-jun2019 2(a)(i)",
+     "p1-jun2018 5(i)"
+    ]
+   },
+   {
+    "slip": "Giving $r^2$, or $\\pm r$, as the radius",
+    "fix": "Take the square root, and keep only the positive value.",
+    "refs": [
+     "p3-jun2018 1(ii)",
+     "p3-jun2019 2(a)(ii)",
+     "p3-jun2024 6(b)(i)"
+    ]
+   },
+   {
+    "slip": "Using the diameter as the radius",
+    "fix": "$r^2=\\frac{d^2}4$. Write “diameter” or “radius” next to every length.",
+    "refs": [
+     "p3-jun2022 3",
+     "p2-jun2025 5",
+     "p2-nov2020 7(d)"
+    ]
+   },
+   {
+    "slip": "Completing the square and stopping, when the question wants values of $k$",
+    "fix": "Write $r^2>0$ as your next line.",
+    "refs": [
+     "p3-jun2023 4(a)"
+    ]
+   },
+   {
+    "slip": "Using an end point for a perpendicular bisector",
+    "fix": "“Bisector” means through the midpoint.",
+    "refs": [
+     "p2-nov2021 5(a)",
+     "p2-nov2021 5(b)"
+    ]
+   },
+   {
+    "slip": "Claiming that $AC$ is a diameter because it looks like one",
+    "fix": "Show the right angle first, or use two perpendicular bisectors.",
+    "refs": [
+     "p2-nov2021 5(b)"
+    ]
+   },
+   {
+    "slip": "Stopping after substituting the line into the circle",
+    "fix": "Write a plan first: points, midpoint, two lengths, area.",
+    "refs": [
+     "p2-jun2023 6(a)"
+    ]
+   },
+   {
+    "slip": "Answering “it is invalid” when asked for a geometrical meaning",
+    "fix": "Say whether the line cuts, touches or misses the circle.",
+    "refs": [
+     "p2-jun2023 6(b)(ii)",
+     "p2-jun2023 6(c)"
+    ]
+   },
+   {
+    "slip": "Putting the gradient upside down, or subtracting in different orders",
+    "fix": "Write $\\dfrac{y_2-y_1}{x_2-x_1}$ and label your points.",
+    "refs": [
+     "p1-jun2024 7(a)"
+    ]
+   },
+   {
+    "slip": "Leaving a line in the wrong form",
+    "fix": "Read the form in the question again before your last line.",
+    "refs": [
+     "p1-jun2018 1"
+    ]
+   },
+   {
+    "slip": "Giving one centre when the letter has two values",
+    "fix": "$k^2=16$ gives $k=4$ and $k=-4$. Use both.",
+    "refs": [
+     "p3-jun2024 6(b)(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Find the line through $(2,7)$ perpendicular to $2x+5y=3$. What do you do first?",
+   "options": [
+    "Rearrange to $y=-\\frac25x+\\frac35$",
+    "Use the gradient 2 from the front of $x$",
+    "Put $(2,7)$ into $2x+5y=3$",
+    "Find where $2x+5y=3$ crosses the axes"
+   ],
+   "right": 0,
+   "why": "This shows the gradient $-\\frac25$. The perpendicular gradient is then $\\frac52$, and you have a point.",
+   "wrong": {
+    "1": "2 is the gradient only if $y$ is alone on the other side.",
+    "2": "The point is on the new line, not on this one.",
+    "3": "It works in the end, but you would still need a gradient from the two points."
+   }
+  },
+  {
+   "q": "$x^2+y^2+8x-2y=k$ is a circle. Find the possible values of $k$. What do you do first?",
+   "options": [
+    "Put $x=0$ and $y=0$",
+    "Use $b^2-4ac>0$",
+    "Complete the square in $x$ and in $y$",
+    "Say that $k>0$"
+   ],
+   "right": 2,
+   "why": "You get $(x+4)^2+(y-1)^2=k+17$. The right side is $r^2$, so $k+17>0$.",
+   "wrong": {
+    "0": "The origin may not be on the circle.",
+    "1": "This is not a quadratic in one letter.",
+    "3": "$k$ is not $r^2$ until the squares are complete. $k=-1$ also gives a circle."
+   }
+  },
+  {
+   "q": "$P(-3,4)$ and $Q(5,10)$ are the ends of a diameter. Find the equation of the circle. What do you do first?",
+   "options": [
+    "Find the gradient of $PQ$",
+    "Find the midpoint of $PQ$",
+    "Write $r=PQ=10$",
+    "Find the perpendicular bisector of $PQ$"
+   ],
+   "right": 1,
+   "why": "The midpoint $(1,7)$ is the centre. The radius is then the distance from it to $P$.",
+   "wrong": {
+    "0": "The equation of a circle does not need a gradient.",
+    "2": "$PQ=10$ is the diameter, so the radius is 5.",
+    "3": "The centre is on it, but the midpoint is the centre itself."
+   }
+  },
+  {
+   "q": "Find the tangent to $(x-3)^2+(y+4)^2=25$ at $(6,0)$. What do you do first?",
+   "options": [
+    "Substitute $y=mx+c$ into the circle",
+    "Find the gradient from $(3,-4)$ to $(6,0)$",
+    "Put $x=6$ into the equation of the circle",
+    "Find the gradient from $(-3,4)$ to $(6,0)$"
+   ],
+   "right": 1,
+   "why": "The radius has gradient $\\frac43$. The tangent is perpendicular to it, so its gradient is $-\\frac34$.",
+   "wrong": {
+    "0": "Two unknowns make this long, and you already know the point of contact.",
+    "2": "That only checks the point you were given.",
+    "3": "The signs of the centre are wrong. It is $(3,-4)$."
+   }
+  },
+  {
+   "q": "For which values of $c$ does $y=3x+c$ miss the circle $x^2+y^2=10$? What do you do first?",
+   "options": [
+    "Put $x=0$ into both equations",
+    "Say that $c>\\sqrt{10}$",
+    "Set $3x+c<0$",
+    "Substitute $y=3x+c$ into the circle"
+   ],
+   "right": 3,
+   "why": "This gives a quadratic in $x$. The line misses when its discriminant is negative.",
+   "wrong": {
+    "0": "That only compares them on the $y$-axis.",
+    "1": "A line can cross the $y$-axis above the circle and still cut it lower down.",
+    "2": "The sign of $y$ has nothing to do with meeting the circle."
+   }
+  },
+  {
+   "q": "A chord $AB$ of a circle has midpoint $(4,1)$. The centre is $(2,5)$. Find the equation of $AB$. What do you do first?",
+   "options": [
+    "Find the gradient from $(2,5)$ to $(4,1)$",
+    "Find the coordinates of $A$ and $B$",
+    "Find the radius",
+    "Find the midpoint of $(2,5)$ and $(4,1)$"
+   ],
+   "right": 0,
+   "why": "This gradient is $-2$. The chord is perpendicular to it, with gradient $\\frac12$, and passes through $(4,1)$.",
+   "wrong": {
+    "1": "You do not know the radius, so you cannot find them. You do not need them either.",
+    "2": "The radius is not given, and the equation of the line does not need it.",
+    "3": "That point is not on the chord."
+   }
+  },
+  {
+   "q": "A circle passes through $A(0,2)$, $B(6,4)$ and $C(8,-2)$. You notice that $AC$ might be a diameter. What do you do first?",
+   "options": [
+    "Write down the midpoint of $AC$ as the centre",
+    "Find the length of $AC$ and halve it",
+    "Put all three points into $x^2+y^2+ax+by+c=0$",
+    "Show that $AB$ and $BC$ are perpendicular"
+   ],
+   "right": 3,
+   "why": "The gradients are $\\frac13$ and $-3$, so angle $ABC=90^\\circ$. That proves that $AC$ is a diameter.",
+   "wrong": {
+    "0": "The centre is correct, but without a reason you lose the marks for it.",
+    "1": "This also assumes that $AC$ is a diameter.",
+    "2": "It can work, but it gives three equations with three unknowns."
+   }
+  },
+  {
+   "q": "Do the circles $(x-1)^2+y^2=9$ and $(x-7)^2+(y-8)^2=36$ meet? What do you do first?",
+   "options": [
+    "Expand both and subtract",
+    "Compare 9 with 36",
+    "Find the distance between the centres",
+    "Find where each one crosses the axes"
+   ],
+   "right": 2,
+   "why": "$d=\\sqrt{36+64}=10$ and the radii add up to $3+6=9$. Since $10>9$ they do not meet.",
+   "wrong": {
+    "0": "This finds the points if there are any, but it takes much longer.",
+    "1": "That compares sizes only. It says nothing about how far apart they are.",
+    "3": "Circles can meet away from the axes, or both cross them without meeting."
+   }
+  },
+  {
+   "q": "Company A charges £15 plus 30p a mile. Company B charges £25, including 50 free miles, then 40p a mile. Write the cost of B for $n$ miles, where $n>50$. How do you start?",
+   "options": [
+    "$25+40n$",
+    "$25+0.4(n-50)$",
+    "$25+0.4n-50$",
+    "$25+0.4n$"
+   ],
+   "right": 1,
+   "why": "Only $n-50$ miles are charged, and 40p is £0.40.",
+   "wrong": {
+    "0": "This mixes pounds and pence, and charges for the free miles.",
+    "2": "This takes off £50. It should take off 50 miles before multiplying by the rate.",
+    "3": "This charges for the free miles."
+   }
+  },
+  {
+   "q": "From $P(9,2)$ a tangent is drawn to a circle with centre $C(1,4)$ and radius 6. It touches at $T$. Find $PT$. What do you do first?",
+   "options": [
+    "Find the equation of the tangent",
+    "Find $PC^2$",
+    "Work out $PC-6$",
+    "Work out $PC^2+36$"
+   ],
+   "right": 1,
+   "why": "Angle $PTC$ is $90^\\circ$. So $PT^2=PC^2-6^2=68-36=32$.",
+   "wrong": {
+    "0": "This is a long way round. The length needs only Pythagoras.",
+    "2": "That is the shortest distance from $P$ to the circle, not the length of the tangent.",
+    "3": "$PC$ is the longest side, so subtract."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Gradient from two points",
+   "back": "$m=\\dfrac{y_2-y_1}{x_2-x_1}$. Use the same order on the top and the bottom.",
+   "status": "learn"
+  },
+  {
+   "front": "Line through $(x_1,y_1)$ with gradient $m$",
+   "back": "$y-y_1=m(x-x_1)$",
+   "status": "learn"
+  },
+  {
+   "front": "Midpoint of a segment",
+   "back": "$\\left(\\dfrac{x_1+x_2}2,\\ \\dfrac{y_1+y_2}2\\right)$, the average of the ends",
+   "status": "derive"
+  },
+  {
+   "front": "Distance between two points",
+   "back": "$\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, from Pythagoras",
+   "status": "derive"
+  },
+  {
+   "front": "Parallel and perpendicular gradients",
+   "back": "Parallel: $m_1=m_2$. Perpendicular: $m_1m_2=-1$.",
+   "status": "learn"
+  },
+  {
+   "front": "What do you need for a perpendicular bisector?",
+   "back": "The midpoint of the segment, and the perpendicular gradient. Every point on the bisector is the same distance from both ends.",
+   "status": "derive"
+  },
+  {
+   "front": "In a model $y=mx+c$, what do $m$ and $c$ mean?",
+   "back": "$m$ is the change in $y$ for each 1 unit of $x$. $c$ is the value of $y$ when $x=0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Average rate of change",
+   "back": "Change in $y$ divided by change in $x$: the gradient of the line joining two points on the graph",
+   "status": "learn"
+  },
+  {
+   "front": "Circle, centre $(a,b)$, radius $r$",
+   "back": "$(x-a)^2+(y-b)^2=r^2$",
+   "status": "learn"
+  },
+  {
+   "front": "When is $(x-a)^2+(y-b)^2=k$ a circle?",
+   "back": "When $k>0$. Then the radius is $\\sqrt k$.",
+   "status": "derive"
+  },
+  {
+   "front": "$AB$ is a diameter and $P$ is on the circle",
+   "back": "Angle $APB=90^\\circ$. So the gradients multiply to $-1$, and $AP^2+BP^2=AB^2$.",
+   "status": "learn"
+  },
+  {
+   "front": "Centre $C$ and the midpoint $M$ of a chord $AB$",
+   "back": "$CM$ is perpendicular to $AB$, and $AM^2=r^2-CM^2$.",
+   "status": "learn"
+  },
+  {
+   "front": "Radius and tangent at the point of contact",
+   "back": "They are perpendicular.",
+   "status": "learn"
+  },
+  {
+   "front": "Length of a tangent from $P$ to a circle with centre $C$",
+   "back": "$PT^2=PC^2-r^2$, because the right angle is at $T$",
+   "status": "derive"
+  },
+  {
+   "front": "A line and a circle: what does the discriminant tell you?",
+   "back": "Positive: two points. Zero: a tangent. Negative: they do not meet.",
+   "status": "derive"
+  },
+  {
+   "front": "When do two circles touch?",
+   "back": "When $d=r_1+r_2$ (outside each other), or when $d$ is the larger radius minus the smaller (one inside the other).",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 1": [
+   "perpendicular",
+   "equation"
+  ],
+  "p1-jun2018 5(i)": [
+   "complete"
+  ],
+  "p1-jun2018 5(ii)": [
+   "lines-circles"
+  ],
+  "p1-jun2018 5(iii)": [
+   "lines-circles"
+  ],
+  "p1-jun2019 5(b)": [
+   "perpendicular",
+   "equation"
+  ],
+  "p1-jun2022 3(b)": [
+   "equation"
+  ],
+  "p1-jun2022 12(b)": [
+   "meeting",
+   "perpendicular",
+   "segments"
+  ],
+  "p1-jun2023 11(b)": [
+   "models"
+  ],
+  "p1-jun2024 5": [
+   "perpendicular",
+   "equation"
+  ],
+  "p1-jun2024 7(a)": [
+   "gradient"
+  ],
+  "p1-jun2024 7(b)": [
+   "segments"
+  ],
+  "p1-jun2024 7(c)": [
+   "equation"
+  ],
+  "p1-jun2025 5(a)": [
+   "models"
+  ],
+  "p1-jun2025 5(b)(i)": [
+   "models"
+  ],
+  "p1-nov2020 11(a)(i)": [
+   "lines-circles"
+  ],
+  "p1-nov2020 11(a)(ii)": [
+   "tangents",
+   "lines-circles"
+  ],
+  "p1-nov2020 11(b)": [
+   "tangents",
+   "complete"
+  ],
+  "p1-nov2021 2(a)": [
+   "models"
+  ],
+  "p1-nov2021 2(b)": [
+   "models"
+  ],
+  "p1-specimen 12(b)": [
+   "tangents",
+   "equation"
+  ],
+  "p2-jun2018 6(ii)": [
+   "gradient"
+  ],
+  "p2-jun2019 3(a)(i)": [
+   "circle"
+  ],
+  "p2-jun2019 3(a)(ii)": [
+   "circle"
+  ],
+  "p2-jun2022 2(b)": [
+   "build"
+  ],
+  "p2-jun2023 4(a)": [
+   "perpendicular",
+   "meeting"
+  ],
+  "p2-jun2023 6(a)": [
+   "chords"
+  ],
+  "p2-jun2023 6(b)(i)": [
+   "chords",
+   "lines-circles"
+  ],
+  "p2-jun2023 6(b)(ii)": [
+   "chords",
+   "lines-circles"
+  ],
+  "p2-jun2023 6(c)": [
+   "chords",
+   "lines-circles"
+  ],
+  "p2-jun2025 5": [
+   "build",
+   "lines-circles",
+   "chords"
+  ],
+  "p2-jun2026 1": [
+   "equation"
+  ],
+  "p2-nov2020 7(c)(i)": [
+   "circle"
+  ],
+  "p2-nov2020 7(c)(ii)": [
+   "circle"
+  ],
+  "p2-nov2020 7(d)": [
+   "build",
+   "circle"
+  ],
+  "p2-nov2021 5(a)": [
+   "perpendicular"
+  ],
+  "p2-nov2021 5(b)": [
+   "build"
+  ],
+  "p2-specimen 3(a)": [
+   "models"
+  ],
+  "p2-specimen 5(a)": [
+   "circle"
+  ],
+  "p3-jun2018 1(i)": [
+   "complete",
+   "circle"
+  ],
+  "p3-jun2018 1(ii)": [
+   "complete",
+   "circle"
+  ],
+  "p3-jun2019 2(a)(i)": [
+   "complete",
+   "circle"
+  ],
+  "p3-jun2019 2(a)(ii)": [
+   "complete",
+   "circle"
+  ],
+  "p3-jun2019 2(b)": [
+   "lines-circles"
+  ],
+  "p3-jun2022 3": [
+   "build"
+  ],
+  "p3-jun2023 4(a)": [
+   "complete"
+  ],
+  "p3-jun2023 4(b)": [
+   "tangents"
+  ],
+  "p3-jun2024 6(b)(i)": [
+   "circle"
+  ],
+  "p3-jun2024 6(b)(ii)": [
+   "circle"
+  ],
+  "p3-jun2025 1(c)": [
+   "perpendicular",
+   "equation"
+  ],
+  "p3-jun2026 1(a)": [
+   "segments"
+  ],
+  "p3-jun2026 1(b)": [
+   "segments"
+  ],
+  "p3-jun2026 4": [
+   "perpendicular",
+   "equation"
+  ],
+  "p3-jun2026 7": [
+   "complete"
+  ],
+  "p3-nov2021 7(a)": [
+   "gradient"
+  ]
+ }
+}
