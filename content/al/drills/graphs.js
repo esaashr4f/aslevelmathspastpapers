@@ -32,7 +32,7 @@ module.exports = [
     steps: [m(`x=${p},\\quad x=${q}${rep ? '\\ \\text{(repeated)}' : `,\\quad x=${u}`}`, `Set each factor equal to 0.${rep ? ' A squared factor means the curve touches.' : ''}`), m(`x=0:\\quad y=${y0}`, 'Put 0 in place of $x$ in every bracket and multiply.'), m(`\\text{highest power: }${sg}x^3`, `Multiply the $x$ from each factor. ${s > 0 ? 'It is large and positive on the right.' : 'The minus sign turns the usual cubic shape over.'}`)] };
 } },
 { id: 'poly-factorise', section: 'polynomials', name: 'Factorise a cubic, then say how it meets the x-axis', level: 2, make(r) {
-  const k = r.int(0, 1), p = r.nz(-6, 6), q = r.int(2, 9); const c = k ? [1, -2 * p, p * p] : [1, 0, -q * q];
+  const k = r.int(0, 1), p = r.nz(-6, 6), q = r.pick([2, 3, 5, 6, 7, 8, 9]); const c = k ? [1, -2 * p, p * p] : [1, 0, -q * q];
   const f = v => v ** 3 + c[1] * v * v + c[2] * v; must(k ? f(p) === 0 : f(q) === 0 && f(-q) === 0, 'roots');
   return { q: `Where does $y=${sum([[1, 'x^3'], [c[1], 'x^2'], [c[2], 'x']])}$ cross or touch the $x$-axis?`, a: k ? `Crosses at $0$ and touches at $${p}$` : `Crosses at $-${q}$, $0$ and $${q}$`,
     steps: [m(`x\\left(${sum([[1, 'x^2'], [c[1], 'x'], [c[2], '']])}\\right)=0`, 'Every term contains $x$, so take it out.'), m(k ? `x${fac('x', p)}^2=0` : `x(x-${q})(x+${q})=0`, k ? 'The quadratic is a perfect square.' : 'The bracket is a difference of two squares.'), t(k ? `The factor $x$ gives a crossing at 0. The squared factor gives a touch at $${p}$.` : 'Three different factors give three crossings.', 'Only a squared factor touches.')] };

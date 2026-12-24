@@ -6,7 +6,7 @@ const fr = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); n
 const sum = ts => { let s = ''; for (const [c, v] of ts) { if (!c) continue; const a = Math.abs(c); s += (c < 0 ? '-' : s ? '+' : '') + (a === 1 && v ? '' : a) + v; } return s || '0'; };
 const D = (x, n) => { const s = x.toFixed(n); return +s === 0 ? (0).toFixed(n) : s; };
 const T = (x, n) => String(+x.toFixed(n));                       // rounded, no trailing zeros
-const S = (x, n) => { if (!x) return '0'; const p = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)))); return x.toFixed(p); }; // n significant figures
+const S = (x, n) => { if (!x) return '0'; const p = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(+x.toPrecision(n))))); return x.toFixed(p); }; // n significant figures
 const br = v => (Number(v) < 0 ? `(${v})` : `${v}`);
 const m = (w, why) => ({ w, kind: 'math', why });
 const t = (w, why) => ({ w, kind: 'text', why });
@@ -35,7 +35,7 @@ module.exports = [
 } },
 { id: 'num-verify', section: 'accuracy', name: 'Prove a root to 2 decimal places', level: 2, make(r) {
   const a = r.int(1, 8), c = r.int(a + 3, 40), f = x => x ** 3 + a * x - c, x0 = bis(f, 0, 4), R = x0.toFixed(2), L = (+R - 0.005).toFixed(3), U = (+R + 0.005).toFixed(3);
-  if (Math.abs(f(+L)) < 1e-3 || Math.abs(f(+U)) < 1e-3) return module.exports.find(d => d.id === 'num-verify').make(r);
+  if (f(Math.round(x0)) === 0 || Math.abs(f(+L)) < 1e-3 || Math.abs(f(+U)) < 1e-3) return module.exports.find(d => d.id === 'num-verify').make(r);
   must(f(+L) < 0 && f(+U) > 0, 'bounds');
   return { q: `Show that $x=${R}$ is a root of $${sum([[1, 'x^3'], [a, 'x'], [-c, '']])}=0$ correct to 2 decimal places.`, a: `$${F}(${L})=${S(f(+L), 2)}<0$ and $${F}(${U})=${S(f(+U), 2)}>0$, so the root rounds to $${R}$.`,
     steps: [m(`${L}\\le x<${U}`, `These are the numbers that round to $${R}$. Go $0.005$ each way.`), m(`${F}(${L})=${S(f(+L), 2)}`, 'Lower bound.'), m(`${F}(${U})=${S(f(+U), 2)}`, 'Upper bound.'), t(`There is a change of sign and $${F}$ is continuous, so the root is between $${L}$ and $${U}$. Every number between them rounds to $${R}$.`, 'This links the interval to the accuracy.')] };

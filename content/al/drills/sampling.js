@@ -117,13 +117,13 @@ module.exports = [
       const c = r.pick(PLACES), n1 = r.int(2, 6) * 10, n2 = n1 + r.int(1, 5) * 10;
       const [x1, x2] = again(r, () => { const a = r.int(Math.ceil(n1 * 0.2), Math.floor(n1 * 0.8)), b = r.int(Math.ceil(n2 * 0.2), Math.floor(n2 * 0.8)); return Math.abs(a / n1 - b / n2) > 0.05 ? [a, b] : null; });
       const p = 100 * (x1 + x2) / (n1 + n2), lo = Math.min(x1 / n1, x2 / n2) * 100, hi = Math.max(x1 / n1, x2 / n2) * 100; must(lo < p && p < hi);
-      const eq = Math.abs(p - +p.toFixed(1)) < 1e-9 ? '=' : '\\approx';
+      const shown = +(p * (1 + 1e-12)).toFixed(1), eq = Math.abs(p - +p.toFixed(1)) < 1e-9 ? '=' : '\\approx';
       return {
         q: `Two separate random samples are taken from the ${c.pop}. In the first, ${x1} out of ${n1} ${c.yes}. In the second, ${x2} out of ${n2} ${c.yes}. Use both samples to estimate the percentage ${c.that ? 'that' : 'who'} ${c.yes}.`,
-        a: `$${eq === '=' ? '' : '\\approx'}${num(+p.toFixed(1))}\\%$`,
+        a: `$${eq === '=' ? '' : '\\approx'}${num(shown)}\\%$`,
         steps: [
           M(`\\frac{${x1}+${x2}}{${n1}+${n2}}=\\frac{${x1 + x2}}{${n1 + n2}}`, 'Treat them as one larger sample. Add the numbers, and add the sample sizes.'),
-          M(`\\frac{${x1 + x2}}{${n1 + n2}}\\times100${eq}${num(+p.toFixed(1))}\\%`, 'Do not average the two percentages, because the samples are different sizes.')
+          M(`\\frac{${x1 + x2}}{${n1 + n2}}\\times100${eq}${num(shown)}\\%`, 'Do not average the two percentages, because the samples are different sizes.')
         ]
       };
     }

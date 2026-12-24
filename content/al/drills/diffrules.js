@@ -42,9 +42,9 @@ module.exports = [
     steps: [m(`${F}'(x)=${L(`\\dfrac{${fn}(x+h)-${fn} x}{h}`)}`, K ? `The definition. The ${k} multiplies everything, so it can stay in front.` : 'The definition, with the limit written.'), m(`=${L(`\\dfrac{${exp}-${fn} x}{h}`)}`, 'The compound angle formula.'), t('For small $h$, $\\sin h\\approx h$ and $\\cos h\\approx1-\\dfrac{h^2}2$.', 'Say which results you are using.'), m(`=${L(s ? '\\dfrac{h\\cos x-\\frac{h^2}2\\sin x}{h}' : '\\dfrac{-h\\sin x-\\frac{h^2}2\\cos x}{h}')}`, `The two $${fn} x$ terms cancel.`), m(`=${K ? `${K}\\lim_{h\\to0}` : '\\lim_{h\\to0}'}\\left(${s ? '\\cos x-\\tfrac h2\\sin x' : '-\\sin x-\\tfrac h2\\cos x'}\\right)=${d}`, 'Divide by $h$, then let $h\\to0$.')] };
 } },
 { id: 'sinc', section: 'sineproof', name: 'Use the limit of sin θ over θ', level: 2, make(r) {
-  const p = r.int(2, 9), q = r.int(2, 9); must(near(Math.sin(p * 1e-5) / (q * 1e-5), p / q, 1e-6), 'limit');
+  const p = r.int(2, 9); let q; do q = r.int(2, 9); while (q === p); must(near(Math.sin(p * 1e-5) / (q * 1e-5), p / q, 1e-6), 'limit');
   return { q: `Given that $\\lim\\limits_{\\theta\\to0}\\dfrac{\\sin\\theta}{\\theta}=1$, find $\\lim\\limits_{h\\to0}\\dfrac{\\sin${p}h}{${q}h}$.`, a: `$${fr(p, q)}$`,
-    steps: [m(`\\dfrac{\\sin${p}h}{${q}h}=${p === q ? '' : fr(p, q) + '\\times'}\\dfrac{\\sin${p}h}{${p}h}`, p === q ? 'The angle and the bottom already match.' : 'Make the bottom match the angle, and correct for it with a number in front.'), m(`${p === q ? '' : fr(p, q) + '\\times'}1${p === q ? '' : '=' + fr(p, q)}`, `As $h\\to0$, $${p}h\\to0$ too. So the fraction tends to 1.`)] };
+    steps: [m(`\\dfrac{\\sin${p}h}{${q}h}=${fr(p, q)}\\times\\dfrac{\\sin${p}h}{${p}h}`, 'Make the bottom match the angle, and correct for it with a number in front.'), m(`${fr(p, q)}\\times1=${fr(p, q)}`, `As $h\\to0$, $${p}h\\to0$ too. So the fraction tends to 1.`)] };
 } },
 { id: 'trig-sum', section: 'trig', name: 'Differentiate sin, cos and tan', level: 1, make(r) {
   const a = r.nz(-6, 6), p = r.int(2, 6), b = r.nz(-6, 6), q = r.int(2, 6), c = r.nz(-4, 4), k = r.int(2, 5);

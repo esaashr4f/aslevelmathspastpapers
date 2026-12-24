@@ -7,7 +7,7 @@ const fr = (a, b) => { const g = gcd(a, b) || 1; return b / g === 1 ? String(a /
 const raw = (a, b) => `\\frac{${a}}{${b}}`;
 const same = (a, b) => fr(a, b) === raw(a, b) ? '' : `=${fr(a, b)}`;
 const num = x => String(+x.toFixed(8));
-const sf = x => { const v = +x.toPrecision(3); return Math.abs(v - x) < 1e-9 ? num(x) : x.toPrecision(3); };
+const sf = x => { const y = x * (1 + 1e-12), v = +y.toPrecision(3); return Math.abs(v - x) < 1e-9 ? num(x) : y.toPrecision(3); };
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 const again = f => { for (let i = 0; i < 3000; i++) { const o = f(); if (o) return o; } throw Error('no numbers found'); };
 const sum = a => a.reduce((s, v) => s + v, 0);
@@ -15,7 +15,7 @@ const PP = s => `\\mathrm{P}(${s})`;
 
 // three probabilities in tenths that are all different and add to 1
 const tenths = r => again(() => { const a = r.int(1, 6), b = r.int(1, 6), c = 10 - a - b; return c > 0 && c < 8 && a !== b && b !== c && a !== c ? [a / 10, b / 10, c / 10] : null; });
-const tri = r => { const x = again(() => { const v = [r.int(1, 3), r.int(2, 6), r.int(4, 9)]; return v[0] < v[1] && v[1] < v[2] ? v : null; }); return [x, tenths(r)]; };
+const tri = r => { const x = again(() => { const v = [r.int(1, 3), r.int(2, 6), r.int(4, 9)]; return v[0] < v[1] && v[1] < v[2] && v.join() !== '2,3,7' ? v : null; }); return [x, tenths(r)]; };
 const table = (x, p) => `$X$ takes the values ${x[0]}, ${x[1]} and ${x[2]} with probabilities ${p.map(num).join(', ')}.`;
 const CONTEXT = [['tennis', 'a badminton', 'play tennis', 'play badminton'], ['French', 'a German', 'study French', 'study German'], ['cats', 'a dog', 'own a cat', 'own a dog']];
 

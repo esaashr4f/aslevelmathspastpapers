@@ -179,31 +179,41 @@
     {
      "k": "example",
      "title": "Two transformations, and their order",
-     "q": "Describe a sequence of two transformations that takes $y=3^x$ to $y=3^{\\frac x2-4}$.",
-     "start": "Only the power has changed, so both changes are horizontal. Build $\\frac x2-4$ from $x$ by replacing $x$ one step at a time.",
+     "q": "The graph of $y=3^x$ is translated by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, then stretched by scale factor 2 parallel to the $x$-axis. (a) Find the equation of the new curve. (b) Describe how to reach the same curve by doing the stretch first.",
+     "start": "Both changes are horizontal, so each one replaces $x$ in the power. Do them one at a time, in order.",
      "lines": [
       {
        "w": "3^x\\ \\to\\ 3^{x-4}",
        "kind": "math",
-       "why": "Replace $x$ with $x-4$. This is a translation by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, which is 4 to the right."
+       "why": "A translation of 4 to the right replaces $x$ with $x-4$."
       },
       {
-       "w": "3^{x-4}\\ \\to\\ 3^{\\frac x2-4}",
+       "w": "\\text{(a)}\\quad 3^{x-4}\\ \\to\\ 3^{\\frac x2-4}",
        "kind": "math",
-       "why": "Replace $x$ with $\\frac x2$. This is a stretch, scale factor 2, parallel to the $x$-axis."
+       "why": "The stretch replaces $x$ with $\\frac x2$. Only the $x$ is halved, not the 4."
       },
       {
-       "w": "Translate by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, then stretch by scale factor 2 parallel to the $x$-axis.",
+       "w": "\\text{(b)}\\quad 3^x\\ \\to\\ 3^{\\frac x2}",
+       "kind": "math",
+       "why": "This time do the stretch first."
+      },
+      {
+       "w": "\\tfrac x2-4=\\dfrac{x-8}{2}",
+       "kind": "math",
+       "why": "To finish, $x$ must be replaced with $x-8$."
+      },
+      {
+       "w": "Stretch by scale factor 2 parallel to the $x$-axis, then translate by $\\begin{pmatrix}8\\\\0\\end{pmatrix}$.",
        "kind": "text",
        "why": "Give both, in order, with full details."
       }
      ],
-     "answer": "Translation by $\\begin{pmatrix}4\\\\0\\end{pmatrix}$, then a stretch of scale factor 2 parallel to the $x$-axis",
-     "check": "Follow $(0,1)$: it goes to $(4,1)$, then to $(8,1)$. And $3^{\\frac82-4}=3^0=1$."
+     "answer": "(a) $y=3^{\\frac x2-4}$ (b) the stretch, scale factor 2 parallel to the $x$-axis, then a translation by $\\begin{pmatrix}8\\\\0\\end{pmatrix}$",
+     "check": "Follow $(0,1)$. In (a) it goes to $(4,1)$, then $(8,1)$. In (b) it stays at $(0,1)$, then goes to $(8,1)$."
     },
     {
      "k": "text",
-     "t": "If you stretch first you get $3^{\\frac x2}$. Now you need $\\frac{x-8}{2}=\\frac x2-4$, so the translation is 8, not 4. Both answers are correct, but the numbers go with the order."
+     "t": "If you are given the new equation and asked for the transformations, work the same way. Start from $x$ and build the new power one replacement at a time. Say what each replacement does. Either order can be correct, but the numbers go with the order."
     }
    ]
   },
@@ -644,53 +654,62 @@
     },
     {
      "k": "example",
-     "title": "Where a log does not exist",
-     "q": "For $0^\\circ\\le x\\le360^\\circ$, find the value of $x$ for which $\\ln(1+\\sin x)$ is undefined.",
-     "start": "$\\ln$ fails when its inside is 0 or negative. Find when $1+\\sin x\\le0$.",
+     "title": "Where a log exists",
+     "q": "For $0^\\circ\\le x\\le360^\\circ$, find the values of $x$ for which $\\ln(\\cos x)$ is defined.",
+     "start": "$\\ln$ needs a positive number inside. So find when $\\cos x>0$.",
      "lines": [
       {
-       "w": "\\sin x\\ge-1\\ \\Rightarrow\\ 1+\\sin x\\ge0",
+       "w": "\\cos x>0",
        "kind": "math",
-       "why": "Sine is never below $-1$, so the inside is never negative."
+       "why": "0 is not allowed either, so the sign is strict."
       },
       {
-       "w": "1+\\sin x=0\\ \\Rightarrow\\ \\sin x=-1",
+       "w": "\\cos x=0\\ \\Rightarrow\\ x=90^\\circ\\ \\text{ or }\\ x=270^\\circ",
        "kind": "math",
-       "why": "So the only way to fail is for the inside to be exactly 0."
+       "why": "These are the only places in the interval where cosine can change sign."
       },
       {
-       "w": "x=270^\\circ",
+       "w": "0^\\circ\\le x<90^\\circ\\ \\text{ or }\\ 270^\\circ<x\\le360^\\circ",
        "kind": "math",
-       "why": "This is the one place in the interval where sine is $-1$. With no interval given, you would add every multiple of $360^\\circ$."
+       "why": "From the graph, cosine is positive before $90^\\circ$ and after $270^\\circ$."
       }
      ],
-     "answer": "$x=270^\\circ$",
-     "check": "$1+\\sin270^\\circ=1-1=0$, and $\\ln0$ does not exist."
+     "answer": "$0^\\circ\\le x<90^\\circ$ or $270^\\circ<x\\le360^\\circ$",
+     "check": "$\\cos60^\\circ=\\frac12$ has a log. $\\cos180^\\circ=-1$ does not."
+    },
+    {
+     "k": "text",
+     "t": "Some insides are never negative, such as a square. Then the log fails only where the inside is exactly 0. For example $\\ln\\left((x-3)^2\\right)$ is undefined only at $x=3$. If the inside repeats, as with sine or cosine, and no interval is given, list every place where it is 0."
     },
     {
      "k": "example",
      "title": "A product equal to 0",
-     "q": "Solve $(x-4)\\ln(7-2x)=0$.",
+     "q": "Solve $(x^2-16)\\ln(x-2)=0$.",
      "start": "A product is 0 only when one of its factors is 0. Then check that the log exists.",
      "lines": [
       {
-       "w": "x-4=0\\ \\text{ or }\\ \\ln(7-2x)=0",
+       "w": "x^2-16=0\\ \\text{ or }\\ \\ln(x-2)=0",
        "kind": "math",
        "why": "Set each factor to 0."
       },
       {
-       "w": "\\ln(7-2x)=0\\ \\Rightarrow\\ 7-2x=1\\ \\Rightarrow\\ x=3",
+       "w": "x^2=16\\ \\Rightarrow\\ x=4\\ \\text{ or }\\ x=-4",
+       "kind": "math",
+       "why": "Keep both until you have tested them."
+      },
+      {
+       "w": "\\ln(x-2)=0\\ \\Rightarrow\\ x-2=1\\ \\Rightarrow\\ x=3",
        "kind": "math",
        "why": "$\\ln1=0$, so the inside is 1."
       },
       {
-       "w": "$x=4$ gives $7-2x=-1$, and $\\ln(-1)$ does not exist. So reject $x=4$.",
+       "w": "$x=-4$ gives $x-2=-6$, and $\\ln(-6)$ does not exist. So reject $x=-4$.",
        "kind": "text",
        "why": "A factor being 0 is no use if the other factor does not exist."
       }
      ],
-     "answer": "$x=3$",
-     "check": "$(3-4)\\ln1=-1\\times0=0$."
+     "answer": "$x=3$ or $x=4$",
+     "check": "$x=3$: $-7\\times\\ln1=0$. $x=4$: $0\\times\\ln2=0$."
     },
     {
      "k": "text",
@@ -844,7 +863,7 @@
     },
     {
      "k": "text",
-     "t": "The same idea simplifies many answers: spot a common base. $\\ln8=3\\ln2$, $\\ln\\frac14=-2\\ln2$ and $\\ln\\sqrt2=\\frac12\\ln2$. So $3\\ln4-\\ln8+\\ln\\frac12=6\\ln2-3\\ln2-\\ln2=2\\ln2$."
+     "t": "The same idea simplifies many answers: spot a common base. $\\ln8=3\\ln2$, $\\ln\\frac14=-2\\ln2$ and $\\ln\\sqrt2=\\frac12\\ln2$. So $3\\ln4-\\ln8+\\ln\\frac12=6\\ln2-3\\ln2-\\ln2=2\\ln2$. This is often the last step of an integration question. The integration itself comes later, on the Integration pages."
     },
     {
      "k": "example",
@@ -1219,32 +1238,32 @@
     {
      "k": "example",
      "title": "Whole numbers in a range",
-     "q": "In this question you must show detailed reasoning. Find all the integers $n$ for which $4<\\mathrm{e}^{0.2n}<6$.",
+     "q": "In this question you must show detailed reasoning. Find all the integers $n$ for which $0.2<\\mathrm{e}^{-0.4n}<0.7$.",
      "start": "Take $\\ln$ of all three parts, then make $n$ the subject.",
      "lines": [
       {
-       "w": "\\ln4<0.2n<\\ln6",
+       "w": "\\ln0.2<-0.4n<\\ln0.7",
        "kind": "math",
        "why": "$\\ln$ keeps the order."
       },
       {
-       "w": "5\\ln4<n<5\\ln6",
+       "w": "\\dfrac{\\ln0.2}{-0.4}>n>\\dfrac{\\ln0.7}{-0.4}",
        "kind": "math",
-       "why": "Divide by $0.2$, which is the same as multiplying by 5. It is positive, so nothing turns round."
+       "why": "Divide by $-0.4$. It is negative, so both signs turn round."
       },
       {
-       "w": "6.93\\ldots<n<8.95\\ldots",
+       "w": "0.89\\ldots<n<4.02\\ldots",
        "kind": "math",
        "why": "Show these decimals. They are the evidence for your list."
       },
       {
-       "w": "n=7,\\ 8",
+       "w": "n=1,\\ 2,\\ 3,\\ 4",
        "kind": "math",
        "why": "List the integers. Do not leave the answer as an inequality."
       }
      ],
-     "answer": "$n=7$ and $n=8$",
-     "check": "$\\mathrm{e}^{1.2}\\approx3.3$ and $\\mathrm{e}^{1.8}\\approx6.05$ are outside. $\\mathrm{e}^{1.4}\\approx4.06$ and $\\mathrm{e}^{1.6}\\approx4.95$ are inside."
+     "answer": "$n=1,2,3$ and $4$",
+     "check": "$\\mathrm{e}^{0}=1$ and $\\mathrm{e}^{-2}\\approx0.135$ are outside. $\\mathrm{e}^{-0.4}\\approx0.670$ and $\\mathrm{e}^{-1.6}\\approx0.202$ are inside."
     },
     {
      "k": "text",
@@ -1376,37 +1395,37 @@
     {
      "k": "example",
      "title": "A cubic in disguise",
-     "q": "You are given that $2x^3-3x^2-23x+12=(2x-1)(x-4)(x+3)$. Hence solve $2\\mathrm{e}^{3y}-3\\mathrm{e}^{2y}-23\\mathrm{e}^y+12=0$, giving your answers as multiples of $\\ln2$.",
-     "start": "The numbers 2, $-3$, $-23$ and 12 are the same in both. So $\\mathrm{e}^y$ is playing the part of $x$.",
+     "q": "You are given that $x^3-31x+30=(x-1)(x-5)(x+6)$. Hence solve $\\mathrm{e}^{3t}-31\\mathrm{e}^t+30=0$.",
+     "start": "The numbers $1$, $-31$ and 30 are the same in both. So $\\mathrm{e}^t$ is playing the part of $x$.",
      "lines": [
       {
-       "w": "2(\\mathrm{e}^y)^3-3(\\mathrm{e}^y)^2-23(\\mathrm{e}^y)+12=0",
+       "w": "(\\mathrm{e}^t)^3-31(\\mathrm{e}^t)+30=0",
        "kind": "math",
-       "why": "$\\mathrm{e}^{3y}=(\\mathrm{e}^y)^3$ and $\\mathrm{e}^{2y}=(\\mathrm{e}^y)^2$."
+       "why": "$\\mathrm{e}^{3t}=(\\mathrm{e}^t)^3$. In the same way $\\mathrm{e}^{2t}$ would be $(\\mathrm{e}^t)^2$."
       },
       {
-       "w": "(2\\mathrm{e}^y-1)(\\mathrm{e}^y-4)(\\mathrm{e}^y+3)=0",
+       "w": "(\\mathrm{e}^t-1)(\\mathrm{e}^t-5)(\\mathrm{e}^t+6)=0",
        "kind": "math",
-       "why": "Replace $x$ with $\\mathrm{e}^y$ in the factorised form."
+       "why": "Replace $x$ with $\\mathrm{e}^t$ in the factorised form."
       },
       {
-       "w": "\\mathrm{e}^y=\\tfrac12\\ \\Rightarrow\\ y=\\ln\\tfrac12=\\ln2^{-1}=-\\ln2",
+       "w": "\\mathrm{e}^t=1\\ \\Rightarrow\\ t=\\ln1=0",
        "kind": "math",
-       "why": "$\\frac12$ is a power of 2, so use the power law."
+       "why": "0 is a proper solution. Do not leave it out."
       },
       {
-       "w": "\\mathrm{e}^y=4\\ \\Rightarrow\\ y=\\ln4=2\\ln2",
+       "w": "\\mathrm{e}^t=5\\ \\Rightarrow\\ t=\\ln5",
        "kind": "math",
-       "why": "$4=2^2$."
+       "why": "$\\ln$ undoes $\\mathrm{e}$."
       },
       {
-       "w": "$\\mathrm{e}^y=-3$ has no solutions, because $\\mathrm{e}^y>0$ for every real $y$.",
+       "w": "$\\mathrm{e}^t=-6$ has no solutions, because $\\mathrm{e}^t>0$ for every real $t$.",
        "kind": "text",
        "why": "Deal with all three roots."
       }
      ],
-     "answer": "$y=-\\ln2$ or $y=2\\ln2$",
-     "check": "$\\mathrm{e}^y=4$: $128-48-92+12=0$. $\\mathrm{e}^y=\\frac12$: $\\frac14-\\frac34-\\frac{23}2+12=0$."
+     "answer": "$t=0$ or $t=\\ln5$",
+     "check": "$t=0$: $1-31+30=0$. $t=\\ln5$: $125-155+30=0$."
     },
     {
      "k": "text",
@@ -1477,7 +1496,7 @@
     {
      "k": "example",
      "title": "Equal times, equal multiplier",
-     "q": "The mass of a substance decays exponentially. It is 800 g at $t=0$ and 560 g at $t=4$. Find the mass at $t=8$ and at $t=20$.",
+     "q": "The mass of a substance decays exponentially. It is 800 g at $t=0$ and 560 g at $t=4$. Find the mass at $t=8$ and at $t=16$.",
      "start": "Exponential means the same multiplier in equal times. Find the multiplier for a 4-unit step.",
      "lines": [
       {
@@ -1491,12 +1510,12 @@
        "why": "One more step of 4."
       },
       {
-       "w": "t=20:\\ 800\\times0.7^5=134.4\\ldots",
+       "w": "t=16:\\ 800\\times0.7^4=192.08",
        "kind": "math",
-       "why": "20 is five steps of 4."
+       "why": "16 is four steps of 4."
       }
      ],
-     "answer": "392 g, and 134 g (3 s.f.)",
+     "answer": "392 g, and 192 g (3 s.f.)",
      "check": "The mass falls by 240 g, then by 168 g. Exponential decay does not lose the same amount each time."
     },
     {
@@ -1540,38 +1559,43 @@
     },
     {
      "k": "example",
-     "title": "Interest that changes",
-     "q": "£2500 is invested. It grows by 4% a year for 3 years, then by 6% a year. The growth is continuous. Find (a) its value after 100 days, taking a year as 365 days, and (b) the total time for it to double.",
-     "start": "Treat each stage separately. For days, change the time into years. Doubling means the total multiplier is 2.",
+     "title": "A model in two stages",
+     "q": "A dish holds 400 bacteria. The number grows continuously by 30% an hour for 5 hours. Then a drug is added, and the number falls by 12% an hour. Find (a) the number after 20 minutes and (b) the total time until the number is back to 400.",
+     "start": "Treat each stage separately. For minutes, change the time into hours. “Back to 400” means the total multiplier is 1.",
      "lines": [
       {
-       "w": "\\text{(a)}\\quad 2500\\times1.04^{100/365}=2527.008\\ldots",
+       "w": "\\text{(a)}\\quad 400\\times1.3^{20/60}=436.5\\ldots",
        "kind": "math",
-       "why": "100 days is $\\frac{100}{365}$ of a year. This equals $2500\\mathrm{e}^{100k}$ with $k=\\frac1{365}\\ln1.04$ per day."
+       "why": "20 minutes is $\\frac{20}{60}$ of an hour. This equals $400\\mathrm{e}^{20k}$ with $k=\\frac1{60}\\ln1.3$ per minute."
       },
       {
-       "w": "\\text{(b)}\\quad 1.04^3\\times1.06^n=2",
-       "kind": "math",
-       "why": "Three years at 4%, then $n$ years at 6%. The £2500 cancels."
+       "w": "About 437 bacteria.",
+       "kind": "text",
+       "why": "The number of bacteria is whole."
       },
       {
-       "w": "1.06^n=\\dfrac{2}{1.04^3}=1.77799\\ldots",
+       "w": "\\text{(b)}\\quad 1.3^5\\times0.88^n=1",
+       "kind": "math",
+       "why": "Five hours of growth, then $n$ hours of decay. The 400 cancels."
+      },
+      {
+       "w": "0.88^n=\\dfrac{1}{1.3^5}=0.26932\\ldots",
        "kind": "math",
        "why": "This is what the second stage still has to do."
       },
       {
-       "w": "n=\\dfrac{\\ln1.77799\\ldots}{\\ln1.06}=9.87\\ldots",
+       "w": "n=\\dfrac{\\ln0.26932\\ldots}{\\ln0.88}=10.26\\ldots",
        "kind": "math",
        "why": "Take logs."
       },
       {
-       "w": "3+9.87\\ldots=12.87\\ldots",
+       "w": "5+10.26\\ldots=15.26\\ldots",
        "kind": "math",
        "why": "Add the first stage. This is easy to forget."
       }
      ],
-     "answer": "(a) £2527.01 (b) 12.9 years (3 s.f.)",
-     "check": "$1.04^3\\approx1.125$ and $1.06^{9.877}\\approx1.778$. Their product is $2.00$."
+     "answer": "(a) 437 (b) 15.3 hours (3 s.f.)",
+     "check": "$1.3^5\\approx3.713$ and $0.88^{10.26}\\approx0.269$. Their product is $1.00$."
     },
     {
      "k": "text",
@@ -1660,9 +1684,9 @@
     },
     {
      "k": "example",
-     "title": "When are two rates equal?",
-     "q": "Two substances have masses $P=900\\mathrm{e}^{-0.08t}$ and $Q=500\\mathrm{e}^{-0.03t}$ grams after $t$ days. Find when they are decaying at the same rate.",
-     "start": "Equal rates means equal derivatives, not equal masses.",
+     "title": "Comparing two rates",
+     "q": "Two substances have masses $P=900\\mathrm{e}^{-0.08t}$ and $Q=500\\mathrm{e}^{-0.03t}$ grams after $t$ days. Find when $P$ is decreasing at twice the rate of $Q$.",
+     "start": "The question is about rates, so differentiate both. Do not compare the masses.",
      "lines": [
       {
        "w": "\\dfrac{\\mathrm{d} P}{\\mathrm{d}t}=-72\\mathrm{e}^{-0.08t},\\qquad\\dfrac{\\mathrm{d} Q}{\\mathrm{d}t}=-15\\mathrm{e}^{-0.03t}",
@@ -1670,32 +1694,32 @@
        "why": "$900\\times(-0.08)=-72$ and $500\\times(-0.03)=-15$."
       },
       {
-       "w": "72\\mathrm{e}^{-0.08t}=15\\mathrm{e}^{-0.03t}",
+       "w": "72\\mathrm{e}^{-0.08t}=2\\times15\\mathrm{e}^{-0.03t}",
        "kind": "math",
-       "why": "Set them equal. The minus signs cancel."
+       "why": "The rate for $P$ is twice the rate for $Q$. The minus signs cancel."
       },
       {
-       "w": "\\dfrac{72}{15}=\\dfrac{\\mathrm{e}^{-0.03t}}{\\mathrm{e}^{-0.08t}}",
+       "w": "\\dfrac{72}{30}=\\dfrac{\\mathrm{e}^{-0.03t}}{\\mathrm{e}^{-0.08t}}",
        "kind": "math",
        "why": "Numbers on one side and exponentials on the other."
       },
       {
-       "w": "4.8=\\mathrm{e}^{0.05t}",
+       "w": "2.4=\\mathrm{e}^{0.05t}",
        "kind": "math",
        "why": "Dividing subtracts the powers: $-0.03-(-0.08)=0.05$."
       },
       {
-       "w": "t=\\dfrac{\\ln4.8}{0.05}=31.4\\text{ days}",
+       "w": "t=\\dfrac{\\ln2.4}{0.05}=17.5\\text{ days}",
        "kind": "math",
        "why": "Take $\\ln$ and divide by $0.05$."
       }
      ],
-     "answer": "31.4 days (3 s.f.)",
-     "check": "At $t=31.37$ both rates are about $-5.85$ g per day."
+     "answer": "17.5 days (3 s.f.)",
+     "check": "At $t=17.51$, $P$ is falling at about $17.7$ g per day and $Q$ at about $8.87$ g per day."
     },
     {
      "k": "text",
-     "t": "Setting the masses equal answers a different question. It gives $\\mathrm{e}^{0.05t}=1.8$, so $t\\approx11.8$. After that day $Q$ is the larger mass."
+     "t": "For equal rates, leave out the 2. Setting the masses equal answers a different question. It gives $\\mathrm{e}^{0.05t}=1.8$, so $t\\approx11.8$. After that day $Q$ is the larger mass."
     },
     {
      "k": "text",
@@ -1703,7 +1727,7 @@
     },
     {
      "k": "text",
-     "t": "Some models have extra terms. Differentiate each term separately. A constant has rate 0, because it does not change, and a term $ct$ has rate $c$. So $T=22+3t-17\\mathrm{e}^{-0.04t}$ has rate $3+0.68\\mathrm{e}^{-0.04t}$."
+     "t": "Some models have extra terms. Differentiate each term separately. A constant has rate 0, because it does not change, and a term $ct$ has rate $c$. So $N=50\\mathrm{e}^{-0.1t}+4t+9$ has rate $-5\\mathrm{e}^{-0.1t}+4$. Finding the largest or smallest value of a model uses the rate too. That is on the Differentiation page."
     },
     {
      "k": "trap",
@@ -1853,7 +1877,7 @@
     },
     {
      "k": "text",
-     "t": "The same method reads stranger models. In $N=300+500\\mathrm{e}^{-t^2/40}$, the power is 0 at $t=0$, so $N=800$. As $t$ grows the power becomes a large negative number, so $N$ falls towards 300. In $N=300+500\\left(1-\\mathrm{e}^{-t/40}\\right)$, $N$ starts at 300 and rises towards 800."
+     "t": "The same method reads stranger models. In $N=90-60\\mathrm{e}^{-t^2/25}$, the power is 0 at $t=0$, so $N=30$. As $t$ grows the power becomes a large negative number, so $N$ rises towards 90. In $V=8\\left(3+2\\mathrm{e}^{-t/6}\\right)$, $V$ starts at 40 and falls towards 24."
     },
     {
      "k": "text",
@@ -2162,9 +2186,9 @@
    },
    {
     "name": "Hidden quadratic or cubic",
-    "asked": "“Solve $2^{2y}-\\dots$”, or “hence solve” after factorising a polynomial.",
+    "asked": "“Solve $3^{2x}-\\dots$”, or “hence solve” after factorising a polynomial.",
     "do": [
-     "Write every term using one exponential, such as $u=2^y$.",
+     "Write every term using one exponential, such as $u=3^x$.",
      "Factorise and find every value of $u$.",
      "Go back to the original letter with a log.",
      "Reject $u\\le0$ with the reason that the exponential is always positive."
@@ -2366,7 +2390,7 @@
    },
    {
     "for": "Why a prediction may not be reliable",
-    "write": "The model is based on data from the first 6 months only. The same percentage growth may not continue for 3 years, because the number of possible customers is limited.",
+    "write": "The model is based on data from the first 5 days only. The bacteria may not keep growing at the same rate for 4 weeks, because the food in the dish will run out.",
     "why": "It says what is being stretched, and names one thing in this situation. “Other factors” is too vague."
    },
    {
@@ -2385,7 +2409,7 @@
     ]
    },
    {
-    "slip": "Splitting $\\ln(\\mathrm{e}^6-\\mathrm{e}^3)$ into two logs",
+    "slip": "Splitting $\\ln(\\mathrm{e}^8-\\mathrm{e}^2)$ into two logs",
     "fix": "Take out the common factor, then use the product law.",
     "refs": [
      "p1-jun2022 11(b)"

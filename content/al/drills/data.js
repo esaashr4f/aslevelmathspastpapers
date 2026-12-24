@@ -4,7 +4,7 @@ const T = (w, why) => ({ w, kind: 'text', why });
 const must = (ok, msg) => { if (!ok) throw Error(msg || 'check failed'); };
 const num = x => String(+x.toFixed(6));
 // 3 s.f. with its zeros (5.00), or the exact value if it is short
-const sf = (x, n = 3) => { const v = +x.toPrecision(n); return Math.abs(v - x) < 1e-9 || Math.abs(x) >= 100 ? String(v) : x.toPrecision(n); };
+const sf = (x, n = 3) => { const v = +(x * (1 + 1e-12)).toPrecision(n); return Math.abs(v - x) < 1e-9 || Math.abs(x) >= 100 ? String(v) : (x * (1 + 1e-12)).toPrecision(n); };
 const sum = (a, f = v => v) => a.reduce((s, v, i) => s + f(v, i), 0);
 const near = (a, b) => Math.abs(a - b) < 1e-7 * (1 + Math.abs(a) + Math.abs(b));
 const again = (f, n = 2000) => { for (let i = 0; i < n; i++) { const o = f(); if (o) return o; } throw Error('no numbers found'); };

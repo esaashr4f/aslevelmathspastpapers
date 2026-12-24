@@ -864,8 +864,8 @@
     },
     {
      "k": "trap",
-     "wrong": "Mixing pence and pounds, such as $40+5t$ for £40 plus 5p a minute",
-     "right": "$40+0.05t$, in pounds",
+     "wrong": "Mixing pence and pounds, such as $18+7t$ for £18 plus 7p a minute",
+     "right": "$18+0.07t$, in pounds",
      "why": "Choose one unit and turn everything into it before you write the expression."
     },
     {
@@ -946,7 +946,7 @@
       ],
       [
        "A stated assumption",
-       "“The assumption says that sales fall when the price is high, but this line keeps going up.”"
+       "“The assumption says that growth slows down with age, but a straight line has a constant rate.”"
       ]
      ]
     }
@@ -1301,32 +1301,27 @@
     {
      "k": "example",
      "title": "A letter in the middle term",
-     "q": "Show that $x^2+y^2-2kx+4y+3k=0$ is a circle for every real value of $k$, and state its centre.",
+     "q": "Show that $x^2+y^2+6x-4ky+3k^2=0$ is a circle for every real value of $k$, and state its centre.",
      "start": "“For every $k$” means that $r^2$ must be positive whatever $k$ is. So find $r^2$ first.",
      "lines": [
       {
-       "w": "(x-k)^2-k^2+(y+2)^2-4+3k=0",
+       "w": "(x+3)^2-9+(y-2k)^2-4k^2+3k^2=0",
        "kind": "math",
-       "why": "Half of $-2k$ is $-k$, and its square is $k^2$."
+       "why": "Half of $-4k$ is $-2k$, and its square is $4k^2$."
       },
       {
-       "w": "(x-k)^2+(y+2)^2=k^2-3k+4",
+       "w": "(x+3)^2+(y-2k)^2=k^2+9",
        "kind": "math",
-       "why": "So $r^2=k^2-3k+4$."
+       "why": "So $r^2=k^2+9$."
       },
       {
-       "w": "k^2-3k+4=\\left(k-\\dfrac32\\right)^2+\\dfrac74",
-       "kind": "math",
-       "why": "Complete the square again, this time in $k$. $4-\\frac94=\\frac74$."
-      },
-      {
-       "w": "A square is never negative, so $r^2\\ge\\frac74>0$ for every $k$. So it is always a circle, with centre $(k,-2)$.",
+       "w": "A square is never negative, so $r^2\\ge9>0$ for every $k$. So it is always a circle, with centre $(-3,2k)$.",
        "kind": "text",
        "why": "Finish with the statement you were asked to show."
       }
      ],
-     "answer": "Centre $(k,-2)$, and $r^2$ is always positive",
-     "check": "$k=0$ gives $x^2+(y+2)^2=4$, a circle of radius 2."
+     "answer": "Centre $(-3,2k)$, and $r^2$ is always positive",
+     "check": "$k=2$ should give centre $(-3,4)$ and $r^2=13$. At $x=0$ the equation is $y^2-8y+12=0$, so $y=2$ or $6$. Both points are $\\sqrt{9+4}$ from $(-3,4)$."
     },
     {
      "k": "text",
@@ -1873,7 +1868,7 @@
      "k": "result",
      "name": "Centre and chord",
      "tex": "CM\\perp AB\\ \\Leftrightarrow\\ M\\text{ is the midpoint of }AB\\qquad AM^2=r^2-CM^2",
-     "t": "It works both ways: the line from the centre to the midpoint of a chord is perpendicular to the chord. Here the chord is not a diameter. The triangle $CMA$ connects the radius, the distance to the chord and half of the chord.",
+     "t": "It works both ways. A chord has only one midpoint, and the perpendicular from the centre goes through it. So the line from the centre to the midpoint is that perpendicular. Here the chord is not a diameter. The triangle $CMA$ connects the radius, the distance to the chord and half of the chord.",
      "status": "learn"
     },
     {
@@ -1917,58 +1912,57 @@
     },
     {
      "k": "example",
-     "title": "A chord with an unknown circle",
-     "q": "The line $y=2x$ cuts the circle $x^2+y^2-10x+k=0$ at $A$ and $B$. The centre is $C$. (a) Show that $AB=2\\sqrt{5-k}$. (b) Find the area of triangle $ABC$ when $k=1$. (c) Describe what happens when $k=5$ and when $k=10$.",
-     "start": "Plan first. The midpoint $M$ of $AB$ gives the height $CM$, and the triangle $CMA$ gives $AM$.",
+     "title": "A chord with an unknown radius",
+     "q": "A circle has centre $C(1,2)$ and radius $r$. The line $x+2y=10$ cuts it at $A$ and $B$. (a) Show that the area of triangle $ABC$ is $\\sqrt{5r^2-25}$. (b) Describe what happens when $r=\\sqrt5$ and when $r=2$.",
+     "start": "Plan first. Let $M$ be the midpoint of $AB$. The base is $AB$ and the height is $CM$. So find $M$, then $CM$, then $AM$.",
      "lines": [
       {
-       "w": "(x-5)^2+y^2=25-k\\ \\Rightarrow\\ C(5,0),\\ r^2=25-k",
+       "w": "m_{AB}=-\\dfrac12\\ \\Rightarrow\\ CM:\\ y-2=2(x-1)\\ \\Rightarrow\\ y=2x",
        "kind": "math",
-       "why": "Complete the square."
+       "why": "$CM$ is perpendicular to $AB$, because $M$ is the midpoint of a chord. So $CM$ has gradient 2."
       },
       {
-       "w": "x^2+(2x)^2-10x+k=0\\ \\Rightarrow\\ 5x^2-10x+k=0",
+       "w": "x+2(2x)=10\\ \\Rightarrow\\ x=2,\\ y=4",
        "kind": "math",
-       "why": "Substitute the line to find $A$ and $B$."
+       "why": "$M$ is on both lines. So $M$ is $(2,4)$."
       },
       {
-       "w": "x_M=\\dfrac12\\left(\\dfrac{10+\\sqrt{100-20k}}{10}+\\dfrac{10-\\sqrt{100-20k}}{10}\\right)=1",
+       "w": "CM^2=(2-1)^2+(4-2)^2=5",
        "kind": "math",
-       "why": "Average the two roots from the quadratic formula. The square roots cancel. So $M$ is $(1,2)$, because it is on $y=2x$."
+       "why": "The squared distance from the centre to the chord."
       },
       {
-       "w": "CM^2=(5-1)^2+(0-2)^2=20",
+       "w": "AM^2=r^2-5\\ \\Rightarrow\\ AB=2\\sqrt{r^2-5}",
        "kind": "math",
-       "why": "$CM$ is perpendicular to $AB$, because $M$ is the midpoint of a chord."
+       "why": "$AM^2=r^2-CM^2$, and $AB$ is twice $AM$."
       },
       {
-       "w": "AM^2=(25-k)-20=5-k",
+       "w": "\\text{Area}=\\dfrac12\\times2\\sqrt{r^2-5}\\times\\sqrt5=\\sqrt5\\,\\sqrt{r^2-5}",
        "kind": "math",
-       "why": "$AM^2=r^2-CM^2$."
+       "why": "Half the base times the height."
       },
       {
-       "w": "AB=2AM=2\\sqrt{5-k}",
+       "w": "=\\sqrt{5(r^2-5)}=\\sqrt{5r^2-25}",
        "kind": "math",
-       "why": "This is the printed result, so part (a) is finished."
+       "why": "$\\sqrt a\\sqrt b=\\sqrt{ab}$. This is the printed result, so part (a) is finished."
       },
       {
-       "w": "k=1:\\ \\text{Area}=\\dfrac12\\times AB\\times CM=\\dfrac12\\times4\\times2\\sqrt5=4\\sqrt5",
-       "kind": "math",
-       "why": "$AB=2\\sqrt4=4$ and $CM=\\sqrt{20}=2\\sqrt5$."
-      },
-      {
-       "w": "When $k=5$, $AB=0$. $A$ and $B$ are the same point, so the line is a tangent to the circle.",
+       "w": "When $r=\\sqrt5$, the area is 0 because $AB=0$. $A$ and $B$ are the same point, so the line is a tangent to the circle.",
        "kind": "text",
        "why": "Say what the line and the circle do."
       },
       {
-       "w": "When $k=10$, $5-k$ is negative, so there are no real points $A$ and $B$. The line does not meet the circle.",
+       "w": "When $r=2$, $r^2-5$ is negative, so there are no real points $A$ and $B$. The line does not meet the circle.",
        "kind": "text",
-       "why": "The circle still exists, because $r^2=25-10=15$ is positive."
+       "why": "The circle still exists. Its radius is less than the distance $\\sqrt5$ from $C$ to the line."
       }
      ],
-     "answer": "(b) $4\\sqrt5$. (c) Tangent when $k=5$, no meeting when $k=10$",
-     "check": "At $k=0$ the line meets the circle at $(0,0)$ and $(2,4)$. The distance is $\\sqrt{20}=2\\sqrt5$, which matches $2\\sqrt{5-0}$."
+     "answer": "(b) Tangent when $r=\\sqrt5$, no meeting when $r=2$",
+     "check": "Take $r^2=10$. Then $(4,3)$ and $(0,5)$ are on the line and the circle, so $AB=\\sqrt{20}$. The area is $\\frac12\\times\\sqrt{20}\\times\\sqrt5=5$, and $\\sqrt{50-25}=5$."
+    },
+    {
+     "k": "text",
+     "t": "You can also find $M$ from the quadratic. Substitute the line into the circle, and solve for the $x$-coordinates of $A$ and $B$. $M$ is halfway between them, so average the two roots. The $\\pm$ square roots cancel."
     }
    ]
   },
@@ -2134,7 +2128,7 @@
     },
     {
      "k": "text",
-     "t": "For other curves the idea is similar. Write the equation of the tangent at a general point of the curve. If the tangent must pass through $(2,6)$, put $x=2$ and $y=6$ into that equation. What you get is an equation for the point of contact."
+     "t": "For other curves the idea is similar. Write the equation of the tangent at a general point of the curve. If the tangent must pass through $(1,5)$, put $x=1$ and $y=5$ into that equation. What you get is an equation for the point of contact."
     }
    ]
   },
@@ -2373,7 +2367,7 @@
    },
    {
     "name": "Use coordinates and unknowns",
-    "asked": "“The gradient of $AB$ is 2. Find $h$”, “find $C$”, “find the ratio $PA:PB$”, or “show that $AB$ is parallel to the $x$-axis.”",
+    "asked": "“The gradient of $AB$ is 3. Find $k$”, “find $C$”, “find the ratio $PA:PB$”, or “show that $AB$ is parallel to the $x$-axis.”",
     "do": [
      "Turn each fact into an equation, using gradient, midpoint or distance.",
      "Work with squared lengths, and take the root at the end.",
@@ -2531,7 +2525,7 @@
   ],
   "mistakes": [
    {
-    "slip": "Reading the centre of $(x+4)^2+(y-1)^2=24$ as $(4,-1)$",
+    "slip": "Reading the centre of $(x+7)^2+(y-3)^2=20$ as $(7,-3)$",
     "fix": "Find the values that make each bracket 0.",
     "refs": [
      "p3-jun2018 1(i)",
@@ -2610,7 +2604,7 @@
    },
    {
     "slip": "Giving one centre when the letter has two values",
-    "fix": "$k^2=16$ gives $k=4$ and $k=-4$. Use both.",
+    "fix": "$c^2=49$ gives $c=7$ and $c=-7$. Use both.",
     "refs": [
      "p3-jun2024 6(b)(ii)"
     ]

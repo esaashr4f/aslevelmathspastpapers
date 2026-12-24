@@ -3,7 +3,7 @@ const must = (ok, m) => { if (!ok) throw Error('check failed: ' + m); };
 const g = 9.8, rad = Math.PI / 180, S = d => Math.sin(d * rad), C = d => Math.cos(d * rad);
 const near = (a, b) => Math.abs(a - b) < 1e-9 * (1 + Math.abs(a));
 const N = x => String(+x.toFixed(4));                                   // exact short decimals, no trailing zeros
-const S3 = x => { const p = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(x)))), s = x.toFixed(p); return +s >= 1000 ? String(Math.round(x / 10) * 10) : s; };
+const S3 = x => { const p = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(+x.toPrecision(3))))), s = x.toFixed(p); return +s >= 1000 ? String(Math.round(x / 10) * 10) : s; };
 const S5 = x => x.toFixed(Math.max(0, 4 - Math.floor(Math.log10(Math.abs(x)))));
 const eq = x => (near(+N(x), x) && near(+S3(x), x) ? `=${S3(x)}` : `=${S5(x)}\\ldots=${S3(x)}`);
 const c1 = x => (x === 1 ? '' : N(x));

@@ -5,7 +5,7 @@
  "before": [
   {
    "topic": "diff",
-   "what": "$x^n$ differentiates to $nx^{n-1}$. The equations of tangents and normals."
+   "what": "$x^n$ differentiates to $nx^{n-1}$. The equations of tangents and normals, including a tangent from a point off the curve."
   },
   {
    "topic": "algebra",
@@ -388,27 +388,32 @@
     {
      "k": "example",
      "title": "With vectors",
-     "q": "A particle has velocity $\\mathbf v=6t^2\\mathbf i+(4t-q)\\mathbf j$, where $q$ is a constant. When $t=0$ its position is $\\mathbf r=3\\mathbf i-\\mathbf j$. Find $\\mathbf r$ in terms of $t$ and $q$.",
+     "q": "A particle has velocity $\\mathbf v=(2t+p)\\mathbf i-9t^2\\mathbf j$, where $p$ is a constant. When $t=1$ its position is $\\mathbf r=4\\mathbf i+\\mathbf j$. Find $\\mathbf r$ in terms of $t$ and $p$.",
      "start": "$\\mathbf i$ and $\\mathbf j$ mark the across and up parts. Integrate each part with respect to $t$.",
      "lines": [
       {
-       "w": "\\mathbf r=2t^3\\mathbf i+(2t^2-qt)\\mathbf j+\\mathbf c",
+       "w": "\\mathbf r=(t^2+pt)\\mathbf i-3t^3\\mathbf j+\\mathbf c",
        "kind": "math",
-       "why": "$q$ is a constant, so it integrates to $qt$."
+       "why": "$p$ is a constant, so it integrates to $pt$."
       },
       {
-       "w": "3\\mathbf i-\\mathbf j=\\mathbf 0+\\mathbf c",
+       "w": "4\\mathbf i+\\mathbf j=(1+p)\\mathbf i-3\\mathbf j+\\mathbf c",
        "kind": "math",
-       "why": "Put $t=0$. Every other term is 0."
+       "why": "Put $t=1$. The other terms are not 0 this time, so keep them."
       },
       {
-       "w": "\\mathbf r=(2t^3+3)\\mathbf i+(2t^2-qt-1)\\mathbf j",
+       "w": "\\mathbf c=(3-p)\\mathbf i+4\\mathbf j",
+       "kind": "math",
+       "why": "Subtract each part: $4-(1+p)=3-p$ and $1-(-3)=4$."
+      },
+      {
+       "w": "\\mathbf r=(t^2+pt+3-p)\\mathbf i+(4-3t^3)\\mathbf j",
        "kind": "math",
        "why": "Add the constants to the matching parts."
       }
      ],
-     "answer": "$\\mathbf r=(2t^3+3)\\mathbf i+(2t^2-qt-1)\\mathbf j$",
-     "check": "Differentiate each part: $6t^2$ and $4t-q$."
+     "answer": "$\\mathbf r=(t^2+pt+3-p)\\mathbf i+(4-3t^3)\\mathbf j$",
+     "check": "Differentiate each part: $2t+p$ and $-9t^2$. At $t=1$: $\\mathbf r=4\\mathbf i+\\mathbf j$."
     }
    ]
   },
@@ -713,32 +718,32 @@
     {
      "k": "example",
      "title": "Letters as limits",
-     "q": "Show that $\\displaystyle\\int_{-a}^{a}(x^3+6x^2)\\,\\mathrm{d}x=4a^3$.",
+     "q": "Show that $\\displaystyle\\int_{-a}^{2a}(3x^2+2x)\\,\\mathrm{d}x=9a^3+3a^2$.",
      "start": "Nothing changes. Put the letters in where you would put numbers, with brackets.",
      "lines": [
       {
-       "w": "\\left[\\dfrac{x^4}4+2x^3\\right]_{-a}^{a}",
+       "w": "\\Big[x^3+x^2\\Big]_{-a}^{2a}",
        "kind": "math",
        "why": "Integrate each term."
       },
       {
-       "w": "=\\left(\\dfrac{a^4}4+2a^3\\right)-\\left(\\dfrac{(-a)^4}4+2(-a)^3\\right)",
+       "w": "=\\left((2a)^3+(2a)^2\\right)-\\left((-a)^3+(-a)^2\\right)",
        "kind": "math",
-       "why": "Keep $-a$ in brackets."
+       "why": "Keep $2a$ and $-a$ in brackets."
       },
       {
-       "w": "=\\left(\\dfrac{a^4}4+2a^3\\right)-\\left(\\dfrac{a^4}4-2a^3\\right)",
+       "w": "=\\left(8a^3+4a^2\\right)-\\left(-a^3+a^2\\right)",
        "kind": "math",
-       "why": "$(-a)^4=a^4$ but $(-a)^3=-a^3$. Show this line, because the answer is given."
+       "why": "$(2a)^3=8a^3$, $(-a)^3=-a^3$ and $(-a)^2=a^2$. Show this line, because the answer is given."
       },
       {
-       "w": "=4a^3",
+       "w": "=9a^3+3a^2",
        "kind": "math",
-       "why": "The $a^4$ terms cancel and $2a^3+2a^3=4a^3$."
+       "why": "Subtract both terms of the second bracket: $8a^3+a^3$ and $4a^2-a^2$."
       }
      ],
      "answer": "As printed",
-     "check": "With $a=1$: $\\left(\\frac14+2\\right)-\\left(\\frac14-2\\right)=4$."
+     "check": "With $a=1$: $(8+4)-(-1+1)=12$, and $9+3=12$."
     },
     {
      "k": "table",
@@ -911,7 +916,7 @@
     },
     {
      "k": "text",
-     "t": "So what does it mean if an integral is 0? The area above the axis equals the area below it. This happens for any curve with half-turn symmetry about the origin, integrated from $-a$ to $a$. It does not mean there is no area."
+     "t": "A definite integral can even come out as 0. That does not mean there is no area. The part above the axis and the part below it are the same size, so they cancel."
     },
     {
      "k": "example",
@@ -1158,7 +1163,7 @@
     },
     {
      "k": "text",
-     "t": "If the graphs cross inside the region, top and bottom swap there. Split at the crossing. For $y=x^3$ and $y=4x$ they meet at $-2$, $0$ and $2$. The curve is on top from $-2$ to $0$ and the line is on top from $0$ to $2$. Each part has area 4, so the total is 8. One integral from $-2$ to $2$ would give 0."
+     "t": "If the graphs cross inside the region, top and bottom swap there. Split at the crossing. $y=x^3$ and $y=x^2+2x$ meet at $-1$, $0$ and $2$. The cubic is on top from $-1$ to $0$, with area $\\frac5{12}$. The other curve is on top from $0$ to $2$, with area $\\frac83$. The total is $\\frac5{12}+\\frac{32}{12}=\\frac{37}{12}$. One integral from $-1$ to $2$ would subtract one part from the other."
     },
     {
      "k": "text",
@@ -1313,29 +1318,19 @@
     },
     {
      "k": "example",
-     "title": "A tangent from a point off the curve",
-     "q": "A tangent to $y=\\sqrt x$ passes through $(-1,0)$. Find the area enclosed by the tangent, the curve and the $x$-axis.",
-     "start": "You do not know where it touches. Call that point $x=a$ and write the gradient in two ways.",
+     "title": "A tangent that starts before the curve",
+     "q": "The tangent to $y=\\sqrt x$ at $T(1,1)$ meets the $x$-axis at $A$. Find the area enclosed by the tangent, the curve and the $x$-axis.",
+     "start": "Sketch it. The tangent is above the curve. So: the triangle under the tangent, minus the area under the curve.",
      "lines": [
       {
-       "w": "Let the tangent touch at $T(a,\\sqrt a)$.",
-       "kind": "text",
-       "why": "Naming the unknown point turns the words into an equation."
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac12x^{-\\frac12}=\\tfrac12\\text{ at }T",
+       "kind": "math",
+       "why": "Gradient of the tangent."
       },
       {
-       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac12x^{-\\frac12}\\ \\Rightarrow\\ \\text{gradient at }T=\\dfrac1{2\\sqrt a}",
+       "w": "0-1=\\tfrac12(x-1)\\ \\Rightarrow\\ x=-1",
        "kind": "math",
-       "why": "First way: the derivative at $T$."
-      },
-      {
-       "w": "\\text{gradient}=\\dfrac{\\sqrt a-0}{a-(-1)}=\\dfrac{\\sqrt a}{a+1}",
-       "kind": "math",
-       "why": "Second way: rise over run between $(-1,0)$ and $T$."
-      },
-      {
-       "w": "\\dfrac{\\sqrt a}{a+1}=\\dfrac1{2\\sqrt a}\\ \\Rightarrow\\ 2a=a+1\\ \\Rightarrow\\ a=1",
-       "kind": "math",
-       "why": "Cross-multiply. So $T$ is $(1,1)$."
+       "why": "Put $y=0$ in the equation of the tangent. So $A$ is $(-1,0)$."
       },
       {
        "w": "\\text{Triangle}=\\tfrac12\\times2\\times1=1",
@@ -1697,11 +1692,6 @@
     "why": "The change of sign has a reason."
    },
    {
-    "for": "What an integral of 0 tells you",
-    "write": "Between $x=-k$ and $x=k$, the area above the $x$-axis is equal to the area below it.",
-    "why": "“Equal” is the word that matters. Saying the curve is above and below the axis is not enough."
-   },
-   {
     "for": "Why a total is a lower bound",
     "write": "The curve is increasing, so using the height at the left of each strip puts every rectangle under the curve.",
     "why": "It says which height is used, and why that makes the rectangles too small."
@@ -1944,11 +1934,11 @@
    }
   },
   {
-   "q": "$\\displaystyle\\int_{-3}^{3}\\mathrm{f}(x)\\,\\mathrm{d}x=0$. What can you be sure of?",
+   "q": "$\\displaystyle\\int_0^3\\mathrm{f}(x)\\,\\mathrm{d}x=0$. What can you be sure of?",
    "options": [
     "The curve is the $x$-axis",
     "There is no region between the curve and the axis",
-    "The curve has a root at $x=0$",
+    "The curve crosses the axis half way, at $x=1.5$",
     "The areas above and below the axis are equal"
    ],
    "right": 3,
@@ -1956,7 +1946,7 @@
    "wrong": {
     "0": "The line $y=0$ is one case, but many other curves give 0 too.",
     "1": "There can be plenty of area. It cancels in the integral.",
-    "2": "This often happens, but it does not have to. For example, $\\int_{-3}^3(x^2-3)\\,\\mathrm{d}x=0$, and at $x=0$ this curve is at $-3$."
+    "2": "The crossing can be anywhere. For example, $\\int_0^3(x^2-2x)\\,\\mathrm{d}x=0$, and this curve crosses at $x=2$."
    }
   }
  ],

@@ -21,10 +21,12 @@ module.exports = [
   return { q: `Show that $${fr(a, b)}+\\left(${fr(c, d)}\\right)$ is rational.`, a: `It equals $${fr(n, q)}$, an integer over a non-zero integer.`,
     steps: [m(`\\dfrac{${br(a)}\\times${d}+${br(c)}\\times${b}}{${b}\\times${d}}=${fr(n, q)}`, 'Write both over a common bottom and add.'), t(`The top and bottom are integers and the bottom is not 0, so the number is rational.`, 'This is exactly the definition of rational.')] };
 } },
-{ id: 'square-difference', section: 'structure', name: 'Prove that a difference of squares is a multiple', level: 1, make(r) {
-  const a = r.int(2, 6), b = r.int(1, 7), k = 4 * a * b; if (gcd(a, b) > 1) return this.make(r); for (const v of [1, 4]) must((a * v + b) ** 2 - (a * v - b) ** 2 === k * v, 'expand');
-  return { q: `Prove that $(${a}n+${b})^2-(${a}n-${b})^2$ is a multiple of ${k} for every integer $n$.`, a: `It equals $${k}n$, and $n$ is an integer, so it is a multiple of ${k}.`,
-    steps: [m(`(${a * a}n^2+${2 * a * b}n+${b * b})-(${a * a}n^2-${2 * a * b}n+${b * b})`, 'Expand both squares. Keep the second one in brackets.'), m(`=${2 * a * b}n+${2 * a * b}n=${k}n`, 'Subtracting changes every sign in the second bracket. The other terms cancel.'), t(`$n$ is an integer, so $${k}n$ is a multiple of ${k}.`, 'End with the reason.')] };
+{ id: 'product-difference', section: 'structure', name: 'Prove that a difference of products is a multiple', level: 1, make(r) {
+  const a = r.int(1, 9), b = r.int(1, 9), c = r.int(1, 9), d = r.int(1, 9), S = a + b + c + d, C = a * b - c * d, k = C ? gcd(S, C) : 0; if (k < 3 || a === b || c === d) return this.make(r);
+  for (const v of [1, 4]) must((v + a) * (v + b) - (v - c) * (v - d) === k * (S / k * v + C / k), 'expand');
+  const inner = sum([[S / k, 'n'], [C / k, '']]), e1 = sum([[1, 'n^2'], [a + b, 'n'], [a * b, '']]), e2 = sum([[1, 'n^2'], [-(c + d), 'n'], [c * d, '']]);
+  return { q: `Prove that $(n+${a})(n+${b})-(n-${c})(n-${d})$ is a multiple of ${k} for every integer $n$.`, a: `It equals $${k}(${inner})$, and $${inner}$ is an integer, so it is a multiple of ${k}.`,
+    steps: [m(`(${e1})-(${e2})`, 'Expand both products. Keep the second one in brackets.'), m(`=${sum([[S, 'n'], [C, '']])}=${k}(${inner})`, `Subtracting changes every sign in the second bracket. Collect, then take out ${k}.`), t(`$${inner}$ is an integer, so the expression is a multiple of ${k}.`, 'End with the reason.')] };
 } },
 { id: 'arrow', section: 'connectives', name: 'Choose the correct symbol', level: 2, make(r) {
   const k = r.int(2, 9), ty = r.int(0, 5), R_ = '\\Rightarrow', L_ = '\\Leftarrow', B_ = '\\Leftrightarrow'; let P, Q, s, w1, w2;
@@ -44,7 +46,7 @@ module.exports = [
     steps: [m(`${A}=${sum([[a * a, 'x^2'], [2 * a * b, 'xy'], [b * b, 'y^2']])}`, 'Start with the left side only. Expand the first square.'), m(`${Bq}=${sum([[b * b, 'x^2'], [-2 * a * b, 'xy'], [a * a, 'y^2']])}`, 'Expand the second square.'), m(`\\text{sum}=${s}x^2+${s}y^2=${s}(x^2+y^2)`, 'The $xy$ terms cancel. This is the right side, so the identity is proved.')] };
 } },
 { id: 'consecutive', section: 'whole-numbers', name: 'Prove a fact about consecutive multiples', level: 2, make(r) {
-  const k = r.int(3, 9), c = r.int(3, 6), T = c * (c - 1) / 2, g = c * k, over = T * k; const F0 = gcd(g, over), i1 = g / F0, i2 = over / F0; if (F0 <= k) return this.make(r);
+  const k = r.int(3, 9), c = r.int(3, 6), T = c * (c - 1) / 2, g = c * k, over = T * k; const F0 = gcd(g, over), i1 = g / F0, i2 = over / F0; if (F0 <= k || (k === 4 && c === 4)) return this.make(r);
   for (const n of [1, 5]) { let s = 0; for (let i = 0; i < c; i++) s += k * (n + i); must(s === g * n + over && s % F0 === 0, 'sum'); }
   const terms = [...Array(c).keys()].map(i => sum([[k, 'n'], [k * i, '']])), nm = ['', '', '', 'three', 'four', 'five', 'six'][c];
   return { q: `Prove that the sum of any ${nm} consecutive multiples of ${k} is a multiple of ${F0}.`, a: `The sum is $${g}n+${over}=${F0}(${sum([[i1, 'n'], [i2, '']])})$.`,

@@ -31,12 +31,12 @@ module.exports = [
   const k = r.pick([1, 2, 3, -1, -2]), p = r.int(2, k === 3 ? 3 : 5), a = Math.abs(k) * r.int(1, 4), A = a / k, P = k > 0 ? [p ** k, 1] : [1, p ** -k], v = [A * (P[0] - P[1]), P[1]];
   must(near(quad(x => a * Math.exp(k * x), 0, Math.log(p)), v[0] / v[1]), 'integral');
   return { q: `Find the exact value of $\\displaystyle\\int_0^{\\ln ${p}}${k1(a)}${E}^{${k1(k)}x}${d('x')}$.`, a: `$${fr(...v)}$`,
-    steps: [m(`\\left[${k1(A)}${E}^{${k1(k)}x}\\right]_0^{\\ln ${p}}`, `Divide by $${k}$.`), m(`${E}^{${k1(k)}\\ln ${p}}=${k === 1 ? p : `${p}^{${k}}=${fr(...P)}`}`, 'A number in front of a log goes up as a power.'), m(`=${A === 1 ? '' : A === -1 ? '-' : `${A}\\times`}${fr(...P)}-${br(A)}=${fr(...v)}`, `$${E}^0=1$, so the bottom limit gives $${A}$.`)] };
+    steps: [m(`\\left[${k1(A)}${E}^{${k1(k)}x}\\right]_0^{\\ln ${p}}`, k === 1 ? 'This exponential is its own integral.' : `Divide by $${k}$.`), m(`${E}^{${k1(k)}\\ln ${p}}=${k === 1 ? p : `${p}^{${k}}=${fr(...P)}`}`, k === 1 ? '$\\mathrm{e}$ and $\\ln$ undo each other.' : 'A number in front of a log goes up as a power.'), m(`=${A === 1 ? '' : A === -1 ? '-' : `${A}\\times`}${fr(...P)}-${br(A)}=${fr(...v)}`, `$${E}^0=1$, so the bottom limit gives $${A}$.`)] };
 } },
 { id: 'linear-power', section: 'linear', name: 'A linear bracket to a power', level: 1, make(r) {
   const a = r.pick([2, 3, 4, 5, -1, -2]), b = r.int(1, 9), n = r.pick([3, 4, 5, -2, -3, -4]), k = r.int(1, 6), C = [k, a * (n + 1)], f = x => k * (a * x + b) ** n, F = x => C[0] / C[1] * (a * x + b) ** (n + 1); okF(F, f, 0.1, 0.23);
   const br1 = `(${a < 0 ? `${b}-${k1(-a)}x` : lin(a, b)})`, q = n > 0 ? `${k1(k)}${br1}^${n}` : `\\dfrac{${k}}{${br1}^${-n}}`;
-  return { q: `Find $${I(q)}$.`, a: n + 1 === -1 ? `$${red(...C)[0] < 0 ? '-' : ''}\\dfrac{${Math.abs(red(...C)[0])}}{${k1(red(...C)[1])}${br1}}+c$` : `$${sum([[C, `${br1}^{${n + 1}}`]])}+c$`,
+  return { q: `Find $${I(q)}$.`, a: n + 1 === -1 ? `$${red(...C)[0] < 0 ? '-' : ''}\\dfrac{${Math.abs(red(...C)[0])}}{${red(...C)[1] === 1 ? br1.slice(1, -1) : red(...C)[1] + br1}}+c$` : `$${sum([[C, `${br1}^{${n + 1}}`]])}+c$`,
     steps: [m(`${k1(k)}${br1}^{${n}}`, n > 0 ? 'A power of a straight-line bracket.' : 'Write the bottom as a negative power. It is not a log, because the power is not 1.'), m(`\\dfrac{${k1(k)}${br1}^{${n + 1}}}{${n + 1}\\times${br(a)}}`, `Add 1 to the power. Divide by the new power, $${n + 1}$, and by the gradient, $${a}$.`), m(`${sum([[C, `${br1}^{${n + 1}}`]])}+c`, 'Tidy up and add $c$.')] };
 } },
 { id: 'linear-log', section: 'linear', name: 'A linear bottom, with limits', level: 2, make(r) {
@@ -55,7 +55,7 @@ module.exports = [
   const b = r.nz(-5, 5), c = r.int(1, 9) + b * b, k = r.pick([1, 2, 3, 4, 5]), C = [k, 2], f = x => k * (x + b) / (x * x + 2 * b * x + c), F = x => k / 2 * Math.log(x * x + 2 * b * x + c); okF(F, f, 1.1, -0.4);
   const B = sum([[1, 'x^2'], [2 * b, 'x'], [c, '']]);
   return { q: `Find $${I(`\\dfrac{${lin(k, k * b)}}{${B}}`)}$.`, a: `$${sum([[C, ln(B)]])}+c$`,
-    steps: [m(`\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(${B})=${lin(2, 2 * b)}`, 'For a fraction, differentiate the bottom first.'), m(k === 2 ? lin(2, 2 * b) : `${lin(k, k * b)}=${fr(k, 2)}(${lin(2, 2 * b)})`, 'The top is a number times that derivative.'), m(`${sum([[C, ln(B)]])}+c`, 'So the integral is that number times the log of the bottom.')] };
+    steps: [m(`\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(${B})=${lin(2, 2 * b)}`, 'For a fraction, differentiate the bottom first.'), m(k === 2 ? lin(2, 2 * b) : `${lin(k, k * b)}=${fr(k, 2)}(${lin(2, 2 * b)})`, k === 2 ? 'The top is exactly that derivative.' : 'The top is a number times that derivative.'), m(`${sum([[C, ln(B)]])}+c`, k === 2 ? 'So the integral is the log of the bottom.' : 'So the integral is that number times the log of the bottom.')] };
 } },
 { id: 'square-trig', section: 'identities', name: 'Squares of sine and cosine', level: 2, make(r) {
   const s = r.pick([1, -1]), k = r.int(1, 5), a = r.pick([2, 4, 6, 8, 10]), C = [s * a, 4 * k], f = x => a * (s > 0 ? Math.cos(k * x) : Math.sin(k * x)) ** 2, F = x => a / 2 * x + C[0] / C[1] * Math.sin(2 * k * x); okF(F, f, 0.4, 1.7);
@@ -88,7 +88,7 @@ module.exports = [
     steps: [m(`u=${lin(a, b)}\\ \\Rightarrow\\ \\mathrm{d}x=\\tfrac1{${a}}\\,\\mathrm{d}u`, 'The bracket on the bottom is what is in the way, so call it $u$.'), m(`${lin(P, Q)}=${sum([[p, 'u'], [q, '']])}`, `Use $${a}x=u${pm(-b)}$ on the top.`), m(`\\tfrac1{${a}}\\int\\left(${sum([[p, `u^{${1 - n}}`], [q, `u^{${-n}}`]])}\\right)${d('u')}`, `Divide each term by $u^${n}$.`), m(`${S('u')}+c`, `Add 1 to each power and divide. Remember the $\\frac1{${a}}$.`), m(`${S(B)}+c`, 'Change back to $x$.')] };
 } },
 { id: 'sub-limits', section: 'sublimits', name: 'Substitution with new limits', level: 3, make(r) {
-  const a = r.int(1, 4), q = r.int(1, 4), k = r.int(1, 3), v = 2 * k * q, R = red(a + q, a); // int_0^{q^2} k/(a+sqrt x)
+  const a = r.int(1, 4), q = r.int(1, 4), k = r.int(1, 3), v = 2 * k * q, R = red(a + q, a); if (a === 2 && q === 2 && k === 1) return this.make(r); // int_0^{q^2} k/(a+sqrt x)
   const val = v - 2 * k * a * Math.log(R[0] / R[1]); must(near(quad(u => 2 * k * u / (a + u), 0, q), val) && near(quad(x => k / (a + Math.sqrt(x)), 0, q * q, 200000), val, 1e-4), 'integral');
   const rat = R[1] === 1 ? R[0] : fr(...R);
   return { q: `Use $x=u^2$, with $u\\ge0$, to find the exact value of $\\displaystyle\\int_0^{${q * q}}\\dfrac{${k}}{${a}+\\sqrt x}${d('x')}$.`, a: `$${v}-${2 * k * a}\\ln ${rat}$`,
@@ -133,7 +133,7 @@ module.exports = [
 { id: 'partial', section: 'partial', name: 'Partial fractions, then integrate', level: 3, make(r) {
   const p = r.int(-1, 2), q = r.int(1, 5), A = r.int(1, 4), B = r.nz(-3, 3), lo = p + 1, hi = lo + r.int(1, 3), f = x => A / (x - p) + B / (x + q); // bottoms (x-p)(x+q)
   const num = (hi - p) ** A * (B > 0 ? (hi + q) ** B : (lo + q) ** -B), den = (lo - p) ** A * (B > 0 ? (lo + q) ** B : (hi + q) ** -B), R = red(num, den), L1 = lin(1, -p), L2 = lin(1, q); must(near(quad(f, lo, hi), Math.log(R[0] / R[1])), 'integral');
-  const top = lin(A + B, A * q - B * p), bot = p ? `(${L1})(${L2})` : `x(${L2})`; if (R[0] === R[1] || R[0] > 9999 || R[1] > 9999) return this.make(r);
+  const top = lin(A + B, A * q - B * p), bot = p ? `(${L1})(${L2})` : `x(${L2})`; if (p === -q || R[0] === R[1] || R[0] > 9999 || R[1] > 9999) return this.make(r);
   return { q: `Find the exact value of $\\displaystyle\\int_{${lo}}^{${hi}}\\dfrac{${top}}{${bot}}${d('x')}$ as a single logarithm.`, a: `$\\ln ${R[1] === 1 ? R[0] : fr(...R)}$`,
     steps: [m(`${top}=A(${L2})+B${p ? `(${L1})` : 'x'}`, 'Split into two fractions and multiply by the whole bottom.'), m(`A=${A},\\qquad B=${B}`, `Use $x=${p}$, then $x=${-q}$, so that one bracket is 0 each time.`), m(`\\Big[${sum([[A, `\\ln|${L1}|`], [B, `\\ln|${L2}|`]])}\\Big]_{${lo}}^{${hi}}`, 'Each bottom is linear, so each gives a log.'), m(`(${sum([[A, `\\ln ${hi - p}`], [B, `\\ln ${hi + q}`]])})-(${sum([[A, `\\ln ${lo - p}`], [B, `\\ln ${lo + q}`]])})`, 'Put in the limits. $\\ln1=0$.'), m(`\\ln ${R[1] === 1 ? R[0] : fr(...R)}`, 'Move the numbers up as powers, then combine.')] };
 } },

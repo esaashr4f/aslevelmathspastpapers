@@ -17,7 +17,7 @@ const sq = v => v.map(x => `${br(x)}^2`).join('+');
 const m = (w, why) => ({ w, kind: 'math', why });
 const t = (w, why) => ({ w, kind: 'text', why });
 const vec = (r, n, k = 6) => { let v; do v = Array.from({ length: n }, () => r.int(-k, k)); while (v.filter(x => x).length < 2); return v; };
-const S3 = x => { const p = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(x)))); return x.toFixed(p); };
+const S3 = x => { const p = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(+x.toPrecision(3))))); return x.toFixed(p); };
 const pm = (x, c) => (c === 0 ? x : `${x}${c > 0 ? '+' : '-'}${Math.abs(c)}`);
 const TRI = [[1, 2, 2], [2, 3, 6], [1, 4, 8], [2, 6, 9], [4, 4, 7], [6, 6, 7]];
 
@@ -68,7 +68,7 @@ module.exports = [
     steps: [m(`${ar('AB')}=${col(d)}`, 'End minus start.'), m(`${ar('AP')}=${fr(p, p + q)}${ar('AB')}=${col(u.map(x => p * x))}`, `$${p}+${q}=${p + q}$ equal parts, and $AP$ is ${p} of them.`), m(`${ar('OP')}=${col(a)}+${col(u.map(x => p * x))}=${col(z)}`, 'Go to $A$, then along to $P$.')] };
 } },
 { id: 'vec-mid', section: 'points', name: 'Use a midpoint to reach another point', level: 2, make(r) {
-  const a = vec(r, 2), h = vec(r, 2, 4), b = vec(r, 2), M = add(a, h), c = add(M, h), k = r.int(2, 4), bm = add(M, b, -1), d = add(M, bm, k); if (!bm[0] && !bm[1] || !c[0] && !c[1]) return module.exports.find(z => z.id === 'vec-mid').make(r); must(add(a, c).every((x, i) => x === 2 * M[i]), 'mid');
+  const a = vec(r, 2), h = vec(r, 2, 4), b = vec(r, 2), M = add(a, h), c = add(M, h), k = r.int(2, 4), bm = add(M, b, -1), d = add(M, bm, k); if ([a, c].some(q => q[0] === b[0] && q[1] === b[1]) || !bm[0] && !bm[1] || !c[0] && !c[1]) return module.exports.find(z => z.id === 'vec-mid').make(r); must(add(a, c).every((x, i) => x === 2 * M[i]), 'mid');
   return { q: `$A$, $B$ and $C$ have position vectors $${ij(a)}$, $${ij(b)}$ and $${ij(c)}$. $M$ is the midpoint of $AC$, and $${ar('MD')}=${k}${ar('BM')}$. Find the position vector of $D$.`, a: `$${ij(d)}$`,
     steps: [m(`${ar('OM')}=\\tfrac12\\left[(${ij(a)})+(${ij(c)})\\right]=${ij(M)}`, 'The midpoint is the average of the ends.'), m(`${ar('BM')}=${ij(bm)}`, 'End minus start.'), m(`${ar('OD')}=${ar('OM')}+${k}${ar('BM')}`, 'Go from $O$ to $M$, then on to $D$.'), m(`=${ij(d)}`, 'Add the components.')] };
 } },
@@ -119,7 +119,7 @@ module.exports = [
     steps: [m(`\\mathbf{R}=${ij(add(p, q))}`, 'Add the forces.'), m(`\\mathbf{a}=\\tfrac1{${M}}\\mathbf{R}=${ij(a)}`, '$\\mathbf{F}=m\\mathbf{a}$, so divide by the mass.'), m(`|\\mathbf{a}|=\\sqrt{${sq(a)}}=\\sqrt{${N}}${s === `\\sqrt{${N}}` ? '' : '=' + s}`, 'Pythagoras.')] };
 } },
 { id: 'vec-resultant', section: 'forces', name: 'Find the resultant of two forces at an angle', level: 3, make(r) {
-  const P = r.int(8, 20), Q = r.int(3, 12), th = r.pick([35, 40, 50, 65, 70, 100, 110, 125, 130]), c = Math.PI / 180, X = P + Q * Math.cos(th * c), Y = Q * Math.sin(th * c), R = Math.hypot(X, Y), al = Math.atan2(Y, X) / c; if (X < 1) return module.exports.find(z => z.id === 'vec-resultant').make(r); must(near(R * R, P * P + Q * Q + 2 * P * Q * Math.cos(th * c)), 'cosine rule');
+  const P = r.int(8, 20), Q = r.int(3, 12), th = r.pick([35, 40, 50, 65, 70, 100, 110, 125, 130]), c = Math.PI / 180, X = P + Q * Math.cos(th * c), Y = Q * Math.sin(th * c), R = Math.hypot(X, Y), al = Math.atan2(Y, X) / c; if (X < 1 || P === Q) return module.exports.find(z => z.id === 'vec-resultant').make(r); must(near(R * R, P * P + Q * Q + 2 * P * Q * Math.cos(th * c)), 'cosine rule');
   return { q: `Forces of ${P} N and ${Q} N act at a point, with an angle of $${th}^\\circ$ between them. Find the magnitude of the resultant, and the angle it makes with the ${P} N force. Give 3 significant figures.`, a: `$${S3(R)}$ N, at $${S3(al)}^\\circ$ to the ${P} N force`,
     steps: [m(`X=${P}+${Q}\\cos${th}^\\circ=${X.toFixed(4)}`, `Take the $x$-direction along the ${P} N force.`), m(`Y=${Q}\\sin${th}^\\circ=${Y.toFixed(4)}`, 'Only the other force has a part across.'), m(`R=\\sqrt{X^2+Y^2}=${S3(R)}`, 'Pythagoras, with unrounded values.'), m(`\\tan\\alpha=\\dfrac{Y}{X}\\ \\Rightarrow\\ \\alpha=${S3(al)}^\\circ`, 'The angle from the $x$-direction.')] };
 } },

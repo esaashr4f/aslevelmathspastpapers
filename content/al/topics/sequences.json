@@ -405,32 +405,32 @@
     {
      "k": "example",
      "title": "An AP in reverse",
-     "q": "$P$ is an AP with first term 3, common difference $d$ and 50 terms. $Q$ has the same terms in the opposite order. The tenth terms of $P$ and $Q$ differ by 93, and $d>0$. Find $d$.",
-     "start": "$Q$ starts at the last term of $P$ and counts down, so its common difference is $-d$.",
+     "q": "An AP has first term 6, common difference $d$ and 40 terms. The terms are then written in the opposite order. Find the $n$th term of the new list. Show that the $n$th terms of the two lists always have the same total.",
+     "start": "The new list starts at the old last term and counts down, so its common difference is $-d$.",
      "lines": [
       {
-       "w": "\\text{last term of }P=3+49d",
+       "w": "\\text{old last term}=6+39d",
        "kind": "math",
-       "why": "50 terms means 49 steps. This is the first term of $Q$."
+       "why": "40 terms means 39 steps. This is the first term of the new list."
       },
       {
-       "w": "\\text{tenth term of }P=3+9d",
+       "w": "\\text{new }n\\text{th term}=(6+39d)+(n-1)(-d)=6+40d-nd",
        "kind": "math",
-       "why": "Nine steps up."
+       "why": "$n-1$ steps of $-d$. Expand with care: $(n-1)(-d)=-nd+d$."
       },
       {
-       "w": "\\text{tenth term of }Q=3+49d+9(-d)=3+40d",
+       "w": "\\text{old }n\\text{th term}=6+(n-1)d=6-d+nd",
        "kind": "math",
-       "why": "Nine steps down."
+       "why": "The usual rule."
       },
       {
-       "w": "(3+40d)-(3+9d)=31d=93\\ \\Rightarrow\\ d=3",
+       "w": "(6+40d-nd)+(6-d+nd)=12+39d",
        "kind": "math",
-       "why": "Subtract. $Q$ is bigger here, because $d>0$."
+       "why": "The $nd$ terms cancel, so the total does not depend on $n$."
       }
      ],
-     "answer": "$d=3$",
-     "check": "The tenth terms are $30$ and $123$."
+     "answer": "New $n$th term: $6+40d-nd$. The total is always $12+39d$.",
+     "check": "$n=1$: first plus last is $6+(6+39d)=12+39d$."
     }
    ]
   },
@@ -606,7 +606,7 @@
     },
     {
      "k": "text",
-     "t": "To find $r$, divide a term by the one before it: $r=\\dfrac{u_2}{u_1}=\\dfrac{u_3}{u_2}$. If three terms $p,q,s$ are next to each other in a GP, then $\\dfrac qp=\\dfrac sq$, so $q^2=ps$."
+     "t": "To find $r$, divide a term by the one before it: $r=\\dfrac{u_2}{u_1}=\\dfrac{u_3}{u_2}$. If three terms $p,q,s$ are next to each other in a GP, then $\\dfrac qp=\\dfrac sq$, so $q^2=ps$. This works for expressions too. If $x$, $x+6$ and $4x$ are next to each other, then $(x+6)^2=4x^2$, so $x=6$ or $x=-2$. The terms are $6,12,24$ or $-2,4,-8$. Find $r$ for each before you choose."
     },
     {
      "k": "table",
@@ -744,37 +744,41 @@
     {
      "k": "example",
      "title": "Finding when a total is reached",
-     "q": "A ball rolls 30 cm in the first second. In each later second it rolls 80% as far as in the second before. After $n$ seconds it has rolled 130 cm in total, to the nearest centimetre. Find $n$.",
-     "start": "A total, so use $S_n$ with $a=30$ and $r=0.8$.",
+     "q": "A mine produces 1200 tonnes in its first year. Each year it produces 10% less than the year before. In which year does the total produced first pass 9000 tonnes?",
+     "start": "A total, so use $S_n$ with $a=1200$ and $r=0.9$.",
      "lines": [
       {
-       "w": "\\dfrac{30(1-0.8^n)}{1-0.8}=130",
+       "w": "\\dfrac{1200(1-0.9^n)}{1-0.9}>9000",
        "kind": "math",
-       "why": "Falling by 20% means keeping 80%, so $r$ is $0.8$, not $0.2$."
+       "why": "Falling by 10% means keeping 90%, so $r$ is $0.9$, not $0.1$."
       },
       {
-       "w": "150(1-0.8^n)=130",
+       "w": "12\\,000(1-0.9^n)>9000",
        "kind": "math",
-       "why": "$30\\div0.2=150$."
+       "why": "$1200\\div0.1=12\\,000$."
       },
       {
-       "w": "0.8^n=1-\\tfrac{130}{150}=0.1333\\ldots",
+       "w": "1-0.9^n>0.75\\ \\Rightarrow\\ 0.9^n<0.25",
        "kind": "math",
-       "why": "Divide first, then subtract."
+       "why": "Divide first. Then move $0.9^n$ to one side and the numbers to the other."
       },
       {
-       "w": "n=\\dfrac{\\ln0.1333\\ldots}{\\ln0.8}=9.03\\ldots",
+       "w": "n>\\dfrac{\\ln0.25}{\\ln0.9}=13.15\\ldots",
        "kind": "math",
-       "why": "Take logs and bring $n$ down."
+       "why": "Take logs and bring $n$ down. $\\ln0.9$ is negative, so the sign turns round."
       },
       {
-       "w": "So $n=9$. The total had been rounded, so $n$ does not come out exactly whole.",
+       "w": "The total first passes 9000 tonnes in year 14.",
        "kind": "text",
-       "why": "Say why you round to the nearest whole number here."
+       "why": "Round up, because 13 years are not enough."
       }
      ],
-     "answer": "$n=9$",
-     "check": "$S_9=129.87$, which rounds to 130."
+     "answer": "Year 14",
+     "check": "$S_{13}\\approx8950$ and $S_{14}\\approx9255$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes you are given a total that has been rounded, and asked for $n$. Solve it as an equation. The answer may come out as something like $13.99$ or $14.01$. Then $n=14$, the nearest whole number. Say that the total was rounded."
     }
    ]
   },
@@ -794,7 +798,7 @@
     {
      "k": "def",
      "term": "Sum to infinity",
-     "t": "$S_\\infty$ is the number that $S_n$ gets closer and closer to as $n$ grows. A series that has one is convergent. If it has none, it is divergent."
+     "t": "$S_\\infty$ is the number that $S_n$ gets closer and closer to as $n$ grows. A series that has one is convergent. If it has none, it is divergent. In sigma notation it is $\\displaystyle\\sum_{r=1}^{\\infty}u_r$."
     },
     {
      "k": "derive",
@@ -884,88 +888,88 @@
     },
     {
      "k": "example",
-     "title": "Three terms with an unknown",
-     "q": "In this question you must show detailed reasoning. A convergent GP has first three terms $3x+1$, $x+3$ and $x-1$. Find its sum to infinity.",
-     "start": "Equal ratios give an equation for $x$. “Convergent” will decide which solution to keep.",
+     "title": "An unknown, and a root to reject",
+     "q": "In this question you must show detailed reasoning. The first two terms of a convergent GP are $x+2$ and $x-1$. Its sum to infinity is 12. Find $x$.",
+     "start": "Write $r$ in terms of $x$ and put it into the formula. “Convergent” will decide which solution to keep.",
      "lines": [
       {
-       "w": "\\dfrac{x+3}{3x+1}=\\dfrac{x-1}{x+3}",
+       "w": "r=\\dfrac{x-1}{x+2}",
        "kind": "math",
-       "why": "Second over first equals third over second."
+       "why": "Second term over first term."
       },
       {
-       "w": "(x+3)^2=(3x+1)(x-1)",
+       "w": "1-r=\\dfrac{(x+2)-(x-1)}{x+2}=\\dfrac{3}{x+2}",
        "kind": "math",
-       "why": "Multiply both sides by both bottoms."
+       "why": "Use a common denominator. Keep the bracket after the minus."
       },
       {
-       "w": "x^2+6x+9=3x^2-2x-1\\ \\Rightarrow\\ x^2-4x-5=0",
+       "w": "\\dfrac{x+2}{1-r}=(x+2)\\times\\dfrac{x+2}{3}=12",
        "kind": "math",
-       "why": "Expand, collect and divide by 2."
+       "why": "Dividing by a fraction turns it over."
       },
       {
-       "w": "(x-5)(x+1)=0\\ \\Rightarrow\\ x=5\\ \\text{ or }\\ x=-1",
+       "w": "(x+2)^2=36\\ \\Rightarrow\\ x=4\\ \\text{ or }\\ x=-8",
        "kind": "math",
-       "why": "Factorise."
+       "why": "$x+2$ can be 6 or $-6$."
       },
       {
-       "w": "x=5:\\ 16,8,4,\\ \\ r=\\tfrac12\\qquad x=-1:\\ -2,2,-2,\\ \\ r=-1",
+       "w": "x=4:\\ 6,3,\\ \\ r=\\tfrac12\\qquad x=-8:\\ -6,-9,\\ \\ r=\\tfrac32",
        "kind": "math",
        "why": "Find $r$ for both. $x$ is not the ratio, and it is not the first term."
       },
       {
-       "w": "The GP is convergent, so $|r|<1$. So $r=-1$ is rejected and $x=5$.",
+       "w": "The GP is convergent, so $|r|<1$. So $r=\\frac32$ is rejected and $x=4$.",
        "kind": "text",
        "why": "Reject on $r$, not on $x$, and state the reason."
-      },
-      {
-       "w": "S_\\infty=\\dfrac{16}{1-\\frac12}=32",
-       "kind": "math",
-       "why": "The first term is $3x+1=16$."
       }
      ],
-     "answer": "32",
-     "check": "$16+8+4+2=30$ already, closing in on 32."
+     "answer": "$x=4$",
+     "check": "$\\frac{6}{1-\\frac12}=12$. The other root also makes the formula give 12, but that series has no sum."
     },
     {
      "k": "example",
      "title": "How close is the total?",
-     "q": "In this question you must show detailed reasoning. A sequence has $u_n=8\\times0.75^n$. Find the smallest $N$ for which $\\displaystyle\\sum_{n=1}^{\\infty}u_n-\\sum_{n=1}^{N}u_n<0.01$.",
-     "start": "Write out terms first: $6,\\ 4.5,\\dots$ So $a=6$ and $r=0.75$.",
+     "q": "In this question you must show detailed reasoning. A GP has first term 36 and common ratio $0.7$. Find the least number of terms whose sum is within 1% of the sum to infinity.",
+     "start": "Find $S_\\infty$ first. The gap $S_\\infty-S_n$ must be less than 1% of it.",
      "lines": [
       {
-       "w": "S_\\infty=\\dfrac{6}{1-0.75}=24,\\qquad S_N=24(1-0.75^N)",
+       "w": "S_\\infty=\\dfrac{36}{1-0.7}=120,\\qquad S_n=120(1-0.7^n)",
        "kind": "math",
        "why": "The number in front, $\\frac{a}{1-r}$, is the same in both."
       },
       {
-       "w": "24-24(1-0.75^N)=24\\times0.75^N",
+       "w": "120-120(1-0.7^n)=120\\times0.7^n",
        "kind": "math",
-       "why": "Mind the minus outside the bracket. The 24s cancel."
+       "why": "The gap. Mind the minus outside the bracket. The 120s cancel."
       },
       {
-       "w": "0.75^N<\\dfrac{0.01}{24}",
+       "w": "120\\times0.7^n<1.2",
        "kind": "math",
-       "why": "Divide by 24 before taking logs. $24\\times0.75^N$ is not $18^N$."
+       "why": "1% of 120 is $1.2$."
       },
       {
-       "w": "N\\ln0.75<\\ln\\left(\\dfrac{0.01}{24}\\right)",
+       "w": "0.7^n<0.01",
+       "kind": "math",
+       "why": "Divide by 120 before taking logs. $120\\times0.7^n$ is not $84^n$."
+      },
+      {
+       "w": "n\\ln0.7<\\ln0.01",
        "kind": "math",
        "why": "Taking logs keeps the order."
       },
       {
-       "w": "N>27.05\\ldots",
+       "w": "n>12.91\\ldots",
        "kind": "math",
-       "why": "$\\ln0.75$ is negative, so dividing by it turns the sign round."
+       "why": "$\\ln0.7$ is negative, so dividing by it turns the sign round."
       },
       {
-       "w": "$N$ is a whole number, so the smallest value is $N=28$.",
+       "w": "$n$ is a whole number, so 13 terms are needed.",
        "kind": "text",
        "why": "Round up, and give one number."
       }
      ],
-     "answer": "$N=28$",
-     "check": "$N=27$ leaves $0.0102$ and $N=28$ leaves $0.0076$."
+     "answer": "13 terms",
+     "check": "12 terms leave a gap of $1.66$ and 13 terms leave $1.16$."
     },
     {
      "k": "text",
@@ -974,37 +978,36 @@
     {
      "k": "example",
      "title": "A series that is nearly geometric",
-     "q": "Given that $|x|<1$, write $S=3+5x+7x^2+9x^3+\\dots$ as a single fraction.",
-     "start": "It is not a GP. But the subtracting trick turns it into one, because the coefficients go up by 2 each time.",
+     "q": "Find the sum to infinity $S=1+\\dfrac32+\\dfrac54+\\dfrac78+\\dfrac9{16}+\\dots$",
+     "start": "The tops go up by 2 and the bottoms double. It is not a GP, but the subtracting trick turns it into one.",
      "lines": [
       {
-       "w": "xS=3x+5x^2+7x^3+\\dots",
+       "w": "\\tfrac12S=\\tfrac12+\\tfrac34+\\tfrac58+\\tfrac7{16}+\\dots",
        "kind": "math",
-       "why": "Multiply by $x$, so the powers shift along."
+       "why": "Multiply by $\\frac12$, so the bottoms shift along."
       },
       {
-       "w": "S-xS=3+2x+2x^2+2x^3+\\dots",
+       "w": "S-\\tfrac12S=1+\\tfrac22+\\tfrac24+\\tfrac28+\\dots",
        "kind": "math",
-       "why": "Subtract like powers: $5-3$, $7-5$, $9-7$."
+       "why": "Subtract fractions with the same bottom: $3-1$, $5-3$, $7-5$."
       },
       {
-       "w": "=3+\\dfrac{2x}{1-x}",
+       "w": "=1+\\dfrac{1}{1-\\frac12}=3",
        "kind": "math",
-       "why": "From the second term on it is a GP with first term $2x$ and ratio $x$."
+       "why": "After the first 1 it is a GP: $1,\\frac12,\\frac14,\\dots$"
       },
       {
-       "w": "=\\dfrac{3(1-x)+2x}{1-x}=\\dfrac{3-x}{1-x}",
+       "w": "\\tfrac12S=3\\ \\Rightarrow\\ S=6",
        "kind": "math",
-       "why": "Common denominator."
-      },
-      {
-       "w": "S=\\dfrac{3-x}{(1-x)^2}",
-       "kind": "math",
-       "why": "The left side is $S(1-x)$, so divide by $1-x$."
+       "why": "Multiply by 2."
       }
      ],
-     "answer": "$\\dfrac{3-x}{(1-x)^2}$",
-     "check": "At $x=0.1$: $\\frac{2.9}{0.81}=3.580$, and $3+0.5+0.07+0.009=3.579$."
+     "answer": "6",
+     "check": "The first ten terms add to about $5.96$."
+    },
+    {
+     "k": "text",
+     "t": "The same trick works with powers of $x$ when the coefficients go up by equal steps. Multiply by $x$, subtract, and a GP is left. Then divide by $1-x$ to get $S$ as a single fraction. This needs $|x|<1$."
     }
    ]
   },
@@ -1024,8 +1027,8 @@
     {
      "k": "example",
      "title": "Terms of an AP that form a GP",
-     "q": "An AP has first term $a$ and common difference $d$, where $a\\ne0$ and $d\\ne0$. Its first, second and fifth terms are the first three terms of a GP. (a) Find $d$ in terms of $a$. (b) Find the common ratio. (c) Given that $a=4$, state with a reason whether the AP is increasing.",
-     "start": "Read the positions: the fifth term is $a+4d$.",
+     "q": "An AP has first term $a$ and common difference $d$, where $a>0$ and $d\\ne0$. Its first, second and fifth terms are the first three terms of a GP. Which term of the AP is equal to the fourth term of the GP?",
+     "start": "Read the positions: the fifth term is $a+4d$. First find $d$ in terms of $a$.",
      "lines": [
       {
        "w": "\\text{terms: }\\ a,\\quad a+d,\\quad a+4d",
@@ -1048,67 +1051,77 @@
        "why": "Collect on one side and factorise. Do not divide by $d$ without saying it is not 0."
       },
       {
-       "w": "(a) $d\\ne0$, so $d=2a$.",
+       "w": "$d\\ne0$, so $d=2a$. This is positive, so the AP is increasing.",
        "kind": "text",
-       "why": "Give $d$ in terms of $a$, as asked."
+       "why": "Now everything can be written with $a$ only."
       },
       {
-       "w": "\\text{(b)}\\quad r=\\dfrac{a+d}{a}=\\dfrac{3a}{a}=3",
+       "w": "r=\\dfrac{a+d}{a}=\\dfrac{3a}{a}=3",
        "kind": "math",
-       "why": "Use the answer to (a). No new equation is needed."
+       "why": "Put $d=2a$ into the ratio. No new equation is needed."
       },
       {
-       "w": "(c) $d=2\\times4=8$. This is positive, so each term is 8 more than the one before, and the AP is increasing.",
-       "kind": "text",
-       "why": "Link the sign of $d$ to the word “increasing”."
+       "w": "ar^3=27a",
+       "kind": "math",
+       "why": "The fourth term of the GP."
+      },
+      {
+       "w": "a+(n-1)(2a)=27a\\ \\Rightarrow\\ n-1=13\\ \\Rightarrow\\ n=14",
+       "kind": "math",
+       "why": "Divide by $a$, which is not 0."
       }
      ],
-     "answer": "(a) $d=2a$ (b) $r=3$ (c) increasing, because $d=8>0$",
-     "check": "4, 12, 20, 28, 36: the first, second and fifth are 4, 12, 36."
+     "answer": "The 14th term",
+     "check": "With $a=1$ the AP is $1,3,5,7,9,\\dots$ The GP is $1,3,9,27$, and the 14th odd number is 27."
     },
     {
      "k": "example",
-     "title": "Using the middle term",
-     "q": "Three numbers $x,y,z$ are in an AP with common difference 3. The numbers $x,4,z$ are the first three terms of a convergent GP. Find its sum to infinity.",
-     "start": "Write $x$ and $z$ in terms of the middle one.",
+     "title": "Testing both answers",
+     "q": "The numbers $60,x,y$ are in an AP. The numbers $x,y,32$ are the first three terms of a convergent GP. Find the sum to infinity of the GP.",
+     "start": "Each fact gives an equation. Use the AP to write one letter in terms of the other.",
      "lines": [
       {
-       "w": "x=y-3,\\qquad z=y+3",
+       "w": "x-60=y-x\\ \\Rightarrow\\ y=2x-60",
        "kind": "math",
-       "why": "One step back and one step on. Check the direction if $d$ is negative."
+       "why": "Equal differences."
       },
       {
-       "w": "\\dfrac{4}{y-3}=\\dfrac{y+3}{4}\\ \\Rightarrow\\ (y-3)(y+3)=16",
+       "w": "\\dfrac yx=\\dfrac{32}{y}\\ \\Rightarrow\\ y^2=32x",
        "kind": "math",
        "why": "Equal ratios."
       },
       {
-       "w": "y^2=25\\ \\Rightarrow\\ y=5\\ \\text{ or }\\ y=-5",
+       "w": "(2x-60)^2=32x\\ \\Rightarrow\\ x^2-68x+900=0",
+       "kind": "math",
+       "why": "Substitute, expand, collect and divide by 4."
+      },
+      {
+       "w": "(x-50)(x-18)=0\\ \\Rightarrow\\ x=50\\ \\text{ or }\\ x=18",
        "kind": "math",
        "why": "Keep both for now."
       },
       {
-       "w": "y=5:\\ 2,4,8,\\ r=2\\qquad y=-5:\\ -8,4,-2,\\ r=-\\tfrac12",
+       "w": "x=50:\\ 50,40,32,\\ r=\\tfrac45\\qquad x=18:\\ 18,-24,32,\\ r=-\\tfrac43",
        "kind": "math",
        "why": "Test both in the GP."
       },
       {
-       "w": "The GP is convergent, so $|r|<1$. So $r=2$ is rejected.",
+       "w": "The GP is convergent, so $|r|<1$. So $r=-\\frac43$ is rejected.",
        "kind": "text",
-       "why": "Do not throw away $y=-5$ only because it is negative."
+       "why": "$\\left|-\\frac43\\right|=\\frac43$, which is more than 1."
       },
       {
-       "w": "S_\\infty=\\dfrac{-8}{1+\\frac12}=-\\dfrac{16}3",
+       "w": "S_\\infty=\\dfrac{50}{1-\\frac45}=250",
        "kind": "math",
-       "why": "$1-\\left(-\\frac12\\right)=\\frac32$."
+       "why": "$1-\\frac45=\\frac15$."
       }
      ],
-     "answer": "$-\\dfrac{16}{3}$",
-     "check": "$-8+4-2+1=-5$, closing in on $-5.33$."
+     "answer": "250",
+     "check": "60, 50, 40 go down by 10, and $50+40+32+25.6=147.6$, still rising towards 250."
     },
     {
      "k": "text",
-     "t": "If one of the terms is a fraction such as $\\frac{10}{y}$, clear it by multiplying. You may reach an equation in $y^4$ and $y^2$. That is a quadratic in $y^2$, as on the Quadratics page."
+     "t": "If you know the common difference of three AP terms, write the outer two from the middle one: $y-d$ and $y+d$. Their product is then $y^2-d^2$. If a term is a fraction with $y$ underneath, clear it by multiplying. You may reach an equation in $y^4$ and $y^2$. That is a quadratic in $y^2$, as on the Quadratics page."
     }
    ]
   },
@@ -1138,28 +1151,28 @@
     },
     {
      "k": "example",
-     "title": "The first time below a value",
-     "q": "A machine makes 640 parts in its first month. Each month it makes 7% fewer than the month before. Show that the twelfth month is the first in which it makes fewer than 300 parts.",
-     "start": "One month, so use $u_n$ with $r=0.93$. “First” needs two values.",
+     "title": "The first time past a value",
+     "q": "A town recycles 240 tonnes in year 1, and 6% more each year after that. Jo says that year 9 is the first year with more than 380 tonnes. Is Jo right?",
+     "start": "One year, so use $u_n$ with $r=1.06$. “First” needs two values.",
      "lines": [
       {
-       "w": "u_{11}=640\\times0.93^{10}=309.7\\ldots",
+       "w": "u_8=240\\times1.06^7=360.8\\ldots",
        "kind": "math",
-       "why": "Eleventh month: power 10."
+       "why": "Year 8: power 7."
       },
       {
-       "w": "u_{12}=640\\times0.93^{11}=288.0\\ldots",
+       "w": "u_9=240\\times1.06^8=382.5\\ldots",
        "kind": "math",
-       "why": "Twelfth month: power 11."
+       "why": "Year 9: power 8."
       },
       {
-       "w": "$309.7>300$ and $288.0<300$. The numbers fall every month, so the twelfth is the first below 300.",
+       "w": "$360.8<380$ and $382.5>380$. The amounts rise every year, so year 9 is the first above 380. Jo is right.",
        "kind": "text",
-       "why": "Both comparisons and “they fall every month” are needed. The twelfth value alone does not show it is the first."
+       "why": "Both comparisons and “they rise every year” are needed. Year 9 alone does not show it is the first."
       }
      ],
-     "answer": "Shown",
-     "check": "Solving $640\\times0.93^{n-1}<300$ with logs gives $n>11.4\\ldots$, so $n=12$."
+     "answer": "Jo is right",
+     "check": "Solving $240\\times1.06^{n-1}>380$ with logs gives $n>8.8\\ldots$, so $n=9$."
     },
     {
      "k": "example",
@@ -1239,47 +1252,41 @@
     {
      "k": "example",
      "title": "Two models",
-     "q": "Club A has 500 members in year 1 and gains 40 each year. Club B has 200 in year 1 and grows by 12% each year. (a) Show that B has more members than A in year $n$ when $n>\\log_{1.12}(2.3+0.2n)+1$. (b) Use $x_{k+1}=\\log_{1.12}(2.3+0.2x_k)+1$ with $x_1=10$ to find the first year in which this happens.",
+     "q": "A car is worth £12 000 in year 1 and loses 15% of its value each year. Sam has £2400 saved in year 1 and adds £1200 each year. (a) Show that Sam’s savings are more than the car’s value in year $n$ when $0.85^{n-1}<0.1(n+1)$. (b) Find the first year in which this happens.",
      "start": "Write both $n$th terms. Keep the inequality sign from the first line.",
      "lines": [
       {
-       "w": "200\\times1.12^{n-1}>500+40(n-1)",
+       "w": "12\\,000\\times0.85^{n-1}<2400+1200(n-1)",
        "kind": "math",
-       "why": "B is a GP and A is an AP."
+       "why": "The car is a GP and the savings are an AP."
       },
       {
-       "w": "200\\times1.12^{n-1}>460+40n",
+       "w": "12\\,000\\times0.85^{n-1}<1200n+1200",
        "kind": "math",
-       "why": "Expand and collect: $500-40=460$."
+       "why": "Expand and collect: $2400-1200=1200$."
       },
       {
-       "w": "1.12^{n-1}>2.3+0.2n",
+       "w": "\\text{(a)}\\quad 0.85^{n-1}<0.1n+0.1=0.1(n+1)",
        "kind": "math",
-       "why": "Divide every term by 200."
+       "why": "Divide every term by 12 000. It is positive, so the sign stays. This is the printed form."
       },
       {
-       "w": "n-1>\\log_{1.12}(2.3+0.2n)",
+       "w": "\\text{(b)}\\quad n=4:\\ 0.614>0.5\\qquad n=5:\\ 0.522<0.6",
        "kind": "math",
-       "why": "Take $\\log_{1.12}$ of both sides. The base is above 1, so the sign stays."
+       "why": "$n$ is in a power and outside it, so algebra will not solve this. Try whole numbers."
       },
       {
-       "w": "\\text{(a)}\\quad n>\\log_{1.12}(2.3+0.2n)+1",
-       "kind": "math",
-       "why": "Add 1. This is the printed form."
-      },
-      {
-       "w": "\\text{(b)}\\quad 10,\\ 13.87,\\ 15.33,\\ 15.82,\\ 15.98,\\ 16.03,\\dots",
-       "kind": "math",
-       "why": "Put each answer back into the rule with ANS."
-      },
-      {
-       "w": "The values settle at $16.06\\ldots$, so $n>16.06$. The first year is year 17.",
+       "w": "The car’s value falls and the savings rise, so year 5 is the first.",
        "kind": "text",
-       "why": "$n$ is a whole number, so round up."
+       "why": "This is why no earlier year can count."
       }
      ],
-     "answer": "(b) Year 17",
-     "check": "Year 16: B has 1095 and A has 1100. Year 17: B has 1226 and A has 1140."
+     "answer": "(b) Year 5",
+     "check": "Year 4: car £7369.50, savings £6000. Year 5: car £6264.08, savings £7200."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the printed form has a log. To bring $n$ out of a power such as $b^{n-1}$, take $\\log_b$ of both sides. If $b>1$ the sign stays, so $b^{n-1}>k$ gives $n-1>\\log_bk$. You may then be given a recurrence made from that form. Repeat it with ANS until the values settle. If they settle at $8.3$ and $n$ must be greater, the answer is $n=9$."
     },
     {
      "k": "text",
@@ -1307,47 +1314,52 @@
     {
      "k": "example",
      "title": "An endless list of probabilities",
-     "q": "$X$ takes the values $1,2,3,\\dots$ Each probability is one third of the one before. Find $\\mathrm{P}(X=1)$.",
-     "start": "Call it $p$. The probabilities are $p,\\ \\frac13p,\\ \\frac19p,\\dots$",
+     "q": "$X$ takes the values $0,1,2,3,\\dots$ Each probability is $0.4$ times the one before. Find $\\mathrm{P}(X=3)$.",
+     "start": "You need the first probability. Call it $p$. The probabilities are $p,\\ 0.4p,\\ 0.4^2p,\\dots$",
      "lines": [
       {
-       "w": "p+\\tfrac13p+\\tfrac19p+\\dots=1",
+       "w": "p+0.4p+0.4^2p+\\dots=1",
        "kind": "math",
-       "why": "All the probabilities add to 1. The list starts at $X=1$, not 0."
+       "why": "All the probabilities add to 1. Check where the list starts. Here $p=\\mathrm{P}(X=0)$."
       },
       {
-       "w": "\\dfrac{p}{1-\\frac13}=1",
+       "w": "\\dfrac{p}{1-0.4}=1\\ \\Rightarrow\\ p=0.6",
        "kind": "math",
-       "why": "A GP with $r=\\frac13$."
+       "why": "A GP with $r=0.4$."
       },
       {
-       "w": "p=\\tfrac23",
+       "w": "\\mathrm{P}(X=3)=0.6\\times0.4^3=0.0384",
        "kind": "math",
-       "why": "Multiply both sides by $1-\\frac13$."
+       "why": "From $X=0$ to $X=3$ is three steps."
       }
      ],
-     "answer": "$\\dfrac23$",
-     "check": "$\\frac23+\\frac29+\\frac2{27}=0.963$, closing in on 1."
+     "answer": "0.0384",
+     "check": "$0.6+0.24+0.096+0.0384=0.9744$, closing in on 1."
     },
     {
      "k": "example",
-     "title": "A game that may go on",
-     "q": "In each round Ann wins with probability $0.3$, Bo wins with probability $0.2$, and otherwise they play another round. The rounds are independent. Find the probability that Ann wins in the end.",
-     "start": "List how she could win: in round 1, or in round 2 after one undecided round, and so on.",
+     "title": "Taking turns",
+     "q": "Ann and Bo take turns to roll a fair dice. Ann goes first. The first to roll a six wins. Find the probability that Ann wins.",
+     "start": "List how she could win: on roll 1, or on roll 3 after two rolls with no six, and so on.",
      "lines": [
       {
-       "w": "0.3+0.5\\times0.3+0.5^2\\times0.3+\\dots",
+       "w": "\\tfrac16+\\left(\\tfrac56\\right)^2\\times\\tfrac16+\\left(\\tfrac56\\right)^4\\times\\tfrac16+\\dots",
        "kind": "math",
-       "why": "An undecided round has probability $1-0.3-0.2=0.5$. Independent events multiply."
+       "why": "The rolls are independent, so multiply. Each extra round needs two more rolls with no six."
       },
       {
-       "w": "S_\\infty=\\dfrac{0.3}{1-0.5}=0.6",
+       "w": "a=\\tfrac16,\\qquad r=\\left(\\tfrac56\\right)^2=\\tfrac{25}{36}",
        "kind": "math",
-       "why": "$a=0.3$ and $r=0.5$. Do not stop after a few rounds, because there is no fixed end."
+       "why": "$r$ is the probability that a whole round decides nothing."
+      },
+      {
+       "w": "S_\\infty=\\dfrac{\\frac16}{1-\\frac{25}{36}}=\\dfrac16\\times\\dfrac{36}{11}=\\dfrac6{11}",
+       "kind": "math",
+       "why": "Do not stop after a few rounds, because there is no fixed end."
       }
      ],
-     "answer": "0.6",
-     "check": "Bo wins with probability $\\frac{0.2}{0.5}=0.4$, and $0.6+0.4=1$."
+     "answer": "$\\dfrac6{11}$",
+     "check": "Bo needs Ann to miss first, so Bo’s probability is $\\frac56\\times\\frac6{11}=\\frac5{11}$. The two add to 1."
     },
     {
      "k": "example",
@@ -1447,7 +1459,7 @@
    },
    {
     "name": "Show which term is the first past a value",
-    "asked": "“Show that the ninth time is the first below $\\dots$”",
+    "asked": "“Show that a certain term is the first above or below $\\dots$”",
     "do": [
      "Work out that term and the one before it.",
      "Compare both with the value.",
@@ -1523,7 +1535,7 @@
    },
    {
     "name": "Use a series in probability",
-    "asked": "“Each probability is a quarter of the one before”, or “the match goes on until someone wins”.",
+    "asked": "Each probability is a fixed multiple of the one before, or a game that goes on until someone wins.",
     "do": [
      "Write out the first few terms and add them.",
      "Endless list: use $S_\\infty$. Evenly spaced list: use the AP sum.",
@@ -1543,8 +1555,8 @@
     "why": "It gives the condition and shows that this ratio breaks it."
    },
    {
-    "for": "Why it is the first term below the value",
-    "write": "$u_{11}=309.7>300$ and $u_{12}=288.0<300$. The terms keep decreasing, so the twelfth is the first below 300.",
+    "for": "Why it is the first term past a value",
+    "write": "$u_8=360.9<380$ and $u_9=382.5>380$. The terms keep increasing, so the ninth is the first above 380.",
     "why": "It compares both terms and says why no earlier term can count."
    },
    {
@@ -1559,17 +1571,17 @@
    },
    {
     "for": "Long-term behaviour of a total",
-    "write": "As $n\\to\\infty$, $0.8^n\\to0$. So the total distance tends to $150(1-0)=150$ cm.",
+    "write": "As $n\\to\\infty$, $0.9^n\\to0$. So the total tends to $12\\,000(1-0)=12\\,000$ tonnes.",
     "why": "It gives the reason, not only the limit."
    },
    {
     "for": "A limitation of a constant yearly rise",
-    "write": "The model says the number rises by 40 every year for ever. A real club has limited space, so the rise could not continue.",
+    "write": "The model says a club gains 40 members every year for ever. A real club has limited space, so the rise could not continue.",
     "why": "It uses the model’s own numbers and gives a specific reason."
    },
    {
     "for": "A different limitation, about accuracy",
-    "write": "A 12% rise gives numbers such as 250.88 members. The number of members must be whole.",
+    "write": "A club of 200 growing by 12% a year would have 224 members, then 250.88. The number of members must be whole.",
     "why": "It is a new point, not the first reason repeated."
    }
   ],
@@ -1679,35 +1691,35 @@
  },
  "first": [
   {
-   "q": "A GP has second term 20 and third term 15. You want the sum to infinity. What do you do first?",
+   "q": "A GP has third term 12 and fourth term 9. You want the sum to infinity. What do you do first?",
    "options": [
-    "Work out $\\frac{20}{1-0.75}$",
-    "Work out $20-15$",
-    "Find $r=\\frac{15}{20}$, then $a=20\\div r$",
-    "Find $r=\\frac{20}{15}$"
+    "Work out $\\frac{12}{1-0.75}$",
+    "Work out $12-9$",
+    "Find $r=\\frac{9}{12}$, then $a=12\\div r^2$",
+    "Find $r=\\frac{12}{9}$"
    ],
    "right": 2,
-   "why": "$a$ must be the first term. $r=\\frac34$, so $a=\\frac{80}{3}$.",
+   "why": "$a$ must be the first term. $r=\\frac34$, so $a=12\\div\\frac9{16}=\\frac{64}{3}$.",
    "wrong": {
-    "0": "20 is the second term. This leaves out the first.",
+    "0": "12 is the third term. This leaves out the first two.",
     "1": "Subtracting is for an AP. A GP needs a ratio.",
     "3": "That is upside down. Divide a term by the one before it."
    }
   },
   {
-   "q": "A worker earns £21 000 in year 1, and £900 more each year. When do the total earnings pass £400 000? What do you write first?",
+   "q": "A cyclist rides 30 km in week 1, and 4 km more each week after that. In which week does the total distance pass 600 km? What do you write first?",
    "options": [
-    "$21\\,000+900(n-1)>400\\,000$",
-    "$\\frac n2\\{42\\,000+900(n-1)\\}>400\\,000$",
-    "$\\frac n2\\{21\\,000+900(n-1)\\}>400\\,000$",
-    "$21\\,000\\times900^{n-1}>400\\,000$"
+    "$30+4(n-1)>600$",
+    "$\\frac n2\\{60+4(n-1)\\}>600$",
+    "$\\frac n2\\{30+4(n-1)\\}>600$",
+    "$30\\times4^{n-1}>600$"
    ],
    "right": 1,
    "why": "“Total” means $S_n$, and equal rises mean an AP.",
    "wrong": {
-    "0": "This is the pay in one year, not the total.",
+    "0": "This is the distance in one week, not the total.",
     "2": "The bracket needs $2a$, not $a$.",
-    "3": "£900 is added each year. It is not a multiplier."
+    "3": "4 km is added each week. It is not a multiplier."
    }
   },
   {

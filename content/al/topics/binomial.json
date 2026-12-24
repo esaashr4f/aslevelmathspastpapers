@@ -396,42 +396,42 @@
     {
      "k": "example",
      "title": "Using an expansion you already have",
-     "q": "(a) Expand $(1+2x)^6$ up to the term in $x^3$. (b) Hence find the coefficient of $y^3$ in the expansion of $(1+2y-6y^2)^6$.",
-     "start": "In (b) the bracket has three terms. Compare it with $1+2x$: everything after the 1 must equal $2x$.",
+     "q": "(a) Expand $(1+4x)^5$ up to the term in $x^3$. (b) Hence find the coefficient of $t^6$ in the expansion of $(1+4t^2-12t^3)^5$.",
+     "start": "In (b) the bracket has three terms. Compare it with $1+4x$: everything after the 1 must equal $4x$.",
      "lines": [
       {
-       "w": "\\text{(a)}\\quad 1+12x+60x^2+160x^3+\\dots",
+       "w": "\\text{(a)}\\quad 1+20x+160x^2+640x^3+\\dots",
        "kind": "math",
-       "why": "$6\\times2=12$, $15\\times4=60$ and $20\\times8=160$."
+       "why": "$5\\times4=20$, $10\\times16=160$ and $10\\times64=640$."
       },
       {
-       "w": "\\text{(b)}\\quad 2x=2y-6y^2\\ \\Rightarrow\\ x=y-3y^2",
+       "w": "\\text{(b)}\\quad 4x=4t^2-12t^3\\ \\Rightarrow\\ x=t^2-3t^3",
        "kind": "math",
-       "why": "The 2 is already in $2x$, so divide by it."
+       "why": "The 4 is already in $4x$, so divide by it."
       },
       {
-       "w": "60x^2=60(y-3y^2)^2=60(y^2-6y^3+\\dots)",
+       "w": "160x^2=160(t^2-3t^3)^2=160(t^4-6t^5+9t^6)",
        "kind": "math",
-       "why": "Squaring gives a $y^3$ term from the middle."
+       "why": "Square the whole bracket. The last term is the one you want."
       },
       {
-       "w": "160x^3=160(y-3y^2)^3=160(y^3+\\dots)",
+       "w": "640x^3=640(t^2-3t^3)^3=640(t^6+\\dots)",
        "kind": "math",
-       "why": "The smallest power here is $y^3$."
+       "why": "The smallest power here is $(t^2)^3=t^6$."
       },
       {
-       "w": "The $12x$ term gives only $y$ and $y^2$. Terms from $x^4$ onwards start at $y^4$.",
+       "w": "The $20x$ term gives only $t^2$ and $t^3$. Terms from $x^4$ onwards start at $t^8$.",
        "kind": "text",
        "why": "Say why nothing else contributes."
       },
       {
-       "w": "60\\times(-6)+160=-360+160=-200",
+       "w": "160\\times9+640=1440+640=2080",
        "kind": "math",
        "why": "Add the two contributions."
       }
      ],
-     "answer": "(b) $-200$",
-     "check": "Counting picks: $y^3$ comes from $2y$ three times, $20\\times8=160$, or one $2y$ and one $-6y^2$, $30\\times(-12)=-360$."
+     "answer": "(b) $2080$",
+     "check": "Counting picks: $t^6$ comes from $4t^2$ three times, $10\\times64=640$, or $-12t^3$ twice, $10\\times144=1440$."
     },
     {
      "k": "example",
@@ -494,13 +494,13 @@
     },
     {
      "k": "text",
-     "t": "The same counting gives the number of orders of a list with repeats. The values $1,1,1,2,2$ can be arranged in ${}^5\\mathrm{C}_2=10$ orders, because you choose which 2 of the 5 places hold a 2."
+     "t": "The same counting gives the number of orders of a list with repeats. The values $4,4,4,4,7,7$ can be arranged in ${}^6\\mathrm{C}_2=15$ orders, because you choose which 2 of the 6 places hold a 7."
     },
     {
      "k": "example",
-     "title": "Comparing neighbouring terms",
-     "q": "In the expansion of $(0.8+0.2)^{30}$, $T_r$ is the term containing $0.2^r$. Show that $\\dfrac{T_{r+1}}{T_r}=\\dfrac{30-r}{4(r+1)}$. Hence find the value of $r$ for which $T_r$ is largest.",
-     "start": "Write both terms with factorials, divide, and cancel in three separate pieces.",
+     "title": "Which term is the largest?",
+     "q": "Which power of $0.2$ goes with the largest term in the expansion of $(0.8+0.2)^{30}$?",
+     "start": "Call the term containing $0.2^r$ $T_r$. Divide each term by the one before. While the answer is more than 1, the terms are still growing.",
      "lines": [
       {
        "w": "T_r=\\dfrac{30!}{r!\\,(30-r)!}(0.2)^r(0.8)^{30-r}",
@@ -523,9 +523,9 @@
        "why": "$(r+1)!=(r+1)\\times r!$ and $(30-r)!=(30-r)\\times(29-r)!$."
       },
       {
-       "w": "=\\dfrac{30-r}{r+1}\\times\\dfrac{0.2}{0.8}=\\dfrac{30-r}{4(r+1)}",
+       "w": "\\dfrac{T_{r+1}}{T_r}=\\dfrac{30-r}{r+1}\\times\\dfrac{0.2}{0.8}=\\dfrac{30-r}{4(r+1)}",
        "kind": "math",
-       "why": "$\\frac{0.2}{0.8}=\\frac14$. This is the printed form."
+       "why": "Put the three pieces together. $\\frac{0.2}{0.8}=\\frac14$."
       },
       {
        "w": "\\dfrac{30-r}{4(r+1)}>1\\ \\Rightarrow\\ 30-r>4r+4\\ \\Rightarrow\\ r<5.2",
@@ -538,7 +538,7 @@
        "why": "$r=5$ still gives a ratio above 1, so $T_6>T_5$. At $r=6$ the ratio is below 1, so $T_7<T_6$."
       }
      ],
-     "answer": "$r=6$",
+     "answer": "$0.2^6$",
      "check": "$T_5\\approx0.172$, $T_6\\approx0.179$ and $T_7\\approx0.154$."
     },
     {
@@ -969,32 +969,41 @@
     {
      "k": "example",
      "title": "When the bracket contains a square",
-     "q": "Given that $h$ is small, show that $\\sqrt[3]{27-2h^2}\\approx3+\\lambda h^2+\\mu h^4$, and find $\\lambda$ and $\\mu$.",
-     "start": "Nothing here is an angle, so “small” is not about small-angle rules. It means the series is valid. $h^2$ plays the part of $x$.",
+     "q": "Expand $\\dfrac{12}{\\sqrt{4+t^2}}$ up to the term in $t^4$, and state the values of $t$ for which it is valid.",
+     "start": "Write it as $12(4+t^2)^{-1/2}$. Then $t^2$ plays the part of $x$.",
      "lines": [
       {
-       "w": "(27-2h^2)^{1/3}=3\\left(1-\\tfrac2{27}h^2\\right)^{1/3}",
+       "w": "12(4+t^2)^{-1/2}=12\\times4^{-1/2}\\left(1+\\tfrac14t^2\\right)^{-1/2}=6\\left(1+\\tfrac14t^2\\right)^{-1/2}",
        "kind": "math",
-       "why": "$27^{1/3}=3$."
+       "why": "$4^{-1/2}=\\frac12$, and half of 12 is 6."
       },
       {
-       "w": "=3\\left(1+\\tfrac13\\left(-\\tfrac2{27}h^2\\right)-\\tfrac19\\left(-\\tfrac2{27}h^2\\right)^2+\\dots\\right)",
+       "w": "=6\\left(1-\\tfrac12\\left(\\tfrac14t^2\\right)+\\tfrac38\\left(\\tfrac14t^2\\right)^2+\\dots\\right)",
        "kind": "math",
-       "why": "$\\frac{\\frac13\\left(-\\frac23\\right)}{2}=-\\frac19$."
+       "why": "$\\frac{\\left(-\\frac12\\right)\\left(-\\frac32\\right)}{2}=\\frac38$."
       },
       {
-       "w": "=3\\left(1-\\tfrac2{81}h^2-\\tfrac4{6561}h^4+\\dots\\right)",
+       "w": "=6\\left(1-\\tfrac18t^2+\\tfrac3{128}t^4+\\dots\\right)",
        "kind": "math",
-       "why": "$(h^2)^2=h^4$, $\\frac4{729}\\times\\frac19=\\frac4{6561}$."
+       "why": "$(t^2)^2=t^4$ and $\\frac38\\times\\frac1{16}=\\frac3{128}$."
       },
       {
-       "w": "\\approx3-\\tfrac2{27}h^2-\\tfrac4{2187}h^4",
+       "w": "=6-\\tfrac34t^2+\\tfrac9{64}t^4+\\dots",
        "kind": "math",
-       "why": "Multiply by 3."
+       "why": "Multiply every term by 6."
+      },
+      {
+       "w": "\\tfrac14t^2<1\\ \\Rightarrow\\ t^2<4\\ \\Rightarrow\\ |t|<2",
+       "kind": "math",
+       "why": "The condition is on $\\frac14t^2$, which is never negative."
       }
      ],
-     "answer": "$\\lambda=-\\dfrac2{27}$, $\\mu=-\\dfrac4{2187}$",
-     "check": "At $h=1$: $3-0.07407-0.00183=2.92410$, and $\\sqrt[3]{25}\\approx2.92402$."
+     "answer": "$6-\\dfrac34t^2+\\dfrac9{64}t^4+\\dots$, valid for $|t|<2$",
+     "check": "At $t=0.5$ this gives $5.8213$, and $\\frac{12}{\\sqrt{4.25}}\\approx5.8209$."
+    },
+    {
+     "k": "text",
+     "t": "A question may say “$t$ is small” instead of asking for an expansion. If there is no angle, this is not about small-angle rules. It tells you that $t$ is inside the range and that high powers can be left out. If it gives the form of the answer with letters for the coefficients, expand and match each power."
     }
    ]
   },
@@ -1122,47 +1131,47 @@
     {
      "k": "example",
      "title": "Two pairs of answers",
-     "q": "The expansion of $(1+qx)\\sqrt{1+px}$ begins $1+2x+\\frac12x^2$. Find the possible values of $p$ and $q$.",
-     "start": "Expand, match $x$ and $x^2$, then solve the two equations together.",
+     "q": "The expansion of $\\dfrac{\\sqrt{1+ax}}{1-bx}$ begins $1+3x+\\frac{11}2x^2$. Find the possible values of $a$ and $b$.",
+     "start": "Expand both parts, match $x$ and $x^2$, then solve the two equations together.",
      "lines": [
       {
-       "w": "(1+qx)\\left(1+\\tfrac12px-\\tfrac18p^2x^2\\right)",
+       "w": "\\left(1+\\tfrac12ax-\\tfrac18a^2x^2\\right)\\left(1+bx+b^2x^2\\right)",
        "kind": "math",
-       "why": "$(px)^2=p^2x^2$. The $p$ is squared too."
+       "why": "$(1-bx)^{-1}=1+bx+b^2x^2+\\dots$ and $(ax)^2=a^2x^2$. The letters are squared too."
       },
       {
-       "w": "x:\\quad \\tfrac12p+q=2",
+       "w": "x:\\quad \\tfrac12a+b=3",
        "kind": "math",
        "why": "Two products make $x$."
       },
       {
-       "w": "x^2:\\quad \\tfrac12pq-\\tfrac18p^2=\\tfrac12",
+       "w": "x^2:\\quad b^2+\\tfrac12ab-\\tfrac18a^2=\\tfrac{11}2",
        "kind": "math",
-       "why": "Two products make $x^2$."
+       "why": "Three products make $x^2$."
       },
       {
-       "w": "q=2-\\tfrac12p\\ \\Rightarrow\\ \\tfrac12p\\left(2-\\tfrac12p\\right)-\\tfrac18p^2=\\tfrac12",
+       "w": "b=3-\\tfrac12a\\ \\Rightarrow\\ \\left(3-\\tfrac12a\\right)^2+\\tfrac12a\\left(3-\\tfrac12a\\right)-\\tfrac18a^2=\\tfrac{11}2",
        "kind": "math",
-       "why": "Substitute, so that only $p$ is left."
+       "why": "Substitute, so that only $a$ is left."
       },
       {
-       "w": "p-\\tfrac38p^2=\\tfrac12\\ \\Rightarrow\\ 3p^2-8p+4=0",
+       "w": "9-\\tfrac32a-\\tfrac18a^2=\\tfrac{11}2\\ \\Rightarrow\\ a^2+12a-28=0",
        "kind": "math",
-       "why": "$-\\frac14-\\frac18=-\\frac38$. Multiply by 8 and collect."
+       "why": "$-3a+\\frac32a=-\\frac32a$, and $\\frac14a^2-\\frac14a^2=0$. Multiply by 8 and collect."
       },
       {
-       "w": "(3p-2)(p-2)=0\\ \\Rightarrow\\ p=\\tfrac23\\ \\text{ or }\\ p=2",
+       "w": "(a-2)(a+14)=0\\ \\Rightarrow\\ a=2\\ \\text{ or }\\ a=-14",
        "kind": "math",
        "why": "Factorise."
       },
       {
-       "w": "p=\\tfrac23:\\ q=\\tfrac53\\qquad p=2:\\ q=1",
+       "w": "a=2:\\ b=2\\qquad a=-14:\\ b=10",
        "kind": "math",
-       "why": "Use $q=2-\\frac12p$, and show which $q$ goes with which $p$."
+       "why": "Use $b=3-\\frac12a$, and show which $b$ goes with which $a$."
       }
      ],
-     "answer": "$p=2,\\ q=1$ or $p=\\frac23,\\ q=\\frac53$",
-     "check": "$p=2$, $q=1$: $x^2$ has $1-\\frac12=\\frac12$."
+     "answer": "$a=2,\\ b=2$ or $a=-14,\\ b=10$",
+     "check": "$a=2$, $b=2$: $x^2$ has $4+2-\\frac12=\\frac{11}2$. $a=-14$, $b=10$: $100-70-\\frac{49}2=\\frac{11}2$."
     }
    ]
   },
@@ -1219,9 +1228,9 @@
     },
     {
      "k": "trap",
-     "wrong": "Estimating $\\sqrt{104}$ from $\\sqrt{1+4x}$ with $1+4x=104$",
-     "right": "Write $\\sqrt{104}=10\\sqrt{1.04}$ and use $1+4x=1.04$, so $x=0.01$",
-     "why": "$x=25.75$ is outside $|x|<\\frac14$, so the series does not get close to anything."
+     "wrong": "Estimating $\\sqrt{67}$ from $\\sqrt{1+6x}$ with $1+6x=67$",
+     "right": "Write $\\sqrt{67}=8\\sqrt{\\frac{67}{64}}$ and use $1+6x=1+\\frac3{64}$, so $x=\\frac1{128}$",
+     "why": "$x=11$ is outside $|x|<\\frac16$, so the series does not get close to anything."
     },
     {
      "k": "text",
@@ -1229,7 +1238,7 @@
     },
     {
      "k": "text",
-     "t": "You can also swap a function for its first terms inside an equation. To estimate the small root of $\\sqrt{1+2x}+4x=1.2$, use $\\sqrt{1+2x}\\approx1+x$. The equation becomes $1+5x\\approx1.2$, so $x\\approx0.04$. Here $0.04$ is inside $|x|<\\frac12$, so the swap is fair. If an answer comes out beyond the range, the swap cannot be trusted there, however many terms you take."
+     "t": "You can also swap a function for its first terms inside an equation. To estimate the small root of $\\sqrt{1+2x}+4x=1.2$, use $\\sqrt{1+2x}\\approx1+x$. The equation becomes $1+5x\\approx1.2$, so $x\\approx0.04$. Here $0.04$ is inside $|x|<\\frac12$, so the swap is fair."
     }
    ]
   },
@@ -1393,7 +1402,7 @@
    },
    {
     "name": "Multiply an expansion by something else",
-    "asked": "“Hence find the coefficient of $x^2$ in $\\dfrac{(27+4x)^{1/3}}{\\dots}$.”",
+    "asked": "“Hence find a coefficient”, where your expansion is now multiplied or divided by another bracket.",
     "do": [
      "Turn division into a negative power.",
      "Expand each part as far as you need.",
@@ -1421,7 +1430,7 @@
    },
    {
     "name": "Expand or pick a term for a whole-number power",
-    "asked": "“Find the coefficient of $x^5$ in $(2-7x)^8$.”",
+    "asked": "“Find the coefficient of $x^4$ in $(2-7x)^9$.”",
     "do": [
      "Write ${}^n\\mathrm{C}_ra^{n-r}b^r$ with the correct $r$.",
      "Keep brackets round $b$, including its sign.",
@@ -1435,7 +1444,7 @@
    },
    {
     "name": "Use one expansion inside another",
-    "asked": "“Hence find the coefficient of $y^3$ in $(2+5y-y^2)^6$.”",
+    "asked": "“Hence find a coefficient”, where the new bracket has the same power but three terms.",
     "do": [
      "Match the longer bracket with the one you have, to find $x$ in terms of $y$.",
      "Substitute and find which terms can give the power you want.",
@@ -1447,7 +1456,7 @@
    },
    {
     "name": "Estimate a value",
-    "asked": "“Use your expansion with a suitable value of $x$ to estimate $\\sqrt{104}$.”",
+    "asked": "“Use your expansion with a suitable value of $x$ to estimate $\\sqrt{67}$.”",
     "do": [
      "Rewrite the number so the bracket is close to its starting value.",
      "State $x$ and check it is in the range.",
@@ -1459,7 +1468,7 @@
    },
    {
     "name": "Link with binomial probabilities",
-    "asked": "“Explain how $\\mathrm{P}(X=r)$ is related to the expansion of $(0.6+0.4)^n$”, or a ratio of neighbouring terms.",
+    "asked": "How a binomial probability is linked to a power of a bracket, or a ratio of neighbouring terms.",
     "do": [
      "State $n$, and say which one term it is.",
      "For a ratio, write both terms with factorials.",
@@ -1488,22 +1497,22 @@
   "wording": [
    {
     "for": "Why the smaller range is the answer",
-    "write": "The first series needs $|x|<2$ and the second needs $|x|<\\frac14$. Both must be valid, and $|x|<\\frac14$ lies inside $|x|<2$. So the expansion is valid for $|x|<\\frac14$.",
+    "write": "The first series needs $|x|<3$ and the second needs $|x|<\\frac25$. Both must be valid, and $|x|<\\frac25$ lies inside $|x|<3$. So the expansion is valid for $|x|<\\frac25$.",
     "why": "It gives both conditions and says why one is enough. “So both are valid” does not."
    },
    {
     "for": "Why a value of $x$ cannot be used",
-    "write": "The expansion is valid only for $|x|<\\frac14$, and $25.75>\\frac14$. So the series does not approach $\\sqrt{104}$.",
+    "write": "The expansion is valid only for $|x|<\\frac16$, and $11>\\frac16$. So the series does not approach $\\sqrt{67}$.",
     "why": "It states the range and compares the value with it."
    },
    {
     "for": "How a probability relates to an expansion",
-    "write": "$n=12$. $\\mathrm{P}(X=r)$ is the $(r+1)$th term in the expansion of $(0.6+0.4)^{12}$.",
+    "write": "$n=20$. $\\mathrm{P}(X=r)$ is the term containing $\\left(\\frac16\\right)^r$ in the expansion of $\\left(\\frac56+\\frac16\\right)^{20}$. It is the $(r+1)$th term.",
     "why": "It says one term, says which one, and states $n$."
    },
    {
     "for": "Why no other terms contribute",
-    "write": "The term in $x$ gives only $y$ and $y^2$. Terms in $x^4$ and above start at $y^4$. So $y^3$ comes only from the $x^2$ and $x^3$ terms.",
+    "write": "With $x=t^2-3t^3$, the $x$ term gives only $t^2$ and $t^3$. Terms in $x^4$ and above start at $t^8$. So $t^6$ comes only from the $x^2$ and $x^3$ terms.",
     "why": "It rules out every other source."
    }
   ],
@@ -1538,8 +1547,8 @@
     ]
    },
    {
-    "slip": "Using the bracket before taking the number out to find the range, such as $|5x|<1$ for $(9+5x)^{3/2}$",
-    "fix": "Use the bracket that starts with 1: $\\left|\\frac59x\\right|<1$.",
+    "slip": "Using the bracket before taking the number out to find the range, such as $|2x|<1$ for $(9+2x)^{1/2}$",
+    "fix": "Use the bracket that starts with 1: $\\left|\\frac29x\\right|<1$.",
     "refs": [
      "p1-jun2023 8(b)"
     ]
@@ -1673,35 +1682,35 @@
    }
   },
   {
-   "q": "You know $(1+3x)^5=1+15x+90x^2+\\dots$ and want $(1+3y+6y^2)^5$. What do you put for $x$?",
+   "q": "You know $(1+3x)^4=1+12x+54x^2+\\dots$ and want $(1+6t-3t^2)^4$. What do you put for $x$?",
    "options": [
-    "$y+2y^2$",
-    "$3y+6y^2$",
-    "$y+6y^2$",
-    "$3y$"
+    "$2t-t^2$",
+    "$6t-3t^2$",
+    "$2t-3t^2$",
+    "$2t$"
    ],
    "right": 0,
-   "why": "$3x=3y+6y^2$, so $x=y+2y^2$.",
+   "why": "$3x=6t-3t^2$, so $x=2t-t^2$.",
    "wrong": {
     "1": "That is $3x$, not $x$. The 3 would be counted twice.",
     "2": "Both terms must be divided by 3.",
-    "3": "This leaves out the $y^2$ part."
+    "3": "This leaves out the $t^2$ part."
    }
   },
   {
-   "q": "Find the constant term in $\\left(x^2+\\dfrac3x\\right)^9$. What do you do first?",
+   "q": "Find the constant term in $\\left(x+\\dfrac2{x^3}\\right)^8$. What do you do first?",
    "options": [
     "Put $x=0$",
-    "Take ${}^9\\mathrm{C}_0(x^2)^9$",
-    "Work out $3^9$",
-    "Set $2(9-r)-r=0$"
+    "Take ${}^8\\mathrm{C}_0\\,x^8$",
+    "Work out $2^8$",
+    "Set $(8-r)-3r=0$"
    ],
    "right": 3,
-   "why": "That is the power of $x$ in the general term. A constant has power 0, so $r=6$.",
+   "why": "That is the power of $x$ in the general term. A constant has power 0, so $r=2$.",
    "wrong": {
-    "0": "$\\frac3x$ does not exist at $x=0$.",
-    "1": "That is the term in $x^{18}$.",
-    "2": "That is part of the term in $x^{-9}$."
+    "0": "$\\frac2{x^3}$ does not exist at $x=0$.",
+    "1": "That is the term in $x^8$.",
+    "2": "That is part of the term in $x^{-24}$."
    }
   },
   {
