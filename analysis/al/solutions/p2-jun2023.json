@@ -1,0 +1,1599 @@
+{
+ "paper": 2,
+ "slug": "jun2023",
+ "solutions": {
+  "1(a)(i)": {
+   "start": "The form (x − a)² + b is the completed square. Take half of the number in front of x, put it in the bracket, then correct the constant.",
+   "lines": [
+    {
+     "w": "(x-4)^2 = x^2 - 8x + 16",
+     "kind": "math",
+     "why": "Half of −8 is −4. Expanding this square gives the right x² and x terms.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 - 8x = (x-4)^2 - 16",
+     "kind": "math",
+     "why": "The square gives an extra 16, so subtract it.",
+     "mark": "B1"
+    },
+    {
+     "w": "x^2 - 8x + 11 = (x-4)^2 - 16 + 11",
+     "kind": "math",
+     "why": "Put back the + 11 from the question.",
+     "mark": ""
+    },
+    {
+     "w": "= (x-4)^2 - 5",
+     "kind": "math",
+     "why": "−16 + 11 = −5. So a = 4 and b = −5.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "(x − 4)² − 5",
+   "check": "Expand: x² − 8x + 16 − 5 = x² − 8x + 11.",
+   "trap": "Writing + 11 without subtracting 16.",
+   "alt": "Expand (x − a)² + b = x² − 2ax + a² + b and compare: −2a = −8 and a² + b = 11.",
+   "verified": "sympy expand gives x² − 8x + 11."
+  },
+  "1(a)(ii)": {
+   "start": "“Hence” means use (x − 4)² − 5. The square is the only part that changes, so ask how small it can be.",
+   "lines": [
+    {
+     "w": "(x-4)^2 \\ge 0",
+     "kind": "math",
+     "why": "A square is never negative. It is 0 when x = 4.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Minimum value} = 0 - 5 = -5",
+     "kind": "math",
+     "why": "When the square is at its smallest, 0, only −5 is left.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "−5",
+   "check": "At x = 4: 16 − 32 + 11 = −5.",
+   "trap": "Answering 4. That is the x-value where the minimum occurs, not the minimum value.",
+   "alt": "",
+   "verified": "sympy: value at x = 4 is −5; derivative 2x − 8 is 0 there."
+  },
+  "1(b)": {
+   "start": "“Two equal roots” means the discriminant is 0. The equation must have 0 on one side before you read off a, b and c.",
+   "lines": [
+    {
+     "w": "x^2 - 8x + (11-k) = 0",
+     "kind": "math",
+     "why": "Subtract k from both sides. Now a = 1, b = −8 and c = 11 − k.",
+     "mark": ""
+    },
+    {
+     "w": "b^2 - 4ac = 0",
+     "kind": "math",
+     "why": "This is the condition for equal roots.",
+     "mark": ""
+    },
+    {
+     "w": "(-8)^2 - 4(1)(11-k) = 0",
+     "kind": "math",
+     "why": "Substitute. Keep 11 − k in a bracket, because the whole of c is multiplied by 4.",
+     "mark": "M1"
+    },
+    {
+     "w": "64 - 44 + 4k = 0",
+     "kind": "math",
+     "why": "(−8)² = 64. Then −4 × 11 = −44 and −4 × (−k) = +4k.",
+     "mark": ""
+    },
+    {
+     "w": "20 + 4k = 0",
+     "kind": "math",
+     "why": "64 − 44 = 20.",
+     "mark": ""
+    },
+    {
+     "w": "k = -5",
+     "kind": "math",
+     "why": "Subtract 20 from both sides, then divide by 4.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "k = −5",
+   "check": "x² − 8x + 11 = −5 gives x² − 8x + 16 = 0, which is (x − 4)² = 0: the root 4 is repeated.",
+   "trap": "Losing the sign of the k term: −4(11 − k) contains +4k.",
+   "alt": "Use part (a): the minimum value is −5, and y = k meets the curve once only when it touches the minimum, so k = −5.",
+   "verified": "sympy: 64 − 4(11 − k) = 0 gives k = −5."
+  },
+  "2(a)": {
+   "start": "OP is k times OA, so multiply each component by k, then use 3D Pythagoras for the length.",
+   "lines": [
+    {
+     "w": "\\overrightarrow{OP} = k\\begin{pmatrix}6\\\\0\\\\8\\end{pmatrix} = \\begin{pmatrix}6k\\\\0\\\\8k\\end{pmatrix}",
+     "kind": "math",
+     "why": "Every component is multiplied by k.",
+     "mark": ""
+    },
+    {
+     "w": "OP = \\sqrt{(6k)^2 + 0^2 + (8k)^2}",
+     "kind": "math",
+     "why": "Length = square root of the sum of the squares of the components.",
+     "mark": ""
+    },
+    {
+     "w": "= \\sqrt{36k^2 + 64k^2} = \\sqrt{100k^2}",
+     "kind": "math",
+     "why": "Square both the number and the k: (6k)² = 36k².",
+     "mark": ""
+    },
+    {
+     "w": "= 10|k|",
+     "kind": "math",
+     "why": "√100 = 10 and √(k²) = |k|. The modulus is needed because a length cannot be negative. 10k is also accepted.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "10|k|",
+   "check": "OA has length 10 (a 6, 8, 10 triangle), and multiplying by k scales the length by |k|.",
+   "trap": "Stopping at the vector (6k, 0, 8k). The question asks for the length.",
+   "alt": "",
+   "verified": "sympy: sqrt(36k² + 64k²) = 10|k|."
+  },
+  "2(b)": {
+   "start": "Angle OPB is the angle at P, the middle letter. So OPB is a right-angled triangle and its longest side is OB, opposite P. Use Pythagoras: OP² + BP² = OB².",
+   "lines": [
+    {
+     "w": "\\overrightarrow{BP} = \\begin{pmatrix}6k\\\\0\\\\8k\\end{pmatrix} - \\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix} = \\begin{pmatrix}6k-1\\\\-2\\\\8k-3\\end{pmatrix}",
+     "kind": "math",
+     "why": "From B to P is P minus B.",
+     "mark": "B1"
+    },
+    {
+     "w": "OB^2 = 1^2 + 2^2 + 3^2 = 14",
+     "kind": "math",
+     "why": "Squared distance from the origin to B.",
+     "mark": ""
+    },
+    {
+     "w": "OP^2 = 100k^2",
+     "kind": "math",
+     "why": "From part (a): OP = 10|k|, and squaring removes the modulus.",
+     "mark": ""
+    },
+    {
+     "w": "100k^2 + (6k-1)^2 + (-2)^2 + (8k-3)^2 = 14",
+     "kind": "math",
+     "why": "Pythagoras: OP² + BP² = OB². The right angle is at P, so OB is the hypotenuse.",
+     "mark": "M1"
+    },
+    {
+     "w": "100k^2 + (36k^2 - 12k + 1) + 4 + (64k^2 - 48k + 9) = 14",
+     "kind": "math",
+     "why": "Expand each square. The middle terms are 2 × 6k × (−1) = −12k and 2 × 8k × (−3) = −48k.",
+     "mark": ""
+    },
+    {
+     "w": "200k^2 - 60k + 14 = 14",
+     "kind": "math",
+     "why": "Collect: 100 + 36 + 64 = 200, −12 − 48 = −60, and 1 + 4 + 9 = 14.",
+     "mark": "A1"
+    },
+    {
+     "w": "200k^2 - 60k = 0",
+     "kind": "math",
+     "why": "Subtract 14 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "20k(10k - 3) = 0",
+     "kind": "math",
+     "why": "Take out the common factor 20k. Do not divide by k, as that would lose a possible root without comment.",
+     "mark": ""
+    },
+    {
+     "w": "k = 0 \\quad \\text{or} \\quad k = \\frac{3}{10}",
+     "kind": "math",
+     "why": "Set each factor equal to 0.",
+     "mark": ""
+    },
+    {
+     "w": "The question says $k$ is non-zero, so $k = \\frac{3}{10}$.",
+     "kind": "text",
+     "why": "k = 0 would put P at O, and there would be no triangle.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "k = 3/10",
+   "check": "k = 0.3 gives P = (1.8, 0, 2.4). OP² = 9 and BP² = 0.64 + 4 + 0.36 = 5. The total is 14, which is OB².",
+   "trap": "Putting the wrong side as the hypotenuse. The hypotenuse is opposite the right angle, so it does not include P.",
+   "alt": "Perpendicular vectors have scalar product 0 (Further Maths): 6(6k − 1) + 0(−2) + 8(8k − 3) = 0, so 100k − 30 = 0.",
+   "verified": "sympy: roots 0 and 3/10; lengths checked at k = 0.3."
+  },
+  "3": {
+   "start": "“Enclosed by the curve, the two axes and x = 2.5” means the area under the curve from the y-axis (x = 0) to x = 2.5. Set up a definite integral with those limits.",
+   "lines": [
+    {
+     "w": "\\text{Area} = \\int_0^{2.5} \\frac{1}{x+2}\\,dx",
+     "kind": "math",
+     "why": "The y-axis is x = 0, so that is the lower limit. The curve is above the x-axis here, so the integral is the area.",
+     "mark": ""
+    },
+    {
+     "w": "= \\Big[\\ln|x+2|\\Big]_0^{2.5}",
+     "kind": "math",
+     "why": "The top is the derivative of the bottom, so it integrates to ln of the bottom.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\ln 4.5 - \\ln 2",
+     "kind": "math",
+     "why": "Top limit minus bottom limit: 2.5 + 2 = 4.5 and 0 + 2 = 2. Show this line, as detailed reasoning is required.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\ln\\frac{4.5}{2}",
+     "kind": "math",
+     "why": "Subtracting logs means dividing.",
+     "mark": ""
+    },
+    {
+     "w": "= \\ln\\frac{9}{4}",
+     "kind": "math",
+     "why": "Multiply top and bottom by 2 to remove the decimal inside. This is exact and simplified.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "ln(9/4)",
+   "check": "The calculator integral is 0.811 and ln 2.25 = 0.811.",
+   "trap": "Giving 0.811. The question says “exact”, so the answer must stay as a log.",
+   "alt": "Substitute u = x + 2. The limits become 2 and 4.5 and the integral is ∫(1/u) du = ln u.",
+   "verified": "sympy: ln(9/2) − ln 2 = 0.81093 = ln(9/4)."
+  },
+  "4(a)": {
+   "start": "To find B you need the equation of the normal. For a line you need a point, which is A(1, 1), and a gradient. So start by differentiating.",
+   "lines": [
+    {
+     "w": "\\frac{dy}{dx} = 2x",
+     "kind": "math",
+     "why": "Differentiate y = x². This gives the gradient of the tangent at any x.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{At } x = 1: \\quad \\text{gradient of tangent} = 2(1) = 2",
+     "kind": "math",
+     "why": "Substitute the x-coordinate of A.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Gradient of normal} = -\\frac{1}{2}",
+     "kind": "math",
+     "why": "The normal is perpendicular to the tangent. Flip the gradient and change its sign, so that 2 × (−1/2) = −1.",
+     "mark": "A1"
+    },
+    {
+     "w": "y - 1 = -\\frac{1}{2}(x - 1)",
+     "kind": "math",
+     "why": "Line through (1, 1) with gradient −1/2.",
+     "mark": "M1"
+    },
+    {
+     "w": "y = -\\frac{1}{2}x + \\frac{1}{2} + 1 = -\\frac{1}{2}x + \\frac{3}{2}",
+     "kind": "math",
+     "why": "Expand the bracket: −1/2 × (−1) = +1/2. Then add 1 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 = -\\frac{1}{2}x + \\frac{3}{2}",
+     "kind": "math",
+     "why": "B is on the curve and on the normal, so the two y values are equal. Replace y by x².",
+     "mark": "M1"
+    },
+    {
+     "w": "2x^2 = -x + 3",
+     "kind": "math",
+     "why": "Multiply every term by 2 to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "2x^2 + x - 3 = 0",
+     "kind": "math",
+     "why": "Move everything to one side so that the quadratic equals 0.",
+     "mark": "A1"
+    },
+    {
+     "w": "(2x+3)(x-1) = 0",
+     "kind": "math",
+     "why": "You already know x = 1 is a root, because A is on both graphs. So (x − 1) must be a factor.",
+     "mark": ""
+    },
+    {
+     "w": "x = -\\frac{3}{2} \\quad \\text{or} \\quad x = 1",
+     "kind": "math",
+     "why": "Set each bracket to 0. x = 1 is the point A, so B has x = −3/2.",
+     "mark": ""
+    },
+    {
+     "w": "y = \\left(-\\frac{3}{2}\\right)^2 = \\frac{9}{4}",
+     "kind": "math",
+     "why": "Use y = x² for the y-coordinate.",
+     "mark": ""
+    },
+    {
+     "w": "B = \\left(-\\frac{3}{2}, \\frac{9}{4}\\right)",
+     "kind": "math",
+     "why": "Coordinates means both values. This matches the diagram, where B is near (−1.5, 2.25).",
+     "mark": "A1"
+    }
+   ],
+   "answer": "B is (−3/2, 9/4)",
+   "check": "Check in the normal: −½(−1.5) + 1.5 = 0.75 + 1.5 = 2.25.",
+   "trap": "Finding the normal and then reading B from a calculator. “Determine” needs the quadratic and its solution on the page.",
+   "alt": "Substitute x = 3 − 2y into y = x² to get 4y² − 13y + 9 = 0, so (4y − 9)(y − 1) = 0.",
+   "verified": "sympy: roots 1 and −3/2; point satisfies both equations."
+  },
+  "4(b)": {
+   "start": "The y-axis splits angle AOB into two angles. Each is in a right-angled triangle, so its tangent is easy to find. Then add the angles using the tan(A + B) formula, which keeps everything exact.",
+   "lines": [
+    {
+     "w": "Let $\\gamma$ be the angle between $OA$ and the $y$-axis, and $\\beta$ the angle between $OB$ and the $y$-axis. Then $\\alpha = \\beta + \\gamma$.",
+     "kind": "text",
+     "why": "A is to the right of the y-axis and B is to the left, so the two angles add to give α.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\gamma = \\frac{1}{1} = 1",
+     "kind": "math",
+     "why": "From the y-axis, A is 1 across and 1 up. Opposite is the across distance; adjacent is the up distance.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\beta = \\frac{3}{2} \\div \\frac{9}{4} = \\frac{3}{2} \\times \\frac{4}{9} = \\frac{2}{3}",
+     "kind": "math",
+     "why": "B is 3/2 across and 9/4 up. To divide by a fraction, turn it upside down and multiply. 12/18 = 2/3.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tan\\alpha = \\tan(\\beta+\\gamma) = \\frac{\\tan\\beta + \\tan\\gamma}{1 - \\tan\\beta\\tan\\gamma}",
+     "kind": "math",
+     "why": "This addition formula is in the formula booklet.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{\\frac{2}{3} + 1}{1 - \\frac{2}{3}\\times 1}",
+     "kind": "math",
+     "why": "Substitute the two exact values.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{\\frac{5}{3}}{\\frac{1}{3}}",
+     "kind": "math",
+     "why": "Top: 2/3 + 3/3 = 5/3. Bottom: 3/3 − 2/3 = 1/3.",
+     "mark": ""
+    },
+    {
+     "w": "= 5",
+     "kind": "math",
+     "why": "Multiply top and bottom by 3 to get 5/1.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "tan α = 5",
+   "check": "On a calculator tan⁻¹ 1 + tan⁻¹(2/3) = 45° + 33.69° = 78.69°, and tan 78.69° ≈ 5. This is only a check, not the working.",
+   "trap": "Finding the angles in degrees and pressing tan. The answer looks like 5, but the working is not exact, so it loses marks.",
+   "alt": "Cosine rule: OA² = 2, OB² = 117/16, AB² = 125/16. This gives cos α = 1/√26. A right-angled triangle with sides 1, 5, √26 then gives tan α = 5.",
+   "verified": "sympy: cos α = 1/√26 and tan α = 5 exactly; tan formula gives 5."
+  },
+  "5(a)(i)": {
+   "start": "f′(x) means differentiate once. Then you have an equation with both sin and cos. Dividing by cos turns it into tan, which has only one trig function.",
+   "lines": [
+    {
+     "w": "f'(x) = -\\sin x + \\sqrt{3}\\cos x",
+     "kind": "math",
+     "why": "cos x differentiates to −sin x. sin x differentiates to cos x, and √3 is just a number.",
+     "mark": "M1"
+    },
+    {
+     "w": "-\\sin x + \\sqrt{3}\\cos x = 0",
+     "kind": "math",
+     "why": "Set the derivative equal to 0.",
+     "mark": ""
+    },
+    {
+     "w": "\\sin x = \\sqrt{3}\\cos x",
+     "kind": "math",
+     "why": "Add sin x to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{\\sin x}{\\cos x} = \\sqrt{3}",
+     "kind": "math",
+     "why": "Divide by cos x. This is safe: if cos x were 0, sin x would also have to be 0, which never happens.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan x = \\sqrt{3}",
+     "kind": "math",
+     "why": "sin x ÷ cos x = tan x.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = \\frac{\\pi}{3}",
+     "kind": "math",
+     "why": "Exact value: tan 60° = √3, and 60° = π/3 radians. The domain uses π, so answer in radians.",
+     "mark": "A1"
+    },
+    {
+     "w": "x = \\frac{\\pi}{3} + \\pi = \\frac{4\\pi}{3}",
+     "kind": "math",
+     "why": "tan repeats every π, so add π. Adding π again gives 7π/3, which is more than 2π, so stop.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = π/3 or 4π/3",
+   "check": "At π/3: −√3/2 + √3 × 1/2 = 0. At 4π/3 both terms change sign, so the total is still 0.",
+   "trap": "Stopping at π/3. Always check for more solutions up to 2π.",
+   "alt": "Write f(x) = 2 cos(x − π/3). Then f′(x) = −2 sin(x − π/3), which is 0 when x − π/3 = 0 or π.",
+   "verified": "sympy: solutions in [0, 2π] are π/3 and 4π/3."
+  },
+  "5(a)(ii)": {
+   "start": "f″(x) means differentiate f′(x) again. Then use the same trick of dividing by cos x to get tan x.",
+   "lines": [
+    {
+     "w": "f''(x) = -\\cos x - \\sqrt{3}\\sin x",
+     "kind": "math",
+     "why": "Differentiate −sin x + √3 cos x. −sin x becomes −cos x, and √3 cos x becomes −√3 sin x.",
+     "mark": ""
+    },
+    {
+     "w": "-\\cos x - \\sqrt{3}\\sin x = 0",
+     "kind": "math",
+     "why": "Set the second derivative equal to 0.",
+     "mark": ""
+    },
+    {
+     "w": "\\sqrt{3}\\sin x = -\\cos x",
+     "kind": "math",
+     "why": "Add √3 sin x to both sides, then swap the sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{\\sin x}{\\cos x} = -\\frac{1}{\\sqrt{3}}",
+     "kind": "math",
+     "why": "Divide both sides by cos x and by √3. cos x is not 0 here, for the same reason as in part (i).",
+     "mark": ""
+    },
+    {
+     "w": "\\tan x = -\\frac{1}{\\sqrt{3}}",
+     "kind": "math",
+     "why": "sin x ÷ cos x = tan x.",
+     "mark": "A1"
+    },
+    {
+     "w": "The calculator gives $x = -\\frac{\\pi}{6}$, which is not in the domain. Add $\\pi$ until the answers are between 0 and $2\\pi$.",
+     "kind": "text",
+     "why": "tan(π/6) = 1/√3, so tan(−π/6) = −1/√3. tan repeats every π.",
+     "mark": ""
+    },
+    {
+     "w": "x = -\\frac{\\pi}{6} + \\pi = \\frac{5\\pi}{6}",
+     "kind": "math",
+     "why": "6π/6 − π/6 = 5π/6.",
+     "mark": ""
+    },
+    {
+     "w": "x = \\frac{5\\pi}{6} + \\pi = \\frac{11\\pi}{6}",
+     "kind": "math",
+     "why": "5π/6 + 6π/6 = 11π/6. Adding π again goes past 2π.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 5π/6 or 11π/6",
+   "check": "These are both π/2 more than the answers to part (i), as you would expect for a sine-shaped curve.",
+   "trap": "Giving −π/6, or only one of the two solutions.",
+   "alt": "",
+   "verified": "sympy: solutions in [0, 2π] are 5π/6 and 11π/6."
+  },
+  "5(b)": {
+   "start": "The graph is y = f′(x). Where it crosses the axis, f′(x) = 0: part (i). Where it turns, its own gradient f″(x) is 0: part (ii). For the heights of B and D, substitute into f′(x).",
+   "lines": [
+    {
+     "w": "$A$ and $C$ are where $f'(x) = 0$, so $A = \\left(\\frac{\\pi}{3}, 0\\right)$ and $C = \\left(\\frac{4\\pi}{3}, 0\\right)$.",
+     "kind": "text",
+     "why": "A comes first, so it has the smaller x-value. Points on the x-axis have y = 0.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{At } B: \\; x = \\frac{5\\pi}{6}, \\quad y = f'\\!\\left(\\frac{5\\pi}{6}\\right) = -\\sin\\frac{5\\pi}{6} + \\sqrt{3}\\cos\\frac{5\\pi}{6}",
+     "kind": "math",
+     "why": "B and D are turning points of f′, so use the answers to (ii). The graph shows f′, so substitute into f′.",
+     "mark": ""
+    },
+    {
+     "w": "= -\\frac{1}{2} + \\sqrt{3}\\times\\left(-\\frac{\\sqrt{3}}{2}\\right)",
+     "kind": "math",
+     "why": "5π/6 is 150°: sin 150° = 1/2 and cos 150° = −√3/2.",
+     "mark": ""
+    },
+    {
+     "w": "= -\\frac{1}{2} - \\frac{3}{2} = -2",
+     "kind": "math",
+     "why": "√3 × √3 = 3.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{At } D: \\; x = \\frac{11\\pi}{6}, \\quad y = -\\sin\\frac{11\\pi}{6} + \\sqrt{3}\\cos\\frac{11\\pi}{6} = \\frac{1}{2} + \\frac{3}{2} = 2",
+     "kind": "math",
+     "why": "11π/6 is 330°: sin 330° = −1/2 and cos 330° = √3/2.",
+     "mark": ""
+    },
+    {
+     "w": "B = \\left(\\frac{5\\pi}{6}, -2\\right), \\qquad D = \\left(\\frac{11\\pi}{6}, 2\\right)",
+     "kind": "math",
+     "why": "B is the minimum and D is the maximum, which matches the diagram.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "A(π/3, 0), B(5π/6, −2), C(4π/3, 0), D(11π/6, 2)",
+   "check": "f′(x) = 2 cos(x + π/6), so its greatest and least values are 2 and −2.",
+   "trap": "Assuming the heights are ±1, or giving x-values only.",
+   "alt": "Write f′(x) = 2 cos(x + π/6). Its maximum and minimum are 2 and −2 with no substitution needed.",
+   "verified": "sympy: f′(5π/6) = −2, f′(11π/6) = 2, f′(π/3) = f′(4π/3) = 0."
+  },
+  "5(c)(i)": {
+   "start": "The question asks how to use the graph. So give a statement about what to look for on the picture, not just the rule f′(x) > 0.",
+   "lines": [
+    {
+     "w": "$f(x)$ is increasing when $f'(x) > 0$. On this graph, that is where the curve is above the $x$-axis.",
+     "kind": "text",
+     "why": "The graph’s height is the gradient of f. Height above the axis means positive gradient, so f is going up.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Look for the values of x where the graph of f′(x) is above the x-axis.",
+   "check": "",
+   "trap": "Saying where this graph slopes upwards. The slope of this graph is f″, not f′.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme."
+  },
+  "5(c)(ii)": {
+   "start": "Use the rule from (i). Look along the graph from x = 0 to x = 2π and note where it is above the axis: before A, and after C.",
+   "lines": [
+    {
+     "w": "0 \\le x < \\frac{\\pi}{3} \\qquad \\text{and} \\qquad \\frac{4\\pi}{3} < x \\le 2\\pi",
+     "kind": "math",
+     "why": "The curve is above the axis from the start to A, and from C to the end. Include the ends of the domain, 0 and 2π.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\left\\{x : 0 \\le x < \\tfrac{\\pi}{3}\\right\\} \\cup \\left\\{x : \\tfrac{4\\pi}{3} < x \\le 2\\pi\\right\\}",
+     "kind": "math",
+     "why": "∪ means “in one set or the other”. x cannot be in both pieces at once, so ∩ would be wrong.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "{x : 0 ≤ x < π/3} ∪ {x : 4π/3 < x ≤ 2π}",
+   "check": "Test a value in each piece: f′(0) = √3 > 0 and f′(2π) = √3 > 0, but f′(π) = −√3 < 0.",
+   "trap": "Forgetting the outer limits and writing x < π/3 and x > 4π/3. That loses the first mark.",
+   "alt": "Interval notation: [0, π/3) ∪ (4π/3, 2π].",
+   "verified": "sympy values of f′ at 0, π and 2π confirm the signs; zeros at π/3 and 4π/3."
+  },
+  "6(a)": {
+   "start": "Plan: use AB as the base. M is the midpoint of the chord AB, so CM is perpendicular to AB and is the height. You need the points A and B, then M, then the lengths AB and CM.",
+   "lines": [
+    {
+     "w": "x^2 - 6x + x^2 + a = 0",
+     "kind": "math",
+     "why": "A and B are on both the line and the circle. Replace y by x in the circle’s equation.",
+     "mark": ""
+    },
+    {
+     "w": "2x^2 - 6x + a = 0",
+     "kind": "math",
+     "why": "Collect like terms. Treat a as a number for now.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = \\frac{6 \\pm \\sqrt{(-6)^2 - 4(2)(a)}}{2(2)} = \\frac{6 \\pm \\sqrt{36 - 8a}}{4}",
+     "kind": "math",
+     "why": "Quadratic formula with 2, −6 and a as the coefficients.",
+     "mark": ""
+    },
+    {
+     "w": "\\sqrt{36 - 8a} = \\sqrt{4(9 - 2a)} = 2\\sqrt{9-2a}",
+     "kind": "math",
+     "why": "Take out the square factor 4, because √4 = 2. Do this because the target answer contains √(9 − 2a).",
+     "mark": ""
+    },
+    {
+     "w": "x = \\frac{6 \\pm 2\\sqrt{9-2a}}{4} = \\frac{3 \\pm \\sqrt{9-2a}}{2}",
+     "kind": "math",
+     "why": "Divide every term, top and bottom, by 2.",
+     "mark": ""
+    },
+    {
+     "w": "x_A = \\frac{3 - \\sqrt{9-2a}}{2}, \\qquad x_B = \\frac{3 + \\sqrt{9-2a}}{2}",
+     "kind": "math",
+     "why": "A is the left-hand point, so it takes the minus sign. The y-coordinates are the same, because y = x.",
+     "mark": "A1"
+    },
+    {
+     "w": "x_M = \\frac{x_A + x_B}{2} = \\frac{1}{2}\\left(\\frac{3 - \\sqrt{9-2a} + 3 + \\sqrt{9-2a}}{2}\\right) = \\frac{1}{2} \\times \\frac{6}{2} = \\frac{3}{2}",
+     "kind": "math",
+     "why": "The midpoint is the average. The square roots cancel. So M is (3/2, 3/2).",
+     "mark": "A1"
+    },
+    {
+     "w": "(x-3)^2 - 9 + y^2 + a = 0 \\;\\Rightarrow\\; C = (3, 0)",
+     "kind": "math",
+     "why": "Complete the square on x² − 6x to read off the centre of the circle.",
+     "mark": ""
+    },
+    {
+     "w": "CM^2 = \\left(3 - \\frac{3}{2}\\right)^2 + \\left(0 - \\frac{3}{2}\\right)^2 = \\frac{9}{4} + \\frac{9}{4} = \\frac{9}{2}",
+     "kind": "math",
+     "why": "Distance between C(3, 0) and M(3/2, 3/2), squared.",
+     "mark": "M1"
+    },
+    {
+     "w": "CM = \\sqrt{\\frac{9}{2}} = \\frac{3}{\\sqrt{2}}",
+     "kind": "math",
+     "why": "Square root of the top and of the bottom.",
+     "mark": ""
+    },
+    {
+     "w": "x_B - x_A = \\frac{2\\sqrt{9-2a}}{2} = \\sqrt{9-2a}",
+     "kind": "math",
+     "why": "Subtract: the 3s cancel, and the two roots add. The difference in y is the same.",
+     "mark": ""
+    },
+    {
+     "w": "AB^2 = \\left(\\sqrt{9-2a}\\right)^2 + \\left(\\sqrt{9-2a}\\right)^2 = 2(9-2a)",
+     "kind": "math",
+     "why": "Pythagoras with equal horizontal and vertical steps.",
+     "mark": "M1"
+    },
+    {
+     "w": "AB = \\sqrt{2}\\,\\sqrt{9-2a}",
+     "kind": "math",
+     "why": "Split the root of a product into a product of roots.",
+     "mark": ""
+    },
+    {
+     "w": "$CM$ is perpendicular to $AB$, because the line from the centre to the midpoint of a chord is perpendicular to the chord.",
+     "kind": "text",
+     "why": "This is why CM can be used as the height of the triangle.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Area} = \\frac{1}{2} \\times AB \\times CM",
+     "kind": "math",
+     "why": "Half × base × perpendicular height.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{1}{2} \\times \\sqrt{2}\\,\\sqrt{9-2a} \\times \\frac{3}{\\sqrt{2}}",
+     "kind": "math",
+     "why": "Substitute the two lengths. This line must be seen before the final answer.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{3}{2}\\sqrt{9-2a} \\quad \\text{as required}",
+     "kind": "math",
+     "why": "√2 on the top cancels with √2 on the bottom, leaving ½ × 3.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Area = (3/2)√(9 − 2a), as given",
+   "check": "Try a = 0. The circle is (x − 3)² + y² = 9, so A = (0, 0) and B = (3, 3). Area = ½ × 3 × 3 = 4.5, and (3/2)√9 = 4.5.",
+   "trap": "Working backwards from the given answer, or leaving out the line with both lengths substituted.",
+   "alt": "Complete the square first: radius² = 9 − a. The distance from C to y = x is 3 sin 45° = 3/√2. Then AM² = (9 − a) − 9/2 and area = AM × CM.",
+   "verified": "sympy simplifies ½·AB·CM to (3/2)√(9 − 2a); also checked with a = 0."
+  },
+  "6(b)(i)": {
+   "start": "You are given the area formula, so set it equal to 0.",
+   "lines": [
+    {
+     "w": "\\frac{3}{2}\\sqrt{9-2a} = 0",
+     "kind": "math",
+     "why": "The area is zero.",
+     "mark": ""
+    },
+    {
+     "w": "\\sqrt{9-2a} = 0",
+     "kind": "math",
+     "why": "3/2 is not zero, so the root must be.",
+     "mark": ""
+    },
+    {
+     "w": "9 - 2a = 0",
+     "kind": "math",
+     "why": "Square both sides: 0² = 0.",
+     "mark": ""
+    },
+    {
+     "w": "a = \\frac{9}{2}",
+     "kind": "math",
+     "why": "Add 2a to both sides, then divide by 2.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "a = 9/2 (4.5)",
+   "check": "9 − 2 × 4.5 = 0.",
+   "trap": "",
+   "alt": "",
+   "verified": "sympy: 9 − 2a = 0 gives 9/2."
+  },
+  "6(b)(ii)": {
+   "start": "“Geometrical” means describe the picture: the line and the circle. The triangle has no area when A and B come together, so AB = 0.",
+   "lines": [
+    {
+     "w": "When $a = \\frac{9}{2}$, $A$ and $B$ are the same point. So the line $y = x$ touches the circle at one point: it is a tangent to the circle.",
+     "kind": "text",
+     "why": "AB² = 2(9 − 2a) = 0, so the two points where the line meets the circle have become one.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "y = x is a tangent to the circle.",
+   "check": "With a = 4.5 the radius is √4.5 = 2.12, and the distance from (3, 0) to y = x is 3/√2 = 2.12. They are equal.",
+   "trap": "Saying only “there is no triangle”. You must describe the line and the circle.",
+   "alt": "",
+   "verified": "Radius √(9/2) equals distance 3/√2, so the line is a tangent."
+  },
+  "6(c)": {
+   "start": "Put a = 5 into 9 − 2a and see what happens to the points A and B. Then say what this means for the line and the circle.",
+   "lines": [
+    {
+     "w": "9 - 2(5) = -1",
+     "kind": "math",
+     "why": "This is the number under the square root in the x-coordinates of A and B. It is negative.",
+     "mark": ""
+    },
+    {
+     "w": "There are no real points $A$ and $B$, so the line $y = x$ does not meet the circle.",
+     "kind": "text",
+     "why": "You cannot take the square root of a negative number, so there are no points of intersection. Say this in terms of the line and the circle.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The line y = x does not meet the circle.",
+   "check": "With a = 5 the radius is √(9 − 5) = 2. The distance from (3, 0) to the line is 2.12, which is more than 2, so the line misses.",
+   "trap": "Writing only “impossible”. The circle still exists; it is the line that misses it.",
+   "alt": "",
+   "verified": "Radius 2 is less than distance 3/√2 = 2.121."
+  },
+  "7(a)": {
+   "start": "⇒ means start with a² − 4b = 2 and finish with “a is even”. Get a² on its own, because then you can see whether it is even.",
+   "lines": [
+    {
+     "w": "a^2 = 4b + 2",
+     "kind": "math",
+     "why": "Add 4b to both sides of a² − 4b = 2.",
+     "mark": "M1"
+    },
+    {
+     "w": "a^2 = 2(2b + 1)",
+     "kind": "math",
+     "why": "Take out the factor 2. Since b is an integer, 2b + 1 is an integer too.",
+     "mark": ""
+    },
+    {
+     "w": "So $a^2$ is even, because it is 2 times an integer.",
+     "kind": "text",
+     "why": "This is the definition of an even number.",
+     "mark": ""
+    },
+    {
+     "w": "If $a$ were odd, then $a^2$ would be odd (odd $\\times$ odd is odd). But $a^2$ is even, so $a$ must be even.",
+     "kind": "text",
+     "why": "An integer is either odd or even. Ruling out odd leaves even. Both statements are needed for the mark.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "a² = 2(2b + 1) is even, so a is even.",
+   "check": "",
+   "trap": "Starting with “let a = 2n”. That assumes what you are trying to prove.",
+   "alt": "Contradiction: assume a is odd. Then a² is odd and 4b is even, so a² − 4b is odd. But it equals 2, which is even. So a is even.",
+   "verified": "Logic checked by hand; parity of squares checked in Python for 0 to 99."
+  },
+  "7(b)": {
+   "start": "You need to show something never happens. Assume that it does happen and look for something impossible. This is proof by contradiction. Part (a) then tells you a is even.",
+   "lines": [
+    {
+     "w": "Assume, for a contradiction, that there are positive integers $a$ and $b$ with $a^2 - 4b = 2$.",
+     "kind": "text",
+     "why": "Write the assumption clearly. It is the opposite of what you want to prove.",
+     "mark": ""
+    },
+    {
+     "w": "By part (a), $a$ is even, so $a = 2n$ for some integer $n$.",
+     "kind": "text",
+     "why": "“Hence” is the hint to use (a). An even number is 2 × an integer.",
+     "mark": "M1"
+    },
+    {
+     "w": "(2n)^2 - 4b = 2",
+     "kind": "math",
+     "why": "Replace a by 2n in the assumed equation.",
+     "mark": ""
+    },
+    {
+     "w": "4n^2 - 4b = 2",
+     "kind": "math",
+     "why": "Square the 2 as well as the n: (2n)² = 4n².",
+     "mark": ""
+    },
+    {
+     "w": "2n^2 - 2b = 1",
+     "kind": "math",
+     "why": "Divide every term by 2.",
+     "mark": ""
+    },
+    {
+     "w": "2(n^2 - b) = 1",
+     "kind": "math",
+     "why": "Take out the factor 2. Since n and b are integers, n² − b is an integer, so the left-hand side is even.",
+     "mark": "A1"
+    },
+    {
+     "w": "But 1 is odd, so this is a contradiction. The assumption is false, so $a^2 - 4b \\ne 2$ for all positive integers $a$ and $b$.",
+     "kind": "text",
+     "why": "Name the contradiction, then state the result you were asked to prove. Both parts are needed.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Assuming a² − 4b = 2 gives 2(n² − b) = 1, which is impossible, so a² − 4b ≠ 2.",
+   "check": "Try numbers: squares leave remainder 0 or 1 when divided by 4, never 2.",
+   "trap": "Using the same letter for a and b, such as a = 2n and b = 2n + 1. That covers only special cases.",
+   "alt": "4n² − 4b = 4(n² − b) is a multiple of 4, but 2 is not a multiple of 4. This is also a contradiction.",
+   "verified": "Python: squares mod 4 are only 0 or 1, so a² = 4b + 2 is impossible."
+  },
+  "8(a)": {
+   "start": "A box plot needs five numbers: smallest, lower quartile, median, upper quartile and largest. Count along the stem-and-leaf diagram, which is already in order.",
+   "lines": [
+    {
+     "w": "In order: 2, 10, 24, 30, 32, 34, 39, 41, 42, 44, 47, 49, 53, 57, 62.",
+     "kind": "text",
+     "why": "The stem is the tens digit and the leaf is the units digit. Check that there are 15 values.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Median} = \\tfrac{1}{2}(15+1) = 8\\text{th value} = 41",
+     "kind": "math",
+     "why": "The 8th value has 7 values on each side.",
+     "mark": "B1"
+    },
+    {
+     "w": "Q_1 = 4\\text{th value} = 30, \\qquad Q_3 = 12\\text{th value} = 49",
+     "kind": "math",
+     "why": "Each quartile is the middle of the 7 values on its side of the median.",
+     "mark": "B1"
+    },
+    {
+     "w": "Draw a horizontal axis with a linear scale from 0 to 70, for example 1 cm for 10 cm of height, and label it “Height (cm)”.",
+     "kind": "text",
+     "why": "Equal steps on the axis must mean equal amounts. You have to draw your own scale here.",
+     "mark": "B1"
+    },
+    {
+     "w": "Draw a box from 30 to 49 with a vertical line inside at 41. Draw whiskers from the box to 2 on the left and to 62 on the right.",
+     "kind": "text",
+     "why": "Use the actual smallest and largest values. The question asks you to show all the data, so do not leave any out.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Whiskers at 2 and 62, box from 30 to 49, median line at 41, on a linear scale",
+   "check": "The five numbers are in order: 2 < 30 < 41 < 49 < 62.",
+   "trap": "Leaving out 2 because it looks like an outlier. Part (a) wants all the data.",
+   "alt": "The calculator’s 1-variable statistics also lists min, Q₁, median, Q₃ and max.",
+   "verified": "Python: 15 values; 4th, 8th and 12th are 30, 41, 49; min 2, max 62.",
+   "sketch": {
+    "curves": [
+     "Box plot on a linear scale 0 to 70"
+    ],
+    "points": [
+     "min 2",
+     "Q1 30",
+     "median 41",
+     "Q3 49",
+     "max 62"
+    ],
+    "asymptotes": []
+   }
+  },
+  "8(b)": {
+   "start": "“Outliers” means use a rule and show the calculation. You already have the quartiles, so use the 1.5 × IQR rule. Check both the low end and the high end.",
+   "lines": [
+    {
+     "w": "\\text{IQR} = Q_3 - Q_1 = 49 - 30 = 19",
+     "kind": "math",
+     "why": "Use the quartiles from part (a).",
+     "mark": ""
+    },
+    {
+     "w": "Q_1 - 1.5 \\times \\text{IQR} = 30 - 1.5 \\times 19 = 30 - 28.5 = 1.5",
+     "kind": "math",
+     "why": "Anything below this limit is a low outlier.",
+     "mark": "M1"
+    },
+    {
+     "w": "Q_3 + 1.5 \\times \\text{IQR} = 49 + 28.5 = 77.5",
+     "kind": "math",
+     "why": "Anything above this limit is a high outlier. Both limits are needed.",
+     "mark": "A1"
+    },
+    {
+     "w": "The smallest height, 2, is above 1.5, and the largest, 62, is below 77.5. So there are no outliers, and the statistician should not ignore any of the heights.",
+     "kind": "text",
+     "why": "Compare the extreme values with the limits, then answer the question that was asked.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "No outliers (limits 1.5 and 77.5), so no heights should be ignored.",
+   "check": "2 is only just inside the limit of 1.5, so take care with the arithmetic.",
+   "trap": "Doing the calculation but not saying whether there are outliers.",
+   "alt": "Use mean ± 2 standard deviations: 37.7 ± 2 × 16.0 gives 5.83 and 69.6. Then 2 is an outlier and could be ignored. Either rule scores full marks.",
+   "verified": "Python: limits 1.5 and 77.5; mean 37.73, sd 15.95, giving 5.83 and 69.64."
+  },
+  "9(a)": {
+   "start": "A binomial model needs two numbers: how many are chosen (n), and the probability that each one is a “success”. Here a success is a student from years 12 and 13.",
+   "lines": [
+    {
+     "w": "n = 20",
+     "kind": "math",
+     "why": "20 students are chosen, so there are 20 trials.",
+     "mark": ""
+    },
+    {
+     "w": "p = \\frac{250}{500+250} = \\frac{250}{750} = \\frac{1}{3}",
+     "kind": "math",
+     "why": "Number of sixth formers divided by the number of students in the school.",
+     "mark": ""
+    },
+    {
+     "w": "X \\sim B\\!\\left(20, \\frac{1}{3}\\right)",
+     "kind": "math",
+     "why": "Keep 1/3 as a fraction. 0.333 is not accepted.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "X ~ B(20, 1/3)",
+   "check": "The mean is 20 × 1/3 = 6.7, about a third of the sample, which makes sense.",
+   "trap": "Writing p = 0.33 or 0.333.",
+   "alt": "",
+   "verified": "250/750 = 1/3 exactly."
+  },
+  "9(b)(i)": {
+   "start": "The formula is in the booklet. Put in n = 20 and p = 1/3, and leave x as a letter.",
+   "lines": [
+    {
+     "w": "1 - p = 1 - \\frac{1}{3} = \\frac{2}{3}",
+     "kind": "math",
+     "why": "The probability that a student is not from years 12 and 13.",
+     "mark": ""
+    },
+    {
+     "w": "P(X = x) = \\binom{20}{x}\\left(\\frac{1}{3}\\right)^x\\left(\\frac{2}{3}\\right)^{20-x}",
+     "kind": "math",
+     "why": "x successes and 20 − x failures. The binomial coefficient counts the ways of choosing which x students are successes.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "P(X = x) = ²⁰Cₓ (1/3)ˣ (2/3)²⁰⁻ˣ",
+   "check": "The two powers add to 20.",
+   "trap": "Leaving out the binomial coefficient.",
+   "alt": "",
+   "verified": "Summed over x = 0 to 20 the expression gives 1 (binomial expansion of (1/3 + 2/3)²⁰)."
+  },
+  "9(b)(ii)": {
+   "start": "X counts students. Ask what the smallest and largest counts are, and what type of number a count is.",
+   "lines": [
+    {
+     "w": "$X$ is a number of students out of 20, so it can be 0, 1, 2, …, 20.",
+     "kind": "text",
+     "why": "You can have none, or all 20, but not 3.5 students.",
+     "mark": ""
+    },
+    {
+     "w": "\\{x : x \\in \\mathbb{Z},\\; 0 \\le x \\le 20\\}",
+     "kind": "math",
+     "why": "ℤ means the integers (whole numbers). This part is essential, as without it 3.5 would be allowed.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "{x : x ∈ ℤ, 0 ≤ x ≤ 20}",
+   "check": "",
+   "trap": "Writing {x : 0 ≤ x ≤ 20} only. That includes non-integers, so it scores 0.",
+   "alt": "List the set: {0, 1, 2, …, 20}.",
+   "verified": "Reasoning; matches the scheme."
+  },
+  "9(c)": {
+   "start": "You want X = 5, 6, 7, 8 or 9. The calculator gives “at most” probabilities, so take everything up to 9 and remove everything below 5.",
+   "lines": [
+    {
+     "w": "P(5 \\le X \\le 9) = P(X \\le 9) - P(X \\le 4)",
+     "kind": "math",
+     "why": "Remove 0, 1, 2, 3 and 4 only. 5 must stay, so subtract up to 4, not up to 5.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.90810 - 0.15151",
+     "kind": "math",
+     "why": "Binomial CD with x = 9 and then x = 4, using N = 20 and p = 1/3. Keep extra decimals.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.757 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Subtract, then round.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.757",
+   "check": "The mean is 6.7, in the middle of 5 to 9, so a large probability is sensible.",
+   "trap": "Subtracting P(X ≤ 5) gives 0.611. That leaves out X = 5.",
+   "alt": "Some calculators let you enter a lower value of 5 and an upper value of 9 directly in Binomial CD.",
+   "verified": "Python exact sum: 0.756593."
+  },
+  "9(d)": {
+   "start": "Think about what random selection could do here by chance. The aim is to represent the school, and a school is made up of year groups. Mention them.",
+   "lines": [
+    {
+     "w": "With a random sample of only 20 students, some year groups might have too many students and others might have few or none. The sample may not represent every year group.",
+     "kind": "text",
+     "why": "Refer to the year groups. A general comment such as “not representative” does not score.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Some year groups may be over-represented and others missed out.",
+   "check": "",
+   "trap": "Writing only “it may be biased” or “use a stratified sample”, with no mention of year groups.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme."
+  },
+  "10": {
+   "start": "The data is a sample mean of 100 fish, and “smaller” means a one-tail test with <. The standard deviation given is for the whole UK, but the sample is from one river. That gap is the assumption you must state.",
+   "lines": [
+    {
+     "w": "Assumption: the standard deviation of the masses of this species of fish in this river is also 0.25 kg.",
+     "kind": "text",
+     "why": "0.25 was given for the whole UK. You need it for this river, so you must assume it is the same. Mention “this river”.",
+     "mark": "B1"
+    },
+    {
+     "w": "H_0: \\mu = 4.2 \\qquad H_1: \\mu < 4.2",
+     "kind": "math",
+     "why": "H₀ says this river is like the rest of the UK. H₁ uses < because the belief is that the fish are smaller.",
+     "mark": "B1"
+    },
+    {
+     "w": "where $\\mu$ kg is the mean mass of all fish of this species in this river.",
+     "kind": "text",
+     "why": "μ is for this river, not for the UK, whose mean is already known to be 4.2.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Under } H_0: \\quad \\bar{X} \\sim N\\!\\left(4.2, \\frac{0.25^2}{100}\\right)",
+     "kind": "math",
+     "why": "A mean of 100 values varies less than one value, so divide the variance by 100.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{standard deviation of } \\bar{X} = \\frac{0.25}{\\sqrt{100}} = 0.025",
+     "kind": "math",
+     "why": "√100 = 10 and 0.25 ÷ 10 = 0.025. Use this as σ in the calculator.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\bar{X} < 4.16)",
+     "kind": "math",
+     "why": "The p-value is the chance of a sample mean this low or lower if H₀ is true.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.0548 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Normal CD with lower −1 × 10⁹⁹, upper 4.16, σ = 0.025, μ = 4.2.",
+     "mark": "A1"
+    },
+    {
+     "w": "0.0548 > 0.05",
+     "kind": "math",
+     "why": "Compare with the 5% significance level. This line must be written.",
+     "mark": "A1"
+    },
+    {
+     "w": "Do not reject $H_0$.",
+     "kind": "text",
+     "why": "The p-value is more than 5%, so a sample like this is not unusual enough under H₀.",
+     "mark": "M1"
+    },
+    {
+     "w": "There is insufficient evidence, at the 5% level, that the mean mass of the fish in this river is less than 4.2 kg.",
+     "kind": "text",
+     "why": "Talk about evidence, in context. Do not say “decreased”, because nothing has changed over time.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "p = 0.0548 > 0.05, so do not reject H₀. There is insufficient evidence that the fish in this river are smaller on average.",
+   "check": "z = (4.16 − 4.2)/0.025 = −1.6. The critical value is −1.645, and −1.6 is not below it, so the decision is the same.",
+   "trap": "A general assumption such as “the masses are normally distributed”. It must be about the fish in this river.",
+   "alt": "Critical value: P(X̄ < a) = 0.05 gives a = 4.159 (Inverse Normal). 4.16 > 4.159, so it is not in the critical region. The assumption could also be that masses in this river are normally distributed.",
+   "verified": "Python: p = 0.05480, critical value 4.1589, z = −1.6."
+  },
+  "11(a)": {
+   "start": "There are no numbers for μ and σ, so measure in standard deviations. μ − σ is one standard deviation below the mean, which is z = −1.",
+   "lines": [
+    {
+     "w": "P(Y > \\mu - \\sigma) = P(Z > -1)",
+     "kind": "math",
+     "why": "Standardise: (μ − σ − μ)/σ = −σ/σ = −1. The answer is the same for every normal distribution.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.841 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Normal CD with lower −1, upper 1 × 10⁹⁹, σ = 1, μ = 0.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0.841",
+   "check": "More than half of the values are above a point that is below the mean, so the answer must be more than 0.5.",
+   "trap": "Giving 0.159, which is the area below μ − σ.",
+   "alt": "Use 68%: half of it, 0.34, lies between μ − σ and μ. Add the 0.5 above μ to get 0.84.",
+   "verified": "Python: 0.84134."
+  },
+  "11(b)": {
+   "start": "You are given probabilities and boundaries but not μ or σ. Standardise each boundary: this gives two equations with two unknowns. Use Inverse Normal to find the z-values.",
+   "lines": [
+    {
+     "w": "P(Y > 45) = 0.2 \\;\\Rightarrow\\; P(Y < 45) = 0.8",
+     "kind": "math",
+     "why": "The calculator’s Inverse Normal uses the area to the left, so change “greater than” to “less than”.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{45-\\mu}{\\sigma} = z_1 \\quad \\text{where} \\quad P(Z < z_1) = 0.8",
+     "kind": "math",
+     "why": "Standardise: subtract the mean, then divide by the standard deviation.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{45-\\mu}{\\sigma} = 0.84162",
+     "kind": "math",
+     "why": "Inverse Normal with area 0.8, σ = 1, μ = 0. It is positive because 45 is above the mean.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\frac{25-\\mu}{\\sigma} = -0.52440",
+     "kind": "math",
+     "why": "Inverse Normal with area 0.3. It is negative because 25 is below the mean: only 30% of values are lower.",
+     "mark": "A1"
+    },
+    {
+     "w": "45 - \\mu = 0.84162\\sigma \\quad (1) \\qquad 25 - \\mu = -0.52440\\sigma \\quad (2)",
+     "kind": "math",
+     "why": "Multiply both equations by σ to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "(1)-(2): \\quad 20 = 0.84162\\sigma + 0.52440\\sigma",
+     "kind": "math",
+     "why": "Subtract to remove μ. On the right, minus a negative becomes plus.",
+     "mark": "M1"
+    },
+    {
+     "w": "20 = 1.36602\\sigma",
+     "kind": "math",
+     "why": "Add the two decimals.",
+     "mark": ""
+    },
+    {
+     "w": "\\sigma = \\frac{20}{1.36602} = 14.641...",
+     "kind": "math",
+     "why": "Divide both sides by 1.36602.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\mu = 45 - 0.84162 \\times 14.641... = 32.678...",
+     "kind": "math",
+     "why": "Rearrange (1). Use the unrounded value of σ.",
+     "mark": ""
+    },
+    {
+     "w": "\\mu = 32.7, \\quad \\sigma = 14.6 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Round only at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "μ = 32.7, σ = 14.6",
+   "check": "Use Normal CD with these values: P(Y > 45) ≈ 0.20 and P(Y < 25) ≈ 0.30. Also μ lies between 25 and 45, and nearer 25.",
+   "trap": "Forgetting the minus sign for 25. Any value below the mean has a negative z-value.",
+   "alt": "Divide the two equations: (45 − μ)/(25 − μ) = −1.60492. This has only μ in it. Solve it, then find σ.",
+   "verified": "Python inverse normal: σ = 14.6411, μ = 32.6778."
+  },
+  "11(c)": {
+   "start": "One area is on the left of b and the other is on the right of c. They are equal, so by symmetry b is as many standard deviations above 10 as c is below 12. Write that as an equation in z-values.",
+   "lines": [
+    {
+     "w": "\\sigma_U = \\sqrt{4} = 2, \\qquad \\sigma_V = \\sqrt{9} = 3",
+     "kind": "math",
+     "why": "The second number in N( , ) is the variance, so take square roots.",
+     "mark": ""
+    },
+    {
+     "w": "P(U < b) = P\\!\\left(Z < \\frac{b-10}{2}\\right), \\qquad P(V > c) = P\\!\\left(Z > \\frac{c-12}{3}\\right)",
+     "kind": "math",
+     "why": "Standardise both, so that they use the same curve Z.",
+     "mark": ""
+    },
+    {
+     "w": "P\\!\\left(Z > \\frac{c-12}{3}\\right) = P\\!\\left(Z < -\\frac{c-12}{3}\\right)",
+     "kind": "math",
+     "why": "The Z curve is symmetrical about 0. The area to the right of a number equals the area to the left of its negative.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{b-10}{2} = -\\frac{c-12}{3}",
+     "kind": "math",
+     "why": "Both are now “less than” areas on the same curve. Equal areas mean equal z-values.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{b-10}{2} = \\frac{12-c}{3}",
+     "kind": "math",
+     "why": "−(c − 12) = 12 − c.",
+     "mark": ""
+    },
+    {
+     "w": "b - 10 = \\frac{2(12-c)}{3}",
+     "kind": "math",
+     "why": "Multiply both sides by 2.",
+     "mark": ""
+    },
+    {
+     "w": "b - 10 = 8 - \\frac{2}{3}c",
+     "kind": "math",
+     "why": "Expand: 2 × 12 ÷ 3 = 8.",
+     "mark": ""
+    },
+    {
+     "w": "b = 18 - \\frac{2}{3}c",
+     "kind": "math",
+     "why": "Add 10 to both sides, so that b is the subject.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "b = 18 − (2/3)c",
+   "check": "Try c = 9, one standard deviation below 12. Then b = 18 − 6 = 12, which is one standard deviation above 10.",
+   "trap": "Leaving out the minus sign. b is above its mean but c is below its mean, so the z-values have opposite signs.",
+   "alt": "Say it in words: (b − 10)/2 standard deviations above equals (12 − c)/3 standard deviations below. This gives the same equation at once.",
+   "verified": "Python: for c = 9 and c = 11 both probabilities agree with b = 18 − 2c/3."
+  },
+  "12(a)": {
+   "start": "“Biased against six” means fewer sixes than expected, so small values of X are the evidence. Find the largest value whose lower-tail probability is at most 5%.",
+   "lines": [
+    {
+     "w": "$H_0: p = \\frac{1}{6}$, $H_1: p < \\frac{1}{6}$, where $p$ is the probability that the dice shows a six. If $H_0$ is true, $X \\sim B\\left(100, \\frac{1}{6}\\right)$.",
+     "kind": "text",
+     "why": "A fair dice shows a six with probability 1/6, and there are 100 throws.",
+     "mark": ""
+    },
+    {
+     "w": "We need the largest $x$ for which $P(X \\le x) \\le 0.05$.",
+     "kind": "text",
+     "why": "The expected number of sixes is about 16.7, so try values well below that.",
+     "mark": ""
+    },
+    {
+     "w": "P(X \\le 11) = 0.0777 > 0.05",
+     "kind": "math",
+     "why": "Binomial CD with x = 11, N = 100, p = 1/6. More than 5%, so 11 is not in the critical region.",
+     "mark": "M1"
+    },
+    {
+     "w": "P(X \\le 10) = 0.0427 < 0.05",
+     "kind": "math",
+     "why": "Binomial CD with x = 10. Less than 5%, so 10 is in the critical region.",
+     "mark": "M1"
+    },
+    {
+     "w": "The largest value of $X$ that gives evidence of bias against six is 10.",
+     "kind": "text",
+     "why": "10 works and 11 does not. You need both probabilities on the page to prove that 10 is the largest.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "10",
+   "check": "10 out of 100 is clearly fewer than the 16.7 expected, so it is a sensible answer.",
+   "trap": "Showing only P(X ≤ 10). That proves 10 works, but not that it is the largest.",
+   "alt": "Use the calculator’s cumulative list for x = 0 to 100 and find where it passes 0.05. Still write down the values for 10 and 11.",
+   "verified": "Python exact sums: P(X ≤ 10) = 0.04270, P(X ≤ 11) = 0.07772."
+  },
+  "12(b)": {
+   "start": "The test finds evidence of bias exactly when X is in the critical region, which is X ≤ 10 from part (a). The dice is fair, so use p = 1/6.",
+   "lines": [
+    {
+     "w": "P(\\text{evidence of bias}) = P(X \\le 10) \\text{ with } p = \\frac{1}{6}",
+     "kind": "math",
+     "why": "The conclusion depends only on whether there are 10 or fewer sixes.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.0427 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "You already found this in part (a).",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0.0427",
+   "check": "It should be at most 0.05, because this is a 5% test.",
+   "trap": "Answering 0.05. X takes only whole numbers, so the critical region has probability 0.0427, not exactly 5%.",
+   "alt": "",
+   "verified": "Python: 0.04270."
+  },
+  "13(a)(i)": {
+   "start": "x + y = k means that the two coordinates add up to k. Choose a typical point near the middle of the main band and add its coordinates.",
+   "lines": [
+    {
+     "w": "In the main cluster a typical point is about $(8, 70)$, which gives $8 + 70 = 78$. Lower down, a typical point is about $(58, 14)$, which gives $58 + 14 = 72$.",
+     "kind": "text",
+     "why": "Use points from both ends of the band, not the outliers.",
+     "mark": ""
+    },
+    {
+     "w": "k = 75",
+     "kind": "math",
+     "why": "Any value from 70 to 80 is accepted.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "k = 75 (accept 70 to 80)",
+   "check": "The line from (0, 75) to (75, 0) runs through the main band of points.",
+   "trap": "Working out a gradient. The gradient is −1; k is the intercept.",
+   "alt": "",
+   "verified": "Read from the page image; the scheme accepts 70 to 80."
+  },
+  "13(a)(ii)": {
+   "start": "Every employee is in one of three groups: public transport, private motorised transport, or neither. Together they make 100%.",
+   "lines": [
+    {
+     "w": "$x + y$ is the percentage who use public or motorised private transport, which is about 75%.",
+     "kind": "text",
+     "why": "From part (i), x + y = k.",
+     "mark": ""
+    },
+    {
+     "w": "100 - 75 = 25",
+     "kind": "math",
+     "why": "The rest work from home, walk or cycle. Use your own k from part (i).",
+     "mark": "B1"
+    },
+    {
+     "w": "About 25% of employees worked from home, walked or cycled.",
+     "kind": "text",
+     "why": "Give it as a percentage.",
+     "mark": ""
+    }
+   ],
+   "answer": "About 25%",
+   "check": "Your answers to (i) and (ii) must add to 100.",
+   "trap": "Giving a value that does not match your k. “Hence” means it must be 100 − k.",
+   "alt": "",
+   "verified": "100 − 75 = 25; the scheme accepts exactly 100 − k."
+  },
+  "13(b)(i)": {
+   "start": "You must do two things: name the group clearly, and give a reason linked to fuel per person.",
+   "lines": [
+    {
+     "w": "The group of LAs with the highest percentage using motorised private transport (top left of the diagram) will have greater values of F.",
+     "kind": "text",
+     "why": "Name the group so that it cannot be confused with the other one.",
+     "mark": ""
+    },
+    {
+     "w": "This is because cars carry few people, so they use more fuel per person than buses or trains, which share their fuel among many passengers.",
+     "kind": "text",
+     "why": "The reason must explain why the fuel per person is greater.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The group with the highest private transport use, because private vehicles use more fuel per person than public transport.",
+   "check": "",
+   "trap": "Writing about points A or B. They are single LAs, not the two groups.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme."
+  },
+  "13(b)(ii)": {
+   "start": "Ask what decides how much fuel one person uses to get to work. Give two different things.",
+   "lines": [
+    {
+     "w": "1. The average distance people travel to work in each LA.",
+     "kind": "text",
+     "why": "Longer journeys use more fuel, even with the same type of transport.",
+     "mark": "B1"
+    },
+    {
+     "w": "2. The average number of people in each vehicle, for example how many people share cars or how full the buses are.",
+     "kind": "text",
+     "why": "Fuel per person depends on how many people share it. This is a different idea from distance.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Journey lengths, and the number of people per vehicle",
+   "check": "",
+   "trap": "Suggesting population size. F is already “per person”, so population does not matter.",
+   "alt": "Other good answers: the types of vehicle and their fuel use, or the proportion of electric vehicles.",
+   "verified": "Reasoning; both are in the scheme."
+  },
+  "13(c)(i)": {
+   "start": "A is near (1, 23) and B is near (29, 4). Both are far below the line x + y = 75, so look at the total x + y for each, not one axis alone.",
+   "lines": [
+    {
+     "w": "A: \\; 1 + 23 = 24 \\qquad B: \\; 29 + 4 = 33",
+     "kind": "math",
+     "why": "Add the coordinates. These totals are much smaller than 75, so about 70% of employees use neither type of transport.",
+     "mark": ""
+    },
+    {
+     "w": "In both LAs, a large percentage of employees walk, cycle or work from home.",
+     "kind": "text",
+     "why": "If they use neither public nor private transport, this is what is left.",
+     "mark": "B1"
+    },
+    {
+     "w": "This may be because both LAs are small in area, so journeys to work are short enough to walk or cycle.",
+     "kind": "text",
+     "why": "The justification must say why it might happen. Repeating the numbers does not count.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Both have a high percentage walking, cycling or working from home, perhaps because they are small in area.",
+   "check": "100 − 24 = 76% and 100 − 33 = 67%, compared with about 25% for most LAs.",
+   "trap": "Mentioning only one axis, such as “both have low private transport use”. Other LAs have that too.",
+   "alt": "",
+   "verified": "Coordinates read from the page image; the scheme says A is the Isles of Scilly and B the City of London."
+  },
+  "13(c)(ii)": {
+   "start": "Now look at what is different. A has almost no public transport use but some private use. B is the other way round. Think about what kind of place each could be.",
+   "lines": [
+    {
+     "w": "A is likely to be rural and B is likely to be urban.",
+     "kind": "text",
+     "why": "Say which is which. “One is rural and one is urban” scores nothing.",
+     "mark": "B1"
+    },
+    {
+     "w": "In A there is probably little or no public transport available, as in many rural places. In B there are buses and trains, and heavy traffic or a lack of parking puts people off using cars.",
+     "kind": "text",
+     "why": "Explain why the environment would lead to these percentages, instead of repeating the percentages.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "A is rural, with little public transport available; B is urban, with good public transport and traffic that discourages driving.",
+   "check": "",
+   "trap": "Saying “A has low public transport use” as the reason. That only repeats the diagram.",
+   "alt": "",
+   "verified": "Reasoning; consistent with A being the Isles of Scilly and B the City of London, as the scheme says."
+  },
+  "13(d)": {
+   "start": "“Extract detailed information” means read exact values from this diagram. Look at it and say what makes that hard.",
+   "lines": [
+    {
+     "w": "I agree. In the top left, many points are so close together that they overlap, so you cannot pick out or read the values for individual LAs.",
+     "kind": "text",
+     "why": "Give a specific reason about this diagram, and say whether you agree.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Agree: many points are clustered too closely together to read.",
+   "check": "",
+   "trap": "Writing about missing data or accuracy. The question is about reading this diagram.",
+   "alt": "You could also say that the scale and gridlines are too coarse to read exact percentages.",
+   "verified": "Reasoning; matches the scheme."
+  },
+  "14(a)": {
+   "start": "“Given that the result is positive” means you divide by P(positive). A positive result can happen in two ways: diseased trees, and healthy trees with a false positive. A tree diagram helps.",
+   "lines": [
+    {
+     "w": "P(\\text{disease and positive}) = 0.35 \\times 0.95 = 0.3325",
+     "kind": "math",
+     "why": "Multiply along the branch: 35% have the disease, and 95% of those test positive.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{no disease and positive}) = 0.65 \\times 0.1 = 0.065",
+     "kind": "math",
+     "why": "1 − 0.35 = 0.65 do not have the disease, and 10% of those still test positive.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{positive}) = 0.3325 + 0.065 = 0.3975",
+     "kind": "math",
+     "why": "These are the only two ways to get a positive result, so add them.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{disease} \\mid \\text{positive}) = \\frac{P(\\text{disease and positive})}{P(\\text{positive})}",
+     "kind": "math",
+     "why": "Conditional probability formula. The given event goes on the bottom.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{0.35 \\times 0.95}{0.35 \\times 0.95 + 0.65 \\times 0.1} = \\frac{0.3325}{0.3975}",
+     "kind": "math",
+     "why": "Show the full calculation, because detailed reasoning is required.",
+     "mark": "A1"
+    },
+    {
+     "w": "= 0.836 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Divide. As a fraction this is 133/159.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.836",
+   "check": "Imagine 10 000 trees: 3325 are diseased and positive, and 650 are healthy and positive. 3325/3975 = 0.836.",
+   "trap": "Stopping at 0.35 × 0.95. That is P(disease and positive), not P(disease given positive).",
+   "alt": "",
+   "verified": "Python: 0.3325/0.3975 = 0.83648 = 133/159."
+  },
+  "14(b)": {
+   "start": "This time you know the proportion of positive results but not the proportion diseased. Call the unknown p and use the same tree as in (a), with p in place of 0.35.",
+   "lines": [
+    {
+     "w": "Let $p$ be the proportion of trees in county $B$ that have the disease. Then $1 - p$ do not have it.",
+     "kind": "text",
+     "why": "Name the unknown, so that you can form an equation.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{positive}) = 0.95p + 0.1(1-p)",
+     "kind": "math",
+     "why": "Two routes to a positive result, as in part (a). The test works in the same way in both counties.",
+     "mark": "M1"
+    },
+    {
+     "w": "0.95p + 0.1(1-p) = 0.43",
+     "kind": "math",
+     "why": "43% of a large random sample were positive, so use 0.43 as an estimate of P(positive).",
+     "mark": ""
+    },
+    {
+     "w": "0.95p + 0.1 - 0.1p = 0.43",
+     "kind": "math",
+     "why": "Expand the bracket: 0.1 × 1 and 0.1 × (−p).",
+     "mark": ""
+    },
+    {
+     "w": "0.85p + 0.1 = 0.43",
+     "kind": "math",
+     "why": "Collect the p terms: 0.95p − 0.1p = 0.85p.",
+     "mark": ""
+    },
+    {
+     "w": "0.85p = 0.33",
+     "kind": "math",
+     "why": "Subtract 0.1 from both sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "p = \\frac{0.33}{0.85} = 0.388 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Divide both sides by 0.85.",
+     "mark": "A1"
+    },
+    {
+     "w": "About 39% of the trees in county $B$ have the disease.",
+     "kind": "text",
+     "why": "The question asks for an estimate, so write “about” and answer in context. This is a separate mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "About 39% of trees in county B (p = 0.388)",
+   "check": "0.95 × 0.388 + 0.1 × 0.612 = 0.369 + 0.061 = 0.43.",
+   "trap": "Stopping at p = 0.388. Without “about” and the context, the last mark is lost.",
+   "alt": "Imagine 100 trees with d diseased. Then 0.95d + 0.1(100 − d) = 43, so 0.85d = 33 and d = 38.8.",
+   "verified": "Python: 0.33/0.85 = 0.388235; substitution gives 0.43."
+  }
+ }
+}

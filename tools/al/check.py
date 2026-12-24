@@ -30,7 +30,7 @@ def check(path):
             if k not in p: errs.append(f'{where}: missing {k}')
             elif not isinstance(p[k], t) or (t is int and isinstance(p[k], bool)): errs.append(f'{where}: {k} should be {t.__name__}')
         if errs and errs[-1].startswith(where) and 'missing' in errs[-1]: continue
-        if not re.fullmatch(r'\d+(\([a-z]\))?(\([ivx]+\))?', p['q']): errs.append(f'{where}: bad label')
+        if not re.fullmatch(r'\d+(\([a-z]+\)){0,2}', p['q']): errs.append(f'{where}: bad label')
         if p['q'] in seen: errs.append(f'{where}: duplicate label')
         seen.add(p['q'])
         if p['section'] not in ('A', 'B'): errs.append(f'{where}: section must be A or B')

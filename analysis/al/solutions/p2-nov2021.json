@@ -1,0 +1,1519 @@
+{
+ "paper": 2,
+ "slug": "nov2021",
+ "solutions": {
+  "1(a)": {
+   "start": "This is e to the power of a multiple of x. The exponential stays the same and you multiply by the number in front of x.",
+   "lines": [
+    {
+     "w": "\\frac{d}{dx}\\left(e^{kx}\\right) = k e^{kx}",
+     "kind": "math",
+     "why": "A standard result to learn. The power never changes when you differentiate e^(kx).",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = -4e^{-4x}",
+     "kind": "math",
+     "why": "Here k = −4, so −4 comes to the front with its minus sign.",
+     "mark": "B2"
+    }
+   ],
+   "answer": "−4e^(−4x)",
+   "check": "At x = 0 the gradient should be −4. The function is falling there, so a negative answer fits ✓.",
+   "trap": "Writing −4e^(−4x − 1) or −4xe^(−4x). The rule for xⁿ does not apply here, because x is in the power.",
+   "alt": "",
+   "verified": "sympy diff gives −4e^(−4x)"
+  },
+  "1(b)": {
+   "start": "One expression in x is divided by another, so use the quotient rule. It is on the formulae sheet: copy it, then name u and v.",
+   "lines": [
+    {
+     "w": "u = x^2, \\qquad v = x + 1",
+     "kind": "math",
+     "why": "u is the top and v is the bottom.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{du}{dx} = 2x, \\qquad \\frac{dv}{dx} = 1",
+     "kind": "math",
+     "why": "Differentiate each one separately.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = \\frac{v\\frac{du}{dx} - u\\frac{dv}{dx}}{v^2}",
+     "kind": "math",
+     "why": "This is the quotient rule. The order on the top matters because of the minus sign.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = \\frac{(x + 1)(2x) - (x^2)(1)}{(x + 1)^2}",
+     "kind": "math",
+     "why": "Substitute the four pieces, with brackets. This already earns both marks.",
+     "mark": "B1 B1"
+    },
+    {
+     "w": "= \\frac{2x^2 + 2x - x^2}{(x + 1)^2}",
+     "kind": "math",
+     "why": "Expand the top: (x + 1)(2x) = 2x² + 2x.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{x^2 + 2x}{(x + 1)^2}",
+     "kind": "math",
+     "why": "2x² − x² = x². Leave the bottom as a square, because nothing cancels.",
+     "mark": ""
+    }
+   ],
+   "answer": "(x² + 2x)/(x + 1)²",
+   "check": "At x = 0 the gradient is 0. Near 0 the curve is roughly y = x², which is flat at 0 ✓.",
+   "trap": "Swapping the terms on the top. It must start with v du/dx, the bottom times the derivative of the top.",
+   "alt": "Write it as x²(x + 1)⁻¹ and use the product rule: 2x(x + 1)⁻¹ − x²(x + 1)⁻².",
+   "verified": "sympy diff gives x(x + 2)/(x + 1)²"
+  },
+  "2": {
+   "start": "The sign change method works only if f(x) is positive on one side of the root and negative on the other. Look at the graph at each root to see where this fails.",
+   "lines": [
+    {
+     "w": "The curve touches the $x$-axis at the smaller root (between 0 and 0.5) but does not cross it.",
+     "kind": "text",
+     "why": "This describes the picture. It is worth only one mark by itself.",
+     "mark": "B1"
+    },
+    {
+     "w": "So $f(x)$ is positive on both sides of this root. There is no change of sign, and the method cannot find it.",
+     "kind": "text",
+     "why": "This links the picture to the method. You must mention the sign of f(x).",
+     "mark": "B1"
+    }
+   ],
+   "answer": "At the smaller root the curve touches the axis without crossing. f(x) is positive on both sides, so there is no change of sign.",
+   "check": "The larger root, just past 1, is crossed: f is positive before and negative after. So only one root fails, as the question says.",
+   "trap": "Talking about the gradient changing sign. The method is about the sign of f(x).",
+   "alt": "",
+   "verified": "Reasoning from the graph; checked with a similar cubic −(3x − 1)²(x − 1.15), which is positive on both sides of x = 1/3"
+  },
+  "3": {
+   "start": "There are two facts and two unknowns, a and d. Turn each fact into an equation, then solve them together. \"Determine\" means the solving must be shown.",
+   "lines": [
+    {
+     "w": "u_n = a + (n - 1)d",
+     "kind": "math",
+     "why": "The nth term formula. a is the first term and d is the common difference.",
+     "mark": ""
+    },
+    {
+     "w": "a + (15 - 1)d = 88",
+     "kind": "math",
+     "why": "The 15th term is 88, so put n = 15.",
+     "mark": "M1"
+    },
+    {
+     "w": "a + 14d = 88 \\quad (1)",
+     "kind": "math",
+     "why": "You add d only 14 times to get from the 1st term to the 15th.",
+     "mark": "A1"
+    },
+    {
+     "w": "S_n = \\frac{n}{2}\\{2a + (n - 1)d\\}",
+     "kind": "math",
+     "why": "The sum formula, from the formulae sheet.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{10}{2}(2a + 9d) = 310",
+     "kind": "math",
+     "why": "The sum of 10 terms is 310, so put n = 10 and n − 1 = 9.",
+     "mark": "M1 A1"
+    },
+    {
+     "w": "5(2a + 9d) = 310 \\;\\Rightarrow\\; 2a + 9d = 62 \\quad (2)",
+     "kind": "math",
+     "why": "Divide both sides by 5 to make the numbers smaller.",
+     "mark": ""
+    },
+    {
+     "w": "a = 88 - 14d",
+     "kind": "math",
+     "why": "Rearrange (1) by subtracting 14d from both sides. Now a can be replaced in (2).",
+     "mark": ""
+    },
+    {
+     "w": "2(88 - 14d) + 9d = 62",
+     "kind": "math",
+     "why": "Substitute for a in (2). Only d is left.",
+     "mark": "M1"
+    },
+    {
+     "w": "176 - 28d + 9d = 62",
+     "kind": "math",
+     "why": "Expand: 2 × 88 = 176 and 2 × (−14d) = −28d.",
+     "mark": ""
+    },
+    {
+     "w": "176 - 19d = 62",
+     "kind": "math",
+     "why": "−28d + 9d = −19d.",
+     "mark": ""
+    },
+    {
+     "w": "19d = 114",
+     "kind": "math",
+     "why": "Add 19d to both sides and subtract 62: 176 − 62 = 114.",
+     "mark": ""
+    },
+    {
+     "w": "d = 6",
+     "kind": "math",
+     "why": "114 ÷ 19 = 6.",
+     "mark": ""
+    },
+    {
+     "w": "a = 88 - 14(6) = 88 - 84 = 4",
+     "kind": "math",
+     "why": "Put d = 6 back into a = 88 − 14d.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "First term 4, common difference 6",
+   "check": "15th term: 4 + 14 × 6 = 88 ✓. Sum of 10 terms: 5(8 + 54) = 310 ✓.",
+   "trap": "Using 88 as the last term in the sum of 10 terms. 88 is the 15th term, not the 10th.",
+   "alt": "Double (1) to get 2a + 28d = 176 and subtract (2): 19d = 114, so d = 6.",
+   "verified": "sympy solve gives a = 4, d = 6"
+  },
+  "4(a)": {
+   "start": "The only part that changes is the cosine, and it lies between −1 and 1. P has a minus sign in front of it, so P is biggest when the cosine is smallest.",
+   "lines": [
+    {
+     "w": "-1 \\le \\cos(30t)^\\circ \\le 1",
+     "kind": "math",
+     "why": "This is true for every angle.",
+     "mark": ""
+    },
+    {
+     "w": "P_{\\max} = 5000 - 1000 \\times (-1)",
+     "kind": "math",
+     "why": "Use cos = −1, because taking away a negative number adds.",
+     "mark": ""
+    },
+    {
+     "w": "= 5000 + 1000 = 6000",
+     "kind": "math",
+     "why": "Taking away −1000 is the same as adding 1000.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "6000",
+   "check": "t = 6 gives cos 180° = −1 and P = 6000 ✓.",
+   "trap": "Answering 5000. The cosine can be negative, and then P goes above 5000.",
+   "alt": "",
+   "verified": "Python: P(6) = 6000"
+  },
+  "4(b)": {
+   "start": "You have the largest value. Find the smallest in the same way, using cos = 1, and subtract.",
+   "lines": [
+    {
+     "w": "P_{\\min} = 5000 - 1000 \\times 1 = 4000",
+     "kind": "math",
+     "why": "P is smallest when the most is taken away, which is when cos = 1.",
+     "mark": ""
+    },
+    {
+     "w": "6000 - 4000 = 2000",
+     "kind": "math",
+     "why": "Largest minus smallest.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "2000",
+   "check": "The amplitude is 1000, and the full height of a wave is twice the amplitude: 2 × 1000 = 2000 ✓.",
+   "trap": "Giving 1000. That is the distance from the middle to the top only.",
+   "alt": "",
+   "verified": "Python: P(6) − P(0) = 6000 − 4000"
+  },
+  "4(c)": {
+   "start": "The model is a cosine graph, so describe a wave in everyday words. The question tells you not to use numbers.",
+   "lines": [
+    {
+     "w": "The population goes up and down in a regular cycle that keeps repeating.",
+     "kind": "text",
+     "why": "Cosine is a wave. The key idea is that the change repeats.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "It oscillates: it rises and falls in a repeating cycle.",
+   "check": "",
+   "trap": "Giving numbers, or describing only the first rise and fall.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme"
+  },
+  "4(d)": {
+   "start": "At t = 0 the cosine is at the top of its wave. It returns there after one full cycle, which is 360°.",
+   "lines": [
+    {
+     "w": "t = 0: \\quad P = 5000 - 1000\\cos 0^\\circ = 4000",
+     "kind": "math",
+     "why": "The initial size. It uses cos 0° = 1.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos(30t)^\\circ = 1",
+     "kind": "math",
+     "why": "For P to be 4000 again, the cosine must be 1 again.",
+     "mark": ""
+    },
+    {
+     "w": "30t = 360",
+     "kind": "math",
+     "why": "After 0°, cosine next equals 1 at 360°.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = 12",
+     "kind": "math",
+     "why": "Divide both sides by 30. The time is in months.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "12 months",
+   "check": "P(12) = 5000 − 1000 cos 360° = 4000 ✓.",
+   "trap": "Giving 6 months. At t = 6 the population is at its maximum, not back at the start.",
+   "alt": "",
+   "verified": "Python: P(0) = P(12) = 4000, with no equal value between"
+  },
+  "4(e)": {
+   "start": "You are given P and want t, so substitute and get the cosine by itself. \"Second occasion\" warns you that there is more than one answer.",
+   "lines": [
+    {
+     "w": "4500 = 5000 - 1000\\cos(30t)^\\circ",
+     "kind": "math",
+     "why": "Replace P with 4500.",
+     "mark": "M1"
+    },
+    {
+     "w": "1000\\cos(30t)^\\circ = 5000 - 4500 = 500",
+     "kind": "math",
+     "why": "Add the cosine term to both sides and subtract 4500 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos(30t)^\\circ = 0.5",
+     "kind": "math",
+     "why": "Divide both sides by 1000.",
+     "mark": "A1"
+    },
+    {
+     "w": "30t = \\cos^{-1}(0.5) = 60",
+     "kind": "math",
+     "why": "The calculator, in degrees, gives the first angle.",
+     "mark": ""
+    },
+    {
+     "w": "30t = 360 - 60 = 300",
+     "kind": "math",
+     "why": "The cosine graph is symmetrical, so the other angle in the first cycle is 360° minus the first.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{60}{30} = 2 \\quad\\text{or}\\quad t = \\frac{300}{30} = 10",
+     "kind": "math",
+     "why": "Divide each angle by 30.",
+     "mark": ""
+    },
+    {
+     "w": "t = 10",
+     "kind": "math",
+     "why": "The first occasion is t = 2, so the second is t = 10 months.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "t = 10 months",
+   "check": "P(10) = 5000 − 1000 cos 300° = 5000 − 500 = 4500 ✓.",
+   "trap": "Stopping at t = 2. That is the first time, and the question wants the second.",
+   "alt": "After finding t = 2, use symmetry: the cycle lasts 12 months, so the matching time before the end is 12 − 2 = 10.",
+   "verified": "Python: P(t) = 4500 at t = 2, 10, 14, 22"
+  },
+  "4(f)": {
+   "start": "The swings get smaller but the middle value stays at 5000. So leave the 5000 alone, and make the 1000 in front of the cosine shrink with time.",
+   "lines": [
+    {
+     "w": "The 1000 sets the size of the swings, so multiply it by something that decreases to 0 as $t$ increases, such as $e^{-t}$.",
+     "kind": "text",
+     "why": "A decaying exponential starts at 1 and gets close to 0, which is what is needed.",
+     "mark": ""
+    },
+    {
+     "w": "P = 5000 - 1000e^{-t}\\cos(30t)^\\circ",
+     "kind": "math",
+     "why": "As t grows, the last term shrinks to 0, so P approaches 5000. Give a formula, not only words.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "P = 5000 − 1000e^(−t) cos(30t)° (or with e^(−kt), k > 0)",
+   "check": "At t = 0 it still gives 4000. For large t it gives almost 5000 ✓.",
+   "trap": "Explaining in words only. The examiners wanted a new version of the formula.",
+   "alt": "Dividing the swing by t also works: P = 5000 − (1000/t) cos(30t)° for t > 0.",
+   "verified": "Python: at t = 24 and t = 60 the formula is within 0.001 of 5000",
+   "dispute": "The scheme also lists P = 5000 − (1000 cos(30t)°)^(1/t). This does not work: it has no real value for most t when the cosine is negative, and when the cosine is positive P approaches 4999. The main answer is not affected."
+  },
+  "5(a)": {
+   "start": "\"Bisector\" means it goes through the midpoint of AB. \"Perpendicular\" tells you its gradient. A point and a gradient are all you need for a line.",
+   "lines": [
+    {
+     "w": "\\text{midpoint of } AB = \\left(\\frac{0 + 7}{2}, \\frac{6 + 5}{2}\\right) = (3.5, 5.5)",
+     "kind": "math",
+     "why": "Average the x-coordinates and average the y-coordinates of A(0, 6) and B(7, 5).",
+     "mark": ""
+    },
+    {
+     "w": "\\text{gradient of } AB = \\frac{5 - 6}{7 - 0} = -\\frac{1}{7}",
+     "kind": "math",
+     "why": "Change in y divided by change in x, taking the points in the same order.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{perpendicular gradient} = \\frac{-1}{-\\frac{1}{7}} = 7",
+     "kind": "math",
+     "why": "Perpendicular gradients multiply to −1: 7 × (−1/7) = −1.",
+     "mark": "M1"
+    },
+    {
+     "w": "y - 5.5 = 7(x - 3.5)",
+     "kind": "math",
+     "why": "Use y − y₁ = m(x − x₁) with the midpoint and gradient 7.",
+     "mark": "A1"
+    },
+    {
+     "w": "y - 5.5 = 7x - 24.5",
+     "kind": "math",
+     "why": "Expand: 7 × 3.5 = 24.5.",
+     "mark": ""
+    },
+    {
+     "w": "y = 7x - 19",
+     "kind": "math",
+     "why": "Add 5.5 to both sides: −24.5 + 5.5 = −19. This form is easier to use in part (b).",
+     "mark": ""
+    }
+   ],
+   "answer": "y = 7x − 19",
+   "check": "Midpoint: 7(3.5) − 19 = 5.5 ✓. The point (3, 2) is on the line: distance to A is √(9 + 16) = 5, and to B is √(16 + 9) = 5 ✓.",
+   "trap": "Putting A or B into the line instead of the midpoint. The bisector passes through neither.",
+   "alt": "Every point on the line is the same distance from A and B: x² + (y − 6)² = (x − 7)² + (y − 5)². Expand and simplify.",
+   "verified": "sympy perpendicular bisector of AB: 7x − y − 19 = 0"
+  },
+  "5(b)": {
+   "start": "\"Hence\" points to part (a). AB is a chord, so the centre lies on its perpendicular bisector y = 7x − 19. Find the bisector of a second chord, BC. The centre is where the two lines cross.",
+   "lines": [
+    {
+     "w": "\\text{midpoint of } BC = \\left(\\frac{7 + 6}{2}, \\frac{5 + (-2)}{2}\\right) = (6.5, 1.5)",
+     "kind": "math",
+     "why": "Average the coordinates of B(7, 5) and C(6, −2).",
+     "mark": ""
+    },
+    {
+     "w": "\\text{gradient of } BC = \\frac{-2 - 5}{6 - 7} = \\frac{-7}{-1} = 7",
+     "kind": "math",
+     "why": "Change in y over change in x. Two negatives make a positive.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{perpendicular gradient} = -\\frac{1}{7}",
+     "kind": "math",
+     "why": "7 × (−1/7) = −1.",
+     "mark": ""
+    },
+    {
+     "w": "y - 1.5 = -\\tfrac{1}{7}(x - 6.5)",
+     "kind": "math",
+     "why": "The line through the midpoint of BC with this gradient.",
+     "mark": ""
+    },
+    {
+     "w": "7y - 10.5 = -x + 6.5",
+     "kind": "math",
+     "why": "Multiply every term by 7 to remove the fraction.",
+     "mark": ""
+    },
+    {
+     "w": "x + 7y = 17",
+     "kind": "math",
+     "why": "Add x and 10.5 to both sides. This is the second bisector.",
+     "mark": "B1"
+    },
+    {
+     "w": "x + 7(7x - 19) = 17",
+     "kind": "math",
+     "why": "The centre is on both lines, so replace y with 7x − 19 from part (a).",
+     "mark": "M1"
+    },
+    {
+     "w": "x + 49x - 133 = 17",
+     "kind": "math",
+     "why": "Expand: 7 × 7x = 49x and 7 × 19 = 133.",
+     "mark": ""
+    },
+    {
+     "w": "50x = 150 \\;\\Rightarrow\\; x = 3",
+     "kind": "math",
+     "why": "Add 133 to both sides, then divide by 50.",
+     "mark": ""
+    },
+    {
+     "w": "y = 7(3) - 19 = 2 \\;\\Rightarrow\\; \\text{centre } (3, 2)",
+     "kind": "math",
+     "why": "Put x = 3 back into y = 7x − 19.",
+     "mark": "B1"
+    },
+    {
+     "w": "r^2 = (3 - 0)^2 + (2 - 6)^2 = 9 + 16 = 25",
+     "kind": "math",
+     "why": "The radius is the distance from the centre to any point on the circle. A(0, 6) has easy numbers.",
+     "mark": "M1"
+    },
+    {
+     "w": "(x - 3)^2 + (y - 2)^2 = 25",
+     "kind": "math",
+     "why": "Use (x − a)² + (y − b)² = r². Leave r² as 25.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(x − 3)² + (y − 2)² = 25",
+   "check": "B(7, 5): 16 + 9 = 25 ✓. C(6, −2): 9 + 16 = 25 ✓.",
+   "trap": "Saying AC is a diameter without a reason. You must first show that angle ABC is 90°.",
+   "alt": "Gradient of AB is −1/7 and of BC is 7. Their product is −1, so angle ABC = 90° and AC is a diameter. The centre is the midpoint of AC, (3, 2).",
+   "verified": "sympy Circle(A, B, C): centre (3, 2), radius 5"
+  },
+  "6(a)": {
+   "start": "\"Use the rectangles\" means add up areas of width 0.1. The curve is rising, so heights from the left ends give rectangles under the curve, and right ends give rectangles above it.",
+   "lines": [
+    {
+     "w": "\\text{Lower} = 0.1 \\times 1^2 + 0.1 \\times 1.1^2 + 0.1 \\times 1.2^2 + 0.1 \\times 1.3^2 + 0.1 \\times 1.4^2",
+     "kind": "math",
+     "why": "Each area is width × height. The heights are y = x² at the left end of each strip.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.1(1 + 1.21 + 1.44 + 1.69 + 1.96) = 0.1 \\times 7.3 = 0.73",
+     "kind": "math",
+     "why": "Take out the common factor 0.1 and add the squares.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Upper} = 0.1(1.1^2 + 1.2^2 + 1.3^2 + 1.4^2 + 1.5^2)",
+     "kind": "math",
+     "why": "Now use the right end of each strip, so the heights run from 1.1² to 1.5².",
+     "mark": ""
+    },
+    {
+     "w": "= 0.1(1.21 + 1.44 + 1.69 + 1.96 + 2.25) = 0.1 \\times 8.55 = 0.855",
+     "kind": "math",
+     "why": "Add and multiply by 0.1.",
+     "mark": ""
+    },
+    {
+     "w": "The lower rectangles lie under the curve and the upper ones reach above it, so $0.73 < A < 0.855$.",
+     "kind": "text",
+     "why": "Say why these are bounds. Both sums must be on the page to earn the mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Lower bound 0.73 and upper bound 0.855, as required",
+   "check": "The upper minus the lower should be 0.1(1.5² − 1²) = 0.125, and 0.855 − 0.73 = 0.125 ✓.",
+   "trap": "Showing one bound only, or using six heights for five rectangles.",
+   "alt": "",
+   "verified": "Python sums: 0.73 and 0.855"
+  },
+  "6(b)": {
+   "start": "The bounds get closer as the width gets smaller, so the best information is in the last column. The true area is trapped between 0.784 and 0.799.",
+   "lines": [
+    {
+     "w": "0.784 < A < 0.799",
+     "kind": "math",
+     "why": "These come from the smallest width, so they are the tightest bounds.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{0.784 + 0.799}{2} = 0.7915",
+     "kind": "math",
+     "why": "Half way between the bounds is a sensible estimate.",
+     "mark": ""
+    },
+    {
+     "w": "A \\approx 0.79 \\text{ (2 s.f.)}",
+     "kind": "math",
+     "why": "The question asks for two significant figures.",
+     "mark": "B1"
+    },
+    {
+     "w": "This is about half way between the last pair of bounds, and both bounds are getting closer to it.",
+     "kind": "text",
+     "why": "A brief justification is asked for and has its own mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0.79, because it is about half way between the last two bounds, which are closing in on each other",
+   "check": "The exact area is 19/24 = 0.79166… ✓.",
+   "trap": "Averaging every number in the table. The early bounds are much less accurate.",
+   "alt": "",
+   "verified": "sympy: the integral of x² from 1 to 1.5 is 19/24 = 0.7917"
+  },
+  "6(c)": {
+   "start": "The answer must use y and δx, so it is not an integral with dx. Write down what the rectangles do: each has area y × δx, you add them up, and you let the width shrink to zero.",
+   "lines": [
+    {
+     "w": "\\text{area of one rectangle} = y\\,\\delta x",
+     "kind": "math",
+     "why": "Height times width.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{total area} \\approx \\sum_{x=1}^{1.5} y\\,\\delta x",
+     "kind": "math",
+     "why": "Add the rectangles from x = 1 to x = 1.5. This is only an estimate while δx has a size.",
+     "mark": ""
+    },
+    {
+     "w": "A = \\lim_{\\delta x \\to 0} \\sum_{x=1}^{1.5} y\\,\\delta x",
+     "kind": "math",
+     "why": "As the width shrinks to 0, the lower and upper bounds meet at the exact area.",
+     "mark": "B1 B1"
+    }
+   ],
+   "answer": "A = lim (δx → 0) Σ y δx, summed from x = 1 to x = 1.5",
+   "check": "This is the meaning of ∫y dx from 1 to 1.5.",
+   "trap": "Writing the integral. It is equal to A, but the question asks for an expression in y and δx.",
+   "alt": "",
+   "verified": "Python: with 5000 strips the sum is within 0.0002 of 19/24"
+  },
+  "7": {
+   "start": "\"From first principles\" means start from the limit definition, which is on the formulae sheet. Put f(x) = cos x into it. Then cos(x + h) needs the compound angle formula.",
+   "lines": [
+    {
+     "w": "f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}",
+     "kind": "math",
+     "why": "This is the definition of the derivative: the gradient of a tiny chord as its width shrinks to 0.",
+     "mark": ""
+    },
+    {
+     "w": "f'(x) = \\lim_{h \\to 0} \\frac{\\cos(x + h) - \\cos x}{h}",
+     "kind": "math",
+     "why": "Replace f by cos. Write \"lim\" on each line until the limit is taken.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos(x + h) = \\cos x\\cos h - \\sin x\\sin h",
+     "kind": "math",
+     "why": "Compound angle formula from the formulae sheet. This separates x from h.",
+     "mark": "B1"
+    },
+    {
+     "w": "f'(x) = \\lim_{h \\to 0} \\frac{\\cos x\\cos h - \\sin x\\sin h - \\cos x}{h}",
+     "kind": "math",
+     "why": "Put the expansion into the fraction.",
+     "mark": "M1"
+    },
+    {
+     "w": "For small $h$ in radians, $\\cos h \\approx 1 - \\frac{h^2}{2}$ and $\\sin h \\approx h$.",
+     "kind": "text",
+     "why": "These small angle results are on the formulae sheet. You must state both of them for the mark.",
+     "mark": "M1"
+    },
+    {
+     "w": "f'(x) = \\lim_{h \\to 0} \\frac{\\cos x\\left(1 - \\frac{h^2}{2}\\right) - h\\sin x - \\cos x}{h}",
+     "kind": "math",
+     "why": "Substitute both approximations. They become exact as h goes to 0.",
+     "mark": ""
+    },
+    {
+     "w": "= \\lim_{h \\to 0} \\frac{\\cos x - \\frac{h^2}{2}\\cos x - h\\sin x - \\cos x}{h}",
+     "kind": "math",
+     "why": "Expand the bracket.",
+     "mark": ""
+    },
+    {
+     "w": "= \\lim_{h \\to 0} \\frac{-\\frac{h^2}{2}\\cos x - h\\sin x}{h}",
+     "kind": "math",
+     "why": "cos x and −cos x cancel.",
+     "mark": ""
+    },
+    {
+     "w": "= \\lim_{h \\to 0} \\left(-\\frac{h}{2}\\cos x - \\sin x\\right)",
+     "kind": "math",
+     "why": "Divide each term on the top by h. This is allowed because h is not yet 0.",
+     "mark": ""
+    },
+    {
+     "w": "f'(x) = -\\sin x",
+     "kind": "math",
+     "why": "Now let h → 0. The first term disappears and −sin x is left.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "−sin x",
+   "check": "At x = 0 the graph of cos x is flat, and −sin 0 = 0 ✓. At x = π/2 it is falling, and −sin(π/2) = −1 ✓.",
+   "trap": "Writing cos x − sin x − cos x. This forgets the h in \"h sin x\" and the division by h, and it loses the last mark.",
+   "alt": "Group the terms: cos x × (cos h − 1)/h − sin x × (sin h)/h. As h → 0, the first fraction tends to 0 and the second to 1.",
+   "verified": "sympy limit gives −sin x"
+  },
+  "8(a)": {
+   "start": "The ≡ sign means the two sides match for every n. So expand the right side and compare the coefficients.",
+   "lines": [
+    {
+     "w": "(n + 1)(n^2 + bn + c) = n^3 + bn^2 + cn + n^2 + bn + c",
+     "kind": "math",
+     "why": "Multiply every term in the second bracket by n, and then by 1.",
+     "mark": ""
+    },
+    {
+     "w": "= n^3 + (b + 1)n^2 + (b + c)n + c",
+     "kind": "math",
+     "why": "Collect the n² terms and the n terms.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{constant: } c = 1",
+     "kind": "math",
+     "why": "The left side n³ + 1 has constant term 1.",
+     "mark": ""
+    },
+    {
+     "w": "n^2\\text{: } b + 1 = 0 \\;\\Rightarrow\\; b = -1",
+     "kind": "math",
+     "why": "There is no n² term on the left, so its coefficient is 0.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "b = −1, c = 1",
+   "check": "The n terms must also vanish: b + c = −1 + 1 = 0 ✓. Try n = 2: 3 × 3 = 9 = 2³ + 1 ✓.",
+   "trap": "Forgetting that a missing term has coefficient 0.",
+   "alt": "Divide n³ + 1 by n + 1, writing it as n³ + 0n² + 0n + 1.",
+   "verified": "sympy expand of (n + 1)(n² − n + 1) gives n³ + 1"
+  },
+  "8(b)": {
+   "start": "Part (a) hands you two factors: n + 1 and n² − n + 1. To finish, prove three things: neither is 1, neither is K, and they are different from each other. The condition n > 2 must be used.",
+   "lines": [
+    {
+     "w": "K = n^3 + 1 = (n + 1)(n^2 - n + 1)",
+     "kind": "math",
+     "why": "From part (a).",
+     "mark": ""
+    },
+    {
+     "w": "$n$ is an integer, so $n + 1$ and $n^2 - n + 1$ are both integers. So both are factors of $K$.",
+     "kind": "text",
+     "why": "State that they are factors. Writing the product alone does not earn this mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "$n > 2$, so $n + 1 > 3$. So $n + 1$ is not 1.",
+     "kind": "text",
+     "why": "The proof fails if a factor could be 1, so rule it out using n > 2.",
+     "mark": "B1"
+    },
+    {
+     "w": "$n^2 - n + 1 = n(n - 1) + 1$, and $n(n - 1) > 0$ when $n > 2$. So $n^2 - n + 1 > 1$.",
+     "kind": "text",
+     "why": "n and n − 1 are both positive, so their product is positive.",
+     "mark": ""
+    },
+    {
+     "w": "Both factors are greater than 1 and they multiply to $K$, so neither can equal $K$.",
+     "kind": "text",
+     "why": "If one of them were K, the other would have to be 1.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Suppose } n^2 - n + 1 = n + 1",
+     "kind": "math",
+     "why": "Now check that they are different. Assume they are equal and see what n would have to be.",
+     "mark": "M1"
+    },
+    {
+     "w": "n^2 - 2n = 0",
+     "kind": "math",
+     "why": "Subtract n and 1 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "n(n - 2) = 0 \\;\\Rightarrow\\; n = 0 \\text{ or } n = 2",
+     "kind": "math",
+     "why": "Take out n as a common factor. One of the two parts must be 0.",
+     "mark": "A1"
+    },
+    {
+     "w": "Neither is possible because $n > 2$. So the two factors are never equal, and $K$ has at least two distinct factors other than 1 and $K$.",
+     "kind": "text",
+     "why": "Finish with the full statement you were asked to prove.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "n + 1 and n² − n + 1 are factors of K, both greater than 1 and never equal when n > 2, so K has at least two distinct factors other than 1 and K.",
+   "check": "n = 3: K = 28, and the factors are 4 and 7 ✓. n = 2 fails: K = 9 = 3 × 3, which is why n > 2 is needed.",
+   "trap": "Stopping after writing the two factors. You must also show that they are not 1 and not equal.",
+   "alt": "To show they differ: (n² − n + 1) − (n + 1) = n(n − 2), which is positive when n > 2, so the second factor is always larger.",
+   "verified": "sympy solve; Python check of n = 3 to 39"
+  },
+  "9(a)": {
+   "start": "To reach X, find a route from O along vectors you know: O to A, then part of the way along AM. For this you need AM, and for that you need M.",
+   "lines": [
+    {
+     "w": "\\overrightarrow{OM} = \\tfrac{1}{2}(\\mathbf{b} + \\mathbf{c})",
+     "kind": "math",
+     "why": "M is the midpoint of BC, so average the position vectors of B and C.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\overrightarrow{AM} = \\overrightarrow{OM} - \\overrightarrow{OA} = \\tfrac{1}{2}(\\mathbf{b} + \\mathbf{c}) - \\mathbf{a}",
+     "kind": "math",
+     "why": "To go from A to M: end minus start.",
+     "mark": "M1"
+    },
+    {
+     "w": "$AX = 2XM$, so $AM$ is made of 3 equal parts and $AX$ is 2 of them: $\\overrightarrow{AX} = \\frac{2}{3}\\overrightarrow{AM}$.",
+     "kind": "text",
+     "why": "If XM is 1 part then AX is 2 parts, and the whole is 3 parts.",
+     "mark": ""
+    },
+    {
+     "w": "\\overrightarrow{OX} = \\overrightarrow{OA} + \\overrightarrow{AX} = \\mathbf{a} + \\tfrac{2}{3}\\left(\\tfrac{1}{2}(\\mathbf{b} + \\mathbf{c}) - \\mathbf{a}\\right)",
+     "kind": "math",
+     "why": "Go from O to A, then two thirds of the way to M.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\mathbf{a} + \\tfrac{1}{3}(\\mathbf{b} + \\mathbf{c}) - \\tfrac{2}{3}\\mathbf{a}",
+     "kind": "math",
+     "why": "Expand: ⅔ × ½ = ⅓, and ⅔ × (−a) = −⅔a.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b} + \\tfrac{1}{3}\\mathbf{c}",
+     "kind": "math",
+     "why": "a − ⅔a = ⅓a.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac{1}{3}(\\mathbf{a} + \\mathbf{b} + \\mathbf{c})",
+     "kind": "math",
+     "why": "Take out the common factor ⅓. This form is what part (b) needs.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "OX = ⅓(a + b + c)",
+   "check": "Go the other way: OM + ⅓MA = ½(b + c) + ⅓(a − ½(b + c)) = ⅓(a + b + c) ✓.",
+   "trap": "Reading AX = 2XM as \"X is half way\" or AX = ½AM. Count the parts: 2 out of 3.",
+   "alt": "Start from M: OX = OM + ⅓MA. It gives the same result.",
+   "verified": "sympy with symbols for a, b, c: coefficients 1/3, 1/3, 1/3"
+  },
+  "9(b)": {
+   "start": "X is already on AM. If you can show that X is on OF too, then both lines pass through X. \"Hence\" tells you to use OX from part (a).",
+   "lines": [
+    {
+     "w": "\\overrightarrow{OF} = \\overrightarrow{OA} + \\overrightarrow{AE} + \\overrightarrow{EF} = \\mathbf{a} + \\mathbf{b} + \\mathbf{c}",
+     "kind": "math",
+     "why": "In a cuboid AE is parallel and equal to OB, so it is b. EF is parallel and equal to OC, so it is c.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\overrightarrow{OX} = \\tfrac{1}{3}(\\mathbf{a} + \\mathbf{b} + \\mathbf{c}) = \\tfrac{1}{3}\\overrightarrow{OF}",
+     "kind": "math",
+     "why": "Compare with part (a). OX is a multiple of OF.",
+     "mark": ""
+    },
+    {
+     "w": "So $OX$ and $OF$ are in the same direction and share the point $O$, which means $X$ lies on $OF$.",
+     "kind": "text",
+     "why": "Parallel vectors from the same point lie on the same line. This sentence is the key step.",
+     "mark": ""
+    },
+    {
+     "w": "$X$ also lies on $AM$, so the lines $OF$ and $AM$ intersect at $X$.",
+     "kind": "text",
+     "why": "A point on both lines is where they meet. Say so clearly.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "OX = ⅓OF, so X lies on OF. X is also on AM, so OF and AM intersect at X.",
+   "check": "Try a cuboid 3 by 3 by 3: X is (1, 1, 1) and F is (3, 3, 3), so X is a third of the way along OF ✓.",
+   "trap": "Stopping at OF = 3OX. Most candidates did, and lost the mark for saying that X lies on OF.",
+   "alt": "",
+   "verified": "Reasoning, and a numerical cuboid checked in Python"
+  },
+  "10(a)": {
+   "start": "A 1-tail test looks in one direction only. \"In this context\" means say which direction you expect here, and why.",
+   "lines": [
+    {
+     "w": "Babies grow during pregnancy, so a longer time from conception to birth is expected to go with a higher birth weight. Only positive correlation is being looked for.",
+     "kind": "text",
+     "why": "Name the two quantities and the direction. Common sense rules out negative correlation.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Weight is expected to increase with time, so only positive correlation is of interest.",
+   "check": "",
+   "trap": "Writing a general rule such as \"we want one direction only\". It must be about babies, time and weight.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme"
+  },
+  "10(b)": {
+   "start": "You have a sample correlation coefficient and a table of critical values, so this is a correlation test. Write the hypotheses with ρ, read one number from the table and compare.",
+   "lines": [
+    {
+     "w": "Let $\\rho$ be the correlation coefficient between $T$ and $W$ for the whole population of new-born babies.",
+     "kind": "text",
+     "why": "ρ must be defined, and it must be about the population and not the 11 babies.",
+     "mark": ""
+    },
+    {
+     "w": "H_0: \\rho = 0",
+     "kind": "math",
+     "why": "H₀ always says there is no correlation.",
+     "mark": "B1"
+    },
+    {
+     "w": "H_1: \\rho > 0",
+     "kind": "math",
+     "why": "From part (a), only positive correlation is looked for. This makes it a 1-tail test.",
+     "mark": "B1"
+    },
+    {
+     "w": "Critical value for $n = 11$, 1-tail, 1%: $0.6851$.",
+     "kind": "text",
+     "why": "Go along the \"1-tail test\" row to 1%, then down to the row for n = 11.",
+     "mark": ""
+    },
+    {
+     "w": "0.722 > 0.6851",
+     "kind": "math",
+     "why": "Compare the sample value with the critical value.",
+     "mark": "M1"
+    },
+    {
+     "w": "Reject $H_0$.",
+     "kind": "text",
+     "why": "For a correlation test a bigger value is stronger evidence. Being above the critical value is significant.",
+     "mark": "M1"
+    },
+    {
+     "w": "There is evidence, at the 1% level, of positive correlation between the time from conception to birth and the birth weight.",
+     "kind": "text",
+     "why": "Answer in context and say \"there is evidence\" rather than claiming it is proved.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Reject H₀, because 0.722 > 0.6851. There is evidence at the 1% level of positive correlation between time and birth weight.",
+   "check": "0.722 is a fairly strong correlation, so a significant result is sensible, even for only 11 babies.",
+   "trap": "Getting the comparison the wrong way round. Here above the critical value means reject H₀.",
+   "alt": "",
+   "verified": "Read from the table image: n = 11, 1-tail 1% is 0.6851. The paper prints 2.5% above it in the 2-tail row; twice 1% is 2%, so that looks like a misprint, and it does not affect this test"
+  },
+  "11(a)": {
+   "start": "The question tells you the college has a large number of students. Use that fact.",
+   "lines": [
+    {
+     "w": "There are a large number of students, so it would take too long to ask them all.",
+     "kind": "text",
+     "why": "Give a definite reason, such as time or cost. \"Easier\" is too vague.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The population is large, so it would take too long to contact every student.",
+   "check": "",
+   "trap": "Writing \"it is easier\". That does not say why and earns nothing.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme"
+  },
+  "11(b)": {
+   "start": "Stratified by school year means each year group gives its fair share of the sample. Say what this achieves, and mention the years.",
+   "lines": [
+    {
+     "w": "Every school year is included in the sample in the correct proportion, and students in different years may like different music.",
+     "kind": "text",
+     "why": "A random sample could by chance miss a year, or take too many from one. Mention \"years\" to stay in context.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Each school year is represented in the right proportion, which matters because different years may prefer different music.",
+   "check": "",
+   "trap": "Writing \"it is more representative\" or \"it avoids bias\". These were not accepted because they are not in context.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme"
+  },
+  "11(c)": {
+   "start": "The table gives a mean and standard deviation, and also quartiles. That is a hint: there are two rules for outliers, and \"discuss\" with 3 marks means test both.",
+   "lines": [
+    {
+     "w": "\\text{mean} + 2 \\times \\text{sd} = 21.0 + 2 \\times 4.20 = 29.4",
+     "kind": "math",
+     "why": "Rule 1: more than 2 standard deviations from the mean. Use the upper limit, because 30 is high.",
+     "mark": "B1"
+    },
+    {
+     "w": "$30 > 29.4$, so by this rule 30 is an outlier.",
+     "kind": "text",
+     "why": "It is just outside the limit.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{IQR} = 22.9 - 18.0 = 4.9",
+     "kind": "math",
+     "why": "Upper quartile minus lower quartile, needed for the second rule.",
+     "mark": ""
+    },
+    {
+     "w": "22.9 + 1.5 \\times 4.9 = 22.9 + 7.35 = 30.25",
+     "kind": "math",
+     "why": "Rule 2: more than 1.5 × IQR above the upper quartile.",
+     "mark": "B1"
+    },
+    {
+     "w": "$30 < 30.25$, so by this rule 30 is not an outlier.",
+     "kind": "text",
+     "why": "It is just inside the limit.",
+     "mark": ""
+    },
+    {
+     "w": "The two rules disagree, so it is not clear whether 30 should be treated as an outlier. It depends on the definition used.",
+     "kind": "text",
+     "why": "The last mark is for recognising the uncertainty, so do not give a firm yes or no.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "It is unclear. 30 is above mean + 2 sd (29.4) but below UQ + 1.5 × IQR (30.25), so it depends on the definition.",
+   "check": "30 is between 29.4 and 30.25, which is exactly why the two rules disagree ✓.",
+   "trap": "Using only one rule and saying a firm yes or no.",
+   "alt": "",
+   "verified": "Python: 29.4 and 30.25"
+  },
+  "11(d)": {
+   "start": "The test is about a mean with a known standard deviation, so use the distribution of the sample mean. Zac thinks the figure is higher, so it is a 1-tail test using the upper tail.",
+   "lines": [
+    {
+     "w": "Let $\\mu$ be the mean time per week, in hours, that all students at the college spend listening to music in term.",
+     "kind": "text",
+     "why": "Define μ as the mean for all the students, not for the 60 asked.",
+     "mark": ""
+    },
+    {
+     "w": "H_0: \\mu = 20",
+     "kind": "math",
+     "why": "This is Layla's claim. H₀ has the equals sign.",
+     "mark": "B1"
+    },
+    {
+     "w": "H_1: \\mu > 20",
+     "kind": "math",
+     "why": "Zac believes that the true mean is higher.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{If } H_0 \\text{ is true: } \\bar{X} \\sim N\\left(20, \\frac{4.2^2}{60}\\right)",
+     "kind": "math",
+     "why": "Use 20, the claimed mean. The variance of a mean of 60 values is σ² ÷ 60.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{standard deviation of } \\bar{X} = \\frac{4.2}{\\sqrt{60}} = 0.54222\\dots",
+     "kind": "math",
+     "why": "Square root the variance, because the calculator asks for the standard deviation.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\bar{X} \\ge 21) = 0.0326 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Calculator: normal CD with lower 21, a very large upper limit, σ = 4.2/√60 and μ = 20.",
+     "mark": "A1"
+    },
+    {
+     "w": "0.0326 < 0.05",
+     "kind": "math",
+     "why": "Compare the probability with the 5% significance level.",
+     "mark": "A1"
+    },
+    {
+     "w": "Reject $H_0$.",
+     "kind": "text",
+     "why": "If the mean really were 20, a sample mean this high would happen only about 3% of the time.",
+     "mark": "M1"
+    },
+    {
+     "w": "There is evidence, at the 5% level, that the mean time spent listening to music is more than 20 hours per week.",
+     "kind": "text",
+     "why": "In context and not certain: say \"there is evidence\", not \"the mean is\".",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Reject H₀: P(sample mean ≥ 21) = 0.0326 < 0.05. There is evidence that the mean time is more than 20 hours.",
+   "check": "z = (21 − 20)/0.5422 = 1.84, and 1.84 > 1.645 from the table ✓. Same decision.",
+   "trap": "Putting 21 as the mean of the distribution. 21 is the result you are testing, and 20 comes from H₀.",
+   "alt": "Find the critical value: 20 + 1.645 × 4.2/√60 = 20.9. The sample mean 21 is above it, so reject H₀.",
+   "verified": "Python NormalDist: p = 0.03257, z = 1.844, critical value 20.89",
+   "dispute": "Not a disagreement about the answer. The guidance for the \"reject\" mark quotes 0.0485 and 0.951, which do not belong to this question. The correct values are 0.0326 and 0.967."
+  },
+  "12(a)": {
+   "start": "\"Write down\" for 1 mark means no calculation. Ask how long the game can possibly last.",
+   "lines": [
+    {
+     "w": "After 3 points, one player must have won at least 2 of them, so the game is over.",
+     "kind": "text",
+     "why": "If neither had 2 wins, there could be at most 1 + 1 = 2 points played.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{more than 3 points}) = 0",
+     "kind": "math",
+     "why": "It cannot happen, so its probability is 0.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0",
+   "check": "After two points at one win each, the third point must decide the game ✓.",
+   "trap": "Working out a small probability such as 0.7 × 0.3 × … The event is impossible.",
+   "alt": "",
+   "verified": "Python listing of all games: the longest has 3 points"
+  },
+  "12(b)": {
+   "start": "The answer booklet already shows the first point (Anika 0.7, Beth 0.3). Follow each path and ask \"is the game over yet?\". Draw more branches only if it is not.",
+   "lines": [
+    {
+     "w": "From \"Anika wins\" draw two branches: A with 0.7 and B with 0.3. From \"Beth wins\" draw two branches: A with 0.7 and B with 0.3.",
+     "kind": "text",
+     "why": "No one can have 2 wins after 1 point, so a second point is always played. The probabilities do not change.",
+     "mark": "B1"
+    },
+    {
+     "w": "The paths AA and BB stop here.",
+     "kind": "text",
+     "why": "One player has won two points, so the game is over. No more branches.",
+     "mark": ""
+    },
+    {
+     "w": "From AB draw two branches: A with 0.7 and B with 0.3.",
+     "kind": "text",
+     "why": "The score is 1 each, so a third point is needed.",
+     "mark": "B1"
+    },
+    {
+     "w": "From BA draw two branches: A with 0.7 and B with 0.3.",
+     "kind": "text",
+     "why": "Again 1 each. That makes 8 new branches in total, each with a name and a probability.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Six complete paths: AA, ABA, ABB, BAA, BAB, BB, with 0.7 on every A branch and 0.3 on every B branch.",
+   "check": "Multiply along the six paths and add: 0.49 + 0.147 + 0.063 + 0.147 + 0.063 + 0.09 = 1 ✓.",
+   "trap": "Drawing a third point after AA or BB. The game has already finished.",
+   "alt": "",
+   "verified": "Python: the six path probabilities add to 1",
+   "sketch": {
+    "curves": [],
+    "points": [
+     "Point 1: A 0.7, B 0.3 (given)",
+     "Point 2 after A: A 0.7 (end), B 0.3",
+     "Point 2 after B: A 0.7, B 0.3 (end)",
+     "Point 3 after AB: A 0.7, B 0.3",
+     "Point 3 after BA: A 0.7, B 0.3"
+    ],
+    "asymptotes": []
+   }
+  },
+  "12(c)": {
+   "start": "Use the tree. Find every path where Beth gets two wins, multiply along each, then add.",
+   "lines": [
+    {
+     "w": "Beth wins on the paths BB, ABB and BAB.",
+     "kind": "text",
+     "why": "Beth wins the last point on each of these paths, because the game stops as soon as she has two.",
+     "mark": ""
+    },
+    {
+     "w": "P(BB) = 0.3 \\times 0.3 = 0.09",
+     "kind": "math",
+     "why": "Multiply along the path, because the points are independent.",
+     "mark": ""
+    },
+    {
+     "w": "P(ABB) = 0.7 \\times 0.3 \\times 0.3 = 0.063",
+     "kind": "math",
+     "why": "Anika wins the first point, then Beth wins two.",
+     "mark": "M1"
+    },
+    {
+     "w": "P(BAB) = 0.3 \\times 0.7 \\times 0.3 = 0.063",
+     "kind": "math",
+     "why": "The same three numbers in a different order.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{Beth wins}) = 0.09 + 0.063 + 0.063",
+     "kind": "math",
+     "why": "Different paths cannot both happen, so add.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.216",
+     "kind": "math",
+     "why": "Or 27/125 as a fraction.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.216",
+   "check": "P(Anika wins) = 0.49 + 0.147 + 0.147 = 0.784, and 0.216 + 0.784 = 1 ✓.",
+   "trap": "Leaving out BAB. There are two ways for Beth to win in three points.",
+   "alt": "",
+   "verified": "Python exact fractions: 27/125"
+  },
+  "12(d)": {
+   "start": "Ask when a third point is needed: only when the first two points are shared. The result of the third point does not matter.",
+   "lines": [
+    {
+     "w": "Three points are played if the first two go AB or BA.",
+     "kind": "text",
+     "why": "After AA or BB the game is already over.",
+     "mark": ""
+    },
+    {
+     "w": "P(AB) + P(BA) = 0.7 \\times 0.3 + 0.3 \\times 0.7",
+     "kind": "math",
+     "why": "Multiply along each path and add the two paths. The third point then always happens.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.21 + 0.21 = 0.42",
+     "kind": "math",
+     "why": "Or 21/50 as a fraction.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.42",
+   "check": "P(exactly 2 points) = 0.49 + 0.09 = 0.58, and 0.42 + 0.58 = 1 ✓.",
+   "trap": "Giving 0.21 by counting only one of the two orders.",
+   "alt": "1 − P(AA) − P(BB) = 1 − 0.49 − 0.09 = 0.42.",
+   "verified": "Python exact fractions: 21/50"
+  },
+  "12(e)": {
+   "start": "\"Given that Beth wins\" means only the games Beth wins count. Use P(three points | Beth wins) = P(three points and Beth wins) ÷ P(Beth wins).",
+   "lines": [
+    {
+     "w": "Beth wins in exactly three points on the paths ABB and BAB.",
+     "kind": "text",
+     "why": "BB is a Beth win too, but it takes only two points.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{Beth wins and 3 points}) = 0.7 \\times 0.3 \\times 0.3 + 0.3 \\times 0.7 \\times 0.3",
+     "kind": "math",
+     "why": "Take the \"and\" probability straight from the tree.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.063 + 0.063 = 0.126",
+     "kind": "math",
+     "why": "Add the two paths.",
+     "mark": "M2"
+    },
+    {
+     "w": "P(\\text{3 points} \\mid \\text{Beth wins}) = \\frac{0.126}{0.216}",
+     "kind": "math",
+     "why": "Divide by the probability of what is given, which is the answer to part (c).",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{126}{216} = \\frac{7}{12} = 0.583 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Multiply top and bottom by 1000, then divide both by 18.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "7/12 ≈ 0.583",
+   "check": "P(2 points | Beth wins) = 0.09/0.216 = 5/12, and 7/12 + 5/12 = 1 ✓.",
+   "trap": "Using 0.216 × 0.42 on the top. The events are not independent, so take the top from the tree.",
+   "alt": "",
+   "verified": "Python exact fractions: 7/12"
+  },
+  "13(a)": {
+   "start": "There are two clues: rural and hilly. Turn each into something you can see in the charts. Rural suggests little public transport and more cars. Hilly suggests few bicycles.",
+   "lines": [
+    {
+     "w": "Local Authority B.",
+     "kind": "text",
+     "why": "A and B both have very little public transport, and B has a smaller bicycle sector than A.",
+     "mark": ""
+    },
+    {
+     "w": "It has a low proportion using public transport, which suggests a rural area with few buses and trains.",
+     "kind": "text",
+     "why": "This reason matches the word \"rural\".",
+     "mark": "B1"
+    },
+    {
+     "w": "It has a low proportion using bicycles, which suggests that there are many hills.",
+     "kind": "text",
+     "why": "This reason matches the word \"hills\". Two marks need two reasons.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "B, because only a small proportion use public transport (rural) and only a small proportion cycle (hilly).",
+   "check": "D is ruled out: half of its workers use public transport.",
+   "trap": "Giving one reason only. There are two clues in the question and two marks.",
+   "alt": "A or C can also earn full marks with two matching reasons, for example C with few bicycles and a lot of private transport.",
+   "verified": "Read from the pie charts as an image; matches one of the accepted answers"
+  },
+  "13(b)": {
+   "start": "Part (a) compared areas that may have very different numbers of workers. Ask what a pie chart shows that a bar chart of numbers does not.",
+   "lines": [
+    {
+     "w": "Pie charts show the proportion of workers using each method, so areas with different numbers of workers can be compared fairly.",
+     "kind": "text",
+     "why": "The key word is \"proportion\". A bar chart of numbers would mostly show which area is bigger.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Pie charts show proportions, so the areas can be compared even though they have different numbers of workers.",
+   "check": "",
+   "trap": "Writing \"they are easier to compare\". You must say that they show proportions.",
+   "alt": "",
+   "verified": "Reasoning; matches the scheme"
+  },
+  "13(c)(i)": {
+   "start": "Towns and cities have more buses and trains. Look for the two charts with the largest public transport sectors.",
+   "lines": [
+    {
+     "w": "C and D.",
+     "kind": "text",
+     "why": "Their dark sectors are clearly bigger than those of A and B.",
+     "mark": "B1"
+    },
+    {
+     "w": "They have the largest proportions of people using public transport, and public transport is more widely available in urban areas.",
+     "kind": "text",
+     "why": "The mark is for the link between public transport and the choice.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "C and D, because a larger proportion of their workers use public transport.",
+   "check": "D is about a half and C about a fifth, while A and B are only a few per cent ✓.",
+   "trap": "Choosing by \"all other methods\". That sector does not separate the areas clearly.",
+   "alt": "",
+   "verified": "Read from the pie charts as an image; matches the scheme"
+  },
+  "13(c)(ii)": {
+   "start": "The data come from the Large Data Set, so think about how travel method was recorded. Each person gives one method only: the one used for the longest part of the journey, by distance.",
+   "lines": [
+    {
+     "w": "I disagree with the student. The method of travel recorded is the one used for the longest part of the journey to work.",
+     "kind": "text",
+     "why": "This is stated in the information sheet of the Large Data Set, so it is worth learning.",
+     "mark": "B1"
+    },
+    {
+     "w": "Most Park-and-Ride users drive further than they travel by bus, so they would still be recorded as using private transport. The charts would not show the change clearly.",
+     "kind": "text",
+     "why": "They drive to the edge of the urban area, then take a short bus ride. Their recorded method stays the same.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Disagree. Only the method used for the longest part of the journey is recorded, and for Park-and-Ride users that is still private transport, so the pie charts would hardly change.",
+   "check": "",
+   "trap": "Saying that public transport would go up, so the student is right. That usually earns only one mark.",
+   "alt": "Disagree because other things may have changed between 2001 and 2011, so a change in the charts could have a different cause.",
+   "verified": "Reasoning; the definition is quoted in both the mark scheme and the examiners' report"
+  },
+  "14(a)": {
+   "start": "An unknown constant in a probability distribution is found from one fact: all the probabilities add to 1. Write out all four.",
+   "lines": [
+    {
+     "w": "P(1) = k, \\quad P(2) = \\frac{k}{2}, \\quad P(3) = \\frac{k}{3}, \\quad P(4) = \\frac{k}{4}",
+     "kind": "math",
+     "why": "Put x = 1, 2, 3, 4 into k/x.",
+     "mark": ""
+    },
+    {
+     "w": "k + \\frac{k}{2} + \\frac{k}{3} + \\frac{k}{4} = 1",
+     "kind": "math",
+     "why": "X must take one of these values, so the total probability is 1.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{12k}{12} + \\frac{6k}{12} + \\frac{4k}{12} + \\frac{3k}{12} = 1",
+     "kind": "math",
+     "why": "12 is the smallest number that 2, 3 and 4 all divide into.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{25k}{12} = 1",
+     "kind": "math",
+     "why": "Add the tops: 12 + 6 + 4 + 3 = 25. You must show this line, because the answer is given.",
+     "mark": ""
+    },
+    {
+     "w": "k = \\frac{12}{25}",
+     "kind": "math",
+     "why": "Multiply both sides by 12 and divide by 25.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "k = 12/25, as required",
+   "check": "12/25 + 6/25 + 4/25 + 3/25 = 25/25 = 1 ✓.",
+   "trap": "Going straight from the first equation to k = 12/25. In a \"show that\", the middle step is needed.",
+   "alt": "Check instead of solve: with k = 12/25 the four probabilities are 12/25, 6/25, 4/25 and 3/25, which add to 1.",
+   "verified": "Python exact fractions: k = 12/25"
+  },
+  "14(b)": {
+   "start": "Use k = 12/25 in k/x for each value of x, and put the results in a table with two rows.",
+   "lines": [
+    {
+     "w": "P(X = 1) = \\frac{12}{25}",
+     "kind": "math",
+     "why": "Dividing by 1 changes nothing.",
+     "mark": ""
+    },
+    {
+     "w": "P(X = 2) = \\frac{12}{25} \\div 2 = \\frac{6}{25}",
+     "kind": "math",
+     "why": "Divide the top by 2.",
+     "mark": ""
+    },
+    {
+     "w": "P(X = 3) = \\frac{12}{25} \\div 3 = \\frac{4}{25}",
+     "kind": "math",
+     "why": "Divide the top by 3.",
+     "mark": ""
+    },
+    {
+     "w": "P(X = 4) = \\frac{12}{25} \\div 4 = \\frac{3}{25}",
+     "kind": "math",
+     "why": "Divide the top by 4.",
+     "mark": ""
+    },
+    {
+     "w": "\\begin{array}{c|cccc} x & 1 & 2 & 3 & 4 \\\\ \\hline P(X = x) & \\frac{12}{25} & \\frac{6}{25} & \\frac{4}{25} & \\frac{3}{25} \\end{array}",
+     "kind": "math",
+     "why": "The question asks for a table, so set it out in two rows.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "P(X = 1) = 12/25, P(X = 2) = 6/25, P(X = 3) = 4/25, P(X = 4) = 3/25",
+   "check": "The four probabilities add to 25/25 = 1 ✓.",
+   "trap": "Leaving the letter k in the table.",
+   "alt": "",
+   "verified": "Python exact fractions"
+  },
+  "14(c)": {
+   "start": "The condition is about the values of X, not their probabilities. The smallest possible X₂ + X₃ is 2, so go through X₁ = 1, 2, 3, 4 and list what works.",
+   "lines": [
+    {
+     "w": "$X_1 = 1$ or $2$: impossible, because $X_2 + X_3$ is at least $1 + 1 = 2$.",
+     "kind": "text",
+     "why": "X₁ must be strictly greater than the sum, so 2 > 2 fails.",
+     "mark": ""
+    },
+    {
+     "w": "$X_1 = 3$: the sum must be 2, so $(X_2, X_3) = (1, 1)$.",
+     "kind": "text",
+     "why": "Sums less than 3 are allowed, and only 2 is possible.",
+     "mark": ""
+    },
+    {
+     "w": "$X_1 = 4$: the sum must be 2 or 3, so $(X_2, X_3) = (1, 1)$, $(1, 2)$ or $(2, 1)$.",
+     "kind": "text",
+     "why": "A sum of 3 can come in two orders, and they are different outcomes.",
+     "mark": "M1"
+    },
+    {
+     "w": "P(3, 1, 1) = \\frac{4}{25} \\times \\frac{12}{25} \\times \\frac{12}{25} = \\frac{576}{15625}",
+     "kind": "math",
+     "why": "The observations are independent, so multiply.",
+     "mark": ""
+    },
+    {
+     "w": "P(4, 1, 1) = \\frac{3}{25} \\times \\frac{12}{25} \\times \\frac{12}{25} = \\frac{432}{15625}",
+     "kind": "math",
+     "why": "25³ = 15625 is the common denominator.",
+     "mark": ""
+    },
+    {
+     "w": "P(4, 1, 2) = P(4, 2, 1) = \\frac{3}{25} \\times \\frac{12}{25} \\times \\frac{6}{25} = \\frac{216}{15625}",
+     "kind": "math",
+     "why": "The two orders have the same probability.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Total} = \\frac{576 + 432 + 216 + 216}{15625} = \\frac{1440}{15625}",
+     "kind": "math",
+     "why": "Add the four separate cases.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{288}{3125} = 0.0922 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Divide top and bottom by 5.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "288/3125 ≈ 0.0922",
+   "check": "Take out k³: k³(1/3 + 1/4 + 1/8 + 1/8) = (12/25)³ × 5/6 = 0.09216 ✓.",
+   "trap": "Comparing probabilities, such as \"P(X₁) greater than P(X₂) + P(X₃)\". The condition is about the values.",
+   "alt": "",
+   "verified": "Python listing of all 64 ordered triples: 288/3125"
+  },
+  "14(d)": {
+   "start": "You need five values, each from 1 to 4, that add to 7. Five 1s make 5, so there are only 2 extra to share out. \"First reached\" adds nothing here: every value is at least 1, so the total was below 7 before the 5th.",
+   "lines": [
+    {
+     "w": "The two extra can go on one value: $1, 1, 1, 1, 3$.",
+     "kind": "text",
+     "why": "1 + 2 = 3, and the other four stay at 1.",
+     "mark": "B1"
+    },
+    {
+     "w": "Or one extra on each of two values: $1, 1, 1, 2, 2$. There are no other sets.",
+     "kind": "text",
+     "why": "2 can only be split as 2, or as 1 + 1, so the list is complete.",
+     "mark": "B1"
+    },
+    {
+     "w": "Orders of $1, 1, 1, 1, 3$: the 3 can be in any of 5 places, so 5 orders.",
+     "kind": "text",
+     "why": "Each order is a different sequence of observations with the same probability.",
+     "mark": ""
+    },
+    {
+     "w": "5 \\times \\left(\\frac{12}{25}\\right)^4 \\times \\frac{4}{25} = 0.042467\\dots",
+     "kind": "math",
+     "why": "Four 1s, each with probability 12/25, and one 3 with probability 4/25.",
+     "mark": "M1 A1"
+    },
+    {
+     "w": "\\text{Orders of } 1, 1, 1, 2, 2: \\binom{5}{2} = \\frac{5 \\times 4}{2} = 10",
+     "kind": "math",
+     "why": "Choose which 2 of the 5 places hold the 2s.",
+     "mark": ""
+    },
+    {
+     "w": "10 \\times \\left(\\frac{12}{25}\\right)^3 \\times \\left(\\frac{6}{25}\\right)^2 = 0.063700\\dots",
+     "kind": "math",
+     "why": "Three 1s and two 2s, each 2 with probability 6/25.",
+     "mark": ""
+    },
+    {
+     "w": "P = 0.042467\\dots + 0.063700\\dots = 0.10616832",
+     "kind": "math",
+     "why": "The two sets cannot both happen, so add. As a fraction this is 41472/390625.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.106 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Round only at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.106 (exactly 41472/390625)",
+   "check": "Both sets have five numbers and add to 7: 1+1+1+1+3 = 7 and 1+1+1+2+2 = 7 ✓.",
+   "trap": "Leaving out the number of orders, 5 and 10. Without them the answer is far too small.",
+   "alt": "Find the total after four values, then multiply by the chance of the right 5th value. The totals 4, 5 and 6 need a 3, 2 and 1 next.",
+   "verified": "Python listing of all 1024 ordered sets of five: 41472/390625 = 0.10616832"
+  }
+ }
+}
