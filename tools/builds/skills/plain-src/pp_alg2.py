@@ -157,7 +157,7 @@ D = {
  why_works="If (x − a) is a factor, then f(a) = 0, so the graph meets the axis at x = a. So the number of different real linear factors cannot exceed the number of x-intercepts.",
  when="The question asks whether a polynomial can be written as a product of real linear factors, given its graph.",
  working=["Say that each real linear factor gives an x-intercept, so one intercept allows at most one distinct real linear factor."],
- example_why=["Three different linear factors would make f zero at three different x values, which means three intercepts. The graph has only one, and since it crosses rather than touches, no factor is repeated."]),
+ example_why=["Three different linear factors would make f zero at three different x values, which means three intercepts. The graph has only one, and since its gradient there is not 0, no factor is repeated."]),
 "S-ALG-048": dict(
  plain="This reads the solution of an inequality such as f(x) < k off a graph. You find the x values where the curve is below (or above) the horizontal line y = k.",
  why_works="A point (x, y) on the curve has y = f(x). So f(x) < k exactly where the curve's height is below the line at height k.",

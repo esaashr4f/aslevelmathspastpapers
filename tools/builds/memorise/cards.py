@@ -474,7 +474,7 @@ section("prob", "Probability and the binomial distribution", [
       ["T-binomial-calc"], ["2.04c"], rx=r"≥|>=|1 ?[−-] ?P|more than|at least", wide=True, gaps=["gap-089"]),
     C("binom-lt", "P(X < x) and P(a ≤ X ≤ b) for a binomial X", "P(X < x) = P(X ≤ x − 1).  P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a − 1).",
       "", ["T-binomial-calc"], ["2.04c"], rx=r"<|between|fewer|less than"),
-    C("notation", "Writing a calculator result", "Proper notation: P(X ≤ 4) = 0.630, 2.1 × 10⁻³. Never binomcdf(…) or 2.1E−3.",
+    C("notation", "Writing a calculator result", "Proper notation: P(X ≤ 4) = 0.633, 2.1 × 10⁻³. Never binomcdf(…) or 2.1E−3.",
       "", ["C-binomial", "V-accuracy"], ["2.04c"], gaps=["gap-137"]),
 ])
 

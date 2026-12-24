@@ -753,7 +753,7 @@ E('in-context', [
   TRUE)
 
 E('notation', [
-  "Convention: write results in mathematical notation, for example P(X ≤ 4) = 0.630 where X ~ B(10, 0.4), and 2.1 × 10⁻³.",
+  "Convention: write results in mathematical notation, for example P(X ≤ 4) = 0.633 where X ~ B(10, 0.4), and 2.1 × 10⁻³.",
   "Reason: calculator syntax (binomcdf(…), 2.1E−3) is not mathematics and does not say which probability was found; the notation shows the examiner the correct tail.",
   "Mark-scheme evidence: in hypothesis tests using P(X = 36) instead of P(X ≤ 36) loses marks (Paper 1 June 2018 Q12), so the probability must be identified; Paper 1 June 2026 Q5(b) requires 'lim h → 0' to be written.",
 ], None,

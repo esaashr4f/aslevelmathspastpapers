@@ -37,7 +37,7 @@ G['checklist']={
   "Metro areas (Tyne and Wear, Greater Manchester, Nottingham tram): UMLRT outside London; metropolitan boroughs: buses.",
   "University towns (Oxford, Cambridge, Nottingham, Exeter): 18 to 24s, cycling and walking.",
   "Retirement coast (Christchurch, Rother, West Somerset, North Norfolk, East Devon): oldest.",
-  "Rural (Powys, Eden, West Somerset): highest driving and home working. Welsh valleys: driving rising, little cycling.",
+  "Rural (Powys, Eden, West Somerset): highest home working, very little public transport, and most people drive. Welsh valleys: driving rising, little cycling.",
   "Tiny outliers: Isles of Scilly, City of London."],
  "in_the_exam":[
   "Different sizes? Use proportions. Demand or capacity? Use numbers.",

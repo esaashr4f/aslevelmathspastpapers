@@ -16,7 +16,7 @@ E("N-CIRC-line-intersection",
   ["A meeting point lies on both graphs, so its coordinates solve both equations at once. Substituting one equation into the other finds them.",
    "Each real root of the resulting quadratic gives one meeting point, so count the roots with the discriminant b² − 4ac."],
   ["discriminant (Δ, the Greek letter delta): b² − 4ac for the quadratic ax² + bx + c = 0. Δ > 0 means two real roots, Δ = 0 one repeated root, Δ < 0 no real roots.",
-   "tangent: a line that touches a curve at a point without crossing it there.",
+   "tangent: a line that touches a circle at one point without crossing it.",
    "⇔: 'exactly when'. Each side implies the other."],
   "To show a line is a tangent, show the discriminant is exactly 0. To find the k that makes a line a tangent, set the discriminant equal to 0 and solve for k.",
   "x=sp.symbols('x'); assert sp.expand(x**2+(x+1)**2-25)==2*x**2+2*x-24 and set(sp.solve(x**2+x-12,x))=={3,-4} and 3**2+4**2==25 and (-4)**2+(-3)**2==25 and 1**2-4*1*(-12)>0")

@@ -749,7 +749,7 @@ g("'Hence', 'hence or otherwise', 'you may use the result'", "spec", "Exam techn
   "Part (a) shows f(x) = (x − 1)(x² + 2). Part (b) says 'Hence solve f(x) = 0'. What is expected?", "Use the factorisation: x = 1 only (x² + 2 = 0 has no real roots).", "medium",
   ["need:V-hence", "re:you may use"])
 g("Proper notation, not calculator notation", "spec", "Exam technique", ["2.04c"],
-  "Write P(X ≤ 4) = 0.630, ∫…dx, 2.1 × 10⁻³, not 'binomcdf(10,0.4,4)' or '2.1E−3'. Write down any expression you evaluate on the calculator and its parameters.",
+  "Write P(X ≤ 4) = 0.633, ∫…dx, 2.1 × 10⁻³, not 'binomcdf(10,0.4,4)' or '2.1E−3'. Write down any expression you evaluate on the calculator and its parameters.",
   "Rewrite 'Bcd(4,10,0.4) = 0.6331' correctly.", "X ~ B(10, 0.4): P(X ≤ 4) = 0.633.", "medium",
   ["need:C-binomial", "re:calculator notation|notation"])
 g("Calculator features to use", "spec", "Exam technique", ["2.02g", "2.04c"],

@@ -144,7 +144,7 @@ W('6(c)',
    L("x = ln 3/(2 ln 3 − ln 2) = ln 3/ln(9/2)", "A1", "A1 for an exact answer (log₄.₅ 3 or 1/(2 − log₃2) also fine). A decimal alone (0.730) loses it; ISW after the exact form.")],
   "x = ln 3/ln 4.5",
   ["Writing ln(3 × 2^x) as ln 3 × ln 2^x.", "Giving only the decimal 0.730."],
-  "x ≈ 0.7304: 9^0.7304 = 4.973 and 3 × 2^0.7304 = 4.973 ✓."),
+  "x ≈ 0.7304: 9^0.7304 = 4.977 and 3 × 2^0.7304 = 4.977 ✓."),
 
 W('7',
   "'Determine the points of intersection of the curve 3xy + x² + 14 = 0 and the line x + 2y = 4': rearrange the line and substitute into the curve to get one equation in one variable; 'Determine' means show it.",

@@ -42,7 +42,7 @@ labs=['X','Y','Z']
 q("identify-types","identify-la",3,
  ["The table shows the percentage of people in employment using some methods of travel in 2011 in three LAs, X, Y and Z. One is a London borough (E09), one is a rural Welsh unitary authority (W06) and one is a university city that is a non-metropolitan district (E07).","Identify each LA type, giving a reason from the data for each. [3]"],
  {"table":[{"la":l,**{k:r1(tp(n,m,2011)) for m,k in [(DR,'driving_pct'),(U,'umlrt_pct'),(BUS,'bus_pct'),(CYC,'bicycle_pct'),(HOME,'home_pct')]}} for l,n in zip(labs,names)]},
- ["B1 X: London borough, very high UMLRT and low driving.","B1 Y: rural Welsh UA, highest driving and home working, almost no public transport.","B1 Z: university city, very high cycling."],
+ ["B1 X: London borough, very high UMLRT and low driving.","B1 Y: rural Welsh UA, highest driving and home working of the three, almost no public transport.","B1 Z: university city, very high cycling."],
  f"X is the London borough: {r1(tp('Newham',U,2011))}% use the Underground/metro and only {r1(tp('Newham',DR,2011))}% drive. Y is the rural Welsh UA: {r1(tp('Powys',DR,2011))}% drive, {r1(tp('Powys',HOME,2011))}% work at home (farms, self-employment) and only {r1(tp('Powys',BUS,2011))}% use buses. Z is the university city: {r1(tp('Cambridge',CYC,2011))}% cycle. (X = Newham, Y = Powys, Z = Cambridge.)")
 # P7 London vs Wales change
 L=[x for x in NAMES if region(x)=='London']; W=[x for x in NAMES if region(x)=='Wales']

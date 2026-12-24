@@ -71,13 +71,13 @@ F['place_types']=[
   "examples":[{"la":n,"train_pct":r1(tp(n,TR,2011))} for n in ['Bromley','Lewisham','Bexley','Croydon','Brentwood','Sevenoaks']]},
  {"type":"Young-family towns","signature":"Highest shares of under-5s and under-16s: places with many young families.",
   "examples":[{"la":n,"pct_under_16":r1(ap(n,U16,2011)),"pct_0_4":r1(ap(n,'Age 0 to 4',2011))} for n in ['Barking and Dagenham','Slough','Bradford','Blackburn with Darwen','Luton','Birmingham']]},
- {"type":"Rural districts","signature":"Highest home working, highest driving, almost no public transport.",
+ {"type":"Rural districts","signature":"Highest home working, almost no public transport. Most people drive, but the driving share is not the highest because so many work at home.",
   "examples":[{"la":n,"home_pct":r1(tp(n,HOME,2011)),"driving_pct":r1(tp(n,DR,2011)),"pt_pct":r1(tp(n,PT,2011))} for n in ['West Somerset','Powys','Eden','Ceredigion','West Devon']]},
  {"type":"Former industrial / valleys areas","signature":"Lowest home working and cycling, high car-passenger share, rising driving; some had shrinking populations (Knowsley, South Tyneside).",
   "examples":[{"la":n,"home_pct":r1(tp(n,HOME,2011)),"cycle_pct":r1(tp(n,CYC,2011)),"passenger_pct":r1(tp(n,PAS,2011))} for n in ['Blaenau Gwent','Merthyr Tydfil','Knowsley','Kingston upon Hull, City of','Sandwell']]}]
 O=['Age 75 to 84']
 F['cohorts']={
- "rule":"Residents aged x in 2001 are aged x + 10 in 2011 if they stay and survive. Exact class matches in the LDS: 8 to 9 → 18 to 19, 10 to 14 → 20 to 24, 65 to 74 → 75 to 84, 75 to 84 → 85 and over, 0 to 4 → 10 to 14 (only 0 to 4 → 10 to 14 is exact because both are 5 wide).",
+ "rule":"Residents aged x in 2001 are aged x + 10 in 2011 if they stay and survive. Exact class matches in the LDS: 8 to 9 → 18 to 19, 10 to 14 → 20 to 24, 65 to 74 → 75 to 84, 75 to 84 → 85 and over, 0 to 4 → 10 to 14 (each match is exact: both classes cover the same people, ten years apart).",
  "national_ratios":{
    "8to9_2001_to_18to19_2011":r2(sum(ac(n,'Age 18 to 19',2011) for n in NAMES)/sum(ac(n,'Age 8 to 9',2001) for n in NAMES)),
    "0to4_2001_to_10to14_2011":r2(sum(ac(n,'Age 10 to 14',2011) for n in NAMES)/sum(ac(n,'Age 0 to 4',2001) for n in NAMES)),
