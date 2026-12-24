@@ -3,7 +3,7 @@ into grade-boundaries/h230.json. Run: python3 -I tools/grade_boundaries.py"""
 import glob, json, os, re, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 out = {}
-for f in sorted(glob.glob(os.path.join(ROOT, 'grade-boundaries/gb-*.pdf'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'grade-boundaries/gb-[jn]*.pdf'))):
     slug = re.search(r'gb-(\w+)\.pdf', f).group(1)
     lines = subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout.splitlines()
     rows = {}
