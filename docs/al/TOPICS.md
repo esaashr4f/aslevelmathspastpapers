@@ -43,3 +43,12 @@ module.exports = [{ id, section, name: "Find dy/dx for ...", level: 1|2|3,
 8 to 20 drills covering every section with something to calculate, easy to exam-hard. Numbers must always come out sensible: no zero denominators, no 1x, no + −3. Compute the answer, never hard-code it, and add `test(q)` style assertions inside `make` with `if (!ok) throw`.
 
 Finish with `python3 -I tools/al/checktopic.py <id>`, which must print OK.
+
+## Lessons from the trial pages
+`hyp`, `parametric` and `slopes` are finished examples: open `content/al/topics/hyp.json` and `parametric.json` to see the level and length to aim for.
+- Sections are shown one at a time on their own screen, in order, and examples open a line at a time. Six to thirteen sections is normal; a small topic needs fewer.
+- Only rely on topics that come earlier in `spec/topics-h240.json`. If a past question also needs a later topic, teach this page's share of it and say so in `before` or the text.
+- `check.py`-style tools cannot tell whether `right` points at the best first move. Read each one again and make sure exactly one option is best, and that no wrong option is a sound method.
+- Graphs cannot draw implicit curves; use a parametric form. The first param can be dragged on the graph itself. When arrows are used, axes are hidden and scales are equal. Keep every label inside the frame.
+- Use curly quotes in prose.
+- 8 to 20 drills.

@@ -1,0 +1,3522 @@
+{
+ "id": "slopes",
+ "title": "Resolving forces, slopes and friction",
+ "intro": "Forces rarely all point along one line. This page shows how to split any force into two parts at right angles, so that slopes, friction, ropes and joined objects all become ordinary equations. It carries more marks than any other mechanics topic.",
+ "before": [
+  {
+   "topic": "forces",
+   "what": "Drawing all the forces on one object, weight $=mg$ with $g=9.8$, $F=ma$ along a line, and Newton's third law."
+  },
+  {
+   "topic": "trig",
+   "what": "Sine, cosine and tangent in a right-angled triangle, exact values for $30^\\circ$, $45^\\circ$ and $60^\\circ$, and the sine and cosine rules."
+  },
+  {
+   "topic": "vectors",
+   "what": "Adding vectors in $\\mathbf i$ and $\\mathbf j$, magnitude, and parallel vectors as multiples of each other."
+  },
+  {
+   "topic": "kinematics",
+   "what": "The constant acceleration formulae, and choosing between them."
+  },
+  {
+   "topic": "trigid",
+   "what": "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$ and $\\cos2\\theta=2\\cos^2\\theta-1$, for questions with two related angles."
+  },
+  {
+   "topic": "motion2d",
+   "what": "Differentiating and integrating a vector one part at a time. Only the last section uses this."
+  }
+ ],
+ "sections": [
+  {
+   "id": "parts",
+   "title": "Splitting a force into two parts",
+   "codes": [
+    "3.03p"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You pull a box with a rope that slopes upwards. Some of your pull drags the box forwards and some of it lifts. To work with the pull, you need the size of each part."
+    },
+    {
+     "k": "text",
+     "t": "A force has a size and a direction, so it is a vector. Any vector is the sum of two vectors at right angles to each other. So one sloping force can always be replaced by two forces at right angles, with exactly the same effect."
+    },
+    {
+     "k": "def",
+     "term": "component",
+     "t": "The component of a force in a direction is the size of the part that acts along that direction. It is also called the resolved part. Resolving a force means splitting it into two components at right angles."
+    },
+    {
+     "k": "derive",
+     "title": "How big is each part?",
+     "lines": [
+      {
+       "w": "Draw the force $F$ as the longest side of a right-angled triangle. The other two sides lie along the two directions you chose. Let $\\theta$ be the angle between $F$ and the first direction.",
+       "kind": "text",
+       "why": "Going along one short side and then the other gets you from the start of $F$ to its end. So the two short sides add up to $F$ as vectors."
+      },
+      {
+       "w": "\\cos\\theta=\\frac{\\text{side along the first direction}}{F}",
+       "kind": "math",
+       "why": "In a right-angled triangle, cos is adjacent over hypotenuse. This side is next to $\\theta$."
+      },
+      {
+       "w": "\\text{side along the first direction}=F\\cos\\theta",
+       "kind": "math",
+       "why": "Multiply both sides by $F$."
+      },
+      {
+       "w": "\\sin\\theta=\\frac{\\text{other side}}{F}\\;\\Rightarrow\\;\\text{other side}=F\\sin\\theta",
+       "kind": "math",
+       "why": "Sin is opposite over hypotenuse, and this side is opposite $\\theta$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Components of a force",
+     "tex": "F\\cos\\theta\\ \\text{along the line you measure }\\theta\\text{ from},\\qquad F\\sin\\theta\\ \\text{at right angles to it}",
+     "t": "Cos does not mean horizontal. It goes with whichever line the angle is measured from.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "You can test your choice with an easy angle. If $\\theta$ were $0^\\circ$, the whole force would lie along the line it is measured from. That needs $\\cos0^\\circ=1$ there and $\\sin0^\\circ=0$ across it. If $\\theta$ were $90^\\circ$, the part along the line would be $F\\cos90^\\circ=0$. So a force has no part at right angles to itself."
+    },
+    {
+     "k": "graph",
+     "title": "One force and its two components",
+     "t": "Drag the angle. The horizontal part shrinks and the vertical part grows, but the sloping force stays the same length. At 45° the two parts are equal.",
+     "x": [
+      -2,
+      13
+     ],
+     "y": [
+      -1,
+      9
+     ],
+     "params": [
+      {
+       "name": "F",
+       "label": "size of the force (N)",
+       "min": 2,
+       "max": 8,
+       "step": 0.5,
+       "value": 8
+      },
+      {
+       "name": "a",
+       "label": "angle above the horizontal (°)",
+       "min": 0,
+       "max": 90,
+       "step": 1,
+       "value": 30
+      }
+     ],
+     "curves": [
+      {
+       "px": "1.4*cos(t*a*pi/180)",
+       "py": "1.4*sin(t*a*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "label": "θ",
+       "color": "mute"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "horizontal part F cos θ",
+       "value": "F*cos(a*pi/180)"
+      },
+      {
+       "label": "vertical part F sin θ",
+       "value": "F*sin(a*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "F*cos(a*pi/180)",
+       "dy": "F*sin(a*pi/180)",
+       "label": "F"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "F*cos(a*pi/180)",
+       "dy": "0",
+       "label": "F cos θ"
+      },
+      {
+       "x": "F*cos(a*pi/180)",
+       "y": "0",
+       "dx": "0",
+       "dy": "F*sin(a*pi/180)",
+       "label": "F sin θ"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "An angle measured from the vertical",
+     "q": "A force of 50 N acts upwards and to the right, at $20^\\circ$ to the vertical. Find its horizontal and vertical components.",
+     "start": "Ask which line the $20^\\circ$ is measured from. It is the vertical, so the vertical part takes cos.",
+     "lines": [
+      {
+       "w": "\\text{Vertical: }50\\cos20^\\circ=46.98\\ldots=47.0\\text{ N}",
+       "kind": "math",
+       "why": "The vertical is the line the angle is measured from."
+      },
+      {
+       "w": "\\text{Horizontal: }50\\sin20^\\circ=17.10\\ldots=17.1\\text{ N}",
+       "kind": "math",
+       "why": "The horizontal is at right angles to that line."
+      }
+     ],
+     "answer": "47.0 N upwards and 17.1 N to the right",
+     "check": "The force is nearly vertical, so the vertical part should be much the larger. It is."
+    },
+    {
+     "k": "trap",
+     "wrong": "Always using cos for horizontal and sin for vertical.",
+     "right": "Use cos for the direction next to the angle you are given.",
+     "why": "The rule came from the triangle. Only the position of the angle in the triangle matters."
+    }
+   ]
+  },
+  {
+   "id": "resultant",
+   "title": "Adding forces that point in different directions",
+   "codes": [
+    "3.03p"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "resultant",
+     "t": "The resultant of several forces is the one force that has the same effect as all of them together. It is their vector sum. That forces add as vectors is an experimental law."
+    },
+    {
+     "k": "text",
+     "t": "Forces of 3 N and 4 N at right angles do not make 7 N. They make the hypotenuse of a 3, 4, 5 triangle, which is 5 N. For any other angles, split every force into two perpendicular directions first. Then parts along the same line can be added like ordinary numbers."
+    },
+    {
+     "k": "steps",
+     "title": "Finding a resultant",
+     "items": [
+      "Choose two directions at right angles, and say which way is positive.",
+      "Add all the components in the first direction. Parts that point the opposite way are negative.",
+      "Do the same in the second direction.",
+      "Use Pythagoras on the two totals for the size.",
+      "Use $\\tan^{-1}$ for the angle. Then say which line it is measured from and which way it points."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two forces given by bearings",
+     "q": "Forces of 8 N on a bearing of $060^\\circ$ and 15 N on a bearing of $310^\\circ$ act on a particle. Find the magnitude and bearing of their resultant.",
+     "start": "A bearing is measured clockwise from north. So use north and east, and find each force's angle from north. The first is $60^\\circ$ east of north. The second is $360^\\circ-310^\\circ=50^\\circ$ west of north.",
+     "lines": [
+      {
+       "w": "\\text{North: }8\\cos60^\\circ+15\\cos50^\\circ=13.6418\\ldots",
+       "kind": "math",
+       "why": "Both angles are measured from north, so the north parts take cos. Both point north, so add."
+      },
+      {
+       "w": "\\text{East: }8\\sin60^\\circ-15\\sin50^\\circ=-4.5624\\ldots",
+       "kind": "math",
+       "why": "The 15 N force points partly west, so its part is negative. The total is negative, so the resultant leans west."
+      },
+      {
+       "w": "R=\\sqrt{13.6418\\ldots^2+4.5624\\ldots^2}=14.384\\ldots=14.4\\text{ N}",
+       "kind": "math",
+       "why": "The two totals are at right angles, so use Pythagoras."
+      },
+      {
+       "w": "\\tan\\theta=\\frac{4.5624\\ldots}{13.6418\\ldots}\\;\\Rightarrow\\;\\theta=18.49\\ldots^\\circ",
+       "kind": "math",
+       "why": "Let $\\theta$ be the angle between the resultant and north. The west part is opposite it and the north part is next to it."
+      },
+      {
+       "w": "360^\\circ-18.49\\ldots^\\circ=341.5\\ldots^\\circ",
+       "kind": "math",
+       "why": "The resultant is west of north, so going clockwise from north you stop 18.49° short of a full turn."
+      }
+     ],
+     "answer": "14.4 N on a bearing of $342^\\circ$",
+     "check": "The resultant lies between the two forces and nearer to the larger one, as it should."
+    },
+    {
+     "k": "text",
+     "t": "A bearing needs three figures before any decimal point. An angle of $7^\\circ$ east of north is written $007^\\circ$. An angle such as $54^\\circ$ on its own is not a direction. Write \"$54^\\circ$ below the horizontal, to the right\"."
+    },
+    {
+     "k": "derive",
+     "title": "The same answer from one triangle",
+     "lines": [
+      {
+       "w": "Let forces $P$ and $Q$ have an angle $\\phi$ between them. Take one direction along $P$.",
+       "kind": "text",
+       "why": "Then $P$ has only one component, which keeps the sums short."
+      },
+      {
+       "w": "X=P+Q\\cos\\phi,\\qquad Y=Q\\sin\\phi",
+       "kind": "math",
+       "why": "$Q$ makes the angle $\\phi$ with the direction of $P$."
+      },
+      {
+       "w": "R^2=(P+Q\\cos\\phi)^2+(Q\\sin\\phi)^2",
+       "kind": "math",
+       "why": "Pythagoras."
+      },
+      {
+       "w": "R^2=P^2+2PQ\\cos\\phi+Q^2\\cos^2\\phi+Q^2\\sin^2\\phi",
+       "kind": "math",
+       "why": "Multiply out both brackets."
+      },
+      {
+       "w": "R^2=P^2+Q^2+2PQ\\cos\\phi",
+       "kind": "math",
+       "why": "$\\cos^2\\phi+\\sin^2\\phi=1$, so the last two terms make $Q^2$."
+      },
+      {
+       "w": "This is the cosine rule with the angle $180^\\circ-\\phi$, because $\\cos(180^\\circ-\\phi)=-\\cos\\phi$.",
+       "kind": "text",
+       "why": "To add vectors you draw them nose to tail. The angle inside that triangle is $180^\\circ-\\phi$, not $\\phi$."
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Putting the angle between the forces straight into the cosine rule.",
+     "right": "In the nose-to-tail triangle use $180^\\circ$ minus that angle.",
+     "why": "For the example above the angle between the forces is $60^\\circ+50^\\circ=110^\\circ$. The triangle has $70^\\circ$, and $8^2+15^2-2(8)(15)\\cos70^\\circ=14.38\\ldots^2$."
+    },
+    {
+     "k": "example",
+     "title": "Only the direction of the resultant is known",
+     "q": "Forces $(5\\mathbf i-\\mathbf j)$ N and $(p\\mathbf i+q\\mathbf j)$ N have a resultant parallel to $2\\mathbf i+\\mathbf j$. Find an equation linking $p$ and $q$.",
+     "start": "Resultant means add. Parallel means a multiple of $2\\mathbf i+\\mathbf j$, and you do not know which multiple. Call it $k$.",
+     "lines": [
+      {
+       "w": "(5+p)\\mathbf i+(q-1)\\mathbf j=k(2\\mathbf i+\\mathbf j)",
+       "kind": "math",
+       "why": "The sum of the forces is on the left. Parallel vectors are multiples of each other."
+      },
+      {
+       "w": "5+p=2k,\\qquad q-1=k",
+       "kind": "math",
+       "why": "The $\\mathbf i$ parts match and the $\\mathbf j$ parts match."
+      },
+      {
+       "w": "5+p=2(q-1)",
+       "kind": "math",
+       "why": "Replace $k$ by $q-1$, so that $k$ has gone."
+      },
+      {
+       "w": "2q-p=7",
+       "kind": "math",
+       "why": "Multiply out, then add 2 and subtract $p$ on both sides."
+      }
+     ],
+     "answer": "$2q-p=7$",
+     "check": "Try $q=4$, $p=1$: the resultant is $6\\mathbf i+3\\mathbf j$, which is $3(2\\mathbf i+\\mathbf j)$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Setting the resultant equal to $2\\mathbf i+\\mathbf j$.",
+     "right": "Set it equal to $k(2\\mathbf i+\\mathbf j)$.",
+     "why": "You were told its direction and not its size."
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "title": "Forces that balance",
+   "codes": [
+    "3.03m"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "equilibrium",
+     "t": "A particle is in equilibrium when the resultant force on it is zero. It then stays at rest, or keeps a constant velocity."
+    },
+    {
+     "k": "derive",
+     "title": "Why you can check two directions separately",
+     "lines": [
+      {
+       "w": "R=\\sqrt{X^2+Y^2}",
+       "kind": "math",
+       "why": "$X$ and $Y$ are the total components in two directions at right angles."
+      },
+      {
+       "w": "R=0\\;\\Leftrightarrow\\;X^2+Y^2=0\\;\\Leftrightarrow\\;X=0\\text{ and }Y=0",
+       "kind": "math",
+       "why": "Squares are never negative. They can only add to 0 if both are 0. The arrow $\\Leftrightarrow$ means each side forces the other."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Equilibrium of a particle",
+     "tex": "X=0\\ \\text{ and }\\ Y=0",
+     "t": "In every direction you choose, the forces one way equal the forces the other way. Two perpendicular directions are enough to prove equilibrium.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Each direction gives one equation, so you can find two unknowns. You also choose the directions. A force has no component at right angles to itself, so resolve at right angles to a force you do not know and do not want. It drops out."
+    },
+    {
+     "k": "text",
+     "t": "If one force is missing, it must cancel the resultant of all the others. So it has the same size and the opposite direction. On a bearing, opposite means add or subtract $180^\\circ$."
+    },
+    {
+     "k": "graph",
+     "title": "Three forces in balance",
+     "t": "A 2 kg lamp hangs from two strings. Drag either angle. The two sideways parts always cancel, and the two upward parts always add to 19.6 N. The flatter the strings, the harder they must pull.",
+     "x": [
+      -9,
+      9
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "left string above the horizontal (°)",
+       "min": 15,
+       "max": 75,
+       "step": 1,
+       "value": 40
+      },
+      {
+       "name": "b",
+       "label": "right string above the horizontal (°)",
+       "min": 15,
+       "max": 75,
+       "step": 1,
+       "value": 30
+      }
+     ],
+     "curves": [],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": "lamp"
+      }
+     ],
+     "read": [
+      {
+       "label": "T₁ (N)",
+       "value": "19.6*cos(b*pi/180)/sin((a+b)*pi/180)"
+      },
+      {
+       "label": "T₂ (N)",
+       "value": "19.6*cos(a*pi/180)/sin((a+b)*pi/180)"
+      },
+      {
+       "label": "total of the upward parts (N)",
+       "value": "19.6*(cos(b*pi/180)*sin(a*pi/180)+cos(a*pi/180)*sin(b*pi/180))/sin((a+b)*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "-19.6*cos(b*pi/180)/sin((a+b)*pi/180)*cos(a*pi/180)/4.9",
+       "dy": "19.6*cos(b*pi/180)/sin((a+b)*pi/180)*sin(a*pi/180)/4.9",
+       "label": "T₁"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "19.6*cos(a*pi/180)/sin((a+b)*pi/180)*cos(b*pi/180)/4.9",
+       "dy": "19.6*cos(a*pi/180)/sin((a+b)*pi/180)*sin(b*pi/180)/4.9",
+       "label": "T₂"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "-4",
+       "label": "2g"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two unknown tensions",
+     "q": "A 2 kg lamp hangs at rest from two strings. The left string makes $40^\\circ$ with the horizontal and the right string makes $30^\\circ$. Find both tensions.",
+     "start": "At rest means the forces balance. There are two unknowns, so write two equations: one across and one up.",
+     "lines": [
+      {
+       "w": "T_1\\cos40^\\circ=T_2\\cos30^\\circ",
+       "kind": "math",
+       "why": "Left equals right. The weight is vertical, so it is not in this equation."
+      },
+      {
+       "w": "T_1\\sin40^\\circ+T_2\\sin30^\\circ=2g=19.6",
+       "kind": "math",
+       "why": "Up equals down."
+      },
+      {
+       "w": "T_1=\\frac{T_2\\cos30^\\circ}{\\cos40^\\circ}",
+       "kind": "math",
+       "why": "Rearrange the first equation."
+      },
+      {
+       "w": "T_2\\left(\\frac{\\cos30^\\circ\\sin40^\\circ}{\\cos40^\\circ}+\\sin30^\\circ\\right)=19.6",
+       "kind": "math",
+       "why": "Put this into the second equation and take out $T_2$."
+      },
+      {
+       "w": "T_2=\\frac{19.6}{1.2266\\ldots}=15.978\\ldots",
+       "kind": "math",
+       "why": "The bracket is a number. Divide by it."
+      },
+      {
+       "w": "T_1=\\frac{15.978\\ldots\\cos30^\\circ}{\\cos40^\\circ}=18.063\\ldots",
+       "kind": "math",
+       "why": "Use the unrounded $T_2$."
+      }
+     ],
+     "answer": "$T_1=18.1$ N and $T_2=16.0$ N",
+     "check": "Drawn nose to tail, three balanced forces close up into a triangle. Here its angles are $50^\\circ$, $60^\\circ$ and $70^\\circ$. The sine rule gives $T_1=\\dfrac{19.6\\sin60^\\circ}{\\sin70^\\circ}=18.06\\ldots$, which agrees."
+    },
+    {
+     "k": "example",
+     "title": "Finding an angle",
+     "q": "A particle is in equilibrium under three forces. A 15 N force acts to the right at $2\\theta$ above the horizontal. A 7 N force acts to the left at $\\theta$ above the horizontal. A force $V$ acts straight down. Both angles are acute. Find $\\theta$ and $V$.",
+     "start": "$V$ is vertical, so it has no horizontal part. Resolve horizontally first, and the only unknown is $\\theta$.",
+     "lines": [
+      {
+       "w": "15\\cos2\\theta=7\\cos\\theta",
+       "kind": "math",
+       "why": "Right equals left. Both angles are measured from the horizontal."
+      },
+      {
+       "w": "15(2\\cos^2\\theta-1)=7\\cos\\theta",
+       "kind": "math",
+       "why": "Two different angles cannot be combined. Use $\\cos2\\theta=2\\cos^2\\theta-1$ so that everything is in $\\cos\\theta$."
+      },
+      {
+       "w": "30\\cos^2\\theta-7\\cos\\theta-15=0",
+       "kind": "math",
+       "why": "Multiply out and bring every term to one side. This is a quadratic in $\\cos\\theta$."
+      },
+      {
+       "w": "(6\\cos\\theta-5)(5\\cos\\theta+3)=0",
+       "kind": "math",
+       "why": "Factorise. The middle terms are $18\\cos\\theta-25\\cos\\theta=-7\\cos\\theta$."
+      },
+      {
+       "w": "\\cos\\theta=\\tfrac56\\;\\Rightarrow\\;\\theta=33.55\\ldots^\\circ=33.6^\\circ",
+       "kind": "math",
+       "why": "Reject $\\cos\\theta=-\\tfrac35$, because an acute angle has a positive cosine."
+      },
+      {
+       "w": "V=15\\sin2\\theta+7\\sin\\theta=17.68\\ldots=17.7\\text{ N}",
+       "kind": "math",
+       "why": "Down equals up. Keep the unrounded angle in the calculator."
+      }
+     ],
+     "answer": "$\\theta=33.6^\\circ$ and $V=17.7$ N",
+     "check": "With $\\cos\\theta=\\tfrac56$: $15\\left(2\\times\\tfrac{25}{36}-1\\right)=5.83$ and $7\\times\\tfrac56=5.83$."
+    },
+    {
+     "k": "text",
+     "t": "If angles $\\theta$ and $2\\theta$ are measured from the vertical, the horizontal equation has sines instead. Then use $\\sin2\\theta=2\\sin\\theta\\cos\\theta$. You can divide both sides by $\\sin\\theta$ once you have said why it is not 0: the angle is acute."
+    },
+    {
+     "k": "example",
+     "title": "A string over a pulley",
+     "q": "A 15 kg block rests on smooth level ground. A light string from the block goes up to the right at $40^\\circ$ to the horizontal, over a smooth pulley, and holds a hanging 4 kg mass. A force $X$ pushes the block to the left and downwards, at $10^\\circ$ below the horizontal. The block is at rest. Find $X$ and the normal reaction of the ground.",
+     "start": "Take one object at a time. Start with the hanging mass, because only one force on it is unknown.",
+     "lines": [
+      {
+       "w": "T=4g=39.2\\text{ N}",
+       "kind": "math",
+       "why": "The hanging mass is at rest, so the tension equals its weight. The string is light and the pulley smooth, so the block feels the same tension."
+      },
+      {
+       "w": "X\\cos10^\\circ=39.2\\cos40^\\circ",
+       "kind": "math",
+       "why": "Block, horizontally: left equals right. Smooth ground gives no horizontal force."
+      },
+      {
+       "w": "X=\\frac{39.2\\cos40^\\circ}{\\cos10^\\circ}=30.492\\ldots=30.5\\text{ N}",
+       "kind": "math",
+       "why": "Divide by $\\cos10^\\circ$."
+      },
+      {
+       "w": "Up: the reaction $N$ and $39.2\\sin40^\\circ$. Down: the weight $15g$ and $X\\sin10^\\circ$.",
+       "kind": "text",
+       "why": "Count the vertical parts before writing the equation. There are four."
+      },
+      {
+       "w": "N+39.2\\sin40^\\circ=15g+30.492\\ldots\\sin10^\\circ",
+       "kind": "math",
+       "why": "Up equals down."
+      },
+      {
+       "w": "N=147+5.294\\ldots-25.197\\ldots=127.09\\ldots=127\\text{ N}",
+       "kind": "math",
+       "why": "Subtract the upward part of the tension."
+      }
+     ],
+     "answer": "$X=30.5$ N and the normal reaction is 127 N",
+     "check": "The string lifts more than $X$ pushes down, so the reaction should be less than the weight, 147 N. It is."
+    }
+   ]
+  },
+  {
+   "id": "newton",
+   "title": "Accelerating under a sloping force",
+   "codes": [
+    "3.03e",
+    "3.03l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Newton's second law is $F=ma$, where $F$ is the resultant force. It is a statement about vectors, so it holds separately in each direction. That gives a method for any object moving in a straight line."
+    },
+    {
+     "k": "steps",
+     "title": "One moving object",
+     "items": [
+      "Draw the object with every force on it, and an arrow for the acceleration.",
+      "Along the motion: resultant component $=ma$.",
+      "At right angles to the motion there is no acceleration, so the forces balance. This usually gives the normal reaction."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Pulling at an angle",
+     "q": "A 12 kg crate on a smooth level floor is pulled by a 50 N force at $25^\\circ$ above the horizontal. Find its acceleration, and the force the crate exerts on the floor.",
+     "start": "The crate moves horizontally. So use $F=ma$ horizontally and balance the forces vertically.",
+     "lines": [
+      {
+       "w": "50\\cos25^\\circ=12a",
+       "kind": "math",
+       "why": "Only the horizontal part of the pull speeds the crate up. A smooth floor gives no friction."
+      },
+      {
+       "w": "a=3.776\\ldots=3.78\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Divide by 12."
+      },
+      {
+       "w": "R+50\\sin25^\\circ=12g",
+       "kind": "math",
+       "why": "There is no vertical motion, so up equals down. The pull holds up part of the weight."
+      },
+      {
+       "w": "R=117.6-21.130\\ldots=96.46\\ldots=96.5\\text{ N}",
+       "kind": "math",
+       "why": "Subtract the upward part of the pull."
+      },
+      {
+       "w": "The crate pushes on the floor with 96.5 N, straight down.",
+       "kind": "text",
+       "why": "Newton's third law: the floor pushes the crate up with $R$, so the crate pushes the floor down with an equal force."
+      }
+     ],
+     "answer": "3.78 m s⁻² and 96.5 N downwards",
+     "check": "The reaction is less than the weight of 117.6 N, because the pull lifts a little."
+    },
+    {
+     "k": "graph",
+     "title": "What a sloping pull does to the reaction",
+     "t": "The object weighs 5 N and the pull is 4 N. Drag the angle. Above the horizontal the pull lifts, so R is less than the weight. Below the horizontal it presses down, so R is more than the weight.",
+     "x": [
+      -8,
+      12
+     ],
+     "y": [
+      -6,
+      8.5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "angle of the pull above the horizontal (°)",
+       "min": -40,
+       "max": 60,
+       "step": 1,
+       "value": 30
+      }
+     ],
+     "curves": [
+      {
+       "y": "-0.6",
+       "dash": false,
+       "label": "floor",
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "R (N)",
+       "value": "5-4*sin(a*pi/180)"
+      },
+      {
+       "label": "forward part of the pull (N)",
+       "value": "4*cos(a*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "4*cos(a*pi/180)",
+       "dy": "4*sin(a*pi/180)",
+       "label": "pull 4 N"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "5-4*sin(a*pi/180)",
+       "label": "R"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "-5",
+       "label": "weight 5 N"
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $R=mg$ every time.",
+     "right": "Find $R$ by balancing all the forces at right angles to the surface.",
+     "why": "$R$ is however hard the surface has to push. It equals $mg$ only on level ground when nothing else has a vertical part."
+    },
+    {
+     "k": "text",
+     "t": "A floor can push but it cannot pull, so $R$ is never negative. If your equation gives a negative $R$, the object has left the floor."
+    }
+   ]
+  },
+  {
+   "id": "slope",
+   "title": "Weight on a slope",
+   "codes": [
+    "3.03e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An object on a slope moves along the slope. So the useful directions are along the slope and at right angles to it. The normal reaction already points at right angles to the surface. The weight does not lie along either direction, so the weight must be split."
+    },
+    {
+     "k": "derive",
+     "title": "The two parts of the weight",
+     "lines": [
+      {
+       "w": "The slope makes an angle $\\theta$ with the horizontal.",
+       "kind": "text",
+       "why": "This is what the angle of a slope means."
+      },
+      {
+       "w": "The line at right angles to the slope makes the same angle $\\theta$ with the vertical.",
+       "kind": "text",
+       "why": "Turn the horizontal and the slope through $90^\\circ$ together. The horizontal becomes the vertical, and the slope becomes the line at right angles to it. The angle between them has not changed."
+      },
+      {
+       "w": "So the weight, which is vertical, makes the angle $\\theta$ with the line at right angles to the slope.",
+       "kind": "text",
+       "why": "The weight acts along the vertical."
+      },
+      {
+       "w": "\\text{Into the slope: }mg\\cos\\theta",
+       "kind": "math",
+       "why": "$\\theta$ is measured from this line, so this part takes cos."
+      },
+      {
+       "w": "\\text{Down the slope: }mg\\sin\\theta",
+       "kind": "math",
+       "why": "This direction is at right angles to that line, so it takes sin."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Weight on a slope",
+     "tex": "mg\\sin\\theta\\ \\text{down the slope},\\qquad mg\\cos\\theta\\ \\text{into the slope}",
+     "t": "To check: at $\\theta=0^\\circ$ the ground is level. Nothing pulls the object along, and $\\sin0^\\circ=0$.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Tilting the slope",
+     "t": "Drag the angle. As the slope gets steeper, the part of the weight along it grows and the part pressing into it shrinks. The reaction R shrinks too.",
+     "x": [
+      -2,
+      14
+     ],
+     "y": [
+      -1,
+      9.6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "angle of the slope (°)",
+       "min": 5,
+       "max": 40,
+       "step": 1,
+       "value": 25
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "2.4+tan(a*pi/180)*t",
+       "t": [
+        0,
+        11
+       ],
+       "label": "slope",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "2.4+0*t",
+       "t": [
+        0,
+        11
+       ],
+       "label": "horizontal",
+       "dash": true,
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "5",
+       "y": "2.4+5*tan(a*pi/180)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "part along the slope, as a fraction of the weight",
+       "value": "sin(a*pi/180)"
+      },
+      {
+       "label": "part into the slope, as a fraction of the weight",
+       "value": "cos(a*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "5",
+       "y": "2.4+5*tan(a*pi/180)",
+       "dx": "0",
+       "dy": "-3.4",
+       "label": "W"
+      },
+      {
+       "x": "5",
+       "y": "2.4+5*tan(a*pi/180)",
+       "dx": "-3.4*sin(a*pi/180)*cos(a*pi/180)",
+       "dy": "-3.4*sin(a*pi/180)^2",
+       "label": "W sin θ"
+      },
+      {
+       "x": "5",
+       "y": "2.4+5*tan(a*pi/180)",
+       "dx": "3.4*cos(a*pi/180)*sin(a*pi/180)",
+       "dy": "-3.4*cos(a*pi/180)^2",
+       "label": "W cos θ"
+      },
+      {
+       "x": "5",
+       "y": "2.4+5*tan(a*pi/180)",
+       "dx": "-3.4*cos(a*pi/180)*sin(a*pi/180)",
+       "dy": "3.4*cos(a*pi/180)^2",
+       "label": "R"
+      }
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Sliding freely on a smooth slope",
+     "lines": [
+      {
+       "w": "mg\\sin\\theta=ma",
+       "kind": "math",
+       "why": "Smooth means no friction. The weight's part down the slope is the only force along it."
+      },
+      {
+       "w": "a=g\\sin\\theta",
+       "kind": "math",
+       "why": "Divide by $m$. The mass has gone, so every object slides with the same acceleration."
+      }
+     ]
+    },
+    {
+     "k": "def",
+     "term": "line of greatest slope",
+     "t": "The steepest straight line on a sloping surface. A particle released on the slope moves down this line."
+    },
+    {
+     "k": "text",
+     "t": "Often you are told $\\tan\\theta=\\tfrac34$ and not the angle. Draw a right-angled triangle with opposite side 3 and adjacent side 4. The hypotenuse is $\\sqrt{3^2+4^2}=5$, so $\\sin\\theta=\\tfrac35$ and $\\cos\\theta=\\tfrac45$ exactly. If you are given $\\sin\\theta$ instead, $\\cos\\theta=\\sqrt{1-\\sin^2\\theta}$ does the same job. Do not work out $\\theta$ on the calculator. A rounded angle can lose the last mark when an exact answer is asked for."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Force",
+      "Along the slope",
+      "At right angles to the slope"
+     ],
+     "rows": [
+      [
+       "weight $W$",
+       "$W\\sin\\theta$ down",
+       "$W\\cos\\theta$ into the slope"
+      ],
+      [
+       "horizontal force $H$ pushing towards the slope",
+       "$H\\cos\\theta$ up",
+       "$H\\sin\\theta$ into the slope"
+      ],
+      [
+       "horizontal force $H$ pulling away from the slope",
+       "$H\\cos\\theta$ down",
+       "$H\\sin\\theta$ out of the slope"
+      ],
+      [
+       "force $P$ pulling up the slope, at $\\alpha$ above the surface",
+       "$P\\cos\\alpha$ up",
+       "$P\\sin\\alpha$ out of the slope"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Sin and cos swap over for a horizontal force. The angle between the horizontal and the slope is $\\theta$, so its part along the slope takes cos. For the weight, $\\theta$ was measured from the line at right angles to the slope."
+    },
+    {
+     "k": "example",
+     "title": "A horizontal push on a smooth slope",
+     "q": "A 5 kg block is on a smooth slope at angle $\\theta$ to the horizontal, where $\\tan\\theta=\\tfrac34$. A horizontal force of 60 N pushes it into the slope. Find its acceleration and the normal reaction.",
+     "start": "The block can only move along the slope. So use $F=ma$ along it and balance at right angles to it. From the triangle, $\\sin\\theta=\\tfrac35$ and $\\cos\\theta=\\tfrac45$.",
+     "lines": [
+      {
+       "w": "60\\cos\\theta-5g\\sin\\theta=5a",
+       "kind": "math",
+       "why": "Take up the slope as positive. The push acts up it, and part of the weight acts down it."
+      },
+      {
+       "w": "60\\left(\\tfrac45\\right)-49\\left(\\tfrac35\\right)=5a",
+       "kind": "math",
+       "why": "Use the exact values, with $5g=49$."
+      },
+      {
+       "w": "48-29.4=5a\\;\\Rightarrow\\;a=3.72\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Positive, so it speeds up the slope."
+      },
+      {
+       "w": "R=5g\\cos\\theta+60\\sin\\theta",
+       "kind": "math",
+       "why": "The weight and the push both press into the slope. The reaction balances them both."
+      },
+      {
+       "w": "R=39.2+36=75.2\\text{ N}",
+       "kind": "math",
+       "why": "Work out each part and add."
+      }
+     ],
+     "answer": "3.72 m s⁻² up the slope, with a reaction of 75.2 N",
+     "check": "The reaction is more than $5g\\cos\\theta=39.2$ N, because the push adds to it."
+    },
+    {
+     "k": "trap",
+     "wrong": "Leaving a sloping or horizontal force out of the equation for $R$.",
+     "right": "Give every force a part in both equations, unless it lies exactly along one of your directions.",
+     "why": "$R$ balances everything that acts at right angles to the slope, not only the weight."
+    }
+   ]
+  },
+  {
+   "id": "friction",
+   "title": "What friction does",
+   "codes": [
+    "3.03s",
+    "3.03t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When two rough surfaces touch, each exerts one force on the other, called the contact force. It is split into two parts at right angles, because the parts behave differently."
+    },
+    {
+     "k": "def",
+     "term": "normal contact force",
+     "t": "The part of the contact force at right angles to the surface, written $R$ or $N$. It is also called the normal reaction. Normal here means at right angles."
+    },
+    {
+     "k": "def",
+     "term": "friction",
+     "t": "The part of the contact force along the surface, written $F$. It acts against sliding. If the object is sliding, friction points opposite to the motion. If it is at rest, friction points opposite to the way it would slide if there were no friction."
+    },
+    {
+     "k": "def",
+     "term": "smooth and rough",
+     "t": "Smooth means the friction is taken to be zero. Rough means there can be friction."
+    },
+    {
+     "k": "result",
+     "name": "Magnitude of the contact force",
+     "tex": "\\sqrt{F^2+R^2}",
+     "t": "The two parts are at right angles, so use Pythagoras. The contact force is not $R$, and it is not $F+R$.",
+     "status": "derive"
+    },
+    {
+     "k": "text",
+     "t": "How big is friction? Put an 8 kg block on level ground and push it sideways, gently. It does not move. The forces balance, so friction equals your push. Push a little harder and friction grows to match. There is a limit. Beyond it, friction can grow no more and the block slides."
+    },
+    {
+     "k": "text",
+     "t": "Guillaume Amontons (1699) and Charles-Augustin de Coulomb (1785) measured this limit. They found it is proportional to the normal force: press twice as hard and the limit doubles. The constant of proportion depends on the two surfaces."
+    },
+    {
+     "k": "result",
+     "name": "The model of friction",
+     "tex": "F\\le\\mu R",
+     "t": "$\\mu$ is the coefficient of friction between the two surfaces. It is a force divided by a force, so it has no unit. This is an experimental law, not something you can prove. It is not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the object is doing",
+      "Friction"
+     ],
+     "rows": [
+      [
+       "at rest, not about to slide",
+       "whatever keeps the forces balanced, which is less than $\\mu R$"
+      ],
+      [
+       "at rest, on the point of sliding (limiting equilibrium)",
+       "$F=\\mu R$"
+      ],
+      [
+       "sliding",
+       "$F=\\mu R$, against the motion"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Friction against a growing push",
+     "t": "Drag the push. While the block is at rest, friction equals the push, so the graph has gradient 1. Once friction reaches μR it stays there and the extra push causes acceleration.",
+     "x": [
+      0,
+      80
+     ],
+     "y": [
+      0,
+      60
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "push (N)",
+       "min": 0,
+       "max": 80,
+       "step": 1,
+       "value": 20
+      },
+      {
+       "name": "m",
+       "label": "coefficient of friction μ",
+       "min": 0.1,
+       "max": 0.7,
+       "step": 0.05,
+       "value": 0.4
+      }
+     ],
+     "curves": [
+      {
+       "y": "(x+m*78.4-abs(x-m*78.4))/2",
+       "label": "friction"
+      },
+      {
+       "y": "m*78.4",
+       "label": "μR",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "(p+m*78.4-abs(p-m*78.4))/2",
+       "label": "friction now"
+      }
+     ],
+     "read": [
+      {
+       "label": "μR for an 8 kg block (N)",
+       "value": "m*78.4"
+      },
+      {
+       "label": "friction (N)",
+       "value": "(p+m*78.4-abs(p-m*78.4))/2"
+      },
+      {
+       "label": "acceleration (m/s²)",
+       "value": "(p-m*78.4+abs(p-m*78.4))/16"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "example",
+     "title": "Does it move?",
+     "q": "An 8 kg block is at rest on rough level ground with $\\mu=0.4$. It is pushed horizontally, first with 20 N and then with 45 N. For each push, find the friction and the acceleration. For the first, also find the magnitude of the contact force.",
+     "start": "Work out the limit $\\mu R$ first. Then compare the push with it.",
+     "lines": [
+      {
+       "w": "R=8g=78.4\\text{ N},\\qquad \\mu R=0.4\\times78.4=31.36\\text{ N}",
+       "kind": "math",
+       "why": "Only the weight and $R$ are vertical, so they balance. Friction can be at most 31.36 N."
+      },
+      {
+       "w": "Push of 20 N: $20<31.36$, so the block stays at rest. The friction is 20 N and the acceleration is 0.",
+       "kind": "text",
+       "why": "Friction takes the value needed for balance, not the maximum."
+      },
+      {
+       "w": "\\sqrt{78.4^2+20^2}=80.91\\ldots=80.9\\text{ N}",
+       "kind": "math",
+       "why": "The ground pushes up with 78.4 N and sideways with 20 N. Combine them."
+      },
+      {
+       "w": "Push of 45 N: $45>31.36$, so the block slides. The friction is 31.36 N.",
+       "kind": "text",
+       "why": "Friction has reached its limit."
+      },
+      {
+       "w": "45-31.36=8a\\;\\Rightarrow\\;a=1.705=1.71\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "$F=ma$ along the ground, to 3 significant figures."
+      }
+     ],
+     "answer": "20 N and 0, with a contact force of 80.9 N. Then 31.4 N and 1.71 m s⁻²",
+     "check": "The first friction is below the limit, and the second equals it."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $F=\\mu R$ for every rough surface.",
+     "right": "Use $F=\\mu R$ only when the object is sliding or on the point of sliding.",
+     "why": "In the example the friction was 20 N while $\\mu R$ was 31.36 N."
+    },
+    {
+     "k": "beyond",
+     "t": "$F\\le\\mu R$ is a good approximation, not an exact law. Real surfaces often need slightly more force to start sliding than to keep sliding, so they have two coefficients. This course uses one value of $\\mu$ for both, and ignores any effect of speed."
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "title": "Staying still on a rough surface",
+   "codes": [
+    "3.03u",
+    "3.03t",
+    "3.03m"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An object stays at rest if the friction needed to balance the other forces is no more than the friction available. So every question of this kind compares two things: the friction needed, and $\\mu R$."
+    },
+    {
+     "k": "steps",
+     "title": "Rough and at rest",
+     "items": [
+      "Draw every force. For the direction of friction, ask which way the object would slide without it. Friction points the other way.",
+      "At right angles to the surface: balance the forces to find $R$.",
+      "Along the surface: balance the forces to find $F$. This is an equation with an equals sign.",
+      "Then use $F\\le\\mu R$. If the words are \"limiting equilibrium\", \"on the point of sliding\" or \"about to slip\", use $F=\\mu R$."
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "When will a block stay on a slope by itself?",
+     "lines": [
+      {
+       "w": "R=mg\\cos\\theta",
+       "kind": "math",
+       "why": "Balance at right angles to the slope."
+      },
+      {
+       "w": "F=mg\\sin\\theta",
+       "kind": "math",
+       "why": "Balance along the slope. The block would slide down, so friction acts up."
+      },
+      {
+       "w": "mg\\sin\\theta\\le\\mu mg\\cos\\theta",
+       "kind": "math",
+       "why": "Friction needed is at most friction available."
+      },
+      {
+       "w": "\\tan\\theta\\le\\mu",
+       "kind": "math",
+       "why": "Divide by $mg\\cos\\theta$. It is positive for a slope less than $90^\\circ$, so the inequality keeps its direction. The mass does not matter."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This result needs the weight, the reaction and friction to be the only forces. With any other force, start again from the four steps."
+    },
+    {
+     "k": "example",
+     "title": "The least and greatest force",
+     "q": "A 6 kg block is on a slope at $35^\\circ$ to the horizontal, with $\\mu=0.3$. A force $P$ acts on it up the slope. Find the least and greatest values of $P$ for which it stays at rest.",
+     "start": "With $P$ too small the block slides down. With $P$ too large it slides up. So there are two limiting cases, and friction points opposite ways in them.",
+     "lines": [
+      {
+       "w": "R=6g\\cos35^\\circ=48.166\\ldots",
+       "kind": "math",
+       "why": "Balance at right angles to the slope. $P$ lies along the slope, so $R$ is the same in both cases."
+      },
+      {
+       "w": "\\mu R=0.3\\times48.166\\ldots=14.449\\ldots",
+       "kind": "math",
+       "why": "The greatest friction available."
+      },
+      {
+       "w": "6g\\sin35^\\circ=33.726\\ldots",
+       "kind": "math",
+       "why": "The part of the weight down the slope."
+      },
+      {
+       "w": "\\text{Least: }P+14.449\\ldots=33.726\\ldots\\;\\Rightarrow\\;P=19.27\\ldots",
+       "kind": "math",
+       "why": "About to slide down, so friction acts up the slope and helps $P$."
+      },
+      {
+       "w": "\\text{Greatest: }P=33.726\\ldots+14.449\\ldots=48.17\\ldots",
+       "kind": "math",
+       "why": "About to slide up, so friction acts down the slope and helps the weight."
+      }
+     ],
+     "answer": "Least 19.3 N, greatest 48.2 N",
+     "check": "Halfway between them is 33.7 N, where no friction is needed at all."
+    },
+    {
+     "k": "text",
+     "t": "Add the two limiting equations and friction cancels: least $P$ plus greatest $P$ equals $2mg\\sin\\theta$. So if you are told both forces, you can find the angle without knowing $\\mu$. This works because $P$ lies along the slope, so $R$ and $\\mu R$ are the same both times."
+    },
+    {
+     "k": "graph",
+     "title": "Friction on a slope can point either way",
+     "t": "This is the block from the example. Drag P. Friction is drawn as positive when it acts up the slope. It falls to zero, then changes direction. At each flat end the block is sliding.",
+     "x": [
+      0,
+      70
+     ],
+     "y": [
+      -20,
+      20
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "force P up the slope (N)",
+       "min": 0,
+       "max": 70,
+       "step": 1,
+       "value": 20
+      }
+     ],
+     "curves": [
+      {
+       "y": "(abs(33.726-x+14.45)-abs(33.726-x-14.45))/2",
+       "label": "friction up the slope"
+      }
+     ],
+     "points": [
+      {
+       "x": "p",
+       "y": "(abs(33.726-p+14.45)-abs(33.726-p-14.45))/2",
+       "label": "friction now"
+      }
+     ],
+     "read": [
+      {
+       "label": "friction, positive up the slope (N)",
+       "value": "(abs(33.726-p+14.45)-abs(33.726-p-14.45))/2"
+      },
+      {
+       "label": "resultant force up the slope (N)",
+       "value": "p-33.726+(abs(33.726-p+14.45)-abs(33.726-p-14.45))/2"
+      }
+     ],
+     "arrows": []
+    },
+    {
+     "k": "example",
+     "title": "A horizontal push on a rough slope",
+     "q": "A 4 kg block is on a slope at angle $\\theta$, where $\\tan\\theta=\\tfrac34$ and $\\mu=0.5$. A horizontal force $H$ pushes it towards the slope. Find the least $H$ that keeps it at rest.",
+     "start": "Least means the block is about to slide down. So friction is at its limit and acts up the slope. $H$ has a part in both directions.",
+     "lines": [
+      {
+       "w": "R=4g\\left(\\tfrac45\\right)+H\\left(\\tfrac35\\right)=31.36+0.6H",
+       "kind": "math",
+       "why": "At right angles to the slope. The weight and $H$ both press in. Here $\\sin\\theta=\\tfrac35$ and $\\cos\\theta=\\tfrac45$."
+      },
+      {
+       "w": "F+0.8H=4g\\left(\\tfrac35\\right)=23.52",
+       "kind": "math",
+       "why": "Along the slope: up equals down. The part of $H$ up the slope is $H\\cos\\theta$."
+      },
+      {
+       "w": "F=0.5(31.36+0.6H)=15.68+0.3H",
+       "kind": "math",
+       "why": "Limiting, so $F=\\mu R$. $R$ still contains $H$."
+      },
+      {
+       "w": "15.68+0.3H+0.8H=23.52",
+       "kind": "math",
+       "why": "Put this $F$ into the equation along the slope. $H$ is now the only unknown."
+      },
+      {
+       "w": "1.1H=7.84\\;\\Rightarrow\\;H=7.127\\ldots=7.13\\text{ N}",
+       "kind": "math",
+       "why": "Collect the $H$ terms, then divide by 1.1."
+      }
+     ],
+     "answer": "7.13 N",
+     "check": "With $H=7.127$: $R=35.64$, $F=17.82$, and $17.82+5.70=23.52$."
+    },
+    {
+     "k": "text",
+     "t": "When the answer is given, show the full expression or at least one more figure than the given answer. Here that means writing 7.127… before 7.13."
+    },
+    {
+     "k": "example",
+     "title": "Where an inequality comes from",
+     "q": "A block of weight 30 N is on rough level ground with $\\mu=0.4$. A 20 N force pulls it at angle $\\theta$ above the horizontal and it stays at rest. Show that $5\\cos\\theta+2\\sin\\theta\\le3$.",
+     "start": "The block is at rest, so the forces balance exactly. The $\\le$ enters only through $F\\le\\mu R$.",
+     "lines": [
+      {
+       "w": "F=20\\cos\\theta",
+       "kind": "math",
+       "why": "Horizontally. Friction equals the forward part of the pull. This is an equation, not an inequality."
+      },
+      {
+       "w": "R=30-20\\sin\\theta",
+       "kind": "math",
+       "why": "Vertically. The pull lifts. The weight is already in newtons, so do not multiply by $g$."
+      },
+      {
+       "w": "F\\le\\mu R\\;\\Rightarrow\\;20\\cos\\theta\\le0.4(30-20\\sin\\theta)",
+       "kind": "math",
+       "why": "It is at rest, so the friction needed is no more than the limit."
+      },
+      {
+       "w": "20\\cos\\theta\\le12-8\\sin\\theta",
+       "kind": "math",
+       "why": "Multiply out."
+      },
+      {
+       "w": "20\\cos\\theta+8\\sin\\theta\\le12",
+       "kind": "math",
+       "why": "Add $8\\sin\\theta$ to both sides."
+      },
+      {
+       "w": "5\\cos\\theta+2\\sin\\theta\\le3",
+       "kind": "math",
+       "why": "Divide by 4, which is positive."
+      }
+     ],
+     "answer": "$5\\cos\\theta+2\\sin\\theta\\le3$, as required",
+     "check": "At $\\theta=0$ it says $5\\le3$, which is false. A level pull of 20 N does beat the limit of 12 N."
+    },
+    {
+     "k": "example",
+     "title": "The steepest slope",
+     "q": "A block of weight $W$ is on a slope at angle $\\theta$ with $\\mu=\\tfrac12$. A horizontal force $\\tfrac14W$ pushes it towards the slope. Find the greatest value of $\\tan\\theta$ for which it does not slide down.",
+     "start": "On the steepest slope the block is about to slide down, so friction acts up. Write both balance equations, then turn sin and cos into tan.",
+     "lines": [
+      {
+       "w": "F=W\\sin\\theta-\\tfrac14W\\cos\\theta",
+       "kind": "math",
+       "why": "Along the slope. The push holds up part of the weight, so less friction is needed."
+      },
+      {
+       "w": "R=W\\cos\\theta+\\tfrac14W\\sin\\theta",
+       "kind": "math",
+       "why": "At right angles to the slope. The push presses in."
+      },
+      {
+       "w": "W\\sin\\theta-\\tfrac14W\\cos\\theta\\le\\tfrac12\\left(W\\cos\\theta+\\tfrac14W\\sin\\theta\\right)",
+       "kind": "math",
+       "why": "Use $F\\le\\mu R$."
+      },
+      {
+       "w": "8\\sin\\theta-2\\cos\\theta\\le4\\cos\\theta+\\sin\\theta",
+       "kind": "math",
+       "why": "Divide by $W$ and multiply every term by 8."
+      },
+      {
+       "w": "7\\sin\\theta\\le6\\cos\\theta",
+       "kind": "math",
+       "why": "Collect the sines on the left and the cosines on the right."
+      },
+      {
+       "w": "\\tan\\theta\\le\\tfrac67",
+       "kind": "math",
+       "why": "Divide by $7\\cos\\theta$, which is positive. Sine divided by cosine is tan."
+      }
+     ],
+     "answer": "$\\tfrac67$",
+     "check": "Without the push the limit would be $\\tan\\theta=\\tfrac12$. The push helps, so a steeper slope is possible."
+    },
+    {
+     "k": "example",
+     "title": "Proving a strict inequality",
+     "q": "A block of mass $m$ is on a rough slope where $\\sin\\theta=0.4$. A force $kmg$ acts up the slope, and the block is about to slide down. Show that $k<0.4$.",
+     "start": "The block is about to slide down, so friction really does act up the slope. That means its size is more than zero. Find $F$, then use that fact.",
+     "lines": [
+      {
+       "w": "F+kmg=0.4mg",
+       "kind": "math",
+       "why": "Balance along the slope."
+      },
+      {
+       "w": "F=(0.4-k)mg",
+       "kind": "math",
+       "why": "Make $F$ the subject."
+      },
+      {
+       "w": "The slope is rough and the block is about to slide down, so $F=\\mu R>0$.",
+       "kind": "text",
+       "why": "This is the reason the examiner needs to read. Without it there is no proof."
+      },
+      {
+       "w": "(0.4-k)mg>0\\;\\Rightarrow\\;k<0.4",
+       "kind": "math",
+       "why": "$mg$ is positive, so divide by it and keep the direction."
+      }
+     ],
+     "answer": "$k<0.4$, as required",
+     "check": "At $k=0.4$ no friction would be needed, so the block would not be about to slide."
+    },
+    {
+     "k": "trap",
+     "wrong": "Starting from $k=0.4$ and showing that friction is then zero.",
+     "right": "Start from $F>0$ and finish at $k<0.4$.",
+     "why": "Checking the boundary does not show which side of it is allowed. It also uses the result to prove itself."
+    }
+   ]
+  },
+  {
+   "id": "sliding",
+   "title": "Sliding on a rough surface",
+   "codes": [
+    "3.03v",
+    "3.03e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Once an object slides, friction equals $\\mu R$ and acts against the motion. The forces are then constant, so the acceleration is constant. That is why the constant acceleration formulae can be used. They are in the booklet."
+    },
+    {
+     "k": "steps",
+     "title": "Rough and moving",
+     "items": [
+      "Draw every force, with friction opposite to the motion.",
+      "At right angles to the surface: balance to find $R$.",
+      "Friction is $\\mu R$.",
+      "Along the surface: resultant force $=ma$.",
+      "If the question has a time, a speed or a distance, link it to $a$ with a constant acceleration formula. You can go from the forces to the motion, or back from the motion to a force or $\\mu$."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Pulled along level ground",
+     "q": "A 10 kg sack is pulled along rough level ground by a 60 N force at $30^\\circ$ above the horizontal. The coefficient of friction is 0.35. Find its acceleration.",
+     "start": "Friction depends on $R$, and the pull changes $R$. So find $R$ first.",
+     "lines": [
+      {
+       "w": "R+60\\sin30^\\circ=10g\\;\\Rightarrow\\;R=98-30=68",
+       "kind": "math",
+       "why": "Vertically the forces balance. The pull holds up 30 N."
+      },
+      {
+       "w": "F=0.35\\times68=23.8\\text{ N}",
+       "kind": "math",
+       "why": "It is sliding, so $F=\\mu R$."
+      },
+      {
+       "w": "60\\cos30^\\circ-23.8=10a",
+       "kind": "math",
+       "why": "$F=ma$ horizontally. Friction opposes the motion."
+      },
+      {
+       "w": "a=\\frac{51.961\\ldots-23.8}{10}=2.816\\ldots=2.82\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Divide by the mass."
+      }
+     ],
+     "answer": "2.82 m s⁻²",
+     "check": "The forward part of the pull, 52.0 N, is more than 23.8 N, so it does speed up."
+    },
+    {
+     "k": "text",
+     "t": "On level ground with no other horizontal force, $-\\mu mg=ma$, so a sliding object slows down at $\\mu g$."
+    },
+    {
+     "k": "example",
+     "title": "Up a rough slope and back",
+     "q": "A particle is projected at 5 m s⁻¹ up a line of greatest slope of a rough plane. The angle of the plane is $\\theta$, where $\\tan\\theta=\\tfrac5{12}$, and $\\mu=0.2$. Find how far it goes, show that it slides back, and find its speed when it returns to the start.",
+     "start": "The motion has two stages. Going up, friction acts down the slope. Coming back, friction acts up it. The forces change, so the acceleration changes. The hypotenuse is 13, so $\\sin\\theta=\\tfrac5{13}$ and $\\cos\\theta=\\tfrac{12}{13}$.",
+     "lines": [
+      {
+       "w": "R=mg\\cos\\theta=\\tfrac{12}{13}mg,\\qquad \\mu R=\\tfrac{2.4}{13}mg",
+       "kind": "math",
+       "why": "Balance at right angles to the slope. The mass is not given, so call it $m$."
+      },
+      {
+       "w": "\\text{Up: }-\\tfrac5{13}mg-\\tfrac{2.4}{13}mg=ma",
+       "kind": "math",
+       "why": "Up the slope is positive. Part of the weight and friction both act down it. Nothing pushes the particle after it is projected."
+      },
+      {
+       "w": "a=-\\tfrac{7.4}{13}g=-5.578\\ldots",
+       "kind": "math",
+       "why": "Divide by $m$. Negative means it slows down."
+      },
+      {
+       "w": "0^2=5^2+2(-5.578\\ldots)s\\;\\Rightarrow\\;s=2.240\\ldots=2.24\\text{ m}",
+       "kind": "math",
+       "why": "At the highest point $v=0$. Use $v^2=u^2+2as$, since the time is not wanted."
+      },
+      {
+       "w": "At the top the weight pulls it down the slope with $\\tfrac5{13}mg$. The greatest friction is $\\tfrac{2.4}{13}mg$, which is less. So it slides back.",
+       "kind": "text",
+       "why": "It stops for an instant. To see if it stays, compare the friction needed with the friction available."
+      },
+      {
+       "w": "\\text{Down: }\\tfrac5{13}mg-\\tfrac{2.4}{13}mg=ma\\;\\Rightarrow\\;a=\\tfrac{2.6}{13}g=1.96",
+       "kind": "math",
+       "why": "Down the slope is now positive. Friction has turned round."
+      },
+      {
+       "w": "v^2=0^2+2(1.96)(2.240\\ldots)\\;\\Rightarrow\\;v=2.963\\ldots=2.96\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "It starts from rest and covers the same distance."
+      }
+     ],
+     "answer": "It goes 2.24 m up and returns at 2.96 m s⁻¹",
+     "check": "It comes back slower than it left. Friction acted against the motion both ways."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the same acceleration for the way up and the way down.",
+     "right": "Write a new $F=ma$ for each stage.",
+     "why": "Friction changes direction when the motion does."
+    },
+    {
+     "k": "example",
+     "title": "Finding the coefficient from the motion",
+     "q": "A particle is released from rest on a rough slope at $40^\\circ$ to the horizontal. It slides 3 m in 1.5 s. Find $\\mu$.",
+     "start": "Time and distance give the acceleration. The acceleration gives the friction, and friction gives $\\mu$.",
+     "lines": [
+      {
+       "w": "3=0+\\tfrac12a(1.5)^2\\;\\Rightarrow\\;a=\\frac{3}{1.125}=2.666\\ldots",
+       "kind": "math",
+       "why": "Use $s=ut+\\tfrac12at^2$ with $u=0$. Do not divide 3 by 1.5. That is the average speed."
+      },
+      {
+       "w": "mg\\sin40^\\circ-\\mu mg\\cos40^\\circ=ma",
+       "kind": "math",
+       "why": "$F=ma$ down the slope, with $R=mg\\cos40^\\circ$."
+      },
+      {
+       "w": "9.8\\sin40^\\circ-9.8\\mu\\cos40^\\circ=2.666\\ldots",
+       "kind": "math",
+       "why": "Divide every term by $m$ and put in the numbers."
+      },
+      {
+       "w": "\\mu=\\frac{9.8\\sin40^\\circ-2.666\\ldots}{9.8\\cos40^\\circ}=0.4838\\ldots=0.484",
+       "kind": "math",
+       "why": "Rearrange for $\\mu$."
+      }
+     ],
+     "answer": "0.484",
+     "check": "It does slide, so $\\mu$ should be less than $\\tan40^\\circ=0.839$. It is."
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Objects joined by a string over a pulley",
+   "codes": [
+    "3.03o"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Three assumptions are built into these questions. An inextensible string does not stretch, so both objects have the same speed and the same size of acceleration. A light string has no mass, and a smooth pulley has no friction. Together those two make the tension the same all along the string."
+    },
+    {
+     "k": "steps",
+     "title": "Joined objects",
+     "items": [
+      "Decide which way the system moves. Compare the force pulling one way with the force pulling the other way, leaving out friction.",
+      "Draw each object separately, with an arrow for its acceleration. Put friction against its motion.",
+      "Write $F=ma$ for each object on its own, taking its own direction of motion as positive.",
+      "Find $R$ and friction for each object on a rough surface.",
+      "Add the equations. The tensions cancel, and you can find $a$. Put $a$ back to find $T$."
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "One on a slope, one hanging",
+     "t": "A has mass 3 kg on a 30° slope with μ = 0.25. Change the mass of B. A light B lets A slide down, a heavy B pulls A up, and in between nothing moves. Watch friction change direction. Only the forces along the slope and the string are drawn, and friction is drawn to a larger scale.",
+     "x": [
+      -2,
+      13
+     ],
+     "y": [
+      -3,
+      8
+     ],
+     "params": [
+      {
+       "name": "b",
+       "label": "mass of B (kg)",
+       "min": 0.2,
+       "max": 6,
+       "step": 0.1,
+       "value": 4
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "t*tan(pi/6)",
+       "t": [
+        0,
+        9
+       ],
+       "label": "slope",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "t*tan(pi/6)+0.5",
+       "t": [
+        5,
+        9
+       ],
+       "label": "string",
+       "color": "mute"
+      },
+      {
+       "px": "9.8+0*t",
+       "py": "t",
+       "t": [
+        1,
+        5.25
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "9.3+0.5*cos(t)",
+       "py": "5.25+0.5*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ],
+       "label": "pulley",
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "5",
+       "y": "5*tan(pi/6)+0.5",
+       "label": "A"
+      },
+      {
+       "x": "9.8",
+       "y": "1",
+       "label": "B"
+      }
+     ],
+     "read": [
+      {
+       "label": "acceleration, positive when A goes up the slope (m/s²)",
+       "value": "(b*9.8-14.7-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2)/(b+3)"
+      },
+      {
+       "label": "friction on A, positive down the slope (N)",
+       "value": "(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2"
+      },
+      {
+       "label": "tension (N)",
+       "value": "b*(9.8-(b*9.8-14.7-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2)/(b+3))"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "5",
+       "y": "5*tan(pi/6)+0.5",
+       "dx": "b*(9.8-(b*9.8-14.7-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2)/(b+3))/12*cos(pi/6)",
+       "dy": "b*(9.8-(b*9.8-14.7-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2)/(b+3))/12*sin(pi/6)",
+       "label": "T"
+      },
+      {
+       "x": "5",
+       "y": "5*tan(pi/6)+0.5",
+       "dx": "-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2/4*cos(pi/6)",
+       "dy": "-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2/4*sin(pi/6)",
+       "label": "friction"
+      },
+      {
+       "x": "9.8",
+       "y": "1",
+       "dx": "0",
+       "dy": "b*(9.8-(b*9.8-14.7-(abs(b*9.8-14.7+6.365)-abs(b*9.8-14.7-6.365))/2)/(b+3))/12",
+       "label": "T"
+      },
+      {
+       "x": "9.8",
+       "y": "1",
+       "dx": "0",
+       "dy": "-b*9.8/16",
+       "label": "weight of B"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "One on a slope, one hanging",
+     "q": "$A$ has mass 3 kg and is on a rough slope at $30^\\circ$, with $\\mu=0.25$. A light string runs up the slope from $A$, over a smooth pulley at the top, to $B$ of mass 4 kg, which hangs freely. The system is released from rest. Find the acceleration and the tension.",
+     "start": "First the direction. $B$ pulls with $4g=39.2$ N. The weight of $A$ pulls back along the slope with $3g\\sin30^\\circ=14.7$ N. So $B$ falls and $A$ goes up, if friction allows it.",
+     "lines": [
+      {
+       "w": "R=3g\\cos30^\\circ=25.461\\ldots,\\quad F=0.25R=6.365\\ldots",
+       "kind": "math",
+       "why": "For $A$, balance at right angles to the slope. The difference $39.2-14.7=24.5$ is more than this, so the system does move and $F=\\mu R$."
+      },
+      {
+       "w": "A:\\quad T-14.7-6.365\\ldots=3a",
+       "kind": "math",
+       "why": "Up the slope is positive. $A$ moves up, so friction acts down."
+      },
+      {
+       "w": "B:\\quad 39.2-T=4a",
+       "kind": "math",
+       "why": "Down is positive for $B$. The size of $a$ is the same because the string does not stretch."
+      },
+      {
+       "w": "39.2-14.7-6.365\\ldots=7a",
+       "kind": "math",
+       "why": "Add the equations. $T$ and $-T$ cancel."
+      },
+      {
+       "w": "a=2.590\\ldots=2.59\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Divide by 7."
+      },
+      {
+       "w": "T=39.2-4(2.590\\ldots)=28.83\\ldots=28.8\\text{ N}",
+       "kind": "math",
+       "why": "Use the equation for $B$, with the unrounded $a$."
+      }
+     ],
+     "answer": "2.59 m s⁻² and 28.8 N",
+     "check": "$B$ speeds up downwards, so $T$ should be less than its weight, 39.2 N. It is."
+    },
+    {
+     "k": "trap",
+     "wrong": "Applying $F=ma$ to the whole system in one line, with forces or masses missing.",
+     "right": "Write one equation for each object.",
+     "why": "Each object's equation uses only its own mass and the forces that act on it. Then adding the equations is safe."
+    },
+    {
+     "k": "example",
+     "title": "About to slip, with an exact answer",
+     "q": "$A$, of mass $2m$, is on a rough slope at $60^\\circ$. A light string over a smooth pulley at the top joins it to $B$, of mass $m$, which hangs freely. $A$ is on the point of sliding down. Find the exact value of $\\mu$.",
+     "start": "Nothing is moving, so every force balances. $A$ is about to slide down, so friction acts up the slope and $F=\\mu R$.",
+     "lines": [
+      {
+       "w": "B:\\quad T=mg",
+       "kind": "math",
+       "why": "A hanging object at rest gives the tension at once."
+      },
+      {
+       "w": "A:\\quad R=2mg\\cos60^\\circ=mg",
+       "kind": "math",
+       "why": "Balance at right angles to the slope, with $\\cos60^\\circ=\\tfrac12$."
+      },
+      {
+       "w": "A:\\quad T+F=2mg\\sin60^\\circ=\\sqrt3\\,mg",
+       "kind": "math",
+       "why": "Along the slope, up equals down. $\\sin60^\\circ=\\tfrac{\\sqrt3}2$."
+      },
+      {
+       "w": "mg+\\mu mg=\\sqrt3\\,mg",
+       "kind": "math",
+       "why": "Put in $T$ and $F=\\mu R$."
+      },
+      {
+       "w": "\\mu=\\sqrt3-1",
+       "kind": "math",
+       "why": "Divide every term by $mg$, which is not zero, then subtract 1."
+      }
+     ],
+     "answer": "$\\mu=\\sqrt3-1$",
+     "check": "This is about 0.73, which is positive and sensible. The word exact means leave the surd."
+    },
+    {
+     "k": "text",
+     "t": "If both objects are on slopes, nothing new is needed. Give each object its own angle, its own $R$ and its own direction. The tension still pulls each one towards the pulley."
+    },
+    {
+     "k": "text",
+     "t": "When a hanging object lands, its string goes slack. When a string breaks, it pulls on nothing. Either way the tension becomes zero. The speed does not jump at that moment, but the forces have changed. So write a new $F=ma$ with no $T$, and use the new acceleration."
+    },
+    {
+     "k": "example",
+     "title": "After the hanging object lands",
+     "q": "In the last example, $B$ starts 0.5 m above the ground and does not bounce. $A$ does not reach the pulley. Find how much further $A$ moves up the slope after $B$ lands.",
+     "start": "Two stages. In the first, use $a=2.590\\ldots$ to find the speed when $B$ lands. In the second, there is no tension.",
+     "lines": [
+      {
+       "w": "v^2=0^2+2(2.590\\ldots)(0.5)=2.590\\ldots",
+       "kind": "math",
+       "why": "Both objects move 0.5 m while the string is tight."
+      },
+      {
+       "w": "-14.7-6.365\\ldots=3a\\;\\Rightarrow\\;a=-7.021\\ldots",
+       "kind": "math",
+       "why": "New $F=ma$ for $A$, up the slope positive. $A$ is still moving up, so friction still acts down. $T$ has gone."
+      },
+      {
+       "w": "0=2.590\\ldots+2(-7.021\\ldots)s",
+       "kind": "math",
+       "why": "$A$ stops for an instant, so $v=0$. The start of this stage has $u^2=2.590\\ldots$"
+      },
+      {
+       "w": "s=\\frac{2.590\\ldots}{14.043\\ldots}=0.1844\\ldots=0.184\\text{ m}",
+       "kind": "math",
+       "why": "Rearrange for $s$."
+      }
+     ],
+     "answer": "0.184 m",
+     "check": "It slows at about 7 m s⁻² from about 1.6 m s⁻¹, so a short distance is right."
+    },
+    {
+     "k": "example",
+     "title": "Too many letters",
+     "q": "$P$, of mass 4 kg, slides down a rough slope at angle $\\theta$, where $\\sin\\theta=\\tfrac35$. A light string over a smooth pulley at the top joins it to $Q$, of mass 1 kg, on a rough level table. The coefficient of friction for $Q$ is $\\tfrac45$ of that for $P$. Find the tension in terms of $g$.",
+     "start": "Let the coefficient for $P$ be $\\mu$, so for $Q$ it is $\\tfrac45\\mu$. There are three unknowns, $T$, $a$ and $\\mu$, but only two equations. Look for a way to remove $a$ and $\\mu$ together.",
+     "lines": [
+      {
+       "w": "P:\\quad R_P=4g\\left(\\tfrac45\\right)=3.2g,\\quad \\text{friction}=3.2\\mu g",
+       "kind": "math",
+       "why": "At right angles to the slope, with $\\cos\\theta=\\tfrac45$."
+      },
+      {
+       "w": "4g\\left(\\tfrac35\\right)-3.2\\mu g-T=4a\\quad(1)",
+       "kind": "math",
+       "why": "$P$ moves down the slope. Friction and tension act up it."
+      },
+      {
+       "w": "Q:\\quad R_Q=g,\\quad \\text{friction}=0.8\\mu g",
+       "kind": "math",
+       "why": "On a level table the reaction equals the weight. The mass is 1 kg."
+      },
+      {
+       "w": "T-0.8\\mu g=a\\quad(2)",
+       "kind": "math",
+       "why": "The tension pulls $Q$ towards the pulley."
+      },
+      {
+       "w": "4T-3.2\\mu g=4a\\quad(3)",
+       "kind": "math",
+       "why": "Multiply (2) by 4. Now both the $a$ term and the $\\mu$ term match (1)."
+      },
+      {
+       "w": "2.4g-3.2\\mu g-T=4T-3.2\\mu g",
+       "kind": "math",
+       "why": "The right-hand sides of (1) and (3) are equal, so the left-hand sides are."
+      },
+      {
+       "w": "2.4g=5T\\;\\Rightarrow\\;T=0.48g",
+       "kind": "math",
+       "why": "Add $3.2\\mu g$ to both sides, and $a$ and $\\mu$ have both gone."
+      }
+     ],
+     "answer": "$T=0.48g$",
+     "check": "If there were no friction at all, $2.4g-T=4T$ gives the same $T$, as it should when $\\mu$ cancels."
+    },
+    {
+     "k": "example",
+     "title": "Two strings",
+     "q": "$B$, of mass 5 kg, is on a rough level table with coefficient of friction $\\mu$. Two strings leave opposite sides of $B$ and pass over smooth pulleys at the table's edges. One holds $A$, of mass 2 kg, and the other holds $C$, of mass 6 kg. Both hang freely. The system is released and moves. Show that $a<\\tfrac4{13}g$.",
+     "start": "Two strings are different strings, so they have different tensions, $T_1$ and $T_2$. $C$ is heavier than $A$, so $C$ falls. Find an equation for $a$ first, and leave the inequality until the end.",
+     "lines": [
+      {
+       "w": "A:\\quad T_1-2g=2a",
+       "kind": "math",
+       "why": "$A$ rises."
+      },
+      {
+       "w": "C:\\quad 6g-T_2=6a",
+       "kind": "math",
+       "why": "$C$ falls."
+      },
+      {
+       "w": "B:\\quad T_2-T_1-5\\mu g=5a",
+       "kind": "math",
+       "why": "$B$ moves towards $C$. Its reaction is $5g$, so friction is $5\\mu g$ against the motion."
+      },
+      {
+       "w": "4g-5\\mu g=13a",
+       "kind": "math",
+       "why": "Add all three. Both tensions cancel."
+      },
+      {
+       "w": "The table is rough, so $\\mu>0$ and $5\\mu g>0$.",
+       "kind": "text",
+       "why": "The inequality has to come from a fact. Write the fact down."
+      },
+      {
+       "w": "13a=4g-5\\mu g<4g\\;\\Rightarrow\\;a<\\tfrac4{13}g",
+       "kind": "math",
+       "why": "Taking away a positive amount leaves less. Then divide by 13."
+      }
+     ],
+     "answer": "$a<\\tfrac4{13}g$, as required",
+     "check": "Setting $\\mu=0$ would give exactly $\\tfrac4{13}g$, so friction can only make it smaller."
+    },
+    {
+     "k": "derive",
+     "title": "The force of a string on its pulley",
+     "lines": [
+      {
+       "w": "The string pulls on the pulley with a force $T$ along each of its two straight parts. Let $\\phi$ be the angle between those parts.",
+       "kind": "text",
+       "why": "The string is in contact with the pulley, so it exerts a force on it."
+      },
+      {
+       "w": "R^2=T^2+T^2+2T^2\\cos\\phi=2T^2(1+\\cos\\phi)",
+       "kind": "math",
+       "why": "The formula for two forces with the angle $\\phi$ between them."
+      },
+      {
+       "w": "R=2T\\cos\\tfrac12\\phi",
+       "kind": "math",
+       "why": "Use $1+\\cos\\phi=2\\cos^2\\tfrac12\\phi$, then take the square root."
+      },
+      {
+       "w": "It acts along the line that cuts the angle in half.",
+       "kind": "text",
+       "why": "The two pulls are equal, so neither side is favoured."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In the first example, one part runs down a $30^\\circ$ slope and the other hangs straight down. The angle between them is $60^\\circ$, so the force on the pulley is $2(28.83\\ldots)\\cos30^\\circ=49.9$ N."
+    }
+   ]
+  },
+  {
+   "id": "stacked",
+   "title": "One block on top of another",
+   "codes": [
+    "3.03l",
+    "3.03u"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Newton's third law",
+     "tex": "\\text{If }A\\text{ exerts a force on }B\\text{, then }B\\text{ exerts an equal and opposite force on }A",
+     "t": "This is a law. For rough surfaces it applies to both parts of the contact force: the normal part and the friction.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "So when an upper block slides forwards over a lower one, the lower block drags it back. The upper block drags the lower one forwards with an equal force. The upper block also presses down on the lower one."
+    },
+    {
+     "k": "text",
+     "t": "Take one block at a time. List only the forces that touch that block, and its weight. A string tied to the lower block does not act on the upper block."
+    },
+    {
+     "k": "graph",
+     "title": "Equal and opposite friction",
+     "t": "The blocks are drawn apart so you can see each one's forces. A is pulled to the right on top of B, and B is held by friction from the ground. Friction between the blocks can be at most 9 N. Whatever it is on A, it is the same on B the other way.",
+     "x": [
+      -9,
+      9
+     ],
+     "y": [
+      -3,
+      8
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "pull on A (N)",
+       "min": 0,
+       "max": 18,
+       "step": 1,
+       "value": 12
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "3.5+0*t",
+       "t": [
+        -2,
+        2
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "2+0*t",
+       "t": [
+        -3,
+        3
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "-1+0*t",
+       "t": [
+        -6,
+        6
+       ],
+       "label": "ground",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "5.5+0*t",
+       "t": [
+        -2,
+        2
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "-2+0*t",
+       "py": "t",
+       "t": [
+        3.5,
+        5.5
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "2+0*t",
+       "py": "t",
+       "t": [
+        3.5,
+        5.5
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "-3+0*t",
+       "py": "t",
+       "t": [
+        -1,
+        2
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "3+0*t",
+       "py": "t",
+       "t": [
+        -1,
+        2
+       ],
+       "label": "",
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "4.5",
+       "label": "A, 2 kg"
+      },
+      {
+       "x": "0",
+       "y": "0.8",
+       "label": "B, 5 kg"
+      }
+     ],
+     "read": [
+      {
+       "label": "friction between the blocks (N)",
+       "value": "(p+9-abs(p-9))/2"
+      },
+      {
+       "label": "acceleration of A (m/s²)",
+       "value": "(p-9+abs(p-9))/4"
+      },
+      {
+       "label": "resultant force on B (N)",
+       "value": "0"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "4.5",
+       "dx": "p/2.5",
+       "dy": "0",
+       "label": "pull"
+      },
+      {
+       "x": "0",
+       "y": "3.6",
+       "dx": "-(p+9-abs(p-9))/5",
+       "dy": "0",
+       "label": "friction from B"
+      },
+      {
+       "x": "0",
+       "y": "1.9",
+       "dx": "(p+9-abs(p-9))/5",
+       "dy": "0",
+       "label": "friction from A"
+      },
+      {
+       "x": "0",
+       "y": "-0.8",
+       "dx": "-(p+9-abs(p-9))/5",
+       "dy": "0",
+       "label": "friction from the ground"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Sliding over a block at rest",
+     "q": "Block $A$, of mass 2 kg, is on block $B$, of mass 5 kg, which is on rough level ground. A horizontal force of 12 N pulls $A$. $A$ slides over $B$ with acceleration 1.5 m s⁻², and $B$ stays at rest. Find the coefficient of friction between the blocks, and the least possible coefficient between $B$ and the ground.",
+     "start": "Start with $A$, because its acceleration is known. That gives the friction between the blocks. Then the third law carries it over to $B$.",
+     "lines": [
+      {
+       "w": "A:\\quad 12-F=2(1.5)\\;\\Rightarrow\\;F=9\\text{ N}",
+       "kind": "math",
+       "why": "$F=ma$ for $A$. Friction from $B$ acts against its motion."
+      },
+      {
+       "w": "9=\\mu_1(2g)\\;\\Rightarrow\\;\\mu_1=\\frac{9}{19.6}=0.459\\ldots",
+       "kind": "math",
+       "why": "$A$ is sliding, so friction is at its limit. The reaction on $A$ is $2g$."
+      },
+      {
+       "w": "$A$ pushes $B$ forwards with 9 N and presses down on it with $2g$.",
+       "kind": "text",
+       "why": "Newton's third law, for both parts of the contact force."
+      },
+      {
+       "w": "B:\\quad F_G=9\\text{ N}",
+       "kind": "math",
+       "why": "$B$ is at rest, so friction from the ground balances the 9 N."
+      },
+      {
+       "w": "R_G=5g+2g=7g=68.6\\text{ N}",
+       "kind": "math",
+       "why": "The ground holds up $B$ and the downward push from $A$."
+      },
+      {
+       "w": "9\\le68.6\\mu_2\\;\\Rightarrow\\;\\mu_2\\ge0.131\\ldots",
+       "kind": "math",
+       "why": "$B$ stays at rest, so the friction needed is no more than the limit."
+      }
+     ],
+     "answer": "0.459 between the blocks, and at least 0.131 with the ground",
+     "check": "The pull of 12 N does not appear in the equations for $B$. Only the 9 N reaches it."
+    },
+    {
+     "k": "example",
+     "title": "Stacked on a slope",
+     "q": "Two blocks are on a slope at $25^\\circ$. The upper one, of mass 3 kg, slides down over the lower one with acceleration 2 m s⁻². The lower one has mass 8 kg, and $\\mu=0.5$ between it and the slope. Show that the lower block stays at rest.",
+     "start": "Find the greatest friction the slope can give the lower block. Then find the total force trying to move it down the slope, and compare them.",
+     "lines": [
+      {
+       "w": "3g\\sin25^\\circ-F=3(2)\\;\\Rightarrow\\;F=6.424\\ldots\\text{ N}",
+       "kind": "math",
+       "why": "The upper block, down the slope. Friction from the lower block acts up the slope on it."
+      },
+      {
+       "w": "So the upper block pushes the lower block down the slope with 6.424… N, and into the slope with $3g\\cos25^\\circ$.",
+       "kind": "text",
+       "why": "Newton's third law."
+      },
+      {
+       "w": "R=8g\\cos25^\\circ+3g\\cos25^\\circ=97.69\\ldots\\text{ N}",
+       "kind": "math",
+       "why": "The lower block does not leave the slope, so $R$ balances everything that presses in."
+      },
+      {
+       "w": "\\text{Greatest friction}=0.5\\times97.69\\ldots=48.8\\text{ N}",
+       "kind": "math",
+       "why": "This is $\\mu R$ for the lower block and the slope."
+      },
+      {
+       "w": "\\text{Force down the slope}=8g\\sin25^\\circ+6.424\\ldots=39.6\\text{ N}",
+       "kind": "math",
+       "why": "Its own weight, and friction from the upper block."
+      },
+      {
+       "w": "$39.6<48.8$, so friction can balance the force down the slope. The lower block stays at rest.",
+       "kind": "text",
+       "why": "Finish by comparing the two numbers and saying what follows."
+      }
+     ],
+     "answer": "It stays at rest, because 39.6 N is less than 48.8 N",
+     "check": "If any other force acts on the lower block, such as a pull, include its parts in both totals."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using only its own weight for the reaction under a lower block.",
+     "right": "Include the push from the block on top.",
+     "why": "The surface underneath has to hold up both."
+    }
+   ]
+  },
+  {
+   "id": "leaning",
+   "title": "Rods and ladders: balancing the forces",
+   "codes": [
+    "3.03m",
+    "3.03s",
+    "3.03u"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A rod or ladder at rest has balanced forces in every direction, exactly like a particle. What is new is where the forces act, and that needs moments, which are on their own page. Taking moments usually gives you one contact force. This section does the rest: finding the other forces, friction and $\\mu$ by resolving."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Where it touches",
+      "Force on the rod"
+     ],
+     "rows": [
+      [
+       "smooth ground or smooth wall",
+       "one force, at right angles to that surface"
+      ],
+      [
+       "rough ground or rough wall",
+       "a normal force at right angles to the surface, and friction along it"
+      ],
+      [
+       "resting on a smooth rail, peg or corner",
+       "one force, at right angles to the rod"
+      ],
+      [
+       "hinge",
+       "one force in an unknown direction: call its parts $X$ across and $Y$ up"
+      ],
+      [
+       "string or chain",
+       "a tension along the string, pulling away from the rod"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If a rod makes $40^\\circ$ with the horizontal, a force at right angles to it makes $40^\\circ$ with the vertical. This is the same fact as for the normal reaction on a slope. So its vertical part takes $\\cos40^\\circ$. If a rod stands on a slope, resolve along the slope and at right angles to it, as you would for a block."
+    },
+    {
+     "k": "graph",
+     "title": "The forces on a leaning beam",
+     "t": "A uniform beam of weight 90 N rests on a smooth rail three quarters of the way along it. Drag the angle. The rail's push N stays at right angles to the beam. At the foot, R and F balance whatever is left. The value of N comes from taking moments.",
+     "x": [
+      -5,
+      13
+     ],
+     "y": [
+      -2.5,
+      9.5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "angle of the beam above the horizontal (°)",
+       "min": 20,
+       "max": 65,
+       "step": 1,
+       "value": 40
+      }
+     ],
+     "curves": [
+      {
+       "px": "10*t*cos(a*pi/180)",
+       "py": "10*t*sin(a*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "label": "beam",
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "0*t",
+       "t": [
+        -4,
+        12
+       ],
+       "label": "ground",
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "7.5*cos(a*pi/180)",
+       "y": "7.5*sin(a*pi/180)",
+       "label": "rail"
+      }
+     ],
+     "read": [
+      {
+       "label": "N (N)",
+       "value": "60*cos(a*pi/180)"
+      },
+      {
+       "label": "R (N)",
+       "value": "90-60*cos(a*pi/180)^2"
+      },
+      {
+       "label": "F (N)",
+       "value": "60*cos(a*pi/180)*sin(a*pi/180)"
+      },
+      {
+       "label": "smallest μ that holds it",
+       "value": "60*cos(a*pi/180)*sin(a*pi/180)/(90-60*cos(a*pi/180)^2)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "5*cos(a*pi/180)",
+       "y": "5*sin(a*pi/180)",
+       "dx": "0",
+       "dy": "-3.6",
+       "label": "90 N"
+      },
+      {
+       "x": "7.5*cos(a*pi/180)",
+       "y": "7.5*sin(a*pi/180)",
+       "dx": "-2.4*cos(a*pi/180)*sin(a*pi/180)",
+       "dy": "2.4*cos(a*pi/180)^2",
+       "label": "N"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "3.6-2.4*cos(a*pi/180)^2",
+       "label": "R"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "2.4*cos(a*pi/180)*sin(a*pi/180)",
+       "dy": "0",
+       "label": "F"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Contact force at the ground",
+     "q": "A beam of weight 90 N makes $40^\\circ$ with the horizontal. Its lower end is on rough level ground, and it rests on a smooth rail higher up. Taking moments shows that the rail pushes the beam with 40 N. Find the magnitude and direction of the contact force at the ground.",
+     "start": "Rough ground gives two parts, $R$ up and $F$ along the ground. Find each by resolving, then put them back together.",
+     "lines": [
+      {
+       "w": "R+40\\cos40^\\circ=90\\;\\Rightarrow\\;R=59.35\\ldots",
+       "kind": "math",
+       "why": "Vertically. The rail's push is at right angles to the beam, so it is $40^\\circ$ from the vertical and helps to hold the beam up."
+      },
+      {
+       "w": "F=40\\sin40^\\circ=25.71\\ldots",
+       "kind": "math",
+       "why": "Horizontally. Friction balances the sideways part of the rail's push."
+      },
+      {
+       "w": "\\sqrt{59.35\\ldots^2+25.71\\ldots^2}=64.69\\ldots=64.7\\text{ N}",
+       "kind": "math",
+       "why": "The contact force is $R$ and $F$ together."
+      },
+      {
+       "w": "\\tan\\alpha=\\frac{25.71\\ldots}{59.35\\ldots}\\;\\Rightarrow\\;\\alpha=23.4^\\circ",
+       "kind": "math",
+       "why": "Let $\\alpha$ be the angle from the vertical. $F$ is opposite it and $R$ is next to it."
+      }
+     ],
+     "answer": "64.7 N at $23.4^\\circ$ to the upward vertical, leaning the way friction acts",
+     "check": "It is less than 90 N, because the rail holds up part of the weight."
+    },
+    {
+     "k": "trap",
+     "wrong": "Taking the reaction at the ground to be the whole weight.",
+     "right": "Resolve vertically and include every force with a vertical part.",
+     "why": "A sloping push, a sloping string or friction at a wall also holds up some of the weight."
+    },
+    {
+     "k": "example",
+     "title": "Limiting, with letters",
+     "q": "A beam of weight $5W$ makes $60^\\circ$ with the horizontal, with its foot on rough level ground and $\\mu=\\tfrac{\\sqrt3}4$. It rests on a smooth rail, and moments give the rail's push as $S=\\dfrac{4W}x$. The beam is in limiting equilibrium. Find $x$.",
+     "start": "Limiting means $F=\\mu R$ at the ground. So find $F$ and $R$ in terms of $S$, then replace $S$.",
+     "lines": [
+      {
+       "w": "F=S\\sin60^\\circ=\\frac{2\\sqrt3\\,W}x",
+       "kind": "math",
+       "why": "Horizontally. The push is $60^\\circ$ from the vertical."
+      },
+      {
+       "w": "R=5W-S\\cos60^\\circ=5W-\\frac{2W}x",
+       "kind": "math",
+       "why": "Vertically."
+      },
+      {
+       "w": "\\frac{2\\sqrt3\\,W}x=\\frac{\\sqrt3}4\\left(5W-\\frac{2W}x\\right)",
+       "kind": "math",
+       "why": "Put both into $F=\\mu R$. Keep the bracket."
+      },
+      {
+       "w": "\\frac8x=5-\\frac2x",
+       "kind": "math",
+       "why": "Divide both sides by $\\sqrt3\\,W$ and multiply by 4."
+      },
+      {
+       "w": "\\frac{10}x=5\\;\\Rightarrow\\;x=2",
+       "kind": "math",
+       "why": "Add $\\dfrac2x$ to both sides."
+      }
+     ],
+     "answer": "$x=2$",
+     "check": "Then $S=2W$, $F=\\sqrt3\\,W$ and $R=4W$, and $\\dfrac FR=\\dfrac{\\sqrt3}4$."
+    },
+    {
+     "k": "example",
+     "title": "Rough at both ends",
+     "q": "A ladder leans against a rough vertical wall on rough level ground. The total weight is 180 N. The coefficient of friction is $\\tfrac12$ at the ground and $\\tfrac14$ at the wall, and the ladder is on the point of slipping. Find all the contact forces.",
+     "start": "The foot is about to slide away from the wall and the top is about to slide down. So friction acts towards the wall at the foot, and upwards at the top. Both are at their limits.",
+     "lines": [
+      {
+       "w": "F_G=\\tfrac12R_G,\\qquad F_W=\\tfrac14R_W",
+       "kind": "math",
+       "why": "Limiting friction at both places, with the ground marked $G$ and the wall $W$."
+      },
+      {
+       "w": "R_W=F_G",
+       "kind": "math",
+       "why": "Horizontally. The wall pushes away from itself and the ground's friction pushes back."
+      },
+      {
+       "w": "R_G+F_W=180",
+       "kind": "math",
+       "why": "Vertically. Two forces hold the ladder up."
+      },
+      {
+       "w": "R_G=2F_G=2R_W",
+       "kind": "math",
+       "why": "Write everything in terms of $R_W$."
+      },
+      {
+       "w": "2R_W+\\tfrac14R_W=180\\;\\Rightarrow\\;R_W=80",
+       "kind": "math",
+       "why": "Put this into the vertical equation. $180\\div2.25=80$."
+      },
+      {
+       "w": "F_G=80,\\quad R_G=160,\\quad F_W=20",
+       "kind": "math",
+       "why": "Work back through the equations."
+      }
+     ],
+     "answer": "Ground: 160 N up and 80 N towards the wall. Wall: 80 N outwards and 20 N up",
+     "check": "$160+20=180$, so the vertical forces balance."
+    },
+    {
+     "k": "example",
+     "title": "The force at a hinge",
+     "q": "A 6 kg rod is hinged to a wall. A chain pulls the rod with 40 N, up and towards the wall, at $50^\\circ$ to the horizontal. The rod is at rest. Find the magnitude and direction of the force of the hinge on the rod.",
+     "start": "You do not know its direction. So call its parts $X$, away from the wall, and $Y$, upwards. The equations will tell you if a guess is wrong, by giving a negative value.",
+     "lines": [
+      {
+       "w": "X=40\\cos50^\\circ=25.71\\ldots",
+       "kind": "math",
+       "why": "Horizontally. The hinge pushes out to balance the chain's pull towards the wall."
+      },
+      {
+       "w": "Y+40\\sin50^\\circ=6g\\;\\Rightarrow\\;Y=28.15\\ldots",
+       "kind": "math",
+       "why": "Vertically. It is positive, so $Y$ does act upwards."
+      },
+      {
+       "w": "\\sqrt{25.71\\ldots^2+28.15\\ldots^2}=38.13\\ldots=38.1\\text{ N}",
+       "kind": "math",
+       "why": "Combine the two parts."
+      },
+      {
+       "w": "\\tan\\alpha=\\frac{28.15\\ldots}{25.71\\ldots}\\;\\Rightarrow\\;\\alpha=47.6^\\circ",
+       "kind": "math",
+       "why": "$\\alpha$ is measured from the horizontal."
+      }
+     ],
+     "answer": "38.1 N at $47.6^\\circ$ above the horizontal, away from the wall",
+     "check": "The three vertical parts balance: $28.16+30.64=58.8$."
+    }
+   ]
+  },
+  {
+   "id": "changing",
+   "title": "Forces that change with time",
+   "codes": [
+    "3.03q",
+    "3.03p"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Forces are often given with $\\mathbf i$ and $\\mathbf j$, two perpendicular directions such as east and north. Then the splitting has been done for you. $\\mathbf F=m\\mathbf a$ holds for the $\\mathbf i$ parts and the $\\mathbf j$ parts separately."
+    },
+    {
+     "k": "text",
+     "t": "If a force contains $t$, the acceleration is not constant. So the constant acceleration formulae are wrong here, and you need calculus."
+    },
+    {
+     "k": "steps",
+     "title": "Between force and motion",
+     "items": [
+      "Add the forces to get the resultant $\\mathbf F$.",
+      "$\\mathbf a=\\mathbf F\\div m$. Divide both parts.",
+      "Integrate $\\mathbf a$ to get $\\mathbf v$, one part at a time. Add a constant vector, and find it from a known velocity.",
+      "Integrate $\\mathbf v$ to get the position $\\mathbf r$, with a new constant.",
+      "To go the other way, differentiate $\\mathbf r$ to get $\\mathbf v$, differentiate $\\mathbf v$ to get $\\mathbf a$, and multiply by $m$."
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Two directions that are easy to confuse",
+     "tex": "\\mathbf v\\text{ gives the direction of motion},\\qquad \\mathbf a\\text{ gives the direction of the resultant force}",
+     "t": "Velocity is the rate of change of position, so it points the way the particle is going. $\\mathbf F=m\\mathbf a$ with $m>0$, so force and acceleration point the same way.",
+     "status": "derive"
+    },
+    {
+     "k": "example",
+     "title": "From force to motion",
+     "q": "A 0.5 kg particle starts at the origin with velocity $(-3\\mathbf i+8\\mathbf j)$ m s⁻¹. At time $t$ s the force on it is $(3t\\mathbf i-2\\mathbf j)$ N, where $\\mathbf i$ is east and $\\mathbf j$ is north. Find its speed and its position when it is moving due north.",
+     "start": "Due north is a direction of motion, so it is about $\\mathbf v$. The east part of $\\mathbf v$ must be 0 and the north part positive. Go from $\\mathbf F$ to $\\mathbf a$ to $\\mathbf v$.",
+     "lines": [
+      {
+       "w": "\\mathbf a=\\frac{3t\\mathbf i-2\\mathbf j}{0.5}=6t\\mathbf i-4\\mathbf j",
+       "kind": "math",
+       "why": "Dividing by 0.5 doubles each part."
+      },
+      {
+       "w": "\\mathbf v=3t^2\\mathbf i-4t\\mathbf j+\\mathbf c",
+       "kind": "math",
+       "why": "Integrate each part. The constant is a vector."
+      },
+      {
+       "w": "t=0:\\ \\mathbf c=-3\\mathbf i+8\\mathbf j",
+       "kind": "math",
+       "why": "Use the velocity at the start. Show this step even when the constant is zero."
+      },
+      {
+       "w": "\\mathbf v=(3t^2-3)\\mathbf i+(8-4t)\\mathbf j",
+       "kind": "math",
+       "why": "Collect the parts."
+      },
+      {
+       "w": "3t^2-3=0\\;\\Rightarrow\\;t=1",
+       "kind": "math",
+       "why": "No east part. Time cannot be negative, so reject $t=-1$."
+      },
+      {
+       "w": "\\mathbf v=4\\mathbf j\\;\\Rightarrow\\;\\text{speed }4\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "The north part is positive, so it is moving north and not south."
+      },
+      {
+       "w": "\\mathbf r=(t^3-3t)\\mathbf i+(8t-2t^2)\\mathbf j",
+       "kind": "math",
+       "why": "Integrate $\\mathbf v$. It starts at the origin, so this constant is zero."
+      },
+      {
+       "w": "t=1:\\ \\mathbf r=-2\\mathbf i+6\\mathbf j",
+       "kind": "math",
+       "why": "Substitute $t=1$."
+      }
+     ],
+     "answer": "4 m s⁻¹, at $(-2\\mathbf i+6\\mathbf j)$ m",
+     "check": "Differentiating $\\mathbf r$ twice gives $6t\\mathbf i-4\\mathbf j$. Half of that is the force."
+    },
+    {
+     "k": "graph",
+     "title": "Force and motion point different ways",
+     "t": "This is the particle in the example. Drag t. The velocity arrow lies along the path. The force arrow does not. It points to the side the path is bending towards.",
+     "x": [
+      -4,
+      14
+     ],
+     "y": [
+      -2,
+      10
+     ],
+     "params": [
+      {
+       "name": "s",
+       "label": "time t (s)",
+       "min": 0,
+       "max": 2.5,
+       "step": 0.05,
+       "value": 1
+      }
+     ],
+     "curves": [
+      {
+       "px": "t^3-3*t",
+       "py": "8*t-2*t^2",
+       "t": [
+        0,
+        2.5
+       ],
+       "label": "path",
+       "color": "blue"
+      }
+     ],
+     "points": [
+      {
+       "x": "s^3-3*s",
+       "y": "8*s-2*s^2",
+       "label": "particle"
+      }
+     ],
+     "read": [
+      {
+       "label": "velocity, east (m/s)",
+       "value": "3*s^2-3"
+      },
+      {
+       "label": "velocity, north (m/s)",
+       "value": "8-4*s"
+      },
+      {
+       "label": "force, east (N)",
+       "value": "3*s"
+      },
+      {
+       "label": "force, north (N)",
+       "value": "-2"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "s^3-3*s",
+       "y": "8*s-2*s^2",
+       "dx": "(3*s^2-3)/4",
+       "dy": "(8-4*s)/4",
+       "label": "v"
+      },
+      {
+       "x": "s^3-3*s",
+       "y": "8*s-2*s^2",
+       "dx": "3*s/2",
+       "dy": "-1",
+       "label": "F"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Moving in a given direction",
+     "q": "A 0.25 kg particle has velocity $\\big((t^2-5)\\mathbf i+(4t-4)\\mathbf j\\big)$ m s⁻¹ for $t\\ge0$. Find the magnitude of the force on it when it is moving in the direction of $\\mathbf i+2\\mathbf j$.",
+     "start": "The direction of motion is the direction of $\\mathbf v$. So $\\mathbf v$ must be a positive multiple of $\\mathbf i+2\\mathbf j$. That gives the time.",
+     "lines": [
+      {
+       "w": "t^2-5=k,\\qquad 4t-4=2k",
+       "kind": "math",
+       "why": "Compare the parts of $\\mathbf v=k(\\mathbf i+2\\mathbf j)$."
+      },
+      {
+       "w": "4t-4=2(t^2-5)",
+       "kind": "math",
+       "why": "Replace $k$."
+      },
+      {
+       "w": "t^2-2t-3=0\\;\\Rightarrow\\;(t-3)(t+1)=0",
+       "kind": "math",
+       "why": "Bring everything to one side, divide by 2 and factorise."
+      },
+      {
+       "w": "t=3,\\quad k=3^2-5=4>0",
+       "kind": "math",
+       "why": "Time cannot be $-1$. A positive $k$ confirms the direction. A negative $k$ would mean it was moving the opposite way."
+      },
+      {
+       "w": "\\mathbf a=2t\\mathbf i+4\\mathbf j=6\\mathbf i+4\\mathbf j",
+       "kind": "math",
+       "why": "Differentiate $\\mathbf v$, then put in $t=3$."
+      },
+      {
+       "w": "\\mathbf F=0.25(6\\mathbf i+4\\mathbf j)=1.5\\mathbf i+\\mathbf j",
+       "kind": "math",
+       "why": "$\\mathbf F=m\\mathbf a$."
+      },
+      {
+       "w": "|\\mathbf F|=\\sqrt{1.5^2+1^2}=1.802\\ldots=1.80\\text{ N}",
+       "kind": "math",
+       "why": "Magnitude means size, so use Pythagoras."
+      }
+     ],
+     "answer": "1.80 N",
+     "check": "At $t=3$ the velocity is $4\\mathbf i+8\\mathbf j=4(\\mathbf i+2\\mathbf j)$."
+    },
+    {
+     "k": "text",
+     "t": "Put $t=0$ into your integral even when the particle starts from rest. If you leave a bracket such as $(2t+1)^3$ unexpanded, it is not zero at $t=0$, so the constant is not zero either."
+    },
+    {
+     "k": "text",
+     "t": "Forces that change with time can balance at one instant. For equilibrium both the $\\mathbf i$ part and the $\\mathbf j$ part of the resultant must be zero at the same $t$. Solve one, then check that value in the other."
+    },
+    {
+     "k": "text",
+     "t": "For the bearing on which a particle is moving, draw $\\mathbf v$ with its east and north parts. Then $\\tan$ of its angle from north is east divided by north."
+    },
+    {
+     "k": "trap",
+     "wrong": "Stopping at the acceleration, or giving the force as a vector, when the magnitude of the force is asked for.",
+     "right": "Multiply by the mass, then use Pythagoras.",
+     "why": "Read the last line of the question again before you finish."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Resultant of forces",
+    "asked": "Find the magnitude and direction (or bearing) of the resultant. Or a resultant is parallel to a given vector.",
+    "do": [
+     "Split each force into two perpendicular directions and total each one, with signs.",
+     "Use Pythagoras for the size and $\\tan^{-1}$ for the angle.",
+     "Say what the angle is measured from. A bearing has three figures.",
+     "For \"parallel to\", write the resultant as $k$ times the vector and remove $k$."
+    ],
+    "refs": [
+     "p3-jun2024 9(a)",
+     "p3-jun2018 10(iii)(a)",
+     "p3-jun2018 10(iii)(b)",
+     "p3-specimen 9(a)",
+     "p3-specimen 9(b)",
+     "p3-jun2023 10(a)"
+    ]
+   },
+   {
+    "name": "Forces that balance",
+    "asked": "An object is at rest or in equilibrium. Find a force, a mass or an angle.",
+    "do": [
+     "Draw one object with all its forces.",
+     "Resolve at right angles to a force you do not want, so that it drops out.",
+     "Resolve in a second direction for the other unknown.",
+     "If two related angles appear, use a double angle formula."
+    ],
+    "refs": [
+     "p3-jun2018 10(i)",
+     "p3-jun2018 10(ii)",
+     "p3-jun2022 8",
+     "p3-jun2024 10(a)",
+     "p3-jun2024 10(b)",
+     "p3-jun2024 9(b)"
+    ]
+   },
+   {
+    "name": "About to slip",
+    "asked": "Limiting equilibrium, on the point of sliding, greatest or least value. Find a force, an angle or $\\mu$.",
+    "do": [
+     "Decide which way it would slide, and draw friction the other way.",
+     "Balance at right angles to the surface for $R$, with every force included.",
+     "Balance along the surface for $F$.",
+     "Put both into $F=\\mu R$ and solve. Divide by $\\cos\\theta$ if you want $\\tan\\theta$.",
+     "If the question changes which way it is about to slip, turn friction round and start again."
+    ],
+    "refs": [
+     "p3-jun2025 12(a)",
+     "p3-jun2023 9(b)",
+     "p3-specimen 10(a)",
+     "p3-specimen 10(b)",
+     "p3-jun2018 12(i)(a)"
+    ]
+   },
+   {
+    "name": "Show an inequality",
+    "asked": "Show that $\\theta$, $\\lambda$ or $a$ satisfies a condition.",
+    "do": [
+     "Write the balance or motion equations as exact equations first.",
+     "Bring in the inequality from a fact: $F\\le\\mu R$, or $F>0$, or $\\mu>0$.",
+     "Write that fact down as your reason, then rearrange."
+    ],
+    "refs": [
+     "p3-nov2021 10(b)",
+     "p3-jun2018 12(i)(b)",
+     "p3-nov2021 14(a)"
+    ]
+   },
+   {
+    "name": "One object sliding on a rough slope",
+    "asked": "It is projected or released. Find its speed, distance, acceleration or $\\mu$.",
+    "do": [
+     "Balance at right angles to the slope for $R$. Friction is $\\mu R$ against the motion.",
+     "Use $F=ma$ along the slope.",
+     "Link $a$ to the speeds, distance or time with a constant acceleration formula.",
+     "Write a new $F=ma$ if the direction of motion or the forces change."
+    ],
+    "refs": [
+     "p3-jun2024 13(a)",
+     "p3-jun2023 13(b)",
+     "p3-nov2020 9(d)"
+    ]
+   },
+   {
+    "name": "Objects joined by a string",
+    "asked": "Two or three objects joined over a pulley, with one or more on a slope or a rough surface.",
+    "do": [
+     "Decide which way the system moves.",
+     "Write $F=ma$ for each object on its own. Different strings have different tensions.",
+     "Put $F=\\mu R$ in for each rough surface.",
+     "Add or scale the equations to remove what you do not want."
+    ],
+    "refs": [
+     "p3-jun2018 12(ii)",
+     "p3-jun2019 9(a)",
+     "p3-jun2019 9(b)",
+     "p3-jun2022 10(b)",
+     "p3-jun2023 13(a)",
+     "p3-nov2020 9(c)",
+     "p3-nov2021 14(a)",
+     "p3-specimen 13(a)"
+    ]
+   },
+   {
+    "name": "The string breaks or an object lands",
+    "asked": "Find what happens next, such as how much further an object slides.",
+    "do": [
+     "Find the speed at the moment of the change.",
+     "Set the tension to zero and write a new $F=ma$.",
+     "Use the new acceleration in the next stage."
+    ],
+    "refs": [
+     "p3-nov2020 9(d)",
+     "p3-jun2023 13(b)"
+    ]
+   },
+   {
+    "name": "Blocks on top of each other",
+    "asked": "One block slides while the other stays still. Find $\\mu$, a least mass, or show that a block does not move.",
+    "do": [
+     "Do the sliding block first, using only the forces that touch it.",
+     "Carry friction and the normal force over to the other block with Newton's third law.",
+     "The reaction under the lower block supports both.",
+     "Compare the force trying to move it with $\\mu R$, and state the conclusion."
+    ],
+    "refs": [
+     "p3-jun2022 10(c)",
+     "p3-jun2025 12(b)",
+     "p3-jun2025 12(c)"
+    ]
+   },
+   {
+    "name": "Total contact force",
+    "asked": "Find the magnitude of the contact force, or of the force at a hinge.",
+    "do": [
+     "Find the normal force and the friction separately by resolving.",
+     "Combine them with Pythagoras.",
+     "Give the direction, if asked, with the line it is measured from."
+    ],
+    "refs": [
+     "p3-nov2021 14(b)",
+     "p3-jun2023 11(b)",
+     "p3-jun2025 10(c)",
+     "p3-nov2020 10(b)(i)",
+     "p3-nov2020 10(b)(ii)"
+    ]
+   },
+   {
+    "name": "The resolving half of a rod question",
+    "asked": "After moments, find $\\mu$ or a length for a rod or ladder in limiting equilibrium.",
+    "do": [
+     "Balance horizontally and vertically, using the force that moments gave you.",
+     "Write $F=\\mu R$ wherever the rod is about to slip.",
+     "Replace letters one at a time, keeping brackets, and cancel what every term shares."
+    ],
+    "refs": [
+     "p3-jun2019 11(b)",
+     "p3-jun2022 11(b)",
+     "p3-jun2024 11(b)",
+     "p3-specimen 14"
+    ]
+   },
+   {
+    "name": "Forces in $\\mathbf i$ and $\\mathbf j$ with time",
+    "asked": "A force, velocity or position depends on $t$. Find a speed, a force, a time or a bearing.",
+    "do": [
+     "Move between $\\mathbf r$, $\\mathbf v$ and $\\mathbf a$ with calculus, and between $\\mathbf a$ and $\\mathbf F$ with the mass.",
+     "Direction of motion means use $\\mathbf v$. Equilibrium means both parts of $\\mathbf F$ are zero.",
+     "Finish with Pythagoras if a size is asked for."
+    ],
+    "refs": [
+     "p3-nov2021 13(a)",
+     "p3-nov2021 13(b)",
+     "p3-jun2022 12(c)",
+     "p3-specimen 11(a)",
+     "p3-specimen 11(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "the direction of a force",
+    "write": "The resultant acts at 28° above the horizontal, to the right.",
+    "why": "An angle alone loses the mark. Name the line it is measured from and the side it is on."
+   },
+   {
+    "for": "why the tension is the same on both sides of a pulley",
+    "write": "The string is light and the pulley is smooth, so the tension is the same throughout the string.",
+    "why": "These are the two assumptions that make it true."
+   },
+   {
+    "for": "why both objects have the same acceleration",
+    "write": "The string is inextensible, so both objects have accelerations of equal magnitude.",
+    "why": "This is the assumption about stretching, and it is separate from the one about tension."
+   },
+   {
+    "for": "why $F=\\mu R$",
+    "write": "The block is on the point of sliding, so friction is limiting and $F=\\mu R$.",
+    "why": "It shows you know that $F=\\mu R$ is a special case of $F\\le\\mu R$. Write \"the block is sliding\" if it is."
+   },
+   {
+    "for": "which way friction acts",
+    "write": "The block is about to slide down the slope, so friction acts up the slope.",
+    "why": "The direction follows from the motion or the likely motion, so say which it is."
+   },
+   {
+    "for": "why a block does not move",
+    "write": "The force down the slope is 39.6 N. The greatest possible friction is 48.8 N. Since 39.6 < 48.8, the block stays at rest.",
+    "why": "The conclusion needs both numbers, a comparison and a statement."
+   },
+   {
+    "for": "where a strict inequality comes from",
+    "write": "The surface is rough, so μ > 0 and the friction term is positive.",
+    "why": "The final marks are for the reason, not for changing = to <."
+   },
+   {
+    "for": "why the acceleration changes after a string breaks",
+    "write": "The tension is now zero, so the resultant force has changed.",
+    "why": "A new resultant force means a new acceleration."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Swapping sin and cos when resolving.",
+    "fix": "Find the line the angle is measured from. The part along that line takes cos.",
+    "refs": [
+     "p3-jun2018 10(i)",
+     "p3-nov2020 9(c)",
+     "p3-jun2023 9(b)"
+    ]
+   },
+   {
+    "slip": "Resolving the wrong force, such as writing $T=50\\cos20^\\circ$ when the rope slopes at $20^\\circ$ and 50 N is the level friction.",
+    "fix": "Put the cos or sin on the force that is at an angle. Here $T\\cos20^\\circ=50$.",
+    "refs": [
+     "p3-jun2022 8"
+    ]
+   },
+   {
+    "slip": "Using $R=mg$ on a slope, or when another force has a part at right angles to the surface.",
+    "fix": "Write the balance equation at right angles to the surface with every force in it.",
+    "refs": [
+     "p3-nov2020 9(c)",
+     "p3-jun2025 12(a)",
+     "p3-jun2023 9(b)"
+    ]
+   },
+   {
+    "slip": "Multiplying by $g$ when the question gives a weight in newtons, or leaving $g$ out when it gives a mass.",
+    "fix": "Newtons means it is already a force. Kilograms means multiply by $g$.",
+    "refs": [
+     "p3-jun2023 9(b)",
+     "p3-jun2024 10(b)"
+    ]
+   },
+   {
+    "slip": "Writing $F\\le20\\cos\\theta$ because the answer contains an inequality.",
+    "fix": "At rest, forces balance exactly: $F=20\\cos\\theta$. The inequality is $F\\le\\mu R$.",
+    "refs": [
+     "p3-nov2021 10(b)"
+    ]
+   },
+   {
+    "slip": "Getting the direction of motion, and so of friction, wrong for joined objects.",
+    "fix": "Compare the two pulls before drawing friction.",
+    "refs": [
+     "p3-jun2018 12(ii)"
+    ]
+   },
+   {
+    "slip": "Dividing distance by time and calling it the acceleration.",
+    "fix": "That is an average speed. Use $s=ut+\\tfrac12at^2$.",
+    "refs": [
+     "p3-jun2019 9(a)"
+    ]
+   },
+   {
+    "slip": "Setting the tension equal to friction for an object that is accelerating.",
+    "fix": "Unbalanced forces cause acceleration. Use $T-F=ma$.",
+    "refs": [
+     "p3-jun2019 9(b)"
+    ]
+   },
+   {
+    "slip": "Keeping the tension, or the old acceleration, after the string goes slack.",
+    "fix": "Set $T=0$ and write a new $F=ma$.",
+    "refs": [
+     "p3-nov2020 9(d)",
+     "p3-jun2023 13(b)"
+    ]
+   },
+   {
+    "slip": "Using a rounded angle when the exact ratio is available.",
+    "fix": "Use the triangle from $\\tan\\theta$, $\\sin\\theta$ or $\\cos\\theta$ to get the other two exactly.",
+    "refs": [
+     "p3-jun2024 13(a)",
+     "p3-nov2020 9(c)"
+    ]
+   },
+   {
+    "slip": "Writing correct equations and then stopping, with $a$ and $\\mu$ still in them.",
+    "fix": "Scale one equation so that both unwanted letters match, then subtract.",
+    "refs": [
+     "p3-jun2023 13(a)"
+    ]
+   },
+   {
+    "slip": "Forgetting the friction or the push from the other block.",
+    "fix": "Newton's third law: both parts of the contact force act on the other block, reversed.",
+    "refs": [
+     "p3-jun2022 10(c)",
+     "p3-jun2025 12(c)"
+    ]
+   },
+   {
+    "slip": "Giving $R$, or $F+R$, as the contact force.",
+    "fix": "Use $\\sqrt{F^2+R^2}$.",
+    "refs": [
+     "p3-nov2021 14(b)"
+    ]
+   },
+   {
+    "slip": "Writing a bearing as 22° or an angle with no reference line.",
+    "fix": "Write $022^\\circ$, or name the line the angle is measured from.",
+    "refs": [
+     "p3-jun2024 9(a)",
+     "p3-jun2018 10(iii)(b)",
+     "p3-nov2020 10(b)(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Three forces hold a particle in equilibrium. One is vertical with unknown size. You want an unknown angle in the other two. What do you do first?",
+   "options": [
+    "Resolve vertically",
+    "Resolve horizontally",
+    "Use $F=ma$ with $a=g$",
+    "Use Pythagoras on the two known forces"
+   ],
+   "right": 1,
+   "why": "The unknown vertical force has no horizontal part. So the horizontal equation contains only the angle.",
+   "wrong": {
+    "0": "This is a true equation, but it brings in the unknown vertical force as well.",
+    "2": "The particle is in equilibrium, so there is no acceleration.",
+    "3": "The two forces are not at right angles."
+   }
+  },
+  {
+   "q": "A block is pulled along a rough floor by a force at $20^\\circ$ above the horizontal. You want its acceleration. What do you find first?",
+   "options": [
+    "Friction, as $\\mu mg$",
+    "The acceleration, as force divided by mass",
+    "The normal reaction, by balancing vertically",
+    "The magnitude of the contact force"
+   ],
+   "right": 2,
+   "why": "Friction is $\\mu R$, and the pull lifts the block, so $R$ is not $mg$. You need $R$ before friction, and friction before $a$.",
+   "wrong": {
+    "0": "That takes $R=mg$, which ignores the upward part of the pull.",
+    "1": "Only the resultant horizontal force causes the acceleration, and you do not have friction yet.",
+    "3": "The contact force combines $R$ and $F$. You need them separately."
+   }
+  },
+  {
+   "q": "You are told $\\tan\\theta=\\tfrac5{12}$ for a slope. What do you do first?",
+   "options": [
+    "Work out $\\theta$ to 3 significant figures",
+    "Draw a 5, 12, 13 triangle to get $\\sin\\theta$ and $\\cos\\theta$",
+    "Use $\\sin\\theta=\\tfrac5{12}$",
+    "Replace $\\tan\\theta$ by $\\mu$"
+   ],
+   "right": 1,
+   "why": "The hypotenuse is 13, so $\\sin\\theta=\\tfrac5{13}$ and $\\cos\\theta=\\tfrac{12}{13}$ exactly.",
+   "wrong": {
+    "0": "It gives nearly the right values, but the rounding can cost the final mark.",
+    "2": "$\\tfrac5{12}$ is opposite over adjacent. Sine needs the hypotenuse.",
+    "3": "That is true only when a block with no other forces is about to slide."
+   }
+  },
+  {
+   "q": "A block is at rest on rough level ground. It is pushed with 12 N and $\\mu R=20$ N. What is the friction?",
+   "options": [
+    "20 N",
+    "8 N",
+    "12 N",
+    "0 N"
+   ],
+   "right": 2,
+   "why": "The block is at rest, so friction balances the push. The value 20 N is only the most it could be.",
+   "wrong": {
+    "0": "That is the limit. Friction of 20 N would push the block backwards.",
+    "1": "The difference between the limit and the push is not a force on the block.",
+    "3": "With no friction the block would accelerate."
+   }
+  },
+  {
+   "q": "Find the greatest force $P$ up a rough slope for which a block stays at rest. Which way does friction act?",
+   "options": [
+    "Up the slope",
+    "Down the slope",
+    "At right angles to the slope",
+    "It is zero"
+   ],
+   "right": 1,
+   "why": "With the greatest $P$ the block is about to slide up. Friction opposes that, so it acts down.",
+   "wrong": {
+    "0": "That is the case for the least $P$, when the block is about to slide down.",
+    "2": "That is the normal reaction. Friction always acts along the surface.",
+    "3": "Friction is zero only when $P$ exactly balances the weight's part along the slope."
+   }
+  },
+  {
+   "q": "A 2 kg mass on a rough slope is joined over a pulley to a hanging 5 kg mass, and the system moves. You want the acceleration. What do you write?",
+   "options": [
+    "$5g-2g=7a$",
+    "$T=5g$",
+    "$F=ma$ for each mass on its own",
+    "The balance of forces on the 2 kg mass along the slope"
+   ],
+   "right": 2,
+   "why": "Each mass gives an equation with $T$ and $a$. Adding them removes $T$.",
+   "wrong": {
+    "0": "It treats the 2 kg mass as if it hung freely, and leaves out friction.",
+    "1": "The hanging mass is accelerating, so its forces do not balance.",
+    "3": "The mass is accelerating along the slope, so those forces do not balance."
+   }
+  },
+  {
+   "q": "The string joining two moving blocks breaks. You want how far one block slides before it stops. What do you do first?",
+   "options": [
+    "Use the old acceleration in $v^2=u^2+2as$",
+    "Write a new $F=ma$ with no tension",
+    "Set the speed to zero when the string breaks",
+    "Use $s=vt$ with the speed at the break"
+   ],
+   "right": 1,
+   "why": "The tension has gone, so the resultant force and the acceleration are different.",
+   "wrong": {
+    "0": "The old acceleration came from forces that included the tension.",
+    "2": "The block keeps its speed at that moment. It stops only later.",
+    "3": "That needs a constant speed, but friction is slowing the block."
+   }
+  },
+  {
+   "q": "Block $A$ slides over block $B$, and $B$ stays still on the ground. You want the least coefficient of friction between $B$ and the ground. Where do you start?",
+   "options": [
+    "With $B$, taking its reaction as its own weight",
+    "With the friction on $A$, found from $F=ma$ for $A$",
+    "With $F=ma$ for both blocks together",
+    "With $F=\\mu R$ for $B$, using the force pulling $A$ as $F$"
+   ],
+   "right": 1,
+   "why": "The only sideways force that $A$ gives to $B$ is the friction between them. $F=ma$ for $A$ gives its size.",
+   "wrong": {
+    "0": "The ground also holds up $A$, so the reaction is larger.",
+    "2": "The blocks do not have the same acceleration.",
+    "3": "The pull acts on $A$. Only friction passes to $B$."
+   }
+  },
+  {
+   "q": "A question asks for the magnitude of the contact force at rough ground. You have resolved in two directions. What next?",
+   "options": [
+    "Give the normal reaction",
+    "Add friction and the normal reaction",
+    "Use $\\mu R$",
+    "Use $\\sqrt{F^2+R^2}$"
+   ],
+   "right": 3,
+   "why": "Friction and the normal reaction are the two perpendicular parts of one force.",
+   "wrong": {
+    "0": "That leaves out friction, which is part of the contact force.",
+    "1": "They are at right angles, so their sizes do not add.",
+    "2": "That is the greatest friction, not the whole force."
+   }
+  },
+  {
+   "q": "The force on a particle is $(6t\\mathbf i-4\\mathbf j)$ N, and it starts from rest. You want its velocity at $t=2$. What do you do?",
+   "options": [
+    "Use $\\mathbf v=\\mathbf u+\\mathbf at$ with $t=2$",
+    "Differentiate $\\mathbf F$",
+    "Divide by the mass, then integrate",
+    "Integrate $\\mathbf F$ and stop"
+   ],
+   "right": 2,
+   "why": "The force changes with $t$, so the acceleration does too. Velocity is the integral of acceleration.",
+   "wrong": {
+    "0": "That formula needs a constant acceleration.",
+    "1": "Differentiating goes from velocity to acceleration, which is the wrong way.",
+    "3": "That gives mass times velocity. You still have to divide by the mass."
+   }
+  },
+  {
+   "q": "Show that $\\tan\\theta\\le\\mu$ for a block resting on a rough slope. Where does the $\\le$ come from?",
+   "options": [
+    "The weight's part along the slope is at most friction",
+    "$F\\le\\mu R$",
+    "$\\sin\\theta\\le1$",
+    "$R\\le mg$"
+   ],
+   "right": 1,
+   "why": "The forces balance exactly. The only inequality is that friction cannot be more than $\\mu R$.",
+   "wrong": {
+    "0": "At rest these two are equal, not one at most the other.",
+    "2": "It is true, but it says nothing about friction.",
+    "3": "It is true here, but it does not limit the friction."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Components of a force $F$ at angle $\\theta$ to a line",
+   "back": "$F\\cos\\theta$ along the line and $F\\sin\\theta$ at right angles to it. Cos goes with the line the angle is measured from.",
+   "status": "learn"
+  },
+  {
+   "front": "Components of the weight on a slope at angle $\\theta$",
+   "back": "$mg\\sin\\theta$ down the slope and $mg\\cos\\theta$ into it.",
+   "status": "derive"
+  },
+  {
+   "front": "Condition for a particle to be in equilibrium",
+   "back": "The total component is zero in two perpendicular directions. Then it is zero in every direction.",
+   "status": "learn"
+  },
+  {
+   "front": "The model of friction",
+   "back": "$F\\le\\mu R$. It is not in the formulae booklet.",
+   "status": "learn"
+  },
+  {
+   "front": "When you may write $F=\\mu R$",
+   "back": "Only when the object is sliding, or on the point of sliding (limiting equilibrium).",
+   "status": "learn"
+  },
+  {
+   "front": "Friction on an object at rest that is not about to slide",
+   "back": "Whatever balances the other forces along the surface. Find it by resolving.",
+   "status": "derive"
+  },
+  {
+   "front": "Direction of friction",
+   "back": "Opposite to the sliding, or opposite to the way the object would slide without friction.",
+   "status": "learn"
+  },
+  {
+   "front": "Magnitude of the contact force",
+   "back": "$\\sqrt{F^2+R^2}$, where $F$ is friction and $R$ is the normal contact force.",
+   "status": "derive"
+  },
+  {
+   "front": "Acceleration down a smooth slope",
+   "back": "$a=g\\sin\\theta$",
+   "status": "derive"
+  },
+  {
+   "front": "Acceleration down a rough slope, with no other forces",
+   "back": "$a=g(\\sin\\theta-\\mu\\cos\\theta)$",
+   "status": "derive"
+  },
+  {
+   "front": "Condition for a block to rest on a rough slope with no other forces",
+   "back": "$\\tan\\theta\\le\\mu$",
+   "status": "derive"
+  },
+  {
+   "front": "The third force that balances two others",
+   "back": "Equal in size and opposite in direction to the resultant of those two.",
+   "status": "derive"
+  },
+  {
+   "front": "What light, inextensible and smooth tell you",
+   "back": "A light string over a smooth pulley has the same tension throughout. An inextensible string gives both objects the same size of acceleration.",
+   "status": "learn"
+  },
+  {
+   "front": "When a string breaks or goes slack",
+   "back": "The tension becomes zero. The speed carries on, but the acceleration changes.",
+   "status": "learn"
+  },
+  {
+   "front": "Direction of motion and direction of resultant force",
+   "back": "The velocity vector gives the direction of motion. The acceleration vector gives the direction of the resultant force.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\mathbf v=\\mathbf u+\\mathbf at$ and $v^2=u^2+2as$",
+   "back": "Both are printed in the booklet. They need constant acceleration, so constant forces.",
+   "status": "given"
+  }
+ ],
+ "covers": {
+  "p3-jun2018 10(i)": [
+   "parts",
+   "balance"
+  ],
+  "p3-jun2018 10(ii)": [
+   "balance"
+  ],
+  "p3-jun2018 10(iii)(a)": [
+   "resultant"
+  ],
+  "p3-jun2018 10(iii)(b)": [
+   "resultant"
+  ],
+  "p3-jun2018 12(i)(a)": [
+   "slope",
+   "still",
+   "strings"
+  ],
+  "p3-jun2018 12(i)(b)": [
+   "still",
+   "strings"
+  ],
+  "p3-jun2018 12(ii)": [
+   "strings",
+   "sliding"
+  ],
+  "p3-jun2019 9(a)": [
+   "slope",
+   "strings",
+   "sliding"
+  ],
+  "p3-jun2019 9(b)": [
+   "strings",
+   "friction"
+  ],
+  "p3-jun2019 11(b)": [
+   "leaning",
+   "still"
+  ],
+  "p3-jun2022 8": [
+   "balance",
+   "parts"
+  ],
+  "p3-jun2022 10(b)": [
+   "strings",
+   "friction"
+  ],
+  "p3-jun2022 10(c)": [
+   "stacked",
+   "still"
+  ],
+  "p3-jun2022 11(b)": [
+   "leaning"
+  ],
+  "p3-jun2022 12(c)": [
+   "changing"
+  ],
+  "p3-jun2023 9(b)": [
+   "still",
+   "slope"
+  ],
+  "p3-jun2023 10(a)": [
+   "resultant"
+  ],
+  "p3-jun2023 11(b)": [
+   "leaning",
+   "friction"
+  ],
+  "p3-jun2023 13(a)": [
+   "strings"
+  ],
+  "p3-jun2023 13(b)": [
+   "strings",
+   "sliding"
+  ],
+  "p3-jun2024 9(a)": [
+   "resultant"
+  ],
+  "p3-jun2024 9(b)": [
+   "balance"
+  ],
+  "p3-jun2024 10(a)": [
+   "balance"
+  ],
+  "p3-jun2024 10(b)": [
+   "balance"
+  ],
+  "p3-jun2024 11(b)": [
+   "leaning",
+   "still"
+  ],
+  "p3-jun2024 13(a)": [
+   "sliding",
+   "slope"
+  ],
+  "p3-jun2025 10(c)": [
+   "leaning",
+   "friction"
+  ],
+  "p3-jun2025 12(a)": [
+   "still",
+   "slope"
+  ],
+  "p3-jun2025 12(b)": [
+   "stacked",
+   "sliding"
+  ],
+  "p3-jun2025 12(c)": [
+   "stacked"
+  ],
+  "p3-jun2026 9(c)": [
+   "changing"
+  ],
+  "p3-jun2026 12(b)": [
+   "still",
+   "slope",
+   "leaning"
+  ],
+  "p3-nov2020 9(c)": [
+   "strings",
+   "slope"
+  ],
+  "p3-nov2020 9(d)": [
+   "strings"
+  ],
+  "p3-nov2020 10(b)(i)": [
+   "leaning"
+  ],
+  "p3-nov2020 10(b)(ii)": [
+   "leaning",
+   "resultant"
+  ],
+  "p3-nov2021 10(b)": [
+   "still"
+  ],
+  "p3-nov2021 13(a)": [
+   "changing",
+   "balance"
+  ],
+  "p3-nov2021 13(b)": [
+   "changing"
+  ],
+  "p3-nov2021 14(a)": [
+   "strings"
+  ],
+  "p3-nov2021 14(b)": [
+   "friction",
+   "strings"
+  ],
+  "p3-specimen 9(a)": [
+   "resultant"
+  ],
+  "p3-specimen 9(b)": [
+   "resultant"
+  ],
+  "p3-specimen 10(a)": [
+   "still"
+  ],
+  "p3-specimen 10(b)": [
+   "still"
+  ],
+  "p3-specimen 11(a)": [
+   "changing",
+   "resultant"
+  ],
+  "p3-specimen 11(b)": [
+   "changing"
+  ],
+  "p3-specimen 13(a)": [
+   "strings",
+   "slope"
+  ],
+  "p3-specimen 14": [
+   "leaning"
+  ]
+ }
+}

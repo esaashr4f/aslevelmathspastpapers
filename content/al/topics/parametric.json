@@ -1,0 +1,2795 @@
+{
+ "id": "parametric",
+ "title": "Parametric and implicit curves",
+ "intro": "Some curves cannot be written as one equation $y=\\dots$, because they loop, close up or go backwards. This page shows two ways to describe them, and how to find gradients, tangents and areas for each.",
+ "before": [
+  {
+   "topic": "diffrules",
+   "what": "The chain rule and the product rule, and the derivatives of $\\mathrm{e}^{kt}$, $\\ln t$, $\\sin t$ and $\\cos t$."
+  },
+  {
+   "topic": "trigid",
+   "what": "$\\sin^2\\theta+\\cos^2\\theta=1$, $\\sec^2\\theta=1+\\tan^2\\theta$ and the double angle formulae."
+  },
+  {
+   "topic": "lines",
+   "what": "$y-y_1=m(x-x_1)$, perpendicular gradients, and the equation of a circle."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising, the discriminant, and spotting a quadratic in disguise."
+  },
+  {
+   "topic": "int",
+   "what": "Area as $\\int y\\,\\mathrm{d}x$. You need this only for the last section."
+  }
+ ],
+ "sections": [
+  {
+   "id": "parameter",
+   "title": "What a parameter is",
+   "codes": [
+    "1.03g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "So far a curve has usually been one equation linking $x$ and $y$, such as $y=x^2$. There is a second way. Give $x$ and $y$ separately, each worked out from a third number $t$."
+    },
+    {
+     "k": "text",
+     "t": "Take $x=t^2$ and $y=t^3-3t$. Each value of $t$ gives one point. When $t=2$, $x=2^2=4$ and $y=2^3-3(2)=2$, so the point is $(4,2)$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$t$",
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$"
+     ],
+     "rows": [
+      [
+       "$x=t^2$",
+       "$4$",
+       "$1$",
+       "$0$",
+       "$1$",
+       "$4$"
+      ],
+      [
+       "$y=t^3-3t$",
+       "$-2$",
+       "$2$",
+       "$0$",
+       "$-2$",
+       "$2$"
+      ]
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Parameter",
+     "t": "The third number that $x$ and $y$ are both worked out from. It is often called $t$ or $\\theta$. It is not a coordinate, so it has no axis on the graph."
+    },
+    {
+     "k": "def",
+     "term": "Parametric equations",
+     "t": "The pair of equations giving $x$ and $y$ in terms of the parameter. An equation with only $x$ and $y$ in it is called a cartesian equation."
+    },
+    {
+     "k": "graph",
+     "title": "One value of $t$ gives one point",
+     "t": "Drag $t$ slowly from $-2$ to $2$. The point starts at the bottom right, loops round through the origin and finishes at the top right. Notice that $x=1$ happens twice, at two different heights. A curve $y=\\mathrm{f}(x)$ could not do that.",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "t",
+       "min": -2,
+       "max": 2,
+       "step": 0.1,
+       "value": -1
+      }
+     ],
+     "curves": [
+      {
+       "px": "t^2",
+       "py": "t^3-3*t",
+       "t": [
+        -2.1,
+        2.1
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "a^2",
+       "y": "a^3-3*a",
+       "label": "P"
+      }
+     ],
+     "read": [
+      {
+       "label": "x",
+       "value": "a^2"
+      },
+      {
+       "label": "y",
+       "value": "a^3-3*a"
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To sketch a parametric curve",
+     "items": [
+      "Make a table: choose values of $t$ across the interval you are given, and work out $x$ and $y$ for each.",
+      "Plot the points $(x,y)$ and join them in order of increasing $t$. Do not reorder them by $x$.",
+      "Mark where the curve meets the axes: put $y=0$ and then $x=0$.",
+      "If $t$ has a smallest or largest value, the curve stops there. Mark those end points with their coordinates."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A sketch with end points",
+     "q": "Sketch the curve $x=4-t^2$, $y=t+1$ for $-3\\le t\\le2$.",
+     "start": "Follow the steps. The end points and the axis crossings are what a marker looks for.",
+     "lines": [
+      {
+       "w": "t=-3:\\ (-5,-2)\\qquad t=2:\\ (0,3)",
+       "kind": "math",
+       "why": "The smallest and largest $t$ give the two ends."
+      },
+      {
+       "w": "y=0:\\ t=-1,\\ \\text{ giving }(3,0)",
+       "kind": "math",
+       "why": "On the $x$-axis the height $y$ is 0. $4-(-1)^2=3$."
+      },
+      {
+       "w": "x=0:\\ t^2=4,\\ t=\\pm2,\\ \\text{ giving }(0,3)\\text{ and }(0,-1)",
+       "kind": "math",
+       "why": "On the $y$-axis $x$ is 0. One of these is also an end point."
+      },
+      {
+       "w": "t=0:\\ (4,1)",
+       "kind": "math",
+       "why": "$t^2$ is never negative, so $x$ is never more than 4. This is the point furthest right."
+      },
+      {
+       "w": "Start at $(-5,-2)$. Go up and right through $(0,-1)$ and $(3,0)$ to $(4,1)$, then up and left to stop at $(0,3)$.",
+       "kind": "text",
+       "why": "Join the points in order of increasing $t$ with a smooth curve."
+      }
+     ],
+     "answer": "Part of a parabola lying on its side, opening to the left, from $(-5,-2)$ to $(0,3)$",
+     "check": "$t=1$ gives $(3,2)$, which is directly above $(3,0)$. The two arms match on either side of the line $y=1$."
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "title": "Finding points and values of the parameter",
+   "codes": [
+    "1.03g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Most questions need you to move between a value of $t$ and a point. From $t$ to a point is substitution. From a point back to $t$ means solving an equation, and one equation may not be enough."
+    },
+    {
+     "k": "example",
+     "title": "Which $t$ gives this point?",
+     "q": "A curve has $x=t^2+t$, $y=t^3-5t$. Find the value of $t$ at the point $(6,-2)$.",
+     "start": "The point must fit both equations. Solve the easier one, then test the answers in the other.",
+     "lines": [
+      {
+       "w": "t^2+t=6",
+       "kind": "math",
+       "why": "The $x$-coordinate of the point is 6."
+      },
+      {
+       "w": "t^2+t-6=0",
+       "kind": "math",
+       "why": "Subtract 6, so the quadratic equals 0 and can be factorised."
+      },
+      {
+       "w": "(t+3)(t-2)=0",
+       "kind": "math",
+       "why": "$3\\times(-2)=-6$ and $3+(-2)=1$."
+      },
+      {
+       "w": "t=-3\\ \\text{ or }\\ t=2",
+       "kind": "math",
+       "why": "A product is 0 only when one of its brackets is 0."
+      },
+      {
+       "w": "t=2:\\ y=2^3-5(2)=8-10=-2",
+       "kind": "math",
+       "why": "Test it in the $y$ equation. This matches the point."
+      },
+      {
+       "w": "t=-3:\\ y=(-3)^3-5(-3)=-27+15=-12",
+       "kind": "math",
+       "why": "This does not match, so $t=-3$ gives a different point, $(6,-12)$."
+      },
+      {
+       "w": "So $t=2$.",
+       "kind": "text",
+       "why": "Only $t=2$ gives both coordinates."
+      }
+     ],
+     "answer": "$t=2$",
+     "check": "Put $t=2$ into both: $x=4+2=6$ and $y=-2$."
+    },
+    {
+     "k": "text",
+     "t": "The axes are lines, so use what is true on them. Every point on the $x$-axis has $y=0$. Every point on the $y$-axis has $x=0$. In the same way, a curve meets the line $y=5$ where its $y$ expression equals 5."
+    },
+    {
+     "k": "example",
+     "title": "Meeting an axis, with exponentials",
+     "q": "A particle has $x=5-\\mathrm{e}^t$, $y=\\mathrm{e}^{2t}-9\\mathrm{e}^t+14$ at time $t$. Find the exact coordinates of the points where its path meets the $x$-axis.",
+     "start": "On the $x$-axis $y=0$. The $y$ expression is a quadratic in $\\mathrm{e}^t$, because $\\mathrm{e}^{2t}=(\\mathrm{e}^t)^2$.",
+     "lines": [
+      {
+       "w": "(\\mathrm{e}^t)^2-9\\mathrm{e}^t+14=0",
+       "kind": "math",
+       "why": "Put $y=0$ and write $\\mathrm{e}^{2t}$ as a square."
+      },
+      {
+       "w": "(\\mathrm{e}^t-2)(\\mathrm{e}^t-7)=0",
+       "kind": "math",
+       "why": "$-2\\times-7=14$ and $-2-7=-9$."
+      },
+      {
+       "w": "\\mathrm{e}^t=2\\ \\text{ or }\\ \\mathrm{e}^t=7",
+       "kind": "math",
+       "why": "One of the brackets must be 0."
+      },
+      {
+       "w": "t=\\ln2\\ \\text{ or }\\ t=\\ln7",
+       "kind": "math",
+       "why": "Taking $\\ln$ undoes $\\mathrm{e}$. If you ever get $\\mathrm{e}^t=1$, then $t=\\ln1=0$."
+      },
+      {
+       "w": "x=5-2=3\\ \\text{ or }\\ x=5-7=-2",
+       "kind": "math",
+       "why": "You already know $\\mathrm{e}^t$, so put it straight into $x=5-\\mathrm{e}^t$."
+      }
+     ],
+     "answer": "$(3,0)$ at $t=\\ln2$ and $(-2,0)$ at $t=\\ln7$",
+     "check": "$\\mathrm{e}^t=2$ gives $4-18+14=0$. $\\mathrm{e}^t=7$ gives $49-63+14=0$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes there is no such point. If $x=1+3\\mathrm{e}^{-t}$, then $\\mathrm{e}^{-t}>0$ for every $t$, because $\\mathrm{e}$ to any power is positive. So $x>1$ always. The curve can never reach $x=0$, so it never meets the $y$-axis."
+    },
+    {
+     "k": "example",
+     "title": "Meeting a line, with a trig parameter",
+     "q": "A curve has $x=3\\cos t$, $y=4\\sin2t$ for $0\\le t\\le\\pi$. Find the values of $t$ where it meets the line $y=-2$.",
+     "start": "On the line $y=-2$, so put $4\\sin2t=-2$. The angle is $2t$, so change the interval to match before you solve.",
+     "lines": [
+      {
+       "w": "\\sin2t=-\\tfrac12",
+       "kind": "math",
+       "why": "Divide both sides by 4. If you meet sec, cosec or cot, turn it into cos, sin or tan here."
+      },
+      {
+       "w": "0\\le t\\le\\pi\\ \\Rightarrow\\ 0\\le2t\\le2\\pi",
+       "kind": "math",
+       "why": "Doubling the angle doubles the interval, so there may be more answers than you expect."
+      },
+      {
+       "w": "2t=\\pi+\\tfrac{\\pi}{6}=\\tfrac{7\\pi}{6}\\ \\text{ or }\\ 2t=2\\pi-\\tfrac{\\pi}{6}=\\tfrac{11\\pi}{6}",
+       "kind": "math",
+       "why": "$\\sin\\frac{\\pi}{6}=\\frac12$, and sine is negative between $\\pi$ and $2\\pi$."
+      },
+      {
+       "w": "t=\\tfrac{7\\pi}{12}\\ \\text{ or }\\ t=\\tfrac{11\\pi}{12}",
+       "kind": "math",
+       "why": "Halve each one at the end."
+      }
+     ],
+     "answer": "$t=\\dfrac{7\\pi}{12}$ and $t=\\dfrac{11\\pi}{12}$",
+     "check": "$4\\sin\\frac{7\\pi}{6}=4\\times(-\\frac12)=-2$, and the same for $\\frac{11\\pi}{6}$."
+    }
+   ]
+  },
+  {
+   "id": "eliminate",
+   "title": "From parametric to cartesian",
+   "codes": [
+    "1.03g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To find a cartesian equation you must remove the parameter completely. This is called eliminating it. Every method uses the same fact: at any one point, the $t$ in the $x$ equation and the $t$ in the $y$ equation are the same number."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What you see",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "One equation is easy to solve for $t$",
+       "Make $t$ the subject and substitute into the other"
+      ],
+      [
+       "$\\sin\\theta$ and $\\cos\\theta$",
+       "Get each on its own, then use $\\sin^2\\theta+\\cos^2\\theta=1$"
+      ],
+      [
+       "$\\tan\\theta$ and $\\sec\\theta$",
+       "Use $\\sec^2\\theta=1+\\tan^2\\theta$"
+      ],
+      [
+       "$\\cot\\theta$ and $\\operatorname{cosec}\\theta$",
+       "Use $\\operatorname{cosec}^2\\theta=1+\\cot^2\\theta$"
+      ],
+      [
+       "$\\theta$ in one, $2\\theta$ in the other",
+       "Use a double angle formula to write both in $\\theta$"
+      ],
+      [
+       "The same pieces with different signs",
+       "Add and subtract the equations, then multiply the results"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Make $t$ the subject",
+     "q": "Find a cartesian equation for $x=2t-1$, $y=t^2+3$.",
+     "start": "$x=2t-1$ has only one $t$ and no powers, so it is the easy one to rearrange.",
+     "lines": [
+      {
+       "w": "t=\\dfrac{x+1}{2}",
+       "kind": "math",
+       "why": "Add 1 to both sides, then divide by 2."
+      },
+      {
+       "w": "y=\\left(\\dfrac{x+1}{2}\\right)^2+3",
+       "kind": "math",
+       "why": "Replace every $t$ in the $y$ equation. Keep the bracket."
+      },
+      {
+       "w": "y=\\dfrac{(x+1)^2}{4}+3",
+       "kind": "math",
+       "why": "Square the top and the bottom of the fraction."
+      }
+     ],
+     "answer": "$y=\\frac14(x+1)^2+3$",
+     "check": "$t=3$ gives $(5,12)$, and $\\frac14(6)^2+3=12$."
+    },
+    {
+     "k": "example",
+     "title": "Sine and cosine",
+     "q": "Find a cartesian equation for $x=1+5\\cos\\theta$, $y=-2+3\\sin\\theta$.",
+     "start": "One equation has cos and the other has sin, so aim for $\\sin^2\\theta+\\cos^2\\theta=1$. First get each trig function alone.",
+     "lines": [
+      {
+       "w": "\\cos\\theta=\\dfrac{x-1}{5}",
+       "kind": "math",
+       "why": "Subtract 1, then divide by 5."
+      },
+      {
+       "w": "\\sin\\theta=\\dfrac{y+2}{3}",
+       "kind": "math",
+       "why": "Add 2, then divide by 3."
+      },
+      {
+       "w": "\\cos^2\\theta+\\sin^2\\theta=1",
+       "kind": "math",
+       "why": "This is true for every $\\theta$, so it is true at every point of the curve."
+      },
+      {
+       "w": "\\left(\\dfrac{x-1}{5}\\right)^2+\\left(\\dfrac{y+2}{3}\\right)^2=1",
+       "kind": "math",
+       "why": "Substitute both. No $\\theta$ is left."
+      }
+     ],
+     "answer": "$\\dfrac{(x-1)^2}{25}+\\dfrac{(y+2)^2}{9}=1$",
+     "check": "$\\theta=0$ gives $(6,-2)$, and $\\frac{25}{25}+0=1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$x=1+5\\cos\\theta$, so $x^2=1+25\\cos^2\\theta$",
+     "right": "$(x-1)^2=25\\cos^2\\theta$",
+     "why": "Squaring $1+5\\cos\\theta$ also makes a middle term, $10\\cos\\theta$. Move the 1 first, so that only one term is squared."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $\\theta=\\arccos\\left(\\frac{x-1}{5}\\right)$ and putting that into $y$",
+     "right": "Square and add, using $\\sin^2\\theta+\\cos^2\\theta=1$",
+     "why": "$\\arccos$ only gives angles from $0$ to $\\pi$. Then $\\sin\\theta\\ge0$, so you would get only the top half of the curve. A square root with only the $+$ sign loses half in the same way."
+    },
+    {
+     "k": "result",
+     "name": "Circle and ellipse in parametric form",
+     "tex": "x=a+p\\cos\\theta,\\quad y=b+q\\sin\\theta\\ \\Rightarrow\\ \\dfrac{(x-a)^2}{p^2}+\\dfrac{(y-b)^2}{q^2}=1",
+     "t": "Follow the last example with letters in place of numbers. The centre is $(a,b)$. The curve reaches $|p|$ either side of the centre and $|q|$ above and below it. If $p^2=q^2=r^2$, multiply by $r^2$ to get $(x-a)^2+(y-b)^2=r^2$, a circle of radius $r$. Otherwise it is an ellipse, which is a stretched circle.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Centre and stretches",
+     "t": "Drag $p$ and $q$. When they are equal the curve is a circle. Then drag $a$ and $b$ and notice that the whole curve moves without changing shape.",
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "a",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "name": "b",
+       "label": "b",
+       "min": -2,
+       "max": 2,
+       "step": 0.5,
+       "value": -1
+      },
+      {
+       "name": "p",
+       "label": "p",
+       "min": 0.5,
+       "max": 5,
+       "step": 0.5,
+       "value": 5
+      },
+      {
+       "name": "q",
+       "label": "q",
+       "min": 0.5,
+       "max": 4,
+       "step": 0.5,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "px": "a+p*cos(t)",
+       "py": "b+q*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "b",
+       "label": "centre"
+      }
+     ],
+     "read": [
+      {
+       "label": "p squared",
+       "value": "p^2"
+      },
+      {
+       "label": "q squared",
+       "value": "q^2"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "When is it a circle?",
+     "q": "A curve has $x=1-p\\cos\\theta$, $y=3p+6\\sin\\theta$, where $p$ is a constant. The curve is a circle. Find the radius and the possible centres.",
+     "start": "Eliminate $\\theta$ first. For a circle, the two numbers under the squared brackets must be equal.",
+     "lines": [
+      {
+       "w": "\\cos\\theta=\\dfrac{x-1}{-p},\\qquad\\sin\\theta=\\dfrac{y-3p}{6}",
+       "kind": "math",
+       "why": "Rearrange each equation for its trig function."
+      },
+      {
+       "w": "\\dfrac{(x-1)^2}{p^2}+\\dfrac{(y-3p)^2}{36}=1",
+       "kind": "math",
+       "why": "Square and add. $(-p)^2=p^2$."
+      },
+      {
+       "w": "p^2=36",
+       "kind": "math",
+       "why": "A circle has the same number under both brackets."
+      },
+      {
+       "w": "p=6\\ \\text{ or }\\ p=-6",
+       "kind": "math",
+       "why": "Both numbers square to 36. \"Possible centres\" is a hint that you need both."
+      },
+      {
+       "w": "r^2=36\\ \\Rightarrow\\ r=6",
+       "kind": "math",
+       "why": "Multiply through by 36 to see $r^2$. A radius is a length, so it is positive."
+      },
+      {
+       "w": "(1,3p)=(1,18)\\ \\text{ or }\\ (1,-18)",
+       "kind": "math",
+       "why": "Read the centre from the brackets, then use each $p$."
+      }
+     ],
+     "answer": "Radius 6, centre $(1,18)$ or $(1,-18)$",
+     "check": "With $p=-6$: $x=1+6\\cos\\theta$, $y=-18+6\\sin\\theta$, a circle of radius 6 centred at $(1,-18)$."
+    },
+    {
+     "k": "example",
+     "title": "Tan and sec",
+     "q": "Find a cartesian equation for $x=2\\tan\\theta$, $y=5\\sec\\theta$.",
+     "start": "The identity linking tan and sec is $\\sec^2\\theta=1+\\tan^2\\theta$.",
+     "lines": [
+      {
+       "w": "\\tan\\theta=\\dfrac x2,\\qquad\\sec\\theta=\\dfrac y5",
+       "kind": "math",
+       "why": "Get each trig function alone."
+      },
+      {
+       "w": "\\left(\\dfrac y5\\right)^2=1+\\left(\\dfrac x2\\right)^2",
+       "kind": "math",
+       "why": "Substitute into the identity."
+      },
+      {
+       "w": "\\dfrac{y^2}{25}-\\dfrac{x^2}{4}=1",
+       "kind": "math",
+       "why": "Square each fraction and take the $x$ term to the left."
+      }
+     ],
+     "answer": "$\\dfrac{y^2}{25}-\\dfrac{x^2}{4}=1$",
+     "check": "$\\theta=0$ gives $(0,5)$, and $\\frac{25}{25}-0=1$."
+    },
+    {
+     "k": "example",
+     "title": "A double angle, and only part of a curve",
+     "q": "Find a cartesian equation for $x=\\sin\\theta$, $y=\\cos2\\theta$, and state the values $x$ can take.",
+     "start": "The angles $\\theta$ and $2\\theta$ do not match. $\\cos2\\theta$ has three forms. Choose the one containing only $\\sin\\theta$, because $x=\\sin\\theta$.",
+     "lines": [
+      {
+       "w": "y=1-2\\sin^2\\theta",
+       "kind": "math",
+       "why": "This is $\\cos2\\theta$ written with sine only."
+      },
+      {
+       "w": "y=1-2x^2",
+       "kind": "math",
+       "why": "Replace $\\sin\\theta$ with $x$."
+      },
+      {
+       "w": "-1\\le x\\le1",
+       "kind": "math",
+       "why": "$x=\\sin\\theta$, and sine is never outside $-1$ to $1$."
+      }
+     ],
+     "answer": "$y=1-2x^2$ for $-1\\le x\\le1$",
+     "check": "$\\theta=30^\\circ$ gives $x=\\frac12$, $y=\\cos60^\\circ=\\frac12$. And $1-2\\times\\frac14=\\frac12$."
+    },
+    {
+     "k": "text",
+     "t": "That last line matters. The equation $y=1-2x^2$ describes an endless parabola, but the parametric curve is only the piece from $(-1,-1)$ to $(1,-1)$. When the parameter has limits, or its functions do, work out which $x$ and $y$ values are possible and say so."
+    },
+    {
+     "k": "example",
+     "title": "Add and subtract",
+     "q": "Find a cartesian equation for $x=\\mathrm{e}^t+2\\mathrm{e}^{-t}$, $y=\\mathrm{e}^t-2\\mathrm{e}^{-t}$, without fractions.",
+     "start": "Both equations are built from the same two pieces, $\\mathrm{e}^t$ and $2\\mathrm{e}^{-t}$. Adding removes one piece and subtracting removes the other.",
+     "lines": [
+      {
+       "w": "x+y=2\\mathrm{e}^t",
+       "kind": "math",
+       "why": "The $2\\mathrm{e}^{-t}$ terms cancel."
+      },
+      {
+       "w": "x-y=4\\mathrm{e}^{-t}",
+       "kind": "math",
+       "why": "Now the $\\mathrm{e}^t$ terms cancel: $2\\mathrm{e}^{-t}-(-2\\mathrm{e}^{-t})=4\\mathrm{e}^{-t}$."
+      },
+      {
+       "w": "(x+y)(x-y)=2\\mathrm{e}^t\\times4\\mathrm{e}^{-t}",
+       "kind": "math",
+       "why": "Multiply, because $\\mathrm{e}^t\\times\\mathrm{e}^{-t}=\\mathrm{e}^0=1$ removes $t$."
+      },
+      {
+       "w": "x^2-y^2=8",
+       "kind": "math",
+       "why": "The left side is the difference of two squares."
+      }
+     ],
+     "answer": "$x^2-y^2=8$, with $x>0$",
+     "check": "$t=0$ gives $(3,-1)$, and $9-1=8$. Also $x>0$, because both its pieces are positive."
+    },
+    {
+     "k": "text",
+     "t": "The same idea works with $t$ and $\\frac1t$, because $t\\times\\frac1t=1$. If you find only $x+y$, you can still finish: rearrange it for $t$, substitute, and multiply every term by the denominators. It is longer, and that is where slips happen."
+    }
+   ]
+  },
+  {
+   "id": "reverse",
+   "title": "From cartesian to parametric",
+   "codes": [
+    "1.03g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Going the other way means choosing two expressions which make the cartesian equation true for every value of the parameter. There is always more than one choice. For $y=x^2$ you could use $x=t,\\ y=t^2$, or $x=2t,\\ y=4t^2$."
+    },
+    {
+     "k": "text",
+     "t": "For a circle or an ellipse, choose expressions that turn the equation into $\\cos^2\\theta+\\sin^2\\theta=1$. For $\\dfrac{(x-4)^2}{9}+(y+1)^2=1$, put $\\dfrac{x-4}{3}=\\cos\\theta$ and $y+1=\\sin\\theta$. So $x=4+3\\cos\\theta$ and $y=-1+\\sin\\theta$, with $0\\le\\theta<2\\pi$ to go round once."
+    },
+    {
+     "k": "example",
+     "title": "When the parameter is chosen for you",
+     "q": "A curve has equation $y^2=x^3+4x^2$. Use $t=\\dfrac yx$ to find parametric equations for it.",
+     "start": "$t=\\frac yx$ means $y=tx$. Substitute that, so only $x$ and $t$ are left, then find $x$.",
+     "lines": [
+      {
+       "w": "(tx)^2=x^3+4x^2",
+       "kind": "math",
+       "why": "Replace $y$ with $tx$."
+      },
+      {
+       "w": "t^2x^2=x^3+4x^2",
+       "kind": "math",
+       "why": "Square both parts of the bracket."
+      },
+      {
+       "w": "t^2=x+4\\quad(x\\ne0)",
+       "kind": "math",
+       "why": "Divide every term by $x^2$. This is allowed when $x\\ne0$, which $t=\\frac yx$ already needs."
+      },
+      {
+       "w": "x=t^2-4",
+       "kind": "math",
+       "why": "Subtract 4."
+      },
+      {
+       "w": "y=tx=t(t^2-4)=t^3-4t",
+       "kind": "math",
+       "why": "Use $y=tx$ again."
+      }
+     ],
+     "answer": "$x=t^2-4,\\ y=t^3-4t$",
+     "check": "$t=3$ gives $(5,15)$. Then $15^2=225$ and $5^3+4(5^2)=125+100=225$. The origin, left out by $x\\ne0$, still appears when $t=\\pm2$."
+    }
+   ]
+  },
+  {
+   "id": "paramgradient",
+   "title": "The gradient of a parametric curve",
+   "codes": [
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The gradient of a curve is still $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$: how fast $y$ changes compared with $x$. But now $x$ and $y$ both change because $t$ changes. So find how fast each one changes with $t$, then compare."
+    },
+    {
+     "k": "text",
+     "t": "Look at $x=t^2$, $y=t^3-3t$ near $t=2$. Raise $t$ from $2$ to $2.001$. Then $x$ rises by about $0.004$ and $y$ rises by about $0.009$. The gradient of that tiny piece is about $0.009\\div0.004=2.25$. The rates give the same number: $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=2t=4$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=3t^2-3=9$ and $9\\div4=2.25$."
+    },
+    {
+     "k": "derive",
+     "title": "Why you divide the two rates",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\times \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}",
+       "kind": "math",
+       "why": "This is the chain rule: $y$ depends on $x$, and $x$ depends on $t$."
+      },
+      {
+       "w": "\\dfrac{\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}}{\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Divide both sides by $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$. This needs $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\ne0$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Parametric differentiation",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\div \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}",
+     "t": "The $y$ rate goes on top, matching $\\mathrm{d}y$ on top in $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. The answer is in terms of $t$. This is not in the formulae booklet, but it is two lines from the chain rule.",
+     "status": "learn"
+    },
+    {
+     "k": "graph",
+     "title": "The tangent and the two rates",
+     "t": "Drag $t$ and watch the two rates. Divide the $y$ rate by the $x$ rate and compare with the slope of the line. At $t=1$ and $t=-1$ the $y$ rate is 0 and the tangent is horizontal. At $t=0$ the $x$ rate is 0 and the tangent is vertical.",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "t",
+       "min": -2,
+       "max": 2,
+       "step": 0.1,
+       "value": 1.5
+      }
+     ],
+     "curves": [
+      {
+       "px": "t^2",
+       "py": "t^3-3*t",
+       "t": [
+        -2.1,
+        2.1
+       ]
+      },
+      {
+       "px": "a^2+2*a*t",
+       "py": "a^3-3*a+(3*a^2-3)*t",
+       "t": [
+        -0.6,
+        0.6
+       ],
+       "label": "tangent",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "a^2",
+       "y": "a^3-3*a",
+       "label": "P"
+      }
+     ],
+     "read": [
+      {
+       "label": "dx/dt",
+       "value": "2*a"
+      },
+      {
+       "label": "dy/dt",
+       "value": "3*a^2-3"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Powers of $t$, simplified fully",
+     "q": "A curve has $x=t^2+\\dfrac2t$, $y=3t-\\dfrac6t$. Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $t$ in its simplest form.",
+     "start": "$x$ and $y$ are both given in $t$, so differentiate each and divide. Write $\\frac1t$ as $t^{-1}$ first.",
+     "lines": [
+      {
+       "w": "x=t^2+2t^{-1}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=2t-2t^{-2}",
+       "kind": "math",
+       "why": "Multiply by the power, then reduce the power by 1: $2\\times(-1)=-2$.",
+       "mark": "B1"
+      },
+      {
+       "w": "y=3t-6t^{-1}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=3+6t^{-2}",
+       "kind": "math",
+       "why": "$-6\\times(-1)=+6$, so the sign changes to plus.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3+6t^{-2}}{2t-2t^{-2}}",
+       "kind": "math",
+       "why": "$y$ rate on top, $x$ rate below.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{t^2(3+6t^{-2})}{t^2(2t-2t^{-2})}",
+       "kind": "math",
+       "why": "Multiply the whole top and the whole bottom by $t^2$. This clears the negative powers and keeps the value the same."
+      },
+      {
+       "w": "=\\dfrac{3t^2+6}{2t^3-2}",
+       "kind": "math",
+       "why": "$t^2\\times t^{-2}=1$ and $t^2\\times2t=2t^3$. The top is $3(t^2+2)$ and the bottom is $2(t^3-1)$, so there is no common factor.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{3t^2+6}{2t^3-2}$",
+     "check": "At $t=2$ the rates are $3+\\frac64=4.5$ and $4-\\frac24=3.5$. The formula gives $\\frac{18}{14}=\\frac{4.5}{3.5}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{3t^2+6}{2t^3-2}=\\dfrac{3+6}{2t-2}$, cancelling $t^2$",
+     "right": "Leave it as $\\dfrac{3t^2+6}{2t^3-2}$",
+     "why": "You can only cancel something that multiplies the whole top and the whole bottom. Here $t^2$ multiplies only one term of each."
+    },
+    {
+     "k": "example",
+     "title": "Reaching a printed form with exponentials",
+     "q": "A curve has $x=\\mathrm{e}^{3t}-12t$, $y=4\\mathrm{e}^{-t}$. Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4}{12\\mathrm{e}^t-3\\mathrm{e}^{4t}}$.",
+     "start": "Differentiate and divide. The target has no negative powers, so multiply top and bottom by $\\mathrm{e}^t$ to remove $\\mathrm{e}^{-t}$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=3\\mathrm{e}^{3t}-12",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{kt}$ differentiates to $k\\mathrm{e}^{kt}$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-4\\mathrm{e}^{-t}",
+       "kind": "math",
+       "why": "Here $k=-1$.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{-4\\mathrm{e}^{-t}}{3\\mathrm{e}^{3t}-12}",
+       "kind": "math",
+       "why": "$y$ rate over $x$ rate.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\dfrac{-4\\mathrm{e}^{-t}\\times\\mathrm{e}^t}{(3\\mathrm{e}^{3t}-12)\\times\\mathrm{e}^t}",
+       "kind": "math",
+       "why": "Show this step. The answer is printed, so the marks are for how you get there."
+      },
+      {
+       "w": "=\\dfrac{-4}{3\\mathrm{e}^{4t}-12\\mathrm{e}^t}",
+       "kind": "math",
+       "why": "Add the powers: $\\mathrm{e}^{-t+t}=\\mathrm{e}^0=1$ and $\\mathrm{e}^{3t+t}=\\mathrm{e}^{4t}$."
+      },
+      {
+       "w": "=\\dfrac{4}{12\\mathrm{e}^t-3\\mathrm{e}^{4t}}",
+       "kind": "math",
+       "why": "Multiply top and bottom by $-1$. Every sign changes.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $t=0$ the rates give $\\frac{-4}{3-12}=\\frac49$, and the printed form gives $\\frac4{12-3}=\\frac49$."
+    },
+    {
+     "k": "beyond",
+     "t": "If both rates are 0 at the same $t$, the rule gives $\\frac00$, which tells you nothing. For $x=t^2$, $y=t^3$ this happens at $t=0$, where the curve comes to a sharp point. Cancel the fraction first if you can, then look at what happens as $t$ gets close to that value. This course uses only the first derivative of parametric and implicit curves. If you need more later, note that the second derivative is not the two second derivatives divided."
+    }
+   ]
+  },
+  {
+   "id": "implicit",
+   "title": "Implicit differentiation",
+   "codes": [
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The circle $x^2+y^2=25$ has $x$ and $y$ mixed together. An equation like this, where $y$ is not the subject, is called implicit. You can differentiate it as it stands."
+    },
+    {
+     "k": "text",
+     "t": "The key fact is that $y$ is not a constant. As you move along the curve, $y$ changes when $x$ changes. So $y^2$ is a function of $y$, and $y$ is a function of $x$. That is exactly what the chain rule is for. The symbol $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}$ means: differentiate what follows with respect to $x$."
+    },
+    {
+     "k": "derive",
+     "title": "Why a dy/dx appears",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(y^2)=\\dfrac{\\mathrm{d}}{\\mathrm{d}y}(y^2)\\times \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Chain rule: differentiate with respect to $y$, then multiply by how fast $y$ changes with $x$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(y^2)=2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "$y^2$ differentiates to $2y$ with respect to $y$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{f}(y))=\\mathrm{f}^{\\prime}(y)\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "The same argument works for any function of $y$."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The circle, done both ways",
+     "q": "Find the gradient of $x^2+y^2=25$ at $(3,4)$.",
+     "start": "$x$ and $y$ are mixed, so differentiate every term with respect to $x$.",
+     "lines": [
+      {
+       "w": "2x+2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "$x^2$ gives $2x$. $y^2$ gives $2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. The constant 25 gives 0."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\dfrac{2x}{2y}=-\\dfrac xy",
+       "kind": "math",
+       "why": "Subtract $2x$, then divide by $2y$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\dfrac34",
+       "kind": "math",
+       "why": "Use both coordinates of the point."
+      }
+     ],
+     "answer": "$-\\frac34$",
+     "check": "Near this point $y=\\sqrt{25-x^2}$, which differentiates to $\\frac{-x}{\\sqrt{25-x^2}}=-\\frac34$. Also, the radius to $(3,4)$ has gradient $\\frac43$, and a tangent is perpendicular to the radius."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Term",
+      "Differentiated with respect to $x$",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "$5y^3$",
+       "$15y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "chain"
+      ],
+      [
+       "$\\mathrm{e}^{2y}$",
+       "$2\\mathrm{e}^{2y}\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "chain"
+      ],
+      [
+       "$\\ln y$",
+       "$\\dfrac1y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "chain"
+      ],
+      [
+       "$\\sin y$",
+       "$\\cos y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "chain"
+      ],
+      [
+       "$7y$",
+       "$7\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "chain"
+      ],
+      [
+       "$xy$",
+       "$y+x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "product"
+      ],
+      [
+       "$x^2y^3$",
+       "$2xy^3+3x^2y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+       "product and chain"
+      ],
+      [
+       "$(x+2y)^3$",
+       "$3(x+2y)^2\\left(1+2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)$",
+       "chain, with the bracket differentiated"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A term such as $xy$ is a product of two things that both change, so it needs the product rule. Differentiate the $x$ part and keep $y$. Then keep the $x$ part and differentiate $y$, which gives the $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+    },
+    {
+     "k": "steps",
+     "title": "To find dy/dx implicitly",
+     "items": [
+      "Differentiate every term on both sides with respect to $x$. A constant gives 0.",
+      "Put all the terms with $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ on one side and everything else on the other.",
+      "Take out $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ as a common factor.",
+      "Divide by the bracket."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A minus sign in front of a product",
+     "q": "Given that $y^3-2x^2y=x+4$, show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4xy+1}{3y^2-2x^2}$.",
+     "start": "Mixed $x$ and $y$, so differentiate implicitly. $2x^2y$ is a product, and the minus sign in front applies to both of its parts.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(2x^2y)=4xy+2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}",
+       "kind": "math",
+       "why": "Product rule, done on its own first so the signs are safe."
+      },
+      {
+       "w": "3y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\left(4xy+2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=1",
+       "kind": "math",
+       "why": "Differentiate the rest and keep the product in a bracket. $x+4$ gives 1.",
+       "mark": "M1"
+      },
+      {
+       "w": "3y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4xy-2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1",
+       "kind": "math",
+       "why": "The minus changes the sign of both terms in the bracket.",
+       "mark": "A1"
+      },
+      {
+       "w": "3y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4xy+1",
+       "kind": "math",
+       "why": "Add $4xy$ to both sides, so only $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ terms are on the left."
+      },
+      {
+       "w": "\\left(3y^2-2x^2\\right)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4xy+1",
+       "kind": "math",
+       "why": "Take out the common factor. Show this line in a \"show that\" question.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4xy+1}{3y^2-2x^2}",
+       "kind": "math",
+       "why": "Divide by the bracket.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "$(-4,0)$ is on the curve, since both sides are 0. There the differentiated line reads $-32\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$, and the formula gives $\\frac{0+1}{0-32}=-\\frac1{32}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4xy-2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$",
+     "right": "$3y^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4xy-2x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$",
+     "why": "You are differentiating both sides, not stating what $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equals. The extra \"$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=$\" at the front makes a false statement and can lose the accuracy mark."
+    },
+    {
+     "k": "text",
+     "t": "If you want the gradient at one point, put the numbers in as soon as you have differentiated. If you know the value of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, put that in straight away too. Making $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ the subject first only adds algebra."
+    },
+    {
+     "k": "beyond",
+     "t": "This method assumes that, near the point, the curve is a smooth graph of $y$ as a function of $x$. That is safe wherever the bottom of the $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ fraction is not 0. A whole circle is not one function, but a short piece round $(3,4)$ is."
+    }
+   ]
+  },
+  {
+   "id": "tangents",
+   "title": "Tangents and normals",
+   "codes": [
+    "1.07s",
+    "1.03g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A tangent at a point is the straight line through it with the same gradient as the curve. A normal is the line through the point at right angles to the tangent. If the tangent has gradient $m$, the normal has gradient $-\\frac1m$. If the tangent is horizontal, the normal is the vertical line $x=x_1$. For either line you need a point and a number for the gradient, then $y-y_1=m(x-x_1)$."
+    },
+    {
+     "k": "example",
+     "title": "Normal to an implicit curve",
+     "q": "Find the normal to $3x^2+xy^2=12$ at $(1,3)$, in the form $ax+by+c=0$ with integers $a$, $b$, $c$.",
+     "start": "You have the point, so you need the gradient there. Differentiate, then put the numbers in at once.",
+     "lines": [
+      {
+       "w": "6x+\\left(y^2+2xy\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=0",
+       "kind": "math",
+       "why": "$xy^2$ is a product: $1\\times y^2$, plus $x\\times2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+      },
+      {
+       "w": "6+9+6\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "Put $x=1$ and $y=3$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\dfrac{15}{6}=-\\dfrac52",
+       "kind": "math",
+       "why": "Subtract 15, then divide by 6."
+      },
+      {
+       "w": "m_{\\text{normal}}=\\dfrac25",
+       "kind": "math",
+       "why": "Turn the fraction over and change the sign."
+      },
+      {
+       "w": "y-3=\\tfrac25(x-1)",
+       "kind": "math",
+       "why": "Line through $(1,3)$."
+      },
+      {
+       "w": "5y-15=2x-2",
+       "kind": "math",
+       "why": "Multiply both sides by 5."
+      },
+      {
+       "w": "2x-5y+13=0",
+       "kind": "math",
+       "why": "Collect everything on one side, all integers."
+      }
+     ],
+     "answer": "$2x-5y+13=0$",
+     "check": "$(1,3)$ fits: $2-15+13=0$. The gradients multiply to $-\\frac52\\times\\frac25=-1$."
+    },
+    {
+     "k": "example",
+     "title": "Exact values with a trig parameter",
+     "q": "A curve has $x=4\\sin t$, $y=6\\cos t$. The normal at $t=\\dfrac{\\pi}{3}$ meets the $x$-axis at $A$. Find the exact coordinates of $A$.",
+     "start": "Work in order: gradient, point, line, then $y=0$. Put $t=\\frac{\\pi}{3}$ in early, so you handle numbers and not functions.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=4\\cos t,\\qquad \\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-6\\sin t",
+       "kind": "math",
+       "why": "Cosine differentiates to minus sine."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{-6\\sin t}{4\\cos t}=-\\tfrac32\\tan t",
+       "kind": "math",
+       "why": "$\\frac{\\sin t}{\\cos t}=\\tan t$."
+      },
+      {
+       "w": "t=\\tfrac{\\pi}{3}:\\quad \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\dfrac{3\\sqrt3}{2}",
+       "kind": "math",
+       "why": "$\\tan\\frac{\\pi}{3}=\\sqrt3$."
+      },
+      {
+       "w": "x=4\\times\\tfrac{\\sqrt3}{2}=2\\sqrt3,\\qquad y=6\\times\\tfrac12=3",
+       "kind": "math",
+       "why": "The point, from the original equations."
+      },
+      {
+       "w": "m_{\\text{normal}}=\\dfrac{2}{3\\sqrt3}",
+       "kind": "math",
+       "why": "Turn it over and change the sign."
+      },
+      {
+       "w": "y-3=\\dfrac{2}{3\\sqrt3}\\left(x-2\\sqrt3\\right)",
+       "kind": "math",
+       "why": "Write the full line before using $y=0$. It protects your method marks."
+      },
+      {
+       "w": "-3=\\dfrac{2}{3\\sqrt3}\\left(x-2\\sqrt3\\right)",
+       "kind": "math",
+       "why": "$A$ is on the $x$-axis, so $y=0$ on this line."
+      },
+      {
+       "w": "-\\dfrac{9\\sqrt3}{2}=x-2\\sqrt3",
+       "kind": "math",
+       "why": "Multiply both sides by $\\frac{3\\sqrt3}{2}$."
+      },
+      {
+       "w": "x=2\\sqrt3-\\dfrac{9\\sqrt3}{2}=-\\dfrac{5\\sqrt3}{2}",
+       "kind": "math",
+       "why": "$2\\sqrt3=\\frac{4\\sqrt3}{2}$, so subtract $4-9=-5$ lots of $\\frac{\\sqrt3}{2}$."
+      }
+     ],
+     "answer": "$A\\left(-\\dfrac{5\\sqrt3}{2},\\,0\\right)$",
+     "check": "About $(-4.33,0)$. From there to $(3.46,3)$ the gradient is $\\frac{3}{7.79}=0.385$, and $\\frac{2}{3\\sqrt3}=0.385$."
+    },
+    {
+     "k": "trap",
+     "wrong": "The tangent is $y-3=-\\frac32\\tan t\\,(x-2\\sqrt3)$",
+     "right": "Put in the value of $t$ first, then write the line",
+     "why": "$-\\frac32\\tan t$ is different at every point, so this is not the equation of one straight line. A line needs one fixed gradient."
+    },
+    {
+     "k": "text",
+     "t": "Some questions ask for the tangent at a general point, where $t=p$. This gives a formula for every tangent at once. Here $p$ stands for one fixed number. Change every $t$ to $p$ before you write the line, and never mix the two letters. The letters $x$ and $y$ stay, because they are any point on the line."
+    },
+    {
+     "k": "example",
+     "title": "A general tangent, then one through a given point",
+     "q": "A curve has $x=t^2$, $y=4t$. Show that the tangent at $t=p$, where $p\\ne0$, is $py=2x+2p^2$. Hence find the tangents that pass through $(1,5)$.",
+     "start": "Find the gradient at $t=p$ and write the line. Then \"passes through $(1,5)$\" means $x=1$, $y=5$ fits that line.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4}{2t}=\\dfrac2t,\\ \\text{ so at }t=p\\text{ the gradient is }\\dfrac2p",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=4$ and $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=2t$."
+      },
+      {
+       "w": "y-4p=\\dfrac2p\\left(x-p^2\\right)",
+       "kind": "math",
+       "why": "The point at $t=p$ is $(p^2,4p)$."
+      },
+      {
+       "w": "py-4p^2=2x-2p^2",
+       "kind": "math",
+       "why": "Multiply both sides by $p$."
+      },
+      {
+       "w": "py=2x+2p^2",
+       "kind": "math",
+       "why": "Add $4p^2$. This is the printed result."
+      },
+      {
+       "w": "5p=2+2p^2",
+       "kind": "math",
+       "why": "Now put in $x=1$, $y=5$."
+      },
+      {
+       "w": "2p^2-5p+2=0",
+       "kind": "math",
+       "why": "Collect on one side, so it can be factorised."
+      },
+      {
+       "w": "(2p-1)(p-2)=0\\ \\Rightarrow\\ p=\\tfrac12\\text{ or }p=2",
+       "kind": "math",
+       "why": "Two values of $p$ mean two tangents."
+      },
+      {
+       "w": "p=\\tfrac12:\\ \\tfrac12y=2x+\\tfrac12\\ \\Rightarrow\\ y=4x+1",
+       "kind": "math",
+       "why": "Put $p$ in and multiply by 2."
+      },
+      {
+       "w": "p=2:\\ 2y=2x+8\\ \\Rightarrow\\ y=x+4",
+       "kind": "math",
+       "why": "Put $p$ in and divide by 2."
+      }
+     ],
+     "answer": "$y=4x+1$ and $y=x+4$",
+     "check": "Both lines contain $(1,5)$: $4+1=5$ and $1+4=5$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Finding $t$ where the curve is at $(1,5)$",
+     "right": "Put $(1,5)$ into the equation of the tangent",
+     "why": "\"The tangent passes through\" does not say the curve does. Here $x=1$ gives $t=\\pm1$ and $y=\\pm4$, so $(1,5)$ is not on the curve."
+    },
+    {
+     "k": "example",
+     "title": "A general tangent with a trig parameter",
+     "q": "An ellipse has $x=5\\cos\\theta$, $y=4\\sin\\theta$. Show that the tangent at the point with parameter $\\theta$ is $4x\\cos\\theta+5y\\sin\\theta=20$. Given that it passes through $(5,4)$, show that $\\cos\\theta+\\sin\\theta=1$.",
+     "start": "Same plan as before. After clearing the fraction, look for $\\cos^2\\theta+\\sin^2\\theta$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{4\\cos\\theta}{-5\\sin\\theta}",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}\\theta}=4\\cos\\theta$ and $\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}=-5\\sin\\theta$."
+      },
+      {
+       "w": "y-4\\sin\\theta=-\\dfrac{4\\cos\\theta}{5\\sin\\theta}(x-5\\cos\\theta)",
+       "kind": "math",
+       "why": "Line through $(5\\cos\\theta,4\\sin\\theta)$."
+      },
+      {
+       "w": "5y\\sin\\theta-20\\sin^2\\theta=-4x\\cos\\theta+20\\cos^2\\theta",
+       "kind": "math",
+       "why": "Multiply both sides by $5\\sin\\theta$ and expand."
+      },
+      {
+       "w": "4x\\cos\\theta+5y\\sin\\theta=20\\left(\\cos^2\\theta+\\sin^2\\theta\\right)",
+       "kind": "math",
+       "why": "Collect the $x$ and $y$ terms on the left, then take out 20."
+      },
+      {
+       "w": "4x\\cos\\theta+5y\\sin\\theta=20",
+       "kind": "math",
+       "why": "$\\cos^2\\theta+\\sin^2\\theta=1$."
+      },
+      {
+       "w": "20\\cos\\theta+20\\sin\\theta=20",
+       "kind": "math",
+       "why": "Put in $x=5$, $y=4$."
+      },
+      {
+       "w": "\\cos\\theta+\\sin\\theta=1",
+       "kind": "math",
+       "why": "Divide every term by 20."
+      }
+     ],
+     "answer": "Both results as printed",
+     "check": "$\\theta=0$ and $\\theta=\\frac{\\pi}{2}$ both fit. They give the lines $x=5$ and $y=4$, which touch this ellipse and cross at $(5,4)$."
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Horizontal and vertical tangents",
+   "codes": [
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A horizontal line has gradient 0. A vertical line has no gradient at all, because its run is 0 and you cannot divide by 0. In particular its gradient is not 1. Both facts can be read from $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ written as a fraction."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Tangent",
+      "Same thing in other words",
+      "Fraction for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+      "Parametric curve"
+     ],
+     "rows": [
+      [
+       "Horizontal",
+       "parallel to the $x$-axis, or a stationary point",
+       "top is 0, bottom is not",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$ and $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\ne0$"
+      ],
+      [
+       "Vertical",
+       "parallel to the $y$-axis",
+       "bottom is 0, top is not",
+       "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0$ and $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\ne0$"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A parametric curve",
+     "q": "A curve has $x=t^2-6t$, $y=t\\mathrm{e}^{-t}$. Find the exact coordinates of (a) its stationary point and (b) the point where its tangent is parallel to the $y$-axis.",
+     "start": "Stationary means $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$. Parallel to the $y$-axis means $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0$. You do not need the whole fraction.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=\\mathrm{e}^{-t}+t\\times(-\\mathrm{e}^{-t})=\\mathrm{e}^{-t}(1-t)",
+       "kind": "math",
+       "why": "Product rule, then take out the common factor $\\mathrm{e}^{-t}$."
+      },
+      {
+       "w": "\\mathrm{e}^{-t}(1-t)=0\\ \\Rightarrow\\ t=1",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{-t}$ is never 0, so the bracket must be 0."
+      },
+      {
+       "w": "(1-6,\\ 1\\times\\mathrm{e}^{-1})=\\left(-5,\\ \\mathrm{e}^{-1}\\right)",
+       "kind": "math",
+       "why": "A question asking for coordinates needs $x$ and $y$, not only $t$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=2t-6=0\\ \\Rightarrow\\ t=3",
+       "kind": "math",
+       "why": "For a vertical tangent, $x$ is not changing at that moment."
+      },
+      {
+       "w": "(9-18,\\ 3\\mathrm{e}^{-3})=\\left(-9,\\ 3\\mathrm{e}^{-3}\\right)",
+       "kind": "math",
+       "why": "Leave $\\mathrm{e}$ in, because the question says exact."
+      }
+     ],
+     "answer": "(a) $\\left(-5,\\mathrm{e}^{-1}\\right)$ (b) $\\left(-9,3\\mathrm{e}^{-3}\\right)$",
+     "check": "At $t=1$, $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=-4\\ne0$. At $t=3$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-2\\mathrm{e}^{-3}\\ne0$. So neither gives $\\frac00$."
+    },
+    {
+     "k": "text",
+     "t": "To decide whether a stationary point is a maximum or a minimum, work out $y$ at a value of $t$ on each side. Here $t=0.9$ gives $y=0.3659$, $t=1$ gives $0.3679$ and $t=1.1$ gives $0.3662$. The middle one is the largest, so it is a maximum."
+    },
+    {
+     "k": "text",
+     "t": "To show that a curve has no stationary points, show that the top is never 0. Earlier we found a curve with $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{3t^2+6}{2t^3-2}$. A stationary point would need $3t^2+6=0$. But $t^2\\ge0$, so $3t^2+6\\ge6$, and it is never 0. So that curve has no stationary points."
+    },
+    {
+     "k": "text",
+     "t": "For an implicit curve, top $=0$ or bottom $=0$ gives an equation linking $x$ and $y$. That is only one condition. The point must also be on the curve, so solve the two equations together."
+    },
+    {
+     "k": "example",
+     "title": "An implicit curve, both kinds",
+     "q": "A curve has equation $x^2+xy+y^2=12$. Find the points where the tangent is (a) vertical and (b) horizontal.",
+     "start": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ as a fraction. Bottom $=0$ for (a), top $=0$ for (b). Each time, put the result back into the curve.",
+     "lines": [
+      {
+       "w": "2x+y+x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "Differentiate every term. $xy$ gives $y+x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{-(2x+y)}{x+2y}",
+       "kind": "math",
+       "why": "Move the other terms across, factorise and divide."
+      },
+      {
+       "w": "\\text{(a)}\\quad x+2y=0\\ \\Rightarrow\\ x=-2y",
+       "kind": "math",
+       "why": "Vertical: the bottom is 0."
+      },
+      {
+       "w": "(-2y)^2+(-2y)y+y^2=12",
+       "kind": "math",
+       "why": "The point is on the curve, so substitute."
+      },
+      {
+       "w": "4y^2-2y^2+y^2=3y^2=12\\ \\Rightarrow\\ y=\\pm2",
+       "kind": "math",
+       "why": "$y^2=4$ has two square roots."
+      },
+      {
+       "w": "x=-2y:\\ (-4,2)\\text{ and }(4,-2)",
+       "kind": "math",
+       "why": "Use the simple equation $x=-2y$. The curve equation would give extra, wrong pairs."
+      },
+      {
+       "w": "\\text{(b)}\\quad 2x+y=0\\ \\Rightarrow\\ y=-2x",
+       "kind": "math",
+       "why": "Horizontal: the top is 0."
+      },
+      {
+       "w": "x^2-2x^2+4x^2=3x^2=12\\ \\Rightarrow\\ x=\\pm2",
+       "kind": "math",
+       "why": "Substitute and collect, as before."
+      },
+      {
+       "w": "y=-2x:\\ (2,-4)\\text{ and }(-2,4)",
+       "kind": "math",
+       "why": "Again use the simple equation for the other coordinate."
+      }
+     ],
+     "answer": "(a) $(-4,2)$ and $(4,-2)$ (b) $(2,-4)$ and $(-2,4)$",
+     "check": "$(4,-2)$: $16-8+4=12$. $(2,-4)$: $4-8+16=12$."
+    },
+    {
+     "k": "graph",
+     "title": "The curve $x^2+xy+y^2=12$",
+     "t": "Drag the point round the curve. When $2x+y$ reads 0 the tangent is horizontal. When $x+2y$ reads 0 it is vertical. Each happens twice. The first position is one of the vertical points.",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "position",
+       "min": 0,
+       "max": 6,
+       "step": 0.05,
+       "value": 0
+      }
+     ],
+     "curves": [
+      {
+       "px": "4*cos(t)",
+       "py": "-2*cos(t)+2*sqrt(3)*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ]
+      },
+      {
+       "px": "4*cos(a)-4*sin(a)*t",
+       "py": "-2*cos(a)+2*sqrt(3)*sin(a)+(2*sin(a)+2*sqrt(3)*cos(a))*t",
+       "t": [
+        -0.7,
+        0.7
+       ],
+       "label": "tangent",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "4*cos(a)",
+       "y": "-2*cos(a)+2*sqrt(3)*sin(a)",
+       "label": "P"
+      }
+     ],
+     "read": [
+      {
+       "label": "2x + y",
+       "value": "6*cos(a)+2*sqrt(3)*sin(a)"
+      },
+      {
+       "label": "x + 2y",
+       "value": "4*sqrt(3)*sin(a)"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "When you substitute, choose the letter that avoids fractions. From $4x+y=5$, use $y=5-4x$ rather than $x=\\frac{5-y}{4}$. If you end with more points than the question wants, use the diagram or the wording to choose. Then say why you reject the others, for example \"$P$ is below the $x$-axis, so $y<0$\"."
+    },
+    {
+     "k": "example",
+     "title": "Stationary points, with a harder equation",
+     "q": "In this question you must show detailed reasoning. A curve has equation $x^2y+y^2-x^4+x^2=13$. Find the exact coordinates of its stationary points.",
+     "start": "Differentiate and put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ straight away. Then use the curve as the second equation.",
+     "lines": [
+      {
+       "w": "2xy+x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4x^3+2x=0",
+       "kind": "math",
+       "why": "Product rule on $x^2y$, chain rule on $y^2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{At a stationary point }\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "Say this in words. It is a step the marker looks for."
+      },
+      {
+       "w": "2xy-4x^3+2x=0",
+       "kind": "math",
+       "why": "The two terms containing $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ vanish.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x\\left(y-2x^2+1\\right)=0",
+       "kind": "math",
+       "why": "Factorise. Do not divide by $x$, because $x$ could be 0."
+      },
+      {
+       "w": "x=0\\ \\text{ or }\\ y=2x^2-1",
+       "kind": "math",
+       "why": "Two cases, and each must go back into the curve.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=0:\\quad y^2=13\\ \\Rightarrow\\ y=\\pm\\sqrt{13}",
+       "kind": "math",
+       "why": "Every term containing $x$ is 0."
+      },
+      {
+       "w": "y=2x^2-1:\\quad x^2(2x^2-1)+(2x^2-1)^2-x^4+x^2=13",
+       "kind": "math",
+       "why": "Substitute for $y$, with brackets.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x^4-x^2+4x^4-4x^2+1-x^4+x^2=13",
+       "kind": "math",
+       "why": "Expand: $(2x^2-1)^2=4x^4-4x^2+1$."
+      },
+      {
+       "w": "5x^4-4x^2-12=0",
+       "kind": "math",
+       "why": "Collect: $2+4-1=5$, then $-1-4+1=-4$, then $1-13=-12$."
+      },
+      {
+       "w": "5u^2-4u-12=(5u+6)(u-2)=0,\\quad u=x^2",
+       "kind": "math",
+       "why": "It is a quadratic in $x^2$. Showing the factors is the detailed reasoning.",
+       "mark": "M1"
+      },
+      {
+       "w": "x^2=2\\ \\text{ or }\\ x^2=-\\tfrac65",
+       "kind": "math",
+       "why": "Replace $u$ with $x^2$."
+      },
+      {
+       "w": "$x^2=-\\frac65$ is impossible, because the square of a real number is not negative.",
+       "kind": "text",
+       "why": "Give the reason when you reject a value."
+      },
+      {
+       "w": "x=\\pm\\sqrt2,\\quad y=2(2)-1=3",
+       "kind": "math",
+       "why": "Leave the surd, because the question says exact.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(0,\\sqrt{13})$, $(0,-\\sqrt{13})$, $(\\sqrt2,3)$ and $(-\\sqrt2,3)$",
+     "check": "$(\\sqrt2,3)$: $6+9-4+2=13$. The $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ terms have coefficient $x^2+2y$, which is not 0 at any of the four points."
+    },
+    {
+     "k": "text",
+     "t": "The same trick handles a quadratic in $x^3$. With $u=x^3$, $x^6$ becomes $u^2$. At the end, a cube root is fine for negative numbers: $x^3=-2$ gives $x=-\\sqrt[3]2$."
+    },
+    {
+     "k": "example",
+     "title": "An unknown constant",
+     "q": "The curve $x^2-xy+4y=k$ has exactly two stationary points, $A$ and $B$, and $AB=4\\sqrt5$. Find $k$.",
+     "start": "Follow the usual steps and carry $k$ along. You get a quadratic whose two roots belong to $A$ and $B$. The distance then links the roots.",
+     "lines": [
+      {
+       "w": "2x-y-x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+4\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "The minus applies to both parts of $xy$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0\\ \\Rightarrow\\ y=2x",
+       "kind": "math",
+       "why": "Horizontal tangents at $A$ and $B$."
+      },
+      {
+       "w": "x^2-x(2x)+4(2x)=k\\ \\Rightarrow\\ x^2-8x+k=0",
+       "kind": "math",
+       "why": "Substitute into the curve and collect. The roots are the $x$-coordinates of $A$ and $B$."
+      },
+      {
+       "w": "Let the $x$-coordinates be $x_1$ and $x_1+d$, with $d>0$. Along $y=2x$, the $y$-coordinates differ by $2d$.",
+       "kind": "text",
+       "why": "On this line $y$ changes twice as much as $x$."
+      },
+      {
+       "w": "AB=\\sqrt{d^2+(2d)^2}=d\\sqrt5=4\\sqrt5\\ \\Rightarrow\\ d=4",
+       "kind": "math",
+       "why": "Pythagoras gives the distance."
+      },
+      {
+       "w": "x_1+(x_1+4)=8\\ \\Rightarrow\\ x_1=2",
+       "kind": "math",
+       "why": "The roots of $x^2-8x+k=0$ add to 8, since $(x-\\alpha)(x-\\beta)=x^2-(\\alpha+\\beta)x+\\alpha\\beta$."
+      },
+      {
+       "w": "k=2\\times6=12",
+       "kind": "math",
+       "why": "The roots are 2 and 6, and their product is $k$."
+      }
+     ],
+     "answer": "$k=12$",
+     "check": "$A(2,4)$: $4-8+16=12$. $B(6,12)$: $36-72+48=12$. The distance is $\\sqrt{16+64}=4\\sqrt5$."
+    },
+    {
+     "k": "text",
+     "t": "You can also use the quadratic formula. The two roots of $ax^2+bx+c=0$ differ by $\\dfrac{\\sqrt{b^2-4ac}}{a}$ when $a>0$, because only the $\\pm$ part is different. Here $\\sqrt{64-4k}=4$, so $64-4k=16$ and $k=12$ again. Read carefully whether you are told the difference in $x$, in $y$ or the distance."
+    }
+   ]
+  },
+  {
+   "id": "given",
+   "title": "Points where the gradient is given",
+   "codes": [
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "\"The tangent is parallel to $y=2x-5$\" means $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2$, because parallel lines have equal gradients. It does not mean the point lies on that line. Put the gradient into the differentiated equation. As before, that gives one condition, and the curve gives the other."
+    },
+    {
+     "k": "example",
+     "title": "Two points on a circle",
+     "q": "Find the points on $x^2+y^2-2x-4y=35$ where the tangent has gradient $-3$.",
+     "start": "You know $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, so differentiate implicitly and put in $-3$ at once.",
+     "lines": [
+      {
+       "w": "2x+2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-2-4\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0",
+       "kind": "math",
+       "why": "$-4y$ gives $-4\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. The constant 35 gives 0."
+      },
+      {
+       "w": "2x-6y-2+12=0",
+       "kind": "math",
+       "why": "Replace $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ with $-3$. The right side stays 0."
+      },
+      {
+       "w": "x=3y-5",
+       "kind": "math",
+       "why": "Divide by 2 and rearrange."
+      },
+      {
+       "w": "(3y-5)^2+y^2-2(3y-5)-4y=35",
+       "kind": "math",
+       "why": "The point is also on the circle."
+      },
+      {
+       "w": "9y^2-30y+25+y^2-6y+10-4y=35",
+       "kind": "math",
+       "why": "Expand each bracket."
+      },
+      {
+       "w": "10y^2-40y=0",
+       "kind": "math",
+       "why": "Collect: $25+10-35=0$."
+      },
+      {
+       "w": "10y(y-4)=0\\ \\Rightarrow\\ y=0\\text{ or }y=4",
+       "kind": "math",
+       "why": "Factorise, so $y=0$ is kept."
+      },
+      {
+       "w": "x=3(0)-5=-5\\ \\text{ or }\\ x=3(4)-5=7",
+       "kind": "math",
+       "why": "Use $x=3y-5$, not the circle."
+      }
+     ],
+     "answer": "$(-5,0)$ and $(7,4)$",
+     "check": "Their midpoint is $(1,2)$, the centre. Parallel tangents touch a circle at opposite ends of a diameter."
+    },
+    {
+     "k": "text",
+     "t": "For a circle there is a second way. The radius is perpendicular to the tangent, so here it has gradient $\\frac13$. The points lie on $y-2=\\frac13(x-1)$, which is the same line, $x=3y-5$."
+    },
+    {
+     "k": "example",
+     "title": "Showing there is no such point",
+     "q": "Show that no tangent to the curve $x^2+2xy-y^2+4x=1$ is parallel to $y=2x$.",
+     "start": "Suppose there is such a point. Find the two conditions it must satisfy, then show they cannot both be true.",
+     "lines": [
+      {
+       "w": "2x+2y+2x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+4=0",
+       "kind": "math",
+       "why": "Differentiate every term. $2xy$ gives $2y+2x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+      },
+      {
+       "w": "\\text{Parallel to }y=2x\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2",
+       "kind": "math",
+       "why": "Equal gradients. Do not put $y=2x$ into anything."
+      },
+      {
+       "w": "2x+2y+4x-4y+4=0\\ \\Rightarrow\\ y=3x+2",
+       "kind": "math",
+       "why": "Put in 2, collect, then divide by 2."
+      },
+      {
+       "w": "x^2+2x(3x+2)-(3x+2)^2+4x=1",
+       "kind": "math",
+       "why": "The point must be on the curve too."
+      },
+      {
+       "w": "x^2+6x^2+4x-9x^2-12x-4+4x=1",
+       "kind": "math",
+       "why": "Expand. The minus applies to all three terms of $(3x+2)^2$."
+      },
+      {
+       "w": "2x^2+4x+5=0",
+       "kind": "math",
+       "why": "Collect on the right side, so the $x^2$ term is positive."
+      },
+      {
+       "w": "b^2-4ac=4^2-4(2)(5)=-24",
+       "kind": "math",
+       "why": "The discriminant tells you how many real roots there are."
+      },
+      {
+       "w": "$-24<0$, so there are no real values of $x$. So no point on the curve has a tangent parallel to $y=2x$.",
+       "kind": "text",
+       "why": "Give the number, compare it with 0, then answer the question asked."
+      }
+     ],
+     "answer": "Shown",
+     "check": "Complete the square: $2(x+1)^2+3$ is at least 3, so it is never 0."
+    },
+    {
+     "k": "text",
+     "t": "If you get several values, test each one and give a reason every time. An impossible square, such as $y^2=-1$, is one reason. A negative discriminant is another. \"Math error\" or \"not possible\" is not a reason."
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "title": "Where a tangent meets the curve again",
+   "codes": [
+    "1.03g",
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A tangent touches the curve at one point, but it may cross the curve somewhere else. A point where a line meets a curve satisfies both equations. So put the parametric $x$ and $y$ into the equation of the line. This gives one equation in $t$, with no need for a cartesian equation."
+    },
+    {
+     "k": "example",
+     "title": "A cubic with a repeated root",
+     "q": "In this question you must show detailed reasoning. A curve has $x=t^2$, $y=t^3$. The tangent at $t=2$ is $y=3x-4$. Find where it meets the curve again.",
+     "start": "Substitute $x=t^2$ and $y=t^3$ into the line, then solve for $t$. You already know one root.",
+     "lines": [
+      {
+       "w": "t^3=3t^2-4",
+       "kind": "math",
+       "why": "The point is on the curve and on the line."
+      },
+      {
+       "w": "t^3-3t^2+4=0",
+       "kind": "math",
+       "why": "Collect on one side."
+      },
+      {
+       "w": "$t=2$ is a root, because the tangent touches the curve there. So $(t-2)$ is a factor.",
+       "kind": "text",
+       "why": "This is why you may start with $(t-2)$ without testing numbers."
+      },
+      {
+       "w": "t^3-3t^2+0t+4=(t-2)\\left(t^2+Bt-2\\right)",
+       "kind": "math",
+       "why": "The first term must be $t^2$ to make $t^3$. The last must be $-2$, since $-2\\times-2=4$. If the cubic began with $4t^3$, this bracket would begin with $4t^2$."
+      },
+      {
+       "w": "t^2\\text{ terms: }\\ B-2=-3\\ \\Rightarrow\\ B=-1",
+       "kind": "math",
+       "why": "Compare the number of $t^2$ on each side."
+      },
+      {
+       "w": "(t-2)(t^2-t-2)=(t-2)(t-2)(t+1)=0",
+       "kind": "math",
+       "why": "Factorise the quadratic. $(t-2)$ appears twice."
+      },
+      {
+       "w": "t=-1",
+       "kind": "math",
+       "why": "$t=2$ is the tangent point itself, so the other root gives the new point."
+      },
+      {
+       "w": "x=(-1)^2=1,\\qquad y=(-1)^3=-1",
+       "kind": "math",
+       "why": "Put $t$ into the original equations."
+      }
+     ],
+     "answer": "$(1,-1)$",
+     "check": "On the line: $3(1)-4=-1$."
+    },
+    {
+     "k": "text",
+     "t": "The root at the point of contact always appears at least twice. For $t$ near $2$, the vertical gap between curve and line is $t^3-3t^2+4=(t-2)^2(t+1)$. The squared factor stops the gap changing sign, so the curve touches the line there without crossing it. Use this as a check: if $(t-2)$ does not divide twice, there is a slip."
+    },
+    {
+     "k": "graph",
+     "title": "Touch once, cross once",
+     "t": "Drag $p$, the value of $t$ where the tangent touches. The second point is always at $t=-\\frac p2$. At $p=2$ you get the example, touching at $(4,8)$ and crossing at $(1,-1)$.",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -3,
+      9
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "p",
+       "min": 0.6,
+       "max": 2,
+       "step": 0.1,
+       "value": 1.6
+      }
+     ],
+     "curves": [
+      {
+       "px": "t^2",
+       "py": "t^3",
+       "t": [
+        -1.4,
+        2.1
+       ]
+      },
+      {
+       "y": "1.5*p*x-0.5*p^3",
+       "label": "tangent",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "p^2",
+       "y": "p^3",
+       "label": "touches"
+      },
+      {
+       "x": "p^2/4",
+       "y": "-p^3/8",
+       "label": "crosses"
+      }
+     ],
+     "read": [
+      {
+       "label": "t where it crosses",
+       "value": "-p/2"
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Setting $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3$ to find the second point",
+     "right": "Substitute the curve into the line",
+     "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3$ finds points where the curve is parallel to the line. At the second crossing the curve usually has a different gradient."
+    }
+   ]
+  },
+  {
+   "id": "modelling",
+   "title": "Modelling with a parameter",
+   "codes": [
+    "1.03h",
+    "1.07s"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When something moves, its position depends on time. So $x$ and $y$ are each given in terms of $t$, and the parameter now has a meaning. $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ is how fast $x$ is changing at that moment and $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ is how fast $y$ is changing. Eliminating $t$ gives the shape of the path, but loses the information about when."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The question says",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "at what time is it at a height of 4",
+       "put $y=4$ and solve for $t$"
+      ],
+      [
+       "find the equation of the path",
+       "eliminate $t$"
+      ],
+      [
+       "it is moving horizontally",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$"
+      ],
+      [
+       "it is at its greatest height",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$, then find $y$"
+      ],
+      [
+       "how fast is one length changing when another is known",
+       "link the rates with the chain rule"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The path of a ball",
+     "q": "A ball is thrown at time $t=0$ over level ground. After $t$ seconds its position in metres is $x=12t$, $y=1.5+9t-5t^2$, where $y$ is its height. (a) Find the equation of its path. (b) Find its greatest height. (c) A wall 5 m high stands at $x=12$. Does the ball clear it?",
+     "start": "(a) eliminates $t$. (b) uses $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$. (c) gives $x$, so find the height there.",
+     "lines": [
+      {
+       "w": "t=\\dfrac{x}{12}",
+       "kind": "math",
+       "why": "Make $t$ the subject of the simpler equation."
+      },
+      {
+       "w": "y=1.5+9\\left(\\dfrac{x}{12}\\right)-5\\left(\\dfrac{x}{12}\\right)^2",
+       "kind": "math",
+       "why": "Replace every $t$."
+      },
+      {
+       "w": "y=1.5+\\dfrac{3x}{4}-\\dfrac{5x^2}{144}",
+       "kind": "math",
+       "why": "$\\frac{9}{12}=\\frac34$ and $12^2=144$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=9-10t=0\\ \\Rightarrow\\ t=0.9",
+       "kind": "math",
+       "why": "At the top the ball is moving horizontally for an instant."
+      },
+      {
+       "w": "y=1.5+9(0.9)-5(0.9)^2=1.5+8.1-4.05=5.55",
+       "kind": "math",
+       "why": "Put the time into the height."
+      },
+      {
+       "w": "x=12\\ \\Rightarrow\\ t=1,\\quad y=1.5+9-5=5.5",
+       "kind": "math",
+       "why": "Height when the ball is level with the wall."
+      },
+      {
+       "w": "$5.5>5$, so the ball clears the wall, by 0.5 m.",
+       "kind": "text",
+       "why": "Compare the two heights and answer in words."
+      }
+     ],
+     "answer": "(a) $y=1.5+\\frac34x-\\frac{5}{144}x^2$ (b) 5.55 m (c) yes",
+     "check": "The path equation at $x=12$: $1.5+9-5=5.5$, the same height."
+    },
+    {
+     "k": "text",
+     "t": "Think about which values of $t$ are allowed. Time starts at 0 and the ball stops when it lands, so the path is only part of the parabola. If solving gives a negative time, reject it and say that the motion starts at $t=0$. A model also makes assumptions. This one treats the ball as a point and ignores air resistance."
+    },
+    {
+     "k": "text",
+     "t": "In mechanics questions you may have to write $x$ and $y$ yourself. If it moves across at a constant velocity $c$ from the origin, $x=ct$. If it starts with upward velocity $u$ and has constant upward acceleration $a$, $y=ut+\\frac12at^2$. If you are told its upward velocity $v$ at some later time instead, $v=u+at$ gives you $u$. Then eliminate $t$ as above. The Projectiles page builds these equations."
+    },
+    {
+     "k": "example",
+     "title": "Connected rates",
+     "q": "A 5 m ladder leans against a vertical wall with its foot on level ground. The foot slides away from the wall at $0.4\\ \\mathrm{m\\,s^{-1}}$. Find how fast the top is moving when the foot is 3 m from the wall.",
+     "start": "Name the changing lengths and link them with an equation. Both change with time, so differentiate with respect to $t$.",
+     "lines": [
+      {
+       "w": "Let the foot be $x$ m from the wall and the top be $y$ m above the ground.",
+       "kind": "text",
+       "why": "Define your letters, so each rate has a clear meaning."
+      },
+      {
+       "w": "x^2+y^2=25",
+       "kind": "math",
+       "why": "Pythagoras: the ladder is always 5 m long."
+      },
+      {
+       "w": "2x\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}+2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0",
+       "kind": "math",
+       "why": "Chain rule on both terms, because $x$ and $y$ both depend on $t$."
+      },
+      {
+       "w": "x=3:\\quad y=\\sqrt{25-9}=4",
+       "kind": "math",
+       "why": "Put in the numbers only after differentiating. Before that, the lengths are still changing."
+      },
+      {
+       "w": "2(3)(0.4)+2(4)\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=+0.4$, because $x$ is increasing."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-\\dfrac{2.4}{8}=-0.3",
+       "kind": "math",
+       "why": "Subtract 2.4, then divide by 8."
+      }
+     ],
+     "answer": "The top moves down at $0.3\\ \\mathrm{m\\,s^{-1}}$",
+     "check": "Negative means $y$ is decreasing. That fits: as the foot moves out, the top comes down."
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "title": "Area with a parameter",
+   "codes": [
+    "1.03g",
+    "1.03h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "This section uses integration, so read the Integration page first. There, the area between a curve and the $x$-axis is $\\int y\\,\\mathrm{d}x$. With parametric equations, $y$ is in terms of $t$, so the whole integral must be changed to $t$."
+    },
+    {
+     "k": "derive",
+     "title": "Changing the integral to $t$",
+     "lines": [
+      {
+       "w": "Split the area into thin strips. Each has height $y$ and width $\\delta x$, so its area is about $y\\,\\delta x$.",
+       "kind": "text",
+       "why": "$\\delta x$ means a small change in $x$. This is where $\\int y\\,\\mathrm{d}x$ comes from."
+      },
+      {
+       "w": "\\delta x\\approx \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\times\\delta t",
+       "kind": "math",
+       "why": "A small change in $x$ is its rate of change with $t$ multiplied by the small change in $t$."
+      },
+      {
+       "w": "\\text{Area}=\\int_{x_1}^{x_2}y\\,\\mathrm{d}x=\\int_{t_1}^{t_2}y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Add the strips and let their width shrink to 0. $t_1$ is the $t$ value at $x_1$, and $t_2$ is the one at $x_2$."
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "To set up a parametric area",
+     "items": [
+      "Write the area as $\\int y\\,\\mathrm{d}x$.",
+      "Find $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ and replace $\\mathrm{d}x$ with $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t$.",
+      "Change each limit: solve for the $t$ that gives that $x$. If you find two, the interval for $t$ tells you which to keep.",
+      "Keep the order. The $t$ for the left end goes at the bottom, even if it is the larger number."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "When the limits come out in reverse",
+     "q": "A curve has $x=\\dfrac{2}{t^2}$, $y=3t^4$ for $t>0$. Find the area under it from $x=\\frac12$ to $x=2$.",
+     "start": "Everything is in $t$, so change $\\mathrm{d}x$ and both limits.",
+     "lines": [
+      {
+       "w": "x=2t^{-2}\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=-4t^{-3}",
+       "kind": "math",
+       "why": "Write it as a power, then differentiate."
+      },
+      {
+       "w": "x=\\tfrac12:\\ t^2=4\\ \\Rightarrow\\ t=2",
+       "kind": "math",
+       "why": "Keep $t=2$, not $-2$, because $t>0$."
+      },
+      {
+       "w": "x=2:\\ t^2=1\\ \\Rightarrow\\ t=1",
+       "kind": "math",
+       "why": "The right-hand end has the smaller $t$, because $x$ falls as $t$ rises."
+      },
+      {
+       "w": "\\text{Area}=\\int_2^1 3t^4\\left(-4t^{-3}\\right)\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Left end at the bottom, right end at the top."
+      },
+      {
+       "w": "=\\int_2^1-12t\\,\\mathrm{d}t=\\int_1^2 12t\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Swapping the limits changes the sign, which cancels the minus."
+      },
+      {
+       "w": "=\\Big[6t^2\\Big]_1^2=24-6=18",
+       "kind": "math",
+       "why": "Integrate, then top limit minus bottom limit."
+      }
+     ],
+     "answer": "18",
+     "check": "Cartesian way: $t^2=\\frac2x$, so $y=3\\times\\frac{4}{x^2}=\\frac{12}{x^2}$. Its integral is $\\left[-\\frac{12}{x}\\right]_{1/2}^2=-6+24=18$."
+    },
+    {
+     "k": "example",
+     "title": "Trig, and an area that is given",
+     "q": "A curve has $x=5-2\\cos t$, $y=k\\sin t$ for $0\\le t\\le\\pi$, where $k>0$. The region between the curve and the $x$-axis has area 1. Show that $\\displaystyle k\\int_0^{\\pi}(1-\\cos2t)\\,\\mathrm{d}t=1$.",
+     "start": "Set up the area in $t$. Then use an identity to reach the printed form, and set the area equal to 1.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=2\\sin t",
+       "kind": "math",
+       "why": "$\\cos t$ gives $-\\sin t$, and $-2\\times-1=2$."
+      },
+      {
+       "w": "As $t$ goes from $0$ to $\\pi$, $x$ goes from $3$ to $7$.",
+       "kind": "text",
+       "why": "So the limits are already in left-to-right order."
+      },
+      {
+       "w": "\\text{Area}=\\int_0^{\\pi}k\\sin t\\times2\\sin t\\,\\mathrm{d}t=\\int_0^{\\pi}2k\\sin^2t\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Replace $\\mathrm{d}x$ with $2\\sin t\\,\\mathrm{d}t$."
+      },
+      {
+       "w": "2\\sin^2t=1-\\cos2t",
+       "kind": "math",
+       "why": "Rearranged from $\\cos2t=1-2\\sin^2t$."
+      },
+      {
+       "w": "k\\int_0^{\\pi}(1-\\cos2t)\\,\\mathrm{d}t=1",
+       "kind": "math",
+       "why": "$k$ is a constant, so it can go outside. The area is 1."
+      }
+     ],
+     "answer": "As printed",
+     "check": "The integral is $\\pi$, so $k=\\frac1\\pi$. The shape is half an ellipse that reaches 2 across and $k$ up, with area $\\frac12\\pi\\times2k=\\pi k=1$."
+    },
+    {
+     "k": "text",
+     "t": "If the region lies between the curve and the $y$-axis, the thin strips are horizontal. Each has length $x$ and thickness $\\delta y$. So the area is $\\int x\\,\\mathrm{d}y=\\int x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\,\\mathrm{d}t$, and the limits come from the $y$-values."
+    },
+    {
+     "k": "example",
+     "title": "Area next to the $y$-axis",
+     "q": "A curve has $x=4-t^2$, $y=t^2+2t$ for $0\\le t\\le2$. Find the area between the curve, the $y$-axis and the lines $y=0$ and $y=3$.",
+     "start": "The region is against the $y$-axis, so use $\\int x\\,\\mathrm{d}y$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=2t+2",
+       "kind": "math",
+       "why": "You are replacing $\\mathrm{d}y$ this time."
+      },
+      {
+       "w": "y=0:\\ t(t+2)=0\\ \\Rightarrow\\ t=0",
+       "kind": "math",
+       "why": "$t=-2$ is outside $0\\le t\\le2$. Say so."
+      },
+      {
+       "w": "y=3:\\ t^2+2t-3=(t+3)(t-1)=0\\ \\Rightarrow\\ t=1",
+       "kind": "math",
+       "why": "$t=-3$ is outside the interval too."
+      },
+      {
+       "w": "\\text{Area}=\\int_0^1(4-t^2)(2t+2)\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "$x$ multiplied by $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$."
+      },
+      {
+       "w": "=\\int_0^1\\left(8+8t-2t^2-2t^3\\right)\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Expand before integrating."
+      },
+      {
+       "w": "=\\Big[8t+4t^2-\\tfrac23t^3-\\tfrac12t^4\\Big]_0^1=12-\\tfrac76=\\tfrac{65}{6}",
+       "kind": "math",
+       "why": "$\\frac23+\\frac12=\\frac76$."
+      }
+     ],
+     "answer": "$\\dfrac{65}{6}$",
+     "check": "About 10.8. The region is 3 high and between 3 and 4 wide, so its area must be between 9 and 12."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Find dy/dx from parametric equations",
+    "asked": "\"Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $t$ in its simplest form\", or \"show that\" with a printed form.",
+    "do": [
+     "Write fractions as powers, then find $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ and $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ on separate lines.",
+     "Write $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\div \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$, with the $y$ rate on top.",
+     "Clear small fractions or negative powers by multiplying the whole top and the whole bottom by the same thing.",
+     "If the form is printed, show that multiplying step."
+    ],
+    "refs": [
+     "p1-jun2018 10(i)",
+     "p1-nov2021 9(c)",
+     "p1-specimen 12(a)"
+    ]
+   },
+   {
+    "name": "Find dy/dx from an implicit equation",
+    "asked": "\"Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dots$\" for a curve with $x$ and $y$ mixed.",
+    "do": [
+     "Differentiate every term, using the product rule on $x$ times $y$.",
+     "Keep a bracket round any product with a minus in front.",
+     "Collect the $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ terms, take out the factor, then divide. Show each of these lines."
+    ],
+    "refs": [
+     "p1-jun2019 5(a)",
+     "p3-nov2020 6(a)"
+    ]
+   },
+   {
+    "name": "Find a cartesian equation",
+    "asked": "\"Find a cartesian equation\", \"eliminate the parameter\", or \"find the equation of the path\".",
+    "do": [
+     "With $\\sin$ and $\\cos$, get each alone, then square and add.",
+     "Otherwise make $t$ the subject, or combine the two equations so that $t$ cancels.",
+     "Check that no parameter is left, and test one point.",
+     "For a circle, compare the two denominators and take both signs of any square root."
+    ],
+    "refs": [
+     "p1-jun2018 10(iii)",
+     "p2-jun2019 3(a)(i)",
+     "p3-jun2024 6(a)",
+     "p3-jun2024 6(b)(i)",
+     "p3-jun2024 6(b)(ii)",
+     "p3-jun2025 11(a)"
+    ]
+   },
+   {
+    "name": "Where a path meets an axis",
+    "asked": "\"Find the times when the path crosses the $y$-axis\", or \"explain why it never crosses the $x$-axis\".",
+    "do": [
+     "Write down $x=0$ for the $y$-axis, or $y=0$ for the $x$-axis.",
+     "Solve for $t$. Look for a quadratic in $\\mathrm{e}^t$.",
+     "To show it never crosses, show that the coordinate can never be 0."
+    ],
+    "refs": [
+     "p1-nov2021 9(a)",
+     "p1-nov2021 9(b)"
+    ]
+   },
+   {
+    "name": "Tangent or normal at a point",
+    "asked": "\"Find the equation of the tangent at $P$\", or \"where does the tangent cut the $x$-axis?\"",
+    "do": [
+     "Find $t$ at the point if you need it, and show both coordinates fit.",
+     "Turn the gradient into a number, or into an expression in $p$.",
+     "For a normal, turn it over and change the sign.",
+     "Write the full equation of the line. Only then put in $x=0$ or $y=0$."
+    ],
+    "refs": [
+     "p1-jun2019 5(b)",
+     "p1-jun2022 12(a)",
+     "p1-jun2025 7(a)",
+     "p2-jun2019 3(b)"
+    ]
+   },
+   {
+    "name": "Tangents through a point off the curve",
+    "asked": "\"The tangent at the point with parameter $\\theta$ passes through $(a,b)$.\"",
+    "do": [
+     "Write the tangent at a general point.",
+     "Multiply out and use $\\sin^2\\theta+\\cos^2\\theta=1$ if it appears.",
+     "Put the given point into the line, not the curve."
+    ],
+    "refs": [
+     "p1-specimen 12(b)"
+    ]
+   },
+   {
+    "name": "Stationary points and vertical tangents",
+    "asked": "\"Find the stationary points\", \"highest point\", \"tangent parallel to the $y$-axis\", or \"show there are no stationary points\".",
+    "do": [
+     "Horizontal: top is 0. Vertical: bottom is 0. Write down which one you are using.",
+     "For an implicit curve, put that result back into the curve equation.",
+     "Get the other coordinate from the simpler equation.",
+     "Reject unwanted points with a reason, and give exact coordinates."
+    ],
+    "refs": [
+     "p1-jun2018 10(ii)",
+     "p1-nov2021 9(d)",
+     "p1-specimen 13",
+     "p3-nov2020 5(a)",
+     "p3-nov2020 6(b)",
+     "p3-jun2024 7"
+    ]
+   },
+   {
+    "name": "Points with a given gradient",
+    "asked": "\"Find the points where the gradient is $m$\", or \"show that no tangent is parallel to this line\".",
+    "do": [
+     "Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=m$ into the differentiated equation.",
+     "Make $x$ or $y$ the subject and substitute into the curve.",
+     "Test every value. For no points, use a negative square or a negative discriminant, then write a conclusion."
+    ],
+    "refs": [
+     "p1-jun2022 7",
+     "p3-jun2023 4(b)"
+    ]
+   },
+   {
+    "name": "Where the tangent meets the curve again",
+    "asked": "\"The tangent at $P$ meets the curve again at $Q$. Find $Q$.\"",
+    "do": [
+     "Put the parametric $x$ and $y$ into the tangent.",
+     "Factorise the cubic, using the factor you already know twice.",
+     "Use the other root to find both coordinates."
+    ],
+    "refs": [
+     "p1-jun2025 7(b)"
+    ]
+   },
+   {
+    "name": "Set up an area",
+    "asked": "\"Show that the area is $\\int_a^b\\dots\\,\\mathrm{d}t$, and state $a$ and $b$.\"",
+    "do": [
+     "Choose $\\int y\\,\\mathrm{d}x$ for the $x$-axis, or $\\int x\\,\\mathrm{d}y$ for the $y$-axis.",
+     "Replace the $\\mathrm{d}x$ or $\\mathrm{d}y$ using a rate.",
+     "Change both limits to $t$ in the right order, and explain any value you reject."
+    ],
+    "refs": [
+     "p1-jun2024 12(a)",
+     "p3-jun2023 5(a)",
+     "p3-nov2020 5(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a curve never meets an axis",
+    "write": "On the $x$-axis $y=0$. But $\\mathrm{e}^{-2t}>0$ for all $t$, so $y=5\\mathrm{e}^{-2t}>0$. So $y$ is never 0 and the curve never meets the $x$-axis.",
+    "why": "It names the right coordinate, gives the fact about exponentials and links the two."
+   },
+   {
+    "for": "Why there are no stationary points",
+    "write": "At a stationary point $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so $t^2+4=0$. But $t^2\\ge0$, so $t^2+4\\ge4$. So there are no stationary points.",
+    "why": "It says what stationary means, then proves the top is never 0."
+   },
+   {
+    "for": "Why no point has the given gradient",
+    "write": "The discriminant is $-24<0$, so there are no real values of $x$. So no point on the curve has a tangent parallel to $y=2x$.",
+    "why": "It gives the value, compares it with 0, and finishes with the statement you were asked to show."
+   },
+   {
+    "for": "Why you choose one value of the parameter",
+    "write": "$t=-3$ gives $(6,-12)$, which is not the point. So $t=2$ at $P$.",
+    "why": "It tests the other coordinate. Writing $t=2$ with no support may not earn the mark."
+   },
+   {
+    "for": "Why a time is rejected",
+    "write": "$t=-2$ is rejected because the motion starts at $t=0$.",
+    "why": "It uses the context or the given interval as the reason."
+   },
+   {
+    "for": "What a zero rate means",
+    "write": "$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0$ and $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\ne0$, so at this moment the particle is moving parallel to the $y$-axis.",
+    "why": "It says which coordinate has stopped changing and which has not."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Cancelling single terms in a gradient fraction",
+    "fix": "Cancel only a factor of the whole top and the whole bottom.",
+    "refs": [
+     "p1-jun2018 10(i)"
+    ]
+   },
+   {
+    "slip": "Using a minus sign on only the first part of a product, so $-x^2y$ gives $-2xy+x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+    "fix": "Bracket the product rule result, then change both signs: $-2xy-x^2\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+    "refs": [
+     "p1-jun2019 5(a)",
+     "p3-jun2024 7"
+    ]
+   },
+   {
+    "slip": "Putting $x=0$ for the $x$-axis",
+    "fix": "On the $x$-axis $y=0$. On the $y$-axis $x=0$.",
+    "refs": [
+     "p1-nov2021 9(a)",
+     "p1-nov2021 9(b)"
+    ]
+   },
+   {
+    "slip": "Using $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ or $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$ for a vertical tangent",
+    "fix": "Set the bottom of the fraction to 0.",
+    "refs": [
+     "p1-nov2021 9(d)",
+     "p3-jun2024 7",
+     "p3-nov2020 6(b)"
+    ]
+   },
+   {
+    "slip": "Putting $y=x$ into the derivative when the tangent is parallel to $y=x$",
+    "fix": "Use only the gradient of the line: $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$.",
+    "refs": [
+     "p1-jun2022 7"
+    ]
+   },
+   {
+    "slip": "Dividing by $x$ and losing $x=0$",
+    "fix": "Factorise and treat $x=0$ as a case of its own.",
+    "refs": [
+     "p1-jun2022 7"
+    ]
+   },
+   {
+    "slip": "Finding the second coordinate from the curve, which gives extra points",
+    "fix": "Use the simpler equation you found from the gradient condition.",
+    "refs": [
+     "p3-jun2023 4(b)"
+    ]
+   },
+   {
+    "slip": "Stopping after the gradient condition",
+    "fix": "It is one equation in two unknowns. Put it into the curve.",
+    "refs": [
+     "p3-jun2023 4(b)",
+     "p3-jun2024 7"
+    ]
+   },
+   {
+    "slip": "Removing the parameter with an inverse trig function",
+    "fix": "Get $\\sin$ and $\\cos$ alone, square and add. This keeps the whole curve.",
+    "refs": [
+     "p3-jun2024 6(a)"
+    ]
+   },
+   {
+    "slip": "Mixing $t$ and $p$ in a general tangent",
+    "fix": "Change every $t$ to $p$ before writing the line.",
+    "refs": [
+     "p1-jun2022 12(a)"
+    ]
+   },
+   {
+    "slip": "Working backwards from a printed answer, or changing a sign to fit it",
+    "fix": "If the signs do not match, find the first wrong line and correct every line after it.",
+    "refs": [
+     "p1-jun2025 7(a)",
+     "p3-nov2020 6(a)"
+    ]
+   },
+   {
+    "slip": "Giving a decimal when the question says exact",
+    "fix": "Leave surds, $\\mathrm{e}$ and fractions in the answer.",
+    "refs": [
+     "p3-nov2020 5(a)",
+     "p1-jun2025 7(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Find a cartesian equation for $x=2+3\\cos\\theta$, $y=5\\sin\\theta$. What do you do first?",
+   "options": [
+    "Square both equations as they stand",
+    "Make $\\theta$ the subject using $\\arccos$",
+    "Get $\\cos\\theta$ and $\\sin\\theta$ on their own",
+    "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$"
+   ],
+   "right": 2,
+   "why": "Then you can square, add and use $\\sin^2\\theta+\\cos^2\\theta=1$.",
+   "wrong": {
+    "0": "You do need to square, but squaring $2+3\\cos\\theta$ now makes a middle term that does not cancel.",
+    "1": "It removes $\\theta$ but gives only half of the curve.",
+    "3": "The gradient is not needed to change the form of the equation."
+   }
+  },
+  {
+   "q": "A curve has $x=t^2-3t$, $y=2t^3$. Find the gradient at $(-2,16)$. What do you do first?",
+   "options": [
+    "Put $x=-2$ into $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+    "Solve $t^2-3t=-2$, then check in $y=2t^3$",
+    "Eliminate $t$",
+    "Work out $16\\div(-2)$"
+   ],
+   "right": 1,
+   "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ will be in terms of $t$, so you need $t$ at this point. Here $t=2$, not $t=1$.",
+   "wrong": {
+    "0": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ has no $x$ in it to replace.",
+    "2": "Possible, but much harder. You do not need the cartesian equation.",
+    "3": "That is the gradient from the origin to the point, not the gradient of the curve."
+   }
+  },
+  {
+   "q": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for $x^3+4xy=y^2$. What do you do first?",
+   "options": [
+    "Make $y$ the subject",
+    "Differentiate each term with respect to $x$, using the product rule on $4xy$",
+    "Divide through by $x$",
+    "Differentiate with $y$ treated as a constant"
+   ],
+   "right": 1,
+   "why": "$x$ and $y$ are mixed, so differentiate the equation as it stands.",
+   "wrong": {
+    "0": "You could with the quadratic formula, but it gives two messy branches.",
+    "2": "This does not separate the letters.",
+    "3": "$y$ changes as $x$ changes, so every $y$ term must produce a $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+   }
+  },
+  {
+   "q": "You have $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3x-y}{x-2y}$. Where is the tangent parallel to the $y$-axis?",
+   "options": [
+    "Put $3x-y=0$",
+    "Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1$",
+    "Put $x=0$ in the curve",
+    "Put $x-2y=0$, then use the curve"
+   ],
+   "right": 3,
+   "why": "A vertical tangent makes the bottom 0. The curve gives the second equation.",
+   "wrong": {
+    "0": "That finds horizontal tangents.",
+    "1": "A vertical line does not have gradient 1. It has no gradient.",
+    "2": "That finds where the curve meets the $y$-axis."
+   }
+  },
+  {
+   "q": "The tangent at $P$ meets the curve $x=t^2+1$, $y=t^3-t$ again at $Q$. You have the equation of the tangent. What do you do next?",
+   "options": [
+    "Put $x=t^2+1$ and $y=t^3-t$ into the tangent",
+    "Set $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to the gradient of the tangent",
+    "Find the normal at $P$",
+    "Find where the tangent meets the axes"
+   ],
+   "right": 0,
+   "why": "$Q$ is on the line and on the curve. This gives one equation in $t$.",
+   "wrong": {
+    "1": "That finds points where the curve is parallel to the tangent.",
+    "2": "The normal is a different line, so it says nothing about $Q$.",
+    "3": "$Q$ is on the curve, and there is no reason for it to be on an axis."
+   }
+  },
+  {
+   "q": "Show that a curve has no tangent parallel to $y=4x-1$. You have differentiated implicitly. What do you do next?",
+   "options": [
+    "Put $y=4x-1$ into the derivative",
+    "Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$",
+    "Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4$",
+    "Find where $y=4x-1$ meets the curve"
+   ],
+   "right": 2,
+   "why": "Parallel means equal gradient, and the line has gradient 4. Then combine with the curve.",
+   "wrong": {
+    "0": "The point does not have to be on that line. Only the direction is shared.",
+    "1": "That is for stationary points.",
+    "3": "The line can cross the curve without being parallel to any tangent, so this proves nothing."
+   }
+  },
+  {
+   "q": "Find the stationary points of $x=t^3+4t$, $y=t^2\\mathrm{e}^{-t}$. What do you do first?",
+   "options": [
+    "Put $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0$",
+    "Find a cartesian equation",
+    "Put $y=0$",
+    "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ and set it equal to 0"
+   ],
+   "right": 3,
+   "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ when its top, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$, is 0. Here that gives $t=0$ and $t=2$. $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=3t^2+4$ is never 0, so both count.",
+   "wrong": {
+    "0": "That is the condition for a vertical tangent.",
+    "1": "This is possible but gives harder differentiation.",
+    "2": "That finds where the curve meets the $x$-axis."
+   }
+  },
+  {
+   "q": "A tangent at $t=p$ has equation $py=x+3p^2$. Which tangents pass through $(-6,3)$? What do you do first?",
+   "options": [
+    "Solve $x(t)=-6$",
+    "Put $x=-6$, $y=3$ into the tangent and solve for $p$",
+    "Put $p=-6$",
+    "Find the gradient at $(-6,3)$"
+   ],
+   "right": 1,
+   "why": "The point is on the line, so its coordinates fit the equation of the line. $3p=-6+3p^2$ gives $p=2$ or $p=-1$.",
+   "wrong": {
+    "0": "The point is on the tangent, and may not be on the curve.",
+    "2": "$-6$ is an $x$-coordinate, not a value of the parameter.",
+    "3": "There is no gradient of the curve at a point that is off the curve."
+   }
+  },
+  {
+   "q": "A curve has $x=\\dfrac6t$, $y=t^2+1$ for $t>0$. Find the area under it from $x=2$ to $x=3$. What do you do first?",
+   "options": [
+    "Work out $\\int_2^3(t^2+1)\\,\\mathrm{d}t$",
+    "Work out $\\int y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\,\\mathrm{d}t$",
+    "Write $\\int y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t$ and find the $t$ for each limit",
+    "Differentiate $y$ and put it equal to 0"
+   ],
+   "right": 2,
+   "why": "$\\mathrm{d}x$ becomes $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t$. The limits become $t=3$ and $t=2$, in that order.",
+   "wrong": {
+    "0": "This keeps the $x$ limits and forgets to change $\\mathrm{d}x$.",
+    "1": "The strips have width $\\delta x$, so you need the rate for $x$.",
+    "3": "That finds stationary points, not area."
+   }
+  },
+  {
+   "q": "For $x^2+3y^2=12x$, you need the gradient at $(3,3)$. You have $2x+6y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=12$. What is the quickest next step?",
+   "options": [
+    "Put in $x=3$ and $y=3$",
+    "Make $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ the subject in letters",
+    "Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$",
+    "Differentiate again"
+   ],
+   "right": 0,
+   "why": "You only need one number. $6+18\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=12$ gives $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac13$.",
+   "wrong": {
+    "1": "This works, but adds algebra you do not need.",
+    "2": "Nothing says the point is stationary.",
+    "3": "The gradient comes from the first derivative, which you already have."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What is a parameter?",
+   "back": "A third number that $x$ and $y$ are both worked out from. Each value gives one point on the curve.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ for a parametric curve",
+   "back": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\div \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$. It comes from the chain rule, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\times \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(y^n)$",
+   "back": "$ny^{n-1}\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, by the chain rule, because $y$ depends on $x$.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)$",
+   "back": "$y+x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, by the product rule.",
+   "status": "derive"
+  },
+  {
+   "front": "Horizontal tangent",
+   "back": "Top of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is 0. For a parametric curve, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$ with $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\ne0$.",
+   "status": "derive"
+  },
+  {
+   "front": "Vertical tangent",
+   "back": "Bottom of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ is 0. For a parametric curve, $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0$ with $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\ne0$.",
+   "status": "derive"
+  },
+  {
+   "front": "Eliminate $\\theta$ from $\\sin\\theta$ and $\\cos\\theta$",
+   "back": "Get each alone, then use $\\sin^2\\theta+\\cos^2\\theta=1$.",
+   "status": "learn"
+  },
+  {
+   "front": "Eliminate $\\theta$ from $\\tan\\theta$ and $\\sec\\theta$",
+   "back": "Get each alone, then use $\\sec^2\\theta=1+\\tan^2\\theta$.",
+   "status": "learn"
+  },
+  {
+   "front": "Circle with centre $(a,b)$ and radius $r$, in parametric form",
+   "back": "$x=a+r\\cos\\theta$, $y=b+r\\sin\\theta$",
+   "status": "derive"
+  },
+  {
+   "front": "Gradient of a normal",
+   "back": "$-\\dfrac1m$, where $m$ is the gradient of the tangent and $m\\ne0$. If the tangent is horizontal, the normal is vertical.",
+   "status": "learn"
+  },
+  {
+   "front": "Where a tangent meets a parametric curve again",
+   "back": "Put $x(t)$ and $y(t)$ into the line. The value of $t$ at the point of contact is a repeated root.",
+   "status": "derive"
+  },
+  {
+   "front": "Area under a parametric curve",
+   "back": "$\\int y\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}\\,\\mathrm{d}t$, with the $t$ for the left end at the bottom.",
+   "status": "derive"
+  },
+  {
+   "front": "Area between a parametric curve and the $y$-axis",
+   "back": "$\\int x\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}\\,\\mathrm{d}t$, with the $t$ for the lower end at the bottom.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 10(i)": [
+   "paramgradient"
+  ],
+  "p1-jun2018 10(ii)": [
+   "special"
+  ],
+  "p1-jun2018 10(iii)": [
+   "eliminate"
+  ],
+  "p1-jun2019 5(a)": [
+   "implicit"
+  ],
+  "p1-jun2019 5(b)": [
+   "tangents"
+  ],
+  "p1-jun2022 7": [
+   "implicit",
+   "given"
+  ],
+  "p1-jun2022 12(a)": [
+   "paramgradient",
+   "tangents"
+  ],
+  "p1-jun2024 12(a)": [
+   "points",
+   "area"
+  ],
+  "p1-jun2025 7(a)": [
+   "points",
+   "paramgradient",
+   "tangents"
+  ],
+  "p1-jun2025 7(b)": [
+   "again"
+  ],
+  "p1-nov2021 9(a)": [
+   "points"
+  ],
+  "p1-nov2021 9(b)": [
+   "points"
+  ],
+  "p1-nov2021 9(c)": [
+   "paramgradient"
+  ],
+  "p1-nov2021 9(d)": [
+   "special",
+   "points"
+  ],
+  "p1-specimen 12(a)": [
+   "paramgradient"
+  ],
+  "p1-specimen 12(b)": [
+   "tangents"
+  ],
+  "p1-specimen 13": [
+   "implicit",
+   "special"
+  ],
+  "p2-jun2019 3(a)(i)": [
+   "eliminate"
+  ],
+  "p2-jun2019 3(b)": [
+   "paramgradient",
+   "tangents"
+  ],
+  "p2-jun2026 5(a)": [
+   "points"
+  ],
+  "p2-jun2026 5(b)(ii)": [
+   "eliminate"
+  ],
+  "p2-jun2026 8(a)": [
+   "implicit",
+   "special"
+  ],
+  "p3-jun2023 4(b)": [
+   "implicit",
+   "given"
+  ],
+  "p3-jun2023 5(a)": [
+   "area"
+  ],
+  "p3-jun2024 6(a)": [
+   "eliminate"
+  ],
+  "p3-jun2024 6(b)(i)": [
+   "eliminate"
+  ],
+  "p3-jun2024 6(b)(ii)": [
+   "eliminate"
+  ],
+  "p3-jun2024 7": [
+   "implicit",
+   "special"
+  ],
+  "p3-jun2025 11(a)": [
+   "modelling",
+   "eliminate"
+  ],
+  "p3-nov2020 5(a)": [
+   "special"
+  ],
+  "p3-nov2020 5(b)": [
+   "area"
+  ],
+  "p3-nov2020 6(a)": [
+   "implicit"
+  ],
+  "p3-nov2020 6(b)": [
+   "special"
+  ]
+ }
+}

@@ -1,0 +1,2308 @@
+{
+ "id": "hyp",
+ "title": "Hypothesis tests",
+ "intro": "A hypothesis test uses a sample to judge a claim about a whole population: is this result surprising enough to doubt the claim, or could it easily be chance? The calculations are short, and a large share of the marks is for exact wording.",
+ "before": [
+  {
+   "topic": "binomdist",
+   "what": "Recognising $\\mathrm{B}(n,p)$, and finding $\\mathrm{P}(X\\le x)$ and $\\mathrm{P}(X\\ge x)$ on your calculator."
+  },
+  {
+   "topic": "normal",
+   "what": "Finding $\\mathrm{P}(X<a)$ and working backwards with inverse normal. Also the $z$-value, and using a normal distribution for a binomial with large $n$."
+  },
+  {
+   "topic": "data",
+   "what": "Reading a scatter diagram, and the difference between variance and standard deviation."
+  }
+ ],
+ "sections": [
+  {
+   "id": "idea",
+   "title": "What a test does",
+   "codes": [
+    "2.05a",
+    "2.05c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A shop says 35% of the people on its mailing list open its newsletter. You think the true figure is lower. You cannot check everyone, so you pick 40 people at random. Only 8 of them opened it."
+    },
+    {
+     "k": "text",
+     "t": "That is 20%, not 35%. But random samples vary, so a gap on its own proves nothing. The useful question is this: **if the true figure were 35%, how often would chance alone give a sample this low?**"
+    },
+    {
+     "k": "derive",
+     "title": "Answering that question",
+     "lines": [
+      {
+       "w": "X\\sim\\mathrm{B}(40,\\,0.35)",
+       "kind": "math",
+       "why": "Suppose the claim is true. Then $X$, the number out of 40 who open it, is binomial with the claimed probability."
+      },
+      {
+       "w": "40\\times0.35=14",
+       "kind": "math",
+       "why": "This is the mean of $X$. Around 14 is normal under the claim, so 8 is on the low side."
+      },
+      {
+       "w": "\\mathrm{P}(X\\le8)=0.0303",
+       "kind": "math",
+       "why": "Use the calculator's binomial cumulative function. We count 8 or fewer, because lower counts would be even stronger evidence that the figure is below 35%."
+      },
+      {
+       "w": "If the claim were true, only about 3 samples in every 100 would be this low.",
+       "kind": "text",
+       "why": "So either the claim is true and this sample was unusual, or the claim is false."
+      },
+      {
+       "w": "Before looking at the data, we agree to reject the claim if this probability is 5% or less. It is, so we reject the claim.",
+       "kind": "text",
+       "why": "The 5% is a choice, not a law. It says how rare is rare enough."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Why \"8 or fewer\" and not \"exactly 8\"? Any single count can have a small probability. Even 14, the most likely count, has probability only 0.131. A small $\\mathrm{P}(X=8)$ would tell you nothing. The whole tail tells you how far out the result is."
+    },
+    {
+     "k": "text",
+     "t": "Every test on this page is that same argument. These are the names for its parts. All of them are definitions."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Name",
+      "What it means",
+      "Here"
+     ],
+     "rows": [
+      [
+       "Population parameter",
+       "A fixed, unknown number about the whole population",
+       "$p$, the proportion of everyone on the list who opens it"
+      ],
+      [
+       "Null hypothesis, $H_0$",
+       "The value assumed true while you calculate",
+       "$H_0: p=0.35$"
+      ],
+      [
+       "Alternative hypothesis, $H_1$",
+       "What you are looking for evidence of",
+       "$H_1: p<0.35$"
+      ],
+      [
+       "Test statistic",
+       "The number you work out from the sample",
+       "$X=8$"
+      ],
+      [
+       "$p$-value",
+       "The probability, **if $H_0$ is true**, of a result at least as extreme as yours",
+       "$\\mathrm{P}(X\\le8)=0.0303$"
+      ],
+      [
+       "Significance level",
+       "The cut-off for the $p$-value, fixed in advance",
+       "5%, or 0.05"
+      ],
+      [
+       "Critical region (or rejection region)",
+       "All the values of the test statistic that make you reject $H_0$",
+       "$X\\le8$, because $\\mathrm{P}(X\\le9)=0.0644$ is over 5%"
+      ],
+      [
+       "Critical value",
+       "The value at the edge of the critical region",
+       "8"
+      ],
+      [
+       "Acceptance region",
+       "All the other values",
+       "$X\\ge9$"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "20% is less than 35%, so there is evidence that the claim is wrong.",
+     "right": "$\\mathrm{P}(X\\le8)=0.0303<0.05$, so there is evidence at the 5% level that the claim is wrong.",
+     "why": "Samples differ from the population by chance. Comparing two percentages does not show that chance is an unlikely explanation. Only a tail probability, or a critical region, does."
+    },
+    {
+     "k": "beyond",
+     "t": "The $p$-value is **not** the probability that $H_0$ is true. It is worked out by assuming that $H_0$ is true, so it cannot also tell you how likely that is."
+    }
+   ]
+  },
+  {
+   "id": "hypotheses",
+   "title": "Writing the hypotheses",
+   "codes": [
+    "2.05a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Hypotheses are statements about the **population**, because the population is what you do not know. You already know the sample. So use the letter for the population parameter, and never put the sample result in a hypothesis."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The question is about",
+      "Letter",
+      "Say what it means like this"
+     ],
+     "rows": [
+      [
+       "a proportion or probability",
+       "$p$",
+       "$p$ is the proportion of **all** people on the list who open the newsletter"
+      ],
+      [
+       "a mean",
+       "$\\mu$ (\"mew\")",
+       "$\\mu$ is the mean mass, in grams, of **all** loaves from this oven"
+      ],
+      [
+       "linear correlation",
+       "$\\rho$ (\"row\")",
+       "$\\rho$ is the **population correlation coefficient** between height and arm span"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$H_0$ always has an equals sign. You need one exact value to calculate with, and \"nothing has changed\" or \"the claim is right\" gives you one. For correlation it is always $\\rho=0$, which means no linear correlation."
+    },
+    {
+     "k": "text",
+     "t": "$H_1$ takes its sign from the words of the question. Decide it before you look at the data."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Words in the question",
+      "$H_1$ uses",
+      "Name"
+     ],
+     "rows": [
+      [
+       "more, increased, higher, biased in favour of, positive correlation",
+       "$>$",
+       "one-tailed"
+      ],
+      [
+       "less, reduced, lower, quicker, over-confident, biased against, negative correlation",
+       "$<$",
+       "one-tailed"
+      ],
+      [
+       "changed, different, whether there is correlation, whether it is biased",
+       "$\\ne$",
+       "two-tailed"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "A tail means one end of the distribution. In a one-tailed test only results at one end count against $H_0$. In a two-tailed test both ends do."
+    },
+    {
+     "k": "example",
+     "title": "Hypotheses from a sentence",
+     "q": "A driving school says 90% of its learners pass first time. Mira thinks it is over-confident. She checks 25 learners and finds that 19 passed. State the hypotheses.",
+     "start": "\"90% of its learners\" is a proportion, so use $p$. Over-confident means the true figure is lower than claimed.",
+     "lines": [
+      {
+       "w": "H_0:\\ p=0.9",
+       "kind": "math",
+       "why": "$H_0$ is the claim. Write the 90% as a decimal, because $p$ is a probability."
+      },
+      {
+       "w": "H_1:\\ p<0.9",
+       "kind": "math",
+       "why": "Mira suspects lower, so the sign is less than."
+      },
+      {
+       "w": "where $p$ is the proportion of all the school's learners who pass first time.",
+       "kind": "text",
+       "why": "Leaving this out is the most common lost mark in the whole topic. The word \"all\" shows that you mean the population."
+      }
+     ],
+     "answer": "$H_0:p=0.9$, $H_1:p<0.9$, where $p$ is the proportion of all the school's learners who pass first time.",
+     "check": "The sample result, 19 out of 25, does not appear anywhere. It comes in later."
+    },
+    {
+     "k": "example",
+     "title": "Why is a one-tailed test suitable?",
+     "q": "A student will test for linear correlation between the age of a used car and its price. Explain, in context, why a one-tailed test is appropriate.",
+     "start": "Say which direction you expect, and why, using the two quantities named.",
+     "lines": [
+      {
+       "w": "Cars lose value as they get older, so a greater age is expected to go with a lower price. Only negative correlation is being looked for.",
+       "kind": "text",
+       "why": "A general sentence such as \"we want one direction\" scores nothing. The mark is for cars, age and price."
+      }
+     ],
+     "answer": "Older cars are expected to cost less, so only negative correlation is of interest.",
+     "check": "Both quantities are named, a direction is given, and there is a reason for it."
+    },
+    {
+     "k": "trap",
+     "wrong": "$H_0:\\bar x=795$, or $H_1:\\mu=795$, where 795 is the sample mean",
+     "right": "$H_0:\\mu=800$, $H_1:\\mu<800$, where 800 is the value claimed",
+     "why": "Hypotheses contain the claimed value and a population letter. Putting the sample result in them can lose both marks."
+    }
+   ]
+  },
+  {
+   "id": "conclude",
+   "title": "The decision and the conclusion",
+   "codes": [
+    "2.05a",
+    "2.05b",
+    "2.05e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "After the calculation there are three separate things to write: a comparison, a decision about $H_0$, and a sentence in context. Each one earns its own mark in a full test."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Comparison",
+      "Decision",
+      "Sentence in context"
+     ],
+     "rows": [
+      [
+       "$0.0303<0.05$",
+       "Reject $H_0$.",
+       "There is sufficient evidence, at the 5% level, that the proportion of people who open the newsletter is less than 0.35."
+      ],
+      [
+       "$0.0644>0.05$",
+       "Do not reject $H_0$.",
+       "There is insufficient evidence, at the 5% level, that the proportion of people who open the newsletter is less than 0.35."
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The sentence is $H_1$ put into words, with \"sufficient evidence that\" or \"insufficient evidence that\" in front. That one pattern works for every test."
+    },
+    {
+     "k": "text",
+     "t": "Why so careful? Rejecting $H_0$ means the sample would be rare if $H_0$ were true. Rare things still happen, so $H_1$ is not proved. Not rejecting $H_0$ means the sample is not rare under $H_0$. It would not be rare under many other values either, so $H_0$ is not proved."
+    },
+    {
+     "k": "trap",
+     "wrong": "So the proportion has not changed.",
+     "right": "There is insufficient evidence, at the 5% level, that the proportion has changed.",
+     "why": "The first sentence is certain, and a test never is. The last mark is lost for it every year."
+    },
+    {
+     "k": "trap",
+     "wrong": "There is evidence that the mean has not changed.",
+     "right": "There is insufficient evidence that the mean has changed.",
+     "why": "These are different claims. The test looked for evidence of a change and did not find enough. It did not find evidence of no change."
+    },
+    {
+     "k": "text",
+     "t": "Match the words of the question too. Write \"has increased\" only if the question is about a change over time. If it compares two groups, write \"is greater than\"."
+    },
+    {
+     "k": "beyond",
+     "t": "Many mark schemes let \"accept $H_0$\" pass. It suggests that $H_0$ has been shown to be true, which is wrong. \"Do not reject $H_0$\" is always safe. Never write \"reject $H_1$\"."
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "title": "Testing a proportion",
+   "codes": [
+    "2.05b"
+   ],
+   "blocks": [
+    {
+     "k": "steps",
+     "title": "The whole test, usually 7 marks",
+     "items": [
+      "Write $H_0$ and $H_1$ using $p$, and say what $p$ means. (2 marks)",
+      "Write the distribution if $H_0$ is true: $X\\sim\\mathrm{B}(n,p)$ with the $p$ from $H_0$. (1 mark)",
+      "Find the tail probability on the side $H_1$ points to: $\\mathrm{P}(X\\le x)$ for $<$, $\\mathrm{P}(X\\ge x)$ for $>$. (1 mark)",
+      "Write the comparison with the significance level. (1 mark)",
+      "Write \"Reject $H_0$\" or \"Do not reject $H_0$\". (1 mark)",
+      "Write the sentence in context. (1 mark)"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In the examples below, M1 marks a correct method, A1 an accurate answer that follows from a method, and B1 a correct statement that stands on its own."
+    },
+    {
+     "k": "text",
+     "t": "The calculator's cumulative function gives $\\mathrm{P}(X\\le x)$ only. For an upper tail, take away everything below: $\\mathrm{P}(X\\ge16)=1-\\mathrm{P}(X\\le15)$. The number drops by one because 16 itself must stay in the tail."
+    },
+    {
+     "k": "example",
+     "title": "An upper-tail test",
+     "q": "In the past, 12% of phone screens fitted by a company cracked within a year. It changes supplier, and the manager believes the proportion has increased. Of a random sample of 80 new screens, 16 cracked within a year. Test at the 5% level.",
+     "start": "A proportion and a count out of 80 mean a binomial test. \"Increased\" means $>$, so the evidence is in the upper tail.",
+     "lines": [
+      {
+       "w": "H_0:\\ p=0.12\\qquad H_1:\\ p>0.12",
+       "kind": "math",
+       "why": "$H_0$ keeps the old value. \"Increased\" gives the sign for $H_1$.",
+       "mark": "B1"
+      },
+      {
+       "w": "where $p$ is the proportion of all screens from the new supplier that crack within a year.",
+       "kind": "text",
+       "why": "Say what $p$ means, for the whole population.",
+       "mark": "B1"
+      },
+      {
+       "w": "Let $X$ be the number of the 80 screens that crack. Under $H_0$, $X\\sim\\mathrm{B}(80,\\,0.12)$.",
+       "kind": "text",
+       "why": "\"Under $H_0$\" means assuming $H_0$ is true. So use 0.12, not the sample figure of 16 out of 80.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge16)=1-\\mathrm{P}(X\\le15)=1-0.9729",
+       "kind": "math",
+       "why": "16 or more is everything except 15 or fewer. Binomial cumulative with $x=15$, $n=80$, $p=0.12$."
+      },
+      {
+       "w": "=0.0271",
+       "kind": "math",
+       "why": "This is the $p$-value, to 3 significant figures.",
+       "mark": "A1"
+      },
+      {
+       "w": "0.0271<0.05",
+       "kind": "math",
+       "why": "Write the comparison down. It has its own mark.",
+       "mark": "A1"
+      },
+      {
+       "w": "Reject $H_0$.",
+       "kind": "text",
+       "why": "The result would be rare if the proportion were still 0.12.",
+       "mark": "M1"
+      },
+      {
+       "w": "There is sufficient evidence, at the 5% level, that the proportion of screens that crack within a year has increased.",
+       "kind": "text",
+       "why": "$H_1$ in words, with \"evidence\" in front.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{P}(X\\ge16)=0.0271<0.05$, so reject $H_0$. There is sufficient evidence that the proportion has increased.",
+     "check": "Under $H_0$ the mean is $80\\times0.12=9.6$. A count of 16 is well above that, so a small tail is sensible."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\mathrm{P}(X=15)=0.0252<0.05$, so 15 cracked screens would mean reject $H_0$.",
+     "right": "$\\mathrm{P}(X\\ge15)=0.0522>0.05$, so 15 cracked screens would mean do not reject $H_0$.",
+     "why": "The probability of one value is always smaller than the tail, so using it can reverse the decision. Compare the whole tail."
+    },
+    {
+     "k": "text",
+     "t": "The decision depends on the level. With a $p$-value of 0.0271, you reject $H_0$ at 5% but not at 1%. Always name the level in your sentence."
+    }
+   ]
+  },
+  {
+   "id": "two-tailed",
+   "title": "Two-tailed tests",
+   "codes": [
+    "2.05a",
+    "2.05b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "When $H_1$ has $\\ne$, a very low result or a very high result would count against $H_0$. The significance level is the **total** probability of rejecting when $H_0$ is true. So it is shared equally: at the 5% level, each tail gets 2.5%."
+    },
+    {
+     "k": "text",
+     "t": "Find one tail only, on the side where your result fell. If the result is above the mean, use the upper tail. If it is below, use the lower tail. Compare that tail with **half** the level."
+    },
+    {
+     "k": "example",
+     "title": "Has it changed?",
+     "q": "Last year 45% of a café's customers chose tea. The owner wants to know whether this proportion has changed. In a random sample of 60 customers this year, 35 chose tea. Test at the 5% level.",
+     "start": "\"Changed\" could mean up or down, so $H_1$ has $\\ne$ and each tail gets 2.5%.",
+     "lines": [
+      {
+       "w": "H_0:\\ p=0.45\\qquad H_1:\\ p\\ne0.45",
+       "kind": "math",
+       "why": "No direction is given, so use not equal.",
+       "mark": "B1"
+      },
+      {
+       "w": "where $p$ is the proportion of all this year's customers who choose tea.",
+       "kind": "text",
+       "why": "Define $p$ for the population being tested, which is this year's customers.",
+       "mark": "B1"
+      },
+      {
+       "w": "Let $X$ be the number in the sample who choose tea. Under $H_0$, $X\\sim\\mathrm{B}(60,\\,0.45)$, with mean $60\\times0.45=27$.",
+       "kind": "text",
+       "why": "The mean tells you which side the result is on. 35 is above 27, so use the upper tail.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge35)=1-\\mathrm{P}(X\\le34)=0.0261",
+       "kind": "math",
+       "why": "Binomial cumulative with $x=34$, then subtract from 1.",
+       "mark": "A1"
+      },
+      {
+       "w": "0.0261>0.025",
+       "kind": "math",
+       "why": "Half of 5% is 2.5%. Comparing with 0.05 would give the wrong decision.",
+       "mark": "A1"
+      },
+      {
+       "w": "Do not reject $H_0$.",
+       "kind": "text",
+       "why": "A result this far out is not rare enough for a two-tailed 5% test.",
+       "mark": "M1"
+      },
+      {
+       "w": "There is insufficient evidence, at the 5% level, that the proportion of customers who choose tea has changed.",
+       "kind": "text",
+       "why": "Use the question's own word, \"changed\".",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{P}(X\\ge35)=0.0261>0.025$, so do not reject $H_0$. There is insufficient evidence that the proportion has changed.",
+     "check": "The next value gives $\\mathrm{P}(X\\ge36)=0.0139<0.025$. So 36 is the first high count that would reject, and 35 falls short."
+    },
+    {
+     "k": "beyond",
+     "t": "Statistical software doubles the smaller tail and calls the result the two-tailed $p$-value. Here that is $2\\times0.0261=0.0522$, compared with the full 0.05. The decision is the same. So if a question **gives** you the $p$-value of a two-tailed test, compare it with the full level. If you found one tail yourself, compare it with half."
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "title": "Critical regions for a count",
+   "codes": [
+    "2.05a",
+    "2.05b",
+    "2.05c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Sometimes no sample result is given. You are asked which results **would** make you reject $H_0$. This set is the critical region. Start at the extreme end and take in values one at a time, for as long as the total probability stays at or below the level."
+    },
+    {
+     "k": "text",
+     "t": "Two probabilities prove you have the edge: one for the last value inside the region, and one for the next value, which is outside. Write both. Showing one of them proves only half of it."
+    },
+    {
+     "k": "example",
+     "title": "One-tailed critical region",
+     "q": "A spinner is meant to land on red with probability 0.4. It is spun 30 times to test, at the 5% level, whether it is biased in favour of red. Find the critical region.",
+     "start": "\"In favour of red\" means high counts are the evidence. Find the smallest $c$ with $\\mathrm{P}(X\\ge c)\\le0.05$.",
+     "lines": [
+      {
+       "w": "$H_0:p=0.4$, $H_1:p>0.4$, where $p$ is the probability that the spinner lands on red.",
+       "kind": "text",
+       "why": "The hypotheses are still needed, because they decide which tail to use."
+      },
+      {
+       "w": "Let $X$ be the number of reds in 30 spins. Under $H_0$, $X\\sim\\mathrm{B}(30,\\,0.4)$.",
+       "kind": "text",
+       "why": "The mean is 12, so look some way above 12."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge16)=1-\\mathrm{P}(X\\le15)=0.0971>0.05",
+       "kind": "math",
+       "why": "Too big, so 16 is not in the region."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge17)=1-\\mathrm{P}(X\\le16)=0.0481<0.05",
+       "kind": "math",
+       "why": "Small enough, so 17 is in the region."
+      },
+      {
+       "w": "The critical region is $X\\ge17$.",
+       "kind": "text",
+       "why": "A region is a set of values, so write an inequality and not only the number 17."
+      }
+     ],
+     "answer": "$X\\ge17$",
+     "check": "17 is above the mean of 12, on the side $H_1$ points to."
+    },
+    {
+     "k": "text",
+     "t": "If the question asks for \"the smallest number of reds that gives evidence of bias\", the working is the same and the answer is 17. For a lower tail you want the **largest** $c$ with $\\mathrm{P}(X\\le c)\\le0.05$."
+    },
+    {
+     "k": "example",
+     "title": "Two-tailed critical region",
+     "q": "$X\\sim\\mathrm{B}(40,p)$. Find the critical region for testing $H_0:p=0.3$ against $H_1:p\\ne0.3$ at the 5% level.",
+     "start": "Not equal, so do each end separately, with at most 0.025 in each.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X\\le6)=0.0238<0.025",
+       "kind": "math",
+       "why": "Lower end. 6 is in the region."
+      },
+      {
+       "w": "\\mathrm{P}(X\\le7)=0.0553>0.025",
+       "kind": "math",
+       "why": "7 is not, so the lower part is $X\\le6$."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge19)=1-\\mathrm{P}(X\\le18)=0.0148<0.025",
+       "kind": "math",
+       "why": "Upper end. 19 is in the region."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge18)=1-\\mathrm{P}(X\\le17)=0.0320>0.025",
+       "kind": "math",
+       "why": "18 is not, so the upper part is $X\\ge19$."
+      },
+      {
+       "w": "The critical region is $X\\le6$ or $X\\ge19$.",
+       "kind": "text",
+       "why": "Give both parts. The acceptance region is everything between, $7\\le X\\le18$."
+      }
+     ],
+     "answer": "$X\\le6$ or $X\\ge19$",
+     "check": "The mean is 12, and it lies between the two parts."
+    },
+    {
+     "k": "text",
+     "t": "**When $n$ is large**, a normal distribution with the same mean and variance tells you roughly where to look. The exact count is still binomial, so if a question wants an exact answer, the binomial decides."
+    },
+    {
+     "k": "example",
+     "title": "Normal to estimate, binomial to decide",
+     "q": "15% of bulbs of a certain type fail in their first year. For a new version, 2000 bulbs are tested. Let $X$ be the number that fail. Find the smallest value of $X$ that gives evidence, at the 1% level, that the proportion is now higher.",
+     "start": "A large $n$ gives a long list of values to search. Estimate the edge with a normal, then test whole numbers near it.",
+     "lines": [
+      {
+       "w": "X\\sim\\mathrm{B}(2000,\\,0.15)",
+       "kind": "math",
+       "why": "This is the distribution if the proportion is still 0.15."
+      },
+      {
+       "w": "np=300,\\qquad np(1-p)=300\\times0.85=255",
+       "kind": "math",
+       "why": "The mean and variance of the binomial. Both formulae are in the booklet."
+      },
+      {
+       "w": "X\\approx\\mathrm{N}(300,\\,255)",
+       "kind": "math",
+       "why": "This works because $n$ is large and 300 and 1700 are both far above 5."
+      },
+      {
+       "w": "300+2.326\\times\\sqrt{255}=337.1",
+       "kind": "math",
+       "why": "The top 1% of a normal starts 2.326 standard deviations above the mean. The booklet table gives 2.326 beside 0.99."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge338)=1-\\mathrm{P}(X\\le337)=0.0102>0.01",
+       "kind": "math",
+       "why": "Now use the binomial. 338 is not in the region, although the normal estimate suggested it was."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge339)=1-\\mathrm{P}(X\\le338)=0.0087<0.01",
+       "kind": "math",
+       "why": "339 is in the region."
+      },
+      {
+       "w": "The smallest value is 339.",
+       "kind": "text",
+       "why": "The two binomial probabilities on either side of 0.01 are the proof."
+      }
+     ],
+     "answer": "339",
+     "check": "It is close to the estimate, and one value either side of 1% has been shown."
+    },
+    {
+     "k": "text",
+     "t": "If a question tells you to use a normal distribution and asks for an approximate value, stop at the normal step. There is no binomial check to do. You may also have to work out $p$ first, as the number with the property divided by the size of the population."
+    },
+    {
+     "k": "example",
+     "title": "Finding an unknown sample size",
+     "q": "$X\\sim\\mathrm{B}(n,\\,0.3)$ and $\\mathrm{P}(X\\le20)=0.0824$ to 4 decimal places. Find $n$.",
+     "start": "No algebra gives $n$ here. Choose values of $n$ and watch the probability on the calculator.",
+     "lines": [
+      {
+       "w": "n=80:\\quad\\mathrm{P}(X\\le20)=0.1978",
+       "kind": "math",
+       "why": "A first guess. The probability is too big."
+      },
+      {
+       "w": "So $n$ must be larger.",
+       "kind": "text",
+       "why": "With more trials there are more successes on average, so \"20 or fewer\" becomes less likely."
+      },
+      {
+       "w": "n=87:\\quad\\mathrm{P}(X\\le20)=0.0928",
+       "kind": "math",
+       "why": "Closer, but still too big."
+      },
+      {
+       "w": "n=88:\\quad\\mathrm{P}(X\\le20)=0.0824",
+       "kind": "math",
+       "why": "This matches."
+      },
+      {
+       "w": "n=89:\\quad\\mathrm{P}(X\\le20)=0.0730",
+       "kind": "math",
+       "why": "The next value is too small, so 88 is the only answer."
+      }
+     ],
+     "answer": "$n=88$",
+     "check": "The mean is then $88\\times0.3=26.4$, so 20 is in the lower tail, as a probability of 0.08 suggests."
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "title": "The chance of rejecting a true null hypothesis",
+   "codes": [
+    "2.05c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You reject $H_0$ whenever the result lands in the critical region. That can happen by chance even when $H_0$ is true. So:"
+    },
+    {
+     "k": "result",
+     "name": "Probability of wrongly rejecting $H_0$",
+     "tex": "\\mathrm{P}(\\text{reject }H_0\\text{ when it is true})=\\mathrm{P}(\\text{critical region, using the value in }H_0)",
+     "t": "This is what the significance level controls. The region was built so that this probability is never more than the level.",
+     "status": "derive"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Test statistic",
+      "Probability of wrongly rejecting $H_0$",
+      "Why"
+     ],
+     "rows": [
+      [
+       "A mean, or $r$ (continuous)",
+       "**Equal to** the significance level",
+       "The edge can be placed at any decimal, so the tail can be exactly 5%."
+      ],
+      [
+       "A binomial count (whole numbers)",
+       "**At most** the level, and usually less",
+       "The tail jumps as you add each whole number, so it hardly ever lands on exactly 5%."
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The actual probability",
+     "q": "A 5% test uses 30 spins to see whether a spinner is biased in favour of red, with $H_0:p=0.4$. The spinner is in fact fair, with probability 0.4 of red. Find the probability that the test gives evidence of bias.",
+     "start": "\"Gives evidence of bias\" means \"lands in the critical region\". Find the region, then its probability. No hypothesis test is being carried out.",
+     "lines": [
+      {
+       "w": "\\mathrm{P}(X\\ge16)=0.0971>0.05",
+       "kind": "math",
+       "why": "Under $H_0$, $X\\sim\\mathrm{B}(30,\\,0.4)$. 16 is outside the region."
+      },
+      {
+       "w": "\\mathrm{P}(X\\ge17)=0.0481<0.05",
+       "kind": "math",
+       "why": "17 is inside, so the region is $X\\ge17$."
+      },
+      {
+       "w": "\\mathrm{P}(\\text{evidence of bias})=\\mathrm{P}(X\\ge17)=0.0481",
+       "kind": "math",
+       "why": "This is the probability of the region when $p$ really is 0.4."
+      }
+     ],
+     "answer": "0.0481",
+     "check": "It is a little under 0.05, as it must be. Answering 0.05 would be wrong for a count."
+    },
+    {
+     "k": "text",
+     "t": "The same region answers a different question if $p$ is not 0.4. Suppose the probability of red is really 0.6. The test still rejects when $X\\ge17$, but now $X\\sim\\mathrm{B}(30,\\,0.6)$, so $\\mathrm{P}(X\\ge17)=0.715$. Build the region with the $p$ in $H_0$. Then use whichever $p$ the question says is true."
+    },
+    {
+     "k": "text",
+     "t": "This is also why one significant result among many tests means little. In 20 separate tests of true hypotheses, each with a 0.05 chance of a wrong rejection, $\\mathrm{P}(\\text{at least one})=1-0.95^{20}=0.642$."
+    },
+    {
+     "k": "beyond",
+     "t": "Rejecting a true $H_0$ is called a Type I error. Failing to reject a false $H_0$ is a Type II error. You do not need these names for this course, but other books use them."
+    }
+   ]
+  },
+  {
+   "id": "sample-mean",
+   "title": "How a sample mean varies",
+   "codes": [
+    "2.05d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take 25 cups from a coffee machine and find their mean volume. Take another 25 and you get a different mean. So the mean of a random sample is itself a random variable. Write $\\bar X$ (\"X bar\") for that variable, and $\\bar x$ for the one value you got."
+    },
+    {
+     "k": "text",
+     "t": "A single cup may be far from the usual volume. In a mean of 25 cups, high and low ones partly cancel. So means are less spread out than single values. The next lines find by how much."
+    },
+    {
+     "k": "derive",
+     "title": "Where $\\sigma^2/n$ comes from",
+     "lines": [
+      {
+       "w": "Small case: $Y$ is 0 or 2, each with probability $\\frac12$. Its mean is 1 and its variance is $\\frac12(0-1)^2+\\frac12(2-1)^2=1$.",
+       "kind": "text",
+       "why": "Variance is the average squared distance from the mean."
+      },
+      {
+       "w": "The mean of two independent values is 0, 1 or 2, with probabilities $\\frac14,\\frac12,\\frac14$.",
+       "kind": "text",
+       "why": "0 needs two 0s, 2 needs two 2s, and 1 can happen in two orders."
+      },
+      {
+       "w": "\\tfrac14(0-1)^2+\\tfrac12(1-1)^2+\\tfrac14(2-1)^2=\\tfrac12",
+       "kind": "math",
+       "why": "The centre is still 1, but the variance has halved with $n=2$."
+      },
+      {
+       "w": "In general, let $T=X_1+X_2+\\dots+X_n$ be the total of $n$ independent values, each with mean $\\mu$ and variance $\\sigma^2$. Then $T$ has mean $n\\mu$ and variance $n\\sigma^2$.",
+       "kind": "text",
+       "why": "Means add. Variances add too when the values are independent. That second fact is accepted here without proof."
+      },
+      {
+       "w": "$\\bar X=\\dfrac Tn$, so its mean is $\\dfrac{n\\mu}{n}=\\mu$.",
+       "kind": "text",
+       "why": "Dividing every value by $n$ divides the mean by $n$."
+      },
+      {
+       "w": "Its variance is $\\dfrac{n\\sigma^2}{n^2}=\\dfrac{\\sigma^2}{n}$.",
+       "kind": "text",
+       "why": "Variance uses squared distances, so dividing the values by $n$ divides the variance by $n^2$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Distribution of the sample mean",
+     "tex": "X\\sim\\mathrm{N}(\\mu,\\sigma^2)\\ \\Rightarrow\\ \\bar X\\sim\\mathrm{N}\\!\\left(\\mu,\\ \\frac{\\sigma^2}{n}\\right)",
+     "t": "The same centre, with the variance divided by $n$. The standard deviation is $\\dfrac{\\sigma}{\\sqrt n}$. That the shape stays normal is a fact you may use without proof.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "The second number in $\\mathrm{N}(\\ ,\\ )$ is the **variance**. The calculator asks for the **standard deviation**. So write the variance on the page, then square-root it before you type it in."
+    },
+    {
+     "k": "example",
+     "title": "A probability about a total",
+     "q": "The mass of a parcel, in kg, has distribution $\\mathrm{N}(1.8,\\ 0.3^2)$. A trolley holds 20 randomly chosen parcels. Find the probability that their total mass is more than 38 kg.",
+     "start": "A total of more than 38 for 20 parcels is the same event as a mean of more than $38\\div20$. You know how a mean behaves.",
+     "lines": [
+      {
+       "w": "\\text{total}>38\\iff\\bar X>\\frac{38}{20}=1.9",
+       "kind": "math",
+       "why": "Divide by the number of parcels."
+      },
+      {
+       "w": "\\bar X\\sim\\mathrm{N}\\!\\left(1.8,\\ \\frac{0.3^2}{20}\\right)",
+       "kind": "math",
+       "why": "Always write the distribution. When the command word is \"determine\", an answer without it can score nothing."
+      },
+      {
+       "w": "\\text{standard deviation}=\\frac{0.3}{\\sqrt{20}}=0.06708",
+       "kind": "math",
+       "why": "Square root of the variance. Keep extra figures, or type the whole fraction."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X>1.9)=0.0680",
+       "kind": "math",
+       "why": "Normal cumulative: lower 1.9, upper a very large number, with this standard deviation and mean 1.8."
+      }
+     ],
+     "answer": "0.0680 (3 s.f.)",
+     "check": "The total itself is $\\mathrm{N}(20\\times1.8,\\ 20\\times0.3^2)=\\mathrm{N}(36,\\ 1.8)$, and $\\mathrm{P}(\\text{total}>38)=0.0680$ too."
+    },
+    {
+     "k": "trap",
+     "wrong": "Each parcel must be over 1.9 kg, so the answer is $\\mathrm{P}(X>1.9)^{20}$.",
+     "right": "The mean must be over 1.9 kg, so the answer is $\\mathrm{P}(\\bar X>1.9)$.",
+     "why": "A heavy total does not need every parcel to be heavy. Some can be light if others make up for it."
+    }
+   ]
+  },
+  {
+   "id": "mean-test",
+   "title": "Testing a mean",
+   "codes": [
+    "2.05e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The argument has not changed. Assume $H_0$, find how likely a result this extreme is, compare, decide. The only new thing is the distribution: the test statistic is a sample mean, so use $\\bar X\\sim\\mathrm{N}(\\mu,\\sigma^2/n)$ with the $\\mu$ from $H_0$."
+    },
+    {
+     "k": "example",
+     "title": "One-tailed, from a total",
+     "q": "Loaves from a bakery's old oven have mean mass 800 g and standard deviation 15 g. After a new oven is fitted, the baker believes the mean is lower. A random sample of 36 loaves has a total mass of 28 620 g. Assume the masses are normally distributed with standard deviation 15 g. Test at the 5% level.",
+     "start": "A mean with a known standard deviation, so this is a normal test. \"Lower\" makes it one-tailed. The total must first become a mean.",
+     "lines": [
+      {
+       "w": "H_0:\\ \\mu=800\\qquad H_1:\\ \\mu<800",
+       "kind": "math",
+       "why": "$H_0$ keeps the old value. Use $\\mu$, not $\\bar x$.",
+       "mark": "B1"
+      },
+      {
+       "w": "where $\\mu$ is the mean mass, in grams, of all loaves from the new oven.",
+       "kind": "text",
+       "why": "It is all loaves from the new oven, not the 36 in the sample.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\bar x=\\frac{28\\,620}{36}=795",
+       "kind": "math",
+       "why": "Total divided by the number of loaves."
+      },
+      {
+       "w": "\\text{Under }H_0:\\ \\bar X\\sim\\mathrm{N}\\!\\left(800,\\ \\frac{15^2}{36}\\right)",
+       "kind": "math",
+       "why": "The centre is 800, from $H_0$. The 795 is the result being tested, so it does not go here.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X\\le795)=0.0228",
+       "kind": "math",
+       "why": "Normal cumulative: upper 795, standard deviation $15\\div\\sqrt{36}=2.5$, mean 800.",
+       "mark": "A1"
+      },
+      {
+       "w": "0.0228<0.05",
+       "kind": "math",
+       "why": "One-tailed, so use the whole 5%.",
+       "mark": "A1"
+      },
+      {
+       "w": "Reject $H_0$.",
+       "kind": "text",
+       "why": "A sample mean this low would be rare if the mean were still 800 g.",
+       "mark": "M1"
+      },
+      {
+       "w": "There is sufficient evidence, at the 5% level, that the mean mass of loaves from the new oven is less than 800 g.",
+       "kind": "text",
+       "why": "In context, and not certain.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{P}(\\bar X\\le795)=0.0228<0.05$, so reject $H_0$. There is sufficient evidence that the mean mass is lower.",
+     "check": "795 is 2 standard deviations (of $\\bar X$) below 800, and about 2.3% of a normal lies below that."
+    },
+    {
+     "k": "text",
+     "t": "The probability method above is usually the quickest. Two others give the same decision, and all three earn full marks. What matters is comparing like with like."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Method",
+      "Work out",
+      "Compare with",
+      "Reject $H_0$ if"
+     ],
+     "rows": [
+      [
+       "Probability",
+       "$\\mathrm{P}(\\bar X\\le795)=0.0228$",
+       "the level, $0.05$",
+       "the probability is smaller"
+      ],
+      [
+       "$z$-value",
+       "$z=\\dfrac{795-800}{15/\\sqrt{36}}=-2$",
+       "$-1.645$, from the booklet table",
+       "$z$ is further from 0"
+      ],
+      [
+       "Critical value",
+       "$800-1.645\\times2.5=795.9$",
+       "the sample mean, $795$",
+       "the sample mean is further from 800"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The booklet table lists $z$ for a probability **below** $z$. So for a 5% tail look under 0.95 to get 1.645, and for a 2.5% tail look under 0.975 to get 1.960. For a lower tail, make it negative, because the curve is symmetrical."
+    },
+    {
+     "k": "graph",
+     "title": "How the sample size changes the $p$-value",
+     "t": "This tests $H_0:\\mu=50$ against $H_1:\\mu>50$ with $\\sigma=6$. Keep the sample mean at 51.5 and drag $n$ upwards. The curve for $\\bar X$ narrows and the shaded tail shrinks, so the same sample mean becomes stronger evidence. At $n=36$ the $p$-value is over 5%. Find where it first drops below 5%.",
+     "x": [
+      44,
+      56
+     ],
+     "y": [
+      0,
+      0.56
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "sample mean",
+       "min": 50,
+       "max": 54,
+       "step": 0.1,
+       "value": 51.5
+      },
+      {
+       "name": "n",
+       "label": "sample size n",
+       "min": 1,
+       "max": 64,
+       "step": 1,
+       "value": 36
+      }
+     ],
+     "curves": [
+      {
+       "y": "normpdf(x,50,6/sqrt(n))",
+       "label": "distribution of the sample mean",
+       "fill": [
+        "a",
+        56
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "0",
+       "label": "sample mean"
+      }
+     ],
+     "read": [
+      {
+       "label": "standard deviation of the sample mean",
+       "value": "6/sqrt(n)"
+      },
+      {
+       "label": "p-value",
+       "value": "1-normcdf(a,50,6/sqrt(n))"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two-tailed",
+     "q": "A coffee machine is set to give cups with mean volume 250 ml. Volumes are normally distributed with variance 16 ml². An engineer tests whether the mean has changed. A random sample of 25 cups has mean 251.4 ml. Test at the 5% level.",
+     "start": "\"Changed\" means $\\ne$, so compare one tail with 0.025. The 16 is already a variance, so do not square it.",
+     "lines": [
+      {
+       "w": "H_0:\\ \\mu=250\\qquad H_1:\\ \\mu\\ne250",
+       "kind": "math",
+       "why": "No direction is given.",
+       "mark": "B1"
+      },
+      {
+       "w": "where $\\mu$ is the mean volume, in ml, of all cups the machine now gives.",
+       "kind": "text",
+       "why": "Define $\\mu$ for the population.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Under }H_0:\\ \\bar X\\sim\\mathrm{N}\\!\\left(250,\\ \\frac{16}{25}\\right)",
+       "kind": "math",
+       "why": "Variance divided by $n$. The standard deviation is $\\sqrt{0.64}=0.8$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X\\ge251.4)=0.0401",
+       "kind": "math",
+       "why": "251.4 is above 250, so use the upper tail.",
+       "mark": "A1"
+      },
+      {
+       "w": "0.0401>0.025",
+       "kind": "math",
+       "why": "Two-tailed at 5%, so half of it. Comparing with 0.05 reverses the decision.",
+       "mark": "A1"
+      },
+      {
+       "w": "Do not reject $H_0$.",
+       "kind": "text",
+       "why": "The sample mean is not far enough from 250.",
+       "mark": "M1"
+      },
+      {
+       "w": "There is insufficient evidence, at the 5% level, that the mean volume has changed.",
+       "kind": "text",
+       "why": "Not \"the mean has not changed\".",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\mathrm{P}(\\bar X\\ge251.4)=0.0401>0.025$, so do not reject $H_0$. There is insufficient evidence that the mean has changed.",
+     "check": "$z=1.4\\div0.8=1.75$, which is less than 1.960. Same decision."
+    },
+    {
+     "k": "text",
+     "t": "A volume, a mass or a time can take any decimal value, so make no adjustment of $\\pm0.5$. Go straight to the normal probability."
+    }
+   ]
+  },
+  {
+   "id": "mean-region",
+   "title": "Critical regions for a mean",
+   "codes": [
+    "2.05e",
+    "2.05c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Here you know the tail probability and want the edge. That is the inverse normal function, which needs the area to the **left** of the edge and the standard deviation $\\sigma/\\sqrt n$. Because $\\bar X$ is continuous, one calculation gives the edge exactly. There is no need to test either side."
+    },
+    {
+     "k": "example",
+     "title": "One-tailed",
+     "q": "Car speeds on a road, in mph, are normally distributed with mean 47.0 and standard deviation 6.5. After a sign is put up, a test at the 1% level will show whether the mean speed has reduced. It uses a random sample of 80 cars. Find the critical region for the sample mean.",
+     "start": "\"Reduced\" means the whole 1% is in the lower tail. The probability is known and the value is wanted, so use inverse normal.",
+     "lines": [
+      {
+       "w": "\\text{Under }H_0:\\ \\bar X\\sim\\mathrm{N}\\!\\left(47.0,\\ \\frac{6.5^2}{80}\\right)",
+       "kind": "math",
+       "why": "A mean of 80 speeds, so divide the variance by 80."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X<a)=0.01",
+       "kind": "math",
+       "why": "Call the edge $a$ and write this statement. It is the evidence of your method."
+      },
+      {
+       "w": "a=47.0-2.326\\times\\frac{6.5}{\\sqrt{80}}=45.3",
+       "kind": "math",
+       "why": "Inverse normal with area 0.01 gives $45.309\\dots$ Or use 2.326 from the booklet, as here."
+      },
+      {
+       "w": "The critical region is $\\bar X<45.3$ (3 s.f.).",
+       "kind": "text",
+       "why": "Give an inequality, and write $\\bar X$ with the bar. It is a region for the mean, not for one car."
+      }
+     ],
+     "answer": "$\\bar X<45.3$",
+     "check": "It is below 47.0, as it should be. Without dividing by $\\sqrt{80}$ you would get 31.9, which is far too low."
+    },
+    {
+     "k": "example",
+     "title": "When is $H_0$ not rejected?",
+     "q": "For the coffee machine, $H_0:\\mu=250$, $H_1:\\mu\\ne250$, with variance 16 and samples of 25. Find the range of sample means for which $H_0$ is **not** rejected at the 5% level.",
+     "start": "Two-tailed, so there are two edges with 2.5% beyond each. \"Not rejected\" is the part between them.",
+     "lines": [
+      {
+       "w": "\\text{Under }H_0:\\ \\bar X\\sim\\mathrm{N}\\!\\left(250,\\ \\frac{16}{25}\\right),\\quad\\text{standard deviation }0.8",
+       "kind": "math",
+       "why": "The distribution assuming $H_0$ is true."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X<a)=0.025\\ \\Rightarrow\\ a=250-1.960\\times0.8=248.4",
+       "kind": "math",
+       "why": "Lower edge. Inverse normal with area 0.025 gives the same."
+      },
+      {
+       "w": "\\mathrm{P}(\\bar X>b)=0.025\\ \\Rightarrow\\ b=250+1.960\\times0.8=251.6",
+       "kind": "math",
+       "why": "Upper edge. The area to its left is 0.975."
+      },
+      {
+       "w": "248.4<\\bar X<251.6",
+       "kind": "math",
+       "why": "Between the edges the sample mean is not extreme enough to reject $H_0$."
+      }
+     ],
+     "answer": "$248.4<\\bar X<251.6$",
+     "check": "The two edges are the same distance, 1.6, from 250. The sample mean 251.4 from before lies inside, which agrees with that test."
+    },
+    {
+     "k": "text",
+     "t": "When the sample mean is close to the edge, keep more figures. Suppose the edge is 72.48 and the sample mean is 72.5. If you round the edge to 72.5, you can no longer tell which side the mean is on."
+    },
+    {
+     "k": "example",
+     "title": "How big a sample is needed?",
+     "q": "Test scores are normally distributed with standard deviation 12. $H_0:\\mu=100$ is tested against $H_1:\\mu<100$ at the 5% level. A sample of size $n$ has mean 97. Find the smallest $n$ for which $H_0$ is rejected.",
+     "start": "You do not know $n$, so you cannot find a probability. Use the $z$-value method, which leaves $n$ in an inequality.",
+     "lines": [
+      {
+       "w": "z=\\frac{97-100}{12/\\sqrt n}",
+       "kind": "math",
+       "why": "The booklet's standardised sample mean, using the value from $H_0$."
+      },
+      {
+       "w": "\\frac{97-100}{12/\\sqrt n}<-1.645",
+       "kind": "math",
+       "why": "$H_0$ is rejected if $z$ is below the 5% point of the lower tail."
+      },
+      {
+       "w": "-\\frac{3\\sqrt n}{12}<-1.645",
+       "kind": "math",
+       "why": "Dividing by $\\frac{12}{\\sqrt n}$ is the same as multiplying by $\\frac{\\sqrt n}{12}$."
+      },
+      {
+       "w": "\\frac{\\sqrt n}{4}>1.645",
+       "kind": "math",
+       "why": "Simplify $\\frac3{12}$, and multiply both sides by $-1$. That turns the inequality round."
+      },
+      {
+       "w": "\\sqrt n>6.58",
+       "kind": "math",
+       "why": "Multiply both sides by 4."
+      },
+      {
+       "w": "n>43.3",
+       "kind": "math",
+       "why": "Square both sides. Both are positive, so the inequality stays the same way round."
+      },
+      {
+       "w": "The smallest sample size is $n=44$.",
+       "kind": "text",
+       "why": "$n$ is a whole number greater than 43.3, so round up."
+      }
+     ],
+     "answer": "$n=44$",
+     "check": "$n=44$ gives $\\mathrm{P}(\\bar X\\le97)=0.0486<0.05$, and $n=43$ gives $0.0506>0.05$."
+    }
+   ]
+  },
+  {
+   "id": "r",
+   "title": "What the correlation coefficient measures",
+   "codes": [
+    "2.05f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Pearson's product-moment correlation coefficient, $r$, is one number that says how close the points of a scatter diagram lie to a **straight line**. You are never asked to calculate it, but knowing how it is built explains how it behaves."
+    },
+    {
+     "k": "def",
+     "term": "Pearson's product-moment correlation coefficient",
+     "t": "$r=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sqrt{\\sum(x-\\bar x)^2\\ \\sum(y-\\bar y)^2}}$ A point above both means, or below both, adds a positive amount to the top. A point above one mean and below the other adds a negative amount. The bottom scales the answer so that it always lies between $-1$ and $1$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Value of $r$",
+      "What the points look like"
+     ],
+     "rows": [
+      [
+       "$r=1$",
+       "Exactly on a straight line with positive gradient"
+      ],
+      [
+       "Near 1, such as 0.9",
+       "Close to a line with positive gradient"
+      ],
+      [
+       "Near 0",
+       "No straight-line trend"
+      ],
+      [
+       "Near $-1$, such as $-0.9$",
+       "Close to a line with negative gradient"
+      ],
+      [
+       "$r=-1$",
+       "Exactly on a straight line with negative gradient"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The sign gives the direction. The size, ignoring the sign, gives the closeness. $r$ does not tell you how steep the line is. It has no units, so changing from grams to kilograms leaves it the same."
+    },
+    {
+     "k": "text",
+     "t": "$r$ sees only straight lines. The points $(-2,4)$, $(-1,1)$, $(0,0)$, $(1,1)$, $(2,4)$ lie exactly on $y=x^2$, yet $r=0$. So $r=0$ means no **linear** correlation. It does not mean that $x$ and $y$ are unrelated."
+    },
+    {
+     "k": "graph",
+     "title": "One outlier can change $r$ a lot",
+     "t": "Six points lie close to a line that slopes down. Drag the seventh point. While it stays near the line, $r$ is close to $-1$. Drag it to the top right, away from the pattern, and watch $r$ move towards 0.",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "seventh point: x",
+       "min": 0,
+       "max": 10,
+       "step": 0.1,
+       "value": 7
+      },
+      {
+       "name": "b",
+       "label": "seventh point: y",
+       "min": 0,
+       "max": 10,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [],
+     "points": [
+      {
+       "x": "1",
+       "y": "8",
+       "label": ""
+      },
+      {
+       "x": "2",
+       "y": "7.2",
+       "label": ""
+      },
+      {
+       "x": "3",
+       "y": "5.6",
+       "label": ""
+      },
+      {
+       "x": "4",
+       "y": "5",
+       "label": ""
+      },
+      {
+       "x": "5",
+       "y": "3.8",
+       "label": ""
+      },
+      {
+       "x": "6",
+       "y": "3.2",
+       "label": ""
+      },
+      {
+       "x": "a",
+       "y": "b",
+       "label": "drag me"
+      }
+     ],
+     "read": [
+      {
+       "label": "r",
+       "value": "(97.4+a*b-(21+a)*(32.8+b)/7)/sqrt((91+a^2-(21+a)^2/7)*(196.88+b^2-(32.8+b)^2/7))"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Describing the effect of an outlier",
+     "q": "A scatter diagram shows 20 points close to a line with negative gradient, and one point far above and to the right of the others. Describe the effect of this outlier on the value of $r$.",
+     "start": "First say what $r$ is without the outlier. Then say how it moves.",
+     "lines": [
+      {
+       "w": "Without the outlier, $r$ is close to $-1$, because the points lie close to a line with negative gradient.",
+       "kind": "text",
+       "why": "The sign comes from the slope, and the size from the closeness."
+      },
+      {
+       "w": "The outlier is far from this line, so it makes $r$ less negative. That is, $r$ moves closer to 0.",
+       "kind": "text",
+       "why": "Say \"less negative\" or \"closer to 0\". Both are exact."
+      }
+     ],
+     "answer": "It makes $r$ less negative (closer to 0).",
+     "check": "Compare with the graph above."
+    },
+    {
+     "k": "trap",
+     "wrong": "The outlier makes $r$ decrease.",
+     "right": "The outlier makes $r$ less negative, so it moves closer to 0.",
+     "why": "Going from $-0.9$ to $-0.5$ is an **increase**, because $-0.5$ is the larger number. \"Weakens the correlation\" is too vague when the question asks about the value of $r$."
+    }
+   ]
+  },
+  {
+   "id": "r-test",
+   "title": "Testing for correlation",
+   "codes": [
+    "2.05g",
+    "2.05a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Even if two quantities have no correlation in the population, a small sample will usually show some by chance. So $r=0.5$ may or may not mean anything. The test asks whether the sample's $r$ is too far from 0 to be put down to chance."
+    },
+    {
+     "k": "text",
+     "t": "Two letters, two jobs: $r$ is the coefficient of your **sample**, and $\\rho$ is the coefficient of the whole **population**. Hypotheses use $\\rho$. Write them in symbols, because hypotheses only in words can lose a mark."
+    },
+    {
+     "k": "text",
+     "t": "The question prints a table of critical values. Here is part of it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$n$",
+      "1-tail 5%, 2-tail 10%",
+      "1-tail 2.5%, 2-tail 5%",
+      "1-tail 1%, 2-tail 2%",
+      "1-tail 0.5%, 2-tail 1%"
+     ],
+     "rows": [
+      [
+       "10",
+       "0.5494",
+       "0.6319",
+       "0.7155",
+       "0.7646"
+      ],
+      [
+       "14",
+       "0.4575",
+       "0.5324",
+       "0.6120",
+       "0.6614"
+      ],
+      [
+       "18",
+       "0.4000",
+       "0.4683",
+       "0.5425",
+       "0.5897"
+      ],
+      [
+       "20",
+       "0.3783",
+       "0.4438",
+       "0.5155",
+       "0.5614"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$n$ is the number of **pairs** of values. Choose the 1-tail or 2-tail headings from your $H_1$. The table has already dealt with the two tails, so do not halve the level yourself."
+    },
+    {
+     "k": "text",
+     "t": "In this test, **bigger means stronger evidence**. You compare $r$ with a critical value, not a probability with a level. So reject $H_0$ when $r$ is further from 0 than the critical value, on the side $H_1$ points to."
+    },
+    {
+     "k": "example",
+     "title": "Two-tailed",
+     "q": "For a random sample of 20 pupils, the correlation coefficient between hours of sleep and reaction time is $-0.472$. Test at the 5% level whether there is linear correlation between them.",
+     "start": "\"Whether there is\" gives no direction, so it is two-tailed. There are 20 pairs.",
+     "lines": [
+      {
+       "w": "H_0:\\ \\rho=0\\qquad H_1:\\ \\rho\\ne0",
+       "kind": "math",
+       "why": "$H_0$ says no linear correlation in the population.",
+       "mark": "B1"
+      },
+      {
+       "w": "where $\\rho$ is the population correlation coefficient between hours of sleep and reaction time.",
+       "kind": "text",
+       "why": "Use the full words \"correlation coefficient\" and name both variables.",
+       "mark": "B1"
+      },
+      {
+       "w": "$n=20$, 2-tail, 5%: the critical value is 0.4438.",
+       "kind": "text",
+       "why": "Go along the 2-tail headings to 5%, then down to row 20."
+      },
+      {
+       "w": "|-0.472|=0.472>0.4438",
+       "kind": "math",
+       "why": "$|\\ |$ means the size without the sign. The table lists sizes, so compare sizes. Or write $-0.472<-0.4438$.",
+       "mark": "B1"
+      },
+      {
+       "w": "Reject $H_0$.",
+       "kind": "text",
+       "why": "$r$ is further from 0 than the critical value.",
+       "mark": "M1"
+      },
+      {
+       "w": "There is sufficient evidence, at the 5% level, of linear correlation between hours of sleep and reaction time.",
+       "kind": "text",
+       "why": "Say \"correlation\", not \"relationship\", and name both variables.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$0.472>0.4438$, so reject $H_0$. There is sufficient evidence of linear correlation.",
+     "check": "The 1-tail 5% value, 0.3783, is the wrong column. Check the headings, because the two rows are easy to mix up."
+    },
+    {
+     "k": "example",
+     "title": "One-tailed, and not significant",
+     "q": "For 14 used cars, the correlation coefficient between age and price is $-0.583$. Test at the 1% level for negative linear correlation.",
+     "start": "\"Negative\" gives a direction, so it is one-tailed.",
+     "lines": [
+      {
+       "w": "$H_0:\\rho=0$, $H_1:\\rho<0$, where $\\rho$ is the population correlation coefficient between the age and the price of used cars.",
+       "kind": "text",
+       "why": "Negative correlation means less than 0."
+      },
+      {
+       "w": "$n=14$, 1-tail, 1%: the critical value is 0.6120.",
+       "kind": "text",
+       "why": "The table gives the size. For negative correlation the edge is $-0.6120$."
+      },
+      {
+       "w": "-0.583>-0.6120",
+       "kind": "math",
+       "why": "$-0.583$ is nearer to 0, so it is not beyond the edge. In sizes, $0.583<0.6120$."
+      },
+      {
+       "w": "Do not reject $H_0$. There is insufficient evidence, at the 1% level, of negative linear correlation between the age and the price of used cars.",
+       "kind": "text",
+       "why": "Not enough evidence at this strict level. At 5% the critical value is 0.4575, and $H_0$ would be rejected."
+      }
+     ],
+     "answer": "$0.583<0.6120$, so do not reject $H_0$.",
+     "check": "For a one-tailed test the sign of $r$ must also match $H_1$. Here both are negative."
+    },
+    {
+     "k": "trap",
+     "wrong": "$-0.583<0.6120$, so it is significant.",
+     "right": "Compare sizes, $0.583<0.6120$, or two negatives, $-0.583>-0.6120$. It is not significant.",
+     "why": "Any negative number is less than 0.6120, so the first comparison is true whatever the sample shows."
+    },
+    {
+     "k": "text",
+     "t": "**If you are given a $p$-value instead**, go back to the usual rule. For example, a 5% test with a stated $p$-value of 0.031 gives $0.031<0.05$, so reject $H_0$. A small $p$-value and a large $r$ both mean strong evidence."
+    },
+    {
+     "k": "text",
+     "t": "**What an entry in the table means.** The top headings are probabilities. The numbers in the body are values of $r$. Take 0.5425, in row 18 under 1-tail 1%. If there is no correlation in the population, and a random sample of 18 pairs is taken, then $\\mathrm{P}(r>0.5425)=0.01$. With the 2-tail heading, $\\mathrm{P}(|r|>0.5425)=0.02$."
+    },
+    {
+     "k": "trap",
+     "wrong": "0.5425 is the probability that there is correlation.",
+     "right": "If there is no correlation in the population, the probability that a sample of 18 pairs has $r>0.5425$ is 0.01.",
+     "why": "A question about the meaning of an entry wants three things: the condition \"no correlation in the population\", the sample size, and the probability."
+    },
+    {
+     "k": "beyond",
+     "t": "A significant $r$ is evidence of correlation. It is not evidence that one quantity causes the other. With a very large sample even a tiny $r$ is significant, so \"significant\" does not mean \"strong\"."
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "title": "What a test assumes, and when to doubt it",
+   "codes": [
+    "2.05b",
+    "2.05c",
+    "2.05e",
+    "2.05g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A test calculates with a model. If the model does not fit, the conclusion cannot be trusted, however good the arithmetic is."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Test",
+      "What must be true"
+     ],
+     "rows": [
+      [
+       "Any test",
+       "The sample is random, so it represents the population and the values are independent"
+      ],
+      [
+       "Proportion",
+       "Each trial has the same probability of success, and trials do not affect each other"
+      ],
+      [
+       "Mean",
+       "The values in **this** population are normally distributed, and the $\\sigma$ you use is right for **this** population"
+      ],
+      [
+       "Correlation",
+       "The pairs come from a bivariate normal distribution"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Bivariate normal means a particular pattern of two normal variables together. On a scatter diagram the points form roughly **one** oval cloud, thickest in the middle. The exam lets you assume it unless you are shown a diagram that says otherwise."
+    },
+    {
+     "k": "example",
+     "title": "Stating an assumption",
+     "q": "Across the country, a species of lizard has mean length 11.6 cm and standard deviation 1.4 cm. A biologist measures 50 lizards on one island, to test whether lizards there are shorter on average. State an assumption the test needs.",
+     "start": "Ask which number was given for a different population. The standard deviation is for the whole country, but the test is about the island.",
+     "lines": [
+      {
+       "w": "Assume that the standard deviation of the lengths of lizards on this island is also 1.4 cm.",
+       "kind": "text",
+       "why": "The formula needs $\\sigma$ for the population being tested. Name the island, because an assumption about the sample or the country does not earn the mark."
+      }
+     ],
+     "answer": "The standard deviation for lizards on this island is also 1.4 cm.",
+     "check": "\"The lengths of lizards on this island are normally distributed\" is another correct answer. It is also about the island."
+    },
+    {
+     "k": "example",
+     "title": "A correlation that is not there",
+     "q": "A scatter diagram for 10 towns has two separate groups. Five towns are near the top left and five near the bottom right. For all ten, $r=-0.973$. Comment on the conclusion that there is negative linear correlation.",
+     "start": "The value of $r$ is very strong, so look at the pattern instead. There are two clusters, not one trend.",
+     "lines": [
+      {
+       "w": "The points form two separate clusters, and do not lie along a single line.",
+       "kind": "text",
+       "why": "First say what the diagram shows."
+      },
+      {
+       "w": "Within each cluster there is little or no correlation. The large value of $r$ comes only from the gap between the clusters, so the conclusion is unreliable.",
+       "kind": "text",
+       "why": "Then say why that makes $r$ misleading. This second point is the one most people leave out."
+      }
+     ],
+     "answer": "Two clusters, with no correlation inside either. $r$ is misleading, so the conclusion is unreliable.",
+     "check": "Take $(1,8),(2,9),(1.5,7.5),(2,8),(1,9)$ and $(8,2),(9,3),(8.5,1.5),(9,2),(8,3)$. Each group alone has $r=0$. Together they give $r=-0.973$."
+    },
+    {
+     "k": "example",
+     "title": "Criticising a conclusion",
+     "q": "A town claims that 12% of its homes have solar panels. In a random sample of 40 homes, 8 have them. A resident says, \"8 out of 40 is 20%. That is more than 12%, so there is evidence that the claim is too low.\" Criticise this, using a 5% significance level.",
+     "start": "The resident has compared two percentages and has not done a test. Do the missing step, with the actual numbers.",
+     "lines": [
+      {
+       "w": "The resident has not tested whether 8 or more could easily happen by chance.",
+       "kind": "text",
+       "why": "Name what is missing."
+      },
+      {
+       "w": "X\\sim\\mathrm{B}(40,\\,0.12):\\quad\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)=0.0996",
+       "kind": "math",
+       "why": "The probability of a result at least this high if the claim is true. The mean is 4.8, so use the upper tail."
+      },
+      {
+       "w": "$0.0996>0.05$, so 8 is not in the critical region. There is insufficient evidence, at the 5% level, that the proportion is greater than 12%.",
+       "kind": "text",
+       "why": "The number is what earns the mark. \"The sample is too small\" does not."
+      }
+     ],
+     "answer": "$\\mathrm{P}(X\\ge8)=0.0996>0.05$, so there is not enough evidence.",
+     "check": "The critical region is $X\\ge9$, since $\\mathrm{P}(X\\ge9)=0.0443$. 8 is outside it."
+    },
+    {
+     "k": "beyond",
+     "t": "If $X$ is not normal, $\\bar X$ is still close to normal when $n$ is large. If $\\sigma$ is not known, a different test is needed, called a $t$-test. Neither is in this course. The exam will always give you a normal population and a variance to use."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Full test of a proportion",
+    "asked": "A claimed percentage or probability, a sample with a count, and \"test at the 5% level whether...\"",
+    "do": [
+     "Write $H_0$ and $H_1$ in $p$, and define $p$ as a population proportion.",
+     "Write $X\\sim\\mathrm{B}(n,p)$ with the $p$ from $H_0$.",
+     "Find the whole tail, $\\mathrm{P}(X\\le x)$ or $1-\\mathrm{P}(X\\le x-1)$.",
+     "Compare with the level, or with half of it if $H_1$ has $\\ne$.",
+     "State the decision, then the sentence in context."
+    ],
+    "refs": [
+     "p2-jun2025 11(a)",
+     "p2-nov2020 10"
+    ]
+   },
+   {
+    "name": "Critical region, or smallest or largest count",
+    "asked": "\"Find the rejection region\", or \"find the smallest value of $X$ that gives evidence...\". No sample result is given.",
+    "do": [
+     "Write the hypotheses to fix the tail, if they are not given.",
+     "Write the binomial distribution under $H_0$.",
+     "Find the tail probabilities for two neighbouring values, one on each side of the level.",
+     "Give an inequality for a region, or a number if a value is asked for."
+    ],
+    "refs": [
+     "p2-jun2018 9",
+     "p2-jun2023 12(a)",
+     "p2-jun2024 13(b)"
+    ]
+   },
+   {
+    "name": "Smallest significant count with a very large sample",
+    "asked": "$n$ is in the thousands and you are told to use a normal distribution.",
+    "do": [
+     "Find $p$ if needed, then $np$ and $np(1-p)$.",
+     "Write the normal approximation.",
+     "Edge = mean ± $z$ × standard deviation, with $z$ from the booklet table.",
+     "Say that the answer is approximate."
+    ],
+    "refs": [
+     "p2-specimen 12"
+    ]
+   },
+   {
+    "name": "Probability that a true claim is rejected",
+    "asked": "\"The dice is in fact fair. Find the probability that the test finds evidence of bias.\"",
+    "do": [
+     "Do not carry out a test.",
+     "For a count, find the critical region, showing both sides of the edge.",
+     "Answer with the exact probability of that region, not the significance level.",
+     "For a mean, the answer is the significance level itself."
+    ],
+    "refs": [
+     "p2-jun2022 12(a)",
+     "p2-jun2023 12(b)"
+    ]
+   },
+   {
+    "name": "Criticise a claim made from percentages",
+    "asked": "Someone notes that the sample percentage is above the claimed one and calls it evidence.",
+    "do": [
+     "Say that no test has been done.",
+     "Quote the tail probability and compare it with the level, or say that the count is not in the critical region.",
+     "Avoid general remarks about sample size."
+    ],
+    "refs": [
+     "p2-jun2022 12(b)"
+    ]
+   },
+   {
+    "name": "Full test of a mean",
+    "asked": "A past or claimed mean, a known standard deviation or variance, and a sample mean or total.",
+    "do": [
+     "Write $H_0$ and $H_1$ in $\\mu$, and define $\\mu$ for all of the population tested.",
+     "Turn a total into a mean if needed.",
+     "Write $\\bar X\\sim\\mathrm{N}(\\mu,\\sigma^2/n)$ with the $\\mu$ from $H_0$.",
+     "Find the tail probability, using standard deviation $\\sigma/\\sqrt n$.",
+     "Compare, decide, then conclude in context.",
+     "If an assumption is asked for, make it about the population tested."
+    ],
+    "refs": [
+     "p2-jun2018 10(iii)",
+     "p2-jun2019 10",
+     "p2-jun2022 11",
+     "p2-jun2023 10",
+     "p2-nov2021 11(d)",
+     "p2-specimen 10"
+    ]
+   },
+   {
+    "name": "Hypotheses only",
+    "asked": "\"State suitable hypotheses\"",
+    "do": [
+     "Parameter letter, equals sign, claimed value.",
+     "The same with $<$, $>$ or $\\ne$.",
+     "\"where $\\mu$ is the mean ... of all ...\""
+    ],
+    "refs": [
+     "p2-nov2020 12(a)"
+    ]
+   },
+   {
+    "name": "Critical region or acceptance range for a mean",
+    "asked": "\"Find the values of the sample mean for which $H_0$ is rejected\", or is not rejected.",
+    "do": [
+     "Write the distribution of $\\bar X$.",
+     "Write a probability statement for each edge.",
+     "Use inverse normal, or $\\mu\\pm z\\sigma/\\sqrt n$.",
+     "Give an inequality in $\\bar X$."
+    ],
+    "refs": [
+     "p2-jun2025 14(c)",
+     "p2-nov2020 12(b)"
+    ]
+   },
+   {
+    "name": "Probability about a mean or a total",
+    "asked": "\"Find the probability that the mean of 40...\", or that the total of 10 is less than...",
+    "do": [
+     "Divide a total by $n$ to make it a mean.",
+     "Write $\\bar X\\sim\\mathrm{N}(\\mu,\\sigma^2/n)$.",
+     "Use normal cumulative with $\\sigma/\\sqrt n$."
+    ],
+    "refs": [
+     "p2-jun2019 9(a)(iii)",
+     "p2-jun2025 14(b)"
+    ]
+   },
+   {
+    "name": "Correlation test from a table",
+    "asked": "A value of $r$, a table of critical values and a level. Sometimes \"show that it is significant\".",
+    "do": [
+     "Write $H_0:\\rho=0$ and $H_1$, and define $\\rho$, unless they are given.",
+     "Read the table with $n$ pairs, the correct tail headings and the level.",
+     "Compare sizes, or compare two negatives.",
+     "Decide, then conclude about correlation between the two named variables."
+    ],
+    "refs": [
+     "p2-jun2019 11(b)(i)",
+     "p2-jun2024 10(a)",
+     "p2-nov2021 10(b)"
+    ]
+   },
+   {
+    "name": "Explain in a sentence",
+    "asked": "Why one-tailed, what a table entry means, what an outlier does to $r$, or how reliable a conclusion is.",
+    "do": [
+     "One-tailed: say which direction you expect, and why, naming the quantities.",
+     "Table entry: \"if there is no correlation in the population\", the sample size, then the probability.",
+     "Outlier: \"closer to 0\", \"less negative\" and so on.",
+     "Reliability: say what the diagram shows, then why that makes $r$ misleading."
+    ],
+    "refs": [
+     "p2-nov2021 10(a)",
+     "p2-jun2024 10(d)",
+     "p2-jun2018 11(ii)(a)",
+     "p2-jun2019 11(b)(ii)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Define $p$",
+    "write": "$p$ is the proportion of all customers of this café who choose tea.",
+    "why": "It names the property and the whole population, not the sample."
+   },
+   {
+    "for": "Define $\\mu$",
+    "write": "$\\mu$ is the mean time, in minutes, of all journeys by the new route.",
+    "why": "\"All\" shows that it is the population mean. Use the population being tested, not the one the old figure came from."
+   },
+   {
+    "for": "Define $\\rho$",
+    "write": "$\\rho$ is the population correlation coefficient between age and price.",
+    "why": "The words \"coefficient\" and \"population\" are both looked for, and so are the two variables."
+   },
+   {
+    "for": "Conclude after rejecting $H_0$",
+    "write": "There is sufficient evidence, at the 5% level, that the mean mass has increased.",
+    "why": "In context, in the direction of $H_1$, and not certain."
+   },
+   {
+    "for": "Conclude after not rejecting $H_0$",
+    "write": "There is insufficient evidence, at the 5% level, that the mean mass has increased.",
+    "why": "It does not claim that $H_0$ is true."
+   },
+   {
+    "for": "Conclude a correlation test",
+    "write": "There is sufficient evidence, at the 1% level, of positive linear correlation between age and price.",
+    "why": "\"Correlation\" is what was tested. \"Relationship\" has been refused."
+   },
+   {
+    "for": "Explain a one-tailed test",
+    "write": "Taller plants are expected to have longer roots, so only positive correlation is being looked for.",
+    "why": "A direction and a reason, in context."
+   },
+   {
+    "for": "Explain an entry in the table of critical values",
+    "write": "If there is no correlation in the population, then for a random sample of 18 pairs, $\\mathrm{P}(r>0.5425)=0.01$.",
+    "why": "It gives the condition, the sample size and a probability."
+   },
+   {
+    "for": "State an assumption for a test of a mean",
+    "write": "The standard deviation of the lengths of lizards on this island is also 1.4 cm.",
+    "why": "It is about the population tested."
+   },
+   {
+    "for": "Explain what a 5% significance level means",
+    "write": "If $H_0$ is true, the probability of rejecting it is 0.05.",
+    "why": "It starts from $H_0$ being true. For a count, write \"is at most 0.05\"."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Not saying what $p$, $\\mu$ or $\\rho$ stands for.",
+    "fix": "Finish the hypotheses with \"where ... is the ... of all ...\" every time.",
+    "refs": [
+     "p2-jun2018 9",
+     "p2-jun2019 10",
+     "p2-nov2020 12(a)",
+     "p2-jun2024 10(a)"
+    ]
+   },
+   {
+    "slip": "A definite conclusion, such as \"the mean has not increased\".",
+    "fix": "Start with \"There is sufficient evidence that\" or \"There is insufficient evidence that\".",
+    "refs": [
+     "p2-jun2022 11",
+     "p2-jun2025 11(a)",
+     "p2-nov2020 10"
+    ]
+   },
+   {
+    "slip": "Comparing one tail with the full level in a two-tailed test.",
+    "fix": "If you wrote $\\ne$, halve the level straight away and write it beside $H_1$.",
+    "refs": [
+     "p2-jun2019 10",
+     "p2-specimen 10"
+    ]
+   },
+   {
+    "slip": "Using $\\mathrm{P}(X=x)$ instead of the tail.",
+    "fix": "Use \"this result or more extreme\".",
+    "refs": [
+     "p2-nov2020 10"
+    ]
+   },
+   {
+    "slip": "Showing one probability for a critical region, or being one out.",
+    "fix": "Write the two neighbours, one above the level and one below. $\\mathrm{P}(X\\ge c)=1-\\mathrm{P}(X\\le c-1)$.",
+    "refs": [
+     "p2-jun2018 9",
+     "p2-jun2023 12(a)",
+     "p2-jun2022 12(a)"
+    ]
+   },
+   {
+    "slip": "Giving 0.05 as the probability of rejecting a true claim about a count.",
+    "fix": "Find the probability of the critical region. It is usually less than the level.",
+    "refs": [
+     "p2-jun2023 12(b)"
+    ]
+   },
+   {
+    "slip": "Carrying out a test when a probability or a region was asked for.",
+    "fix": "If there is no sample result, there is nothing to test.",
+    "refs": [
+     "p2-jun2018 9",
+     "p2-jun2022 12(a)"
+    ]
+   },
+   {
+    "slip": "Using $\\sigma$ or $\\sigma/n$ for the standard deviation of a mean, or squaring a variance.",
+    "fix": "Write $\\mathrm{N}(\\mu,\\sigma^2/n)$ first, then square-root the second number.",
+    "refs": [
+     "p2-jun2018 10(iii)",
+     "p2-jun2019 10",
+     "p2-jun2025 14(b)"
+    ]
+   },
+   {
+    "slip": "Centring the distribution on the sample mean.",
+    "fix": "The distribution uses the value in $H_0$. The sample mean goes in the probability.",
+    "refs": [
+     "p2-nov2021 11(d)"
+    ]
+   },
+   {
+    "slip": "Comparing a negative $r$ with a positive critical value.",
+    "fix": "Compare sizes, or put a minus sign on both.",
+    "refs": [
+     "p2-jun2019 11(b)(i)",
+     "p2-jun2024 10(a)"
+    ]
+   },
+   {
+    "slip": "Reading \"above the critical value\" as \"not significant\" in a correlation test.",
+    "fix": "A large $r$ is strong evidence. A large $p$-value is weak evidence.",
+    "refs": [
+     "p2-nov2021 10(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A company claims 70% of its customers would recommend it. Test whether the true figure is lower, given that 28 of 50 said they would. What do you write first?",
+   "options": [
+    "$H_0:p=0.7$, $H_1:p<0.7$, where $p$ is the proportion of all its customers who would recommend it",
+    "$H_0:p=0.56$, $H_1:p<0.56$",
+    "$\\mathrm{P}(X=28)$ for $X\\sim\\mathrm{B}(50,0.7)$",
+    "$\\frac{28}{50}=0.56<0.7$, so the claim is too high"
+   ],
+   "right": 0,
+   "why": "Every test starts with hypotheses about the population, using the claimed value.",
+   "wrong": {
+    "1": "0.56 is the sample result. Hypotheses use the claim.",
+    "2": "This is not first, and it should be the whole tail, $\\mathrm{P}(X\\le28)$.",
+    "3": "Comparing percentages ignores chance."
+   }
+  },
+  {
+   "q": "\"Find the critical region for a 5% test of $H_0:p=0.2$ against $H_1:p>0.2$, with 45 trials.\" What are you looking for?",
+   "options": [
+    "The smallest $c$ with $\\mathrm{P}(X\\ge c)\\le0.05$",
+    "The largest $c$ with $\\mathrm{P}(X\\le c)\\le0.05$",
+    "The $c$ with $\\mathrm{P}(X=c)$ nearest to 0.05",
+    "The $p$-value of 9, the expected count"
+   ],
+   "right": 0,
+   "why": "$H_1$ points up, so the region is an upper tail. It takes in as many values as the level allows.",
+   "wrong": {
+    "1": "That is the lower tail, for $p<0.2$.",
+    "2": "Regions use tail totals, not single values.",
+    "3": "The expected count is in the middle, where nothing is rejected."
+   }
+  },
+  {
+   "q": "Test at 10% whether the mean time has changed. The sample mean is above the value in $H_0$, and you find an upper tail of 0.062. What do you compare it with?",
+   "options": [
+    "0.05",
+    "0.10",
+    "0.025",
+    "1.645"
+   ],
+   "right": 0,
+   "why": "\"Changed\" is two-tailed, so each tail gets half of 10%.",
+   "wrong": {
+    "1": "That would be right only for a one-tailed test.",
+    "2": "That is half of 5%, but the level here is 10%.",
+    "3": "That is a $z$-value. Compare a probability with a probability."
+   }
+  },
+  {
+   "q": "Bags of flour have masses $\\mathrm{N}(1010,\\,8^2)$ in grams. Find the probability that 12 bags have a total mass below 12 060 g. What is the best first step?",
+   "options": [
+    "Turn it into a mean: total below 12 060 means $\\bar X<1005$",
+    "Find $\\mathrm{P}(X<1005)$ and raise it to the power 12",
+    "Use $\\mathrm{N}(1010,\\,8^2)$ with upper value 12 060",
+    "Write $H_0:\\mu=1010$"
+   ],
+   "right": 0,
+   "why": "Divide by 12. Then $\\bar X\\sim\\mathrm{N}(1010,\\,8^2/12)$ gives the answer.",
+   "wrong": {
+    "1": "That needs every bag to be light. Only the total has to be low.",
+    "2": "That is the distribution of one bag, not of 12.",
+    "3": "Nothing is being tested. A probability is wanted."
+   }
+  },
+  {
+   "q": "$\\sigma^2=0.09$, $n=36$ and $H_0:\\mu=5$. What do you type as the standard deviation of $\\bar X$?",
+   "options": [
+    "$\\dfrac{0.3}{6}$",
+    "$\\dfrac{0.09}{36}$",
+    "$\\dfrac{0.09}{6}$",
+    "$0.3$"
+   ],
+   "right": 0,
+   "why": "$\\sigma=\\sqrt{0.09}=0.3$, and the standard deviation of a mean is $\\sigma/\\sqrt n$.",
+   "wrong": {
+    "1": "That is the variance of $\\bar X$. Square-root it.",
+    "2": "This uses the variance where $\\sigma$ is needed.",
+    "3": "That is the spread of one value, not of a mean of 36."
+   }
+  },
+  {
+   "q": "\"Determine the range of sample means for which $H_0:\\mu=60$ is not rejected, against $H_1:\\mu\\ne60$, at the 5% level.\" What is the first calculation?",
+   "options": [
+    "The two edges, with 2.5% beyond each",
+    "One edge, with 5% above it",
+    "$\\mathrm{P}(\\bar X>60)$",
+    "The two edges, with 5% beyond each"
+   ],
+   "right": 0,
+   "why": "Two-tailed, so there are two edges and the 5% is shared. The range is between them.",
+   "wrong": {
+    "1": "That is for $H_1:\\mu>60$.",
+    "2": "That is always 0.5 and tells you nothing.",
+    "3": "That would be a 10% test."
+   }
+  },
+  {
+   "q": "A count is tested at the 5% level. \"Given that $H_0$ is true, find the probability that it is rejected.\" What do you do?",
+   "options": [
+    "Find the critical region, then its exact probability",
+    "Write 0.05",
+    "Write the hypotheses and carry out a test",
+    "Find $1-0.05$"
+   ],
+   "right": 0,
+   "why": "A count takes whole-number values, so the region's probability is usually below 0.05.",
+   "wrong": {
+    "1": "That is right for a mean, but it is only an upper limit for a count.",
+    "2": "There is no sample result to test.",
+    "3": "This is near the probability of **not** rejecting."
+   }
+  },
+  {
+   "q": "$r=-0.61$ for 16 pairs. You are testing for negative correlation at 1%, and the table gives 0.5742 for 1-tail and 0.6226 for 2-tail 1%. Which comparison do you write?",
+   "options": [
+    "$0.61>0.5742$",
+    "$-0.61<0.5742$",
+    "$0.61<0.6226$",
+    "$0.61>0.01$"
+   ],
+   "right": 0,
+   "why": "\"Negative\" is one direction, so use the 1-tail value and compare sizes.",
+   "wrong": {
+    "1": "This is true for every negative $r$, so it shows nothing.",
+    "2": "That is the 2-tail value. This $H_1$ has a direction.",
+    "3": "That compares a coefficient with a probability."
+   }
+  },
+  {
+   "q": "\"Explain the meaning of the entry 0.4438 in row $n=20$, under 2-tail 5%.\" How should your answer begin?",
+   "options": [
+    "If there is no correlation in the population, then for a random sample of 20 pairs...",
+    "The probability of correlation is 0.4438...",
+    "Reject $H_0$ if...",
+    "There is moderate positive correlation because..."
+   ],
+   "right": 0,
+   "why": "Go on to say that $\\mathrm{P}(|r|>0.4438)=0.05$. Critical values are worked out assuming $H_0$.",
+   "wrong": {
+    "1": "0.4438 is a value of $r$, not a probability.",
+    "2": "This says how to use the entry. A probability statement was wanted.",
+    "3": "The entry is not a sample result."
+   }
+  },
+  {
+   "q": "National rainfall data give $\\sigma=14$ mm. You test the mean at one weather station using a sample from that station. Which assumption does the test need?",
+   "options": [
+    "The standard deviation at this station is also 14 mm",
+    "The national data are normally distributed",
+    "The sample mean equals the population mean",
+    "The mean at this station has not changed"
+   ],
+   "right": 0,
+   "why": "The calculation uses 14 for this station, but it was measured somewhere else.",
+   "wrong": {
+    "1": "It must be about the population tested, which is this station.",
+    "2": "If you knew that, you would not need a test.",
+    "3": "That is close to $H_0$, which is being tested. It is not an assumption of the method."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What is a $p$-value?",
+   "back": "The probability, if $H_0$ is true, of a result at least as extreme as the one you got.",
+   "status": "learn"
+  },
+  {
+   "front": "What are the lines of a full test?",
+   "back": "Hypotheses with the letter defined, distribution under $H_0$, tail probability, comparison, decision, conclusion in context.",
+   "status": "learn"
+  },
+  {
+   "front": "What pattern does the conclusion follow?",
+   "back": "There is sufficient (or insufficient) evidence, at the ...% level, that [$H_1$ in words].",
+   "status": "learn"
+  },
+  {
+   "front": "$\\mathrm{P}(X\\ge c)$ for a binomial, using the calculator",
+   "back": "$1-\\mathrm{P}(X\\le c-1)$",
+   "status": "derive"
+  },
+  {
+   "front": "What do you compare one tail with in a two-tailed test?",
+   "back": "Half the significance level.",
+   "status": "derive"
+  },
+  {
+   "front": "How do you prove the edge of a binomial critical region?",
+   "back": "Show the tail probabilities of two neighbouring values, one at or below the level and one above.",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{P}(\\text{reject }H_0\\text{ when it is true})$",
+   "back": "The probability of the critical region. It equals the level for a mean. It is at most the level for a count.",
+   "status": "derive"
+  },
+  {
+   "front": "Distribution of $\\bar X$ if $X\\sim\\mathrm{N}(\\mu,\\sigma^2)$",
+   "back": "$\\bar X\\sim\\mathrm{N}\\left(\\mu,\\dfrac{\\sigma^2}{n}\\right)$, so the standard deviation is $\\dfrac{\\sigma}{\\sqrt n}$",
+   "status": "given"
+  },
+  {
+   "front": "Standardised sample mean",
+   "back": "$z=\\dfrac{\\bar x-\\mu}{\\sigma/\\sqrt n}$",
+   "status": "given"
+  },
+  {
+   "front": "$z$ for a tail of 5%, 2.5%, 1%, 0.5%",
+   "back": "$1.645,\\ 1.960,\\ 2.326,\\ 2.576$. Look under 0.95, 0.975, 0.99, 0.995.",
+   "status": "given"
+  },
+  {
+   "front": "What does $r$ measure?",
+   "back": "How close the points lie to a straight line. It goes from $-1$ to $1$, and its sign matches the gradient.",
+   "status": "learn"
+  },
+  {
+   "front": "$r$ and $\\rho$",
+   "back": "$r$ is the sample's correlation coefficient. $\\rho$ is the population's. Hypotheses use $\\rho$.",
+   "status": "learn"
+  },
+  {
+   "front": "When is a correlation significant?",
+   "back": "When $r$ is further from 0 than the critical value, on the side $H_1$ allows.",
+   "status": "learn"
+  },
+  {
+   "front": "Critical values of $r$",
+   "back": "Printed in the question. Use $n$ pairs and the correct 1-tail or 2-tail headings.",
+   "status": "given"
+  }
+ ],
+ "covers": {
+  "p2-jun2018 9": [
+   "idea",
+   "hypotheses",
+   "region"
+  ],
+  "p2-jun2018 10(iii)": [
+   "hypotheses",
+   "conclude",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-jun2018 11(ii)(a)": [
+   "r"
+  ],
+  "p2-jun2019 9(a)(iii)": [
+   "sample-mean"
+  ],
+  "p2-jun2019 10": [
+   "hypotheses",
+   "conclude",
+   "two-tailed",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-jun2019 11(b)(i)": [
+   "r-test"
+  ],
+  "p2-jun2019 11(b)(ii)": [
+   "r",
+   "trust"
+  ],
+  "p2-jun2022 11": [
+   "hypotheses",
+   "conclude",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-jun2022 12(a)": [
+   "region",
+   "wrong"
+  ],
+  "p2-jun2022 12(b)": [
+   "idea",
+   "trust"
+  ],
+  "p2-jun2023 10": [
+   "hypotheses",
+   "conclude",
+   "mean-test",
+   "trust"
+  ],
+  "p2-jun2023 12(a)": [
+   "region"
+  ],
+  "p2-jun2023 12(b)": [
+   "wrong"
+  ],
+  "p2-jun2024 10(a)": [
+   "hypotheses",
+   "r-test"
+  ],
+  "p2-jun2024 10(d)": [
+   "r-test"
+  ],
+  "p2-jun2024 13(b)": [
+   "region"
+  ],
+  "p2-jun2025 11(a)": [
+   "hypotheses",
+   "conclude",
+   "binomial"
+  ],
+  "p2-jun2025 14(b)": [
+   "sample-mean"
+  ],
+  "p2-jun2025 14(c)": [
+   "two-tailed",
+   "sample-mean",
+   "mean-region"
+  ],
+  "p2-jun2026 9(b)(i)": [
+   "sample-mean"
+  ],
+  "p2-jun2026 9(b)(ii)": [
+   "sample-mean"
+  ],
+  "p2-jun2026 11(a)": [
+   "wrong"
+  ],
+  "p2-jun2026 11(b)": [
+   "hypotheses",
+   "conclude",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-jun2026 15(c)": [
+   "region"
+  ],
+  "p2-nov2020 10": [
+   "hypotheses",
+   "conclude",
+   "binomial"
+  ],
+  "p2-nov2020 12(a)": [
+   "hypotheses"
+  ],
+  "p2-nov2020 12(b)": [
+   "sample-mean",
+   "mean-region"
+  ],
+  "p2-nov2021 10(a)": [
+   "hypotheses"
+  ],
+  "p2-nov2021 10(b)": [
+   "hypotheses",
+   "r-test"
+  ],
+  "p2-nov2021 11(d)": [
+   "hypotheses",
+   "conclude",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-specimen 10": [
+   "hypotheses",
+   "conclude",
+   "two-tailed",
+   "sample-mean",
+   "mean-test"
+  ],
+  "p2-specimen 12": [
+   "region"
+  ]
+ }
+}
