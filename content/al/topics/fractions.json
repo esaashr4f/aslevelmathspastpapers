@@ -1,0 +1,1767 @@
+{
+ "id": "fractions",
+ "title": "Algebraic and partial fractions",
+ "intro": "Fractions with letters follow the same rules as fractions with numbers. This page shows how to simplify, combine and solve them, and how to split one into simpler pieces so that it can be integrated or expanded later.",
+ "before": [
+  {
+   "topic": "algebra",
+   "what": "Expanding brackets, the laws of indices, surds, and the factor theorem."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Factorising quadratics, including a difference of two squares and those with a number in front of $x^2$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "cancel",
+   "title": "Cancelling factors",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\frac{15}{20}=\\frac{3\\times5}{4\\times5}=\\frac34$. The 5 goes because it multiplies the whole top and the whole bottom, and $\\frac55=1$. Algebraic fractions work in the same way, because letters stand for numbers."
+    },
+    {
+     "k": "def",
+     "term": "Rational expression",
+     "t": "One polynomial divided by another, such as $\\dfrac{x^2-9}{x+3}$. A polynomial is a sum of terms like $4x^3$, $-x$ and 7, where every power of $x$ is a whole number that is not negative."
+    },
+    {
+     "k": "text",
+     "t": "A factor is something that multiplies everything else. A term is something that is added or subtracted. You can cancel factors, but never terms. So factorise the top and the bottom completely before you cancel anything."
+    },
+    {
+     "k": "example",
+     "title": "Factorise, then cancel",
+     "q": "Simplify $\\dfrac{x^2+5x+6}{x^2-9}$.",
+     "start": "There is nothing to cancel yet, because everything is a term. Factorise both parts.",
+     "lines": [
+      {
+       "w": "x^2+5x+6=(x+2)(x+3)",
+       "kind": "math",
+       "why": "$2\\times3=6$ and $2+3=5$."
+      },
+      {
+       "w": "x^2-9=(x-3)(x+3)",
+       "kind": "math",
+       "why": "Difference of two squares."
+      },
+      {
+       "w": "\\dfrac{(x+2)(x+3)}{(x-3)(x+3)}=\\dfrac{x+2}{x-3}",
+       "kind": "math",
+       "why": "$(x+3)$ multiplies the whole top and the whole bottom."
+      }
+     ],
+     "answer": "$\\dfrac{x+2}{x-3}$",
+     "check": "At $x=1$: $\\frac{12}{-8}=-\\frac32$ and $\\frac{3}{-2}=-\\frac32$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{x+2}{x-3}=\\dfrac{2}{-3}$",
+     "right": "Stop at $\\dfrac{x+2}{x-3}$",
+     "why": "Here $x$ is a term, not a factor. At $x=1$ the fraction is $-\\frac32$, not $-\\frac23$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{1}{x+3}=\\dfrac1x+\\dfrac13$",
+     "right": "$\\dfrac{1}{x+3}$ is already in its simplest form",
+     "why": "A sum on the bottom cannot be split. At $x=3$, $\\frac16$ is not $\\frac13+\\frac13$. Doing this after a right answer loses the last mark."
+    },
+    {
+     "k": "example",
+     "title": "More brackets to factorise",
+     "q": "Simplify $\\dfrac{(x^2+3x-10)(2x+1)}{(4x^2-1)(x+5)}$.",
+     "start": "Leave the simple brackets alone. Factorise the two quadratics.",
+     "lines": [
+      {
+       "w": "x^2+3x-10=(x+5)(x-2)",
+       "kind": "math",
+       "why": "$5\\times(-2)=-10$ and $5-2=3$."
+      },
+      {
+       "w": "4x^2-1=(2x)^2-1^2=(2x-1)(2x+1)",
+       "kind": "math",
+       "why": "Look for squares: $4x^2$ is $(2x)^2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{(x+5)(x-2)(2x+1)}{(2x-1)(2x+1)(x+5)}=\\dfrac{x-2}{2x-1}",
+       "kind": "math",
+       "why": "Cancel $(x+5)$ and $(2x+1)$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{x-2}{2x-1}$",
+     "check": "At $x=0$: $\\frac{-10\\times1}{-1\\times5}=2$ and $\\frac{-2}{-1}=2$."
+    },
+    {
+     "k": "text",
+     "t": "Two brackets that are the wrong way round differ by a factor of $-1$. For example, $3-x=-(x-3)$. So $\\dfrac{3-x}{x^2-9}=\\dfrac{-(x-3)}{(x-3)(x+3)}=-\\dfrac{1}{x+3}$."
+    },
+    {
+     "k": "beyond",
+     "t": "Cancelling can hide a value. $\\dfrac{x^2-9}{x-3}$ has no value at $x=3$, because the bottom is 0, but $x+3$ is 6 there. Strictly, $\\dfrac{x^2-9}{x-3}=x+3$ only for $x\\ne3$. Exam answers are not usually expected to mention this."
+    }
+   ]
+  },
+  {
+   "id": "cubic",
+   "title": "Cubics in fractions",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To factorise a cubic, first find a value of $x$ that makes it 0."
+    },
+    {
+     "k": "result",
+     "name": "Factor theorem",
+     "tex": "\\mathrm{f}(a)=0\\iff(x-a)\\text{ is a factor of }\\mathrm{f}(x),\\qquad \\mathrm{f}\\left(\\tfrac ba\\right)=0\\iff(ax-b)\\text{ is a factor of }\\mathrm{f}(x)",
+     "t": "If $(ax-b)$ is a factor, it is 0 when $x=\\frac ba$, so the whole product is 0. The other direction is shown in the next section. This is not in the formulae booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "A cubic over a quadratic",
+     "q": "Simplify $\\dfrac{3x^3+2x^2-7x+2}{x^2+x-2}$.",
+     "start": "Factorise the bottom first. Its factors are the ones that may cancel, so test those in the top.",
+     "lines": [
+      {
+       "w": "x^2+x-2=(x-1)(x+2)",
+       "kind": "math",
+       "why": "$-1\\times2=-2$ and $-1+2=1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\mathrm{f}(1)=3+2-7+2=0",
+       "kind": "math",
+       "why": "Call the top $\\mathrm{f}(x)$. So $(x-1)$ is a factor."
+      },
+      {
+       "w": "\\mathrm{f}(-2)=-24+8+14+2=0",
+       "kind": "math",
+       "why": "So $(x+2)$ is a factor as well."
+      },
+      {
+       "w": "3x^3+2x^2-7x+2=(x-1)(x+2)(3x-1)",
+       "kind": "math",
+       "why": "The third bracket starts with $3x$, because $x\\times x\\times3x=3x^3$. It ends in $-1$, because $-1\\times2\\times(-1)=2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{(x-1)(x+2)(3x-1)}{(x-1)(x+2)}=3x-1",
+       "kind": "math",
+       "why": "Cancel the two matching factors.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$3x-1$",
+     "check": "At $x=2$: $\\frac{24+8-14+2}{4}=\\frac{20}{4}=5$ and $3(2)-1=5$."
+    },
+    {
+     "k": "trap",
+     "wrong": "The calculator gives a root $\\frac13$, so the factor is $\\left(x-\\frac13\\right)$",
+     "right": "Use $(3x-1)$",
+     "why": "$(x-1)(x+2)\\left(x-\\frac13\\right)$ starts with $x^3$, not $3x^3$, so it is three times too small. Always check the first term."
+    },
+    {
+     "k": "text",
+     "t": "If the question says “detailed reasoning”, show the values you substitute. A list of roots from a calculator is not enough."
+    }
+   ]
+  },
+  {
+   "id": "divide",
+   "title": "Algebraic division",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$47\\div5$ is 9 with 2 left over, so $47=5\\times9+2$. Then $\\frac{47}{5}=9+\\frac25$. The 9 is the quotient and the 2 is the remainder. Polynomials divide in the same way. You stop when what is left has a lower power of $x$ than the divisor."
+    },
+    {
+     "k": "example",
+     "title": "One term at a time",
+     "q": "Find the quotient and remainder when $2x^3+x^2-5x+7$ is divided by $x+2$.",
+     "start": "At each stage ask: what must multiply the $x$ in $x+2$ to match the first term that is left?",
+     "lines": [
+      {
+       "w": "2x^3+x^2-5x+7-2x^2(x+2)=-3x^2-5x+7",
+       "kind": "math",
+       "why": "$2x^2\\times x=2x^3$. Take away $2x^3+4x^2$. The cubic term goes, and $1-4=-3$."
+      },
+      {
+       "w": "-3x^2-5x+7-(-3x)(x+2)=x+7",
+       "kind": "math",
+       "why": "$-3x\\times x=-3x^2$. Take away $-3x^2-6x$, and $-5-(-6)=1$."
+      },
+      {
+       "w": "x+7-1(x+2)=5",
+       "kind": "math",
+       "why": "$1\\times x=x$. Take away $x+2$."
+      },
+      {
+       "w": "The quotient is $2x^2-3x+1$ and the remainder is 5.",
+       "kind": "text",
+       "why": "The quotient is made from the three multipliers. Since 5 has no $x$, you stop."
+      }
+     ],
+     "answer": "$2x^3+x^2-5x+7=(x+2)(2x^2-3x+1)+5$",
+     "check": "At $x=1$: the left is 5, and the right is $3\\times0+5=5$."
+    },
+    {
+     "k": "text",
+     "t": "Long division set out in columns records these same subtractions. Use whichever layout you like. Line up equal powers, and write a missing power with a 0."
+    },
+    {
+     "k": "example",
+     "title": "A divisor with a number in front, and a missing term",
+     "q": "Write $\\dfrac{2x^3-5x+1}{2x-1}$ as a quotient plus a remainder over $2x-1$.",
+     "start": "There is no $x^2$ term, so write $0x^2$. The multipliers may be fractions.",
+     "lines": [
+      {
+       "w": "2x^3+0x^2-5x+1-x^2(2x-1)=x^2-5x+1",
+       "kind": "math",
+       "why": "$x^2\\times2x=2x^3$. Take away $2x^3-x^2$, so $0-(-1)=1$."
+      },
+      {
+       "w": "x^2-5x+1-\\tfrac12x(2x-1)=-\\tfrac92x+1",
+       "kind": "math",
+       "why": "$\\frac12x\\times2x=x^2$. Take away $x^2-\\frac12x$, and $-5+\\frac12=-\\frac92$."
+      },
+      {
+       "w": "-\\tfrac92x+1-\\left(-\\tfrac94\\right)(2x-1)=-\\tfrac54",
+       "kind": "math",
+       "why": "$-\\frac94\\times2x=-\\frac92x$. Take away $-\\frac92x+\\frac94$, and $1-\\frac94=-\\frac54$."
+      },
+      {
+       "w": "\\dfrac{2x^3-5x+1}{2x-1}=x^2+\\tfrac12x-\\tfrac94-\\dfrac{5}{4(2x-1)}",
+       "kind": "math",
+       "why": "The remainder is still divided by $2x-1$."
+      }
+     ],
+     "answer": "$x^2+\\frac12x-\\frac94-\\dfrac{5}{4(2x-1)}$",
+     "check": "At $x=0$: the left is $\\frac{1}{-1}=-1$, and the right is $-\\frac94+\\frac54=-1$."
+    },
+    {
+     "k": "derive",
+     "title": "The remainder without dividing",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(x)=(ax-b)\\,\\mathrm{q}(x)+R",
+       "kind": "math",
+       "why": "This is what quotient $\\mathrm{q}(x)$ and remainder $R$ mean. It is true for every $x$."
+      },
+      {
+       "w": "\\mathrm{f}\\left(\\tfrac ba\\right)=0\\times \\mathrm{q}\\left(\\tfrac ba\\right)+R=R",
+       "kind": "math",
+       "why": "Put $x=\\frac ba$, which makes the bracket 0."
+      },
+      {
+       "w": "So the remainder is $\\mathrm{f}\\left(\\frac ba\\right)$. If that is 0, then $(ax-b)$ is a factor.",
+       "kind": "text",
+       "why": "This also proves the direction of the factor theorem that was left open."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "In the last example, $\\mathrm{f}\\left(\\frac12\\right)=\\frac14-\\frac52+1=-\\frac54$, which matches."
+    },
+    {
+     "k": "example",
+     "title": "Solving a quartic",
+     "q": "Solve $x^4-x^3-7x^2+x+6=0$.",
+     "start": "Test small numbers that divide 6, such as $\\pm1$, $\\pm2$ and $\\pm3$. Each root found lets you divide and lower the power.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(1)=1-1-7+1+6=0",
+       "kind": "math",
+       "why": "So $(x-1)$ is a factor."
+      },
+      {
+       "w": "\\mathrm{f}(x)=(x-1)(x^3-7x-6)",
+       "kind": "math",
+       "why": "Divide by $x-1$. The multipliers are $x^3$, $0x^2$, $-7x$ and $-6$."
+      },
+      {
+       "w": "(-1)^3-7(-1)-6=0",
+       "kind": "math",
+       "why": "Now work with the cubic. $x=-1$ makes it 0, so $(x+1)$ is a factor."
+      },
+      {
+       "w": "x^3-7x-6=(x+1)(x^2-x-6)=(x+1)(x-3)(x+2)",
+       "kind": "math",
+       "why": "Divide again, then factorise the quadratic."
+      },
+      {
+       "w": "x=1,\\ -1,\\ 3,\\ -2",
+       "kind": "math",
+       "why": "Each bracket gives one solution."
+      }
+     ],
+     "answer": "$x=-2,\\ -1,\\ 1,\\ 3$",
+     "check": "$\\mathrm{f}(3)=81-27-63+3+6=0$ and $\\mathrm{f}(-2)=16+8-28-2+6=0$."
+    }
+   ]
+  },
+  {
+   "id": "combine",
+   "title": "Combining fractions",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\frac12+\\frac13=\\frac36+\\frac26=\\frac56$. You can only add when the bottoms match, and you make them match by multiplying the top and bottom by the same thing. With letters, use the factors of the bottoms."
+    },
+    {
+     "k": "example",
+     "title": "Subtracting two fractions",
+     "q": "Write $\\dfrac{3}{x-2}-\\dfrac{2}{x+1}$ as a single fraction.",
+     "start": "The common bottom is the product of the two different brackets.",
+     "lines": [
+      {
+       "w": "\\dfrac{3(x+1)-2(x-2)}{(x-2)(x+1)}",
+       "kind": "math",
+       "why": "Multiply each top by the bracket its own bottom was missing."
+      },
+      {
+       "w": "=\\dfrac{3x+3-2x+4}{(x-2)(x+1)}",
+       "kind": "math",
+       "why": "$-2\\times(-2)=+4$. The minus acts on the whole bracket."
+      },
+      {
+       "w": "=\\dfrac{x+7}{(x-2)(x+1)}",
+       "kind": "math",
+       "why": "Collect the top. Leave the bottom in factors, so that you can see whether anything cancels."
+      }
+     ],
+     "answer": "$\\dfrac{x+7}{(x-2)(x+1)}$",
+     "check": "At $x=3$: $3-\\frac12=\\frac52$ and $\\frac{10}{1\\times4}=\\frac52$."
+    },
+    {
+     "k": "text",
+     "t": "If one bottom already contains the other, use the bigger one. For example, $\\dfrac{2}{x-1}+\\dfrac{5}{(x-1)^2}=\\dfrac{2(x-1)+5}{(x-1)^2}=\\dfrac{2x+3}{(x-1)^2}$. A whole number is a fraction over 1, so $3-\\dfrac{1}{x^2}=\\dfrac{3x^2-1}{x^2}$."
+    },
+    {
+     "k": "example",
+     "title": "Roots in the bottoms",
+     "q": "Show that $\\dfrac{4\\sqrt x}{2\\sqrt x-3}-\\dfrac{6}{2\\sqrt x+3}=\\dfrac{8x+18}{4x-9}$.",
+     "start": "The two bottoms differ only in one sign, so their product is a difference of two squares.",
+     "lines": [
+      {
+       "w": "\\dfrac{4\\sqrt x(2\\sqrt x+3)-6(2\\sqrt x-3)}{(2\\sqrt x-3)(2\\sqrt x+3)}",
+       "kind": "math",
+       "why": "Multiply each top by the other bottom. Keep the brackets.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{top: }8x+12\\sqrt x-12\\sqrt x+18=8x+18",
+       "kind": "math",
+       "why": "$4\\sqrt x\\times2\\sqrt x=8x$, and $-6\\times(-3)=+18$."
+      },
+      {
+       "w": "\\text{bottom: }(2\\sqrt x)^2-3^2=4x-9",
+       "kind": "math",
+       "why": "$(p-q)(p+q)=p^2-q^2$, and $(2\\sqrt x)^2=2^2\\times x=4x$. Square the 2 as well.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=1$: $\\frac{4}{-1}-\\frac65=-\\frac{26}{5}$ and $\\frac{26}{-5}=-\\frac{26}{5}$."
+    },
+    {
+     "k": "text",
+     "t": "To multiply fractions, factorise first, cancel, then multiply what is left. To divide by a fraction, multiply by it turned upside down. This works because $\\frac cd\\times\\frac dc=1$."
+    },
+    {
+     "k": "example",
+     "title": "Dividing",
+     "q": "Simplify $\\dfrac{x^2-4}{x+3}\\div\\dfrac{x-2}{2x+6}$.",
+     "start": "Turn the second fraction over, and factorise everything.",
+     "lines": [
+      {
+       "w": "\\dfrac{(x-2)(x+2)}{x+3}\\times\\dfrac{2(x+3)}{x-2}",
+       "kind": "math",
+       "why": "$2x+6=2(x+3)$."
+      },
+      {
+       "w": "=2(x+2)",
+       "kind": "math",
+       "why": "$(x-2)$ and $(x+3)$ each appear once on top and once below."
+      }
+     ],
+     "answer": "$2(x+2)$",
+     "check": "At $x=3$: $\\frac56\\div\\frac{1}{12}=10$ and $2\\times5=10$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes there are small fractions inside a big one. Multiply the whole top and the whole bottom by something that clears them all."
+    },
+    {
+     "k": "example",
+     "title": "Fractions inside a fraction",
+     "q": "Simplify $\\dfrac{1+\\frac{3}{t^2}}{2-\\frac1t}$.",
+     "start": "The small bottoms are $t^2$ and $t$, so multiply by $t^2$.",
+     "lines": [
+      {
+       "w": "\\dfrac{t^2\\left(1+\\frac{3}{t^2}\\right)}{t^2\\left(2-\\frac1t\\right)}",
+       "kind": "math",
+       "why": "The same thing on top and bottom keeps the value the same."
+      },
+      {
+       "w": "=\\dfrac{t^2+3}{2t^2-t}",
+       "kind": "math",
+       "why": "Multiply every term: $t^2\\times\\frac{3}{t^2}=3$ and $t^2\\times\\frac1t=t$."
+      }
+     ],
+     "answer": "$\\dfrac{t^2+3}{2t^2-t}$",
+     "check": "At $t=1$: $\\frac{4}{1}=4$ and $\\frac{4}{2-1}=4$. With negative powers, such as $1+3t^{-2}$, the method is the same."
+    },
+    {
+     "k": "text",
+     "t": "The same step tidies letters. For example, $\\dfrac{a-\\frac a3}{a}=\\dfrac{\\frac{2a}{3}}{a}=\\frac23$, because $a$ is a factor of the whole top and the whole bottom."
+    }
+   ]
+  },
+  {
+   "id": "solve",
+   "title": "Equations with algebraic fractions",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To solve an equation, clear the fractions first. Multiply every term on both sides by the bottoms. This is allowed as long as the bottoms are not 0, so check that at the end."
+    },
+    {
+     "k": "example",
+     "title": "Two fractions with a difference of 0",
+     "q": "Solve $\\dfrac{2x-1}{x+2}-\\dfrac{2x+3}{x+5}=0$.",
+     "start": "Move one fraction across, so that you have one fraction on each side. Then multiply by both bottoms.",
+     "lines": [
+      {
+       "w": "\\dfrac{2x-1}{x+2}=\\dfrac{2x+3}{x+5}",
+       "kind": "math",
+       "why": "This avoids a minus sign in front of a product."
+      },
+      {
+       "w": "(2x-1)(x+5)=(2x+3)(x+2)",
+       "kind": "math",
+       "why": "Multiply both sides by $(x+2)(x+5)$.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x^2+9x-5=2x^2+7x+6",
+       "kind": "math",
+       "why": "Expand both sides.",
+       "mark": "M1"
+      },
+      {
+       "w": "2x=11\\ \\Rightarrow\\ x=\\tfrac{11}{2}",
+       "kind": "math",
+       "why": "The $x^2$ terms cancel. Neither bottom is 0 here.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$x=\\frac{11}{2}$",
+     "check": "$\\frac{10}{7.5}=\\frac43$ and $\\frac{14}{10.5}=\\frac43$."
+    },
+    {
+     "k": "text",
+     "t": "If you use a common bottom instead, a fraction is 0 only when its top is 0. So solve top $=0$. Setting the bottom to 0 gives values where the fraction does not exist, not solutions."
+    },
+    {
+     "k": "example",
+     "title": "Three terms",
+     "q": "Solve $\\dfrac8x-\\dfrac{6}{x+2}=1$.",
+     "start": "Multiply all three terms by $x(x+2)$, including the 1.",
+     "lines": [
+      {
+       "w": "8(x+2)-6x=x(x+2)",
+       "kind": "math",
+       "why": "Each bottom cancels with its own bracket."
+      },
+      {
+       "w": "2x+16=x^2+2x",
+       "kind": "math",
+       "why": "Expand and collect."
+      },
+      {
+       "w": "x^2=16\\ \\Rightarrow\\ x=4\\ \\text{ or }\\ x=-4",
+       "kind": "math",
+       "why": "Neither makes a bottom 0, so both are solutions."
+      }
+     ],
+     "answer": "$x=\\pm4$",
+     "check": "$\\frac84-\\frac66=1$, and $\\frac{8}{-4}-\\frac{6}{-2}=-2+3=1$."
+    },
+    {
+     "k": "example",
+     "title": "An answer that must be thrown away",
+     "q": "Solve $\\dfrac{x}{x-3}=\\dfrac{3}{x-3}+2$.",
+     "start": "Clear the fractions, then check the bottom.",
+     "lines": [
+      {
+       "w": "x=3+2(x-3)",
+       "kind": "math",
+       "why": "Multiply every term by $x-3$."
+      },
+      {
+       "w": "x=2x-3\\ \\Rightarrow\\ x=3",
+       "kind": "math",
+       "why": "This is the only candidate."
+      },
+      {
+       "w": "$x=3$ makes the bottoms 0, so there are no solutions.",
+       "kind": "text",
+       "why": "Multiplying by $x-3$ was not allowed at $x=3$, and that is how the false answer got in."
+      }
+     ],
+     "answer": "No solutions",
+     "check": "For any other $x$, $\\frac{x-3}{x-3}=1$, so the equation says $1=2$."
+    },
+    {
+     "k": "example",
+     "title": "A product equal to 0",
+     "q": "$p\\left(t-\\dfrac{12}{t+1}\\right)=0$, where $p>0$ and $t>0$. Find $t$.",
+     "start": "A product is 0 when one of its factors is 0. Here $p$ is not 0.",
+     "lines": [
+      {
+       "w": "t=\\dfrac{12}{t+1}",
+       "kind": "math",
+       "why": "So the bracket is 0. Say why $p$ cannot be."
+      },
+      {
+       "w": "t(t+1)=12\\ \\Rightarrow\\ t^2+t-12=0",
+       "kind": "math",
+       "why": "Multiply by the whole bottom, and make one side 0."
+      },
+      {
+       "w": "(t-3)(t+4)=0\\ \\Rightarrow\\ t=3\\ \\text{ or }\\ t=-4",
+       "kind": "math",
+       "why": "Show the factorising if detailed reasoning is asked for."
+      },
+      {
+       "w": "t=3",
+       "kind": "math",
+       "why": "We are told that $t>0$, so reject $-4$."
+      }
+     ],
+     "answer": "$t=3$",
+     "check": "$\\frac{12}{3+1}=3$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$3(5-2x)=15-2x$",
+     "right": "$3(5-2x)=15-6x$",
+     "why": "When you clear a fraction, the number multiplies every term of the bracket. Keep the bracket until you expand it."
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "title": "Splitting a top-heavy fraction",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "$\\frac{47}{5}$ can be written as $9+\\frac25$. In the same way, $\\dfrac{2x}{x-3}$ can be a whole part plus a simple fraction. You will need this form to integrate, because a number divided by $x-3$ is easy to integrate and $\\dfrac{2x}{x-3}$ is not."
+    },
+    {
+     "k": "text",
+     "t": "A fraction is top-heavy when the power of $x$ on top is at least as big as the power on the bottom. If both are linear, you can avoid long division. Write the top as a multiple of the bottom, plus a correction."
+    },
+    {
+     "k": "example",
+     "title": "Rewriting the top",
+     "q": "Write $\\dfrac{6x+1}{2x-3}$ in the form $a+\\dfrac{b}{2x-3}$.",
+     "start": "How many lots of $2x$ make $6x$? Three. So start with $3(2x-3)$ and correct the number.",
+     "lines": [
+      {
+       "w": "3(2x-3)=6x-9",
+       "kind": "math",
+       "why": "This has the right $x$ term, but $-9$ in place of $+1$."
+      },
+      {
+       "w": "6x+1=3(2x-3)+10",
+       "kind": "math",
+       "why": "Add 10 to correct it."
+      },
+      {
+       "w": "\\dfrac{6x+1}{2x-3}=\\dfrac{3(2x-3)}{2x-3}+\\dfrac{10}{2x-3}",
+       "kind": "math",
+       "why": "A sum on the top can be split over the same bottom."
+      },
+      {
+       "w": "=3+\\dfrac{10}{2x-3}",
+       "kind": "math",
+       "why": "The bracket cancels in the first part."
+      }
+     ],
+     "answer": "$3+\\dfrac{10}{2x-3}$",
+     "check": "At $x=2$: $\\frac{13}{1}=13$ and $3+10=13$."
+    },
+    {
+     "k": "example",
+     "title": "When the bottom has a minus",
+     "q": "Write $\\dfrac{3x}{4-x}$ in the form $a+\\dfrac{b}{4-x}$.",
+     "start": "The bottom contains $-x$, so you need $-3$ lots of it to make $3x$.",
+     "lines": [
+      {
+       "w": "-3(4-x)=-12+3x",
+       "kind": "math",
+       "why": "The $x$ term is right. There is an extra $-12$."
+      },
+      {
+       "w": "3x=-3(4-x)+12",
+       "kind": "math",
+       "why": "Add 12 to correct it."
+      },
+      {
+       "w": "\\dfrac{3x}{4-x}=-3+\\dfrac{12}{4-x}",
+       "kind": "math",
+       "why": "Divide each part by $4-x$."
+      }
+     ],
+     "answer": "$-3+\\dfrac{12}{4-x}$",
+     "check": "At $x=2$: $\\frac62=3$ and $-3+6=3$."
+    },
+    {
+     "k": "text",
+     "t": "For higher powers, use division. The section on division gave $\\dfrac{2x^3+x^2-5x+7}{x+2}=2x^2-3x+1+\\dfrac{5}{x+2}$."
+    }
+   ]
+  },
+  {
+   "id": "forms",
+   "title": "Reaching the form you are asked for",
+   "codes": [
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many parts say “show that” and print the answer. Compare what you have with what you want, and ask what one step would bring them closer. Write that step down, because the marks are for the steps."
+    },
+    {
+     "k": "example",
+     "title": "Matching a number in front of a root",
+     "q": "$\\dfrac{y}{5-2x^2}=3$, where $x>0$. Show that $x=\\dfrac12\\sqrt{\\dfrac{30-2y}{3}}$.",
+     "start": "Get $x^2$ on its own side first. Then look at the $\\frac12$: it means that the target has $2x$ equal to a root, so aim for $4x^2$.",
+     "lines": [
+      {
+       "w": "y=3(5-2x^2)=15-6x^2",
+       "kind": "math",
+       "why": "Multiply by the whole bottom, and expand."
+      },
+      {
+       "w": "6x^2=15-y",
+       "kind": "math",
+       "why": "Collect the $x^2$ term on one side.",
+       "mark": "M1"
+      },
+      {
+       "w": "4x^2=\\dfrac{2(15-y)}{3}=\\dfrac{30-2y}{3}",
+       "kind": "math",
+       "why": "Multiply by $\\frac23$, because $6\\times\\frac23=4$. This is the step that is often missed out."
+      },
+      {
+       "w": "2x=\\sqrt{\\dfrac{30-2y}{3}}",
+       "kind": "math",
+       "why": "$x>0$, so take the positive root."
+      },
+      {
+       "w": "x=\\dfrac12\\sqrt{\\dfrac{30-2y}{3}}",
+       "kind": "math",
+       "why": "Halve both sides.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=1$, $y=3(5-2)=9$. Then $\\frac12\\sqrt{\\frac{12}{3}}=\\frac12\\times2=1$."
+    },
+    {
+     "k": "text",
+     "t": "To move a positive factor inside a square root, square it: $3\\sqrt2=\\sqrt9\\sqrt2=\\sqrt{18}$. In the same way, $x^2\\sqrt{A}=\\sqrt{x^4A}$."
+    },
+    {
+     "k": "example",
+     "title": "Removing two letters, with a root",
+     "q": "A pyramid has a square base of side $2x$, height $h$ and sloping faces of slant height $l$. Its four triangular faces have total area 36. Show that its volume is $V=\\dfrac43\\sqrt{81x^2-x^6}$.",
+     "start": "The answer contains only $x$. So $l$ and $h$ must go, one at a time.",
+     "lines": [
+      {
+       "w": "4\\times\\tfrac12\\times2x\\times l=36\\ \\Rightarrow\\ l=\\dfrac9x",
+       "kind": "math",
+       "why": "Each triangle has base $2x$ and height $l$, so the total is $4xl$.",
+       "mark": "B1"
+      },
+      {
+       "w": "h^2+x^2=l^2",
+       "kind": "math",
+       "why": "Pythagoras, in the triangle from the top to the centre of the base to the middle of one side."
+      },
+      {
+       "w": "h=\\sqrt{\\dfrac{81}{x^2}-x^2}",
+       "kind": "math",
+       "why": "Square the whole fraction: $\\left(\\frac9x\\right)^2=\\frac{81}{x^2}$.",
+       "mark": "B1"
+      },
+      {
+       "w": "V=\\tfrac13(2x)^2h=\\tfrac43x^2\\sqrt{\\dfrac{81}{x^2}-x^2}",
+       "kind": "math",
+       "why": "One third of base area times height.",
+       "mark": "M1"
+      },
+      {
+       "w": "=\\tfrac43\\sqrt{x^4\\left(\\dfrac{81}{x^2}-x^2\\right)}",
+       "kind": "math",
+       "why": "Take $x^2$ inside the root as $x^4$. Show this line."
+      },
+      {
+       "w": "=\\tfrac43\\sqrt{81x^2-x^6}",
+       "kind": "math",
+       "why": "Multiply both terms by $x^4$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $x=1$: $l=9$, $h=\\sqrt{80}$ and $V=\\frac43\\sqrt{80}$. The formula gives $\\frac43\\sqrt{81-1}$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\sqrt{\\dfrac{81}{x^2}-x^2}=\\dfrac9x-x$",
+     "right": "Leave the root as it is",
+     "why": "You cannot take the root of each term. $\\sqrt{25-9}=4$, but $5-3=2$."
+    },
+    {
+     "k": "text",
+     "t": "A cone works in the same way. Its curved surface area is $\\pi rl$, its volume is $\\frac13\\pi r^2h$, and $h^2+r^2=l^2$."
+    },
+    {
+     "k": "example",
+     "title": "Making a repeated letter the subject",
+     "q": "$\\dfrac{y}{8-y}=k$. Write $y$ in terms of $k$.",
+     "start": "$y$ is on the top and the bottom. Clear the fraction, then collect the $y$ terms.",
+     "lines": [
+      {
+       "w": "y=k(8-y)=8k-ky",
+       "kind": "math",
+       "why": "Multiply both sides by $8-y$, and expand."
+      },
+      {
+       "w": "y+ky=8k",
+       "kind": "math",
+       "why": "Put every $y$ term on one side."
+      },
+      {
+       "w": "y(1+k)=8k\\ \\Rightarrow\\ y=\\dfrac{8k}{1+k}",
+       "kind": "math",
+       "why": "Take out $y$, then divide by the bracket."
+      }
+     ],
+     "answer": "$y=\\dfrac{8k}{1+k}$",
+     "check": "$k=1$ gives $y=4$, and $\\frac{4}{8-4}=1$."
+    },
+    {
+     "k": "text",
+     "t": "If the answer should look different, you can still multiply top and bottom by the same thing. If $k=\\mathrm{e}^{t}$, multiplying by $\\mathrm{e}^{-t}$ turns $\\dfrac{8\\mathrm{e}^t}{1+\\mathrm{e}^t}$ into $\\dfrac{8}{\\mathrm{e}^{-t}+1}$."
+    },
+    {
+     "k": "example",
+     "title": "Turning an equation upside down",
+     "q": "$\\dfrac1y=3+\\dfrac{5}{(x+1)^2}$. Write $y$ in terms of $x$, as a single fraction.",
+     "start": "You can turn a fraction over only when each side is one fraction. So combine the right side first.",
+     "lines": [
+      {
+       "w": "\\dfrac1y=\\dfrac{3(x+1)^2+5}{(x+1)^2}",
+       "kind": "math",
+       "why": "Write 3 as $\\frac{3(x+1)^2}{(x+1)^2}$. Treat the bracket as one block."
+      },
+      {
+       "w": "y=\\dfrac{(x+1)^2}{3(x+1)^2+5}",
+       "kind": "math",
+       "why": "Now turn both sides over."
+      },
+      {
+       "w": "y=\\dfrac{x^2+2x+1}{3x^2+6x+8}",
+       "kind": "math",
+       "why": "Expand only if the question asks for that form. $3(x^2+2x+1)+5=3x^2+6x+8$."
+      }
+     ],
+     "answer": "$y=\\dfrac{x^2+2x+1}{3x^2+6x+8}$",
+     "check": "At $x=0$: $\\frac1y=3+5=8$ and $y=\\frac18$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac1y=3+\\dfrac5{(x+1)^2}$, so $y=\\dfrac13+\\dfrac{(x+1)^2}{5}$",
+     "right": "Combine the right side into one fraction first",
+     "why": "Turning over each term is not the same as turning over the total. $\\frac12+\\frac12=1$, but $2+2=4$."
+    },
+    {
+     "k": "example",
+     "title": "A whole expression minus a fraction",
+     "q": "Write $x-\\dfrac{x^2-3}{2x}$ as a single fraction. This is the kind of tidying a Newton-Raphson formula needs.",
+     "start": "Write $x$ over the same bottom, and keep a bracket round the top you subtract.",
+     "lines": [
+      {
+       "w": "\\dfrac{2x^2}{2x}-\\dfrac{x^2-3}{2x}=\\dfrac{2x^2-(x^2-3)}{2x}",
+       "kind": "math",
+       "why": "$x=\\frac{x\\times2x}{2x}$."
+      },
+      {
+       "w": "=\\dfrac{x^2+3}{2x}",
+       "kind": "math",
+       "why": "The minus changes $-3$ to $+3$."
+      }
+     ],
+     "answer": "$\\dfrac{x^2+3}{2x}$",
+     "check": "At $x=1$: $1-\\frac{-2}{2}=2$ and $\\frac42=2$."
+    },
+    {
+     "k": "text",
+     "t": "To simplify a ratio, factorise each side until something matches. Take $x^3+\\dfrac4x$ and $x^5+4x$. The first is $\\dfrac1x(x^4+4)$ and the second is $x(x^4+4)$. So their ratio is $\\dfrac1x:x$, which is $1:x^2$. If these were the squares of two lengths, take the root of each part. For $x>0$, the lengths are in the ratio $1:x$."
+    },
+    {
+     "k": "text",
+     "t": "If a letter $s$ appears as both $s$ and $\\frac1s$, multiply by the bottoms. For $x=\\dfrac s3+\\dfrac6s$, multiply every term by $3s$ to get $3sx=s^2+18$."
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "title": "Partial fractions with two brackets",
+   "codes": [
+    "1.02y"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Earlier, $\\dfrac{3}{x-2}-\\dfrac{2}{x+1}$ combined into $\\dfrac{x+7}{(x-2)(x+1)}$. Partial fractions go backwards: start from the single fraction and find the simple ones. Simple fractions can be integrated and expanded, and the combined one cannot be done directly."
+    },
+    {
+     "k": "def",
+     "term": "Partial fractions",
+     "t": "Fractions with simpler bottoms that add up to the one you started with. Each different linear factor on the bottom gets its own fraction, with a constant on top."
+    },
+    {
+     "k": "example",
+     "title": "Finding the constants",
+     "q": "Express $\\dfrac{7x+1}{(x+1)(2x-1)}$ in partial fractions.",
+     "start": "Write the form with unknown constants. Then multiply by the whole bottom, so that there are no fractions.",
+     "lines": [
+      {
+       "w": "\\dfrac{7x+1}{(x+1)(2x-1)}\\equiv\\dfrac{A}{x+1}+\\dfrac{B}{2x-1}",
+       "kind": "math",
+       "why": "The sign $\\equiv$ means equal for every value of $x$, not only for some."
+      },
+      {
+       "w": "7x+1\\equiv A(2x-1)+B(x+1)",
+       "kind": "math",
+       "why": "Each constant is multiplied by the bracket that was not under it.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=-1:\\ -6=A(-3)\\ \\Rightarrow\\ A=2",
+       "kind": "math",
+       "why": "Choose the $x$ that makes the $B$ bracket 0."
+      },
+      {
+       "w": "x=\\tfrac12:\\ \\tfrac92=B\\left(\\tfrac32\\right)\\ \\Rightarrow\\ B=3",
+       "kind": "math",
+       "why": "Now make the $A$ bracket 0: $2x-1=0$."
+      },
+      {
+       "w": "\\dfrac{2}{x+1}+\\dfrac{3}{2x-1}",
+       "kind": "math",
+       "why": "Write out the fractions. Values of $A$ and $B$ alone are not the answer.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{2}{x+1}+\\dfrac{3}{2x-1}$",
+     "check": "At $x=0$: $\\frac{1}{-1}=-1$ and $2-3=-1$."
+    },
+    {
+     "k": "text",
+     "t": "You may wonder why $x=-1$ is allowed, when the original fraction does not exist there. The second line has no fractions. Both sides are linear, and they agree at every other $x$. Two straight lines that agree at two points are the same line, so they agree at $x=-1$ too."
+    },
+    {
+     "k": "text",
+     "t": "There is a second method: match coefficients. In $7x+1\\equiv A(2x-1)+B(x+1)$ the $x$ terms give $7=2A+B$, and the numbers give $1=-A+B$. Subtracting gives $6=3A$, so $A=2$ and $B=3$. Use this as a check, or when a clever value of $x$ has run out."
+    },
+    {
+     "k": "example",
+     "title": "When the constants are fractions",
+     "q": "Express $\\dfrac{5}{(2x+1)(x-3)}$ in partial fractions.",
+     "start": "A constant on top changes nothing in the method.",
+     "lines": [
+      {
+       "w": "5\\equiv A(x-3)+B(2x+1)",
+       "kind": "math",
+       "why": "The form is $\\dfrac{A}{2x+1}+\\dfrac{B}{x-3}$, multiplied by the whole bottom."
+      },
+      {
+       "w": "x=3:\\ 5=7B\\ \\Rightarrow\\ B=\\tfrac57",
+       "kind": "math",
+       "why": "The left side is 5 whatever $x$ is."
+      },
+      {
+       "w": "x=-\\tfrac12:\\ 5=-\\tfrac72A\\ \\Rightarrow\\ A=-\\tfrac{10}{7}",
+       "kind": "math",
+       "why": "$-\\frac12-3=-\\frac72$. Watch the minus sign."
+      },
+      {
+       "w": "\\dfrac{5}{7(x-3)}-\\dfrac{10}{7(2x+1)}",
+       "kind": "math",
+       "why": "$\\frac57$ over $(x-3)$ is $\\dfrac{5}{7(x-3)}$. The 7 goes on the bottom."
+      }
+     ],
+     "answer": "$\\dfrac{5}{7(x-3)}-\\dfrac{10}{7(2x+1)}$",
+     "check": "At $x=0$: $\\frac{5}{-3}=-\\frac53$, and $-\\frac{5}{21}-\\frac{10}{7}=-\\frac{35}{21}=-\\frac53$."
+    },
+    {
+     "k": "text",
+     "t": "Other letters work in the same way. $\\dfrac{12}{n(4-n)}\\equiv\\dfrac An+\\dfrac{B}{4-n}$ gives $12\\equiv A(4-n)+Bn$. Then $n=0$ gives $A=3$, and $n=4$ gives $B=3$. Keep $4-n$ as it is. If you prefer $n-4$, the sign of $B$ changes."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "title": "Three brackets, and bottoms to factorise",
+   "codes": [
+    "1.02y",
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "With three different linear factors there are three constants. After you clear the fractions, each constant is multiplied by the two brackets that were not under it."
+    },
+    {
+     "k": "example",
+     "title": "Three factors",
+     "q": "Express $\\dfrac{10x-4}{x(x-1)(x+2)}$ in partial fractions.",
+     "start": "$x$ on its own is a factor too, and it is 0 when $x=0$.",
+     "lines": [
+      {
+       "w": "\\dfrac{10x-4}{x(x-1)(x+2)}\\equiv\\dfrac Ax+\\dfrac{B}{x-1}+\\dfrac{C}{x+2}",
+       "kind": "math",
+       "why": "One constant for each factor.",
+       "mark": "B1"
+      },
+      {
+       "w": "10x-4\\equiv A(x-1)(x+2)+Bx(x+2)+Cx(x-1)",
+       "kind": "math",
+       "why": "Multiply by the whole bottom.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=0:\\ -4=A(-1)(2)\\ \\Rightarrow\\ A=2",
+       "kind": "math",
+       "why": "The $B$ and $C$ terms contain $x$, so they vanish."
+      },
+      {
+       "w": "x=1:\\ 6=B(1)(3)\\ \\Rightarrow\\ B=2",
+       "kind": "math",
+       "why": "$10-4=6$."
+      },
+      {
+       "w": "x=-2:\\ -24=C(-2)(-3)\\ \\Rightarrow\\ C=-4",
+       "kind": "math",
+       "why": "Work out the left side in full: $-20-4$."
+      },
+      {
+       "w": "\\dfrac2x+\\dfrac{2}{x-1}-\\dfrac{4}{x+2}",
+       "kind": "math",
+       "why": "Write out the full answer.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac2x+\\dfrac{2}{x-1}-\\dfrac{4}{x+2}$",
+     "check": "At $x=2$: $\\frac{16}{2\\times1\\times4}=2$ and $1+2-1=2$."
+    },
+    {
+     "k": "text",
+     "t": "A quick check when the top is linear and all the brackets start with $x$: the constants must add up to 0. Here $2+2-4=0$. This is the $x^2$ coefficient, which is 0 on the left side."
+    },
+    {
+     "k": "example",
+     "title": "Factorise the bottom first",
+     "q": "Express $\\dfrac{14-x}{3x^3-5x^2-4x+4}$ in partial fractions.",
+     "start": "The form needs linear factors. Use the factor theorem on the cubic.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}(2)=24-20-8+4=0",
+       "kind": "math",
+       "why": "So $(x-2)$ is a factor."
+      },
+      {
+       "w": "3x^3-5x^2-4x+4=(x-2)(3x^2+x-2)",
+       "kind": "math",
+       "why": "Divide by $x-2$. The multipliers are $3x^2$, $x$ and $-2$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=(x-2)(x+1)(3x-2)",
+       "kind": "math",
+       "why": "Factorise the quadratic: $-2x+3x=x$ and $1\\times(-2)=-2$."
+      },
+      {
+       "w": "14-x\\equiv A(x+1)(3x-2)+B(x-2)(3x-2)+C(x-2)(x+1)",
+       "kind": "math",
+       "why": "The form is $\\dfrac{A}{x-2}+\\dfrac{B}{x+1}+\\dfrac{C}{3x-2}$, multiplied by the whole bottom.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=2:\\ 12=A(3)(4)\\ \\Rightarrow\\ A=1",
+       "kind": "math",
+       "why": "$14-2=12$."
+      },
+      {
+       "w": "x=-1:\\ 15=B(-3)(-5)\\ \\Rightarrow\\ B=1",
+       "kind": "math",
+       "why": "$14-(-1)=15$."
+      },
+      {
+       "w": "x=\\tfrac23:\\ \\tfrac{40}{3}=C\\left(-\\tfrac43\\right)\\left(\\tfrac53\\right)=-\\tfrac{20}{9}C\\ \\Rightarrow\\ C=-6",
+       "kind": "math",
+       "why": "$14-\\frac23=\\frac{40}{3}$. Multiply by $-\\frac{9}{20}$."
+      },
+      {
+       "w": "\\dfrac{1}{x-2}+\\dfrac{1}{x+1}-\\dfrac{6}{3x-2}",
+       "kind": "math",
+       "why": "Put the constants over the right brackets.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\dfrac{1}{x-2}+\\dfrac{1}{x+1}-\\dfrac{6}{3x-2}$",
+     "check": "At $x=0$: $\\frac{14}{4}=\\frac72$, and $-\\frac12+1+3=\\frac72$."
+    }
+   ]
+  },
+  {
+   "id": "repeated",
+   "title": "A repeated bracket",
+   "codes": [
+    "1.02y"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Look at $\\dfrac{x}{(x-1)^2}$. Write the top as $(x-1)+1$, and it splits into $\\dfrac{1}{x-1}+\\dfrac{1}{(x-1)^2}$. So a squared bracket needs two fractions: one over the bracket and one over its square."
+    },
+    {
+     "k": "result",
+     "name": "Forms to use",
+     "tex": "\\dfrac{\\text{linear or constant}}{(ax+b)(cx+d)^2}\\equiv\\dfrac{A}{ax+b}+\\dfrac{B}{cx+d}+\\dfrac{C}{(cx+d)^2}",
+     "t": "After clearing the fractions, both sides are quadratics at most. A quadratic has three coefficients to match, so you need three constants. With only $A$ and $C$ there are not enough.",
+     "status": "learn"
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac{A}{x+2}+\\dfrac{C}{(x-1)^2}$",
+     "right": "$\\dfrac{A}{x+2}+\\dfrac{B}{x-1}+\\dfrac{C}{(x-1)^2}$",
+     "why": "Leaving out the middle fraction is the costliest slip in this topic. Most of the marks after it are lost too."
+    },
+    {
+     "k": "example",
+     "title": "Two easy constants and one more",
+     "q": "Express $\\dfrac{7x+5}{(x+2)(x-1)^2}$ in partial fractions.",
+     "start": "There is a repeated bracket, so write three fractions. When you clear them, multiply by $(x+2)(x-1)^2$, not by a cube.",
+     "lines": [
+      {
+       "w": "\\dfrac{7x+5}{(x+2)(x-1)^2}\\equiv\\dfrac{A}{x+2}+\\dfrac{B}{x-1}+\\dfrac{C}{(x-1)^2}",
+       "kind": "math",
+       "why": "The repeated bracket gets two fractions.",
+       "mark": "B1"
+      },
+      {
+       "w": "7x+5\\equiv A(x-1)^2+B(x+2)(x-1)+C(x+2)",
+       "kind": "math",
+       "why": "$B$ keeps one $(x-1)$, because only one cancels.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=1:\\ 12=3C\\ \\Rightarrow\\ C=4",
+       "kind": "math",
+       "why": "The $A$ and $B$ terms contain $(x-1)$."
+      },
+      {
+       "w": "x=-2:\\ -9=9A\\ \\Rightarrow\\ A=-1",
+       "kind": "math",
+       "why": "$(-3)^2=9$.",
+       "mark": "A1"
+      },
+      {
+       "w": "x^2:\\ 0=A+B\\ \\Rightarrow\\ B=1",
+       "kind": "math",
+       "why": "No value of $x$ leaves $B$ alone. Match the $x^2$ terms instead. The left side has none."
+      },
+      {
+       "w": "-\\dfrac{1}{x+2}+\\dfrac{1}{x-1}+\\dfrac{4}{(x-1)^2}",
+       "kind": "math",
+       "why": "Write out all three fractions.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$-\\dfrac{1}{x+2}+\\dfrac{1}{x-1}+\\dfrac{4}{(x-1)^2}$",
+     "check": "At $x=0$: $\\frac52$, and $-\\frac12-1+4=\\frac52$."
+    },
+    {
+     "k": "example",
+     "title": "A number in front of x in the repeated bracket",
+     "q": "Express $\\dfrac{11x+2}{x(3x+1)^2}$ in partial fractions.",
+     "start": "The same form works. Take care with the $x^2$ coefficients.",
+     "lines": [
+      {
+       "w": "11x+2\\equiv A(3x+1)^2+Bx(3x+1)+Cx",
+       "kind": "math",
+       "why": "The form is $\\dfrac Ax+\\dfrac{B}{3x+1}+\\dfrac{C}{(3x+1)^2}$."
+      },
+      {
+       "w": "x=0:\\ 2=A",
+       "kind": "math",
+       "why": "Only the $A$ term is left."
+      },
+      {
+       "w": "x=-\\tfrac13:\\ -\\tfrac53=-\\tfrac13C\\ \\Rightarrow\\ C=5",
+       "kind": "math",
+       "why": "$-\\frac{11}{3}+2=-\\frac53$."
+      },
+      {
+       "w": "x^2:\\ 0=9A+3B\\ \\Rightarrow\\ B=-6",
+       "kind": "math",
+       "why": "$(3x+1)^2$ starts with $9x^2$, and $x(3x+1)$ starts with $3x^2$."
+      },
+      {
+       "w": "\\dfrac2x-\\dfrac{6}{3x+1}+\\dfrac{5}{(3x+1)^2}",
+       "kind": "math",
+       "why": "The answer."
+      }
+     ],
+     "answer": "$\\dfrac2x-\\dfrac{6}{3x+1}+\\dfrac{5}{(3x+1)^2}$",
+     "check": "At $x=1$: $\\frac{13}{16}$, and $2-\\frac64+\\frac{5}{16}=\\frac{13}{16}$."
+    },
+    {
+     "k": "text",
+     "t": "For the last constant you may use any other value of $x$ instead, such as $x=0$ or $x=1$. It gives an equation containing the constants you already know."
+    },
+    {
+     "k": "text",
+     "t": "$x^2$ on the bottom counts as the bracket $x$ repeated. So $\\dfrac{\\dots}{x^2(x+5)}$ needs $\\dfrac Ax+\\dfrac{B}{x^2}+\\dfrac{C}{x+5}$."
+    },
+    {
+     "k": "text",
+     "t": "If the squared bracket is alone, rewrite the top. $\\dfrac{6x-1}{(2x+1)^2}=\\dfrac{3(2x+1)-4}{(2x+1)^2}=\\dfrac{3}{2x+1}-\\dfrac{4}{(2x+1)^2}$."
+    },
+    {
+     "k": "text",
+     "t": "Some books write $\\dfrac{A}{ax+b}+\\dfrac{Bx+C}{(cx+d)^2}$. It is also correct, but you must split the last fraction again before you can integrate it. The three-constant form is ready to use."
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "Getting partial fractions ready to use",
+   "codes": [
+    "1.02y",
+    "1.02k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Partial fractions are usually step one of a longer question. The word “hence” tells you to use them. The steps after that belong to later pages, but the form you need is worth knowing now."
+    },
+    {
+     "k": "table",
+     "head": [
+      "You want to",
+      "Write each fraction as",
+      "What happens next"
+     ],
+     "rows": [
+      [
+       "integrate",
+       "$\\dfrac{A}{ax+b}$, left as it is",
+       "it gives a natural log"
+      ],
+      [
+       "integrate a squared bracket",
+       "$C(ax+b)^{-2}$",
+       "it is a power, so it does not give a log"
+      ],
+      [
+       "expand as a series",
+       "$A(ax+b)^{-1}$ or $C(ax+b)^{-2}$",
+       "use the binomial series"
+      ],
+      [
+       "solve a differential equation",
+       "fractions in one letter only",
+       "integrate each side"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Ready for a series",
+     "q": "Write $\\dfrac{6}{(3-x)^2}$ in the form $k(1+ax)^{-2}$.",
+     "start": "The binomial series needs a bracket that starts with 1. Take the 3 out, and remember the power.",
+     "lines": [
+      {
+       "w": "6(3-x)^{-2}",
+       "kind": "math",
+       "why": "$\\dfrac{1}{A^2}=A^{-2}$."
+      },
+      {
+       "w": "=6\\left[3\\left(1-\\tfrac x3\\right)\\right]^{-2}",
+       "kind": "math",
+       "why": "$3\\times\\left(1-\\frac x3\\right)=3-x$."
+      },
+      {
+       "w": "=6\\times3^{-2}\\left(1-\\tfrac x3\\right)^{-2}",
+       "kind": "math",
+       "why": "The power acts on the 3 as well."
+      },
+      {
+       "w": "=\\tfrac23\\left(1-\\tfrac x3\\right)^{-2}",
+       "kind": "math",
+       "why": "$6\\times\\frac19=\\frac23$."
+      }
+     ],
+     "answer": "$\\frac23\\left(1-\\frac x3\\right)^{-2}$",
+     "check": "At $x=0$ both are $\\frac69=\\frac23$."
+    },
+    {
+     "k": "text",
+     "t": "Dividing by a bracket is the same as multiplying by its negative power. So $\\dfrac{\\mathrm{g}(x)}{(1+5x)^2}=\\mathrm{g}(x)\\times(1+5x)^{-2}$."
+    },
+    {
+     "k": "text",
+     "t": "If the integral is in a letter $u$ after a substitution, find the partial fractions in $u$. A cubic bottom must be in factors before you begin. Test one value of $x$ in your fractions before you carry on, because every later mark depends on them."
+    },
+    {
+     "k": "beyond",
+     "t": "This course keeps the top constant or linear. If the power on top is at least as big as the power on the bottom, partial fractions alone do not work, and you must divide first. Bottoms such as $x^2+1$, which has no real factors, need a different form and are not in this course."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Simplify a rational expression",
+    "asked": "“Simplify $\\dfrac{\\dots}{\\dots}$”, or “simplify” with a cubic on top.",
+    "do": [
+     "Factorise the top and the bottom completely.",
+     "For a cubic, test the roots of the bottom in the top.",
+     "Cancel whole factors, then stop."
+    ],
+    "refs": [
+     "p3-jun2024 1(b)",
+     "p2-nov2020 2"
+    ]
+   },
+   {
+    "name": "Combine into one fraction",
+    "asked": "“Show that the sum can be written as $\\dfrac{a}{b+cx}$”, or “write as a single fraction”.",
+    "do": [
+     "Use a common bottom made from the factors.",
+     "Bracket any top that you subtract.",
+     "For fractions inside fractions, multiply the whole top and bottom by the same thing."
+    ],
+    "refs": [
+     "p1-jun2023 2(a)(i)",
+     "p2-nov2020 3(c)",
+     "p1-jun2018 10(i)",
+     "p2-jun2025 7(b)",
+     "p1-nov2021 7(b)"
+    ]
+   },
+   {
+    "name": "Solve an equation with fractions",
+    "asked": "“Solve $\\dfrac{\\dots}{\\dots}-\\dfrac{\\dots}{\\dots}=0$”, or an equation from an earlier part.",
+    "do": [
+     "Put one fraction on each side, or multiply every term by the bottoms.",
+     "Expand with brackets, then solve.",
+     "Check that no bottom is 0."
+    ],
+    "refs": [
+     "p2-jun2022 1(a)",
+     "p1-jun2023 2(a)(ii)",
+     "p2-jun2022 3(b)(ii)",
+     "p3-jun2023 7(a)"
+    ]
+   },
+   {
+    "name": "Rearrange to a printed form",
+    "asked": "“Show that the equation can be written as $x=\\dots$”, or “show that $V=\\dots$”.",
+    "do": [
+     "Clear the fraction first.",
+     "Compare with the target, and show the step that makes them match.",
+     "Take a factor into a root by squaring it. Never take the root of each term.",
+     "To turn over an equation, have one fraction on each side."
+    ],
+    "refs": [
+     "p1-jun2023 10(b)",
+     "p2-jun2019 5(a)",
+     "p1-jun2018 10(iii)",
+     "p1-jun2022 12(b)",
+     "p3-jun2018 7"
+    ]
+   },
+   {
+    "name": "Split a top-heavy fraction",
+    "asked": "It is not asked for by name. It appears inside integration when the top and the bottom are both linear.",
+    "do": [
+     "Write the top as a multiple of the bottom plus a number.",
+     "Split into a constant and a simple fraction."
+    ],
+    "refs": [
+     "p1-jun2019 11(a)",
+     "p2-jun2025 8",
+     "p3-jun2018 5(ii)"
+    ]
+   },
+   {
+    "name": "Partial fractions with different brackets",
+    "asked": "“Express in partial fractions.”",
+    "do": [
+     "Factorise the bottom if it is not in factors.",
+     "One constant for each bracket.",
+     "Multiply through, then choose $x$ to make each bracket 0.",
+     "Write out the final fractions, and test one value."
+    ],
+    "refs": [
+     "p2-specimen 4(a)",
+     "p1-jun2025 12(a)"
+    ]
+   },
+   {
+    "name": "Partial fractions with a repeated bracket",
+    "asked": "A squared bracket on the bottom, often as the first step of an integral.",
+    "do": [
+     "Write $\\dfrac{A}{\\dots}+\\dfrac{B}{\\text{bracket}}+\\dfrac{C}{\\text{bracket}^2}$.",
+     "Find two constants with values of $x$.",
+     "Match $x^2$ terms for the third."
+    ],
+    "refs": [
+     "p1-jun2023 12(b)",
+     "p3-jun2019 6"
+    ]
+   },
+   {
+    "name": "Partial fractions inside a longer question",
+    "asked": "A differential equation or an integral with a product on the bottom. Partial fractions may not be mentioned.",
+    "do": [
+     "See a product of brackets under a constant or linear top.",
+     "Split it before you integrate or expand.",
+     "Rewrite each piece in the form the next step needs."
+    ],
+    "refs": [
+     "p1-nov2020 12",
+     "p1-specimen 14(a)",
+     "p1-nov2021 6(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "A detailed reasoning question with a cubic",
+    "write": "$\\mathrm{f}(1)=3+2-7+2=0$, so $(x-1)$ is a factor of $\\mathrm{f}(x)$.",
+    "why": "It shows the substitution and states what it proves."
+   },
+   {
+    "for": "Rejecting a value",
+    "write": "$x=3$ makes the denominator 0, so it is not a solution.",
+    "why": "It gives the reason. “Denominator” is the proper word for the bottom of a fraction."
+   },
+   {
+    "for": "Choosing one factor in a product equal to 0",
+    "write": "$p>0$, so $p\\ne0$. So the bracket must be 0.",
+    "why": "It uses the information given to rule out the other factor."
+   },
+   {
+    "for": "The final line of partial fractions",
+    "write": "$\\dfrac{7x+1}{(x+1)(2x-1)}\\equiv\\dfrac{2}{x+1}+\\dfrac{3}{2x-1}$",
+    "why": "The question asks for the fractions. Stating $A=2$, $B=3$ without them can lose the last mark."
+   },
+   {
+    "for": "Choosing the positive root",
+    "write": "$x>0$, so $2x=+\\sqrt{\\dfrac{30-2y}{3}}$.",
+    "why": "It explains why there is no $\\pm$."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Cancelling terms, or splitting $\\dfrac{1}{x+3}$ into $\\dfrac1x+\\dfrac13$",
+    "fix": "Cancel only factors of the whole top and whole bottom. Then stop.",
+    "refs": [
+     "p3-jun2024 1(b)",
+     "p1-jun2018 10(i)"
+    ]
+   },
+   {
+    "slip": "Using $\\left(x+\\frac32\\right)$ as a factor when the bracket should be $(2x+3)$",
+    "fix": "Check that the first terms multiply to the right $x^3$ coefficient.",
+    "refs": [
+     "p2-nov2020 2"
+    ]
+   },
+   {
+    "slip": "Writing $-(x-1)(x+1)$ as $-x^2-1$",
+    "fix": "Expand inside a bracket first: $-(x^2-1)=-x^2+1$.",
+    "refs": [
+     "p2-jun2022 1(a)"
+    ]
+   },
+   {
+    "slip": "Setting the bottom equal to 0 to find extra solutions",
+    "fix": "A fraction is 0 when its top is 0.",
+    "refs": [
+     "p2-jun2022 1(a)"
+    ]
+   },
+   {
+    "slip": "Writing $(2\\sqrt x)^2$ as $2x$",
+    "fix": "Square both parts: $4x$.",
+    "refs": [
+     "p1-jun2023 2(a)(i)"
+    ]
+   },
+   {
+    "slip": "Multiplying only one term of a bracket",
+    "fix": "$3(5-2x)=15-6x$.",
+    "refs": [
+     "p1-jun2023 2(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Jumping to a printed answer",
+    "fix": "Write the line that makes the numbers match, such as multiplying both sides by 2.",
+    "refs": [
+     "p1-jun2023 10(b)"
+    ]
+   },
+   {
+    "slip": "Taking the square root of each term",
+    "fix": "$\\sqrt{A-B}$ is not $\\sqrt A-\\sqrt B$. Take the outside factor into the root instead.",
+    "refs": [
+     "p2-jun2019 5(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out the $\\dfrac{B}{\\text{bracket}}$ fraction when a bracket is squared",
+    "fix": "A squared bracket always needs two fractions.",
+    "refs": [
+     "p1-jun2023 12(b)",
+     "p3-jun2019 6"
+    ]
+   },
+   {
+    "slip": "Sign slips when a negative $x$ is substituted",
+    "fix": "Put each negative number in a bracket, and test the answer at $x=0$ or another easy value.",
+    "refs": [
+     "p1-jun2025 12(a)",
+     "p2-specimen 4(a)"
+    ]
+   },
+   {
+    "slip": "Treating a squared bracket like a single one when integrating",
+    "fix": "Write it as a power $-2$ first. It does not give a log.",
+    "refs": [
+     "p3-jun2019 6",
+     "p1-jun2023 12(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Simplify $\\dfrac{x^2-16}{x^2-x-12}$. What do you do first?",
+   "options": [
+    "Cancel $x^2$",
+    "Factorise the top and the bottom",
+    "Divide 16 by 12",
+    "Split it into partial fractions"
+   ],
+   "right": 1,
+   "why": "Only factors cancel, and $(x-4)$ appears in both.",
+   "wrong": {
+    "0": "$x^2$ is a term here, not a factor.",
+    "2": "The 16 and 12 are terms too.",
+    "3": "The top is as high a power as the bottom, and simplifying comes first."
+   }
+  },
+  {
+   "q": "Solve $\\dfrac{2}{x}+\\dfrac{3}{x-1}=4$. What do you do first?",
+   "options": [
+    "Multiply every term by $x(x-1)$",
+    "Add the tops and add the bottoms",
+    "Turn every fraction upside down",
+    "Multiply the left side only by $x(x-1)$"
+   ],
+   "right": 0,
+   "why": "This clears both fractions at once, as long as the 4 is multiplied too.",
+   "wrong": {
+    "1": "Fractions do not add that way: $\\frac12+\\frac13$ is not $\\frac25$.",
+    "2": "You cannot turn over each term of a sum.",
+    "3": "Both sides must be treated the same way."
+   }
+  },
+  {
+   "q": "You need $\\dfrac{8x+3}{2x-1}$ in the form $a+\\dfrac{b}{2x-1}$. What do you do first?",
+   "options": [
+    "Cancel $2x$ into $8x$",
+    "Write $\\dfrac{8x}{2x}+\\dfrac{3}{-1}$",
+    "Write $8x+3=4(2x-1)+7$",
+    "Factorise the top"
+   ],
+   "right": 2,
+   "why": "Dividing by $2x-1$ then gives $4+\\dfrac{7}{2x-1}$.",
+   "wrong": {
+    "0": "$2x$ is only a term on the bottom.",
+    "1": "A sum on the bottom cannot be split.",
+    "3": "$8x+3$ has no factor to share with the bottom."
+   }
+  },
+  {
+   "q": "Which form is right for $\\dfrac{x+9}{(x-3)(x+1)^2}$?",
+   "options": [
+    "$\\dfrac{A}{x-3}+\\dfrac{B}{(x+1)^2}$",
+    "$\\dfrac{A}{x-3}+\\dfrac{B}{x+1}$",
+    "$\\dfrac{A}{x-3}+\\dfrac{B}{x+1}+\\dfrac{C}{x+1}$",
+    "$\\dfrac{A}{x-3}+\\dfrac{B}{x+1}+\\dfrac{C}{(x+1)^2}$"
+   ],
+   "right": 3,
+   "why": "A squared bracket needs one fraction over the bracket and one over its square.",
+   "wrong": {
+    "0": "Two constants are not enough here.",
+    "1": "Nothing here can produce $(x+1)^2$ on the bottom.",
+    "2": "The last two are the same kind of fraction and would merge into one."
+   }
+  },
+  {
+   "q": "You have $5x-1\\equiv A(x-2)+B(x+7)$ and want $A$. What do you do?",
+   "options": [
+    "Put $x=2$",
+    "Put $x=-7$",
+    "Put $B=0$",
+    "Put $x=\\frac15$"
+   ],
+   "right": 1,
+   "why": "This makes the $B$ bracket 0, so only $A$ is left.",
+   "wrong": {
+    "0": "That removes $A$ and gives $B$.",
+    "2": "$B$ is a fixed number. You cannot choose it.",
+    "3": "This makes the left side 0 but leaves both unknowns."
+   }
+  },
+  {
+   "q": "Express $\\dfrac{x+5}{x^3-4x}$ in partial fractions. What do you do first?",
+   "options": [
+    "Write $\\dfrac{A}{x^3}+\\dfrac{B}{4x}$",
+    "Cancel $x$",
+    "Factorise the bottom as $x(x-2)(x+2)$",
+    "Divide the top by the bottom"
+   ],
+   "right": 2,
+   "why": "Each linear factor then gets its own constant.",
+   "wrong": {
+    "0": "The bottoms must be factors, not terms.",
+    "1": "$x$ is not a factor of $x+5$.",
+    "3": "The top has a lower power, so there is nothing to divide."
+   }
+  },
+  {
+   "q": "$\\dfrac1y=\\dfrac1x+3$. You want $y$ in terms of $x$. What do you do first?",
+   "options": [
+    "Combine the right side into one fraction",
+    "Write $y=x+\\frac13$",
+    "Subtract $\\dfrac1x$ and stop",
+    "Square both sides"
+   ],
+   "right": 0,
+   "why": "With one fraction on each side you can turn both over: $y=\\dfrac{x}{1+3x}$.",
+   "wrong": {
+    "1": "You cannot turn over the terms one by one.",
+    "2": "That does not give $y$ on its own.",
+    "3": "There is no root to remove."
+   }
+  },
+  {
+   "q": "Find the remainder when $\\mathrm{f}(x)=4x^3-x+5$ is divided by $2x-3$. What is the quickest start?",
+   "options": [
+    "Work out $\\mathrm{f}(3)$",
+    "Work out $\\mathrm{f}\\left(-\\frac32\\right)$",
+    "Work out $\\mathrm{f}\\left(\\frac32\\right)$",
+    "Work out $\\mathrm{f}(0)$"
+   ],
+   "right": 2,
+   "why": "$2x-3=0$ when $x=\\frac32$, so everything except the remainder vanishes.",
+   "wrong": {
+    "0": "That is for $x-3$.",
+    "1": "That is for $2x+3$.",
+    "3": "That gives the constant term, 5."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What can you cancel in a fraction?",
+   "back": "Only a factor of the whole top and the whole bottom, never a single term.",
+   "status": "learn"
+  },
+  {
+   "front": "Factor theorem for $(ax-b)$",
+   "back": "$\\mathrm{f}\\left(\\frac ba\\right)=0$ exactly when $(ax-b)$ is a factor of $\\mathrm{f}(x)$.",
+   "status": "learn"
+  },
+  {
+   "front": "Remainder when $\\mathrm{f}(x)$ is divided by $(ax-b)$",
+   "back": "$\\mathrm{f}\\left(\\frac ba\\right)$, because the bracket is 0 there.",
+   "status": "derive"
+  },
+  {
+   "front": "Quotient and remainder",
+   "back": "$\\mathrm{f}(x)=(\\text{divisor})\\times(\\text{quotient})+(\\text{remainder})$.",
+   "status": "learn"
+  },
+  {
+   "front": "$\\dfrac{x}{x-5}$ as a constant plus a fraction",
+   "back": "$\\dfrac{(x-5)+5}{x-5}=1+\\dfrac{5}{x-5}$.",
+   "status": "derive"
+  },
+  {
+   "front": "Partial fractions: different brackets",
+   "back": "One constant over each linear factor.",
+   "status": "learn"
+  },
+  {
+   "front": "Partial fractions for $(ax+b)(cx+d)^2$",
+   "back": "$\\dfrac{A}{ax+b}+\\dfrac{B}{cx+d}+\\dfrac{C}{(cx+d)^2}$.",
+   "status": "learn"
+  },
+  {
+   "front": "How to find the constants",
+   "back": "Multiply by the whole bottom. Choose $x$ to make a bracket 0, then match coefficients for any that are left.",
+   "status": "derive"
+  },
+  {
+   "front": "Taking a factor into a square root",
+   "back": "Square it: $x^2\\sqrt A=\\sqrt{x^4A}$. For a factor $x$, this needs $x\\ge0$.",
+   "status": "derive"
+  },
+  {
+   "front": "Turning an equation upside down",
+   "back": "Allowed only when each side is a single fraction.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 10(i)": [
+   "combine"
+  ],
+  "p1-jun2018 10(iii)": [
+   "forms",
+   "combine"
+  ],
+  "p1-jun2019 11(a)": [
+   "split"
+  ],
+  "p1-jun2022 12(b)": [
+   "forms"
+  ],
+  "p1-jun2023 2(a)(i)": [
+   "combine"
+  ],
+  "p1-jun2023 2(a)(ii)": [
+   "solve"
+  ],
+  "p1-jun2023 10(b)": [
+   "forms"
+  ],
+  "p1-jun2023 12(b)": [
+   "repeated",
+   "use"
+  ],
+  "p1-jun2025 12(a)": [
+   "three"
+  ],
+  "p1-nov2020 12": [
+   "three",
+   "cubic"
+  ],
+  "p1-nov2021 6(c)": [
+   "use"
+  ],
+  "p1-nov2021 7(b)": [
+   "forms",
+   "combine"
+  ],
+  "p1-specimen 14(a)": [
+   "two",
+   "forms"
+  ],
+  "p2-jun2019 5(a)": [
+   "forms"
+  ],
+  "p2-jun2022 1(a)": [
+   "solve"
+  ],
+  "p2-jun2022 3(b)(ii)": [
+   "solve"
+  ],
+  "p2-jun2025 7(b)": [
+   "combine"
+  ],
+  "p2-jun2025 8": [
+   "split"
+  ],
+  "p2-nov2020 2": [
+   "cubic",
+   "cancel"
+  ],
+  "p2-nov2020 3(c)": [
+   "combine"
+  ],
+  "p2-specimen 4(a)": [
+   "two"
+  ],
+  "p3-jun2018 5(ii)": [
+   "split"
+  ],
+  "p3-jun2018 7": [
+   "forms"
+  ],
+  "p3-jun2019 6": [
+   "repeated",
+   "use"
+  ],
+  "p3-jun2023 7(a)": [
+   "solve"
+  ],
+  "p3-jun2024 1(b)": [
+   "cancel"
+  ],
+  "p3-jun2026 6(a)": [
+   "repeated"
+  ],
+  "p3-jun2026 6(b)": [
+   "use"
+  ]
+ }
+}

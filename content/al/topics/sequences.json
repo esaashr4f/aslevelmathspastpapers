@@ -1,0 +1,2073 @@
+{
+ "id": "sequences",
+ "title": "Sequences and series",
+ "intro": "Lists of numbers that follow a rule, and quick ways to add them up. They model savings, loans, wages and anything that changes in regular steps.",
+ "before": [
+  {
+   "topic": "logs",
+   "what": "Solving $r^n=k$ with logs, and turning an inequality round when you divide by a negative such as $\\ln0.9$."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Solving quadratics, including ones in $y^2$."
+  },
+  {
+   "topic": "modulus",
+   "what": "$|r|<1$ means $-1<r<1$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "rules",
+   "title": "Sequences and their rules",
+   "codes": [
+    "1.04e",
+    "1.04f"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Sequence",
+     "t": "A list of numbers in order. Each number is a term. The first term is $u_1$, the second is $u_2$, and the $n$th is $u_n$. The small $n$ is a position, so it is a positive whole number."
+    },
+    {
+     "k": "text",
+     "t": "Take $5,8,11,14,\\dots$ There are two ways to describe it."
+    },
+    {
+     "k": "def",
+     "term": "$n$th term rule",
+     "t": "A formula that takes the position and gives the term. Here $u_n=3n+2$. Check: $n=1$ gives 5, and $n=2$ gives 8. You can jump straight to $u_{100}=302$."
+    },
+    {
+     "k": "def",
+     "term": "Recurrence relation",
+     "t": "A rule that gets each term from the one before. Here $u_{n+1}=u_n+3$, with $u_1=5$. $u_{n+1}$ means “the next term after $u_n$”. You need a starting value, and you must go one step at a time."
+    },
+    {
+     "k": "example",
+     "title": "Using a recurrence relation",
+     "q": "A sequence has $u_1=4$ and $u_{n+1}=\\dfrac{u_n^2}{2}-3$. Find $u_2$, $u_3$ and $u_4$.",
+     "start": "Put each term into the rule to get the next. Follow the order of operations: square first.",
+     "lines": [
+      {
+       "w": "u_2=\\dfrac{4^2}{2}-3=5",
+       "kind": "math",
+       "why": "$n=1$. The number that goes in is $u_1$, not 1."
+      },
+      {
+       "w": "u_3=\\dfrac{5^2}{2}-3=9.5",
+       "kind": "math",
+       "why": "Now 5 goes in."
+      },
+      {
+       "w": "u_4=\\dfrac{9.5^2}{2}-3=42.125",
+       "kind": "math",
+       "why": "Then 9.5 goes in."
+      }
+     ],
+     "answer": "$5,\\ 9.5,\\ 42.125$",
+     "check": "Each answer was fed into the next line."
+    },
+    {
+     "k": "text",
+     "t": "Your calculator can repeat a rule. Type the starting value and press =. Then type the rule with ANS wherever $u_n$ appears. Each press of = gives the next term. Write down several terms, because the marks are for showing them."
+    },
+    {
+     "k": "example",
+     "title": "Finding an $n$th term from a pattern",
+     "q": "Find the $n$th term of $\\dfrac{2}{1},\\ \\dfrac{5}{2},\\ \\dfrac{8}{4},\\ \\dfrac{11}{8},\\ \\dots$",
+     "start": "Treat the tops and the bottoms separately. Compare each with its position $n$.",
+     "lines": [
+      {
+       "w": "\\text{tops: }2,5,8,11\\quad\\Rightarrow\\quad 3n-1",
+       "kind": "math",
+       "why": "They go up by 3, so start with $3n$, which gives 3, 6, 9, 12. Each is 1 too big."
+      },
+      {
+       "w": "\\text{bottoms: }1,2,4,8\\quad\\Rightarrow\\quad 2^{n-1}",
+       "kind": "math",
+       "why": "They double. The first is $1=2^0$, so the power is one less than the position."
+      },
+      {
+       "w": "u_n=\\dfrac{3n-1}{2^{n-1}}",
+       "kind": "math",
+       "why": "Put them together."
+      }
+     ],
+     "answer": "$u_n=\\dfrac{3n-1}{2^{n-1}}$",
+     "check": "$n=4$: $\\frac{11}{8}$."
+    }
+   ]
+  },
+  {
+   "id": "behaviour",
+   "title": "How a sequence behaves",
+   "codes": [
+    "1.04f",
+    "1.04e"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Increasing and decreasing",
+     "t": "A sequence is increasing if every term is bigger than the one before: $u_{n+1}>u_n$ for all $n$. It is decreasing if every term is smaller: $u_{n+1}<u_n$ for all $n$."
+    },
+    {
+     "k": "def",
+     "term": "Periodic",
+     "t": "The terms repeat in a fixed block, for ever. The period, or order, is the number of terms in the shortest repeating block."
+    },
+    {
+     "k": "def",
+     "term": "Convergent and divergent",
+     "t": "A sequence converges if its terms get closer and closer to one number, called the limit. If not, it diverges."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Terms",
+      "Behaviour"
+     ],
+     "rows": [
+      [
+       "$3,7,11,15,\\dots$",
+       "Increasing, and divergent"
+      ],
+      [
+       "$8,4,2,1,\\dots$",
+       "Decreasing, and converges to 0"
+      ],
+      [
+       "$1,-2,4,-8,\\dots$",
+       "Neither increasing nor decreasing, and divergent"
+      ],
+      [
+       "$2,7,1,2,7,1,\\dots$",
+       "Periodic with period 3"
+      ]
+     ]
+    },
+    {
+     "k": "def",
+     "term": "Finite and infinite",
+     "t": "A finite sequence has a last term. An infinite sequence goes on for ever."
+    },
+    {
+     "k": "example",
+     "title": "Describing behaviour",
+     "q": "A sequence has $u_1=2$ and $u_{n+1}=\\dfrac{1+u_n}{1-u_n}$. Describe its behaviour and find $u_{100}$.",
+     "start": "Work out terms until you see a pattern.",
+     "lines": [
+      {
+       "w": "u_2=\\dfrac{3}{-1}=-3",
+       "kind": "math",
+       "why": "Put in 2."
+      },
+      {
+       "w": "u_3=\\dfrac{-2}{4}=-\\dfrac12",
+       "kind": "math",
+       "why": "Put in $-3$: the bottom is $1-(-3)=4$."
+      },
+      {
+       "w": "u_4=\\dfrac{1/2}{3/2}=\\dfrac13",
+       "kind": "math",
+       "why": "Put in $-\\frac12$: the bottom is $1+\\frac12$."
+      },
+      {
+       "w": "u_5=\\dfrac{4/3}{2/3}=2",
+       "kind": "math",
+       "why": "This is $u_1$ again. The rule uses only the last term, so everything now repeats."
+      },
+      {
+       "w": "The sequence is periodic with period 4.",
+       "kind": "text",
+       "why": "Count the terms in the block: $2,-3,-\\frac12,\\frac13$."
+      },
+      {
+       "w": "100=25\\times4\\ \\Rightarrow\\ u_{100}=u_4=\\dfrac13",
+       "kind": "math",
+       "why": "After 25 whole blocks you are at the last term of a block."
+      }
+     ],
+     "answer": "Periodic with period 4, and $u_{100}=\\dfrac13$",
+     "check": "If the division left a remainder of 1, the answer would be $u_1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The sequence oscillates”",
+     "right": "“The sequence is periodic with period 4”",
+     "why": "“Oscillates” does not say that a block repeats, or how long it is. Do not add extra words either. One wrong extra word can lose the mark."
+    },
+    {
+     "k": "example",
+     "title": "Showing that a sequence is increasing",
+     "q": "Show that $u_n=\\dfrac{n}{n+2}$ is an increasing sequence.",
+     "start": "Checking a few terms is not enough. Show that the next term minus this term is always positive.",
+     "lines": [
+      {
+       "w": "u_{n+1}-u_n=\\dfrac{n+1}{n+3}-\\dfrac{n}{n+2}",
+       "kind": "math",
+       "why": "For the next term, replace every $n$ with $n+1$."
+      },
+      {
+       "w": "=\\dfrac{(n+1)(n+2)-n(n+3)}{(n+3)(n+2)}",
+       "kind": "math",
+       "why": "Use a common denominator."
+      },
+      {
+       "w": "=\\dfrac{2}{(n+3)(n+2)}",
+       "kind": "math",
+       "why": "$n^2+3n+2-n^2-3n=2$."
+      },
+      {
+       "w": "$n$ is positive, so this is always positive. So $u_{n+1}>u_n$ for every $n$, and the sequence is increasing.",
+       "kind": "text",
+       "why": "Finish with the definition."
+      }
+     ],
+     "answer": "Shown",
+     "check": "$\\frac13,\\ \\frac12,\\ \\frac35,\\dots$"
+    }
+   ]
+  },
+  {
+   "id": "sigma",
+   "title": "Adding terms: sigma notation",
+   "codes": [
+    "1.04g",
+    "1.04f"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Series",
+     "t": "What you get when you add the terms of a sequence. $5,8,11$ is a sequence, and $5+8+11$ is a series. $S_n$ is the sum of the first $n$ terms."
+    },
+    {
+     "k": "def",
+     "term": "$\\displaystyle\\sum$",
+     "t": "The Greek capital letter sigma. It means “add up”. $\\displaystyle\\sum_{r=1}^{4}(2r+3)$ tells you to put $r=1,2,3,4$ into $2r+3$ and add the results."
+    },
+    {
+     "k": "example",
+     "title": "Reading the notation",
+     "q": "Work out $\\displaystyle\\sum_{r=1}^{4}(2r+3)$.",
+     "start": "Write out the terms. This is the safest first step in any sigma question.",
+     "lines": [
+      {
+       "w": "5+7+9+11",
+       "kind": "math",
+       "why": "$r=1,2,3,4$ in turn."
+      },
+      {
+       "w": "=32",
+       "kind": "math",
+       "why": "Add."
+      }
+     ],
+     "answer": "32",
+     "check": "There are 4 terms, because $4-1+1=4$."
+    },
+    {
+     "k": "text",
+     "t": "Because it is only adding, a sum can be split up and a common factor can come out. So $\\displaystyle\\sum_{r=1}^{n}(3r+2)=3\\sum_{r=1}^{n}r+2n$. The $2n$ is there because 2 is added $n$ times."
+    },
+    {
+     "k": "text",
+     "t": "If a sum does not start at 1, subtract the part you do not want: $\\displaystyle\\sum_{r=5}^{20}u_r=S_{20}-S_4$. You take away $S_4$, not $S_5$, because $u_5$ is wanted. There are $20-5+1=16$ terms."
+    },
+    {
+     "k": "example",
+     "title": "Adding a periodic sequence",
+     "q": "The block $5,-1,2,-4$ repeats for ever. The first $k$ terms add up to 45. Find $k$.",
+     "start": "No formula fits a periodic sequence. Add one block, then see how many whole blocks you need.",
+     "lines": [
+      {
+       "w": "5-1+2-4=2",
+       "kind": "math",
+       "why": "Each whole block adds 2."
+      },
+      {
+       "w": "\\text{after 1, 2, 3, 4 more terms: }5,\\ 4,\\ 6,\\ 2",
+       "kind": "math",
+       "why": "These are the running totals inside a block."
+      },
+      {
+       "w": "2m+5=45\\ \\Rightarrow\\ m=20",
+       "kind": "math",
+       "why": "Suppose there are $m$ whole blocks and part of another. $2m$ is even and 45 is odd, so the extra part must be 5."
+      },
+      {
+       "w": "k=20\\times4+1=81",
+       "kind": "math",
+       "why": "20 blocks of 4 terms, then 1 more term."
+      }
+     ],
+     "answer": "$k=81$",
+     "check": "80 terms add to 40, and the 81st term is 5."
+    },
+    {
+     "k": "trap",
+     "wrong": "$45\\div2=22.5$, round up to 23 blocks, so $k=92$",
+     "right": "Work out the running total inside the block",
+     "why": "23 blocks add to 46, not 45. You must land on the total exactly."
+    }
+   ]
+  },
+  {
+   "id": "ap",
+   "title": "Arithmetic sequences",
+   "codes": [
+    "1.04h",
+    "1.04e"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Arithmetic sequence",
+     "t": "A sequence where you add the same number each time. It is also called an arithmetic progression, or AP. The first term is $a$. The number added is the common difference, $d$. It can be negative."
+    },
+    {
+     "k": "text",
+     "t": "The terms are $a,\\ a+d,\\ a+2d,\\ a+3d,\\dots$ To reach the 4th term you add $d$ three times. There is always one fewer step than the position."
+    },
+    {
+     "k": "result",
+     "name": "$n$th term of an AP",
+     "tex": "u_n=a+(n-1)d",
+     "t": "Not in the booklet. To get to the $n$th term you take $n-1$ steps of size $d$.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "To test for an AP, subtract neighbouring terms: $u_2-u_1=u_3-u_2$. To find $d$ from two terms that are not neighbours, divide by the number of steps. If $u_3=11$ and $u_8=31$, there are 5 steps, so $d=\\frac{20}5=4$."
+    },
+    {
+     "k": "example",
+     "title": "Terms given as expressions",
+     "q": "The first, second and fourth terms of an AP are $x$, $2x+3$ and $5x-1$. Find $x$ and the third term.",
+     "start": "Read the positions carefully. From the second term to the fourth is two steps, not one.",
+     "lines": [
+      {
+       "w": "d=(2x+3)-x=x+3",
+       "kind": "math",
+       "why": "First to second is one step."
+      },
+      {
+       "w": "x+3(x+3)=5x-1",
+       "kind": "math",
+       "why": "The fourth term is $a+3d$, with $a=x$."
+      },
+      {
+       "w": "4x+9=5x-1\\ \\Rightarrow\\ x=10",
+       "kind": "math",
+       "why": "Expand and collect."
+      },
+      {
+       "w": "d=13,\\qquad u_3=10+2\\times13=36",
+       "kind": "math",
+       "why": "Go back for $d$, then the third term."
+      }
+     ],
+     "answer": "$x=10$, and the third term is 36",
+     "check": "10, 23, 36, 49 go up by 13, and $5\\times10-1=49$."
+    },
+    {
+     "k": "text",
+     "t": "The same method works if the terms contain $\\sin\\theta$ and $\\cos\\theta$. You reach a trigonometric equation, and solve it as usual."
+    },
+    {
+     "k": "example",
+     "title": "A position must be a whole number",
+     "q": "An AP has first term 4 and common difference $d$, where $d$ is a positive integer. One of its terms is 25. Find the possible values of $d$.",
+     "start": "Write an equation for the position, then use the fact that a position is a whole number.",
+     "lines": [
+      {
+       "w": "4+(n-1)d=25\\ \\Rightarrow\\ n-1=\\dfrac{21}{d}",
+       "kind": "math",
+       "why": "The $n$th term is 25."
+      },
+      {
+       "w": "$n-1$ is a whole number, so $d$ must be a factor of 21.",
+       "kind": "text",
+       "why": "This is the key idea. Test every factor, and do not stop at the first."
+      },
+      {
+       "w": "d=1,\\ 3,\\ 7,\\ 21",
+       "kind": "math",
+       "why": "These give $n=22,8,4,2$."
+      }
+     ],
+     "answer": "$d=1,3,7$ or $21$",
+     "check": "$4+7\\times3=25$."
+    },
+    {
+     "k": "example",
+     "title": "An AP in reverse",
+     "q": "$P$ is an AP with first term 3, common difference $d$ and 50 terms. $Q$ has the same terms in the opposite order. The tenth terms of $P$ and $Q$ differ by 93, and $d>0$. Find $d$.",
+     "start": "$Q$ starts at the last term of $P$ and counts down, so its common difference is $-d$.",
+     "lines": [
+      {
+       "w": "\\text{last term of }P=3+49d",
+       "kind": "math",
+       "why": "50 terms means 49 steps. This is the first term of $Q$."
+      },
+      {
+       "w": "\\text{tenth term of }P=3+9d",
+       "kind": "math",
+       "why": "Nine steps up."
+      },
+      {
+       "w": "\\text{tenth term of }Q=3+49d+9(-d)=3+40d",
+       "kind": "math",
+       "why": "Nine steps down."
+      },
+      {
+       "w": "(3+40d)-(3+9d)=31d=93\\ \\Rightarrow\\ d=3",
+       "kind": "math",
+       "why": "Subtract. $Q$ is bigger here, because $d>0$."
+      }
+     ],
+     "answer": "$d=3$",
+     "check": "The tenth terms are $30$ and $123$."
+    }
+   ]
+  },
+  {
+   "id": "apsum",
+   "title": "The sum of an arithmetic series",
+   "codes": [
+    "1.04h",
+    "1.04g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Add $2+5+8+11+14$. Write it again backwards underneath and add each column: $2+14$, $5+11$, $8+8$, $11+5$ and $14+2$. Every column makes 16. There are 5 columns, so two copies make $5\\times16=80$, and one copy makes 40."
+    },
+    {
+     "k": "derive",
+     "title": "The same idea for any AP",
+     "lines": [
+      {
+       "w": "S_n=a+(a+d)+\\dots+(l-d)+l",
+       "kind": "math",
+       "why": "$l$ is the last term."
+      },
+      {
+       "w": "S_n=l+(l-d)+\\dots+(a+d)+a",
+       "kind": "math",
+       "why": "The same terms backwards."
+      },
+      {
+       "w": "2S_n=n(a+l)",
+       "kind": "math",
+       "why": "Each column adds to $a+l$, because one row goes up by $d$ as the other goes down by $d$. There are $n$ columns."
+      },
+      {
+       "w": "S_n=\\tfrac12n(a+l)",
+       "kind": "math",
+       "why": "Halve it."
+      },
+      {
+       "w": "S_n=\\tfrac12n\\{2a+(n-1)d\\}",
+       "kind": "math",
+       "why": "Put in $l=a+(n-1)d$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Sum of an arithmetic series",
+     "tex": "S_n=\\tfrac12n(a+l)=\\tfrac12n\\{2a+(n-1)d\\}",
+     "t": "Use the first form if you know the last term, and the second if you know $d$.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "In particular $1+2+3+\\dots+n=\\frac12n(n+1)$."
+    },
+    {
+     "k": "example",
+     "title": "Two facts, two unknowns",
+     "q": "The eighth term of an AP is 5. The sum of the first 12 terms is 78. Find $a$ and $d$.",
+     "start": "Turn each fact into an equation. Then solve them as simultaneous equations, showing the elimination.",
+     "lines": [
+      {
+       "w": "a+7d=5",
+       "kind": "math",
+       "why": "Eighth term: 7 steps."
+      },
+      {
+       "w": "\\tfrac{12}{2}(2a+11d)=78\\ \\Rightarrow\\ 2a+11d=13",
+       "kind": "math",
+       "why": "The sum of 12 terms. The 5 is the eighth term, so it is not the last term here."
+      },
+      {
+       "w": "2a+14d=10",
+       "kind": "math",
+       "why": "Double the first equation."
+      },
+      {
+       "w": "3d=-3\\ \\Rightarrow\\ d=-1",
+       "kind": "math",
+       "why": "Subtract."
+      },
+      {
+       "w": "a=5-7(-1)=12",
+       "kind": "math",
+       "why": "Substitute back."
+      }
+     ],
+     "answer": "$a=12$, $d=-1$",
+     "check": "$6(24-11)=78$."
+    },
+    {
+     "k": "example",
+     "title": "Sigma and an AP",
+     "q": "Find $\\displaystyle\\sum_{r=5}^{20}(4r-1)$.",
+     "start": "$4r-1$ goes up by 4 each time, so this is an AP. Find its first term, last term and number of terms.",
+     "lines": [
+      {
+       "w": "a=4(5)-1=19,\\qquad l=4(20)-1=79",
+       "kind": "math",
+       "why": "Put in the first and last values of $r$."
+      },
+      {
+       "w": "n=20-5+1=16",
+       "kind": "math",
+       "why": "Count both ends."
+      },
+      {
+       "w": "\\tfrac{16}{2}(19+79)=784",
+       "kind": "math",
+       "why": "Use the first form."
+      }
+     ],
+     "answer": "784",
+     "check": "$S_{20}-S_4=820-36=784$."
+    },
+    {
+     "k": "example",
+     "title": "How many terms?",
+     "q": "A theatre has 18 seats in the front row. Each row has 3 more seats than the row in front. How many rows are needed for at least 1000 seats?",
+     "start": "This is about a total, so use $S_n$, not $u_n$.",
+     "lines": [
+      {
+       "w": "\\tfrac12n\\{36+3(n-1)\\}\\ge1000",
+       "kind": "math",
+       "why": "$a=18$ and $d=3$."
+      },
+      {
+       "w": "3n^2+33n-2000\\ge0",
+       "kind": "math",
+       "why": "Multiply by 2, expand and collect."
+      },
+      {
+       "w": "n=\\dfrac{-33\\pm\\sqrt{33^2+24\\,000}}{6}=20.8\\ldots\\text{ or }-31.8\\ldots",
+       "kind": "math",
+       "why": "Solve the equation to find where it equals 0. A number of rows cannot be negative."
+      },
+      {
+       "w": "$n\\ge20.8\\ldots$ and $n$ is a whole number, so 21 rows are needed.",
+       "kind": "text",
+       "why": "Round up, because 20 rows are not enough. Answer in context."
+      }
+     ],
+     "answer": "21 rows",
+     "check": "20 rows give 930 seats and 21 rows give 1008."
+    }
+   ]
+  },
+  {
+   "id": "gp",
+   "title": "Geometric sequences",
+   "codes": [
+    "1.04i",
+    "1.04f"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Geometric sequence",
+     "t": "A sequence where you multiply by the same number each time. It is also called a geometric progression, or GP. The first term is $a$. The multiplier is the common ratio, $r$."
+    },
+    {
+     "k": "text",
+     "t": "The terms are $a,\\ ar,\\ ar^2,\\ ar^3,\\dots$ The 4th term has been multiplied by $r$ three times."
+    },
+    {
+     "k": "result",
+     "name": "$n$th term of a GP",
+     "tex": "u_n=ar^{n-1}",
+     "t": "Not in the booklet. The $r$ is raised to the power $n-1$, because the first term has had no multiplying.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "To find $r$, divide a term by the one before it: $r=\\dfrac{u_2}{u_1}=\\dfrac{u_3}{u_2}$. If three terms $p,q,s$ are next to each other in a GP, then $\\dfrac qp=\\dfrac sq$, so $q^2=ps$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Ratio",
+      "What the terms do (with $a>0$)"
+     ],
+     "rows": [
+      [
+       "$r>1$",
+       "Increase without limit, so diverge"
+      ],
+      [
+       "$0<r<1$",
+       "Decrease towards 0, so converge"
+      ],
+      [
+       "$-1<r<0$",
+       "Change sign each time and close in on 0, so converge"
+      ],
+      [
+       "$r<-1$",
+       "Change sign each time and grow in size, so diverge"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "From two terms",
+     "q": "The second term of a GP is 24 and the fifth term is 81. Find $r$ and $a$.",
+     "start": "Divide the terms. The $a$ cancels and leaves a power of $r$.",
+     "lines": [
+      {
+       "w": "ar=24,\\qquad ar^4=81",
+       "kind": "math",
+       "why": "Powers are one less than positions."
+      },
+      {
+       "w": "\\dfrac{ar^4}{ar}=r^3=\\dfrac{81}{24}=\\dfrac{27}{8}",
+       "kind": "math",
+       "why": "Second to fifth is three steps."
+      },
+      {
+       "w": "r=\\dfrac32",
+       "kind": "math",
+       "why": "Cube root."
+      },
+      {
+       "w": "a=24\\div\\tfrac32=16",
+       "kind": "math",
+       "why": "To go back one step, divide by $r$. The 24 is not the first term."
+      }
+     ],
+     "answer": "$r=\\frac32$, $a=16$",
+     "check": "16, 24, 36, 54, 81."
+    },
+    {
+     "k": "trap",
+     "wrong": "For $u_n=8\\times0.75^n$, the first term is 8",
+     "right": "Put $n=1$: the first term is $8\\times0.75=6$",
+     "why": "The power here is $n$, not $n-1$. Always write out the first two terms."
+    }
+   ]
+  },
+  {
+   "id": "gpsum",
+   "title": "The sum of a geometric series",
+   "codes": [
+    "1.04i",
+    "1.04g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take $S=3+6+12+24$. Double it: $2S=6+12+24+48$. Nearly every term appears in both. Subtract, and only the ends are left: $2S-S=48-3=45$. So $S=45$."
+    },
+    {
+     "k": "derive",
+     "title": "The same idea for any GP",
+     "lines": [
+      {
+       "w": "S_n=a+ar+ar^2+\\dots+ar^{n-1}",
+       "kind": "math",
+       "why": "$n$ terms, so the last power is $n-1$."
+      },
+      {
+       "w": "rS_n=ar+ar^2+\\dots+ar^{n-1}+ar^n",
+       "kind": "math",
+       "why": "Multiply every term by $r$."
+      },
+      {
+       "w": "S_n-rS_n=a-ar^n",
+       "kind": "math",
+       "why": "Subtract. All the middle terms cancel."
+      },
+      {
+       "w": "S_n(1-r)=a(1-r^n)",
+       "kind": "math",
+       "why": "Factorise both sides."
+      },
+      {
+       "w": "S_n=\\dfrac{a(1-r^n)}{1-r}",
+       "kind": "math",
+       "why": "Divide by $1-r$, which needs $r\\ne1$."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Sum of a geometric series",
+     "tex": "S_n=\\dfrac{a(1-r^n)}{1-r}",
+     "t": "If $r>1$, both brackets are negative. You can write $\\dfrac{a(r^n-1)}{r-1}$ to avoid the minus signs. The two are equal.",
+     "status": "given"
+    },
+    {
+     "k": "example",
+     "title": "A negative ratio",
+     "q": "Find the sum of the first 7 terms of the GP $6,-3,1.5,\\dots$",
+     "start": "$r=\\frac{-3}{6}=-0.5$. Keep it in brackets every time.",
+     "lines": [
+      {
+       "w": "S_7=\\dfrac{6\\left(1-(-0.5)^7\\right)}{1-(-0.5)}",
+       "kind": "math",
+       "why": "$1-(-0.5)=1.5$."
+      },
+      {
+       "w": "=\\dfrac{6(1+0.0078125)}{1.5}=4.03125",
+       "kind": "math",
+       "why": "An odd power of a negative is negative. Typing $-0.5^7$ without brackets can give the wrong sign for other powers."
+      }
+     ],
+     "answer": "4.03 (3 s.f.)",
+     "check": "$6-3+1.5-0.75+0.375-0.1875+0.09375=4.03125$."
+    },
+    {
+     "k": "example",
+     "title": "Finding when a total is reached",
+     "q": "A ball rolls 30 cm in the first second. In each later second it rolls 80% as far as in the second before. After $n$ seconds it has rolled 130 cm in total, to the nearest centimetre. Find $n$.",
+     "start": "A total, so use $S_n$ with $a=30$ and $r=0.8$.",
+     "lines": [
+      {
+       "w": "\\dfrac{30(1-0.8^n)}{1-0.8}=130",
+       "kind": "math",
+       "why": "Falling by 20% means keeping 80%, so $r$ is $0.8$, not $0.2$."
+      },
+      {
+       "w": "150(1-0.8^n)=130",
+       "kind": "math",
+       "why": "$30\\div0.2=150$."
+      },
+      {
+       "w": "0.8^n=1-\\tfrac{130}{150}=0.1333\\ldots",
+       "kind": "math",
+       "why": "Divide first, then subtract."
+      },
+      {
+       "w": "n=\\dfrac{\\ln0.1333\\ldots}{\\ln0.8}=9.03\\ldots",
+       "kind": "math",
+       "why": "Take logs and bring $n$ down."
+      },
+      {
+       "w": "So $n=9$. The total had been rounded, so $n$ does not come out exactly whole.",
+       "kind": "text",
+       "why": "Say why you round to the nearest whole number here."
+      }
+     ],
+     "answer": "$n=9$",
+     "check": "$S_9=129.87$, which rounds to 130."
+    }
+   ]
+  },
+  {
+   "id": "infinity",
+   "title": "The sum to infinity",
+   "codes": [
+    "1.04j",
+    "1.04i",
+    "1.04f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Add $4+2+1+\\frac12+\\frac14+\\dots$ The totals are $4,\\ 6,\\ 7,\\ 7.5,\\ 7.75,\\dots$ Each new term closes half of the gap to 8. The total never passes 8, and it gets as close to 8 as you like."
+    },
+    {
+     "k": "def",
+     "term": "Sum to infinity",
+     "t": "$S_\\infty$ is the number that $S_n$ gets closer and closer to as $n$ grows. A series that has one is convergent. If it has none, it is divergent."
+    },
+    {
+     "k": "derive",
+     "title": "Where the formula comes from",
+     "lines": [
+      {
+       "w": "S_n=\\dfrac{a(1-r^n)}{1-r}",
+       "kind": "math",
+       "why": "The sum of $n$ terms."
+      },
+      {
+       "w": "\\text{if }|r|<1,\\ \\ r^n\\to0\\ \\text{ as }\\ n\\to\\infty",
+       "kind": "math",
+       "why": "Multiplying again and again by a number between $-1$ and 1 shrinks towards 0. For example $0.5^{20}\\approx0.000001$."
+      },
+      {
+       "w": "S_\\infty=\\dfrac{a(1-0)}{1-r}=\\dfrac{a}{1-r}",
+       "kind": "math",
+       "why": "So the bracket becomes 1."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Sum to infinity",
+     "tex": "S_\\infty=\\dfrac{a}{1-r}\\qquad\\text{for }|r|<1",
+     "t": "$|r|<1$ means $-1<r<1$. If it fails, there is no sum to infinity, even though the formula still gives a number.",
+     "status": "given"
+    },
+    {
+     "k": "graph",
+     "title": "The total levels off",
+     "t": "The solid curve joins the totals $S_n$ for a GP with first term 4. The dashed line is $\\frac{4}{1-r}$. Drag $n$ to move along the totals. Then change $r$: the nearer it is to 1, the higher the limit and the slower the approach.",
+     "x": [
+      0,
+      14
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "params": [
+      {
+       "name": "r",
+       "label": "r",
+       "min": 0.2,
+       "max": 0.8,
+       "step": 0.05,
+       "value": 0.5
+      },
+      {
+       "name": "n",
+       "label": "n",
+       "min": 1,
+       "max": 12,
+       "step": 1,
+       "value": 3
+      }
+     ],
+     "curves": [
+      {
+       "y": "4*(1-r^x)/(1-r)",
+       "label": "total"
+      },
+      {
+       "y": "4/(1-r)",
+       "dash": true,
+       "label": "limit"
+      }
+     ],
+     "points": [
+      {
+       "x": "n",
+       "y": "4*(1-r^n)/(1-r)"
+      }
+     ],
+     "read": [
+      {
+       "label": "sum of n terms",
+       "value": "4*(1-r^n)/(1-r)"
+      },
+      {
+       "label": "sum to infinity",
+       "value": "4/(1-r)"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Three terms with an unknown",
+     "q": "In this question you must show detailed reasoning. A convergent GP has first three terms $3x+1$, $x+3$ and $x-1$. Find its sum to infinity.",
+     "start": "Equal ratios give an equation for $x$. “Convergent” will decide which solution to keep.",
+     "lines": [
+      {
+       "w": "\\dfrac{x+3}{3x+1}=\\dfrac{x-1}{x+3}",
+       "kind": "math",
+       "why": "Second over first equals third over second."
+      },
+      {
+       "w": "(x+3)^2=(3x+1)(x-1)",
+       "kind": "math",
+       "why": "Multiply both sides by both bottoms."
+      },
+      {
+       "w": "x^2+6x+9=3x^2-2x-1\\ \\Rightarrow\\ x^2-4x-5=0",
+       "kind": "math",
+       "why": "Expand, collect and divide by 2."
+      },
+      {
+       "w": "(x-5)(x+1)=0\\ \\Rightarrow\\ x=5\\ \\text{ or }\\ x=-1",
+       "kind": "math",
+       "why": "Factorise."
+      },
+      {
+       "w": "x=5:\\ 16,8,4,\\ \\ r=\\tfrac12\\qquad x=-1:\\ -2,2,-2,\\ \\ r=-1",
+       "kind": "math",
+       "why": "Find $r$ for both. $x$ is not the ratio, and it is not the first term."
+      },
+      {
+       "w": "The GP is convergent, so $|r|<1$. So $r=-1$ is rejected and $x=5$.",
+       "kind": "text",
+       "why": "Reject on $r$, not on $x$, and state the reason."
+      },
+      {
+       "w": "S_\\infty=\\dfrac{16}{1-\\frac12}=32",
+       "kind": "math",
+       "why": "The first term is $3x+1=16$."
+      }
+     ],
+     "answer": "32",
+     "check": "$16+8+4+2=30$ already, closing in on 32."
+    },
+    {
+     "k": "example",
+     "title": "How close is the total?",
+     "q": "In this question you must show detailed reasoning. A sequence has $u_n=8\\times0.75^n$. Find the smallest $N$ for which $\\displaystyle\\sum_{n=1}^{\\infty}u_n-\\sum_{n=1}^{N}u_n<0.01$.",
+     "start": "Write out terms first: $6,\\ 4.5,\\dots$ So $a=6$ and $r=0.75$.",
+     "lines": [
+      {
+       "w": "S_\\infty=\\dfrac{6}{1-0.75}=24,\\qquad S_N=24(1-0.75^N)",
+       "kind": "math",
+       "why": "The number in front, $\\frac{a}{1-r}$, is the same in both."
+      },
+      {
+       "w": "24-24(1-0.75^N)=24\\times0.75^N",
+       "kind": "math",
+       "why": "Mind the minus outside the bracket. The 24s cancel."
+      },
+      {
+       "w": "0.75^N<\\dfrac{0.01}{24}",
+       "kind": "math",
+       "why": "Divide by 24 before taking logs. $24\\times0.75^N$ is not $18^N$."
+      },
+      {
+       "w": "N\\ln0.75<\\ln\\left(\\dfrac{0.01}{24}\\right)",
+       "kind": "math",
+       "why": "Taking logs keeps the order."
+      },
+      {
+       "w": "N>27.05\\ldots",
+       "kind": "math",
+       "why": "$\\ln0.75$ is negative, so dividing by it turns the sign round."
+      },
+      {
+       "w": "$N$ is a whole number, so the smallest value is $N=28$.",
+       "kind": "text",
+       "why": "Round up, and give one number."
+      }
+     ],
+     "answer": "$N=28$",
+     "check": "$N=27$ leaves $0.0102$ and $N=28$ leaves $0.0076$."
+    },
+    {
+     "k": "text",
+     "t": "The ratio can be an expression. $1+3x+9x^2+\\dots$ has $a=1$ and $r=3x$. So it converges when $|3x|<1$, which is $|x|<\\frac13$, and its sum is $\\dfrac1{1-3x}$. In the simplest case, $1+x+x^2+\\dots=\\dfrac1{1-x}$ for $|x|<1$."
+    },
+    {
+     "k": "example",
+     "title": "A series that is nearly geometric",
+     "q": "Given that $|x|<1$, write $S=3+5x+7x^2+9x^3+\\dots$ as a single fraction.",
+     "start": "It is not a GP. But the subtracting trick turns it into one, because the coefficients go up by 2 each time.",
+     "lines": [
+      {
+       "w": "xS=3x+5x^2+7x^3+\\dots",
+       "kind": "math",
+       "why": "Multiply by $x$, so the powers shift along."
+      },
+      {
+       "w": "S-xS=3+2x+2x^2+2x^3+\\dots",
+       "kind": "math",
+       "why": "Subtract like powers: $5-3$, $7-5$, $9-7$."
+      },
+      {
+       "w": "=3+\\dfrac{2x}{1-x}",
+       "kind": "math",
+       "why": "From the second term on it is a GP with first term $2x$ and ratio $x$."
+      },
+      {
+       "w": "=\\dfrac{3(1-x)+2x}{1-x}=\\dfrac{3-x}{1-x}",
+       "kind": "math",
+       "why": "Common denominator."
+      },
+      {
+       "w": "S=\\dfrac{3-x}{(1-x)^2}",
+       "kind": "math",
+       "why": "The left side is $S(1-x)$, so divide by $1-x$."
+      }
+     ],
+     "answer": "$\\dfrac{3-x}{(1-x)^2}$",
+     "check": "At $x=0.1$: $\\frac{2.9}{0.81}=3.580$, and $3+0.5+0.07+0.009=3.579$."
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "Arithmetic and geometric together",
+   "codes": [
+    "1.04h",
+    "1.04i",
+    "1.04j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many questions say that some terms of an AP are also neighbouring terms of a GP. Write the terms using the AP. Then use “equal ratios” for the GP."
+    },
+    {
+     "k": "example",
+     "title": "Terms of an AP that form a GP",
+     "q": "An AP has first term $a$ and common difference $d$, where $a\\ne0$ and $d\\ne0$. Its first, second and fifth terms are the first three terms of a GP. (a) Find $d$ in terms of $a$. (b) Find the common ratio. (c) Given that $a=4$, state with a reason whether the AP is increasing.",
+     "start": "Read the positions: the fifth term is $a+4d$.",
+     "lines": [
+      {
+       "w": "\\text{terms: }\\ a,\\quad a+d,\\quad a+4d",
+       "kind": "math",
+       "why": "From $u_n=a+(n-1)d$. Say where they come from, especially in a “show that”."
+      },
+      {
+       "w": "\\dfrac{a+d}{a}=\\dfrac{a+4d}{a+d}",
+       "kind": "math",
+       "why": "Equal ratios."
+      },
+      {
+       "w": "a^2+2ad+d^2=a^2+4ad",
+       "kind": "math",
+       "why": "Multiply out."
+      },
+      {
+       "w": "d^2-2ad=0\\ \\Rightarrow\\ d(d-2a)=0",
+       "kind": "math",
+       "why": "Collect on one side and factorise. Do not divide by $d$ without saying it is not 0."
+      },
+      {
+       "w": "(a) $d\\ne0$, so $d=2a$.",
+       "kind": "text",
+       "why": "Give $d$ in terms of $a$, as asked."
+      },
+      {
+       "w": "\\text{(b)}\\quad r=\\dfrac{a+d}{a}=\\dfrac{3a}{a}=3",
+       "kind": "math",
+       "why": "Use the answer to (a). No new equation is needed."
+      },
+      {
+       "w": "(c) $d=2\\times4=8$. This is positive, so each term is 8 more than the one before, and the AP is increasing.",
+       "kind": "text",
+       "why": "Link the sign of $d$ to the word “increasing”."
+      }
+     ],
+     "answer": "(a) $d=2a$ (b) $r=3$ (c) increasing, because $d=8>0$",
+     "check": "4, 12, 20, 28, 36: the first, second and fifth are 4, 12, 36."
+    },
+    {
+     "k": "example",
+     "title": "Using the middle term",
+     "q": "Three numbers $x,y,z$ are in an AP with common difference 3. The numbers $x,4,z$ are the first three terms of a convergent GP. Find its sum to infinity.",
+     "start": "Write $x$ and $z$ in terms of the middle one.",
+     "lines": [
+      {
+       "w": "x=y-3,\\qquad z=y+3",
+       "kind": "math",
+       "why": "One step back and one step on. Check the direction if $d$ is negative."
+      },
+      {
+       "w": "\\dfrac{4}{y-3}=\\dfrac{y+3}{4}\\ \\Rightarrow\\ (y-3)(y+3)=16",
+       "kind": "math",
+       "why": "Equal ratios."
+      },
+      {
+       "w": "y^2=25\\ \\Rightarrow\\ y=5\\ \\text{ or }\\ y=-5",
+       "kind": "math",
+       "why": "Keep both for now."
+      },
+      {
+       "w": "y=5:\\ 2,4,8,\\ r=2\\qquad y=-5:\\ -8,4,-2,\\ r=-\\tfrac12",
+       "kind": "math",
+       "why": "Test both in the GP."
+      },
+      {
+       "w": "The GP is convergent, so $|r|<1$. So $r=2$ is rejected.",
+       "kind": "text",
+       "why": "Do not throw away $y=-5$ only because it is negative."
+      },
+      {
+       "w": "S_\\infty=\\dfrac{-8}{1+\\frac12}=-\\dfrac{16}3",
+       "kind": "math",
+       "why": "$1-\\left(-\\frac12\\right)=\\frac32$."
+      }
+     ],
+     "answer": "$-\\dfrac{16}{3}$",
+     "check": "$-8+4-2+1=-5$, closing in on $-5.33$."
+    },
+    {
+     "k": "text",
+     "t": "If one of the terms is a fraction such as $\\frac{10}{y}$, clear it by multiplying. You may reach an equation in $y^4$ and $y^2$. That is a quadratic in $y^2$, as on the Quadratics page."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Modelling with sequences",
+   "codes": [
+    "1.04k",
+    "1.04h",
+    "1.04i",
+    "1.04j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Adding the same amount each time gives an AP. Changing by the same percentage gives a GP. A rise of 5% means $r=1.05$. A fall of 5% means $r=0.95$. Simple interest is the same amount each year, so it gives an AP. Compound interest is a percentage of the current amount, so it gives a GP."
+    },
+    {
+     "k": "steps",
+     "title": "Set it up",
+     "items": [
+      "Write out the first two or three terms with their units. Check whether the first term has already had a change.",
+      "Decide: arithmetic or geometric?",
+      "Decide: one term ($u_n$) or a total ($S_n$)? Words such as “in total”, “altogether” and “so far” mean a sum.",
+      "Solve, then turn $n$ into the answer the question wants."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "The first time below a value",
+     "q": "A machine makes 640 parts in its first month. Each month it makes 7% fewer than the month before. Show that the twelfth month is the first in which it makes fewer than 300 parts.",
+     "start": "One month, so use $u_n$ with $r=0.93$. “First” needs two values.",
+     "lines": [
+      {
+       "w": "u_{11}=640\\times0.93^{10}=309.7\\ldots",
+       "kind": "math",
+       "why": "Eleventh month: power 10."
+      },
+      {
+       "w": "u_{12}=640\\times0.93^{11}=288.0\\ldots",
+       "kind": "math",
+       "why": "Twelfth month: power 11."
+      },
+      {
+       "w": "$309.7>300$ and $288.0<300$. The numbers fall every month, so the twelfth is the first below 300.",
+       "kind": "text",
+       "why": "Both comparisons and “they fall every month” are needed. The twelfth value alone does not show it is the first."
+      }
+     ],
+     "answer": "Shown",
+     "check": "Solving $640\\times0.93^{n-1}<300$ with logs gives $n>11.4\\ldots$, so $n=12$."
+    },
+    {
+     "k": "example",
+     "title": "Saving regularly",
+     "q": "At the start of each year, £200 is paid into an account. Interest of 3% is added at the end of each year. Find the total right after interest is added for the 10th time.",
+     "start": "Follow each £200 separately. They have been there for different times.",
+     "lines": [
+      {
+       "w": "\\text{last payment: }200\\times1.03",
+       "kind": "math",
+       "why": "In for one year."
+      },
+      {
+       "w": "\\text{first payment: }200\\times1.03^{10}",
+       "kind": "math",
+       "why": "In for ten years."
+      },
+      {
+       "w": "200\\times1.03+200\\times1.03^2+\\dots+200\\times1.03^{10}",
+       "kind": "math",
+       "why": "Add them all. It is a GP with 10 terms."
+      },
+      {
+       "w": "a=206,\\ r=1.03:\\quad S_{10}=\\dfrac{206(1.03^{10}-1)}{1.03-1}=2361.559\\ldots",
+       "kind": "math",
+       "why": "The first term is $200\\times1.03=206$, not 200."
+      }
+     ],
+     "answer": "£2361.56",
+     "check": "More than £2000 paid in, and less than $2000\\times1.03^{10}=£2687.83$."
+    },
+    {
+     "k": "example",
+     "title": "Paying off a loan",
+     "q": "£5000 is borrowed. Each month 1% interest is added, then £200 is paid back. The amount owed after $n$ months is $A_n$. Show that $A_n=20\\,000-15\\,000\\times1.01^n$, and find how many payments clear the loan.",
+     "start": "Write the first few months without working them out, so the pattern shows.",
+     "lines": [
+      {
+       "w": "A_1=5000(1.01)-200",
+       "kind": "math",
+       "why": "Interest first, then the payment."
+      },
+      {
+       "w": "A_2=5000(1.01)^2-200(1.01)-200",
+       "kind": "math",
+       "why": "Multiply all of $A_1$ by $1.01$, then subtract 200."
+      },
+      {
+       "w": "A_n=5000(1.01)^n-200\\left(1+1.01+\\dots+1.01^{n-1}\\right)",
+       "kind": "math",
+       "why": "The bracket is a GP with $n$ terms."
+      },
+      {
+       "w": "1+1.01+\\dots+1.01^{n-1}=\\dfrac{1.01^n-1}{0.01}=100(1.01^n-1)",
+       "kind": "math",
+       "why": "Use the sum formula with $a=1$."
+      },
+      {
+       "w": "A_n=5000(1.01)^n-20\\,000(1.01^n-1)=20\\,000-15\\,000(1.01)^n",
+       "kind": "math",
+       "why": "Expand and collect."
+      },
+      {
+       "w": "1.01^n\\ge\\tfrac43\\ \\Rightarrow\\ n\\ge\\dfrac{\\ln\\frac43}{\\ln1.01}=28.9\\ldots",
+       "kind": "math",
+       "why": "Cleared when $A_n\\le0$. $\\ln1.01$ is positive, so the sign stays."
+      },
+      {
+       "w": "29 payments are needed. The last one is smaller than £200.",
+       "kind": "text",
+       "why": "Round up."
+      }
+     ],
+     "answer": "29 payments",
+     "check": "$A_{28}=£180.64$, which is still owed, and $A_{29}<0$."
+    },
+    {
+     "k": "example",
+     "title": "Two models",
+     "q": "Club A has 500 members in year 1 and gains 40 each year. Club B has 200 in year 1 and grows by 12% each year. (a) Show that B has more members than A in year $n$ when $n>\\log_{1.12}(2.3+0.2n)+1$. (b) Use $x_{k+1}=\\log_{1.12}(2.3+0.2x_k)+1$ with $x_1=10$ to find the first year in which this happens.",
+     "start": "Write both $n$th terms. Keep the inequality sign from the first line.",
+     "lines": [
+      {
+       "w": "200\\times1.12^{n-1}>500+40(n-1)",
+       "kind": "math",
+       "why": "B is a GP and A is an AP."
+      },
+      {
+       "w": "200\\times1.12^{n-1}>460+40n",
+       "kind": "math",
+       "why": "Expand and collect: $500-40=460$."
+      },
+      {
+       "w": "1.12^{n-1}>2.3+0.2n",
+       "kind": "math",
+       "why": "Divide every term by 200."
+      },
+      {
+       "w": "n-1>\\log_{1.12}(2.3+0.2n)",
+       "kind": "math",
+       "why": "Take $\\log_{1.12}$ of both sides. The base is above 1, so the sign stays."
+      },
+      {
+       "w": "\\text{(a)}\\quad n>\\log_{1.12}(2.3+0.2n)+1",
+       "kind": "math",
+       "why": "Add 1. This is the printed form."
+      },
+      {
+       "w": "\\text{(b)}\\quad 10,\\ 13.87,\\ 15.33,\\ 15.82,\\ 15.98,\\ 16.03,\\dots",
+       "kind": "math",
+       "why": "Put each answer back into the rule with ANS."
+      },
+      {
+       "w": "The values settle at $16.06\\ldots$, so $n>16.06$. The first year is year 17.",
+       "kind": "text",
+       "why": "$n$ is a whole number, so round up."
+      }
+     ],
+     "answer": "(b) Year 17",
+     "check": "Year 16: B has 1095 and A has 1100. Year 17: B has 1226 and A has 1140."
+    },
+    {
+     "k": "text",
+     "t": "In the long run, an AP with $d>0$ grows without limit. So does a GP with $r>1$, and in the end it overtakes any AP. The total of a GP with $0<r<1$ levels off at $S_\\infty$, because $r^n\\to0$. So a ball that rolls 30 cm, then 80% as far each second, can never pass 150 cm in total."
+    },
+    {
+     "k": "text",
+     "t": "If you are asked to criticise a model, talk about its numbers, not about feelings. Say what the model predicts and why that cannot last."
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "title": "Series in probability",
+   "codes": [
+    "1.04j",
+    "1.04h",
+    "1.04k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Probabilities of all the possible outcomes add up to 1. If there is no last outcome, the total is a sum to infinity."
+    },
+    {
+     "k": "example",
+     "title": "An endless list of probabilities",
+     "q": "$X$ takes the values $1,2,3,\\dots$ Each probability is one third of the one before. Find $\\mathrm{P}(X=1)$.",
+     "start": "Call it $p$. The probabilities are $p,\\ \\frac13p,\\ \\frac19p,\\dots$",
+     "lines": [
+      {
+       "w": "p+\\tfrac13p+\\tfrac19p+\\dots=1",
+       "kind": "math",
+       "why": "All the probabilities add to 1. The list starts at $X=1$, not 0."
+      },
+      {
+       "w": "\\dfrac{p}{1-\\frac13}=1",
+       "kind": "math",
+       "why": "A GP with $r=\\frac13$."
+      },
+      {
+       "w": "p=\\tfrac23",
+       "kind": "math",
+       "why": "Multiply both sides by $1-\\frac13$."
+      }
+     ],
+     "answer": "$\\dfrac23$",
+     "check": "$\\frac23+\\frac29+\\frac2{27}=0.963$, closing in on 1."
+    },
+    {
+     "k": "example",
+     "title": "A game that may go on",
+     "q": "In each round Ann wins with probability $0.3$, Bo wins with probability $0.2$, and otherwise they play another round. The rounds are independent. Find the probability that Ann wins in the end.",
+     "start": "List how she could win: in round 1, or in round 2 after one undecided round, and so on.",
+     "lines": [
+      {
+       "w": "0.3+0.5\\times0.3+0.5^2\\times0.3+\\dots",
+       "kind": "math",
+       "why": "An undecided round has probability $1-0.3-0.2=0.5$. Independent events multiply."
+      },
+      {
+       "w": "S_\\infty=\\dfrac{0.3}{1-0.5}=0.6",
+       "kind": "math",
+       "why": "$a=0.3$ and $r=0.5$. Do not stop after a few rounds, because there is no fixed end."
+      }
+     ],
+     "answer": "0.6",
+     "check": "Bo wins with probability $\\frac{0.2}{0.5}=0.4$, and $0.6+0.4=1$."
+    },
+    {
+     "k": "example",
+     "title": "Adding a formula for probabilities",
+     "q": "$\\mathrm{P}(X=x)=\\dfrac{2x+1}{960}$ for $x=1,2,\\dots,30$. Find the probability that $X$ is a multiple of 3.",
+     "start": "Write out the terms you want. They will form an AP.",
+     "lines": [
+      {
+       "w": "x=3,6,9,\\dots,30:\\quad 7,\\ 13,\\ 19,\\ \\dots,\\ 61",
+       "kind": "math",
+       "why": "Put each value into $2x+1$."
+      },
+      {
+       "w": "\\tfrac{10}{2}(7+61)=340",
+       "kind": "math",
+       "why": "There are $30\\div3=10$ terms. Use $\\frac12n(a+l)$."
+      },
+      {
+       "w": "\\dfrac{340}{960}=\\dfrac{17}{48}",
+       "kind": "math",
+       "why": "Divide by the total."
+      }
+     ],
+     "answer": "$\\dfrac{17}{48}$",
+     "check": "All 30 values add to $\\frac{30}{2}(3+61)=960$, so the total probability is 1."
+    },
+    {
+     "k": "text",
+     "t": "If a question goes on to say “given that”, you need the method on the Probability page. The two sums you need are found in the same way as here."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Work out terms and describe the behaviour",
+    "asked": "“Find $u_2$, $u_3$ and $u_4$. Describe the behaviour of the sequence.”",
+    "do": [
+     "Feed each answer into the next line. Square before you add or subtract.",
+     "Look for a repeat, or for every term being bigger or smaller.",
+     "Use one correct description: increasing, decreasing, or periodic with its period."
+    ],
+    "refs": [
+     "p1-jun2024 4(a)",
+     "p1-jun2024 4(b)",
+     "p1-jun2025 3(a)(i)",
+     "p1-jun2025 3(a)(ii)",
+     "p2-nov2020 3(a)(ii)",
+     "p1-nov2020 7(c)"
+    ]
+   },
+   {
+    "name": "Add a repeating sequence",
+    "asked": "“Find $k$, given that the first $k$ terms add up to $\\dots$”",
+    "do": [
+     "Add one block.",
+     "List the running totals inside a block.",
+     "Choose whole blocks plus part of a block that land on the total exactly."
+    ],
+    "refs": [
+     "p1-jun2024 4(c)"
+    ]
+   },
+   {
+    "name": "Find terms or unknowns in an AP",
+    "asked": "“One term is $\\dots$ and the sum of the first 15 is $\\dots$”, or terms given as expressions.",
+    "do": [
+     "Write one equation for each fact, using $n-1$ steps.",
+     "Solve the equations with working shown.",
+     "If a position is involved, use the fact that it is a whole number."
+    ],
+    "refs": [
+     "p1-jun2019 4(a)",
+     "p2-nov2021 3",
+     "p2-jun2024 7(a)",
+     "p2-jun2024 7(b)",
+     "p3-jun2023 6(a)",
+     "p3-jun2023 6(b)"
+    ]
+   },
+   {
+    "name": "Find how many terms reach a total",
+    "asked": "“After how many complete years does the total first pass $\\dots$?”",
+    "do": [
+     "Use $S_n$, not $u_n$.",
+     "AP: solve the quadratic, show both roots and reject one. GP: isolate $r^n$, then take logs.",
+     "Show the decimal, then round the right way and answer in context."
+    ],
+    "refs": [
+     "p1-jun2018 7(ii)",
+     "p1-jun2019 4(b)",
+     "p1-jun2023 11(d)(i)",
+     "p1-specimen 7(c)",
+     "p2-jun2022 4"
+    ]
+   },
+   {
+    "name": "Show which term is the first past a value",
+    "asked": "“Show that the ninth time is the first below $\\dots$”",
+    "do": [
+     "Work out that term and the one before it.",
+     "Compare both with the value.",
+     "Say that the terms keep falling or rising."
+    ],
+    "refs": [
+     "p1-jun2018 7(i)"
+    ]
+   },
+   {
+    "name": "Use a sum to infinity",
+    "asked": "“Find the sum to infinity”, sometimes with algebraic terms or a difference from $S_N$.",
+    "do": [
+     "Find $a$ and $r$ from the terms themselves.",
+     "Say $|r|<1$, and use it to reject any other ratio.",
+     "Substitute into $\\frac a{1-r}$ and simplify."
+    ],
+    "refs": [
+     "p1-jun2019 7",
+     "p1-jun2024 10",
+     "p1-jun2025 3(b)",
+     "p2-nov2020 3(b)",
+     "p2-nov2020 3(c)"
+    ]
+   },
+   {
+    "name": "Link an AP with a GP",
+    "asked": "“The first, second and fifth terms of an AP are consecutive terms of a GP.”",
+    "do": [
+     "Write the terms with $a$ and $d$, minding the positions.",
+     "Set the two ratios equal and multiply out.",
+     "Factorise, then reject values with a reason."
+    ],
+    "refs": [
+     "p2-jun2025 7(a)(i)",
+     "p2-jun2025 7(a)(ii)",
+     "p2-jun2025 7(b)",
+     "p3-jun2022 4(a)",
+     "p3-jun2022 4(b)",
+     "p3-nov2021 3"
+    ]
+   },
+   {
+    "name": "Compare two models",
+    "asked": "“Find the total for each business”, “show that $n>\\dots$”, or “what happens in the long run?”",
+    "do": [
+     "Decide AP or GP for each, and one term or a total.",
+     "Keep the inequality sign from the first line to the last.",
+     "For the long run, say what $r^n$ tends to and what that does to the total."
+    ],
+    "refs": [
+     "p1-nov2020 7(a)",
+     "p1-nov2020 7(b)",
+     "p1-specimen 7(a)",
+     "p1-specimen 7(b)",
+     "p1-specimen 7(d)"
+    ]
+   },
+   {
+    "name": "Criticise a model",
+    "asked": "“Give a reason why this model may not be realistic.”",
+    "do": [
+     "Say what the model predicts.",
+     "Say why real life would not follow it.",
+     "For two reasons, make them different."
+    ],
+    "refs": [
+     "p1-jun2018 7(iii)",
+     "p1-jun2019 4(c)",
+     "p1-nov2020 7(d)(i)",
+     "p1-nov2020 7(d)(ii)"
+    ]
+   },
+   {
+    "name": "Use a series in probability",
+    "asked": "“Each probability is a quarter of the one before”, or “the match goes on until someone wins”.",
+    "do": [
+     "Write out the first few terms and add them.",
+     "Endless list: use $S_\\infty$. Evenly spaced list: use the AP sum.",
+     "Set a total equal to 1 if every outcome is included."
+    ],
+    "refs": [
+     "p2-jun2018 12(v)",
+     "p2-nov2020 13(b)",
+     "p2-specimen 14(b)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why a ratio is rejected",
+    "write": "The GP is convergent, so $|r|<1$. $|-3|=3>1$, so $r=-3$ is rejected.",
+    "why": "It gives the condition and shows that this ratio breaks it."
+   },
+   {
+    "for": "Why it is the first term below the value",
+    "write": "$u_{11}=309.7>300$ and $u_{12}=288.0<300$. The terms keep decreasing, so the twelfth is the first below 300.",
+    "why": "It compares both terms and says why no earlier term can count."
+   },
+   {
+    "for": "Describing a periodic sequence",
+    "write": "The sequence is periodic with period 4.",
+    "why": "It uses the correct word and gives the length of the block."
+   },
+   {
+    "for": "Why an AP is increasing",
+    "write": "$d=8$, which is positive. So each term is 8 more than the one before, and the sequence is increasing.",
+    "why": "It links the sign of $d$ to the meaning of “increasing”."
+   },
+   {
+    "for": "Long-term behaviour of a total",
+    "write": "As $n\\to\\infty$, $0.8^n\\to0$. So the total distance tends to $150(1-0)=150$ cm.",
+    "why": "It gives the reason, not only the limit."
+   },
+   {
+    "for": "A limitation of a constant yearly rise",
+    "write": "The model says the number rises by 40 every year for ever. A real club has limited space, so the rise could not continue.",
+    "why": "It uses the model’s own numbers and gives a specific reason."
+   },
+   {
+    "for": "A different limitation, about accuracy",
+    "write": "A 12% rise gives numbers such as 250.88 members. The number of members must be whole.",
+    "why": "It is a new point, not the first reason repeated."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Using $n$ steps instead of $n-1$",
+    "fix": "The first term has had no steps. Term 10 has had 9.",
+    "refs": [
+     "p1-jun2019 4(a)",
+     "p1-nov2020 7(a)"
+    ]
+   },
+   {
+    "slip": "Using the $n$th term when the question asks about a total",
+    "fix": "Look for “total” or “altogether”, then use $S_n$. Check that the answer is sensible.",
+    "refs": [
+     "p1-jun2019 4(b)",
+     "p1-jun2023 11(d)(i)",
+     "p1-specimen 7(a)",
+     "p2-jun2022 4"
+    ]
+   },
+   {
+    "slip": "Taking the number in front of the power as the first term",
+    "fix": "Put $n=1$ and write out two terms.",
+    "refs": [
+     "p1-jun2019 7",
+     "p1-jun2023 11(d)(i)"
+    ]
+   },
+   {
+    "slip": "Using $0.07$ or $1.07$ for a fall of 7%",
+    "fix": "93% is kept, so $r=0.93$.",
+    "refs": [
+     "p2-jun2022 4"
+    ]
+   },
+   {
+    "slip": "Checking only one term when asked for the “first”",
+    "fix": "Show the term before it as well.",
+    "refs": [
+     "p1-jun2018 7(i)"
+    ]
+   },
+   {
+    "slip": "Forgetting to turn the inequality round",
+    "fix": "$\\ln r$ is negative when $0<r<1$. Dividing by it reverses the sign.",
+    "refs": [
+     "p1-jun2019 7",
+     "p1-jun2018 7(i)"
+    ]
+   },
+   {
+    "slip": "Treating a middle term as the first or last term",
+    "fix": "Write $a$, $u_n$ or $l$ next to each number you are given.",
+    "refs": [
+     "p2-nov2021 3",
+     "p1-jun2025 3(b)"
+    ]
+   },
+   {
+    "slip": "Reading terms such as the 1st, 4th and 6th as three neighbours",
+    "fix": "Count the steps between the positions.",
+    "refs": [
+     "p3-jun2023 6(a)"
+    ]
+   },
+   {
+    "slip": "Giving a second answer without rejecting it",
+    "fix": "Test each value in $|r|<1$, and write the reason.",
+    "refs": [
+     "p1-jun2024 10",
+     "p3-jun2022 4(b)"
+    ]
+   },
+   {
+    "slip": "Using $+d$ for an AP in reverse",
+    "fix": "It counts down, so its common difference is $-d$.",
+    "refs": [
+     "p2-jun2024 7(a)"
+    ]
+   },
+   {
+    "slip": "Using an AP or GP formula on a periodic sequence",
+    "fix": "Add one block and count blocks.",
+    "refs": [
+     "p1-jun2024 4(c)"
+    ]
+   },
+   {
+    "slip": "Adding an extra, wrong word to a description",
+    "fix": "Give one correct description and stop.",
+    "refs": [
+     "p1-jun2025 3(a)(ii)",
+     "p1-jun2024 4(b)"
+    ]
+   },
+   {
+    "slip": "Multiplying the number into the power, so $400\\times0.7^n$ becomes $280^n$",
+    "fix": "Only the $r$ is raised to the power. Keep the two apart.",
+    "refs": [
+     "p1-specimen 7(b)",
+     "p1-jun2019 7"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A GP has second term 20 and third term 15. You want the sum to infinity. What do you do first?",
+   "options": [
+    "Work out $\\frac{20}{1-0.75}$",
+    "Work out $20-15$",
+    "Find $r=\\frac{15}{20}$, then $a=20\\div r$",
+    "Find $r=\\frac{20}{15}$"
+   ],
+   "right": 2,
+   "why": "$a$ must be the first term. $r=\\frac34$, so $a=\\frac{80}{3}$.",
+   "wrong": {
+    "0": "20 is the second term. This leaves out the first.",
+    "1": "Subtracting is for an AP. A GP needs a ratio.",
+    "3": "That is upside down. Divide a term by the one before it."
+   }
+  },
+  {
+   "q": "A worker earns £21 000 in year 1, and £900 more each year. When do the total earnings pass £400 000? What do you write first?",
+   "options": [
+    "$21\\,000+900(n-1)>400\\,000$",
+    "$\\frac n2\\{42\\,000+900(n-1)\\}>400\\,000$",
+    "$\\frac n2\\{21\\,000+900(n-1)\\}>400\\,000$",
+    "$21\\,000\\times900^{n-1}>400\\,000$"
+   ],
+   "right": 1,
+   "why": "“Total” means $S_n$, and equal rises mean an AP.",
+   "wrong": {
+    "0": "This is the pay in one year, not the total.",
+    "2": "The bracket needs $2a$, not $a$.",
+    "3": "£900 is added each year. It is not a multiplier."
+   }
+  },
+  {
+   "q": "$u_n=50\\times0.9^n$. You want $\\displaystyle\\sum_{n=1}^{20}u_n$. What are $a$ and $r$?",
+   "options": [
+    "$a=50$, $r=0.9$",
+    "$a=45$, $r=0.9$",
+    "$a=45$, $r=0.1$",
+    "$a=50$, $r=0.1$"
+   ],
+   "right": 1,
+   "why": "Put $n=1$: $50\\times0.9=45$.",
+   "wrong": {
+    "0": "50 would be the term with $n=0$, and the sum starts at $n=1$.",
+    "2": "Each term is multiplied by $0.9$, so $r=0.9$.",
+    "3": "Neither value fits. Write out the first two terms."
+   }
+  },
+  {
+   "q": "Terms 2, 3 and 6 of an AP are neighbouring terms of a GP. What do you write first?",
+   "options": [
+    "$a+d,\\ a+2d,\\ a+5d$",
+    "$a+2d,\\ a+3d,\\ a+6d$",
+    "$a,\\ ar,\\ ar^2$ for terms 2, 3 and 6 of the AP",
+    "$a,\\ a+d,\\ a+2d$"
+   ],
+   "right": 0,
+   "why": "Term $n$ has $n-1$ steps. Then set the two ratios equal.",
+   "wrong": {
+    "1": "One step too many in each.",
+    "2": "That does not use the AP at all, so there is no link to $d$.",
+    "3": "Those are terms 1, 2 and 3."
+   }
+  },
+  {
+   "q": "The block $3,1,-2,4$ repeats for ever. You want the sum of the first 50 terms. What do you do first?",
+   "options": [
+    "Use $\\frac n2(a+l)$",
+    "Use $\\frac{a(1-r^n)}{1-r}$",
+    "Work out $50\\times3$",
+    "Add one block and work out how many blocks fit into 50"
+   ],
+   "right": 3,
+   "why": "One block adds to 6. $50=12\\times4+2$, so the sum is $12\\times6+3+1=76$.",
+   "wrong": {
+    "0": "It is not an AP. The steps are not equal.",
+    "1": "It is not a GP. The ratios are not equal.",
+    "2": "The terms are not all 3."
+   }
+  },
+  {
+   "q": "You reach $0.8^n<0.02$. What do you do next?",
+   "options": [
+    "Divide $0.02$ by $0.8$",
+    "Write $n\\ln0.8<\\ln0.02$",
+    "Write $n<\\frac{\\ln0.02}{\\ln0.8}$",
+    "Write $n<\\ln0.02-\\ln0.8$"
+   ],
+   "right": 1,
+   "why": "Then divide by $\\ln0.8$, which is negative, so the sign turns round: $n>17.5\\ldots$",
+   "wrong": {
+    "0": "$0.8^n$ is a power, not $0.8n$.",
+    "2": "$\\ln0.8$ is negative, so the sign must turn round.",
+    "3": "The power comes down as a multiplier, so you divide."
+   }
+  },
+  {
+   "q": "A GP question gives $r=3$ or $r=-0.4$ and says the series converges. What do you do?",
+   "options": [
+    "Reject $r=-0.4$, because it is negative",
+    "Find both sums and give two answers",
+    "Reject $r=3$, because $|3|>1$",
+    "Reject $r=3$, because it is a whole number"
+   ],
+   "right": 2,
+   "why": "A series converges only if $|r|<1$. $|-0.4|=0.4<1$, so that one stays.",
+   "wrong": {
+    "0": "Negative ratios are allowed. Only the size matters.",
+    "1": "With $r=3$ there is no sum to infinity.",
+    "3": "It is the right ratio to reject, but this reason earns nothing."
+   }
+  },
+  {
+   "q": "A salary falls by 8% each year. You want year 6. What do you write?",
+   "options": [
+    "$a\\times0.08^5$",
+    "$a\\times0.92^6$",
+    "$a-5\\times0.08$",
+    "$a\\times0.92^5$"
+   ],
+   "right": 3,
+   "why": "92% is kept each time, and year 6 has had 5 falls.",
+   "wrong": {
+    "0": "8% is what is lost, not what is kept.",
+    "1": "Year 1 has had no fall, so there are only 5.",
+    "2": "A percentage change multiplies. It does not subtract a fixed number."
+   }
+  },
+  {
+   "q": "Show that the ninth term of a decreasing GP is the first below 50. What do you work out?",
+   "options": [
+    "Only $u_9$",
+    "$S_9$",
+    "$u_8$ and $u_9$",
+    "$u_9$ and $u_{10}$"
+   ],
+   "right": 2,
+   "why": "$u_8>50$ and $u_9<50$, and the terms are decreasing. So the ninth is the first.",
+   "wrong": {
+    "0": "It shows that the ninth is below 50, but not that it is the first.",
+    "1": "That is a total, not a term.",
+    "3": "Both are below 50, so neither shows where the terms cross it."
+   }
+  },
+  {
+   "q": "You want $\\displaystyle\\sum_{r=8}^{30}u_r$ and have a formula for $S_n$. What do you write?",
+   "options": [
+    "$S_{30}-S_8$",
+    "$S_{30}-S_7$",
+    "$S_{22}$",
+    "$S_{30}\\div S_7$"
+   ],
+   "right": 1,
+   "why": "Take away terms 1 to 7. Term 8 is wanted.",
+   "wrong": {
+    "0": "This also takes away $u_8$.",
+    "2": "That adds the first 22 terms.",
+    "3": "Removing terms is subtracting, not dividing."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "$n$th term of an AP",
+   "back": "$a+(n-1)d$",
+   "status": "learn"
+  },
+  {
+   "front": "$n$th term of a GP",
+   "back": "$ar^{n-1}$",
+   "status": "learn"
+  },
+  {
+   "front": "Sum of an AP",
+   "back": "$\\frac12n(a+l)=\\frac12n\\{2a+(n-1)d\\}$",
+   "status": "given"
+  },
+  {
+   "front": "Sum of a GP",
+   "back": "$\\dfrac{a(1-r^n)}{1-r}$",
+   "status": "given"
+  },
+  {
+   "front": "Sum to infinity",
+   "back": "$\\dfrac{a}{1-r}$, only for $|r|<1$",
+   "status": "given"
+  },
+  {
+   "front": "When does a geometric series converge?",
+   "back": "When $|r|<1$, which is $-1<r<1$",
+   "status": "learn"
+  },
+  {
+   "front": "Test for three terms $p,q,s$ in an AP",
+   "back": "$q-p=s-q$",
+   "status": "derive"
+  },
+  {
+   "front": "Test for three terms $p,q,s$ in a GP",
+   "back": "$\\dfrac qp=\\dfrac sq$, so $q^2=ps$",
+   "status": "derive"
+  },
+  {
+   "front": "Increasing sequence",
+   "back": "$u_{n+1}>u_n$ for every $n$",
+   "status": "learn"
+  },
+  {
+   "front": "Periodic sequence",
+   "back": "The terms repeat in a fixed block. Its length is the period.",
+   "status": "learn"
+  },
+  {
+   "front": "Sequence and series",
+   "back": "A sequence is a list. A series is the terms added up.",
+   "status": "learn"
+  },
+  {
+   "front": "How do you prove the AP sum?",
+   "back": "Write it forwards and backwards. Each column adds to $a+l$, and there are $n$ columns.",
+   "status": "derive"
+  },
+  {
+   "front": "How do you prove the GP sum?",
+   "back": "Write $S_n$ and $rS_n$, then subtract. Only $a-ar^n$ is left.",
+   "status": "derive"
+  },
+  {
+   "front": "A fall of 12% each time: $r$",
+   "back": "$0.88$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\displaystyle\\sum_{r=m}^{n}u_r$ from $S_n$",
+   "back": "$S_n-S_{m-1}$, with $n-m+1$ terms",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 7(i)": [
+   "model",
+   "gp"
+  ],
+  "p1-jun2018 7(ii)": [
+   "gpsum"
+  ],
+  "p1-jun2018 7(iii)": [
+   "model"
+  ],
+  "p1-jun2019 4(a)": [
+   "ap",
+   "model"
+  ],
+  "p1-jun2019 4(b)": [
+   "apsum"
+  ],
+  "p1-jun2019 4(c)": [
+   "model"
+  ],
+  "p1-jun2019 7": [
+   "infinity",
+   "sigma"
+  ],
+  "p1-jun2023 11(d)(i)": [
+   "gpsum",
+   "model"
+  ],
+  "p1-jun2024 4(a)": [
+   "rules"
+  ],
+  "p1-jun2024 4(b)": [
+   "behaviour"
+  ],
+  "p1-jun2024 4(c)": [
+   "sigma"
+  ],
+  "p1-jun2024 10": [
+   "infinity"
+  ],
+  "p1-jun2025 3(a)(i)": [
+   "rules"
+  ],
+  "p1-jun2025 3(a)(ii)": [
+   "behaviour"
+  ],
+  "p1-jun2025 3(b)": [
+   "gp",
+   "infinity"
+  ],
+  "p1-nov2020 7(a)": [
+   "ap",
+   "gp"
+  ],
+  "p1-nov2020 7(b)": [
+   "model"
+  ],
+  "p1-nov2020 7(c)": [
+   "rules",
+   "model"
+  ],
+  "p1-nov2020 7(d)(i)": [
+   "model"
+  ],
+  "p1-nov2020 7(d)(ii)": [
+   "model"
+  ],
+  "p1-specimen 7(a)": [
+   "apsum"
+  ],
+  "p1-specimen 7(b)": [
+   "gpsum"
+  ],
+  "p1-specimen 7(c)": [
+   "apsum"
+  ],
+  "p1-specimen 7(d)": [
+   "model",
+   "infinity"
+  ],
+  "p2-jun2018 12(v)": [
+   "prob"
+  ],
+  "p2-jun2022 4": [
+   "gpsum"
+  ],
+  "p2-jun2024 7(a)": [
+   "ap"
+  ],
+  "p2-jun2024 7(b)": [
+   "ap"
+  ],
+  "p2-jun2025 7(a)(i)": [
+   "mixed"
+  ],
+  "p2-jun2025 7(a)(ii)": [
+   "mixed"
+  ],
+  "p2-jun2025 7(b)": [
+   "mixed"
+  ],
+  "p2-jun2026 3(a)(i)": [
+   "apsum"
+  ],
+  "p2-jun2026 3(a)(ii)": [
+   "ap"
+  ],
+  "p2-jun2026 3(b)(i)": [
+   "gp"
+  ],
+  "p2-jun2026 3(b)(ii)": [
+   "gp"
+  ],
+  "p2-jun2026 3(b)(iii)": [
+   "gpsum"
+  ],
+  "p2-nov2020 3(a)(ii)": [
+   "rules"
+  ],
+  "p2-nov2020 3(b)": [
+   "infinity"
+  ],
+  "p2-nov2020 3(c)": [
+   "infinity"
+  ],
+  "p2-nov2020 13(b)": [
+   "prob"
+  ],
+  "p2-nov2021 3": [
+   "apsum"
+  ],
+  "p2-specimen 14(b)": [
+   "prob",
+   "apsum"
+  ],
+  "p3-jun2022 4(a)": [
+   "mixed"
+  ],
+  "p3-jun2022 4(b)": [
+   "mixed",
+   "infinity"
+  ],
+  "p3-jun2023 6(a)": [
+   "ap"
+  ],
+  "p3-jun2023 6(b)": [
+   "apsum"
+  ],
+  "p3-nov2021 3": [
+   "mixed",
+   "behaviour"
+  ]
+ }
+}

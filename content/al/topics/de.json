@@ -1,0 +1,1872 @@
+{
+ "id": "de",
+ "title": "Differential equations",
+ "intro": "Often you know how fast something changes before you know the thing itself. A differential equation says how fast. This page shows how to turn words into one, how to solve it, and how to say what the answer means.",
+ "before": [
+  {
+   "topic": "int",
+   "what": "Integrating, and using a point to find $c$."
+  },
+  {
+   "topic": "intmethods",
+   "what": "All the methods, and most of all $\\int\\frac1{ax+b}\\,\\mathrm{d}x$ and partial fractions."
+  },
+  {
+   "topic": "logs",
+   "what": "The log laws, and $\\mathrm{e}^{\\ln a}=a$."
+  },
+  {
+   "topic": "diffrules",
+   "what": "The chain rule for connected rates of change."
+  }
+ ],
+ "sections": [
+  {
+   "id": "meaning",
+   "title": "What a differential equation is",
+   "codes": [
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An ordinary equation such as $2x+1=7$ asks for a number. A differential equation asks for a function. For example, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x$ asks which functions have gradient $2x$. The answer is $y=x^2+c$."
+    },
+    {
+     "k": "text",
+     "t": "Usually the right-hand side contains $y$ as well. Take $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2y$. It says that the gradient at each point is twice the height at that point. So the higher the curve gets, the faster it climbs."
+    },
+    {
+     "k": "def",
+     "term": "Differential equation",
+     "t": "An equation that contains a derivative, such as $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. It is called first order when the only derivative in it is $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$."
+    },
+    {
+     "k": "def",
+     "term": "Solution",
+     "t": "A function that makes the equation true for every $x$ in its range of values."
+    },
+    {
+     "k": "def",
+     "term": "General solution",
+     "t": "The solution with a constant $c$ still in it. It stands for a whole family of curves."
+    },
+    {
+     "k": "def",
+     "term": "Particular solution",
+     "t": "The one member of the family that fits a known fact, such as $y=2$ when $x=0$. That fact is often called an initial condition."
+    },
+    {
+     "k": "example",
+     "title": "Checking a solution",
+     "q": "Show that $y=3\\mathrm{e}^{2x}-1$ satisfies $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2y+2$.",
+     "start": "You do not need to solve anything. Work out each side separately and compare.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=6\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "Left side: differentiate."
+      },
+      {
+       "w": "2y+2=2(3\\mathrm{e}^{2x}-1)+2=6\\mathrm{e}^{2x}",
+       "kind": "math",
+       "why": "Right side: put in the formula for $y$."
+      },
+      {
+       "w": "The two sides are equal for every $x$, so it is a solution.",
+       "kind": "text",
+       "why": "Finish with a sentence that says what you have shown."
+      }
+     ],
+     "answer": "Both sides equal $6\\mathrm{e}^{2x}$",
+     "check": "You can check any solution you find in this way."
+    },
+    {
+     "k": "text",
+     "t": "Your first question is always the same: what is on the right-hand side? If there is no $y$, integrate directly. If there is a $y$, you need the method called separating the variables."
+    }
+   ]
+  },
+  {
+   "id": "direct",
+   "title": "When you can integrate straight away",
+   "codes": [
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the rate depends only on the variable you differentiate with respect to, integrate once. Then use the known fact to find $c$."
+    },
+    {
+     "k": "example",
+     "title": "A rate that depends on time",
+     "q": "The height $h$ metres of a plant after $t$ years satisfies $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=\\dfrac6{(2t+1)^2}$. It is 1 m tall at the start. Find $h$ in terms of $t$.",
+     "start": "There is no $h$ on the right. So integrate with respect to $t$.",
+     "lines": [
+      {
+       "w": "h=\\int6(2t+1)^{-2}\\,\\mathrm{d}t=-\\dfrac3{2t+1}+c",
+       "kind": "math",
+       "why": "Divide 6 by the new power, $-1$, and by the gradient, 2."
+      },
+      {
+       "w": "1=-3+c\\ \\Rightarrow\\ c=4",
+       "kind": "math",
+       "why": "$h=1$ when $t=0$."
+      },
+      {
+       "w": "h=4-\\dfrac3{2t+1}",
+       "kind": "math",
+       "why": "Put $c$ back in."
+      }
+     ],
+     "answer": "$h=4-\\dfrac3{2t+1}$",
+     "check": "At $t=0$: $4-3=1$. Differentiate to get $6(2t+1)^{-2}$."
+    },
+    {
+     "k": "text",
+     "t": "The easiest case is a constant rate. Suppose the depth of a pool falls at a constant rate, from 90 cm to 72 cm in 6 minutes. Then $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-k$, so $h=90-kt$. The second fact gives $72=90-6k$, so $k=3$ and $h=90-3t$. A constant rate always gives a straight-line graph."
+    }
+   ]
+  },
+  {
+   "id": "separate",
+   "title": "Separating the variables",
+   "codes": [
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Take $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y^2}{x^3}$. You cannot integrate the right side with respect to $x$, because $y$ changes with $x$ and you do not know how. So move everything with $y$ to the side with the derivative."
+    },
+    {
+     "k": "derive",
+     "title": "Why you can integrate each side with its own letter",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{f}(x)\\,\\mathrm{g}(y)",
+       "kind": "math",
+       "why": "The right side is a function of $x$ times a function of $y$. The method needs this."
+      },
+      {
+       "w": "\\dfrac1{\\mathrm{g}(y)}\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{f}(x)",
+       "kind": "math",
+       "why": "Divide by $\\mathrm{g}(y)$. This is allowed where $\\mathrm{g}(y)$ is not 0."
+      },
+      {
+       "w": "\\int\\dfrac1{\\mathrm{g}(y)}\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\,\\mathrm{d}x=\\int\\mathrm{f}(x)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Integrate both sides with respect to $x$."
+      },
+      {
+       "w": "\\int\\dfrac1{\\mathrm{g}(y)}\\,\\mathrm{d}y=\\int\\mathrm{f}(x)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Changing the variable from $x$ to $y$ turns $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\,\\mathrm{d}x$ into $\\mathrm{d}y$. This is the substitution rule."
+      }
+     ]
+    },
+    {
+     "k": "beyond",
+     "t": "In practice people write $\\mathrm{d}y$ and $\\mathrm{d}x$ on separate sides, as if $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ were a fraction. It is not a fraction here. It is a limit. The shortcut gives the right answer because of the substitution rule above."
+    },
+    {
+     "k": "steps",
+     "title": "Separate and solve",
+     "items": [
+      "Factorise the right side if you need to, so that it is an $x$ part times a $y$ part.",
+      "Move the $y$ part to the $y$ side by dividing. Keep $\\mathrm{d}y$ and $\\mathrm{d}x$ on top.",
+      "Integrate both sides. Put one $+c$ on the $x$ side.",
+      "Use the known fact to find $c$ straight away, before you rearrange.",
+      "Make $y$ the subject if the question asks for $y$.",
+      "Check that your answer fits the known fact."
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Factorising matters. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=xy+2x$ does not look separable, but $xy+2x=x(y+2)$, so it is. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x+y$ is not a product of two such parts, so this method does not work on it."
+    },
+    {
+     "k": "example",
+     "title": "Powers on both sides",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y^2}{x^3}$ for $x>0$, given that $y=1$ when $x=1$. Give $y$ in terms of $x$.",
+     "start": "It is $\\frac1{x^3}$ times $y^2$. Divide both sides by $y^2$.",
+     "lines": [
+      {
+       "w": "\\int y^{-2}\\,\\mathrm{d}y=\\int x^{-3}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "$y$ on one side, $x$ on the other.",
+       "mark": "M1"
+      },
+      {
+       "w": "-\\dfrac1y=-\\dfrac1{2x^2}+c",
+       "kind": "math",
+       "why": "Power rule on both sides.",
+       "mark": "A1 A1"
+      },
+      {
+       "w": "-1=-\\tfrac12+c\\ \\Rightarrow\\ c=-\\tfrac12",
+       "kind": "math",
+       "why": "Put in $x=1$, $y=1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac1y=\\dfrac1{2x^2}+\\dfrac12",
+       "kind": "math",
+       "why": "Multiply everything by $-1$."
+      },
+      {
+       "w": "\\dfrac1y=\\dfrac{1+x^2}{2x^2}",
+       "kind": "math",
+       "why": "Make the right side one fraction before you turn it over.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=\\dfrac{2x^2}{1+x^2}",
+       "kind": "math",
+       "why": "Now turn both sides over.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=\\dfrac{2x^2}{1+x^2}$",
+     "check": "At $x=1$: $\\frac22=1$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\dfrac1y=\\dfrac1{2x^2}+\\dfrac12\\ \\Rightarrow\\ y=2x^2+2$",
+     "right": "Combine into one fraction first, then turn it over",
+     "why": "You cannot turn over a sum term by term. $\\frac12+\\frac12=1$, but $2+2=4$."
+    },
+    {
+     "k": "example",
+     "title": "A square root",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x\\sqrt y$, given that $y=9$ when $x=0$.",
+     "start": "Divide by $\\sqrt y$, which is $y^{\\frac12}$.",
+     "lines": [
+      {
+       "w": "\\int y^{-\\frac12}\\,\\mathrm{d}y=\\int4x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Dividing by $\\sqrt y$ gives the power $-\\frac12$."
+      },
+      {
+       "w": "2\\sqrt y=2x^2+c",
+       "kind": "math",
+       "why": "Dividing by $\\frac12$ gives the 2."
+      },
+      {
+       "w": "6=0+c\\ \\Rightarrow\\ c=6",
+       "kind": "math",
+       "why": "$2\\sqrt9=6$."
+      },
+      {
+       "w": "\\sqrt y=x^2+3",
+       "kind": "math",
+       "why": "Divide every term by 2."
+      },
+      {
+       "w": "y=(x^2+3)^2",
+       "kind": "math",
+       "why": "Square the whole of each side."
+      }
+     ],
+     "answer": "$y=(x^2+3)^2$",
+     "check": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2(x^2+3)\\times2x=4x\\sqrt y$, and $y=9$ at $x=0$."
+    },
+    {
+     "k": "example",
+     "title": "Choosing the sign of a root",
+     "q": "Solve $y\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x+1$, given that $y=-3$ when $x=0$. Give $y$ in terms of $x$.",
+     "start": "The $y$ is already on the correct side.",
+     "lines": [
+      {
+       "w": "\\int y\\,\\mathrm{d}y=\\int(x+1)\\,\\mathrm{d}x\\ \\Rightarrow\\ \\tfrac12y^2=\\tfrac12x^2+x+c",
+       "kind": "math",
+       "why": "Integrate both sides."
+      },
+      {
+       "w": "\\tfrac92=c",
+       "kind": "math",
+       "why": "Put in $x=0$, $y=-3$."
+      },
+      {
+       "w": "y^2=x^2+2x+9",
+       "kind": "math",
+       "why": "Multiply every term by 2, including $c$."
+      },
+      {
+       "w": "y=-\\sqrt{x^2+2x+9}",
+       "kind": "math",
+       "why": "A square root gives $\\pm$. $y$ is $-3$ at the start, so take the negative one."
+      }
+     ],
+     "answer": "$y=-\\sqrt{x^2+2x+9}$",
+     "check": "At $x=0$: $-\\sqrt9=-3$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$y^2=x^2+9\\ \\Rightarrow\\ y=x+3$",
+     "right": "$y=\\sqrt{x^2+9}$ or $y=-\\sqrt{x^2+9}$",
+     "why": "A square root does not split over a sum."
+    },
+    {
+     "k": "text",
+     "t": "If a question asks only for an equation connecting $x$ and $y$, you can stop before making $y$ the subject. Tidy it into the form asked for."
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "When the y side gives a logarithm",
+   "codes": [
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The most common equation in the exam is $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=ky$. The rate is proportional to the amount. Dividing by $y$ gives $\\int\\frac1y\\,\\mathrm{d}y$, which is a log."
+    },
+    {
+     "k": "derive",
+     "title": "Why the constant ends up multiplying",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1y\\,\\mathrm{d}y=\\int k\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate."
+      },
+      {
+       "w": "\\ln|y|=kx+c",
+       "kind": "math",
+       "why": "Integrate."
+      },
+      {
+       "w": "|y|=\\mathrm{e}^{kx+c}=\\mathrm{e}^c\\times\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "Undo the log. Adding powers means multiplying."
+      },
+      {
+       "w": "y=A\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "$A$ is $\\mathrm{e}^c$ or $-\\mathrm{e}^c$, whichever sign $y$ has. Either way it is a constant."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Rate proportional to amount",
+     "tex": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=ky\\ \\Rightarrow\\ y=A\\mathrm{e}^{kx}",
+     "t": "$A$ is the value of $y$ when $x=0$. In an exam, show the steps unless you are told to state it.",
+     "status": "derive"
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\ln y=kx+c\\ \\Rightarrow\\ y=\\mathrm{e}^{kx}+\\mathrm{e}^c$",
+     "right": "$y=\\mathrm{e}^{kx+c}=A\\mathrm{e}^{kx}$",
+     "why": "$\\mathrm{e}$ is raised to the whole right-hand side. A sum in the power becomes a product."
+    },
+    {
+     "k": "text",
+     "t": "If you have several logs, write the constant as $\\ln A$. Then everything joins into one log. $\\ln y=2\\ln x+\\ln A$ gives $\\ln y=\\ln(Ax^2)$, so $y=Ax^2$."
+    },
+    {
+     "k": "example",
+     "title": "A log on each side",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{3y}{x+2}$ for $x>-2$, given that $y=4$ when $x=0$.",
+     "start": "It is $y$ times $\\frac3{x+2}$. Both sides give logs.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1y\\,\\mathrm{d}y=\\int\\dfrac3{x+2}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\ln y=3\\ln(x+2)+\\ln A",
+       "kind": "math",
+       "why": "$y$ starts at 4 and $x+2>0$, so no modulus is needed.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=A(x+2)^3",
+       "kind": "math",
+       "why": "$3\\ln(x+2)=\\ln(x+2)^3$, then combine.",
+       "mark": "M1"
+      },
+      {
+       "w": "4=8A\\ \\Rightarrow\\ A=\\tfrac12",
+       "kind": "math",
+       "why": "Put in $x=0$, $y=4$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=\\tfrac12(x+2)^3",
+       "kind": "math",
+       "why": "Write the full answer.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=\\frac12(x+2)^3$",
+     "check": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac32(x+2)^2$, and $\\dfrac{3y}{x+2}=\\frac32(x+2)^2$."
+    },
+    {
+     "k": "text",
+     "t": "Now an equation such as $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=6-2y$. The right side is $-2(y-3)$. Factorising like this makes the signs easier. Then you must think about whether $y-3$ is positive or negative, because the log of a negative number does not exist."
+    },
+    {
+     "k": "example",
+     "title": "Being careful with the modulus",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=6-2y$, given that $y=10$ when $t=0$.",
+     "start": "Factorise the right side as $-2(y-3)$. Then divide by $y-3$ only.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1{y-3}\\,\\mathrm{d}y=\\int-2\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Separate. The $-2$ can stay on the $t$ side.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\ln|y-3|=-2t+c",
+       "kind": "math",
+       "why": "Integrate.",
+       "mark": "A1"
+      },
+      {
+       "w": "$y-3=7$ at the start, and it never reaches 0. So $y-3>0$ and the modulus can go.",
+       "kind": "text",
+       "why": "If $y$ were 3 the rate would be 0, so $y$ gets close to 3 but does not cross it.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\ln7=0+c",
+       "kind": "math",
+       "why": "Put in $t=0$, $y=10$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y-3=\\mathrm{e}^{-2t+\\ln7}=7\\mathrm{e}^{-2t}",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{\\ln7}=7$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=3+7\\mathrm{e}^{-2t}",
+       "kind": "math",
+       "why": "Add 3 last.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=3+7\\mathrm{e}^{-2t}$",
+     "check": "At $t=0$: $3+7=10$. $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=-14\\mathrm{e}^{-2t}$ and $6-2y=-14\\mathrm{e}^{-2t}$."
+    },
+    {
+     "k": "graph",
+     "title": "A family of solutions",
+     "t": "Every curve here is $y=3+A\\mathrm{e}^{-2t}$, a solution of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=6-2y$. Drag $A$, which sets the start value $3+A$. Above 3 the curves fall, below 3 they rise, and none of them crosses the dashed line.",
+     "x": [
+      -0.1,
+      3
+     ],
+     "y": [
+      -3,
+      11
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "A",
+       "min": -5,
+       "max": 7,
+       "step": 1,
+       "value": 7
+      }
+     ],
+     "curves": [
+      {
+       "y": "3+a*exp(-2*x)",
+       "from": "0",
+       "to": "3"
+      },
+      {
+       "y": "3",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "3+a",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "start value",
+       "value": "3+a"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If $y$ starts below 3, then $y-3$ is negative and $|y-3|=3-y$. Use $\\ln(3-y)$ all the way through. For a start of $y=1$ this gives $3-y=2\\mathrm{e}^{-2t}$, so $y=3-2\\mathrm{e}^{-2t}$."
+    }
+   ]
+  },
+  {
+   "id": "harder",
+   "title": "When one side is hard to integrate",
+   "codes": [
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Separating is the same every time. The marks are then in the integration. Treat each side as its own question, and choose the method as you did on the Integration methods page."
+    },
+    {
+     "k": "example",
+     "title": "Partial fractions in x",
+     "q": "Solve $(x-1)(x+2)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3y$ for $x>1$, given that $y=1$ when $x=2$.",
+     "start": "Divide by $y$ and by both brackets. The $x$ side then needs partial fractions.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1y\\,\\mathrm{d}y=\\int\\dfrac3{(x-1)(x+2)}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac3{(x-1)(x+2)}=\\dfrac1{x-1}-\\dfrac1{x+2}",
+       "kind": "math",
+       "why": "$3=A(x+2)+B(x-1)$. $x=1$ gives $A=1$ and $x=-2$ gives $B=-1$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\ln y=\\ln(x-1)-\\ln(x+2)+\\ln A",
+       "kind": "math",
+       "why": "All positive, because $x>1$ and $y$ starts at 1.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "y=\\dfrac{A(x-1)}{x+2}",
+       "kind": "math",
+       "why": "Combine the logs.",
+       "mark": "M1"
+      },
+      {
+       "w": "1=\\dfrac A4\\ \\Rightarrow\\ A=4",
+       "kind": "math",
+       "why": "Put in $x=2$, $y=1$.",
+       "mark": "M1"
+      },
+      {
+       "w": "y=\\dfrac{4(x-1)}{x+2}",
+       "kind": "math",
+       "why": "Full answer.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$y=\\dfrac{4(x-1)}{x+2}$",
+     "check": "At $x=2$: $\\frac44=1$."
+    },
+    {
+     "k": "text",
+     "t": "If the bottom is a cubic that is not factorised, factorise it first. Find a root with the factor theorem, divide, then factorise the quadratic."
+    },
+    {
+     "k": "example",
+     "title": "Partial fractions in the other variable",
+     "q": "A population of $P$ thousand satisfies $\\dfrac{\\mathrm{d}P}{\\mathrm{d}t}=\\dfrac{P(8-P)}{16}$, and $P=2$ when $t=0$. Show that $P=\\dfrac8{1+3\\mathrm{e}^{-\\frac t2}}$.",
+     "start": "The right side has $P$ only. So all of it goes to the $P$ side.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac{16}{P(8-P)}\\,\\mathrm{d}P=\\int1\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Separate. The 16 could go on either side."
+      },
+      {
+       "w": "\\dfrac{16}{P(8-P)}=\\dfrac2P+\\dfrac2{8-P}",
+       "kind": "math",
+       "why": "$16=A(8-P)+BP$. $P=0$ gives $A=2$ and $P=8$ gives $B=2$."
+      },
+      {
+       "w": "2\\ln P-2\\ln(8-P)=t+c",
+       "kind": "math",
+       "why": "The minus sign comes from the gradient of $8-P$. $P$ starts between 0 and 8 and stays there, so no modulus is needed."
+      },
+      {
+       "w": "2\\ln2-2\\ln6=c\\ \\Rightarrow\\ c=-2\\ln3",
+       "kind": "math",
+       "why": "Put in $t=0$, $P=2$. $\\ln2-\\ln6=\\ln\\frac13=-\\ln3$."
+      },
+      {
+       "w": "\\ln\\dfrac{3P}{8-P}=\\tfrac12t",
+       "kind": "math",
+       "why": "Divide by 2 and collect the logs on one side."
+      },
+      {
+       "w": "3P=(8-P)\\mathrm{e}^{\\frac t2}",
+       "kind": "math",
+       "why": "Undo the log, then multiply by $8-P$."
+      },
+      {
+       "w": "P\\left(3+\\mathrm{e}^{\\frac t2}\\right)=8\\mathrm{e}^{\\frac t2}",
+       "kind": "math",
+       "why": "Collect the $P$ terms and factorise."
+      },
+      {
+       "w": "P=\\dfrac{8\\mathrm{e}^{\\frac t2}}{3+\\mathrm{e}^{\\frac t2}}=\\dfrac8{1+3\\mathrm{e}^{-\\frac t2}}",
+       "kind": "math",
+       "why": "Divide top and bottom by $\\mathrm{e}^{\\frac t2}$ to reach the printed form."
+      }
+     ],
+     "answer": "As printed",
+     "check": "At $t=0$: $\\frac8{1+3}=2$."
+    },
+    {
+     "k": "example",
+     "title": "Parts on one side, a trig integral on the other",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x\\mathrm{e}^x\\cos^2y$, given that $y=\\dfrac\\pi4$ when $x=0$. Give your answer in the form $\\tan y=\\mathrm{f}(x)$.",
+     "start": "Divide by $\\cos^2y$. Remember that $\\frac1{\\cos^2y}=\\sec^2y$.",
+     "lines": [
+      {
+       "w": "\\int\\sec^2y\\,\\mathrm{d}y=\\int x\\mathrm{e}^x\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate. $\\sec^2y$ is a standard integral."
+      },
+      {
+       "w": "\\tan y=x\\mathrm{e}^x-\\mathrm{e}^x+c",
+       "kind": "math",
+       "why": "Parts on the right, with $u=x$."
+      },
+      {
+       "w": "1=0-1+c\\ \\Rightarrow\\ c=2",
+       "kind": "math",
+       "why": "$\\tan\\frac\\pi4=1$ and $\\mathrm{e}^0=1$."
+      },
+      {
+       "w": "\\tan y=(x-1)\\mathrm{e}^x+2",
+       "kind": "math",
+       "why": "This is the form asked for, so stop."
+      }
+     ],
+     "answer": "$\\tan y=(x-1)\\mathrm{e}^x+2$",
+     "check": "Differentiate: $\\sec^2y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x\\mathrm{e}^x$."
+    },
+    {
+     "k": "example",
+     "title": "A sum inside the power",
+     "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y\\left(\\dfrac{2x}{x^2+1}-3\\right)$, given that $y=4$ when $x=0$.",
+     "start": "It is $y$ times a function of $x$. On the $x$ side, one top is the derivative of its bottom.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1y\\,\\mathrm{d}y=\\int\\left(\\dfrac{2x}{x^2+1}-3\\right)\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate."
+      },
+      {
+       "w": "\\ln y=\\ln(x^2+1)-3x+c",
+       "kind": "math",
+       "why": "Integrate each term. $x^2+1$ and $y$ are positive."
+      },
+      {
+       "w": "\\ln4=\\ln1-0+c\\ \\Rightarrow\\ c=\\ln4",
+       "kind": "math",
+       "why": "Put in $x=0$, $y=4$."
+      },
+      {
+       "w": "y=\\mathrm{e}^{\\ln(x^2+1)}\\times\\mathrm{e}^{-3x}\\times\\mathrm{e}^{\\ln4}",
+       "kind": "math",
+       "why": "A sum in the power becomes a product."
+      },
+      {
+       "w": "y=4(x^2+1)\\mathrm{e}^{-3x}",
+       "kind": "math",
+       "why": "$\\mathrm{e}^{\\ln a}=a$."
+      }
+     ],
+     "answer": "$y=4(x^2+1)\\mathrm{e}^{-3x}$",
+     "check": "At $x=0$: $4\\times1\\times1=4$."
+    },
+    {
+     "k": "table",
+     "head": [
+      "On the $y$ side after dividing",
+      "It becomes",
+      "Integral (add $c$)"
+     ],
+     "rows": [
+      [
+       "$\\dfrac1{\\mathrm{e}^{2y}}$",
+       "$\\mathrm{e}^{-2y}$",
+       "$-\\frac12\\mathrm{e}^{-2y}$"
+      ],
+      [
+       "$\\dfrac1{\\cos^2y}$",
+       "$\\sec^2y$",
+       "$\\tan y$"
+      ],
+      [
+       "$\\dfrac1{\\cot y}$",
+       "$\\tan y=\\dfrac{\\sin y}{\\cos y}$",
+       "$-\\ln|\\cos y|$"
+      ],
+      [
+       "$\\dfrac1{\\sqrt y}$",
+       "$y^{-\\frac12}$",
+       "$2\\sqrt y$"
+      ],
+      [
+       "$\\dfrac1{5-y}$",
+       "a linear bottom",
+       "$-\\ln|5-y|$"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "$\\frac12\\ln y=3x+c\\ \\Rightarrow\\ \\ln y=6x+c$, then using $c$ from the first line",
+     "right": "$\\ln y=6x+2c$. Multiply every term, or find $c$ before you rearrange",
+     "why": "If you have already found a value for $c$, it must be multiplied too."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Turning words into an equation",
+   "codes": [
+    "1.07t"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A “rate” with nothing else said means a rate of change with time. So the rate of change of $h$ is $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$. Then translate the sentence a piece at a time."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Words",
+      "Symbols"
+     ],
+     "rows": [
+      [
+       "the rate of increase of $N$ is…",
+       "$\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=\\dots$"
+      ],
+      [
+       "the rate of decrease of $N$ is…",
+       "$\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=-\\dots$"
+      ],
+      [
+       "proportional to $N$",
+       "$kN$"
+      ],
+      [
+       "inversely proportional to $N$",
+       "$\\dfrac kN$"
+      ],
+      [
+       "proportional to the square root of $h$",
+       "$k\\sqrt h$"
+      ],
+      [
+       "proportional to the difference between its temperature and the room at 20 °C",
+       "$k(\\theta-20)$"
+      ],
+      [
+       "the gradient of the tangent at $(x,y)$",
+       "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$"
+      ],
+      [
+       "the gradient of the line from $(a,b)$ to $(x,y)$",
+       "$\\dfrac{y-b}{x-a}$"
+      ],
+      [
+       "acceleration",
+       "$\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}$"
+      ],
+      [
+       "water flows in at 5 and out at $2h$",
+       "rate in $-$ rate out $=5-2h$"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The minus sign needs thought. If $k$ is positive, a quantity that goes down needs a minus sign: $\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=-kN$. You could leave the sign inside $k$ and write $\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=kN$. Then $k$ would come out negative. Both are right, but do not mix them."
+    },
+    {
+     "k": "example",
+     "title": "Finding the constant",
+     "q": "The depth $h$ cm of water in a tank falls at a rate proportional to the square of the depth. When $h=5$ the depth is falling at 0.2 cm per minute. Write down a differential equation for $h$.",
+     "start": "“Falls” makes the rate negative. “Proportional to the square” gives $kh^2$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-kh^2",
+       "kind": "math",
+       "why": "With $k>0$, the minus sign shows that $h$ goes down."
+      },
+      {
+       "w": "-0.2=-k\\times5^2",
+       "kind": "math",
+       "why": "“Falling at 0.2” means the rate is $-0.2$."
+      },
+      {
+       "w": "k=\\dfrac{0.2}{25}=\\dfrac1{125}",
+       "kind": "math",
+       "why": "Divide by 25."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-\\dfrac{h^2}{125}",
+       "kind": "math",
+       "why": "Write the finished equation."
+      }
+     ],
+     "answer": "$\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-\\dfrac{h^2}{125}$",
+     "check": "At $h=5$: $-\\frac{25}{125}=-0.2$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=0.2$ when the depth is falling at 0.2",
+     "right": "$\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-0.2$",
+     "why": "If you change the sign only at the end, some lines of your working are false. The derivative of something that goes down is negative from the first line."
+    },
+    {
+     "k": "example",
+     "title": "Words about gradients",
+     "q": "At each point $P(x,y)$ on a curve, with $x>0$ and $y>4$, the gradient of the tangent is half the gradient of the line from $(0,4)$ to $P$. The curve passes through $(4,10)$. Find its equation.",
+     "start": "Two gradients. One is $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, and the other comes from two points.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\tfrac12\\times\\dfrac{y-4}{x-0}",
+       "kind": "math",
+       "why": "“Is” becomes $=$. The line from $(0,4)$ to $P$ has gradient $\\frac{y-4}x$."
+      },
+      {
+       "w": "\\int\\dfrac1{y-4}\\,\\mathrm{d}y=\\int\\dfrac1{2x}\\,\\mathrm{d}x",
+       "kind": "math",
+       "why": "Separate."
+      },
+      {
+       "w": "\\ln(y-4)=\\tfrac12\\ln x+\\ln A",
+       "kind": "math",
+       "why": "$y>4$ and $x>0$, so no modulus is needed."
+      },
+      {
+       "w": "y-4=A\\sqrt x",
+       "kind": "math",
+       "why": "$\\frac12\\ln x=\\ln\\sqrt x$."
+      },
+      {
+       "w": "6=2A\\ \\Rightarrow\\ A=3",
+       "kind": "math",
+       "why": "Put in $(4,10)$."
+      },
+      {
+       "w": "y=4+3\\sqrt x",
+       "kind": "math",
+       "why": "Make $y$ the subject."
+      }
+     ],
+     "answer": "$y=4+3\\sqrt x$",
+     "check": "At $(4,10)$ the gradient is $\\frac3{2\\times2}=\\frac34$. The line from $(0,4)$ has gradient $\\frac64=\\frac32$, and half of that is $\\frac34$."
+    },
+    {
+     "k": "text",
+     "t": "“Explain why” questions want each part of the equation tied to the words. For $\\dfrac{\\mathrm{d}M}{\\mathrm{d}t}=-0.1M$: $\\dfrac{\\mathrm{d}M}{\\mathrm{d}t}$ is the rate of change of the mass. It is negative because the mass is going down. Its size is proportional to the mass."
+    }
+   ]
+  },
+  {
+   "id": "linked",
+   "title": "Connecting two rates",
+   "codes": [
+    "1.07t",
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Sometimes the rate you know is not the rate you want. You may know how fast the volume changes, and want how fast the depth changes. The chain rule connects them."
+    },
+    {
+     "k": "result",
+     "name": "Connected rates of change",
+     "tex": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}",
+     "t": "This is the chain rule, so it needs a formula for $V$ in terms of $h$ only. If the shape gives you another letter, use the shape to remove it first.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "A leaking cone",
+     "q": "A hollow cone stands on its point. It is 36 cm deep and its open top has radius 18 cm. It starts full of water. Water leaks out at $10\\sqrt h$ cm³ per second when the depth is $h$ cm. How long does it take to empty?",
+     "start": "You know $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ but the right side has $h$. So get $V$ in terms of $h$, then find an equation for $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$.",
+     "lines": [
+      {
+       "w": "\\dfrac rh=\\dfrac{18}{36}\\ \\Rightarrow\\ r=\\tfrac12h",
+       "kind": "math",
+       "why": "The water is a smaller cone of the same shape. Its radius $r$ changes as $h$ changes.",
+       "mark": "M1"
+      },
+      {
+       "w": "V=\\tfrac13\\pi r^2h=\\tfrac1{12}\\pi h^3",
+       "kind": "math",
+       "why": "Replace $r$. Now $V$ depends on $h$ only.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}=\\tfrac14\\pi h^2",
+       "kind": "math",
+       "why": "Differentiate.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\tfrac14\\pi h^2\\,\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=-10\\sqrt h",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$, and it is negative because water leaves.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\int\\pi h^{\\frac32}\\,\\mathrm{d}h=\\int-40\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Multiply by 4 and divide by $h^{\\frac12}$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\tfrac25\\pi h^{\\frac52}=-40t+c",
+       "kind": "math",
+       "why": "Integrate both sides.",
+       "mark": "A1"
+      },
+      {
+       "w": "c=\\tfrac25\\pi\\times7776=3110.4\\pi",
+       "kind": "math",
+       "why": "$h=36$ at $t=0$, and $36^{\\frac52}=6^5=7776$.",
+       "mark": "M1"
+      },
+      {
+       "w": "t=\\dfrac{3110.4\\pi}{40}=77.76\\pi\\approx244\\text{ s}",
+       "kind": "math",
+       "why": "Empty means $h=0$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "About 244 seconds",
+     "check": "The volume is $\\frac1{12}\\pi\\times36^3\\approx12\\,200$ cm³. It leaks at 60 cm³ per second at first and then slower, so it takes more than 204 s."
+    },
+    {
+     "k": "text",
+     "t": "If you are given the angle $\\alpha$ between the side of a cone and its axis instead, use $r=h\\tan\\alpha$."
+    },
+    {
+     "k": "trap",
+     "wrong": "$V=\\frac13\\pi r^2h\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}V}{\\mathrm{d}h}=\\frac13\\pi r^2$",
+     "right": "Replace $r$ first, then differentiate",
+     "why": "This treats $r$ as a constant. But as the water goes down, its radius gets smaller too."
+    },
+    {
+     "k": "text",
+     "t": "You can also compare two quantities that both change with time. $\\dfrac{\\mathrm{d}A}{\\mathrm{d}B}$ is the rate at which $A$ changes for each unit of $B$. By the chain rule, $\\dfrac{\\mathrm{d}A}{\\mathrm{d}B}=\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}\\div\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}$."
+    },
+    {
+     "k": "example",
+     "title": "One rate for each unit of another",
+     "q": "$A=3t+\\sin2t$ and $B=20\\mathrm{e}^{0.1t}$. Find the rate of change of $A$ with respect to $B$ when $t=2$.",
+     "start": "“With respect to $B$” means $\\dfrac{\\mathrm{d}A}{\\mathrm{d}B}$. Both are given in terms of $t$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}=3+2\\cos2t",
+       "kind": "math",
+       "why": "Differentiate each one."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}=2\\mathrm{e}^{0.1t}",
+       "kind": "math",
+       "why": "$20\\times0.1=2$."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}A}{\\mathrm{d}B}=\\dfrac{3+2\\cos2t}{2\\mathrm{e}^{0.1t}}",
+       "kind": "math",
+       "why": "Divide $\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}$ by $\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}$."
+      },
+      {
+       "w": "=\\dfrac{3+2\\cos4}{2\\mathrm{e}^{0.2}}=0.693",
+       "kind": "math",
+       "why": "Put $t=2$, with the calculator in radians."
+      }
+     ],
+     "answer": "0.693 to 3 significant figures",
+     "check": "$3+2\\cos4\\approx1.69$ and $2\\mathrm{e}^{0.2}\\approx2.44$."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Finding the constants from data",
+   "codes": [
+    "1.07t",
+    "1.08k"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A model often has two unknowns: the $c$ from integrating and the $k$ from “proportional”. Two unknowns need two facts. The fact at $t=0$ usually gives $c$, and the later fact gives $k$."
+    },
+    {
+     "k": "example",
+     "title": "Warming up",
+     "q": "A frozen pie at $-12$ °C is put in a room at 20 °C. After $t$ minutes its temperature is $\\theta$ °C. It warms at a rate proportional to the difference between 20 and $\\theta$. After 30 minutes it is at 4 °C. Find $\\theta$ in terms of $t$, and the time when it reaches 16 °C.",
+     "start": "$\\theta$ is below 20 and going up. So use $20-\\theta$, which is positive.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}\\theta}{\\mathrm{d}t}=k(20-\\theta)",
+       "kind": "math",
+       "why": "Rising, so the rate is positive.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\int\\dfrac1{20-\\theta}\\,\\mathrm{d}\\theta=\\int k\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Separate.",
+       "mark": "M1"
+      },
+      {
+       "w": "-\\ln(20-\\theta)=kt+c",
+       "kind": "math",
+       "why": "The gradient of $20-\\theta$ is $-1$. $\\theta<20$, so no modulus is needed.",
+       "mark": "A1"
+      },
+      {
+       "w": "-\\ln32=c",
+       "kind": "math",
+       "why": "$\\theta=-12$ at $t=0$, and $20-(-12)=32$.",
+       "mark": "M1"
+      },
+      {
+       "w": "-\\ln16=30k-\\ln32",
+       "kind": "math",
+       "why": "$\\theta=4$ at $t=30$.",
+       "mark": "M1"
+      },
+      {
+       "w": "k=\\dfrac{\\ln32-\\ln16}{30}=\\dfrac{\\ln2}{30}",
+       "kind": "math",
+       "why": "Keep this exact."
+      },
+      {
+       "w": "20-\\theta=32\\mathrm{e}^{-kt}",
+       "kind": "math",
+       "why": "$\\ln(20-\\theta)=\\ln32-kt$, then undo the log.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\theta=20-32\\mathrm{e}^{-\\frac{\\ln2}{30}t}",
+       "kind": "math",
+       "why": "About $20-32\\mathrm{e}^{-0.0231t}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "16=20-32\\mathrm{e}^{-kt}\\ \\Rightarrow\\ \\mathrm{e}^{-kt}=\\tfrac18",
+       "kind": "math",
+       "why": "Put in $\\theta=16$ and make the exponential the subject.",
+       "mark": "M1"
+      },
+      {
+       "w": "kt=\\ln8=3\\ln2\\ \\Rightarrow\\ t=90",
+       "kind": "math",
+       "why": "Divide by $k=\\frac{\\ln2}{30}$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\theta=20-32\\mathrm{e}^{-\\frac{\\ln2}{30}t}$, and 90 minutes",
+     "check": "The gap from 20 goes 32, 16, 8, 4. It halves every 30 minutes, so three halvings take 90 minutes."
+    },
+    {
+     "k": "text",
+     "t": "Keep $k$ exact, or store it in your calculator. If you round $k$ early, later answers drift. If you must write a decimal, give at least 3 significant figures."
+    },
+    {
+     "k": "example",
+     "title": "Two pairs of values",
+     "q": "The number $N$ of members of a club grows at a rate inversely proportional to $N$. There are 30 members at the start and 50 after 4 months. Find $N$ in terms of $t$.",
+     "start": "“Inversely proportional” gives $\\frac kN$. There are two facts for two unknowns.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=\\dfrac kN\\ \\Rightarrow\\ \\int N\\,\\mathrm{d}N=\\int k\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "Multiply by $N$ to separate."
+      },
+      {
+       "w": "\\tfrac12N^2=kt+c",
+       "kind": "math",
+       "why": "Integrate."
+      },
+      {
+       "w": "450=c",
+       "kind": "math",
+       "why": "$t=0$, $N=30$."
+      },
+      {
+       "w": "1250=4k+450\\ \\Rightarrow\\ k=200",
+       "kind": "math",
+       "why": "$t=4$, $N=50$."
+      },
+      {
+       "w": "N^2=400t+900",
+       "kind": "math",
+       "why": "Multiply every term by 2."
+      },
+      {
+       "w": "N=\\sqrt{400t+900}=10\\sqrt{4t+9}",
+       "kind": "math",
+       "why": "$N$ is a number of people, so take the positive root."
+      }
+     ],
+     "answer": "$N=10\\sqrt{4t+9}$",
+     "check": "At $t=4$: $10\\sqrt{25}=50$."
+    },
+    {
+     "k": "text",
+     "t": "“Show that” questions often stop at the differential equation. If you cannot do that part, use the printed equation and carry on. You can still get all the marks that follow."
+    }
+   ]
+  },
+  {
+   "id": "interpret",
+   "title": "What the solution says, and where it fails",
+   "codes": [
+    "1.08l"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The last marks are for reading your formula. Ask what happens as $t$ gets very large. Any term like $\\mathrm{e}^{-kt}$ with $k>0$ goes to 0. A term like $kt$ grows without limit."
+    },
+    {
+     "k": "text",
+     "t": "There is a quick check. If the quantity settles down, its rate becomes 0. So put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$ in the differential equation. For $\\dfrac{\\mathrm{d}P}{\\mathrm{d}t}=\\frac{P(8-P)}{16}$ with $P$ starting at 2, this gives $P=8$, the same limit as the formula."
+    },
+    {
+     "k": "graph",
+     "title": "Settling towards a limit",
+     "t": "Both curves have the same limit, 25. The solid curve is $v=25(1-\\mathrm{e}^{-kt})$, and the dashed one has $k=0.4$. Drag $k$. It changes how fast the limit is approached, but not the limit.",
+     "x": [
+      -0.5,
+      12
+     ],
+     "y": [
+      -2,
+      29
+     ],
+     "params": [
+      {
+       "name": "k",
+       "label": "k",
+       "min": 0.1,
+       "max": 1.5,
+       "step": 0.1,
+       "value": 0.8
+      }
+     ],
+     "curves": [
+      {
+       "y": "25*(1-exp(-0.4*x))",
+       "from": "0",
+       "to": "12",
+       "dash": true
+      },
+      {
+       "y": "25*(1-exp(-k*x))",
+       "from": "0",
+       "to": "12",
+       "color": "blue"
+      },
+      {
+       "y": "25",
+       "color": "red"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "v after 5 seconds",
+       "value": "25*(1-exp(-5*k))"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Describing the motion",
+     "q": "A ball falls from rest. Its velocity $v$ m s⁻¹ satisfies $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=10-0.4v$. Solve this, and describe what happens to $v$ over time.",
+     "start": "Factorise: $10-0.4v=-0.4(v-25)$. “From rest” means $v=0$ at $t=0$.",
+     "lines": [
+      {
+       "w": "\\int\\dfrac1{25-v}\\,\\mathrm{d}v=\\int0.4\\,\\mathrm{d}t",
+       "kind": "math",
+       "why": "$v$ starts below 25, so use $25-v$, which is positive."
+      },
+      {
+       "w": "-\\ln(25-v)=0.4t+c,\\qquad c=-\\ln25",
+       "kind": "math",
+       "why": "Put in $v=0$ at $t=0$."
+      },
+      {
+       "w": "25-v=25\\mathrm{e}^{-0.4t}",
+       "kind": "math",
+       "why": "$\\ln(25-v)=\\ln25-0.4t$."
+      },
+      {
+       "w": "v=25\\left(1-\\mathrm{e}^{-0.4t}\\right)",
+       "kind": "math",
+       "why": "Make $v$ the subject."
+      },
+      {
+       "w": "The velocity increases from 0, quickly at first and then more slowly. It approaches 25 m s⁻¹ but does not reach it.",
+       "kind": "text",
+       "why": "Say the direction and the limit. If there are two marks, there are two things to say."
+      }
+     ],
+     "answer": "$v=25\\left(1-\\mathrm{e}^{-0.4t}\\right)$, rising towards 25 m s⁻¹",
+     "check": "Rate 0 needs $10-0.4v=0$, so $v=25$."
+    },
+    {
+     "k": "example",
+     "title": "Comparing two models",
+     "q": "The number of birds on an island is modelled in two ways: $N=50+12t$ and $N=\\dfrac{200}{1+3\\mathrm{e}^{-0.2t}}$, with $t$ in years. (a) How much later does the second model reach 150 birds? (b) Compare them in the long term.",
+     "start": "Solve $N=150$ in each model, then subtract. For the long term, look at the parts with $t$.",
+     "lines": [
+      {
+       "w": "50+12t=150\\ \\Rightarrow\\ t=\\tfrac{100}{12}=8.333",
+       "kind": "math",
+       "why": "First model. Keep extra figures."
+      },
+      {
+       "w": "1+3\\mathrm{e}^{-0.2t}=\\tfrac{200}{150}=\\tfrac43",
+       "kind": "math",
+       "why": "Second model. Swap $N$ with the bottom."
+      },
+      {
+       "w": "\\mathrm{e}^{-0.2t}=\\tfrac19\\ \\Rightarrow\\ t=5\\ln9=10.986",
+       "kind": "math",
+       "why": "Subtract 1, divide by 3, then take logs."
+      },
+      {
+       "w": "10.986-8.333=2.65",
+       "kind": "math",
+       "why": "The second model is about 2.7 years later."
+      },
+      {
+       "w": "In the first model $N$ increases without limit. In the second, $N$ approaches 200.",
+       "kind": "text",
+       "why": "Say something about each model."
+      }
+     ],
+     "answer": "About 2.7 years later",
+     "check": "Both start at 50 birds."
+    },
+    {
+     "k": "text",
+     "t": "Models have limits. The marks are for a reason that fits this situation, with numbers where you can."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What the formula does",
+      "What is wrong with it"
+     ],
+     "rows": [
+      [
+       "A cooling model $\\theta=90-3t$ keeps falling",
+       "It goes below room temperature, and that cannot happen"
+      ],
+      [
+       "A population $A\\mathrm{e}^{kt}$ keeps growing",
+       "Food and space run out, so it cannot grow for ever"
+      ],
+      [
+       "$N=\\dfrac{600}{t+3}$ for animals",
+       "For $t>597$ it gives fewer than 1 animal, and you cannot have part of an animal"
+      ],
+      [
+       "It gives 43.7 people",
+       "The number must be whole. The model treats it as continuous"
+      ],
+      [
+       "It ignores something that matters",
+       "Name it: births, deaths, weather, evaporation, a second leak"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "To suggest an improvement, name one real thing the model leaves out. Then say what it would do to the equation. For example, include people who leave the club each month by subtracting a term from the rate."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Write down a differential equation",
+    "asked": "“Write down a differential equation for this model.”",
+    "do": [
+     "Name the rate with its two letters.",
+     "Translate the words one piece at a time.",
+     "Decide the sign from “increase” or “decrease”.",
+     "Find $k$ if you are given a rate at one moment."
+    ],
+    "refs": [
+     "p1-jun2018 13(i)(a)",
+     "p1-jun2019 8(a)",
+     "p1-nov2021 12(a)(i)",
+     "p1-nov2021 12(b)(i)",
+     "p2-specimen 6(a)",
+     "p3-nov2021 7(a)"
+    ]
+   },
+   {
+    "name": "Explain a given equation",
+    "asked": "“Explain how this equation models the situation.”",
+    "do": [
+     "Say what the derivative stands for.",
+     "Say why the sign is as it is.",
+     "Link the rest to “proportional to”."
+    ],
+    "refs": [
+     "p2-jun2024 5(a)"
+    ]
+   },
+   {
+    "name": "Solve, and find y",
+    "asked": "“Find the particular solution”, or “Find $y$ in terms of $x$.”",
+    "do": [
+     "Factorise the right side and separate.",
+     "Choose a method for each integral.",
+     "Add $c$, and find it from the known values.",
+     "Rearrange in small steps to the form asked for."
+    ],
+    "refs": [
+     "p1-jun2022 11(a)",
+     "p1-jun2025 12(b)",
+     "p1-nov2020 12",
+     "p3-jun2018 7",
+     "p3-nov2021 7(b)",
+     "p2-jun2024 5(b)"
+    ]
+   },
+   {
+    "name": "Solve a model of growth or cooling",
+    "asked": "A rate, a start value, and often a second reading.",
+    "do": [
+     "Separate, integrate, and deal with any modulus.",
+     "Use $t=0$ for $c$ and the other reading for $k$.",
+     "Write $\\mathrm{e}^{a+b}$ as $\\mathrm{e}^a\\times\\mathrm{e}^b$."
+    ],
+    "refs": [
+     "p1-jun2018 13(i)(b)",
+     "p1-jun2018 13(ii)",
+     "p1-jun2019 8(b)",
+     "p1-nov2021 12(a)(ii)",
+     "p1-nov2021 12(b)(ii)",
+     "p1-specimen 14(a)",
+     "p2-nov2020 8(a)",
+     "p2-specimen 6(b)",
+     "p3-jun2023 7(b)"
+    ]
+   },
+   {
+    "name": "A container filling or emptying",
+    "asked": "A cone or tank, and a rate for the volume that depends on the depth.",
+    "do": [
+     "Use the shape to write $V$ in terms of $h$ only.",
+     "Use $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$.",
+     "Separate and solve for the time."
+    ],
+    "refs": [
+     "p2-jun2022 8"
+    ]
+   },
+   {
+    "name": "A rate of one thing with respect to another",
+    "asked": "“Find the rate of change of $B$ with respect to $F$.”",
+    "do": [
+     "Differentiate each with respect to $t$.",
+     "Divide the first rate by the second.",
+     "Use radians."
+    ],
+    "refs": [
+     "p1-jun2023 9(b)"
+    ]
+   },
+   {
+    "name": "Use the solution",
+    "asked": "“When is the tank empty?”, or “How much longer does the second model predict?”",
+    "do": [
+     "Put in the given value.",
+     "Undo the operations one at a time.",
+     "Give units, and round only at the end."
+    ],
+    "refs": [
+     "p1-jun2019 8(c)",
+     "p2-jun2024 5(c)",
+     "p1-nov2021 12(c)"
+    ]
+   },
+   {
+    "name": "The long term, and limits of the model",
+    "asked": "“What happens in the long term?”, or “Give one limitation.”",
+    "do": [
+     "Say which way the quantity goes.",
+     "Give the value it approaches, if there is one.",
+     "For a limitation, say what the model predicts and why that cannot happen."
+    ],
+    "refs": [
+     "p1-jun2018 13(iii)",
+     "p1-specimen 14(b)",
+     "p2-nov2020 8(b)",
+     "p1-nov2021 12(a)(iii)",
+     "p2-jun2024 5(d)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "What happens in the long term",
+    "write": "As $t$ increases, $\\mathrm{e}^{-0.4t}$ approaches 0. So $v$ increases and approaches 25 m s⁻¹.",
+    "why": "It gives the direction, the value and the reason."
+   },
+   {
+    "for": "Why the rate is negative",
+    "write": "The mass is decreasing, so its rate of change is negative.",
+    "why": "It links the sign to what is happening. “Because it is decay” does not mention the rate."
+   },
+   {
+    "for": "Why you can remove a modulus sign",
+    "write": "$y=10$ when $t=0$ and $y$ approaches 3 without reaching it, so $y-3>0$.",
+    "why": "It uses the start value and shows that the sign never changes."
+   },
+   {
+    "for": "A limitation of a straight-line cooling model",
+    "write": "The model predicts that the temperature will go on falling at the same rate, below room temperature. In reality it will not go below room temperature.",
+    "why": "It says what the model predicts and why that is wrong. “It is not realistic” says neither."
+   },
+   {
+    "for": "Why a model fails for large times",
+    "write": "When $t=600$ the model gives $N=\\frac{600}{603}<1$. There cannot be fewer than 1 animal, unless there are none.",
+    "why": "It has a number from the model and a reason from real life."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Integrating with $y$ still on the $x$ side",
+    "fix": "Separate first. Before you integrate, check that each side has only one letter in it.",
+    "refs": [
+     "p1-nov2020 12",
+     "p2-nov2020 8(a)",
+     "p1-jun2018 13(ii)"
+    ]
+   },
+   {
+    "slip": "Leaving out $c$, or adding it after rearranging",
+    "fix": "Write $+c$ on the line where you integrate, and find it on the next line.",
+    "refs": [
+     "p2-specimen 6(b)",
+     "p1-jun2019 8(b)",
+     "p3-jun2018 7"
+    ]
+   },
+   {
+    "slip": "Writing $\\mathrm{e}^{kt+c}$ as $\\mathrm{e}^{kt}+\\mathrm{e}^c$",
+    "fix": "A sum in a power is a product: $A\\mathrm{e}^{kt}$.",
+    "refs": [
+     "p1-nov2021 12(b)(ii)",
+     "p2-specimen 6(b)"
+    ]
+   },
+   {
+    "slip": "Turning over or squaring a sum term by term",
+    "fix": "Make it one fraction, or put brackets round the whole side, first.",
+    "refs": [
+     "p2-jun2024 5(b)",
+     "p3-jun2018 7",
+     "p1-jun2018 13(ii)"
+    ]
+   },
+   {
+    "slip": "Taking the log of a negative number",
+    "fix": "Write $\\ln|P-a|$ first. Then decide the sign from the start value.",
+    "refs": [
+     "p2-nov2020 8(a)"
+    ]
+   },
+   {
+    "slip": "Missing the minus sign from $\\frac1{a-x}$",
+    "fix": "$\\int\\frac1{a-x}\\,\\mathrm{d}x=-\\ln|a-x|+c$",
+    "refs": [
+     "p1-jun2025 12(b)",
+     "p1-specimen 14(a)",
+     "p2-nov2020 8(a)"
+    ]
+   },
+   {
+    "slip": "A positive rate for something that is falling",
+    "fix": "Put in the minus sign when you write the equation, and use a negative number for a falling rate.",
+    "refs": [
+     "p1-jun2019 8(a)",
+     "p1-nov2021 12(a)(i)"
+    ]
+   },
+   {
+    "slip": "Differentiating a volume with $r$ still in it",
+    "fix": "Write $r$ in terms of $h$ first.",
+    "refs": [
+     "p2-jun2022 8"
+    ]
+   },
+   {
+    "slip": "Saying only “it increases” in the long term",
+    "fix": "Give the limit as well, or say that there is none.",
+    "refs": [
+     "p1-jun2018 13(iii)",
+     "p2-nov2020 8(b)"
+    ]
+   },
+   {
+    "slip": "Rounding $k$ to 1 or 2 figures",
+    "fix": "Keep the exact form until the final answer.",
+    "refs": [
+     "p1-nov2021 12(b)(ii)",
+     "p1-nov2021 12(c)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x^2y-4y$. What do you do first?",
+   "options": [
+    "Integrate $x^2y-4y$ with respect to $x$",
+    "Write it as $y(x^2-4)$",
+    "Move $-4y$ to the left",
+    "Divide by $x^2$"
+   ],
+   "right": 1,
+   "why": "Now it is a $y$ part times an $x$ part, so you can divide by $y$.",
+   "wrong": {
+    "0": "$y$ is not a constant. It changes with $x$.",
+    "2": "That leaves a sum on the left, which cannot be separated.",
+    "3": "That leaves $4y$ divided by $x^2$, with nothing separated."
+   }
+  },
+  {
+   "q": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{e}^{2x}}y$. Which line is right?",
+   "options": [
+    "$\\int\\frac1y\\,\\mathrm{d}y=\\int\\mathrm{e}^{2x}\\,\\mathrm{d}x$",
+    "$y=\\int\\frac{\\mathrm{e}^{2x}}y\\,\\mathrm{d}x$",
+    "$\\int y\\,\\mathrm{d}x=\\int\\mathrm{e}^{2x}\\,\\mathrm{d}y$",
+    "$\\int y\\,\\mathrm{d}y=\\int\\mathrm{e}^{2x}\\,\\mathrm{d}x$"
+   ],
+   "right": 3,
+   "why": "Multiply both sides by $y$. Each letter is then with its own $\\mathrm{d}$.",
+   "wrong": {
+    "0": "$y$ is on the bottom, so you multiply by it, not divide.",
+    "1": "There is a $y$ inside an integral with respect to $x$.",
+    "2": "$y$ must go with $\\mathrm{d}y$, and $x$ with $\\mathrm{d}x$."
+   }
+  },
+  {
+   "q": "You have $\\ln y=5x+c$, and $y=3$ when $x=0$. Which is $y$?",
+   "options": [
+    "$y=3\\mathrm{e}^{5x}$",
+    "$y=\\mathrm{e}^{5x}+3$",
+    "$y=\\mathrm{e}^{5x}+\\mathrm{e}^3$",
+    "$y=\\mathrm{e}^{15x}$"
+   ],
+   "right": 0,
+   "why": "$c=\\ln3$, so $y=\\mathrm{e}^{5x+\\ln3}=\\mathrm{e}^{5x}\\times3$.",
+   "wrong": {
+    "1": "Adding in the power multiplies outside it. Also, this gives 4 at $x=0$.",
+    "2": "$c$ is $\\ln3$, not 3, and the power does not split into a sum.",
+    "3": "The 3 does not multiply the power. This gives 1 at $x=0$."
+   }
+  },
+  {
+   "q": "$\\dfrac1y=\\dfrac3x-2$. You want $y$. What do you do first?",
+   "options": [
+    "Write $y=\\dfrac x3-\\dfrac12$",
+    "Multiply both sides by $y$ and stop",
+    "Write the right side as $\\dfrac{3-2x}x$",
+    "Take logs of both sides"
+   ],
+   "right": 2,
+   "why": "Then turn both sides over: $y=\\dfrac x{3-2x}$.",
+   "wrong": {
+    "0": "You cannot turn over each term separately.",
+    "1": "That gives $1=y\\left(\\frac3x-2\\right)$, which is not finished.",
+    "3": "There is no power to bring down."
+   }
+  },
+  {
+   "q": "The rate at which a mass $M$ decreases is proportional to $M$. Which equation fits, with $k>0$?",
+   "options": [
+    "$\\dfrac{\\mathrm{d}M}{\\mathrm{d}t}=kM$",
+    "$\\dfrac{\\mathrm{d}M}{\\mathrm{d}t}=-kM$",
+    "$\\dfrac{\\mathrm{d}M}{\\mathrm{d}t}=-\\dfrac kM$",
+    "$\\dfrac{\\mathrm{d}t}{\\mathrm{d}M}=-kM$"
+   ],
+   "right": 1,
+   "why": "“Decreases” gives the minus sign, and “proportional to $M$” gives $kM$.",
+   "wrong": {
+    "0": "With $k>0$ this makes $M$ increase.",
+    "2": "That is inversely proportional.",
+    "3": "The rate of change of $M$ with time has $M$ on the top."
+   }
+  },
+  {
+   "q": "$\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}=-0.3(T-18)$, and $T=60$ at the start. What happens in the long term?",
+   "options": [
+    "$T$ falls to 0",
+    "$T$ falls without limit",
+    "$T$ stays at 60",
+    "$T$ falls towards 18"
+   ],
+   "right": 3,
+   "why": "The rate becomes 0 when $T=18$, so that is where it settles.",
+   "wrong": {
+    "0": "At $T=0$ the rate would be positive, so $T$ would rise.",
+    "1": "As $T$ gets near 18, the rate gets near 0.",
+    "2": "At 60 the rate is $-12.6$, so $T$ is changing."
+   }
+  },
+  {
+   "q": "A cone of water has $V=\\frac13\\pi r^2h$, and $r=\\frac13h$ always. You know $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ and want $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$. What do you do first?",
+   "options": [
+    "Write $V$ in terms of $h$ only",
+    "Differentiate to get $\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}=\\frac13\\pi r^2$",
+    "Write $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}\\times\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}$",
+    "Integrate $V$ with respect to $h$"
+   ],
+   "right": 0,
+   "why": "$V=\\frac1{27}\\pi h^3$. Then you can differentiate it with respect to $h$.",
+   "wrong": {
+    "1": "$r$ changes with $h$, so it cannot be treated as a constant.",
+    "2": "The chain rule gives $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$, so you would divide.",
+    "3": "You need a rate, which comes from differentiating."
+   }
+  },
+  {
+   "q": "$\\dfrac{\\mathrm{d}P}{\\mathrm{d}t}=0.2P(5-P)$. You have separated to get $\\int\\dfrac1{P(5-P)}\\,\\mathrm{d}P$. What next?",
+   "options": [
+    "Write $\\ln|P(5-P)|$",
+    "Write $\\frac1P\\ln|5-P|$",
+    "Use partial fractions",
+    "Use parts"
+   ],
+   "right": 2,
+   "why": "The bottom is a product of two linear factors, so it splits into two logs.",
+   "wrong": {
+    "0": "The top is not the derivative of the bottom.",
+    "1": "$\\frac1P$ is not a constant.",
+    "3": "It is a fraction with factors on the bottom, not a product of two kinds of function."
+   }
+  },
+  {
+   "q": "$\\ln|y-6|=-2t+c$, and $y=1$ when $t=0$. How do you deal with the modulus?",
+   "options": [
+    "Write $\\ln(y-6)$",
+    "Leave out the modulus and use $\\ln(-5)$",
+    "Write $\\ln(y+6)$",
+    "Write $\\ln(6-y)$"
+   ],
+   "right": 3,
+   "why": "$y$ starts at 1 and stays below 6, so $y-6$ is negative and its size is $6-y$.",
+   "wrong": {
+    "0": "$y-6$ is $-5$ at the start, and a negative number has no log.",
+    "1": "A negative number has no log.",
+    "2": "$|y-6|$ is never $y+6$."
+   }
+  },
+  {
+   "q": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\sqrt{4x+1}$, and $y=2$ when $x=0$. What do you do first?",
+   "options": [
+    "Divide both sides by $y$",
+    "Integrate both sides with respect to $x$",
+    "Square both sides",
+    "Write $y=2+x\\sqrt{4x+1}$"
+   ],
+   "right": 1,
+   "why": "There is no $y$ on the right, so integrate directly.",
+   "wrong": {
+    "0": "That puts a $y$ on the right, where there was none.",
+    "2": "That gives an equation for the square of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, which is harder.",
+    "3": "That treats the gradient as a constant."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "What is a differential equation?",
+   "back": "An equation that contains a derivative. Its solution is a function.",
+   "status": "learn"
+  },
+  {
+   "front": "General and particular solutions",
+   "back": "The general solution has $c$ in it. The particular solution uses a known fact to find $c$.",
+   "status": "learn"
+  },
+  {
+   "front": "When can you separate the variables?",
+   "back": "When the right side is a function of $x$ times a function of $y$. Factorise first.",
+   "status": "learn"
+  },
+  {
+   "front": "Solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=ky$",
+   "back": "$\\ln|y|=kx+c$, so $y=A\\mathrm{e}^{kx}$",
+   "status": "derive"
+  },
+  {
+   "front": "$\\mathrm{e}^{kt+c}$",
+   "back": "$A\\mathrm{e}^{kt}$, where $A=\\mathrm{e}^c$",
+   "status": "derive"
+  },
+  {
+   "front": "What do you do with several logs and a constant?",
+   "back": "Write the constant as $\\ln A$ and combine them into one log.",
+   "status": "learn"
+  },
+  {
+   "front": "“Inversely proportional to $N$”",
+   "back": "$\\dfrac kN$",
+   "status": "learn"
+  },
+  {
+   "front": "“Rate of decrease of $N$ is proportional to $N$”",
+   "back": "$\\dfrac{\\mathrm{d}N}{\\mathrm{d}t}=-kN$, with $k>0$",
+   "status": "learn"
+  },
+  {
+   "front": "How do you connect $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$ and $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$?",
+   "back": "$\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}V}{\\mathrm{d}h}\\times\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}$, with $V$ in terms of $h$ only.",
+   "status": "learn"
+  },
+  {
+   "front": "How can you find a long-term limit quickly?",
+   "back": "The rate becomes 0. Put $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=0$ in the differential equation, or let $\\mathrm{e}^{-kt}\\to0$ in the solution.",
+   "status": "derive"
+  },
+  {
+   "front": "What does a long-term answer need?",
+   "back": "The direction, and the value it approaches or that it has no limit.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p1-jun2018 13(i)(a)": [
+   "build"
+  ],
+  "p1-jun2018 13(i)(b)": [
+   "model",
+   "separate"
+  ],
+  "p1-jun2018 13(ii)": [
+   "separate",
+   "harder"
+  ],
+  "p1-jun2018 13(iii)": [
+   "interpret"
+  ],
+  "p1-jun2019 8(a)": [
+   "build"
+  ],
+  "p1-jun2019 8(b)": [
+   "separate"
+  ],
+  "p1-jun2019 8(c)": [
+   "linked",
+   "interpret"
+  ],
+  "p1-jun2022 11(a)": [
+   "harder",
+   "separate"
+  ],
+  "p1-jun2023 9(b)": [
+   "linked"
+  ],
+  "p1-jun2025 12(b)": [
+   "harder"
+  ],
+  "p1-nov2020 12": [
+   "harder",
+   "logs"
+  ],
+  "p1-nov2021 12(a)(i)": [
+   "build"
+  ],
+  "p1-nov2021 12(a)(ii)": [
+   "direct"
+  ],
+  "p1-nov2021 12(a)(iii)": [
+   "interpret"
+  ],
+  "p1-nov2021 12(b)(i)": [
+   "build"
+  ],
+  "p1-nov2021 12(b)(ii)": [
+   "model",
+   "logs"
+  ],
+  "p1-nov2021 12(c)": [
+   "interpret",
+   "model"
+  ],
+  "p1-specimen 14(a)": [
+   "harder"
+  ],
+  "p1-specimen 14(b)": [
+   "interpret"
+  ],
+  "p2-jun2022 8": [
+   "linked"
+  ],
+  "p2-jun2024 5(a)": [
+   "build"
+  ],
+  "p2-jun2024 5(b)": [
+   "separate"
+  ],
+  "p2-jun2024 5(c)": [
+   "interpret",
+   "model"
+  ],
+  "p2-jun2024 5(d)": [
+   "interpret"
+  ],
+  "p2-nov2020 8(a)": [
+   "logs"
+  ],
+  "p2-nov2020 8(b)": [
+   "interpret"
+  ],
+  "p2-specimen 6(a)": [
+   "build"
+  ],
+  "p2-specimen 6(b)": [
+   "logs"
+  ],
+  "p3-jun2018 7": [
+   "separate"
+  ],
+  "p3-jun2023 7(b)": [
+   "harder"
+  ],
+  "p3-jun2026 7": [
+   "separate"
+  ],
+  "p3-nov2021 7(a)": [
+   "build"
+  ],
+  "p3-nov2021 7(b)": [
+   "logs",
+   "build"
+  ]
+ }
+}

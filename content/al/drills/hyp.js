@@ -28,11 +28,11 @@ const say = (reject, level, claim) => `There is ${reject ? 'sufficient' : 'insuf
 const decide = reject => reject ? 'Reject $H_0$.' : 'Do not reject $H_0$.';
 
 const PROP = [
-  { who: 'the proportion of the club\'s members who train every week', count: 'members who train every week', from: 'members of a sports club' },
-  { who: 'the proportion of the town\'s households that compost food waste', count: 'households that compost food waste', from: 'households in a town' },
-  { who: 'the proportion of the library\'s loans that are returned late', count: 'loans returned late', from: 'loans from a library' },
-  { who: 'the proportion of the farm\'s eggs that are brown', count: 'brown eggs', from: 'eggs from a farm' },
-  { who: 'the proportion of the college\'s students who cycle in', count: 'students who cycle in', from: 'students at a college' }
+  { who: 'the proportion of the club’s members who train every week', count: 'members who train every week', from: 'members of a sports club' },
+  { who: 'the proportion of the town’s households that compost food waste', count: 'households that compost food waste', from: 'households in a town' },
+  { who: 'the proportion of the library’s loans that are returned late', count: 'loans returned late', from: 'loans from a library' },
+  { who: 'the proportion of the farm’s eggs that are brown', count: 'brown eggs', from: 'eggs from a farm' },
+  { who: 'the proportion of the college’s students who cycle in', count: 'students who cycle in', from: 'students at a college' }
 ];
 const MEAN = [
   { q: 'the mass of an apple, in grams,', def: 'the mean mass, in grams, of all apples from this orchard', claim: 'the mean mass of the apples', m: [120, 180], s: [8, 20] },
@@ -66,7 +66,7 @@ module.exports = [
           a: `$H_0:\\mu=${m}$, $H_1:\\mu${signTex[d]} ${m}$, where $\\mu$ is ${c.def}.`,
           steps: [
             M(`H_0:\\ \\mu=${m}`, 'Use the letter for a population mean, an equals sign and the old value.'),
-            M(`H_1:\\ \\mu${signTex[d]} ${m}`, `The words "${w}" fix the sign.`),
+            M(`H_1:\\ \\mu${signTex[d]} ${m}`, `The words “${w}” fix the sign.`),
             T(`where $\\mu$ is ${c.def}.`, `Define the letter for the whole population. The sample mean ${xb} does not go in the hypotheses.`)
           ]
         };
@@ -78,7 +78,7 @@ module.exports = [
         a: `$H_0:p=${num(p / 100)}$, $H_1:p${signTex[d]} ${num(p / 100)}$, where $p$ is ${c.who}.`,
         steps: [
           M(`H_0:\\ p=${num(p / 100)}`, 'Use the old value, written as a decimal.'),
-          M(`H_1:\\ p${signTex[d]} ${num(p / 100)}`, `The words "${w}" fix the sign.`),
+          M(`H_1:\\ p${signTex[d]} ${num(p / 100)}`, `The words “${w}” fix the sign.`),
           T(`where $p$ is ${c.who}.`, 'Define the letter for the whole population, not for the sample.')
         ]
       };
@@ -98,7 +98,7 @@ module.exports = [
         steps: [
           M(`${num(P)}${reject ? '<' : '>'}${num(cut)}`, d === '!=' ? 'The test is two-tailed, so compare one tail with half the level.' : 'The test is one-tailed, so compare with the whole level.'),
           T(decide(reject), reject ? 'The result would be rare enough if the null hypothesis were true.' : 'The result is not rare enough to count against the null hypothesis.'),
-          T(say(reject, level, claim), 'This is the alternative hypothesis in words, with "evidence" so that it is not certain.')
+          T(say(reject, level, claim), 'This is the alternative hypothesis in words, with “evidence” so that it is not certain.')
         ]
       };
     }
@@ -116,8 +116,8 @@ module.exports = [
       const { n, p, up, x, P } = o;
       must(up ? x > n * p : x < n * p);
       const steps = [M(`X\\sim\\mathrm{B}(${n},\\ ${num(p)})`, 'Assume the null hypothesis is true, so use its value of p.')];
-      if (up) steps.push(M(`\\mathrm{P}(X\\ge ${x})=1-\\mathrm{P}(X\\le ${x - 1})`, `The alternative says "greater", so use the upper tail. ${x} must stay in it, so take away ${x - 1} or fewer.`), M(`=1-${d4(1 - P)}=${s3(P)}`, 'Binomial cumulative on the calculator, then subtract.'));
-      else steps.push(M(`\\mathrm{P}(X\\le ${x})=${s3(P)}`, `The alternative says "less", so use the lower tail: ${x} or fewer. Binomial cumulative gives it directly.`));
+      if (up) steps.push(M(`\\mathrm{P}(X\\ge ${x})=1-\\mathrm{P}(X\\le ${x - 1})`, `The alternative says “greater”, so use the upper tail. ${x} must stay in it, so take away ${x - 1} or fewer.`), M(`=1-${d4(1 - P)}=${s3(P)}`, 'Binomial cumulative on the calculator, then subtract.'));
+      else steps.push(M(`\\mathrm{P}(X\\le ${x})=${s3(P)}`, `The alternative says “less”, so use the lower tail: ${x} or fewer. Binomial cumulative gives it directly.`));
       return { q: `$H_0:p=${num(p)}$ is tested against $H_1:p${up ? '>' : '<'} ${num(p)}$ with a sample of ${n}. The number of successes is ${x}. Find the $p$-value.`, a: `$\\mathrm{P}(X${up ? '\\ge' : '\\le'} ${x})=${s3(P)}$`, steps };
     }
   },
@@ -138,7 +138,7 @@ module.exports = [
         q: `It is claimed that ${c.who} is $${pc(p)}$. Someone believes that the true proportion is ${up ? 'higher' : 'lower'}. In a random sample of ${n}, the number of ${c.count} is ${x}. Test at the $${pc(level)}$ level.`,
         a: `$\\mathrm{P}(X${up ? '\\ge' : '\\le'} ${x})=${s3(P)}${reject ? '<' : '>'}${num(level)}$. ${decide(reject)} ${say(reject, level, claim)}`,
         steps: [
-          T(`$H_0:p=${num(p)}$, $H_1:p${sg} ${num(p)}$, where $p$ is ${c.who}.`, `"${up ? 'Higher' : 'Lower'}" gives one direction, so the test is one-tailed. Define p for the population.`),
+          T(`$H_0:p=${num(p)}$, $H_1:p${sg} ${num(p)}$, where $p$ is ${c.who}.`, `“${up ? 'Higher' : 'Lower'}” gives one direction, so the test is one-tailed. Define p for the population.`),
           M(`\\text{Under }H_0:\\ X\\sim\\mathrm{B}(${n},\\ ${num(p)})`, 'Use the claimed value, not the sample proportion.'),
           M(up ? `\\mathrm{P}(X\\ge ${x})=1-\\mathrm{P}(X\\le ${x - 1})=${s3(P)}` : `\\mathrm{P}(X\\le ${x})=${s3(P)}`, 'Find the whole tail, not the probability of one value.'),
           M(`${s3(P)}${reject ? '<' : '>'}${num(level)}`, 'Write the comparison down. It earns a mark.'),
@@ -164,11 +164,11 @@ module.exports = [
         q: `In the past, ${c.who} was $${pc(p)}$. In a random sample of ${n} this year, the number of ${c.count} is ${x}. Test at the $${pc(level)}$ level whether the proportion has changed.`,
         a: `$\\mathrm{P}(X${up ? '\\ge' : '\\le'} ${x})=${s3(P)}${reject ? '<' : '>'}${num(level / 2)}$. ${decide(reject)} ${say(reject, level, claim)}`,
         steps: [
-          T(`$H_0:p=${num(p)}$, $H_1:p\\ne ${num(p)}$, where $p$ is ${c.who} this year.`, '"Changed" gives no direction, so the test is two-tailed.'),
+          T(`$H_0:p=${num(p)}$, $H_1:p\\ne ${num(p)}$, where $p$ is ${c.who} this year.`, '“Changed” gives no direction, so the test is two-tailed.'),
           M(`\\text{Under }H_0:\\ X\\sim\\mathrm{B}(${n},\\ ${num(p)}),\\quad\\text{mean }${num(n * p)}`, `${x} is ${up ? 'above' : 'below'} the mean, so use the ${up ? 'upper' : 'lower'} tail.`),
           M(up ? `\\mathrm{P}(X\\ge ${x})=1-\\mathrm{P}(X\\le ${x - 1})=${s3(P)}` : `\\mathrm{P}(X\\le ${x})=${s3(P)}`, 'One tail is enough.'),
           M(`${s3(P)}${reject ? '<' : '>'}${num(level / 2)}`, `Each tail gets half the level, and half of ${num(level)} is ${num(level / 2)}.`),
-          T(`${decide(reject)} ${say(reject, level, claim)}`, 'Use the word "changed" from the question.')
+          T(`${decide(reject)} ${say(reject, level, claim)}`, 'Use the word “changed” from the question.')
         ]
       };
     }
@@ -265,7 +265,7 @@ module.exports = [
         q: `$X\\sim\\mathrm{B}(n,\\ ${num(p)})$ and $\\mathrm{P}(X\\le ${x})=${P[1]}$ to 4 decimal places. Find $n$.`,
         a: `$n=${n}$`,
         steps: [
-          M(`\\text{If the mean were }${x}:\\quad n=\\frac{${x}}{${num(p)}}${Math.abs(x / p - g) < 1e-9 ? '=' : '\\\\approx '}${g}`, `The probability is under a half, so ${x} is below the mean, which makes n larger than this. Start here and go up.`),
+          M(`\\text{If the mean were }${x}:\\quad n=\\frac{${x}}{${num(p)}}${Math.abs(x / p - g) < 1e-9 ? '=' : '\\approx '}${g}`, `The probability is under a half, so ${x} is below the mean, which makes n larger than this. Start here and go up.`),
           M(`n=${n - 1}:\\quad\\mathrm{P}(X\\le ${x})=${P[0]}`, 'Too big. More trials make a low count less likely, so increase n.'),
           M(`n=${n}:\\quad\\mathrm{P}(X\\le ${x})=${P[1]}`, 'This matches.'),
           M(`n=${n + 1}:\\quad\\mathrm{P}(X\\le ${x})=${P[2]}`, 'Too small. The probability keeps falling as n rises, so there is only one answer.')
@@ -362,7 +362,7 @@ module.exports = [
         q: `In the past, ${c.q} was normally distributed with mean ${m} and standard deviation ${s}. A random sample of ${n} taken this year has ${useTot ? `total $${tot}$` : `mean $${num(xb)}$`}. Assuming the standard deviation is still ${s}, test at the $${pc(level)}$ level whether the mean has ${two ? 'changed' : up ? 'increased' : 'decreased'}.`,
         a: `$\\mathrm{P}(\\bar X${up ? '\\ge' : '\\le'} ${num(xb)})=${s3(P)}${reject ? '<' : '>'}${num(cut)}$. ${decide(reject)} ${say(reject, level, claim)}`,
         steps: [
-          T(`$H_0:\\mu=${m}$, $H_1:\\mu${signTex[d]} ${m}$, where $\\mu$ is ${c.def} this year.`, two ? '"Changed" gives no direction, so the test is two-tailed.' : 'The question gives one direction, so the test is one-tailed.'),
+          T(`$H_0:\\mu=${m}$, $H_1:\\mu${signTex[d]} ${m}$, where $\\mu$ is ${c.def} this year.`, two ? '“Changed” gives no direction, so the test is two-tailed.' : 'The question gives one direction, so the test is one-tailed.'),
           ...(useTot ? [M(`\\bar x=\\frac{${tot}}{${n}}=${num(xb)}`, 'Turn the total into a mean.')] : []),
           M(`\\text{Under }H_0:\\ \\bar X\\sim\\mathrm{N}\\left(${m},\\ \\frac{${s}^2}{${n}}\\right)`, 'The centre is the value in the null hypothesis, not the sample mean.'),
           M(`\\mathrm{P}(\\bar X${up ? '\\ge' : '\\le'} ${num(xb)})=${s3(P)}`, `The sample mean is ${up ? 'above' : 'below'} ${m}, so use the ${up ? 'upper' : 'lower'} tail. The standard deviation to type is ${s} divided by the square root of ${n}.`),
@@ -444,7 +444,7 @@ module.exports = [
           M(`n=${n},\\ ${kind === '!=' ? 2 : 1}\\text{-tail},\\ ${pc(level)}:\\quad\\text{critical value }${d4(crit)}`, 'Use the headings that match the alternative hypothesis. Do not halve the level again.'),
           M((neg ? `|${val}|=` : '') + `${sz.toFixed(3)}${reject ? '>' : '<'}${d4(crit)}`, neg ? 'The table lists sizes, so compare sizes.' : 'Compare the coefficient with the critical value.'),
           T(decide(reject), reject ? 'The coefficient is further from 0 than the critical value.' : 'The coefficient is nearer to 0 than the critical value.'),
-          T(`There is ${reject ? 'sufficient' : 'insufficient'} evidence, at the $${pc(level)}$ level, of ${what} between ${u} and ${v}.`, 'Use the word "correlation" and name both variables.')
+          T(`There is ${reject ? 'sufficient' : 'insufficient'} evidence, at the $${pc(level)}$ level, of ${what} between ${u} and ${v}.`, 'Use the word “correlation” and name both variables.')
         ]
       };
     }

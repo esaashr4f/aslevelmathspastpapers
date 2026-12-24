@@ -1,0 +1,3149 @@
+{
+ "id": "data",
+ "title": "Data and the large data set",
+ "intro": "How to summarise data, read a diagram, and say exactly what the numbers do and do not show. Much of the credit is for one precise sentence about the numbers in front of you.",
+ "before": [
+  {
+   "topic": "sampling",
+   "what": "Population and sample. Also that people counted in the 2001 census are ten years older in the 2011 census."
+  }
+ ],
+ "sections": [
+  {
+   "id": "averages",
+   "title": "Averages, quartiles and box plots",
+   "codes": [
+    "2.02a",
+    "2.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Eleven people wait at a clinic. Their waiting times, in minutes and in order, are 4, 6, 7, 9, 9, 12, 13, 15, 18, 21, 40. The words below are all definitions."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "How to find it",
+      "Here"
+     ],
+     "rows": [
+      [
+       "Mean, $\\bar x$",
+       "Add the values and divide by how many there are, $n$",
+       "$\\frac{154}{11}=14$ minutes"
+      ],
+      [
+       "Mode",
+       "The most common value",
+       "9"
+      ],
+      [
+       "Median",
+       "The middle value in order, at position $\\frac{n+1}2$",
+       "6th value, 12"
+      ],
+      [
+       "Lower quartile, $Q_1$ or LQ",
+       "The median of the values below the median",
+       "Middle of 4, 6, 7, 9, 9, so 7"
+      ],
+      [
+       "Upper quartile, $Q_3$ or UQ",
+       "The median of the values above the median",
+       "Middle of 13, 15, 18, 21, 40, so 18"
+      ],
+      [
+       "Interquartile range, IQR",
+       "$Q_3-Q_1$",
+       "$18-7=11$ minutes"
+      ],
+      [
+       "Range",
+       "Largest minus smallest",
+       "$40-4=36$ minutes"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "About a quarter of the values are below $Q_1$ and about a quarter are above $Q_3$. So the IQR is the width of the middle half. In the same way, the 90th **percentile** has 90% of the data below it."
+    },
+    {
+     "k": "text",
+     "t": "If $n$ is even, there are two middle values. The median is halfway between them. The lower and upper halves then have $\\frac n2$ values each."
+    },
+    {
+     "k": "beyond",
+     "t": "There are several rules for quartiles, and they can give slightly different answers. OCR accepts sensible ones, including the ones your calculator lists. The rule above is safe, and quick by hand."
+    },
+    {
+     "k": "text",
+     "t": "A **stem-and-leaf diagram** is a sorted list. The key tells you how to read it. A **box plot** draws five numbers from the list: smallest, $Q_1$, median, $Q_3$ and largest."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Stem",
+      "Leaves"
+     ],
+     "rows": [
+      [
+       "4",
+       "8"
+      ],
+      [
+       "5",
+       "2 5 7 8"
+      ],
+      [
+       "6",
+       "1 2 2 4 6 7 9"
+      ],
+      [
+       "7",
+       "0 3 4 8"
+      ],
+      [
+       "8",
+       "1 5"
+      ],
+      [
+       "9",
+       "2"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "From stem-and-leaf to box plot",
+     "q": "The diagram shows the resting heart rates of 19 members of a swimming club. Key: 5 | 2 means 52 beats per minute. Draw a box plot for all the data.",
+     "start": "A box plot needs five numbers. The leaves are in order, so count along them.",
+     "lines": [
+      {
+       "w": "\\tfrac{19+1}2=10,\\quad \\text{median}=10\\text{th value}=66",
+       "kind": "math",
+       "why": "Count leaves from the top: 1, then 5, then 12 by the end of the third row. The 10th is 66."
+      },
+      {
+       "w": "Q_1=5\\text{th value}=58,\\qquad Q_3=15\\text{th value}=74",
+       "kind": "math",
+       "why": "There are 9 values on each side of the median. The middle of 9 values is the 5th."
+      },
+      {
+       "w": "Draw an even scale from 40 to 100 and label it “Heart rate (beats per minute)”.",
+       "kind": "text",
+       "why": "The scale and its label can earn a mark. Equal steps must be equal lengths."
+      },
+      {
+       "w": "Draw a box from 58 to 74 with a line across it at 66. Draw lines out from the box to 48 and to 92.",
+       "kind": "text",
+       "why": "These lines are the whiskers. “All the data” means that they reach the smallest and largest values."
+      }
+     ],
+     "answer": "Smallest 48, $Q_1=58$, median 66, $Q_3=74$, largest 92",
+     "check": "There are 4 values below 58, 4 between the quartile and the median on each side, and 4 above 74."
+    },
+    {
+     "k": "trap",
+     "wrong": "$19\\div4=4.75$, so $Q_1$ is about 57.",
+     "right": "$Q_1$ is the middle of the 9 values below the median, which is the 5th value, 58.",
+     "why": "Dividing $n$ by 4 and then guessing between values gives a wrong position."
+    },
+    {
+     "k": "text",
+     "t": "**Comparing two sets of data** takes two sentences. One compares a middle value (median or mean). The other compares a spread (IQR or standard deviation). Both quote numbers, and both mention the situation."
+    },
+    {
+     "k": "example",
+     "title": "Compare two groups",
+     "q": "Office workers have median heart rate 75 and IQR 20. The swimmers have median 66 and IQR 16. Compare the two groups.",
+     "start": "One sentence for the middle, one for the spread.",
+     "lines": [
+      {
+       "w": "The swimmers’ heart rates are lower on average, because their median is 66 and the office workers’ is 75.",
+       "kind": "text",
+       "why": "Say what the numbers mean for heart rates. “The median is lower” alone has no context."
+      },
+      {
+       "w": "The swimmers’ heart rates vary less, because their IQR is 16 and the office workers’ is 20.",
+       "kind": "text",
+       "why": "A smaller spread means that the people are more alike."
+      }
+     ],
+     "answer": "Swimmers: lower on average (66 against 75) and less varied (IQR 16 against 20).",
+     "check": "There are two different comparisons, each with two numbers."
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "title": "Standard deviation",
+   "codes": [
+    "2.02f",
+    "2.02g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The IQR ignores what happens in the outer quarters. The standard deviation uses every value. It measures how far values typically are from the mean."
+    },
+    {
+     "k": "text",
+     "t": "Take 3, 5, 6, 6, 10. The mean is 6, so the distances from the mean are $-3,-1,0,0,4$. These always add to 0, because the mean is the balance point. So square them first, which makes every one positive or zero."
+    },
+    {
+     "k": "derive",
+     "title": "The standard deviation of 3, 5, 6, 6, 10",
+     "lines": [
+      {
+       "w": "\\frac{(-3)^2+(-1)^2+0^2+0^2+4^2}{5}=\\frac{26}{5}=5.2",
+       "kind": "math",
+       "why": "This is the mean of the squared distances. It is called the **variance**."
+      },
+      {
+       "w": "\\sigma=\\sqrt{5.2}=2.28\\ \\text{(3 s.f.)}",
+       "kind": "math",
+       "why": "The square root brings it back to the units of the data. This is the **standard deviation**."
+      }
+     ]
+    },
+    {
+     "k": "result",
+     "name": "Standard deviation",
+     "tex": "\\sigma=\\sqrt{\\frac{\\sum(x-\\bar x)^2}{n}}=\\sqrt{\\frac{\\sum x^2}{n}-\\bar x^{2}}",
+     "t": "$\\sum$ means “add up”. So $\\sum x^2$ means square each value and then add. In words, the second form is “the mean of the squares minus the square of the mean”. The variance is $\\sigma^2$.",
+     "status": "given"
+    },
+    {
+     "k": "derive",
+     "title": "Why the two forms are equal",
+     "lines": [
+      {
+       "w": "\\sum(x-\\bar x)^2=\\sum x^2-2\\bar x\\sum x+n\\bar x^{2}",
+       "kind": "math",
+       "why": "Multiply out each bracket, then add over all $n$ values. $\\bar x$ is the same number every time."
+      },
+      {
+       "w": "=\\sum x^2-2n\\bar x^{2}+n\\bar x^{2}=\\sum x^2-n\\bar x^{2}",
+       "kind": "math",
+       "why": "The mean is $\\bar x=\\frac{\\sum x}n$, so $\\sum x=n\\bar x$."
+      },
+      {
+       "w": "\\frac{\\sum(x-\\bar x)^2}{n}=\\frac{\\sum x^2}{n}-\\bar x^{2}",
+       "kind": "math",
+       "why": "Divide by $n$. For 3, 5, 6, 6, 10 this is $\\frac{206}5-36=5.2$, as before."
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "On the fx-991CW, from a list",
+     "items": [
+      "Press HOME, choose Statistics, then 1-Variable.",
+      "Type each value and press EXE after it.",
+      "Press OK and choose 1-Var Results.",
+      "Check that $n$ is right. Read $\\bar x$ for the mean and $\\sigma x$ for the standard deviation. Scroll down for the quartiles."
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Reading $sx$ from the calculator",
+     "right": "Reading $\\sigma x$",
+     "why": "$\\sigma x$ divides by $n$, like the formula above. $sx$ divides by $n-1$. That version estimates a population value from a sample, which this course leaves out."
+    },
+    {
+     "k": "example",
+     "title": "From totals",
+     "q": "For 20 parcels, $\\sum x=318$ and $\\sum x^2=5418$, where $x$ is the mass in kg. Find the mean and the standard deviation.",
+     "start": "You have totals and no list, so use the second form.",
+     "lines": [
+      {
+       "w": "\\bar x=\\frac{318}{20}=15.9",
+       "kind": "math",
+       "why": "The mean is the total over the number."
+      },
+      {
+       "w": "\\sigma=\\sqrt{\\frac{5418}{20}-15.9^2}=\\sqrt{18.09}=4.25",
+       "kind": "math",
+       "why": "Mean of the squares minus the square of the mean. Use the exact mean here."
+      }
+     ],
+     "answer": "Mean 15.9 kg, standard deviation 4.25 kg (3 s.f.)",
+     "check": "The number under the root must be positive. If it is negative, a total has been misread."
+    },
+    {
+     "k": "example",
+     "title": "Put two groups together",
+     "q": "Group A has 12 people with mean score 8 and standard deviation 2. Group B has 8 people with mean 10.5 and standard deviation 3. Find the mean and standard deviation of all 20.",
+     "start": "Means and standard deviations do not add up. Totals do. So work back to $\\sum x$ and $\\sum x^2$.",
+     "lines": [
+      {
+       "w": "\\sum x=12\\times8+8\\times10.5=180,\\quad \\bar x=\\frac{180}{20}=9",
+       "kind": "math",
+       "why": "Total is number times mean."
+      },
+      {
+       "w": "\\sigma^2=\\frac{\\sum x^2}{n}-\\bar x^{2}\\ \\Rightarrow\\ \\sum x^2=n\\left(\\sigma^2+\\bar x^{2}\\right)",
+       "kind": "math",
+       "why": "Rearrange the formula: add $\\bar x^2$, then multiply by $n$."
+      },
+      {
+       "w": "\\sum x^2=12(4+64)+8(9+110.25)=816+954=1770",
+       "kind": "math",
+       "why": "Use each group’s own mean and standard deviation."
+      },
+      {
+       "w": "\\sigma=\\sqrt{\\frac{1770}{20}-9^2}=\\sqrt{7.5}=2.74",
+       "kind": "math",
+       "why": "Now treat it as one set of 20."
+      }
+     ],
+     "answer": "Mean 9, standard deviation 2.74 (3 s.f.)",
+     "check": "The mean is between 8 and 10.5, and nearer to 8 because group A is larger."
+    },
+    {
+     "k": "text",
+     "t": "**Changing every value.** Add 5 to every value and the mean goes up by 5. The distances from the mean do not change, so the standard deviation stays the same. Multiply every value by 3 and the distances are three times as long. So the mean and the standard deviation are both multiplied by 3."
+    }
+   ]
+  },
+  {
+   "id": "grouped",
+   "title": "Frequency tables and grouped data",
+   "codes": [
+    "2.02f",
+    "2.02g"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the value $x$ happens $f$ times, it adds $fx$ to the total and $fx^2$ to the total of the squares. The number of values is $\\sum f$."
+    },
+    {
+     "k": "result",
+     "name": "From a frequency table",
+     "tex": "\\bar x=\\frac{\\sum fx}{\\sum f},\\qquad \\sigma=\\sqrt{\\frac{\\sum fx^2}{\\sum f}-\\bar x^{2}}",
+     "t": "This is the same calculation as for a list, with repeated values counted together. The booklet gives both.",
+     "status": "given"
+    },
+    {
+     "k": "text",
+     "t": "When data are **grouped** into classes, you no longer know each value. Use the midpoint of the class for everybody in it. The mean and standard deviation are then **estimates**, because the exact values are not known."
+    },
+    {
+     "k": "text",
+     "t": "The midpoint is halfway between the smallest and largest value the class can hold. That depends on what was measured."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Class",
+      "What it can hold",
+      "Midpoint",
+      "Width"
+     ],
+     "rows": [
+      [
+       "$15\\le t<20$ minutes",
+       "15 up to 20",
+       "17.5",
+       "5"
+      ],
+      [
+       "40–49 marks, whole marks only",
+       "40, 41, …, 49",
+       "44.5",
+       "10"
+      ],
+      [
+       "10–14 cm, to the nearest cm",
+       "9.5 up to 14.5",
+       "12",
+       "5"
+      ],
+      [
+       "Age 0 to 4, at last birthday",
+       "0 up to the 5th birthday",
+       "2.5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Estimate the mean and standard deviation",
+     "q": "The journey times of 60 people, $t$ minutes, are grouped. $0\\le t<10$: 8 people. $10\\le t<15$: 14. $15\\le t<20$: 17. $20\\le t<30$: 16. $30\\le t<50$: 5. Estimate the mean and standard deviation.",
+     "start": "Exact times are unknown, so use midpoints. The calculator does the adding.",
+     "lines": [
+      {
+       "w": "\\text{midpoints: }5,\\ 12.5,\\ 17.5,\\ 25,\\ 40",
+       "kind": "math",
+       "why": "Halfway between the ends of each class."
+      },
+      {
+       "w": "In 1-Variable statistics, turn Frequency on in the TOOLS menu. Enter the midpoints as $x$ and 8, 14, 17, 16, 5 as Freq.",
+       "kind": "text",
+       "why": "Turn Frequency on before you type, because changing it clears the data. Check that the calculator shows $n=60$."
+      },
+      {
+       "w": "\\bar t=\\frac{\\sum ft}{\\sum f}=\\frac{1112.5}{60}=18.5",
+       "kind": "math",
+       "why": "Writing this line protects the method mark if a number is typed wrongly."
+      },
+      {
+       "w": "\\sigma=\\sqrt{\\frac{25593.75}{60}-18.54\\ldots^2}=9.10",
+       "kind": "math",
+       "why": "Use the full value of the mean, not 18.5."
+      }
+     ],
+     "answer": "Mean 18.5 minutes, standard deviation 9.10 minutes (3 s.f.)",
+     "check": "18.5 is inside the class with the most people, which is sensible."
+    },
+    {
+     "k": "trap",
+     "wrong": "It is an estimate because midpoints were used.",
+     "right": "It is an estimate because the exact times in each class are not known.",
+     "why": "The midpoints are what you did about the problem. The question asks for the problem."
+    },
+    {
+     "k": "text",
+     "t": "The calculator’s median and quartiles for grouped data are only midpoints. Estimate them from a cumulative frequency graph, two sections from here."
+    }
+   ]
+  },
+  {
+   "id": "histograms",
+   "title": "Histograms: area is frequency",
+   "codes": [
+    "2.02a",
+    "2.02b",
+    "2.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The journey-time classes have different widths. If you drew bars as high as the frequencies, the wide classes would look too important. A histogram fixes this by making the **area** of each bar show the frequency."
+    },
+    {
+     "k": "def",
+     "term": "Frequency density",
+     "t": "$\\text{frequency density}=\\dfrac{\\text{frequency}}{\\text{class width}}$. It is the height of a bar in a histogram. So $\\text{frequency}=\\text{width}\\times\\text{height}$, which is the area."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Time, minutes",
+      "Frequency",
+      "Width",
+      "Frequency density"
+     ],
+     "rows": [
+      [
+       "0 to 10",
+       "8",
+       "10",
+       "0.8"
+      ],
+      [
+       "10 to 15",
+       "14",
+       "5",
+       "2.8"
+      ],
+      [
+       "15 to 20",
+       "17",
+       "5",
+       "3.4"
+      ],
+      [
+       "20 to 30",
+       "16",
+       "10",
+       "1.6"
+      ],
+      [
+       "30 to 50",
+       "5",
+       "20",
+       "0.25"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Units follow the calculation: people divided by minutes. So this vertical axis is in **people per minute**."
+    },
+    {
+     "k": "graph",
+     "title": "Area counts people",
+     "t": "Drag to choose a time. The shaded area is the estimated number of people whose journey took less than that time. Notice how little is added after 30 minutes, although that bar is the widest.",
+     "x": [
+      -3,
+      56
+     ],
+     "y": [
+      -0.35,
+      3.9
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "time, minutes",
+       "min": 1,
+       "max": 50,
+       "step": 1,
+       "value": 24
+      }
+     ],
+     "curves": [
+      {
+       "y": "0.8*((x-0.0001)/abs(x-0.0001)-(x-10.0001)/abs(x-10.0001))/2+2.8*((x-10.0001)/abs(x-10.0001)-(x-15.0001)/abs(x-15.0001))/2+3.4*((x-15.0001)/abs(x-15.0001)-(x-20.0001)/abs(x-20.0001))/2+1.6*((x-20.0001)/abs(x-20.0001)-(x-30.0001)/abs(x-30.0001))/2+0.25*((x-30.0001)/abs(x-30.0001)-(x-50.0001)/abs(x-50.0001))/2",
+       "fill": [
+        "0.01",
+        "q"
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "0",
+       "py": "t",
+       "t": [
+        0,
+        0.8
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "10",
+       "py": "t",
+       "t": [
+        0,
+        0.8
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "15",
+       "py": "t",
+       "t": [
+        0,
+        2.8
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "20",
+       "py": "t",
+       "t": [
+        0,
+        1.6
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "30",
+       "py": "t",
+       "t": [
+        0,
+        0.25
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "50",
+       "py": "t",
+       "t": [
+        0,
+        0.25
+       ],
+       "color": "ink"
+      }
+     ],
+     "read": [
+      {
+       "label": "people with a shorter journey",
+       "value": "(0.8*(abs(q-0)-abs(q-10)+10)/2+2.8*(abs(q-10)-abs(q-15)+5)/2+3.4*(abs(q-15)-abs(q-20)+5)/2+1.6*(abs(q-20)-abs(q-30)+10)/2+0.25*(abs(q-30)-abs(q-50)+20)/2)"
+      },
+      {
+       "label": "as a proportion of the 60",
+       "value": "(0.8*(abs(q-0)-abs(q-10)+10)/2+2.8*(abs(q-10)-abs(q-15)+5)/2+3.4*(abs(q-15)-abs(q-20)+5)/2+1.6*(abs(q-20)-abs(q-30)+10)/2+0.25*(abs(q-30)-abs(q-50)+20)/2)/60"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Part of a class",
+     "q": "Estimate how many of the 60 journeys took between 18 and 24 minutes.",
+     "start": "The range cuts through two bars. Find the area of each piece.",
+     "lines": [
+      {
+       "w": "(20-18)\\times3.4=6.8",
+       "kind": "math",
+       "why": "From 18 to 20 is 2 minutes wide, at height 3.4."
+      },
+      {
+       "w": "(24-20)\\times1.6=6.4",
+       "kind": "math",
+       "why": "From 20 to 24 is 4 minutes wide, at height 1.6."
+      },
+      {
+       "w": "6.8+6.4=13.2\\approx13",
+       "kind": "math",
+       "why": "This assumes that times are spread evenly within each class, which is why it is an estimate."
+      }
+     ],
+     "answer": "About 13 people",
+     "check": "Whole classes from 15 to 30 hold 33 people, so 13 for less than half of that range is sensible."
+    },
+    {
+     "k": "text",
+     "t": "**When there is no scale**, you can still find a probability. Area is proportional to frequency, so any unit of area will do, such as squares on the paper."
+    },
+    {
+     "k": "example",
+     "title": "A histogram with no vertical scale",
+     "q": "A histogram of waiting times has four bars. Their sizes in squares, width first, are: $4\\times3$ for 0 to 20 minutes, $2\\times9$ for 20 to 30, $1\\times16$ for 30 to 35, and $3\\times4$ for 35 to 50. One person is chosen at random. Show that the probability of a wait between 20 and 35 minutes is 0.586. Estimate the mean wait.",
+     "start": "Use areas, never heights. For the probability, divide an area by the total area.",
+     "lines": [
+      {
+       "w": "\\text{areas: }12,\\ 18,\\ 16,\\ 12\\qquad\\text{total }58",
+       "kind": "math",
+       "why": "Width times height, in squares."
+      },
+      {
+       "w": "\\mathrm{P}(20<T<35)=\\frac{18+16}{58}=\\frac{34}{58}=0.5862\\ldots=0.586",
+       "kind": "math",
+       "why": "A fraction of the area is the same fraction of the people. Show the fraction and an extra figure before you round."
+      },
+      {
+       "w": "\\text{mean}\\approx\\frac{10\\times12+25\\times18+32.5\\times16+42.5\\times12}{58}=27.6",
+       "kind": "math",
+       "why": "Areas can be used as frequencies. Multiplying every frequency by the same number does not change the mean."
+      }
+     ],
+     "answer": "0.586 (shown), and a mean of about 27.6 minutes",
+     "check": "The standard deviation works in the same way: enter midpoints as $x$ and areas as Freq."
+    },
+    {
+     "k": "trap",
+     "wrong": "$0.586\\times58=34$, so it is correct.",
+     "right": "$\\frac{34}{58}=0.586$",
+     "why": "“Show that” means arrive at the given number. Starting from it and working backwards does not score."
+    },
+    {
+     "k": "text",
+     "t": "**Histograms and probability.** If the heights are scaled so that the total area is 1, then each area **is** a probability. That is the idea behind the normal distribution, later in the course."
+    },
+    {
+     "k": "text",
+     "t": "**Improving a histogram.** Look for what it hides. Here the 30 to 50 class puts 5 people in one block. Splitting it into narrower classes would show where in that range they are."
+    }
+   ]
+  },
+  {
+   "id": "cumfreq",
+   "title": "Cumulative frequency graphs",
+   "codes": [
+    "2.02a",
+    "2.02f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The cumulative frequency at a value is how many data values are **less than or equal to** it. Add up the frequencies as you go, and plot each total at the **upper end** of its class. Only there has everybody in the class been counted."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Time up to",
+      "10",
+      "15",
+      "20",
+      "30",
+      "50"
+     ],
+     "rows": [
+      [
+       "Journeys",
+       "8",
+       "22",
+       "39",
+       "55",
+       "60"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Counting up to a value",
+     "t": "Drag along the time axis. The graph counts everybody up to that time. It is steepest where values are most crowded, and flat where there are none.",
+     "x": [
+      -4,
+      60
+     ],
+     "y": [
+      -6,
+      68
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "time, minutes",
+       "min": 0,
+       "max": 58,
+       "step": 0.5,
+       "value": 18
+      }
+     ],
+     "curves": [
+      {
+       "y": "(0.8*(abs(x-0)-abs(x-10)+10)/2+2.8*(abs(x-10)-abs(x-15)+5)/2+3.4*(abs(x-15)-abs(x-20)+5)/2+1.6*(abs(x-20)-abs(x-30)+10)/2+0.25*(abs(x-30)-abs(x-50)+20)/2)",
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "q",
+       "y": "(0.8*(abs(q-0)-abs(q-10)+10)/2+2.8*(abs(q-10)-abs(q-15)+5)/2+3.4*(abs(q-15)-abs(q-20)+5)/2+1.6*(abs(q-20)-abs(q-30)+10)/2+0.25*(abs(q-30)-abs(q-50)+20)/2)",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "journeys up to this time",
+       "value": "(0.8*(abs(q-0)-abs(q-10)+10)/2+2.8*(abs(q-10)-abs(q-15)+5)/2+3.4*(abs(q-15)-abs(q-20)+5)/2+1.6*(abs(q-20)-abs(q-30)+10)/2+0.25*(abs(q-30)-abs(q-50)+20)/2)"
+      },
+      {
+       "label": "journeys longer than this",
+       "value": "60-(0.8*(abs(q-0)-abs(q-10)+10)/2+2.8*(abs(q-10)-abs(q-15)+5)/2+3.4*(abs(q-15)-abs(q-20)+5)/2+1.6*(abs(q-20)-abs(q-30)+10)/2+0.25*(abs(q-30)-abs(q-50)+20)/2)"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "You want",
+      "Do this"
+     ],
+     "rows": [
+      [
+       "How many values there are",
+       "Read the height where the graph ends"
+      ],
+      [
+       "How many are between $a$ and $b$",
+       "Read at $b$, read at $a$, and subtract"
+      ],
+      [
+       "How many are above $a$",
+       "Take the reading at $a$ from the total"
+      ],
+      [
+       "Median, quartiles, 90th percentile",
+       "Go across from 50%, 25%, 75% or 90% of the total, then down"
+      ],
+      [
+       "What a flat end means",
+       "Nobody is above the value where it becomes flat"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Read the graph",
+     "q": "For the 60 journeys, estimate (a) how many took between 12 and 18 minutes, (b) the median, (c) the 90th percentile. (d) Say what the flat part of the graph from 50 minutes shows.",
+     "start": "The graph is made of straight lines between the points in the table, so you can also calculate each reading.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 32.2-13.6=18.6\\approx19",
+       "kind": "math",
+       "why": "At 18 the graph is at $22+\\frac35\\times17=32.2$. At 12 it is at $8+\\frac25\\times14=13.6$."
+      },
+      {
+       "w": "\\text{(b)}\\quad 15+\\frac{30-22}{17}\\times5=17.4",
+       "kind": "math",
+       "why": "Half of 60 is 30. That is 8 of the 17 people into the 15 to 20 class, so go $\\frac8{17}$ of the way across it."
+      },
+      {
+       "w": "\\text{(c)}\\quad 20+\\frac{54-39}{16}\\times10=29.4",
+       "kind": "math",
+       "why": "90% of 60 is 54, which is 15 of the 16 people into the 20 to 30 class."
+      },
+      {
+       "w": "(d) No journey took longer than 50 minutes.",
+       "kind": "text",
+       "why": "The count stops growing, so there is nobody left to add. Always give the value."
+      }
+     ],
+     "answer": "(a) about 19, (b) 17.4 minutes, (c) 29.4 minutes, (d) no journey was longer than 50 minutes",
+     "check": "The median, 17.4, is close to the mean, 18.5."
+    },
+    {
+     "k": "trap",
+     "wrong": "50 minutes is the longest time that was possible.",
+     "right": "Nobody took longer than 50 minutes.",
+     "why": "The graph shows what happened. It does not show what the limit was. An exam out of 100 can have a graph that is flat from 88."
+    },
+    {
+     "k": "example",
+     "title": "The same number at the top, but different totals",
+     "q": "On route A there were 60 journeys, and those over 30 minutes count as late. On route B there were 52 journeys. Its cumulative frequencies are 12 at 20 minutes, 35 at 26, 47 at 33 and 52 at 45. The company wants the same **number** of late journeys on each route. What time should count as late on route B?",
+     "start": "Late journeys are at the top end. So count down from the total on each graph.",
+     "lines": [
+      {
+       "w": "60-55=5\\text{ late on route A}",
+       "kind": "math",
+       "why": "55 journeys took up to 30 minutes."
+      },
+      {
+       "w": "52-5=47",
+       "kind": "math",
+       "why": "So 47 journeys on route B must not be late."
+      },
+      {
+       "w": "47\\ \\longrightarrow\\ 33\\text{ minutes}",
+       "kind": "math",
+       "why": "Go across from 47 on graph B and read down."
+      }
+     ],
+     "answer": "Over 33 minutes",
+     "check": "Reading across at 55 on graph B is impossible, because it stops at 52. The totals differ, so heights cannot be matched directly."
+    },
+    {
+     "k": "text",
+     "t": "**Comparing two graphs.** The bottom left shows the smallest values and the top right shows the largest. If a question is only about low marks, or only about long journeys, compare that end and quote a reading from each graph. Do not comment on the whole graph."
+    }
+   ]
+  },
+  {
+   "id": "outliers",
+   "title": "Outliers and cleaning data",
+   "codes": [
+    "2.02f",
+    "2.02h",
+    "2.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "An **outlier** is a value unusually far from the rest. “Unusually far” needs a rule. These two are the course’s definitions, and the booklet does not give them."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Rule",
+      "A value is an outlier if it is",
+      "Use it when you have"
+     ],
+     "rows": [
+      [
+       "Quartile rule",
+       "below $Q_1-1.5\\times\\text{IQR}$ or above $Q_3+1.5\\times\\text{IQR}$",
+       "quartiles"
+      ],
+      [
+       "Standard deviation rule",
+       "below $\\bar x-2\\sigma$ or above $\\bar x+2\\sigma$",
+       "mean and standard deviation"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Test **both** ends every time, then write a conclusion. If a question names a rule, use that one."
+    },
+    {
+     "k": "example",
+     "title": "Test a list",
+     "q": "The clinic waiting times had $Q_1=7$ and $Q_3=18$. The smallest was 4 and the largest was 40 minutes. Are there any outliers? Should they be left out?",
+     "start": "Quartiles are given, so use the quartile rule.",
+     "lines": [
+      {
+       "w": "\\text{IQR}=18-7=11,\\qquad 1.5\\times11=16.5",
+       "kind": "math",
+       "why": "Work out the distance once."
+      },
+      {
+       "w": "7-16.5=-9.5,\\qquad 18+16.5=34.5",
+       "kind": "math",
+       "why": "The lower limit goes down from $Q_1$. The upper limit goes up from $Q_3$."
+      },
+      {
+       "w": "$4>-9.5$, so there are no low outliers. $40>34.5$, so 40 is an outlier.",
+       "kind": "text",
+       "why": "Compare the smallest and largest values with the limits."
+      },
+      {
+       "w": "It should be left out only if it is a mistake. A 40-minute wait is possible, so there is no good reason to remove it.",
+       "kind": "text",
+       "why": "Being an outlier does not make a value wrong."
+      }
+     ],
+     "answer": "40 is the only outlier. Keep it unless it turns out to be an error.",
+     "check": "No waiting time could be below $-9.5$, so a low outlier was impossible here."
+    },
+    {
+     "k": "example",
+     "title": "When the two rules disagree",
+     "q": "The 19 heart rates have mean 67.1, standard deviation 11.2, $Q_1=58$ and $Q_3=74$. Discuss whether 92 is an outlier.",
+     "start": "Both kinds of summary are given, and “discuss” suggests more than one answer. So use both rules.",
+     "lines": [
+      {
+       "w": "67.1+2\\times11.2=89.5",
+       "kind": "math",
+       "why": "92 is above this, so it is an outlier by the standard deviation rule."
+      },
+      {
+       "w": "74+1.5\\times(74-58)=98",
+       "kind": "math",
+       "why": "92 is below this, so it is not an outlier by the quartile rule."
+      },
+      {
+       "w": "The two rules disagree. Whether 92 is an outlier depends on which definition is used.",
+       "kind": "text",
+       "why": "This sentence earns its own mark. A firm yes or no would lose it."
+      }
+     ],
+     "answer": "It depends on the definition: 92 is more than 2 standard deviations above the mean, but less than $1.5\\times\\text{IQR}$ above $Q_3$.",
+     "check": "Never mix the rules. The median does not go with $\\sigma$, and the mean does not go with the IQR."
+    },
+    {
+     "k": "example",
+     "title": "Outliers in grouped data",
+     "q": "The 60 journey times had estimated mean 18.5 and standard deviation 9.10 minutes. The end classes were $0\\le t<10$ and $30\\le t<50$. Use your estimates to say whether there may be outliers.",
+     "start": "You have a mean and a standard deviation, so go 2 standard deviations each way.",
+     "lines": [
+      {
+       "w": "18.5-2\\times9.10=0.3,\\qquad 18.5+2\\times9.10=36.7",
+       "kind": "math",
+       "why": "Find both limits."
+      },
+      {
+       "w": "The first class could contain times below 0.3, and the last class could contain times above 36.7. So there may be outliers at both ends.",
+       "kind": "text",
+       "why": "You do not know the exact times, so the strongest word you can use is “may”."
+      }
+     ],
+     "answer": "There may be outliers at both ends.",
+     "check": "In practice a journey under 0.3 minutes is unlikely, so high outliers are more likely here."
+    },
+    {
+     "k": "trap",
+     "wrong": "An outlier is more than 3 standard deviations from the mean.",
+     "right": "An outlier is more than **2** standard deviations from the mean.",
+     "why": "Other courses use 3. This one uses 2."
+    },
+    {
+     "k": "text",
+     "t": "**Mean or median?** One extreme value moves the mean, because every value is in the total. It does not move the median, which depends only on the middle. For the clinic, removing 40 changes the mean from 14 to 11.4. The median only changes from 12 to 10.5."
+    },
+    {
+     "k": "graph",
+     "title": "Drag the largest value",
+     "t": "This is the box plot of the 19 heart rates. Drag to change the largest one. The box and the median stay where they are, but the mean follows the outlier. Only the horizontal scale matters here.",
+     "x": [
+      42,
+      164
+     ],
+     "y": [
+      -0.6,
+      2.4
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "largest value",
+       "min": 86,
+       "max": 160,
+       "step": 1,
+       "value": 92
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "0.7",
+       "t": [
+        58,
+        74
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "1.5",
+       "t": [
+        58,
+        74
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "58",
+       "py": "t",
+       "t": [
+        0.7,
+        1.5
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "66",
+       "py": "t",
+       "t": [
+        0.7,
+        1.5
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "74",
+       "py": "t",
+       "t": [
+        0.7,
+        1.5
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "1.1",
+       "t": [
+        48,
+        58
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "t",
+       "py": "1.1",
+       "t": [
+        74,
+        "m"
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "48",
+       "py": "t",
+       "t": [
+        0.95,
+        1.25
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "m",
+       "py": "t",
+       "t": [
+        0.95,
+        1.25
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "(1182+m)/19",
+       "y": "0.35",
+       "label": "mean"
+      }
+     ],
+     "read": [
+      {
+       "label": "mean",
+       "value": "(1182+m)/19"
+      },
+      {
+       "label": "median",
+       "value": "66"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Use the numbers you are given",
+     "q": "House prices in a village, in thousands of pounds, have $Q_1=182$, median 205, $Q_3=241$ and mean 263. Use these values to explain whether the mean or the median better represents a typical price.",
+     "start": "“Use these values” means compare them. Put the mean next to the quartiles.",
+     "lines": [
+      {
+       "w": "The mean, 263, is greater than the upper quartile, 241.",
+       "kind": "text",
+       "why": "This is the fact that decides it."
+      },
+      {
+       "w": "So the mean is higher than about three quarters of the prices, and it is not typical. The median, 205, is better.",
+       "kind": "text",
+       "why": "The second sentence depends on the first."
+      }
+     ],
+     "answer": "The median, because the mean (263) is above the upper quartile (241).",
+     "check": "“The median is not affected by outliers” is true, but it uses none of the numbers given."
+    },
+    {
+     "k": "text",
+     "t": "If you can see the outlier in a list, name it: “the median is not affected by the outlier 40”."
+    },
+    {
+     "k": "text",
+     "t": "**Cleaning data** means dealing with values that cannot be used as they are."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What you find",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "A missing value, such as a dash",
+       "Leave it out and use a smaller $n$, or find the true value. Do not count it as 0 without a reason."
+      ],
+      [
+       "An impossible value, such as an age of 230",
+       "It is an error. Correct it if you can find the true value, otherwise leave it out."
+      ],
+      [
+       "An unusual value that is possible",
+       "Keep it and mention it, unless there is a reason to think that it is wrong."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scatter",
+   "title": "Scatter diagrams and correlation",
+   "codes": [
+    "2.02c",
+    "2.02d",
+    "2.02e"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A scatter diagram has one point for each item, and two measurements for each. Here each point is a used car. Its age is measured across and its price up."
+    },
+    {
+     "k": "text",
+     "t": "**Correlation** describes how closely the points follow a straight line, and which way the line goes. The **correlation coefficient** $r$ is a number for this, from $-1$ to 1. You will be given $r$. Here you need to know what it looks like."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$r$",
+      "What the points look like"
+     ],
+     "rows": [
+      [
+       "Close to 1",
+       "Close to a straight line that slopes up"
+      ],
+      [
+       "Close to $-1$",
+       "Close to a straight line that slopes down"
+      ],
+      [
+       "Close to 0",
+       "Not close to any sloping straight line"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Turn $r$ into a picture",
+     "q": "For 40 flats, the correlation coefficient between distance from the sea and rent is $-0.83$. Describe two features of the scatter diagram.",
+     "start": "The size gives one feature and the sign gives the other.",
+     "lines": [
+      {
+       "w": "The points lie fairly close to a straight line.",
+       "kind": "text",
+       "why": "0.83 is close to 1. Say “close to a straight line”, because “close together” means something else."
+      },
+      {
+       "w": "The line slopes downwards from left to right.",
+       "kind": "text",
+       "why": "The sign is negative. “Negative correlation” only repeats the number and does not describe the diagram."
+      }
+     ],
+     "answer": "Fairly close to a straight line, and the line slopes down.",
+     "check": "Two features were asked for, and there are two."
+    },
+    {
+     "k": "text",
+     "t": "**In context** means naming both quantities: “older cars tend to have lower prices”. Use “tend to”, because there are exceptions."
+    },
+    {
+     "k": "text",
+     "t": "A **regression line** is the line that best fits the points. You will be given its equation. For these cars it is $p=10.0-0.91a$, where $p$ is the price in thousands of pounds and $a$ is the age in years. The cars were aged from 1 to 8."
+    },
+    {
+     "k": "example",
+     "title": "Use a regression line",
+     "q": "Use $p=10.0-0.91a$ to interpret the number 0.91. Estimate the price of a car aged 5, and comment on using the line for a car aged 14.",
+     "start": "The gradient is the change in $p$ when $a$ goes up by 1. Then compare each age with the data, 1 to 8.",
+     "lines": [
+      {
+       "w": "For each extra year of age, the price goes down by about £910 on average.",
+       "kind": "text",
+       "why": "0.91 is in thousands of pounds. Say “on average”, because the points are not exactly on the line."
+      },
+      {
+       "w": "p=10.0-0.91\\times5=5.45",
+       "kind": "math",
+       "why": "About £5450. Age 5 is inside the range of the data, which is called **interpolation**, so this is fairly reliable."
+      },
+      {
+       "w": "p=10.0-0.91\\times14=-2.74",
+       "kind": "math",
+       "why": "A negative price is impossible. Age 14 is outside the data, which is called **extrapolation**. Nothing shows that the same line continues."
+      }
+     ],
+     "answer": "About £910 less per year; about £5450; not reliable for 14, because it is outside the range of the data.",
+     "check": "A car aged 5 is in the middle of the points, so a middle price is right."
+    },
+    {
+     "k": "text",
+     "t": "**Correlation does not imply causation.** Two things can rise together without one causing the other. Often a third thing affects both."
+    },
+    {
+     "k": "example",
+     "title": "Answer a claim about cause",
+     "q": "A café finds positive correlation between the number of staff working in an hour and the number of complaints. The manager decides to have fewer staff, to reduce complaints. Comment.",
+     "start": "The manager has moved from “they go together” to “one causes the other”. State the principle, then name a real third factor.",
+     "lines": [
+      {
+       "w": "Correlation does not imply causation, so this does not show that extra staff cause complaints.",
+       "kind": "text",
+       "why": "The general principle, applied to the claim."
+      },
+      {
+       "w": "In busy hours there are more customers, so more staff are working and there are also more complaints. Having fewer staff could make complaints more likely.",
+       "kind": "text",
+       "why": "A named third factor that affects **both** quantities."
+      }
+     ],
+     "answer": "Correlation does not imply causation. The number of customers could increase both.",
+     "check": "“There may be another factor” is not enough. Name it, and show that it affects both."
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "title": "Groups and outliers on a scatter diagram",
+   "codes": [
+    "2.02c",
+    "2.02d",
+    "2.02h"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Look at the pattern before you trust $r$. One number cannot tell you whether the points follow one line, or make separate groups, or have one odd point."
+    },
+    {
+     "k": "graph",
+     "title": "Two groups",
+     "t": "Fourteen offices: the percentage of staff who drive (across) and who take the bus (up). At the start $r=-0.90$. Drag to move the right-hand group to the left. No group changes its shape, yet $r$ changes completely.",
+     "x": [
+      -6,
+      100
+     ],
+     "y": [
+      -8,
+      70
+     ],
+     "params": [
+      {
+       "name": "s",
+       "label": "move the group left by",
+       "min": 0,
+       "max": 60,
+       "step": 1,
+       "value": 0
+      }
+     ],
+     "curves": [],
+     "points": [
+      {
+       "x": "60-s",
+       "y": "12",
+       "label": ""
+      },
+      {
+       "x": "70-s",
+       "y": "15",
+       "label": ""
+      },
+      {
+       "x": "75-s",
+       "y": "10",
+       "label": ""
+      },
+      {
+       "x": "82-s",
+       "y": "18",
+       "label": ""
+      },
+      {
+       "x": "90-s",
+       "y": "14",
+       "label": ""
+      },
+      {
+       "x": "66-s",
+       "y": "9",
+       "label": ""
+      },
+      {
+       "x": "85-s",
+       "y": "20",
+       "label": ""
+      },
+      {
+       "x": "10",
+       "y": "40",
+       "label": ""
+      },
+      {
+       "x": "14",
+       "y": "52",
+       "label": ""
+      },
+      {
+       "x": "18",
+       "y": "46",
+       "label": ""
+      },
+      {
+       "x": "20",
+       "y": "60",
+       "label": ""
+      },
+      {
+       "x": "12",
+       "y": "58",
+       "label": ""
+      },
+      {
+       "x": "22",
+       "y": "50",
+       "label": ""
+      },
+      {
+       "x": "25",
+       "y": "55",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "$r$ for all 14 offices",
+       "value": "(14*(13877-98*s)-(649-7*s)*(459))/sqrt((14*(42803-1056*s+7*s^2)-(649-7*s)^2)*(14*(20379)-(459)^2))"
+      },
+      {
+       "label": "$r$ inside the moving group",
+       "value": "0.602"
+      },
+      {
+       "label": "$r$ inside the other group",
+       "value": "0.378"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Is the conclusion reliable?",
+     "q": "For the 14 offices, $r=-0.90$. A student concludes that, for offices in general, a higher percentage driving goes with a lower percentage taking the bus. Use the diagram to comment on how reliable this is.",
+     "start": "“Use the diagram” means that something in the pattern matters. Look for groups.",
+     "lines": [
+      {
+       "w": "The points are in two separate groups. They are not spread along a line.",
+       "kind": "text",
+       "why": "This is the feature that you can see."
+      },
+      {
+       "w": "Inside each group there is no negative correlation. The value of $r$ comes only from the gap between the groups, so it is misleading and the conclusion is not reliable.",
+       "kind": "text",
+       "why": "Say what the groups do to the conclusion. Mentioning them is only half of the answer."
+      }
+     ],
+     "answer": "Unreliable. There are two groups, and neither shows negative correlation by itself.",
+     "check": "It is not about the size of the sample. The same 14 points along a line would be better evidence."
+    },
+    {
+     "k": "text",
+     "t": "When you see groups, ask what each one could be, such as cities and country areas. Then use the axes to describe it. Say “a high **proportion** drive” if the axis shows proportions. A small office can have a high proportion and only a few drivers."
+    },
+    {
+     "k": "graph",
+     "title": "One odd point",
+     "t": "Eight cars lie close to a line. Move the ninth with the two sliders and watch $r$. On the line, it hardly matters. Far from the line, it brings $r$ much closer to 0.",
+     "x": [
+      -0.8,
+      10
+     ],
+     "y": [
+      -1,
+      11
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "age of the ninth car, years",
+       "min": 0.5,
+       "max": 9,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "name": "b",
+       "label": "price, thousands of pounds",
+       "min": 0.5,
+       "max": 10,
+       "step": 0.5,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "y": "10.03-0.907*x",
+       "dash": true,
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "1",
+       "y": "9.0",
+       "label": ""
+      },
+      {
+       "x": "2",
+       "y": "8.2",
+       "label": ""
+      },
+      {
+       "x": "3",
+       "y": "7.6",
+       "label": ""
+      },
+      {
+       "x": "4",
+       "y": "6.1",
+       "label": ""
+      },
+      {
+       "x": "5",
+       "y": "5.8",
+       "label": ""
+      },
+      {
+       "x": "6",
+       "y": "4.4",
+       "label": ""
+      },
+      {
+       "x": "7",
+       "y": "3.9",
+       "label": ""
+      },
+      {
+       "x": "8",
+       "y": "2.6",
+       "label": ""
+      },
+      {
+       "x": "a",
+       "y": "b",
+       "label": "ninth car"
+      }
+     ],
+     "read": [
+      {
+       "label": "$r$ for the first eight",
+       "value": "-0.994"
+      },
+      {
+       "label": "$r$ for all nine",
+       "value": "(9*(176.1+a*b)-(36+a)*(47.6+b))/sqrt((9*(204+a^2)-(36+a)^2)*(9*(318.18+b^2)-(47.6+b)^2))"
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "Situation",
+      "Effect of a point far from the line"
+     ],
+     "rows": [
+      [
+       "$r$ is negative and there are few points",
+       "$r$ becomes **less negative**: it moves closer to 0"
+      ],
+      [
+       "$r$ is positive and there are few points",
+       "$r$ becomes smaller: it moves closer to 0"
+      ],
+      [
+       "There are hundreds of points",
+       "Little or no effect, because it is one among so many"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "The outlier makes $r$ decrease from $-0.99$ to $-0.51$.",
+     "right": "The outlier makes $r$ less negative: it moves closer to 0.",
+     "why": "$-0.51$ is greater than $-0.99$, so $r$ has increased."
+    },
+    {
+     "k": "text",
+     "t": "**Matching a diagram to a mean and a standard deviation.** The mean says where the points are centred along an axis. The standard deviation says how widely they are spread along it. One point far away increases the standard deviation."
+    },
+    {
+     "k": "example",
+     "title": "Match three diagrams",
+     "q": "For the branches of three gym companies, $x$ is the proportion of members who swim. Company P has mean 0.66 and standard deviation 0.04. Q has 0.40 and 0.15. R has 0.64 and 0.11. Diagram 1 has all its points between 0.58 and 0.74. Diagram 2 has its points spread from 0.12 to 0.68. Diagram 3 is like diagram 1, with one extra point at 0.20. Match them, with reasons.",
+     "start": "Start with the one that stands out. Separate the two similar ones last, using the spread.",
+     "lines": [
+      {
+       "w": "Diagram 2 is Q. It is centred furthest to the left, and Q has by far the lowest mean, 0.40.",
+       "kind": "text",
+       "why": "Quote the number that settles it."
+      },
+      {
+       "w": "P and R have nearly equal means, but R has a larger standard deviation, 0.11 against 0.04.",
+       "kind": "text",
+       "why": "The means cannot separate them, so say what does."
+      },
+      {
+       "w": "Diagram 3 has a point far from the rest, which increases the standard deviation. So diagram 3 is R and diagram 1 is P.",
+       "kind": "text",
+       "why": "Link the feature of the diagram to the larger number."
+      }
+     ],
+     "answer": "1 is P, 2 is Q, 3 is R.",
+     "check": "Each match has a reason. Letters alone do not score."
+    }
+   ]
+  },
+  {
+   "id": "shares",
+   "title": "Numbers or proportions?",
+   "codes": [
+    "2.02c",
+    "2.02d",
+    "2.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Birmingham had 71 361 bus commuters in 2011 and Hackney had 30 541. Does that mean that people in Birmingham use buses more? Birmingham had 423 691 people in work, and Hackney had 118 556."
+    },
+    {
+     "k": "derive",
+     "title": "Compare the shares",
+     "lines": [
+      {
+       "w": "\\text{Birmingham: }\\frac{71\\,361}{423\\,691}=16.8\\%",
+       "kind": "math",
+       "why": "Divide by the number of people in work there."
+      },
+      {
+       "w": "\\text{Hackney: }\\frac{30\\,541}{118\\,556}=25.8\\%",
+       "kind": "math",
+       "why": "A larger share of a smaller total."
+      },
+      {
+       "w": "Birmingham had more bus commuters, but a Hackney worker was more likely to go by bus.",
+       "kind": "text",
+       "why": "Both statements are true. They answer different questions."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "The question is about",
+      "Use"
+     ],
+     "rows": [
+      [
+       "How people behave, or what kind of place it is",
+       "Proportions or percentages"
+      ],
+      [
+       "How much is needed: buses, teachers, school places, beds",
+       "Numbers of people"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "This changes the correlation too. Think of all the local authorities, with $x$ for public transport and $y$ for private vehicles."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$x$ and $y$ are",
+      "Correlation",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Numbers of people",
+       "Positive ($r=0.23$ in 2011)",
+       "Areas with a large working population have many of both"
+      ],
+      [
+       "Proportions of workers",
+       "Negative ($r=-0.87$ in 2011)",
+       "If a large proportion use public transport, only a small proportion are left to use private vehicles"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "If more people take the bus, fewer people drive, so the numbers have negative correlation.",
+     "right": "Areas with more workers have more of both, so the numbers have positive correlation.",
+     "why": "Swapping one for the other is an argument about proportions of a fixed total."
+    },
+    {
+     "k": "text",
+     "t": "**Reading the total $x+y$.** Suppose both axes are percentages of the same people. All the points with $x+y=80$ lie on a line that slopes down at 45°. There, 80% do one or the other, so 20% do neither. A point well below that line has an unusually large “neither” group."
+    },
+    {
+     "k": "example",
+     "title": "What is left over",
+     "q": "For areas of a country, $x\\%$ of homes are heated by gas and $y\\%$ by electricity. Most points are near the line $x+y=k$, and typical points are $(70,21)$ and $(48,42)$. One area, P, is at $(6,19)$. (a) Estimate $k$. (b) Hence estimate the percentage of homes with another kind of heating in a typical area. (c) Describe and explain what is unusual about P.",
+     "start": "$k$ is the sum of the coordinates. For P, look at both axes together, because either value alone could be ordinary.",
+     "lines": [
+      {
+       "w": "\\text{(a)}\\quad 70+21=91,\\quad 48+42=90,\\quad k\\approx90",
+       "kind": "math",
+       "why": "Add the coordinates of points in the main band. $k$ is not a gradient."
+      },
+      {
+       "w": "\\text{(b)}\\quad 100-90=10\\%",
+       "kind": "math",
+       "why": "All homes make 100%. “Hence” means that this must be 100 minus your $k$."
+      },
+      {
+       "w": "(c) In P only $6+19=25\\%$ of homes use gas or electricity, so about 75% use something else, such as oil or wood.",
+       "kind": "text",
+       "why": "Describe the total, not one axis."
+      },
+      {
+       "w": "P may be a country area that has no gas pipes.",
+       "kind": "text",
+       "why": "A reason must add something. Repeating that $x$ is low explains nothing."
+      }
+     ],
+     "answer": "(a) about 90; (b) about 10%; (c) about 75% use other heating, perhaps because there is no gas supply.",
+     "check": "The three groups in P add to 100%: $6+19+75$."
+    },
+    {
+     "k": "example",
+     "title": "An amount for each person",
+     "q": "On the same kind of diagram for journeys to work, $x\\%$ use public transport and $y\\%$ drive. A council wants to estimate the average pollution made by each worker on the way to work. Which points probably have the highest average? Give a reason. State two things the council needs to know to estimate it well.",
+     "start": "The amount is for **each worker**, so the size of the area does not matter. Ask what makes one worker’s journey produce more.",
+     "lines": [
+      {
+       "w": "The points with the highest percentage driving, at the top left. A car carries few people, so it makes more pollution for each person than a bus or train that carries many.",
+       "kind": "text",
+       "why": "Identify the group from the axes, then give a reason about each person."
+      },
+      {
+       "w": "How far people travel to work, on average. How many people travel in each car or bus, on average.",
+       "kind": "text",
+       "why": "These are two different things that change the amount for each person. The number of workers would not, because the average already divides by it."
+      }
+     ],
+     "answer": "The top-left group. The council needs the average distance, and the average number of people in each vehicle.",
+     "check": "Each answer is about one person’s share of the pollution."
+    },
+    {
+     "k": "text",
+     "t": "**Reading the ratio $\\frac yx$.** The gradient of the line from the origin to a point is $\\frac yx$. So to find the largest and smallest ratios in a group, imagine a line turning about the origin. See which point it touches first and last."
+    },
+    {
+     "k": "example",
+     "title": "Limits for a ratio",
+     "q": "Each point shows a town, with $x$ the proportion aged 65 or over and $y$ the proportion aged under 16. The points were chosen because $k=\\frac yx$ was either high or low. The upper group’s point nearest the line $y=x$ is $(0.15,0.24)$. The lower group’s nearest is $(0.30,0.12)$. Estimate the values of $k$ that were chosen.",
+     "start": "Each group has its own limit. Use the point in each group that is closest to the gap.",
+     "lines": [
+      {
+       "w": "\\frac{0.24}{0.15}=1.6,\\qquad\\text{so the upper group has }k\\ge1.6",
+       "kind": "math",
+       "why": "Every other point in this group is on a steeper line from the origin."
+      },
+      {
+       "w": "\\frac{0.12}{0.30}=0.4,\\qquad\\text{so the lower group has }k\\le0.4",
+       "kind": "math",
+       "why": "Every other point in this group is on a less steep line."
+      }
+     ],
+     "answer": "$k\\ge1.6$ or $k\\le0.4$, approximately",
+     "check": "$0.4<k<1.6$ describes the gap, where there are no points."
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "title": "Percentage changes and tables",
+   "codes": [
+    "2.02a",
+    "2.02f",
+    "2.02i"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Percentage change",
+     "tex": "\\frac{\\text{new}-\\text{old}}{\\text{old}}\\times100\\%",
+     "t": "Always divide by the **starting** value, because the question is how big the change is compared with what was there before.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "These are the numbers of people who cycled to work, from the two censuses."
+    },
+    {
+     "k": "table",
+     "head": [
+      "",
+      "2001",
+      "2011",
+      "Increase",
+      "% increase"
+     ],
+     "rows": [
+      [
+       "Exeter",
+       "2304",
+       "3542",
+       "1238",
+       "53.7%"
+      ],
+      [
+       "Newham",
+       "1188",
+       "2163",
+       "975",
+       "82.1%"
+      ],
+      [
+       "Norwich",
+       "4691",
+       "5464",
+       "773",
+       "16.5%"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Exeter has the largest increase in number. Newham has the largest percentage increase, because it started from a small number. So “where did it grow most?” has two answers. The purpose decides which one matters."
+    },
+    {
+     "k": "example",
+     "title": "Which figure does a planner need?",
+     "q": "Each new cyclist needs a parking space at work, and there were enough spaces in 2001. In which of the three places were most **extra** spaces needed by 2011? Give a reason, and state an assumption.",
+     "start": "Spaces are for actual people, so look at numbers. The people who cycled in 2001 already have spaces, so look at the increase.",
+     "lines": [
+      {
+       "w": "Exeter, because it has the greatest increase in the number of cyclists, 1238.",
+       "kind": "text",
+       "why": "Name the place and quote the figure from the column that matters."
+      },
+      {
+       "w": "Assume that cyclists work in the area where they live.",
+       "kind": "text",
+       "why": "The conclusion could fail if this were false. That is what makes it an assumption of the argument."
+      }
+     ],
+     "answer": "Exeter: the increase in number is greatest there (1238).",
+     "check": "Newham has the highest percentage, but 975 is fewer extra people than 1238."
+    },
+    {
+     "k": "text",
+     "t": "**Compare a change with the change in the total.** Norwich had 773 more cyclists. But the number of people in work there also grew, from 53 606 to 62 424. The share who cycled was 8.8% both times. So people in Norwich were no more likely to cycle than before. If a question gives only the numbers who cycle, a conclusion about habits assumes that the total stayed about the same."
+    },
+    {
+     "k": "text",
+     "t": "**Small starting numbers.** If 5 people used a tram in 2001 and 9 did in 2011, the increase is 80%. Only 4 more people did it. A huge percentage can hide a tiny change, so ask for the starting number. This is not about sample size, because everybody was counted."
+    },
+    {
+     "k": "text",
+     "t": "**Percentages in ranges.** Some charts use shading, such as “30% to 50%”. Then the exact percentages are not known. An estimate can use the middle of each range."
+    },
+    {
+     "k": "example",
+     "title": "Find a ratio from percentage ranges",
+     "q": "Between two years, the number of electric bikes hired, $E$, rose by 60% to 80%. The number of ordinary bikes hired, $B$, rose by 10% to 20%. The increase in $E$ was about twice the increase in $B$. Estimate the ratio $E:B$ in the first year.",
+     "start": "The fact is about **increases**. So write each increase as a percentage of its first-year number.",
+     "lines": [
+      {
+       "w": "\\text{increase in }E\\approx0.7E,\\qquad\\text{increase in }B\\approx0.15B",
+       "kind": "math",
+       "why": "Use the middle of each range. $1.7E$ would be the new total, not the increase."
+      },
+      {
+       "w": "0.7E=2\\times0.15B=0.3B",
+       "kind": "math",
+       "why": "The increase in $E$ is the larger one, so it equals 2 times the other."
+      },
+      {
+       "w": "\\frac EB=\\frac{0.3}{0.7}=\\frac37",
+       "kind": "math",
+       "why": "Divide both sides by $B$ and by 0.7."
+      }
+     ],
+     "answer": "$E:B\\approx3:7$",
+     "check": "Try $E=300$ and $B=700$. The increases are 210 and 105, and 210 is twice 105."
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "title": "Choosing and criticising a diagram",
+   "codes": [
+    "2.02a",
+    "2.02b",
+    "2.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Every diagram shows some things and hides others. To choose one, ask what the reader needs to see."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Diagram",
+      "It shows well",
+      "It hides"
+     ],
+     "rows": [
+      [
+       "Bar chart",
+       "Numbers in separate categories, and changes between two years",
+       "Shares of a total, when the totals differ"
+      ],
+      [
+       "Pie chart",
+       "Proportions, so places of different sizes can be compared",
+       "The actual numbers"
+      ],
+      [
+       "Dot plot, vertical line chart, stem-and-leaf",
+       "Every value in a small set of data",
+       "Nothing, but it is no use for large sets"
+      ],
+      [
+       "Histogram",
+       "The shape of grouped measurements",
+       "Exact values, and what happens inside a wide class"
+      ],
+      [
+       "Cumulative frequency graph",
+       "Numbers up to a value, median and percentiles",
+       "Exact values"
+      ],
+      [
+       "Box plot",
+       "Median and spread, so it is good for comparing groups",
+       "How many values there are, and the shape inside the box"
+      ],
+      [
+       "Scatter diagram",
+       "How two measurements are related",
+       "Values of single points, when many are close together"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Categories such as methods of travel need a bar or pie chart. A histogram needs measurements on a number scale."
+    },
+    {
+     "k": "example",
+     "title": "Why this diagram?",
+     "q": "Four towns have between 9000 and 160 000 workers. Explain why pie charts are more useful than bar charts of numbers for comparing how people in the four towns travel to work.",
+     "start": "Say what a pie chart shows, and why that matters when the sizes differ.",
+     "lines": [
+      {
+       "w": "Pie charts show the proportion of workers using each method, so towns with different numbers of workers can be compared fairly.",
+       "kind": "text",
+       "why": "“Easier to compare” does not score unless you say what is compared."
+      }
+     ],
+     "answer": "They show proportions, which can be compared even though the towns have different sizes.",
+     "check": "The reason would fail if the towns were the same size, so it does use the facts given."
+    },
+    {
+     "k": "text",
+     "t": "**Criticise the display you are shown**, not the way the data were collected. Ask what you would like to know and cannot read. These are the usual answers."
+    },
+    {
+     "k": "table",
+     "head": [
+      "The display",
+      "What you cannot tell"
+     ],
+     "rows": [
+      [
+       "Ranges or shading, such as “over 90%”",
+       "The exact percentages. The top group may have no upper limit."
+      ],
+      [
+       "Percentage changes only",
+       "The starting numbers, so you cannot combine the percentages or find how many people changed"
+      ],
+      [
+       "Several areas side by side, as percentages",
+       "The size of each area, so you cannot find the overall percentage"
+      ],
+      [
+       "Points crowded on a scatter diagram",
+       "Values for one item, because points overlap. A scale with few gridlines has the same problem."
+      ],
+      [
+       "One wide class",
+       "How the values are spread inside it"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two reasons that are really different",
+     "q": "A chart shades each travel method in one town by its percentage increase over ten years: under 10%, 10% to 50%, or over 50%. Give two reasons why it cannot be used to find the percentage increase in the total number of commuters in the town.",
+     "start": "To combine percentages you need the exact percentage for each method, and how many people it applies to. Which of these does the chart give?",
+     "lines": [
+      {
+       "w": "The exact percentage increases are not known. Only ranges are given, and “over 50%” has no upper limit.",
+       "kind": "text",
+       "why": "“The data are grouped” is not enough. Say what that stops you from knowing."
+      },
+      {
+       "w": "The number of people using each method at the start is not known, so the percentages cannot be combined.",
+       "kind": "text",
+       "why": "10% of a large number can be more than 50% of a small one."
+      }
+     ],
+     "answer": "Exact percentages are unknown, and so are the starting numbers.",
+     "check": "Only one town is involved, so “the sizes of the towns are not known” would not be a reason."
+    },
+    {
+     "k": "text",
+     "t": "The mark for improving a diagram needs a change that gives **more information**. Narrower classes, frequencies on the bars, or units on an axis all do that. A new colour does not."
+    }
+   ]
+  },
+  {
+   "id": "lds",
+   "title": "What is in the large data set",
+   "codes": [
+    "2.02a",
+    "2.02i",
+    "2.02j"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The large data set is real census data, released before the exam. You do not take it into the exam, and no question needs a value from memory. Questions print what you need. They do expect you to know what was recorded, and how."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Fact",
+      "Why it matters"
+     ],
+     "rows": [
+      [
+       "Four tables: method of travel to work, and ages of residents, each for 2001 and 2011",
+       "You can compare two years, ten years apart"
+      ],
+      [
+       "348 local authorities, covering England and Wales",
+       "A local authority is the area run by one council. One row is a whole area, so nothing is known about streets or single people."
+      ],
+      [
+       "The travel tables count people in work",
+       "Divide by the number in work, not by all residents. Children and retired people are not included."
+      ],
+      [
+       "Method of travel means the one used for the **longest part, by distance**, of the usual journey to work",
+       "Each person is counted once, under one method"
+      ],
+      [
+       "“Work mainly at or from home” is one of the methods",
+       "Percentages for travelling do not add up to 100% without it"
+      ],
+      [
+       "People are counted where they live",
+       "Someone who lives in Kent and works in London is counted in Kent"
+      ],
+      [
+       "Age means age at last birthday, in bands of unequal width",
+       "“0 to 4” is 5 years wide. A histogram needs frequency density."
+      ],
+      [
+       "Areas have very different sizes, from about 2200 residents to over a million",
+       "Compare proportions when you compare how people behave"
+      ],
+      [
+       "The age table for 2011 gives a mean and median age for each area. The 2001 table does not.",
+       "You cannot compare mean ages directly from the tables"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "One method for each person",
+     "q": "A city builds cycle parks at its railway stations. Many people now cycle 2 km to a station and then take a train for 15 km. Would the census data show more people travelling to work by bicycle because of them? Explain.",
+     "start": "Use the definition: one method for each person, the longest part by distance.",
+     "lines": [
+      {
+       "w": "No. Only the method used for the longest part of the journey, by distance, is recorded.",
+       "kind": "text",
+       "why": "This fact about the data set earns a mark by itself."
+      },
+      {
+       "w": "These people cycle for 2 km and take the train for 15 km, so they are recorded as going by train.",
+       "kind": "text",
+       "why": "Apply it to the people in the question."
+      }
+     ],
+     "answer": "No. They would be counted under train, because that is the longest part of the journey.",
+     "check": "If the train part were only 1 km, the answer would change. The distances decide it."
+    },
+    {
+     "k": "text",
+     "t": "**Following the same people.** The tables are ten years apart, so add 10 to the ages. Only some bands match up."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Age in 2001",
+      "Age in 2011"
+     ],
+     "rows": [
+      [
+       "0 to 4",
+       "10 to 14"
+      ],
+      [
+       "5 to 7",
+       "15 to 17, which is “15” added to “16 to 17”"
+      ],
+      [
+       "8 to 9",
+       "18 to 19"
+      ],
+      [
+       "10 to 14",
+       "20 to 24"
+      ],
+      [
+       "15 to 19, which is three bands added",
+       "25 to 29"
+      ],
+      [
+       "65 to 74",
+       "75 to 84"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The wide bands from 30 to 64 match nothing ten years later. The pair 65 to 74 and 75 to 84 does match, but the number falls mainly because people die. So it says little about people moving."
+    },
+    {
+     "k": "example",
+     "title": "What happened to this age group?",
+     "q": "In Norwich, 6831 people were aged 10 to 14 in 2001. In 2011, 15 289 were aged 20 to 24. In Christchurch the same two numbers were 2455 and 2063. What does each pair suggest? Give a possible reason.",
+     "start": "The bands are ten years apart, so each pair follows the same people. A total can only rise if people arrive.",
+     "lines": [
+      {
+       "w": "In Norwich the number more than doubled, so many people of this age must have moved in. They may be students at a university.",
+       "kind": "text",
+       "why": "15 289 is far more than 6831. Quote both numbers with their ages."
+      },
+      {
+       "w": "In Christchurch the number fell by 392, so more people of this age left (or died) than arrived. They may have gone away to study or work.",
+       "kind": "text",
+       "why": "The fall is a net change. The number who left could be much larger than 392."
+      }
+     ],
+     "answer": "Norwich gained people in their early twenties, and Christchurch lost some.",
+     "check": "Comparing ages 20 to 24 in both years would compare different people."
+    },
+    {
+     "k": "example",
+     "title": "Percentages on a chart by age",
+     "q": "A chart shows the percentage of women in work who go by bus, with age across and one line for each census. In 2001 it was 11% at ages 25 to 29 and 7% at ages 35 to 39. In 2011 it was 12% and 8%. For women who were 25 to 29 in 2001, did bus use rise or fall? State an assumption.",
+     "start": "These women were 35 to 39 in 2011. So the second reading is at a different age, on the other line.",
+     "lines": [
+      {
+       "w": "It fell, from 11% at ages 25 to 29 in 2001 to 8% at ages 35 to 39 in 2011.",
+       "kind": "text",
+       "why": "Reading ages 25 to 29 on both lines would suggest a rise, but those are different women."
+      },
+      {
+       "w": "Assume that few women of this age started or stopped work, or moved in or out of the area, between the censuses.",
+       "kind": "text",
+       "why": "The percentages are of women in work. If the group changed, the two readings would be about different people."
+      }
+     ],
+     "answer": "It fell, from 11% to 8%, if the two groups are mostly the same women.",
+     "check": "Both lines go up between the censuses at a fixed age, and yet this group used the bus less."
+    },
+    {
+     "k": "text",
+     "t": "**Dirty data are real.** The 2001 travel table has a dash for underground and tram users in the Isles of Scilly. A dash means that no value was given. If a spreadsheet leaves it out, the mean for the 348 areas is worked out from 347 numbers."
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "title": "What kind of place is it?",
+   "codes": [
+    "2.02a",
+    "2.02c",
+    "2.02h",
+    "2.02i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Many questions hide the names of the areas and ask what sort of place each could be. The method is always the same. Think who lives there and how they could travel. Then find the column or axis that would show it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Kind of place",
+      "What to look for",
+      "A real example, 2011"
+     ],
+     "rows": [
+      [
+       "Large city",
+       "High public transport and low driving. Buses and trains are frequent, and parking is difficult.",
+       "Tower Hamlets: 55.8% used public transport, 10.4% drove"
+      ],
+      [
+       "Country area",
+       "Very low public transport and high private vehicle use. There are few buses or trains.",
+       "Powys: 1.7% used public transport, 63.4% used a car or van"
+      ],
+      [
+       "University city",
+       "High percentage aged 18 to 24. Often many cyclists and walkers.",
+       "Cambridge: 20.0% aged 18 to 24, and 29.0% cycled"
+      ],
+      [
+       "Popular with retired people",
+       "High percentage aged 65 or over, low percentages of children and young adults",
+       "Christchurch: 29.7% aged 65 or over, 6.2% aged 18 to 24"
+      ],
+      [
+       "Popular with young families",
+       "High percentage or large increase in ages 0 to 4",
+       "Tower Hamlets: 7.4% aged 0 to 4"
+      ],
+      [
+       "Hilly",
+       "Low percentage cycling",
+       ""
+      ],
+      [
+       "Very small in area",
+       "High percentages walking or working from home, because journeys are short",
+       "City of London: 45.8% walked"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "If you may not use the column you want, use what is left. The percentages in a row add to 100. So if the younger groups are small, the older groups **may** be large. They need not be, because the people could be of middle age instead. If two columns should both be low, check both. An area that is low in only one of them does not fit."
+    },
+    {
+     "k": "example",
+     "title": "Name the place, give the evidence",
+     "q": "Three areas have these percentages. P: 19% of residents aged 18 to 24, and 17% of workers cycle. Q: 8% aged 18 to 24, and 16% cycle. R: 20% aged 18 to 24, and 2% cycle. State which is most likely to be a flat city with a university. Give two reasons.",
+     "start": "There are two clues, flat and university. Match each to its own column, and find the area that fits both.",
+     "lines": [
+      {
+       "w": "P. 19% of its residents are aged 18 to 24, which suggests many students.",
+       "kind": "text",
+       "why": "Name the area, quote the figure, and say why it fits. This rules out Q."
+      },
+      {
+       "w": "17% of its workers cycle, which suggests that the city is flat.",
+       "kind": "text",
+       "why": "This is the second clue, with its own evidence. It rules out R."
+      }
+     ],
+     "answer": "P: many people aged 18 to 24 (19%) and many cyclists (17%).",
+     "check": "One reason for each clue. Two reasons for “university” would leave “flat” unexplained."
+    },
+    {
+     "k": "example",
+     "title": "Two unusual schools",
+     "q": "For schools in a county, $x\\%$ of pupils come by bus and $y\\%$ by car. Most points lie near $x+y=62$. School C is at $(3,17)$ and school D is at $(21,4)$. Describe what C and D have in common, and how the places they serve may differ. Justify each answer.",
+     "start": "In common: the total $x+y$. Different: which of the two is low.",
+     "lines": [
+      {
+       "w": "\\text{C: }3+17=20\\qquad\\text{D: }21+4=25",
+       "kind": "math",
+       "why": "Both totals are far below 62."
+      },
+      {
+       "w": "At both schools a large percentage of pupils walk or cycle. This may be because the pupils live close to the school.",
+       "kind": "text",
+       "why": "The second sentence explains it. Repeating the totals would not."
+      },
+      {
+       "w": "C may serve a village and D a city. Few buses may run near C. Near D there may be frequent buses, and traffic or a lack of parking may put parents off driving.",
+       "kind": "text",
+       "why": "Say **which** is which. “One is in the country and one is in a city” does not score."
+      }
+     ],
+     "answer": "Both have many pupils who walk or cycle. C is likely to serve a village, and D a city.",
+     "check": "Words such as “may” and “likely” are right, because the diagram does not say where the schools are."
+    },
+    {
+     "k": "text",
+     "t": "**Do the data support the claim?** Then only the data given count. Suppose one area has very few drivers, and somebody says that it is a small island. The diagram shows few drivers. It does not show why, and many city areas are the same. So the data do not support the claim, even if you happen to know that it is true."
+    },
+    {
+     "k": "text",
+     "t": "**Would this place be unusual?** Think about the journeys, not the name. A large island has towns, roads and buses, so people travel much as they do elsewhere. In Anglesey 72.0% used a car or van. Over the 22 Welsh authorities, the mean of these percentages was 71.2%."
+    },
+    {
+     "k": "text",
+     "t": "**Checking an earlier answer.** You may be given quartiles or a mean for a column you could not use before. Do an outlier test or a comparison with those numbers. Then say what it means for **each** part that the question names."
+    },
+    {
+     "k": "example",
+     "title": "Use new information on an old answer",
+     "q": "In part (a) Lia chose area Z as a university city, because many of its workers cycle. In part (b) she said that people may cycle for other reasons. Now she learns that 17.2% of residents in Z are aged 18 to 24. For all the areas, the quartiles of this percentage are 7.6% and 9.8%. Comment on her answers to (a) and (b).",
+     "start": "Quartiles suggest an outlier test. The question names two parts, so mention both.",
+     "lines": [
+      {
+       "w": "9.8+1.5\\times(9.8-7.6)=13.1",
+       "kind": "math",
+       "why": "The upper limit from the quartile rule."
+      },
+      {
+       "w": "$17.2>13.1$, so Z has an unusually high percentage aged 18 to 24.",
+       "kind": "text",
+       "why": "“Above the upper quartile” would not be enough, because a quarter of all areas are."
+      },
+      {
+       "w": "This supports her choice in (a), even though cycling alone could have misled her, as she said in (b).",
+       "kind": "text",
+       "why": "This sentence links both parts."
+      }
+     ],
+     "answer": "Z is a high outlier (above 13.1%). This supports (a), despite the doubt in (b).",
+     "check": "The value is compared with a limit, not with the median."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Find averages and spread from a list, table or totals",
+    "asked": "Find the median and interquartile range; calculate estimates of the mean and standard deviation.",
+    "do": [
+     "List, stem-and-leaf: count positions for the median and quartiles",
+     "Grouped data: find the midpoints, using what the class can really hold",
+     "Use 1-Variable statistics, check $n$, read $\\bar x$ and $\\sigma x$",
+     "Give 3 significant figures and the units"
+    ],
+    "refs": [
+     "p2-jun2019 8(a)",
+     "p2-jun2019 8(b)",
+     "p2-jun2022 9(d)",
+     "p2-jun2025 9(f)(i)",
+     "p2-nov2020 11(a)"
+    ]
+   },
+   {
+    "name": "Draw or compare box plots",
+    "asked": "Draw a box plot for the data in a stem-and-leaf diagram.",
+    "do": [
+     "Find smallest, $Q_1$, median, $Q_3$, largest",
+     "Draw an even scale and label it",
+     "Include every value unless you are told to leave some out"
+    ],
+    "refs": [
+     "p2-jun2023 8(a)"
+    ]
+   },
+   {
+    "name": "Read a histogram",
+    "asked": "Find the number in a class or part of a class; show that a probability has a given value; state the units; suggest an improvement.",
+    "do": [
+     "Frequency is width times height",
+     "For part of a class, use only that part of the width",
+     "No scale: divide an area by the total area",
+     "Units are the units of frequency divided by the units across",
+     "To improve it, split a wide class or add information"
+    ],
+    "refs": [
+     "p2-jun2022 9(a)",
+     "p2-jun2022 9(d)",
+     "p2-nov2020 9(a)",
+     "p2-nov2020 9(b)",
+     "p2-nov2020 9(c)",
+     "p2-nov2020 9(d)"
+    ]
+   },
+   {
+    "name": "Read a cumulative frequency graph",
+    "asked": "How many missed the test; how many scored between two marks; find the mark that the same number reached.",
+    "do": [
+     "Read the total where the graph ends",
+     "Subtract readings for “between”",
+     "For the top end, count down from each graph’s own total",
+     "For a flat end or a comparison, quote a value"
+    ],
+    "refs": [
+     "p2-jun2025 9(a)",
+     "p2-jun2025 9(b)",
+     "p2-jun2025 9(c)",
+     "p2-jun2025 9(d)",
+     "p2-jun2025 9(e)"
+    ]
+   },
+   {
+    "name": "Decide about outliers",
+    "asked": "Discuss whether any values are outliers; use your answers to comment.",
+    "do": [
+     "Choose the rule that fits what you were given. If you have both sets of values, use both rules",
+     "Find the limit at each end",
+     "Compare the values with the limits",
+     "Write a conclusion, and mention every part the question names"
+    ],
+    "refs": [
+     "p2-jun2022 10(d)",
+     "p2-jun2023 8(b)",
+     "p2-jun2025 9(f)(ii)",
+     "p2-nov2021 11(c)"
+    ]
+   },
+   {
+    "name": "Mean or median?",
+    "asked": "State one advantage of the median for these data; which better represents the data?",
+    "do": [
+     "Look for an outlier and name it, or compare the mean with the quartiles",
+     "Say what that does to the mean",
+     "Choose one"
+    ],
+    "refs": [
+     "p2-jun2019 8(c)",
+     "p2-jun2022 10(e)"
+    ]
+   },
+   {
+    "name": "Describe or explain a correlation",
+    "asked": "What kind of correlation would you expect; describe the diagram; comment on the manager’s claim.",
+    "do": [
+     "Check whether the axes are numbers or proportions",
+     "Size of $r$: how close to a line. Sign of $r$: which way it slopes",
+     "For a claim about cause: say that correlation does not imply causation, and name a third factor"
+    ],
+    "refs": [
+     "p2-jun2018 11(i)(a)",
+     "p2-jun2018 11(i)(b)",
+     "p2-jun2024 10(b)",
+     "p2-jun2024 10(c)"
+    ]
+   },
+   {
+    "name": "Groups and odd points on a scatter diagram",
+    "asked": "What effect does this point have on $r$; how reliable is the conclusion; describe the areas in one corner.",
+    "do": [
+     "Look for separate groups before trusting $r$",
+     "A point far from the line moves $r$ towards 0, or does almost nothing among hundreds",
+     "Describe positions with the words on the axes: “a high proportion”",
+     "Match diagrams to a mean and standard deviation, with a reason each time"
+    ],
+    "refs": [
+     "p2-jun2018 11(ii)(a)",
+     "p2-jun2018 11(ii)(b)",
+     "p2-jun2018 11(ii)(c)",
+     "p2-jun2019 11(b)(ii)",
+     "p2-jun2019 11(c)",
+     "p2-jun2019 11(d)",
+     "p2-specimen 13(a)",
+     "p2-specimen 13(b)",
+     "p2-specimen 13(c)"
+    ]
+   },
+   {
+    "name": "Use $x+y=k$ or $\\frac yx=k$ on a diagram",
+    "asked": "Suggest a value for $k$; hence find the remaining percentage; estimate the ranges of $k$.",
+    "do": [
+     "For a sum, add the coordinates of a typical point",
+     "What is left is $100-k$, using your own $k$",
+     "For a ratio, divide $y$ by $x$ at the points nearest the gap"
+    ],
+    "refs": [
+     "p2-jun2019 11(a)",
+     "p2-jun2023 13(a)(i)",
+     "p2-jun2023 13(a)(ii)",
+     "p2-jun2023 13(b)(i)",
+     "p2-jun2023 13(b)(ii)"
+    ]
+   },
+   {
+    "name": "Work with percentage changes",
+    "asked": "Which grew most; which area needs most extra teachers; estimate the ratio in 2001.",
+    "do": [
+     "Decide whether the purpose needs numbers or percentages",
+     "Divide a change by the starting value",
+     "For ranges, use midpoints and write an equation for the **increases**",
+     "Quote the figure that supports your choice"
+    ],
+    "refs": [
+     "p2-jun2024 11(a)(i)",
+     "p2-jun2024 11(d)",
+     "p2-nov2020 14(a)(i)",
+     "p2-nov2020 14(a)(ii)",
+     "p2-nov2020 14(a)(iii)",
+     "p2-nov2020 14(b)"
+    ]
+   },
+   {
+    "name": "Criticise or choose a diagram",
+    "asked": "Explain why the chart cannot be used for this; why are pie charts more useful; is it hard to read detail?",
+    "do": [
+     "Ask what you need to know but cannot read",
+     "Check for ranges, missing starting numbers, small starting numbers and crowded points",
+     "Criticise the display, not the way the data were collected"
+    ],
+    "refs": [
+     "p2-jun2023 13(d)",
+     "p2-jun2024 11(a)(ii)",
+     "p2-jun2024 11(b)",
+     "p2-jun2024 11(c)",
+     "p2-nov2021 13(b)"
+    ]
+   },
+   {
+    "name": "Say what kind of place it is",
+    "asked": "Which areas might include a university; which are urban; describe what two areas have in common.",
+    "do": [
+     "Think who lives there and how they can travel",
+     "Find the column or axis that shows it",
+     "Name the area, quote the figure and give the reason",
+     "Give one piece of evidence for each clue"
+    ],
+    "refs": [
+     "p2-jun2022 10(a)(i)",
+     "p2-jun2022 10(a)(ii)",
+     "p2-jun2022 10(a)(iii)",
+     "p2-jun2022 10(b)(i)",
+     "p2-jun2022 10(b)(ii)",
+     "p2-jun2022 10(c)",
+     "p2-jun2023 13(c)(i)",
+     "p2-jun2023 13(c)(ii)",
+     "p2-nov2021 13(a)",
+     "p2-nov2021 13(c)(i)"
+    ]
+   },
+   {
+    "name": "Use how the census data were recorded",
+    "asked": "Would the charts show the effect of a new scheme; why compare these two age groups?",
+    "do": [
+     "One method for each worker: the longest part by distance",
+     "Add 10 to the ages from 2001 to 2011",
+     "Quote both numbers and say what the change means",
+     "A similar total does not prove that they are the same people"
+    ],
+    "refs": [
+     "p2-jun2025 13(a)",
+     "p2-jun2025 13(b)",
+     "p2-jun2025 13(c)",
+     "p2-jun2025 13(d)(i)",
+     "p2-jun2025 13(d)(ii)",
+     "p2-nov2021 13(c)(ii)",
+     "p2-specimen 9(a)",
+     "p2-specimen 9(b)",
+     "p2-specimen 9(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "why grouped data give estimates",
+    "write": "The exact values in each class are not known.",
+    "why": "“Midpoints were used” describes what you did, not the reason."
+   },
+   {
+    "for": "why the median is better for a list with an outlier",
+    "write": "The median is not affected by the outlier 40, but the mean is increased by it.",
+    "why": "The value from the data makes it an answer about these data."
+   },
+   {
+    "for": "a conclusion when two rules disagree",
+    "write": "92 is an outlier by one rule but not by the other, so it depends on the definition used.",
+    "why": "A firm yes or no cannot be justified."
+   },
+   {
+    "for": "what a flat end shows",
+    "write": "No student scored more than 88.",
+    "why": "It gives a value, and it does not claim that 88 was the maximum possible."
+   },
+   {
+    "for": "the effect of an odd point when $r$ is negative",
+    "write": "It makes $r$ less negative, so $r$ moves closer to 0.",
+    "why": "“Decreases” is wrong, because $-0.5$ is greater than $-0.9$."
+   },
+   {
+    "for": "why two numbers are positively correlated",
+    "write": "An area with a large working population will have many people using both.",
+    "why": "The size of the population is the reason, and it is in context."
+   },
+   {
+    "for": "a claim that one thing causes another",
+    "write": "Correlation does not imply causation. Hot weather could increase both ice cream sales and sunburn.",
+    "why": "A general principle, and then a named third factor."
+   },
+   {
+    "for": "why separate groups matter",
+    "write": "The points are in two groups with no correlation inside either, so the value of $r$ is misleading.",
+    "why": "It says what you see and what it does to the conclusion."
+   },
+   {
+    "for": "what a chart of ranges cannot tell you",
+    "write": "Only ranges are shown, so the exact percentage increases are not known.",
+    "why": "“The data are grouped” stops too early."
+   },
+   {
+    "for": "why percentages of small numbers mislead",
+    "write": "The starting numbers are very small, so a few extra people give a very large percentage increase.",
+    "why": "These are the actual numbers of people, so do not call it a small sample."
+   },
+   {
+    "for": "why pie charts suit areas of different sizes",
+    "write": "Pie charts show proportions, so areas with different numbers of workers can be compared.",
+    "why": "“Easier to compare” on its own does not score."
+   },
+   {
+    "for": "why a travel scheme may not show in the census data",
+    "write": "Only the method used for the longest part of the journey, by distance, is recorded.",
+    "why": "This fact about how the data were collected earns a mark."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Dividing $n$ by 4 to find a quartile position",
+    "fix": "Find the median first. Then take the median of each half.",
+    "refs": [
+     "p2-jun2019 8(a)"
+    ]
+   },
+   {
+    "slip": "Using bar heights as frequencies",
+    "fix": "Multiply height by width. The area is the frequency.",
+    "refs": [
+     "p2-jun2022 9(d)",
+     "p2-nov2020 9(a)"
+    ]
+   },
+   {
+    "slip": "Using 45 as the midpoint of 40–49 marks",
+    "fix": "The class holds 40 to 49, so its midpoint is 44.5.",
+    "refs": [
+     "p2-jun2025 9(f)(i)"
+    ]
+   },
+   {
+    "slip": "Leaving possible outliers out of a box plot",
+    "fix": "Include all the values unless you are told otherwise.",
+    "refs": [
+     "p2-jun2023 8(a)"
+    ]
+   },
+   {
+    "slip": "Using 3 standard deviations, or testing one end only",
+    "fix": "Use 2 standard deviations, and find both limits.",
+    "refs": [
+     "p2-jun2025 9(f)(ii)",
+     "p2-jun2023 8(b)"
+    ]
+   },
+   {
+    "slip": "Using only one outlier rule when both sets of values are given",
+    "fix": "Use both rules. If they disagree, say that it depends on the definition.",
+    "refs": [
+     "p2-nov2021 11(c)"
+    ]
+   },
+   {
+    "slip": "Writing “the median is not affected by outliers” when figures are given",
+    "fix": "Compare the mean with the quartiles, using the figures.",
+    "refs": [
+     "p2-jun2022 10(e)"
+    ]
+   },
+   {
+    "slip": "Saying that $r$ decreases when a negative $r$ moves towards 0",
+    "fix": "Say “less negative” or “closer to 0”.",
+    "refs": [
+     "p2-jun2018 11(ii)(a)"
+    ]
+   },
+   {
+    "slip": "Trusting a large $r$ when the points form two groups",
+    "fix": "Look inside each group for a trend.",
+    "refs": [
+     "p2-jun2019 11(b)(ii)"
+    ]
+   },
+   {
+    "slip": "Writing “number” when the axis shows a proportion",
+    "fix": "Copy the word from the axis.",
+    "refs": [
+     "p2-jun2018 11(i)(b)",
+     "p2-jun2019 11(c)"
+    ]
+   },
+   {
+    "slip": "Choosing the largest percentage when actual people matter",
+    "fix": "Use the increase in number to plan places, staff or space.",
+    "refs": [
+     "p2-nov2020 14(a)(ii)"
+    ]
+   },
+   {
+    "slip": "Using $1.3N$ for an increase of 30%",
+    "fix": "The increase is $0.3N$. $1.3N$ is the new total.",
+    "refs": [
+     "p2-jun2024 11(d)"
+    ]
+   },
+   {
+    "slip": "Using one axis to describe an unusual point",
+    "fix": "Look at both percentages, and at their total.",
+    "refs": [
+     "p2-jun2023 13(c)(i)"
+    ]
+   },
+   {
+    "slip": "Not mentioning an earlier part that the question names",
+    "fix": "Write one sentence about each part that is named.",
+    "refs": [
+     "p2-jun2022 10(d)"
+    ]
+   },
+   {
+    "slip": "Counting somebody who changes method on the way under both methods",
+    "fix": "Each person has one method: the longest part by distance.",
+    "refs": [
+     "p2-nov2021 13(c)(ii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A table gives $Q_1=14.2$, median 17.0, $Q_3=18.6$, mean 19.3. “Use the values to decide which average is more typical.” What do you do first?",
+   "options": [
+    "State that the median is not affected by outliers",
+    "Compare the mean with $Q_3$",
+    "Find the IQR",
+    "Average the mean and the median"
+   ],
+   "right": 1,
+   "why": "19.3 is above 18.6, so the mean is higher than about three quarters of the data.",
+   "wrong": {
+    "0": "True, but it uses none of the values you were told to use.",
+    "2": "That measures spread. The question is about a typical value.",
+    "3": "That gives a number with no meaning here."
+   }
+  },
+  {
+   "q": "Bars on a histogram have widths 5, 5 and 20 and no vertical scale. You want the probability of being in the last class. What do you use?",
+   "options": [
+    "The height of the last bar divided by the total height",
+    "$\\frac{20}{30}$",
+    "Nothing: it needs a scale",
+    "The area of the last bar divided by the total area"
+   ],
+   "right": 3,
+   "why": "Area is proportional to frequency, whatever the units.",
+   "wrong": {
+    "0": "Heights only work if all the widths are equal.",
+    "1": "That compares widths only and ignores how many people are in each class.",
+    "2": "The scale cancels when you divide one area by another."
+   }
+  },
+  {
+   "q": "You are given the mean, the standard deviation and the quartiles. “Discuss whether 48 is an outlier.” What do you plan?",
+   "options": [
+    "Test 48 with both rules, then compare the results",
+    "Test 48 against the mean plus 2 standard deviations and stop",
+    "Test 48 against the median plus $1.5\\times\\text{IQR}$",
+    "Test 48 against the mean plus $1.5\\times\\text{IQR}$"
+   ],
+   "right": 0,
+   "why": "Both sets of values are given, and “discuss” suggests that the rules may disagree.",
+   "wrong": {
+    "1": "That is one of the two rules. The other may disagree.",
+    "2": "The rule starts from $Q_3$, not from the median.",
+    "3": "This mixes the two rules."
+   }
+  },
+  {
+   "q": "On two tests, 90 students took the first and 84 took the second. The same **number** should get the top grade. You know the boundary on the second graph. What do you read first?",
+   "options": [
+    "The mark on the first graph at the same height",
+    "The median of each graph",
+    "The number above the boundary on the second graph: 84 minus the reading",
+    "The number up to the boundary, as a percentage of 84"
+   ],
+   "right": 2,
+   "why": "The top grade is counted from the top. Then take that number from 90.",
+   "wrong": {
+    "0": "The totals differ, so the same height leaves a different number above.",
+    "1": "Medians say nothing about the top grade.",
+    "3": "This would match percentages. The question asks for the same number."
+   }
+  },
+  {
+   "q": "$x$ is the number of people in each area who own a dog, and $y$ is the number who own a cat. What correlation do you expect?",
+   "options": [
+    "Negative, because dog owners tend not to own cats",
+    "Positive, because areas with more people have more of both",
+    "None, because the two are different animals",
+    "Positive, because owning a dog causes people to own a cat"
+   ],
+   "right": 1,
+   "why": "These are numbers, so the size of the population affects both.",
+   "wrong": {
+    "0": "That would be an argument about proportions.",
+    "2": "The population makes both numbers large together.",
+    "3": "Correlation does not show cause, and size already explains it."
+   }
+  },
+  {
+   "q": "A scatter diagram shows two separate clusters and $r=-0.94$. “Comment on the conclusion that there is negative correlation.” What do you look at?",
+   "options": [
+    "Whether $-0.94$ is close to $-1$",
+    "How many points there are",
+    "Which cluster is larger",
+    "Whether the points inside each cluster slope down"
+   ],
+   "right": 3,
+   "why": "If they do not, $r$ comes only from the gap between the clusters.",
+   "wrong": {
+    "0": "It is, but that is the value being questioned.",
+    "1": "The fault is the pattern, whatever the number of points.",
+    "2": "The sizes do not decide whether there is a trend."
+   }
+  },
+  {
+   "q": "Numbers of children aged 0 to 4 rose by 1900 (6%) in area J and by 700 (15%) in area K. Which area needs more extra nursery places?",
+   "options": [
+    "J, because 1900 is the larger increase in children",
+    "K, because 15% is the larger percentage",
+    "K, because it is growing faster",
+    "Neither can be decided without the total population"
+   ],
+   "right": 0,
+   "why": "Each child needs a place, so the number matters.",
+   "wrong": {
+    "1": "A larger percentage of a smaller number is fewer children here.",
+    "2": "That is the same point about percentage.",
+    "3": "The number of extra children is given, and that is what is needed."
+   }
+  },
+  {
+   "q": "The number of runners ($R$) rose by about 25% and the number of walkers ($W$) by about 10%. The increase in $W$ was 3 times the increase in $R$. Which equation is right?",
+   "options": [
+    "$1.1W=3\\times1.25R$",
+    "$0.25R=3\\times0.1W$",
+    "$0.1W=3\\times0.25R$",
+    "$W=3R$"
+   ],
+   "right": 2,
+   "why": "Both sides are increases, and the increase in $W$ is the larger one.",
+   "wrong": {
+    "0": "These are the new totals, and the fact is about increases.",
+    "1": "This makes the increase in $R$ the larger one.",
+    "3": "This ignores the percentages."
+   }
+  },
+  {
+   "q": "Four areas are shown by the percentages of workers using each method of travel. “Which is most likely to be in the country?” What do you look for?",
+   "options": [
+    "The lowest number of workers",
+    "The lowest percentage using public transport, with a high percentage driving",
+    "The highest percentage walking",
+    "The lowest percentage cycling"
+   ],
+   "right": 1,
+   "why": "Country areas have few buses and trains.",
+   "wrong": {
+    "0": "The table shows percentages, and a small area could be part of a city.",
+    "2": "That fits a small area or a city centre too.",
+    "3": "That suggests hills. It does not suggest the country."
+   }
+  },
+  {
+   "q": "$\\sum x=212$, $\\sum x^2=5790$ and $n=8$. How do you find the standard deviation?",
+   "options": [
+    "$\\sqrt{\\frac{5790-212}{8}}$",
+    "$\\sqrt{\\frac{5790}{8}}-26.5$",
+    "$\\frac{5790}{8}-26.5^2$",
+    "$\\sqrt{\\frac{5790}{8}-26.5^2}$"
+   ],
+   "right": 3,
+   "why": "The mean is $\\frac{212}8=26.5$. Then use the mean of the squares minus the square of the mean.",
+   "wrong": {
+    "0": "The total of the squares and the total cannot be subtracted like this.",
+    "1": "The subtraction belongs under the root.",
+    "2": "This is the variance. The square root is missing."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Quartiles of a list",
+   "back": "$Q_1$ is the median of the values below the median. $Q_3$ is the median of the values above it.",
+   "status": "learn"
+  },
+  {
+   "front": "Interquartile range",
+   "back": "$Q_3-Q_1$, the width of the middle half",
+   "status": "learn"
+  },
+  {
+   "front": "Standard deviation from a list",
+   "back": "$\\sqrt{\\dfrac{\\sum x^2}{n}-\\bar x^2}$: mean of the squares minus square of the mean, then the root",
+   "status": "given"
+  },
+  {
+   "front": "Variance",
+   "back": "The square of the standard deviation",
+   "status": "learn"
+  },
+  {
+   "front": "Why is a mean from grouped data an estimate?",
+   "back": "The exact values in each class are not known.",
+   "status": "learn"
+  },
+  {
+   "front": "Frequency density",
+   "back": "$\\dfrac{\\text{frequency}}{\\text{class width}}$. The area of a bar is the frequency.",
+   "status": "learn"
+  },
+  {
+   "front": "Midpoint for ages 0 to 4",
+   "back": "2.5, because the class runs from birth to the 5th birthday",
+   "status": "learn"
+  },
+  {
+   "front": "Where are cumulative frequencies plotted?",
+   "back": "At the upper end of each class",
+   "status": "learn"
+  },
+  {
+   "front": "Two rules for an outlier",
+   "back": "More than $1.5\\times\\text{IQR}$ beyond the nearer quartile. Or more than 2 standard deviations from the mean.",
+   "status": "learn"
+  },
+  {
+   "front": "Add 5 to every value",
+   "back": "The mean goes up by 5. The standard deviation does not change.",
+   "status": "derive"
+  },
+  {
+   "front": "Multiply every value by 3",
+   "back": "The mean and the standard deviation are both multiplied by 3.",
+   "status": "derive"
+  },
+  {
+   "front": "$r$ close to $-1$ looks like",
+   "back": "Points close to a straight line that slopes down",
+   "status": "learn"
+  },
+  {
+   "front": "Effect on a negative $r$ of a point far from the line",
+   "back": "$r$ becomes less negative, closer to 0",
+   "status": "learn"
+  },
+  {
+   "front": "Correlation and causation",
+   "back": "Correlation does not imply causation. Name a third factor that could affect both.",
+   "status": "learn"
+  },
+  {
+   "front": "Percentage change",
+   "back": "$\\dfrac{\\text{new}-\\text{old}}{\\text{old}}\\times100\\%$",
+   "status": "learn"
+  },
+  {
+   "front": "Numbers or proportions?",
+   "back": "Proportions to compare how people behave. Numbers to plan how much is needed.",
+   "status": "learn"
+  },
+  {
+   "front": "Method of travel in the large data set",
+   "back": "The method used for the longest part, by distance, of the usual journey to work. One for each person in work.",
+   "status": "learn"
+  },
+  {
+   "front": "Large data set: what is it?",
+   "back": "Travel to work and ages, from the 2001 and 2011 censuses, for 348 local authorities in England and Wales",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p2-jun2018 11(i)(a)": [
+   "shares"
+  ],
+  "p2-jun2018 11(i)(b)": [
+   "shares"
+  ],
+  "p2-jun2019 11(a)": [
+   "shares"
+  ],
+  "p2-jun2023 13(a)(i)": [
+   "shares"
+  ],
+  "p2-jun2023 13(a)(ii)": [
+   "shares"
+  ],
+  "p2-jun2023 13(b)(i)": [
+   "shares"
+  ],
+  "p2-jun2023 13(b)(ii)": [
+   "shares"
+  ],
+  "p2-jun2018 11(ii)(a)": [
+   "groups"
+  ],
+  "p2-jun2018 11(ii)(b)": [
+   "groups"
+  ],
+  "p2-jun2019 11(b)(ii)": [
+   "groups"
+  ],
+  "p2-jun2019 11(c)": [
+   "groups"
+  ],
+  "p2-specimen 13(a)": [
+   "groups"
+  ],
+  "p2-jun2018 11(ii)(c)": [
+   "shares",
+   "places"
+  ],
+  "p2-jun2019 8(a)": [
+   "averages"
+  ],
+  "p2-jun2023 8(a)": [
+   "averages"
+  ],
+  "p2-jun2019 8(b)": [
+   "spread"
+  ],
+  "p2-jun2019 8(c)": [
+   "outliers"
+  ],
+  "p2-jun2022 10(e)": [
+   "outliers"
+  ],
+  "p2-jun2023 8(b)": [
+   "outliers"
+  ],
+  "p2-nov2021 11(c)": [
+   "outliers"
+  ],
+  "p2-jun2019 11(d)": [
+   "groups",
+   "places"
+  ],
+  "p2-jun2022 9(a)": [
+   "histograms"
+  ],
+  "p2-nov2020 9(a)": [
+   "histograms"
+  ],
+  "p2-nov2020 9(b)": [
+   "histograms"
+  ],
+  "p2-nov2020 9(d)": [
+   "histograms"
+  ],
+  "p2-nov2020 9(c)": [
+   "histograms",
+   "choose"
+  ],
+  "p2-jun2022 9(d)": [
+   "histograms",
+   "grouped"
+  ],
+  "p2-jun2022 10(a)(i)": [
+   "places"
+  ],
+  "p2-jun2022 10(a)(ii)": [
+   "places"
+  ],
+  "p2-jun2022 10(a)(iii)": [
+   "places"
+  ],
+  "p2-jun2022 10(b)(i)": [
+   "places"
+  ],
+  "p2-jun2022 10(b)(ii)": [
+   "places"
+  ],
+  "p2-jun2022 10(c)": [
+   "places"
+  ],
+  "p2-jun2023 13(c)(i)": [
+   "places"
+  ],
+  "p2-jun2023 13(c)(ii)": [
+   "places"
+  ],
+  "p2-nov2021 13(a)": [
+   "places"
+  ],
+  "p2-nov2021 13(c)(i)": [
+   "places"
+  ],
+  "p2-specimen 13(b)": [
+   "places"
+  ],
+  "p2-specimen 13(c)": [
+   "places"
+  ],
+  "p2-jun2022 10(d)": [
+   "outliers",
+   "places"
+  ],
+  "p2-jun2023 13(d)": [
+   "choose"
+  ],
+  "p2-jun2024 11(a)(ii)": [
+   "choose"
+  ],
+  "p2-jun2024 11(b)": [
+   "choose"
+  ],
+  "p2-nov2021 13(b)": [
+   "choose"
+  ],
+  "p2-jun2024 10(b)": [
+   "scatter"
+  ],
+  "p2-jun2024 10(c)": [
+   "scatter"
+  ],
+  "p2-jun2024 11(a)(i)": [
+   "tables",
+   "choose"
+  ],
+  "p2-jun2024 11(c)": [
+   "tables",
+   "choose"
+  ],
+  "p2-jun2024 11(d)": [
+   "tables"
+  ],
+  "p2-jun2026 13(a)(i)": [
+   "tables"
+  ],
+  "p2-jun2026 13(c)": [
+   "tables"
+  ],
+  "p2-nov2020 14(a)(i)": [
+   "tables"
+  ],
+  "p2-nov2020 14(a)(ii)": [
+   "tables"
+  ],
+  "p2-nov2020 14(a)(iii)": [
+   "tables"
+  ],
+  "p2-jun2026 13(a)(ii)": [
+   "tables"
+  ],
+  "p2-nov2020 14(b)": [
+   "tables",
+   "places"
+  ],
+  "p2-jun2025 9(a)": [
+   "cumfreq"
+  ],
+  "p2-jun2025 9(b)": [
+   "cumfreq"
+  ],
+  "p2-jun2025 9(c)": [
+   "cumfreq"
+  ],
+  "p2-jun2025 9(d)": [
+   "cumfreq"
+  ],
+  "p2-jun2025 9(e)": [
+   "cumfreq"
+  ],
+  "p2-jun2025 9(f)(i)": [
+   "grouped",
+   "spread"
+  ],
+  "p2-nov2020 11(a)": [
+   "grouped",
+   "spread"
+  ],
+  "p2-jun2025 9(f)(ii)": [
+   "outliers"
+  ],
+  "p2-jun2025 13(a)": [
+   "lds"
+  ],
+  "p2-jun2025 13(b)": [
+   "lds"
+  ],
+  "p2-jun2025 13(c)": [
+   "lds"
+  ],
+  "p2-jun2025 13(d)(i)": [
+   "lds"
+  ],
+  "p2-jun2025 13(d)(ii)": [
+   "lds"
+  ],
+  "p2-jun2026 13(b)": [
+   "lds"
+  ],
+  "p2-nov2021 13(c)(ii)": [
+   "lds"
+  ],
+  "p2-specimen 9(b)": [
+   "lds"
+  ],
+  "p2-specimen 9(a)": [
+   "lds",
+   "tables"
+  ],
+  "p2-specimen 9(c)": [
+   "lds",
+   "tables"
+  ]
+ }
+}

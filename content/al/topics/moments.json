@@ -1,0 +1,1818 @@
+{
+ "id": "moments",
+ "title": "Moments",
+ "intro": "A force can turn an object as well as push it. A moment measures that turning effect. With it you can find the forces that hold up beams, rods and ladders, and say when they would tip or slip.",
+ "before": [
+  {
+   "topic": "slopes",
+   "what": "Splitting a force into two perpendicular parts, combining two parts with Pythagoras and $\\tan$, and friction: $F\\le\\mu R$, with $F=\\mu R$ in limiting equilibrium."
+  },
+  {
+   "topic": "forces",
+   "what": "Weight is $mg$. The names of the forces: normal reaction, tension, friction."
+  },
+  {
+   "topic": "trig",
+   "what": "$\\sin$, $\\cos$ and $\\tan$ in a right-angled triangle, and finding the other two when you know one."
+  }
+ ],
+ "sections": [
+  {
+   "id": "turn",
+   "title": "What a moment is",
+   "codes": [
+    "3.04a",
+    "3.01c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Push a door near its hinge and it hardly moves. Push just as hard at the handle and it swings easily. The turning effect of a force depends on how big the force is and on how far from the turning point it acts."
+    },
+    {
+     "k": "def",
+     "term": "Moment of a force about a point",
+     "t": "The size of the force multiplied by the perpendicular distance from the point to the line of the force. The line of the force is the straight line along which it acts, extended both ways."
+    },
+    {
+     "k": "result",
+     "name": "Moment",
+     "tex": "\\text{moment}=\\text{force}\\times\\text{perpendicular distance}",
+     "t": "Force in newtons times distance in metres gives newton metres, N m. Always say which point the moment is about, and whether it is clockwise or anticlockwise. The booklet does not give this.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Add up moments",
+     "q": "A light rod $AB$ is horizontal and 3 m long. $C$ is on the rod, 1 m from $A$. Forces act on the rod: 8 N down at $A$, 5 N up at $C$ and 6 N down at $B$. Find the total moment about $C$.",
+     "start": "For each force ask two things. How far is it from $C$? Which way would it turn the rod if $C$ were fixed?",
+     "lines": [
+      {
+       "w": "8\\times1=8\\text{ N m anticlockwise}",
+       "kind": "math",
+       "why": "The force pushes the left end down, so the rod turns anticlockwise."
+      },
+      {
+       "w": "5\\times0=0",
+       "kind": "math",
+       "why": "This force passes through $C$. Its distance from $C$ is 0, so it has no turning effect about $C$."
+      },
+      {
+       "w": "6\\times2=12\\text{ N m clockwise}",
+       "kind": "math",
+       "why": "$B$ is $3-1=2$ m from $C$, on the right."
+      },
+      {
+       "w": "12-8=4\\text{ N m clockwise}",
+       "kind": "math",
+       "why": "Opposite turns cancel. Subtract, and keep the direction of the larger one."
+      }
+     ],
+     "answer": "$4$ N m clockwise",
+     "check": "The larger force is also the further one, so its direction wins."
+    },
+    {
+     "k": "text",
+     "t": "The middle line is the most useful idea on this page. A force through the point has no moment about it."
+    },
+    {
+     "k": "text",
+     "t": "You can also work backwards. If a weight of $6g$ has a moment of $88.2$ N m about the end of a horizontal rod, it acts $88.2\\div(6\\times9.8)=1.5$ m from that end."
+    },
+    {
+     "k": "trap",
+     "wrong": "A 20 kg mass 2 m away has moment $20\\times2$",
+     "right": "Its moment is $20g\\times2=392$ N m",
+     "why": "A moment uses a force. Kilograms measure mass, so multiply by $g$. If the weight is already given in newtons, do not multiply by $g$ again."
+    }
+   ]
+  },
+  {
+   "id": "angle",
+   "title": "When the force is at an angle",
+   "codes": [
+    "3.04a"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The distance must be measured at right angles to the force. If the force is not at right angles to the rod, there are two ways to find its moment. They always agree, so use the easier one."
+    },
+    {
+     "k": "graph",
+     "title": "The distance to the line of the force",
+     "t": "The rod is 4 m long, and a 10 N force acts at its right-hand end. The dotted line is the line of the force. The dashed line is the perpendicular distance from the left-hand end. Drag $\\theta$. The distance is greatest, 4 m, when the force is at right angles to the rod.",
+     "x": [
+      -0.8,
+      6
+     ],
+     "y": [
+      -2.6,
+      2.6
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "θ",
+       "min": 5,
+       "max": 90,
+       "step": 5,
+       "value": 40
+      }
+     ],
+     "curves": [
+      {
+       "px": "4*t",
+       "py": "0",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink",
+       "label": "rod"
+      },
+      {
+       "px": "4+(t-0.6)*7*cos(q*pi/180)",
+       "py": "(t-0.6)*7*sin(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute",
+       "dash": true
+      },
+      {
+       "px": "t*4*sin(q*pi/180)^2",
+       "py": "-t*4*sin(q*pi/180)*cos(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "red",
+       "dash": true
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "distance (m)",
+       "value": "4*sin(q*pi/180)"
+      },
+      {
+       "label": "moment (N m)",
+       "value": "40*sin(q*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "4",
+       "y": "0",
+       "dx": "1.8*cos(q*pi/180)",
+       "dy": "1.8*sin(q*pi/180)",
+       "label": "10 N"
+      }
+     ]
+    },
+    {
+     "k": "derive",
+     "title": "Two ways, one answer",
+     "lines": [
+      {
+       "w": "d=l\\sin\\theta",
+       "kind": "math",
+       "why": "A force $F$ acts at the end of a rod of length $l$, at angle $\\theta$ to the rod. Drop a perpendicular from the turning point to the line of the force. It is opposite $\\theta$, and the rod is the hypotenuse."
+      },
+      {
+       "w": "\\text{moment}=F\\times l\\sin\\theta",
+       "kind": "math",
+       "why": "First way: the whole force times the perpendicular distance."
+      },
+      {
+       "w": "\\text{moment}=F\\sin\\theta\\times l",
+       "kind": "math",
+       "why": "Second way: split the force. The part at right angles to the rod is $F\\sin\\theta$, at distance $l$. The part along the rod passes through the turning point, so it has no moment."
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A force at an angle to a rod",
+     "q": "A rod $AB$ is 0.6 m long. A force of 20 N acts at $B$, at $35^\\circ$ to the rod. Find the size of its moment about $A$.",
+     "start": "The angle is between the force and the rod, so split the force.",
+     "lines": [
+      {
+       "w": "20\\sin35^\\circ=11.47\\text{ N}",
+       "kind": "math",
+       "why": "The part at right angles to the rod. It is opposite the $35^\\circ$, so it uses $\\sin$."
+      },
+      {
+       "w": "11.47\\times0.6=6.88\\text{ N m}",
+       "kind": "math",
+       "why": "The part along the rod has no moment about $A$. Use the unrounded value."
+      }
+     ],
+     "answer": "$6.88$ N m",
+     "check": "It must be less than $20\\times0.6=12$, which is the moment for a force at right angles."
+    },
+    {
+     "k": "text",
+     "t": "Weight is always vertical, so its perpendicular distance is horizontal. A horizontal force has a vertical distance. For a point at distance $l$ along a sloping rod:"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Force",
+      "Rod at $\\theta$ to the horizontal",
+      "Rod at $\\theta$ to the vertical"
+     ],
+     "rows": [
+      [
+       "vertical, such as a weight",
+       "$l\\cos\\theta$",
+       "$l\\sin\\theta$"
+      ],
+      [
+       "horizontal, such as a push from a wall",
+       "$l\\sin\\theta$",
+       "$l\\cos\\theta$"
+      ],
+      [
+       "at right angles to the rod",
+       "$l$",
+       "$l$"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "The string is at right angles to the rod, so its moment is $T\\times l\\cos\\theta$",
+     "right": "$T\\times l$",
+     "why": "The length along the rod is already the perpendicular distance. Check this angle before you use $\\sin$ or $\\cos$. You may need the angles of a triangle to see it."
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "title": "Balanced beams",
+   "codes": [
+    "3.04b",
+    "3.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "For a particle, balanced forces are enough. An object with length can also turn. Push equally hard on two opposite ends of a ruler in opposite directions, and the forces add to zero, but the ruler spins."
+    },
+    {
+     "k": "def",
+     "term": "Rigid body",
+     "t": "An object with a size, which does not bend or change shape."
+    },
+    {
+     "k": "result",
+     "name": "Equilibrium of a rigid body",
+     "tex": "\\begin{gathered}\\text{resultant force}=0\\\\ \\text{and resultant moment}=0\\end{gathered}",
+     "t": "The moment is zero about every point. So forces up equal forces down, forces left equal forces right, and clockwise moments equal anticlockwise moments about any point you choose.",
+     "status": "learn"
+    },
+    {
+     "k": "def",
+     "term": "Uniform rod",
+     "t": "A rod whose weight is spread evenly. In calculations, the whole weight acts at its midpoint."
+    },
+    {
+     "k": "text",
+     "t": "You choose the point. Choose one where an unknown force acts, because that force then has no moment and disappears from the equation."
+    },
+    {
+     "k": "steps",
+     "title": "Method for any rod",
+     "items": [
+      "Draw the rod, not the scene. Mark every force on it, with its distance and direction.",
+      "Choose a point where one or more unknown forces act. Write “moments about $A$”.",
+      "Write clockwise total = anticlockwise total. Every term is a force times a distance. Check that no force is missing.",
+      "If you need another force, balance the forces vertically or horizontally."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two supports",
+     "q": "A uniform beam $AB$ is 5 m long and has mass 20 kg. It rests horizontally on supports at $A$ and at $C$, where $AC=4$ m. A child of mass 30 kg stands 1 m from $A$. Find the reaction at each support.",
+     "start": "Two unknown reactions. Take moments about $A$, so that $R_A$ disappears.",
+     "lines": [
+      {
+       "w": "\\text{Moments about }A:\\quad R_C\\times4=20g\\times2.5+30g\\times1",
+       "kind": "math",
+       "why": "The beam's weight acts at its midpoint, 2.5 m from $A$. Both weights turn it clockwise, and $R_C$ turns it anticlockwise.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "4R_C=80g\\ \\Rightarrow\\ R_C=20g=196\\text{ N}",
+       "kind": "math",
+       "why": "$50g+30g=80g$. Keep $g$ as a letter until the end.",
+       "mark": "A1"
+      },
+      {
+       "w": "R_A+R_C=20g+30g",
+       "kind": "math",
+       "why": "Forces up equal forces down.",
+       "mark": "M1"
+      },
+      {
+       "w": "R_A=30g=294\\text{ N}",
+       "kind": "math",
+       "why": "$50g-20g$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$R_A=294$ N, $R_C=196$ N",
+     "check": "Moments about $C$: $R_A\\times4=120g$, and $20g\\times1.5+30g\\times3=120g$."
+    },
+    {
+     "k": "example",
+     "title": "Find a distance",
+     "q": "The child in the last example moves until the two reactions are equal. Find the child's distance from $A$.",
+     "start": "New position, so new reactions. Do not reuse 196 and 294. Start with the forces.",
+     "lines": [
+      {
+       "w": "R+R=50g\\ \\Rightarrow\\ R=25g",
+       "kind": "math",
+       "why": "Two equal reactions hold up the total weight.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about }A:\\quad 25g\\times4=20g\\times2.5+30g\\times x",
+       "kind": "math",
+       "why": "$x$ is the distance wanted.",
+       "mark": "M1"
+      },
+      {
+       "w": "100=50+30x\\ \\Rightarrow\\ x=\\tfrac53=1.67\\text{ m}",
+       "kind": "math",
+       "why": "Divide every term by $g$ first.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$1.67$ m",
+     "check": "The middle of the supports is 2 m from $A$. The beam's weight is 0.5 m to its right, and the child 0.33 m to its left: $20\\times0.5=30\\times\\frac13$."
+    }
+   ]
+  },
+  {
+   "id": "nonuniform",
+   "title": "Beams whose weight is not in the middle",
+   "codes": [
+    "3.04c",
+    "3.04b"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Centre of mass",
+     "t": "The point where the whole weight can be taken to act. For a uniform rod it is the midpoint."
+    },
+    {
+     "k": "text",
+     "t": "“Non-uniform” tells you not to use the midpoint. Either the position is given, or it is the unknown. Call its distance from one end $x$ and use moments."
+    },
+    {
+     "k": "example",
+     "title": "Find the centre of mass",
+     "q": "A non-uniform beam $AB$, of length 6 m and mass $M$ kg, hangs horizontally from vertical ropes at $A$ and at $C$, where $CB=1$ m. The tension at $C$ is twice the tension at $A$. Find the distance of the centre of mass from $A$.",
+     "start": "There are unknown tensions and an unknown distance. Use one letter for both tensions, then balance forces and moments.",
+     "lines": [
+      {
+       "w": "\\text{Let the tensions be }T\\text{ at }A\\text{ and }2T\\text{ at }C",
+       "kind": "math",
+       "why": "This uses the fact you are given.",
+       "mark": "B1"
+      },
+      {
+       "w": "T+2T=Mg\\ \\Rightarrow\\ T=\\tfrac13Mg",
+       "kind": "math",
+       "why": "Forces up equal forces down.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{Moments about }A:\\quad 2T\\times5=Mg\\,x",
+       "kind": "math",
+       "why": "$AC=6-1=5$ m. The tension at $A$ has no moment about $A$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\tfrac{10}3Mg=Mg\\,x\\ \\Rightarrow\\ x=\\tfrac{10}3=3.33\\text{ m}",
+       "kind": "math",
+       "why": "$Mg$ cancels, so you do not need the mass.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$3.33$ m from $A$",
+     "check": "It is $3.33$ m from $A$ and $1.67$ m from $C$. The rope with twice the tension is twice as near."
+    },
+    {
+     "k": "trap",
+     "wrong": "The centre of mass is $1.67$ m along, measured from $C$",
+     "right": "It is $3.33$ m from $A$",
+     "why": "Read which end the question asks about, and say it in your answer."
+    }
+   ]
+  },
+  {
+   "id": "tilt",
+   "title": "About to tilt",
+   "codes": [
+    "3.04b",
+    "3.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A support can only push up. A rope can only pull. As you load a beam beyond one support, the force at the other gets smaller. When it reaches 0, the beam is about to turn."
+    },
+    {
+     "k": "result",
+     "name": "On the point of tilting about D",
+     "tex": "\\text{the force at the other support}=0",
+     "t": "The beam is about to leave that support, or the rope there is about to go slack. It is still in equilibrium at that moment, so the moments still balance.",
+     "status": "derive"
+    },
+    {
+     "k": "graph",
+     "title": "Walking along a plank",
+     "t": "A plank 6 m long weighs 240 N. It rests on supports $C$ and $D$, 1 m and 4 m from the left-hand end. Drag to move a person who weighs 600 N. As the person passes $D$, the force at $C$ shrinks. At $x=4.4$ it reaches 0, and one more step tips the plank.",
+     "x": [
+      -0.5,
+      6.5
+     ],
+     "y": [
+      -2.6,
+      2.4
+     ],
+     "params": [
+      {
+       "name": "x1",
+       "label": "x (m)",
+       "min": 1,
+       "max": 4.4,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "px": "6*t",
+       "py": "0",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "1",
+       "y": "0",
+       "label": "C"
+      },
+      {
+       "x": "4",
+       "y": "0",
+       "label": "D"
+      }
+     ],
+     "read": [
+      {
+       "label": "force at C (N)",
+       "value": "(240*1+600*(4-x1))/3"
+      },
+      {
+       "label": "force at D (N)",
+       "value": "(480+600*(x1-1))/3"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "1",
+       "y": "-1.6*(240*1+600*(4-x1))/3/600",
+       "dx": "0",
+       "dy": "1.6*(240*1+600*(4-x1))/3/600",
+       "label": ""
+      },
+      {
+       "x": "4",
+       "y": "-1.6*(480+600*(x1-1))/3/600",
+       "dx": "0",
+       "dy": "1.6*(480+600*(x1-1))/3/600",
+       "label": ""
+      },
+      {
+       "x": "x1",
+       "y": "1.7",
+       "dx": "0",
+       "dy": "-1.6",
+       "label": "600 N"
+      },
+      {
+       "x": "3",
+       "y": "0.7",
+       "dx": "0",
+       "dy": "-0.64",
+       "label": "240 N"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "How far, and how heavy",
+     "q": "A uniform plank $AB$ is 6 m long with mass 24 kg. It rests on supports at $C$ and $D$, 1 m and 4 m from $A$. (a) A person of mass 60 kg walks from $D$ towards $B$. How far past $D$ can they go before the plank tilts? (b) What is the greatest mass that can be placed at $B$?",
+     "start": "Just before tilting about $D$, the reaction at $C$ is 0. Take moments about $D$, so that the unknown $R_D$ disappears.",
+     "lines": [
+      {
+       "w": "R_C=0",
+       "kind": "math",
+       "why": "The plank is about to lift off $C$. Write this down.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about }D:\\quad 24g\\times1=60g\\times d",
+       "kind": "math",
+       "why": "The plank's weight acts 3 m from $A$, which is 1 m to the left of $D$. The person is $d$ to the right.",
+       "mark": "M1"
+      },
+      {
+       "w": "d=\\tfrac{24}{60}=0.4\\text{ m}",
+       "kind": "math",
+       "why": "$g$ cancels.",
+       "mark": "A1"
+      },
+      {
+       "w": "24g\\times1=mg\\times2\\ \\Rightarrow\\ m=12",
+       "kind": "math",
+       "why": "For part (b) the load is at $B$, which is $6-4=2$ m from $D$.",
+       "mark": "M1 A1"
+      }
+     ],
+     "answer": "(a) $0.4$ m (b) $12$ kg",
+     "check": "A load five times as far from $D$ can be only a fifth as heavy: $60\\div5=12$."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using the reactions found before the load was added",
+     "right": "Start again with the reaction at $C$ equal to 0",
+     "why": "Any change to the load changes both reactions. A fact such as “one is three times the other” also stops being true."
+    }
+   ]
+  },
+  {
+   "id": "hinge",
+   "title": "Rods held by a hinge, a wall or a string",
+   "codes": [
+    "3.04c",
+    "3.04b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A hinge, or a rough surface, can push at any angle. You do not know that angle, so do not guess it. Call the two parts of the force $X$ (horizontal) and $Y$ (vertical)."
+    },
+    {
+     "k": "example",
+     "title": "A shelf held by a wire",
+     "q": "A uniform rod $AB$, 2 m long with mass 5 kg, is hinged to a vertical wall at $A$. It is held horizontal by a light wire from $B$ to a point on the wall above $A$. The wire makes $30^\\circ$ with the rod. A 3 kg lamp hangs from $B$. (a) Find the tension. (b) Find the magnitude and direction of the force on the rod at the hinge.",
+     "start": "Three unknowns: $T$, $X$ and $Y$. Two of them act at $A$, so moments about $A$ leave only $T$.",
+     "lines": [
+      {
+       "w": "\\text{Moments about }A:\\quad T\\sin30^\\circ\\times2=5g\\times1+3g\\times2",
+       "kind": "math",
+       "why": "Only the part of $T$ at right angles to the rod turns it. The rod's weight is at its middle.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "T=11g=107.8\\text{ N}",
+       "kind": "math",
+       "why": "$\\sin30^\\circ=\\frac12$, so the left side is $T$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{Horizontally:}\\quad X=T\\cos30^\\circ=93.36",
+       "kind": "math",
+       "why": "The wire pulls the rod towards the wall, so the hinge pushes it away.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{Vertically:}\\quad Y+T\\sin30^\\circ=8g\\ \\Rightarrow\\ Y=2.5g=24.5",
+       "kind": "math",
+       "why": "$Y$ is taken upwards. Include both weights.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\sqrt{93.36^2+24.5^2}=96.5\\text{ N}",
+       "kind": "math",
+       "why": "The two parts are at right angles, so use Pythagoras with unrounded values.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\tan\\alpha=\\dfrac{24.5}{93.36}\\ \\Rightarrow\\ \\alpha=14.7^\\circ",
+       "kind": "math",
+       "why": "Above the horizontal, because $Y$ came out positive.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "(a) $108$ N (b) $96.5$ N at $14.7^\\circ$ above the horizontal, away from the wall",
+     "check": "Moments about $B$: $Y\\times2=5g\\times1$, so $Y=2.5g$."
+    },
+    {
+     "k": "text",
+     "t": "If $Y$ comes out negative, the force is really downwards. Nothing has gone wrong. Keep the size and change the direction in your answer."
+    },
+    {
+     "k": "text",
+     "t": "If the end $A$ rests against a rough wall with no hinge, the sums are the same. $X$ is the normal reaction and $Y$ is the friction. For the rod not to slip, $Y\\le\\mu X$."
+    },
+    {
+     "k": "def",
+     "term": "Contact force",
+     "t": "The total force from a surface: the normal reaction and the friction together. Its size is $\\sqrt{R^2+F^2}$. Only at a smooth surface is it the same as the normal reaction."
+    },
+    {
+     "k": "example",
+     "title": "A sloping rod held by a string",
+     "q": "A uniform rod $AB$, 4 m long with mass 6 kg, has $A$ on rough horizontal ground. It is held at $50^\\circ$ to the horizontal by a light string attached at $C$, where $AC=3$ m. The string is at right angles to the rod and pulls it upwards. (a) Find the tension. (b) Find the least possible coefficient of friction.",
+     "start": "The reaction and friction both act at $A$, so take moments about $A$. Part (b) then needs $F$ and $R$.",
+     "lines": [
+      {
+       "w": "\\text{Moments about }A:\\quad T\\times3=6g\\times2\\cos50^\\circ",
+       "kind": "math",
+       "why": "The string is at right angles to the rod, so its distance is 3. The weight's distance is horizontal.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "T=4g\\cos50^\\circ=25.20\\text{ N}",
+       "kind": "math",
+       "why": "Divide by 3.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{Horizontally:}\\quad F=T\\sin50^\\circ=19.30",
+       "kind": "math",
+       "why": "The rod is at $50^\\circ$ to the horizontal, so the string is at $50^\\circ$ to the vertical.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{Vertically:}\\quad R+T\\cos50^\\circ=6g\\ \\Rightarrow\\ R=42.60",
+       "kind": "math",
+       "why": "The string holds up part of the weight, so $R$ is less than $6g$.",
+       "mark": "A1"
+      },
+      {
+       "w": "F\\le\\mu R\\ \\Rightarrow\\ \\mu\\ge\\dfrac{19.30}{42.60}=0.453",
+       "kind": "math",
+       "why": "The least value is when friction is limiting.",
+       "mark": "M1 A1"
+      }
+     ],
+     "answer": "(a) $25.2$ N (b) $0.453$",
+     "check": "The parts of $R$, $F$ and the weight along the rod must balance, as the string has none: $42.60\\sin50^\\circ+19.30\\cos50^\\circ=45.0$ and $6g\\sin50^\\circ=45.0$."
+    },
+    {
+     "k": "text",
+     "t": "Sometimes the unknown is a distance $x$ along the rod, and $T$ comes out as a fraction such as $\\dfrac{6g}{x}$. Put it into $F=\\mu R$ as it is. Divide every term by $g$, then multiply by $x$. If the answer is wanted “in terms of $g$”, leave $g$ as a letter."
+    }
+   ]
+  },
+  {
+   "id": "ladder",
+   "title": "Ladders",
+   "codes": [
+    "3.04c",
+    "3.04b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A ladder has a force from the ground and a force from the wall. Draw the ladder alone, with the forces that act on it."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Contact",
+      "Forces on the ladder"
+     ],
+     "rows": [
+      [
+       "smooth vertical wall",
+       "one force $S$, straight out from the wall. No friction."
+      ],
+      [
+       "rough ground",
+       "$R$ straight up, and friction $F$ towards the wall, because the foot would slip away from it"
+      ],
+      [
+       "rough wall",
+       "$S$ out from the wall, and friction up the wall, because the top would slip down"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "Climbing a ladder",
+     "t": "A ladder of length 5 m and mass 16 kg stands at $60^\\circ$ to rough ground, against a smooth wall. The coefficient of friction is $0.4$. Drag to move a 64 kg person up the ladder. The wall force must grow to balance the moments, and friction must grow to match it. Past about $3.7$ m, more friction is needed than the ground can give.",
+     "x": [
+      -1.2,
+      5
+     ],
+     "y": [
+      -0.8,
+      5
+     ],
+     "params": [
+      {
+       "name": "d",
+       "label": "distance climbed (m)",
+       "min": 0,
+       "max": 5,
+       "step": 0.1,
+       "value": 2
+      }
+     ],
+     "curves": [
+      {
+       "px": "2.5*t",
+       "py": "4.3301*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "2.5",
+       "py": "5*t",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute"
+      },
+      {
+       "px": "-1+6*t",
+       "py": "0",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "friction needed (N)",
+       "value": "9.8*(40+64*d)/8.6603"
+      },
+      {
+       "label": "most possible (N)",
+       "value": "0.4*784"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "784/350",
+       "label": ""
+      },
+      {
+       "x": "0",
+       "y": "-0.15",
+       "dx": "9.8*(40+64*d)/8.6603/350",
+       "dy": "0",
+       "label": "F"
+      },
+      {
+       "x": "2.5",
+       "y": "4.3301",
+       "dx": "-9.8*(40+64*d)/8.6603/350",
+       "dy": "0",
+       "label": "S"
+      },
+      {
+       "x": "0.5*d",
+       "y": "0.866*d",
+       "dx": "0",
+       "dy": "-627.2/350",
+       "label": ""
+      },
+      {
+       "x": "1.25",
+       "y": "2.165",
+       "dx": "0",
+       "dy": "-156.8/350",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "How far up can someone climb?",
+     "q": "A uniform ladder $AB$, 5 m long with mass 16 kg, rests at $60^\\circ$ to horizontal ground. $A$ is on rough ground with $\\mu=0.4$, and $B$ is against a smooth vertical wall. How far up the ladder can a person of mass 64 kg climb before it slips?",
+     "start": "“Before it slips” means limiting equilibrium, so $F=\\mu R$. Find the forces first, then use moments to find the distance.",
+     "lines": [
+      {
+       "w": "\\text{Vertically:}\\quad R=16g+64g=80g",
+       "kind": "math",
+       "why": "The smooth wall gives no vertical force.",
+       "mark": "B1"
+      },
+      {
+       "w": "F=0.4\\times80g=32g",
+       "kind": "math",
+       "why": "Friction is at its greatest.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{Horizontally:}\\quad S=F=32g",
+       "kind": "math",
+       "why": "These are the only horizontal forces.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about }A:\\quad S\\times5\\sin60^\\circ=16g\\times2.5\\cos60^\\circ+64g\\times x\\cos60^\\circ",
+       "kind": "math",
+       "why": "$S$ is horizontal, so its distance is the height of $B$. The weights use horizontal distances.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "160\\tan60^\\circ=40+64x",
+       "kind": "math",
+       "why": "Put in $S=32g$. Then divide every term by $g\\cos60^\\circ$."
+      },
+      {
+       "w": "x=\\dfrac{160\\sqrt3-40}{64}=3.71\\text{ m}",
+       "kind": "math",
+       "why": "$160\\sqrt3=277.1$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$3.71$ m",
+     "check": "It is less than 5 m, so the person cannot reach the top. That fits a fairly low $\\mu$."
+    },
+    {
+     "k": "text",
+     "t": "Dividing by $\\cos\\theta$ is worth looking for. It turns every $\\sin\\theta$ into $\\tan\\theta$ and removes every $\\cos\\theta$."
+    },
+    {
+     "k": "example",
+     "title": "In letters",
+     "q": "A uniform ladder of weight $W$ and length $2a$ rests at angle $\\theta$ to rough horizontal ground, against a smooth vertical wall. Show that it can stay at rest only if $\\tan\\theta\\ge\\dfrac1{2\\mu}$.",
+     "start": "“Can stay at rest” means the friction needed is no more than $\\mu R$. Use an inequality.",
+     "lines": [
+      {
+       "w": "R=W,\\qquad F=S",
+       "kind": "math",
+       "why": "Balance the forces vertically and horizontally.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about the foot:}\\quad S\\times2a\\sin\\theta=W\\times a\\cos\\theta",
+       "kind": "math",
+       "why": "The weight acts at the middle, $a$ along the ladder.",
+       "mark": "M1"
+      },
+      {
+       "w": "S=\\dfrac{W}{2\\tan\\theta}",
+       "kind": "math",
+       "why": "Divide by $2a\\sin\\theta$, and use $\\dfrac{\\cos\\theta}{\\sin\\theta}=\\dfrac1{\\tan\\theta}$.",
+       "mark": "A1"
+      },
+      {
+       "w": "F\\le\\mu R\\ \\Rightarrow\\ \\dfrac{W}{2\\tan\\theta}\\le\\mu W",
+       "kind": "math",
+       "why": "$F=S$ and $R=W$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\tan\\theta\\ge\\dfrac1{2\\mu}",
+       "kind": "math",
+       "why": "$W$ cancels. $\\mu$ and $\\tan\\theta$ are positive, so the inequality keeps its direction.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As required",
+     "check": "A larger $\\mu$ allows a smaller angle, as you would expect. The weight and length make no difference."
+    },
+    {
+     "k": "example",
+     "title": "Rough at both ends",
+     "q": "A uniform ladder rests in limiting equilibrium against a rough vertical wall. The coefficient of friction is $\\frac12$ at the ground and $\\frac14$ at the wall. Find the angle that the ladder makes with the ground.",
+     "start": "Four contact forces. Friction is limiting at both ends, which gives two equations. Resolving gives two more. Call the weight $W$ and the length $2a$.",
+     "lines": [
+      {
+       "w": "F=\\tfrac12R,\\qquad G=\\tfrac14S",
+       "kind": "math",
+       "why": "$F$ is the friction at the ground and $G$ is the friction at the wall. Define every letter.",
+       "mark": "B1"
+      },
+      {
+       "w": "S=F=\\tfrac12R,\\qquad R+G=W",
+       "kind": "math",
+       "why": "Horizontally, then vertically. $G$ acts upwards.",
+       "mark": "B1"
+      },
+      {
+       "w": "R+\\tfrac18R=W\\ \\Rightarrow\\ R=\\tfrac89W,\\ S=\\tfrac49W,\\ G=\\tfrac19W",
+       "kind": "math",
+       "why": "Write $G$ in terms of $R$: $\\frac14\\times\\frac12R$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\text{Moments about the foot:}\\quad Wa\\cos\\theta=S\\times2a\\sin\\theta+G\\times2a\\cos\\theta",
+       "kind": "math",
+       "why": "The wall friction is vertical, so it uses the horizontal distance.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "1=\\tfrac89\\tan\\theta+\\tfrac29\\ \\Rightarrow\\ \\tan\\theta=\\tfrac78",
+       "kind": "math",
+       "why": "Divide by $Wa\\cos\\theta$."
+      },
+      {
+       "w": "\\theta=41.2^\\circ",
+       "kind": "math",
+       "why": "To 3 significant figures.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$41.2^\\circ$",
+     "check": "With a smooth wall it would need $\\tan\\theta=1$, which is $45^\\circ$. The friction at the wall lets it lean further."
+    }
+   ]
+  },
+  {
+   "id": "contacts",
+   "title": "Which way does the contact force point?",
+   "codes": [
+    "3.04c",
+    "3.04b"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A smooth surface can only push at right angles to itself. When a corner or an edge touches a straight side, the push is at right angles to that side. So the force from a wall is not always horizontal."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What touches",
+      "Normal reaction on the rod"
+     ],
+     "rows": [
+      [
+       "end of the rod on flat ground",
+       "vertical"
+      ],
+      [
+       "end of the rod on a vertical wall",
+       "horizontal"
+      ],
+      [
+       "end of the rod on a sloping surface",
+       "at right angles to that surface"
+      ],
+      [
+       "side of the rod on a peg, a rail or the top edge of a wall",
+       "at right angles to the rod"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "A plank over the edge of a wall",
+     "q": "A uniform plank $AB$, 6 m long with weight 120 N, has $A$ on rough horizontal ground. It rests at $C$ on the smooth top edge of a wall 2.4 m high. The plank makes an angle $\\theta$ with the ground, where $\\sin\\theta=\\frac35$. (a) Find the force from the wall. (b) Find the magnitude of the contact force at $A$.",
+     "start": "The edge touches the side of the plank, so the force $N$ from it is at right angles to the plank. Moments about $A$ remove the ground forces.",
+     "lines": [
+      {
+       "w": "AC=\\dfrac{2.4}{\\sin\\theta}=2.4\\times\\tfrac53=4\\text{ m}",
+       "kind": "math",
+       "why": "$2.4$ is opposite $\\theta$, and $AC$ is the hypotenuse.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about }A:\\quad N\\times4=120\\times3\\cos\\theta",
+       "kind": "math",
+       "why": "$N$ is at right angles to the plank, so its distance is $AC$. $\\cos\\theta=\\frac45$, from a 3, 4, 5 triangle.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "4N=288\\ \\Rightarrow\\ N=72\\text{ N}",
+       "kind": "math",
+       "why": "$120\\times3\\times0.8=288$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\text{Vertically:}\\quad R+72\\cos\\theta=120\\ \\Rightarrow\\ R=62.4",
+       "kind": "math",
+       "why": "$N$ is at angle $\\theta$ to the vertical, because it is at right angles to the plank.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\text{Horizontally:}\\quad F=72\\sin\\theta=43.2",
+       "kind": "math",
+       "why": "$N$ leans back towards $A$, so friction pushes $A$ towards the wall."
+      },
+      {
+       "w": "\\sqrt{62.4^2+43.2^2}=75.9\\text{ N}",
+       "kind": "math",
+       "why": "Contact force means both parts.",
+       "mark": "M1 A1"
+      }
+     ],
+     "answer": "(a) $72$ N (b) $75.9$ N",
+     "check": "Along the plank $N$ has no part, so $R\\sin\\theta+F\\cos\\theta$ should equal $120\\sin\\theta$: $37.44+34.56=72$, and $120\\times0.6=72$."
+    },
+    {
+     "k": "text",
+     "t": "The geometry can set a limit too. The plank must reach the edge it rests on, so the wall can be no higher than the top end of the plank: $h\\le6\\sin\\theta$ here. If a question asks for a greatest distance or height and gives no friction clue, look for a limit like this."
+    },
+    {
+     "k": "example",
+     "title": "A wall that is not vertical",
+     "q": "A uniform rod $AB$, 2 m long with weight 30 N, has $A$ on rough ground and makes $40^\\circ$ with the horizontal. $B$ rests against a smooth wall that leans away from the rod, at $75^\\circ$ to the horizontal. Find the force from the wall.",
+     "start": "The end of the rod touches the wall, so the force $S$ is at right angles to the wall. You need the angle between $S$ and the rod.",
+     "lines": [
+      {
+       "w": "75^\\circ-40^\\circ=35^\\circ",
+       "kind": "math",
+       "why": "The angle between the rod and the wall."
+      },
+      {
+       "w": "90^\\circ-35^\\circ=55^\\circ",
+       "kind": "math",
+       "why": "$S$ is at right angles to the wall, so this is the angle between $S$ and the rod.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\text{Moments about }A:\\quad S\\sin55^\\circ\\times2=30\\times1\\cos40^\\circ",
+       "kind": "math",
+       "why": "The part of $S$ at right angles to the rod, times the length.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "S=\\dfrac{30\\cos40^\\circ}{2\\sin55^\\circ}=14.0\\text{ N}",
+       "kind": "math",
+       "why": "The value is $14.03$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$14.0$ N",
+     "check": "At right angles to the rod it would be $15\\cos40^\\circ=11.5$ N. At an angle, it must be larger."
+    },
+    {
+     "k": "trap",
+     "wrong": "The wall pushes at right angles to the rod",
+     "right": "The end of the rod is touching a flat wall, so the push is at right angles to the wall",
+     "why": "Ask what is flat at the point of contact. Is it the wall, or the side of the rod?"
+    },
+    {
+     "k": "text",
+     "t": "If the end $A$ stands on a rough slope, $R$ is at right angles to the slope and $F$ is along it. Then it is usually easier to split the forces along and at right angles to the slope, not horizontally and vertically."
+    }
+   ]
+  },
+  {
+   "id": "lamina",
+   "title": "Rectangular sheets",
+   "codes": [
+    "3.04c",
+    "3.04a"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Uniform rectangular lamina",
+     "t": "A flat sheet whose weight is spread evenly. The weight acts where the diagonals cross: half the length along and half the width across."
+    },
+    {
+     "k": "text",
+     "t": "The centre is not on an edge. So if you treat the lamina as a rod along one side, you miss part of the moment. Split the weight into a part along that side and a part at right angles to it. Each part has its own distance."
+    },
+    {
+     "k": "graph",
+     "title": "Tilting a rectangle",
+     "t": "A rectangle 0.8 m by 0.6 m is tilted about its lowest corner $A$. The arrow is its weight. The reading is the horizontal distance from $A$ to the line of the weight. Drag the angle. The distance falls to 0 when the centre is directly above $A$. After that the weight turns it the other way.",
+     "x": [
+      -0.8,
+      1.1
+     ],
+     "y": [
+      -0.25,
+      1.2
+     ],
+     "params": [
+      {
+       "name": "q",
+       "label": "angle of AB (°)",
+       "min": 0,
+       "max": 80,
+       "step": 1,
+       "value": 20
+      }
+     ],
+     "curves": [
+      {
+       "px": "0.8*t*cos(q*pi/180)",
+       "py": "0.8*t*sin(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "0.8*cos(q*pi/180)-0.6*t*sin(q*pi/180)",
+       "py": "0.8*sin(q*pi/180)+0.6*t*cos(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "0.8*t*cos(q*pi/180)-0.6*sin(q*pi/180)",
+       "py": "0.8*t*sin(q*pi/180)+0.6*cos(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "-0.6*t*sin(q*pi/180)",
+       "py": "0.6*t*cos(q*pi/180)",
+       "t": [
+        0,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "px": "-0.75+1.8*t",
+       "py": "0",
+       "t": [
+        0,
+        1
+       ],
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": "A"
+      }
+     ],
+     "read": [
+      {
+       "label": "distance (m)",
+       "value": "0.4*cos(q*pi/180)-0.3*sin(q*pi/180)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0.4*cos(q*pi/180)-0.3*sin(q*pi/180)",
+       "y": "0.4*sin(q*pi/180)+0.3*cos(q*pi/180)",
+       "dx": "0",
+       "dy": "-0.38",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Hold a tilted rectangle",
+     "q": "A uniform rectangular lamina $ABCD$ has $AB=0.8$ m, $BC=0.6$ m and weight 40 N. The corner $A$ is on rough horizontal ground, and $AB$ makes $20^\\circ$ with the ground, with the lamina above $AB$. It is held by a force $P$ at $B$, at right angles to $AB$. Find $P$.",
+     "start": "Moments about $A$. The centre is 0.4 m along $AB$ and then 0.3 m at right angles to it.",
+     "lines": [
+      {
+       "w": "40\\cos20^\\circ\\times0.4=15.04\\text{ clockwise}",
+       "kind": "math",
+       "why": "The part of the weight at right angles to $AB$ acts 0.4 m along it. It turns $B$ down.",
+       "mark": "M1"
+      },
+      {
+       "w": "40\\sin20^\\circ\\times0.3=4.10\\text{ anticlockwise}",
+       "kind": "math",
+       "why": "The part along $AB$ acts down the slope. Its line is 0.3 m above $AB$, so it turns the lamina back over $A$.",
+       "mark": "M1"
+      },
+      {
+       "w": "P\\times0.8=15.04-4.10",
+       "kind": "math",
+       "why": "$P$ turns it anticlockwise. Use unrounded values.",
+       "mark": "A1"
+      },
+      {
+       "w": "P=13.7\\text{ N}",
+       "kind": "math",
+       "why": "The value is $13.66$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$13.7$ N",
+     "check": "The horizontal distance from $A$ to the weight is $0.4\\cos20^\\circ-0.3\\sin20^\\circ=0.2733$ m, and $40\\times0.2733=10.93=0.8P$."
+    },
+    {
+     "k": "text",
+     "t": "If a wall pushes horizontally on a corner of the lamina, its distance is the height of that corner above $A$, as for a ladder. When the answer is given, show the unrounded value before you round it."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "What the model assumes",
+   "codes": [
+    "3.04c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Each modelling word leaves something out. Questions ask what a word means here, or how to improve the model."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "What it assumes",
+      "More realistic"
+     ],
+     "rows": [
+      [
+       "uniform rod",
+       "the weight acts at the midpoint",
+       "find where the centre of mass really is"
+      ],
+      [
+       "rigid",
+       "it stays straight and does not bend",
+       "allow for bending, which changes the distances"
+      ],
+      [
+       "particle",
+       "the size is ignored, so its whole weight acts at one point",
+       "allow for its size, so the weight acts at a different distance"
+      ],
+      [
+       "light string or rod",
+       "its weight is ignored",
+       "include its weight"
+      ],
+      [
+       "smooth wall, peg or hinge",
+       "there is no friction",
+       "include friction"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "A particle has no mass",
+     "right": "A particle has mass but no size, so its weight acts at exactly one point",
+     "why": "Here the size matters because it changes a distance, and so a moment."
+    },
+    {
+     "k": "text",
+     "t": "Match your answer to the question. A limitation says what is not true in real life. An improvement says what you would change. Choose a word that is in the question, and say what it does to a force or a distance."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Beam on two supports or two ropes",
+    "asked": "A horizontal beam or plank with weights on it. “Find the reaction”, “find $x$”, “find the centre of mass”",
+    "do": [
+     "Mark every force with its distance from one end.",
+     "Uniform: weight at the midpoint. Non-uniform: at the given or unknown point.",
+     "Balance the vertical forces if that gives a force at once.",
+     "Take moments about a point where an unknown force acts.",
+     "Give the distance from the end the question names."
+    ],
+    "refs": [
+     "p3-jun2018 9(i)",
+     "p3-jun2018 9(ii)",
+     "p3-nov2021 12(a)",
+     "p3-jun2025 10(a)"
+    ]
+   },
+   {
+    "name": "About to tilt",
+    "asked": "“On the point of tilting about $D$”, “the greatest mass for equilibrium”",
+    "do": [
+     "Set the force at the other support or rope to 0.",
+     "Work out the new distances from the tilting point.",
+     "Take moments about the tilting point.",
+     "Do not reuse earlier reactions."
+    ],
+    "refs": [
+     "p3-jun2018 9(iii)",
+     "p3-nov2021 12(b)"
+    ]
+   },
+   {
+    "name": "Rod held by a string or chain at an angle",
+    "asked": "A rod is hinged or rests at $A$, and a string holds it. “Find the tension”",
+    "do": [
+     "Find the angle between the string and the rod from the triangle.",
+     "Take moments about $A$, with weights as $mg$.",
+     "Use the part of $T$ at right angles to the rod, or $T$ alone if it is already at right angles.",
+     "Leave $g$ in if the answer is wanted in terms of $g$."
+    ],
+    "refs": [
+     "p3-nov2020 10(a)",
+     "p3-jun2022 11(a)",
+     "p3-jun2025 10(b)"
+    ]
+   },
+   {
+    "name": "Force at the hinge, the ground or a rough wall",
+    "asked": "“Find the magnitude of the force on the rod at $A$”, “find the contact force”",
+    "do": [
+     "Call its parts $X$ and $Y$, or $F$ and $R$.",
+     "Balance horizontally and vertically, using the unrounded tension.",
+     "Combine them with Pythagoras.",
+     "For the direction, use $\\tan$ and say above or below the horizontal."
+    ],
+    "refs": [
+     "p3-nov2020 10(b)(i)",
+     "p3-jun2025 10(c)",
+     "p3-jun2023 11(b)"
+    ]
+   },
+   {
+    "name": "Ladder, or rod against a surface",
+    "asked": "“By taking moments about $A$, show that the force at the wall is...”",
+    "do": [
+     "Decide the direction of the contact force: at right angles to whatever is flat there.",
+     "Take moments about the foot.",
+     "Use horizontal distances for weights. For the contact force, use its angle with the rod or a length from a triangle.",
+     "If the answer is given, write the unrounded value or every line of algebra first."
+    ],
+    "refs": [
+     "p3-jun2019 11(a)",
+     "p3-jun2023 11(a)",
+     "p3-specimen 14"
+    ]
+   },
+   {
+    "name": "Limiting equilibrium",
+    "asked": "“The rod is in limiting equilibrium. Find $\\mu$”, or find a distance or height when it is about to slip",
+    "do": [
+     "Write $F=\\mu R$ at each rough contact that is about to slip.",
+     "Balance the forces in two perpendicular directions.",
+     "Put in the force you found from moments, and cancel $g$ or $mg$.",
+     "Solve for what is asked."
+    ],
+    "refs": [
+     "p3-jun2019 11(b)",
+     "p3-jun2022 11(b)",
+     "p3-jun2024 11(b)",
+     "p3-specimen 14"
+    ]
+   },
+   {
+    "name": "Greatest value from the geometry",
+    "asked": "“Hence find the greatest value of $d$”, with no friction left to use",
+    "do": [
+     "Ask what stops it growing. Often it is the length of the ladder.",
+     "Write that limit as an inequality with $\\sin$ or $\\cos$.",
+     "Combine it with the result you have already shown."
+    ],
+    "refs": [
+     "p3-jun2019 11(c)"
+    ]
+   },
+   {
+    "name": "Lamina leaning on a wall",
+    "asked": "A rectangle with a length and a width, with one corner on the ground",
+    "do": [
+     "Put the weight at the centre: half the length and half the width from the corner.",
+     "Split the weight along and at right angles to one side.",
+     "Write two moments for the weight, with opposite signs if they turn opposite ways.",
+     "Balance them with the moment of the wall force."
+    ],
+    "refs": [
+     "p3-jun2024 11(a)"
+    ]
+   },
+   {
+    "name": "Comment on the model",
+    "asked": "“Explain a limitation”, “suggest an improvement”, “what does rigid mean here?”",
+    "do": [
+     "Pick a modelling word from the question.",
+     "Say what it leaves out.",
+     "Say what this does to a force or a distance, or what you would change."
+    ],
+    "refs": [
+     "p3-jun2018 9(iv)(a)",
+     "p3-jun2018 9(iv)(b)",
+     "p3-jun2019 11(d)",
+     "p3-nov2020 10(c)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Say which point you are using",
+    "write": "“Taking moments about $A$:”",
+    "why": "Without it, the reader cannot tell whether your distances are right."
+   },
+   {
+    "for": "Explain tilting",
+    "write": "“The plank is about to tilt about $D$, so the reaction at $C$ is 0.”",
+    "why": "It is the key step, so write it before the equation."
+   },
+   {
+    "for": "Limitation of modelling a load as a particle",
+    "write": "“It assumes that all the weight acts exactly at $B$. A real block has a size, so its weight would act at a different distance.”",
+    "why": "It links the missing size to the moment."
+   },
+   {
+    "for": "Meaning of rigid",
+    "write": "“The plank is assumed to stay straight and not bend.”",
+    "why": "Friction and air resistance have nothing to do with this word."
+   },
+   {
+    "for": "Improve the model",
+    "write": "“Include the friction between the ladder and the wall.”",
+    "why": "It changes one assumption named in the question. Saying only that it is unrealistic is not an improvement."
+   },
+   {
+    "for": "Explain the direction of a contact force",
+    "write": "“The wall is smooth, so its force on the rod is at right angles to the wall.”",
+    "why": "It gives the reason as well as the direction."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Missing out a force or a distance in the moments equation",
+    "fix": "Count the forces on your diagram. Every one is a force times a distance, or passes through the point.",
+    "refs": [
+     "p3-jun2018 9(ii)",
+     "p3-jun2025 10(b)",
+     "p3-nov2020 10(a)"
+    ]
+   },
+   {
+    "slip": "Using mass instead of weight",
+    "fix": "Write $5g$, not 5. If the question gives newtons, do not multiply by $g$.",
+    "refs": [
+     "p3-nov2020 10(a)",
+     "p3-jun2023 11(a)"
+    ]
+   },
+   {
+    "slip": "Keeping old reactions when the load has changed",
+    "fix": "At the point of tilting, the other support gives 0.",
+    "refs": [
+     "p3-jun2018 9(iii)",
+     "p3-nov2021 12(b)"
+    ]
+   },
+   {
+    "slip": "Drawing the force from a wall as horizontal, or at right angles to the rod, without checking",
+    "fix": "A flat surface pushes at right angles to itself. An edge pushes at right angles to the rod.",
+    "refs": [
+     "p3-jun2019 11(a)",
+     "p3-jun2023 11(a)"
+    ]
+   },
+   {
+    "slip": "Taking the contact force to be only the normal reaction",
+    "fix": "At a rough surface use $\\sqrt{R^2+F^2}$.",
+    "refs": [
+     "p3-jun2025 10(c)",
+     "p3-jun2023 11(b)"
+    ]
+   },
+   {
+    "slip": "Treating a lamina as a rod",
+    "fix": "The centre is half the width away from the side. That gives a second term.",
+    "refs": [
+     "p3-jun2024 11(a)"
+    ]
+   },
+   {
+    "slip": "Taking moments about an awkward point",
+    "fix": "Choose the point where the most unknown forces act, and use the one you are told to use.",
+    "refs": [
+     "p3-nov2020 10(a)",
+     "p3-jun2023 11(a)"
+    ]
+   },
+   {
+    "slip": "Swapping sin and cos",
+    "fix": "Mark the angle. A weight on a rod at $\\theta$ to the horizontal has distance $l\\cos\\theta$.",
+    "refs": [
+     "p3-jun2022 11(b)"
+    ]
+   },
+   {
+    "slip": "Rounding in the middle, or not showing the unrounded value of a given answer",
+    "fix": "Store the full value. Write four or more figures, then round.",
+    "refs": [
+     "p3-jun2024 11(a)",
+     "p3-jun2023 11(a)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A uniform beam rests on supports at $C$ and $D$. Find the reaction at $D$. What is the best first step?",
+   "options": [
+    "Take moments about the midpoint",
+    "Take moments about $D$",
+    "Take moments about $C$",
+    "Share the weight equally between them"
+   ],
+   "right": 2,
+   "why": "The reaction at $C$ passes through $C$, so only $R_D$ is left unknown.",
+   "wrong": {
+    "0": "Both unknown reactions are still in this equation. You would need a second equation too.",
+    "1": "This removes the force you want.",
+    "3": "That is true only when everything is symmetrical."
+   }
+  },
+  {
+   "q": "A plank on supports at $C$ and $D$ is about to tilt about $D$. What do you write first?",
+   "options": [
+    "$R_C=0$",
+    "$R_D=0$",
+    "$R_C=R_D$",
+    "The values of $R_C$ and $R_D$ from before the load was added"
+   ],
+   "right": 0,
+   "why": "The plank is about to lift off $C$.",
+   "wrong": {
+    "1": "$D$ is holding up everything at this moment.",
+    "2": "This is balance between the supports, not tilting.",
+    "3": "The load has changed, so the reactions have too."
+   }
+  },
+  {
+   "q": "A ladder rests against a smooth wall with its foot $A$ on rough ground. You want the force from the wall. Where do you take moments?",
+   "options": [
+    "The top of the ladder",
+    "The foot $A$",
+    "The midpoint",
+    "Where the wall meets the ground"
+   ],
+   "right": 1,
+   "why": "Two unknown forces act at $A$. This leaves only the wall force.",
+   "wrong": {
+    "0": "This removes the force you want.",
+    "2": "This removes the weight, which you already know, and leaves three unknown forces.",
+    "3": "The reaction from the ground still has a moment about this point, so there are two unknowns."
+   }
+  },
+  {
+   "q": "A rod rests on the smooth top edge of a low wall. Which way does the wall push the rod?",
+   "options": [
+    "Horizontally",
+    "Vertically",
+    "Along the rod",
+    "At right angles to the rod"
+   ],
+   "right": 3,
+   "why": "An edge touches the straight side of the rod, and there is no friction.",
+   "wrong": {
+    "0": "This is for the end of a rod against a flat vertical wall.",
+    "1": "This is for the end of a rod on flat ground.",
+    "2": "Only friction acts along the rod, and the edge is smooth."
+   }
+  },
+  {
+   "q": "A non-uniform beam hangs from two ropes. One tension is 4 times the other. How do you start?",
+   "options": [
+    "Put the weight at the midpoint",
+    "Take moments with $W$ and two different unknown tensions",
+    "Call the tensions $T$ and $4T$",
+    "Divide the beam in the ratio $4:1$"
+   ],
+   "right": 2,
+   "why": "One letter for both. Then $5T=W$ gives the tensions.",
+   "wrong": {
+    "0": "Non-uniform means that this is not known.",
+    "1": "This does not use the fact given, so there are too many unknowns.",
+    "3": "It is the distance between the ropes that is shared, not the beam, and the larger tension is nearer."
+   }
+  },
+  {
+   "q": "A uniform rod of mass 3 kg and length 2 m is hinged at $A$, at $25^\\circ$ to the horizontal. What is the moment of its weight about $A$?",
+   "options": [
+    "$3g\\times1\\cos25^\\circ$",
+    "$3g\\times1\\sin25^\\circ$",
+    "$3g\\times2\\cos25^\\circ$",
+    "$3\\times1\\cos25^\\circ$"
+   ],
+   "right": 0,
+   "why": "The weight is vertical, so the distance is the horizontal one, to the midpoint.",
+   "wrong": {
+    "1": "$\\sin25^\\circ$ gives the height of the midpoint.",
+    "2": "This puts the weight at the end of the rod.",
+    "3": "3 is a mass. The force is $3g$."
+   }
+  },
+  {
+   "q": "A rod is in equilibrium with one end against a rough wall. You know that $X=20$ N from the wall horizontally. How do you find the contact force there?",
+   "options": [
+    "It is 20 N",
+    "Find the vertical part $Y$, then $\\sqrt{X^2+Y^2}$",
+    "$20\\mu$",
+    "$20+Y$"
+   ],
+   "right": 1,
+   "why": "A rough wall gives friction as well, and the two parts are at right angles.",
+   "wrong": {
+    "0": "That is only the normal reaction.",
+    "2": "That is the greatest possible friction, not the contact force.",
+    "3": "Forces at right angles do not add like numbers."
+   }
+  },
+  {
+   "q": "A uniform rectangular lamina rests with corner $A$ on the ground, tilted. How do you deal with its weight in moments about $A$?",
+   "options": [
+    "Put it at the midpoint of the side $AB$",
+    "Put it at the corner opposite $A$",
+    "Ignore it, as it is a lamina",
+    "Put it at the centre, and split it along and across $AB$"
+   ],
+   "right": 3,
+   "why": "Each part then has an easy distance: half of one side or half of the other.",
+   "wrong": {
+    "0": "This treats the lamina as a rod and loses a term.",
+    "1": "The centre is halfway along that diagonal, not at its end.",
+    "2": "Only a light object has no weight."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Moment of a force about a point",
+   "back": "Force $\\times$ perpendicular distance from the point to the line of the force. Unit: N m.",
+   "status": "learn"
+  },
+  {
+   "front": "Equilibrium of a rigid body",
+   "back": "Resultant force is 0, and resultant moment about any point is 0.",
+   "status": "learn"
+  },
+  {
+   "front": "Where does the weight act?",
+   "back": "Uniform rod: the midpoint. Uniform rectangle: where the diagonals cross. Non-uniform rod: at its centre of mass, given or to be found.",
+   "status": "learn"
+  },
+  {
+   "front": "Which point do you take moments about?",
+   "back": "One where unknown forces act. A force through the point has no moment.",
+   "status": "derive"
+  },
+  {
+   "front": "Force $F$ at angle $\\theta$ to a rod, at distance $l$ along it",
+   "back": "Moment $=Fl\\sin\\theta$",
+   "status": "derive"
+  },
+  {
+   "front": "Moment of a weight $W$ at distance $l$ along a rod at $\\theta$ to the horizontal",
+   "back": "$W\\times l\\cos\\theta$",
+   "status": "derive"
+  },
+  {
+   "front": "About to tilt about $D$",
+   "back": "The force at the other support is 0. Take moments about $D$.",
+   "status": "derive"
+  },
+  {
+   "front": "Smooth contact",
+   "back": "The force is at right angles to the flat surface. At an edge or a peg, it is at right angles to the rod.",
+   "status": "learn"
+  },
+  {
+   "front": "Contact force at a rough surface",
+   "back": "$\\sqrt{R^2+F^2}$: normal reaction and friction together.",
+   "status": "learn"
+  },
+  {
+   "front": "Force at a hinge",
+   "back": "Unknown direction. Use a horizontal part $X$ and a vertical part $Y$.",
+   "status": "learn"
+  },
+  {
+   "front": "Limiting equilibrium",
+   "back": "About to slip, so $F=\\mu R$.",
+   "status": "learn"
+  },
+  {
+   "front": "Particle and rigid, in a moments question",
+   "back": "Particle: the weight acts at exactly one point. Rigid: it does not bend.",
+   "status": "learn"
+  }
+ ],
+ "covers": {
+  "p3-jun2018 9(i)": [
+   "balance"
+  ],
+  "p3-jun2018 9(ii)": [
+   "balance"
+  ],
+  "p3-jun2018 9(iii)": [
+   "tilt"
+  ],
+  "p3-nov2021 12(b)": [
+   "tilt"
+  ],
+  "p3-jun2018 9(iv)(a)": [
+   "model"
+  ],
+  "p3-jun2018 9(iv)(b)": [
+   "model"
+  ],
+  "p3-jun2019 11(d)": [
+   "model"
+  ],
+  "p3-nov2020 10(c)": [
+   "model"
+  ],
+  "p3-jun2019 11(a)": [
+   "contacts"
+  ],
+  "p3-jun2019 11(c)": [
+   "contacts"
+  ],
+  "p3-jun2023 11(a)": [
+   "contacts"
+  ],
+  "p3-jun2019 11(b)": [
+   "contacts",
+   "ladder"
+  ],
+  "p3-jun2023 11(b)": [
+   "hinge",
+   "contacts"
+  ],
+  "p3-jun2022 11(a)": [
+   "angle",
+   "hinge"
+  ],
+  "p3-nov2020 10(a)": [
+   "angle",
+   "hinge"
+  ],
+  "p3-jun2022 11(b)": [
+   "hinge"
+  ],
+  "p3-jun2025 10(b)": [
+   "hinge"
+  ],
+  "p3-jun2025 10(c)": [
+   "hinge"
+  ],
+  "p3-nov2020 10(b)(i)": [
+   "hinge"
+  ],
+  "p3-jun2024 11(a)": [
+   "lamina"
+  ],
+  "p3-jun2024 11(b)": [
+   "ladder",
+   "lamina"
+  ],
+  "p3-jun2025 10(a)": [
+   "turn"
+  ],
+  "p3-jun2026 12(a)": [
+   "angle",
+   "contacts"
+  ],
+  "p3-jun2026 12(b)": [
+   "contacts",
+   "hinge"
+  ],
+  "p3-nov2021 12(a)": [
+   "nonuniform"
+  ],
+  "p3-specimen 14": [
+   "ladder"
+  ]
+ }
+}

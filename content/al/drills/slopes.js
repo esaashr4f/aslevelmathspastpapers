@@ -9,6 +9,7 @@ const f4 = x => near(x, Number(x.toFixed(4))) ? ex(x) : (Math.trunc(x * 1e4) / 1
 const ex = x => String(Number(x.toFixed(6)));
 const co = (n, s) => (n === 1 ? '' : n === -1 ? '-' : String(n)) + s;
 const m = (w, why) => ({ w, kind: 'math', why }), t = (w, why) => ({ w, kind: 'text', why });
+const an = n => ([8, 11, 18].includes(n) ? 'An ' : 'A ') + n;
 // [opposite, adjacent, hypotenuse]
 const TRI = [[3, 4, 5], [5, 12, 13], [7, 24, 25], [8, 15, 17]];
 const fr = (a, b) => `\\tfrac{${a}}{${b}}`;
@@ -80,7 +81,7 @@ module.exports = [
     const W = M * G, T1 = W * C(b) / S(a + b), T2 = W * C(a) / S(a + b);
     need(near(T1 * C(a), T2 * C(b)) && near(T1 * S(a) + T2 * S(b), W));
     const k = C(b) * S(a) / C(a) + S(b);
-    return { q: `A ${M} kg mass hangs at rest from two strings, at $${a}^\\circ$ and $${b}^\\circ$ to the horizontal on opposite sides. Find the tension in each string.`,
+    return { q: `${an(M)} kg mass hangs at rest from two strings, at $${a}^\\circ$ and $${b}^\\circ$ to the horizontal on opposite sides. Find the tension in each string.`,
       a: `$${f3(T1)}$ N in the $${a}^\\circ$ string and $${f3(T2)}$ N in the $${b}^\\circ$ string`,
       steps: [m(`T_1\\cos${a}^\\circ=T_2\\cos${b}^\\circ`, 'Horizontally, left balances right.'),
         m(`T_1\\sin${a}^\\circ+T_2\\sin${b}^\\circ=${M}g=${ex(W)}`, 'Vertically, up balances down.'),
@@ -93,7 +94,7 @@ module.exports = [
   make(r) {
     const M = r.int(4, 20), P = r.int(15, 60), a = r.pick([15, 20, 25, 35, 40, 50]), up = r.pick([true, false]);
     const acc = P * C(a) / M, R = M * G + (up ? -1 : 1) * P * S(a); if (R < 5) return redo('slopes-reaction', r); need(near(R + (up ? 1 : -1) * P * S(a), M * G));
-    return { q: `A ${M} kg box on smooth level ground is ${up ? 'pulled' : 'pushed'} by a force of ${P} N at $${a}^\\circ$ ${up ? 'above' : 'below'} the horizontal. Find its acceleration and the normal reaction.`,
+    return { q: `${an(M)} kg box on smooth level ground is ${up ? 'pulled' : 'pushed'} by a force of ${P} N at $${a}^\\circ$ ${up ? 'above' : 'below'} the horizontal. Find its acceleration and the normal reaction.`,
       a: `$${f3(acc)}$ m s⁻² and $${f3(R)}$ N`,
       steps: [m(`${P}\\cos${a}^\\circ=${M}a\\;\\Rightarrow\\;a=${f3(acc)}\\text{ m s}^{-2}`, 'Use $F=ma$ along the ground. Only the horizontal part of the force counts.'),
         m(up ? `R+${P}\\sin${a}^\\circ=${M}g` : `R=${M}g+${P}\\sin${a}^\\circ`, up ? 'Vertically the forces balance. The pull helps to hold the box up.' : 'Vertically the forces balance. The push presses the box down.'),
@@ -116,7 +117,7 @@ module.exports = [
     const M = r.int(2, 12), mu = r.int(2, 7) / 10, L = mu * M * G, P = Math.round(L * r.pick([0.4, 0.6, 0.8, 1.2, 1.5, 1.8]));
     if (P < 1 || Math.abs(P - L) < 0.5) return redo('slopes-does-it-move', r);
     const mv = P > L, acc = (P - L) / M; need(mv === acc > 0);
-    return { q: `A ${M} kg block is at rest on rough level ground with $\\mu=${mu}$. A horizontal force of ${P} N is applied. Find the friction and the acceleration.`,
+    return { q: `${an(M)} kg block is at rest on rough level ground with $\\mu=${mu}$. A horizontal force of ${P} N is applied. Find the friction and the acceleration.`,
       a: mv ? `Friction $${f3(L)}$ N and acceleration $${f3(acc)}$ m s⁻²` : `Friction ${P} N and acceleration 0`,
       steps: [m(`R=${M}g=${ex(M * G)}`, 'Only the weight and the reaction are vertical.'),
         m(`\\mu R=${mu}\\times${ex(M * G)}=${ex(L)}`, 'This is the greatest friction there can be.')].concat(mv
@@ -129,7 +130,7 @@ module.exports = [
     const M = r.int(2, 10), mu = r.int(3, 9) / 10, a = r.pick([20, 25, 30, 35, 40]), sl = M * G * S(a), R = M * G * C(a);
     const rest = S(a) / C(a) <= mu, F = rest ? sl : mu * R, K = Math.hypot(F, R); need(F <= mu * R + 1e-9 && (!rest || near(K, M * G)));
     if (Math.abs(S(a) / C(a) - mu) < 0.02) return redo('slopes-contact', r);
-    return { q: `A ${M} kg block is placed on a rough slope at $${a}^\\circ$ to the horizontal, with $\\mu=${mu}$. Find the magnitude of the contact force of the slope on the block.`,
+    return { q: `${an(M)} kg block is placed on a rough slope at $${a}^\\circ$ to the horizontal, with $\\mu=${mu}$. Find the magnitude of the contact force of the slope on the block.`,
       a: `$${f3(K)}$ N`,
       steps: [m(`R=${M}g\\cos${a}^\\circ=${f4(R)}`, 'Balance at right angles to the slope.'),
         m(`\\mu R=${f4(mu * R)},\\quad ${M}g\\sin${a}^\\circ=${f4(sl)}`, 'Compare the greatest friction with the pull down the slope.'),
@@ -141,7 +142,7 @@ module.exports = [
   make(r) {
     const M = r.int(2, 12), a = r.pick([25, 30, 35, 40, 45, 50]), mu = r.int(1, 4) / 10;
     const W = M * G * S(a), L = mu * M * G * C(a); if (W - L < 1) return redo('slopes-range', r); need(near((W + L + W - L) / 2, W));
-    return { q: `A ${M} kg block is on a rough slope at $${a}^\\circ$ to the horizontal, with $\\mu=${mu}$. A force $P$ acts on it up the slope. Find the least and greatest values of $P$ for which it stays at rest.`,
+    return { q: `${an(M)} kg block is on a rough slope at $${a}^\\circ$ to the horizontal, with $\\mu=${mu}$. A force $P$ acts on it up the slope. Find the least and greatest values of $P$ for which it stays at rest.`,
       a: `Least $${f3(W - L)}$ N, greatest $${f3(W + L)}$ N`,
       steps: [m(`R=${M}g\\cos${a}^\\circ=${f4(M * G * C(a))}`, '$P$ is along the slope, so it does not affect $R$.'),
         m(`\\mu R=${f4(L)}`, 'This is the friction in both limiting cases.'),
@@ -155,7 +156,7 @@ module.exports = [
     const [o, a, h] = r.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17]]), M = r.int(2, 12), mu = r.int(1, 6) / 10, s = o / h, c = a / h, up = r.pick([true, false]);
     if (!up && s - mu * c < 0.05) return redo('slopes-horizontal', r);
     const g = up ? 1 : -1, H = M * G * (s + g * mu * c) / (c - g * mu * s), R = M * G * c + H * s, F = mu * R; need(H > 0 && near(H * c, M * G * s + g * F));
-    return { q: `A ${M} kg block is on a rough slope at angle $\\theta$ to the horizontal, where $\\tan\\theta=${fr(o, a)}$ and $\\mu=${mu}$. A horizontal force $H$ pushes it towards the slope. Find $H$ when the block is on the point of sliding ${up ? 'up' : 'down'} the slope.`,
+    return { q: `${an(M)} kg block is on a rough slope at angle $\\theta$ to the horizontal, where $\\tan\\theta=${fr(o, a)}$ and $\\mu=${mu}$. A horizontal force $H$ pushes it towards the slope. Find $H$ when the block is on the point of sliding ${up ? 'up' : 'down'} the slope.`,
       a: `$${f3(H)}$ N`,
       steps: [m(`R=${M}g\\cos\\theta+H\\sin\\theta`, `Balance at right angles to the slope. Here $\\sin\\theta=${fr(o, h)}$ and $\\cos\\theta=${fr(a, h)}$.`),
         m(up ? `H\\cos\\theta=${M}g\\sin\\theta+F` : `H\\cos\\theta+F=${M}g\\sin\\theta`, `About to slide ${up ? 'up, so friction acts down' : 'down, so friction acts up'} the slope.`),
@@ -166,7 +167,7 @@ module.exports = [
 
 { id: 'slopes-condition', section: 'still', name: 'Derive a condition on an angle', level: 3,
   make(r) {
-    const W = r.int(3, 9) * 10, P = r.int(2, 8) * 5, den = r.pick([2, 4, 5]), up = r.pick([true, false]); if (P >= W || (W % den) || (P % den)) return redo('slopes-condition', r);
+    const W = r.int(3, 9) * 10, P = r.int(2, 8) * 5, den = r.pick([2, 4, 5]), up = r.pick([true, false]); if (P >= W || P * den <= W || (W % den) || (P % den)) return redo('slopes-condition', r);
     const p = P / den, w = W / den, k = gcd(gcd(P, p), w), A = P / k, B = p / k, D = w / k;
     const f = x => P * Math.cos(x) - (1 / den) * (W + (up ? -1 : 1) * P * Math.sin(x)); need(near(f(0.7) / k, A * Math.cos(0.7) + (up ? 1 : -1) * B * Math.sin(0.7) - D));
     return { q: `A block of weight ${W} N is on rough level ground with $\\mu=${fr(1, den)}$. A ${P} N force ${up ? 'pulls it at an angle $\\theta$ above' : 'pushes it at an angle $\\theta$ below'} the horizontal, and the block stays at rest. Find a condition on $\\theta$ in the form $a\\cos\\theta${up ? '+' : '-'}b\\sin\\theta\\le c$, with whole numbers that have no common factor.`,
@@ -262,7 +263,7 @@ module.exports = [
     const sg = n => n < 0 ? '-' : '+', vec = (a, b) => `${a}\\mathbf i${sg(b)}${co(Math.abs(b), '\\mathbf j')}`;
     const vv = (a, b) => `${co(a, '\\mathbf i')}${sg(b)}${co(Math.abs(b), '\\mathbf j')}`;
     const vt = `(${co(p, 't^2')}${sg(u)}${Math.abs(u)})\\mathbf i+(${co(q, 't')}${sg(w)}${Math.abs(w)})\\mathbf j`;
-    return { q: `A ${M} kg particle has velocity $(${vv(u, w)})$ m s⁻¹ when $t=0$. At time $t$ s the force on it is $(${vec(2 * p * M + 't', q * M)})$ N. Find its speed when $t=${T}$.`,
+    return { q: `${an(M)} kg particle has velocity $(${vv(u, w)})$ m s⁻¹ when $t=0$. At time $t$ s the force on it is $(${vec(2 * p * M + 't', q * M)})$ N. Find its speed when $t=${T}$.`,
       a: `$${f3(V)}$ m s⁻¹`,
       steps: [m(`\\mathbf a=${vec(2 * p + 't', q)}`, `Divide both parts by the mass, ${M}.`),
         m(`\\mathbf v=${vt}`, 'Integrate each part. The constants come from the velocity at $t=0$.'),

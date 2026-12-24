@@ -391,7 +391,7 @@
     },
     {
      "k": "text",
-     "t": "This is also why the constant term of a product is not usually the product of the two constant terms. If both brackets contain negative powers, a pair such as $x^2$ and $x^{-2}$ makes a constant as well."
+     "t": "Negative powers count too. For example $x^5\\times x^{-3}=x^2$. So whatever power you want, look for every pair of powers that adds to it."
     },
     {
      "k": "example",
@@ -1008,37 +1008,37 @@
    "blocks": [
     {
      "k": "text",
-     "t": "Dividing by a bracket is multiplying by its negative power. So $\\dfrac{3+x}{(1-2x)^2}=(3+x)(1-2x)^{-2}$. Never expand the bottom and try to divide or cancel. You would be cancelling single terms of a sum."
+     "t": "Dividing by a bracket is multiplying by its negative power. So $\\dfrac{3+x}{(1-3x)^2}=(3+x)(1-3x)^{-2}$. Never expand the bottom and try to divide or cancel. You would be cancelling single terms of a sum."
     },
     {
      "k": "example",
      "title": "A quotient",
-     "q": "Expand $\\dfrac{3+x}{(1-2x)^2}$ up to the term in $x^2$.",
+     "q": "Expand $\\dfrac{3+x}{(1-3x)^2}$ up to the term in $x^2$.",
      "start": "Rewrite as a product, expand the power, then multiply out and keep terms up to $x^2$.",
      "lines": [
       {
-       "w": "(1-2x)^{-2}=1+4x+12x^2+\\dots",
+       "w": "(1-3x)^{-2}=1+6x+27x^2+\\dots",
        "kind": "math",
-       "why": "$(-2)(-2x)=4x$ and $\\frac{(-2)(-3)}{2}(-2x)^2=3\\times4x^2$."
+       "why": "$(-2)(-3x)=6x$ and $\\frac{(-2)(-3)}{2}(-3x)^2=3\\times9x^2$."
       },
       {
-       "w": "(3+x)(1+4x+12x^2)",
+       "w": "(3+x)(1+6x+27x^2)",
        "kind": "math",
        "why": "Multiply instead of dividing."
       },
       {
-       "w": "=3+12x+36x^2+x+4x^2+\\dots",
+       "w": "=3+18x+81x^2+x+6x^2+\\dots",
        "kind": "math",
-       "why": "Leave out $x\\times12x^2$, because it is an $x^3$ term."
+       "why": "Leave out $x\\times27x^2$, because it is an $x^3$ term."
       },
       {
-       "w": "=3+13x+40x^2+\\dots",
+       "w": "=3+19x+87x^2+\\dots",
        "kind": "math",
        "why": "Collect like terms."
       }
      ],
-     "answer": "$3+13x+40x^2+\\dots$",
-     "check": "At $x=0.01$: $3.134$, and $\\frac{3.01}{0.98^2}\\approx3.1341$."
+     "answer": "$3+19x+87x^2+\\dots$",
+     "check": "At $x=0.01$: $3.1987$, and $\\frac{3.01}{0.97^2}\\approx3.1991$."
     },
     {
      "k": "example",
@@ -1228,34 +1228,8 @@
      "t": "If a question asks how accurate an estimate is, compare it with the calculator value. The percentage error is $\\dfrac{\\text{estimate}-\\text{true}}{\\text{true}}\\times100$. The first term you left out is a rough guide to the size of the error."
     },
     {
-     "k": "example",
-     "title": "Replacing a function in an equation",
-     "q": "(a) Expand $\\dfrac{1}{\\sqrt{1+4x}}$ as far as the term in $x$. (b) Use your expansion to estimate the small positive root of $\\dfrac{1}{\\sqrt{1+4x}}=1.1-5x$. (c) Explain why it could not be used to look for a root near $x=3$.",
-     "start": "Near $x=0$ the curve is almost the same as its expansion. Swap one for the other and the equation becomes easy.",
-     "lines": [
-      {
-       "w": "\\text{(a)}\\quad (1+4x)^{-1/2}=1-2x+\\dots",
-       "kind": "math",
-       "why": "$-\\frac12\\times4x=-2x$."
-      },
-      {
-       "w": "\\text{(b)}\\quad 1-2x=1.1-5x",
-       "kind": "math",
-       "why": "Replace the left side. Do not solve the original on a calculator, because the question says to use the expansion."
-      },
-      {
-       "w": "3x=0.1\\ \\Rightarrow\\ x=\\tfrac1{30}\\approx0.033",
-       "kind": "math",
-       "why": "Solve the linear equation."
-      },
-      {
-       "w": "(c) The expansion is valid only for $|4x|<1$, which is $|x|<\\frac14$. As $3>\\frac14$, it does not apply there, however many terms are used.",
-       "kind": "text",
-       "why": "State the range, then compare the value with it."
-      }
-     ],
-     "answer": "(a) $1-2x$ (b) $x\\approx0.033$ (c) $3$ is outside $|x|<\\frac14$",
-     "check": "At $x=0.033$ the left side is about $0.940$ and the right side $0.935$, which are close."
+     "k": "text",
+     "t": "You can also swap a function for its first terms inside an equation. To estimate the small root of $\\sqrt{1+2x}+4x=1.2$, use $\\sqrt{1+2x}\\approx1+x$. The equation becomes $1+5x\\approx1.2$, so $x\\approx0.04$. Here $0.04$ is inside $|x|<\\frac12$, so the swap is fair. If an answer comes out beyond the range, the swap cannot be trusted there, however many terms you take."
     }
    ]
   },
@@ -1531,11 +1505,6 @@
     "for": "Why no other terms contribute",
     "write": "The term in $x$ gives only $y$ and $y^2$. Terms in $x^4$ and above start at $y^4$. So $y^3$ comes only from the $x^2$ and $x^3$ terms.",
     "why": "It rules out every other source."
-   },
-   {
-    "for": "Why there is a term with no $x$",
-    "write": "The power of $x$ in the general term is $24-4r$. This is 0 when $r=6$, so that term is constant.",
-    "why": "It shows how the term was found, not only the arithmetic."
    }
   ],
   "mistakes": [

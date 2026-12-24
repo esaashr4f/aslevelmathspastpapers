@@ -44,7 +44,7 @@ module.exports = [
   return { q: `Find the coefficient of $x^${k}$ in the expansion of $(${sum([[a, ''], [b, 'x']])})^{${n}}$.`, a: `$${ans}$`, steps: [m(`${nCr(n, k)}\\times${a}^{${n - k}}\\times(${b}x)^${k}`, `$x^${k}$ needs $${b}x$ from ${k} brackets, and ${a} from the other ${n - k}.`), m(`=${C(n, k)}\\times${a ** (n - k)}\\times${br(b ** k)}x^${k}`, `The power acts on $${b}$ as well as on $x$.`), m(`=${ans}x^${k}`, 'The coefficient is the number only.')] };
 } },
 { id: 'constant', section: 'term', name: 'Find a constant term', level: 3, make(r) {
-  let p, q, n, k; do { p = r.int(1, 3); q = r.int(1, 2); n = r.int(5, 9); k = p * n / (p + q); } while (k % 1); const a = r.int(1, 3), b = r.int(1, 4), ans = C(n, k) * a ** (n - k) * b ** k; must(p * (n - k) - q * k === 0, 'power 0');
+  let p, q, n, k; do { p = r.int(1, 3); q = r.int(1, 2); n = r.int(5, 9); k = p * n / (p + q); } while (k % 1 || n === 6); const a = r.int(1, 3), b = r.int(1, 4), ans = C(n, k) * a ** (n - k) * b ** k; must(p * (n - k) - q * k === 0, 'power 0');
   const X = sum([[a, p === 1 ? 'x' : `x^${p}`]]), Y = `\\dfrac{${b}}{${q === 1 ? 'x' : `x^${q}`}}`;
   return { q: `Find the constant term in the expansion of $\\left(${X}+${Y}\\right)^${n}$.`, a: `${ans}`, steps: [m(`${nCr(n, 'r')}\\left(${X}\\right)^{${n}-r}\\left(${Y}\\right)^r`, 'Write the general term.'), m(`${p === 1 ? '' : p}(${n}-r)-${q === 1 ? '' : q}r=0\\ \\Rightarrow\\ r=${k}`, 'A constant term has power of $x$ equal to 0.'), m(`${nCr(n, k)}\\times${a}^{${n - k}}\\times${b}^{${k}}=${ans}`, `$${nCr(n, k)}=${C(n, k)}$. Raise both numbers to their powers.`)] };
 } },

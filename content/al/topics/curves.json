@@ -1,0 +1,1319 @@
+{
+ "id": "curves",
+ "title": "Curves, convexity and inflection",
+ "intro": "The first derivative tells you whether a curve is going up or down. The second derivative tells you which way it is bending. This page shows how to find where the bend changes, and how to prove that a curve always bends the same way.",
+ "before": [
+  {
+   "topic": "diffrules",
+   "what": "The chain, product and quotient rules, and the derivatives of exponentials, logs and trig functions."
+  },
+  {
+   "topic": "diff",
+   "what": "Stationary points, the meaning of $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, and the graph of $y=\\mathrm{f}'(x)$."
+  },
+  {
+   "topic": "quadratics",
+   "what": "Completing the square, the discriminant and quadratic inequalities."
+  }
+ ],
+ "sections": [
+  {
+   "id": "bending",
+   "title": "Which way a curve bends",
+   "codes": [
+    "1.07f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Walk along $y=x^2$ from left to right. At $x=-2,-1,0,1,2$ the gradient $2x$ is $-4,-2,0,2,4$. It goes up all the time, even where the curve is going down. A curve with an increasing gradient bends upwards."
+    },
+    {
+     "k": "def",
+     "term": "Convex",
+     "t": "A curve is convex on an interval if its gradient is increasing there. It bends upwards. $y=x^2$ is convex."
+    },
+    {
+     "k": "def",
+     "term": "Concave",
+     "t": "A curve is concave on an interval if its gradient is decreasing there. It bends downwards. $y=-x^2$ is concave."
+    },
+    {
+     "k": "text",
+     "t": "The second derivative $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, also written $\\mathrm{f}''(x)$, is the rate of change of the gradient. So its sign tells you which way the curve bends."
+    },
+    {
+     "k": "result",
+     "name": "Convex and concave",
+     "tex": "\\mathrm{f}''(x)>0:\\ \\text{convex}\\qquad\\qquad\\mathrm{f}''(x)<0:\\ \\text{concave}",
+     "t": "These hold for every $x$ in the interval you are talking about. They are not in the booklet.",
+     "status": "learn"
+    },
+    {
+     "k": "trap",
+     "wrong": "Convex means the curve is going up",
+     "right": "Convex means the gradient is going up",
+     "why": "$y=x^2$ is going down for $x<0$, but it is convex there. The sign of $\\mathrm{f}'$ tells you up or down. The sign of $\\mathrm{f}''$ tells you how it bends."
+    },
+    {
+     "k": "graph",
+     "title": "A curve, its tangent and its bend",
+     "t": "Drag $x$. The curve is $y=\\frac13x^3-x^2+1$. To the left of $x=1$ it is concave and lies below its tangent near the point. To the right of $x=1$ it is convex and lies above it.",
+     "x": [
+      -1.4,
+      3.5
+     ],
+     "y": [
+      -2.6,
+      3
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": -1,
+       "max": 3,
+       "step": 0.1,
+       "value": 2.4
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3/3-x^2+1",
+       "color": "blue"
+      },
+      {
+       "y": "a^3/3-a^2+1+(a^2-2*a)*(x-a)",
+       "color": "ink",
+       "dash": true,
+       "from": "a-0.9",
+       "to": "a+0.9"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "a^3/3-a^2+1",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "gradient",
+       "value": "a^2-2*a"
+      },
+      {
+       "label": "second derivative",
+       "value": "2*a-2"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Finding where a curve is convex",
+     "q": "Find the values of $x$ for which $y=x^4-6x^3+12x^2+5$ is concave, and those for which it is convex.",
+     "start": "Differentiate twice. Then decide where $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ is negative and where it is positive.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^3-18x^2+24x",
+       "kind": "math",
+       "why": "Power rule.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=12x^2-36x+24=12(x-1)(x-2)",
+       "kind": "math",
+       "why": "Differentiate again and factorise.",
+       "mark": "A1"
+      },
+      {
+       "w": "12(x-1)(x-2)<0\\ \\Rightarrow\\ 1<x<2",
+       "kind": "math",
+       "why": "This quadratic has a positive $x^2$ term, so it is negative between its roots.",
+       "mark": "M1"
+      },
+      {
+       "w": "The curve is concave for $1<x<2$. It is convex for $x<1$ and for $x>2$.",
+       "kind": "text",
+       "why": "Negative means concave. Positive means convex.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Concave for $1<x<2$. Convex for $x<1$ and $x>2$.",
+     "check": "At $x=0,\\ 1.5,\\ 3$ the second derivative is $24,\\ -3,\\ 24$."
+    },
+    {
+     "k": "text",
+     "t": "Now join two points on a curve with a straight line, called a chord. Which side of the curve is it on?"
+    },
+    {
+     "k": "derive",
+     "title": "Why a chord lies above a convex curve",
+     "lines": [
+      {
+       "w": "Let $d$ be the height of the curve minus the height of the chord.",
+       "kind": "text",
+       "why": "We want to know whether $d$ is positive or negative between the two points."
+      },
+      {
+       "w": "$d=0$ at both ends.",
+       "kind": "text",
+       "why": "The chord meets the curve there."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}d}{\\mathrm{d}x}=\\mathrm{f}'(x)-\\text{gradient of the chord}",
+       "kind": "math",
+       "why": "The chord has a fixed gradient. On a convex curve $\\mathrm{f}'(x)$ is increasing, so $\\dfrac{\\mathrm{d}d}{\\mathrm{d}x}$ is increasing too."
+      },
+      {
+       "w": "So $\\dfrac{\\mathrm{d}d}{\\mathrm{d}x}$ starts negative and ends positive.",
+       "kind": "text",
+       "why": "$d$ goes from 0 back to 0, so it must fall and then rise. With an increasing gradient it falls first."
+      },
+      {
+       "w": "So $d<0$ in between: the curve is below the chord.",
+       "kind": "text",
+       "why": "For a concave curve every sign swaps, and the chord is below the curve."
+      }
+     ]
+    },
+    {
+     "k": "table",
+     "head": [
+      "",
+      "Convex",
+      "Concave"
+     ],
+     "rows": [
+      [
+       "gradient",
+       "increasing",
+       "decreasing"
+      ],
+      [
+       "$\\mathrm{f}''(x)$",
+       "positive",
+       "negative"
+      ],
+      [
+       "chord joining two points",
+       "above the curve",
+       "below the curve"
+      ],
+      [
+       "tangent at a point",
+       "below the curve",
+       "above the curve"
+      ]
+     ]
+    },
+    {
+     "k": "beyond",
+     "t": "The curve $y=x^4$ is convex everywhere, although $\\mathrm{f}''(0)=0$. One separate point where $\\mathrm{f}''$ is 0 does not stop the gradient increasing. In this course you prove that a curve is convex by showing $\\mathrm{f}''(x)>0$."
+    }
+   ]
+  },
+  {
+   "id": "inflection",
+   "title": "Points of inflection",
+   "codes": [
+    "1.07p",
+    "1.07f"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "Point of inflection",
+     "t": "A point where the curve changes from convex to concave, or from concave to convex."
+    },
+    {
+     "k": "text",
+     "t": "At such a point $\\mathrm{f}''(x)$ changes sign. For the curves in this course it passes through 0 to do that. So the points where $\\mathrm{f}''(x)=0$ are the ones to test. But 0 alone is not enough. For $y=x^4$, $\\mathrm{f}''(x)=12x^2$. This is 0 at $x=0$ and positive on both sides. The curve is convex on both sides, so there is no point of inflection."
+    },
+    {
+     "k": "result",
+     "name": "Point of inflection",
+     "tex": "\\mathrm{f}''(a)=0\\quad\\text{and}\\quad\\mathrm{f}''(x)\\text{ changes sign at }x=a",
+     "t": "You need both parts. A point of inflection does not need $\\mathrm{f}'(a)=0$.",
+     "status": "learn"
+    },
+    {
+     "k": "steps",
+     "title": "To find points of inflection",
+     "items": [
+      "Find $\\mathrm{f}''(x)$ and write $\\mathrm{f}''(x)=0$.",
+      "Solve it. If you can, factorise $\\mathrm{f}''(x)$ first.",
+      "Test $\\mathrm{f}''$ at one value on each side of each solution. Choose values with no other solution in between.",
+      "Finish with a sentence: $\\mathrm{f}''$ is 0 and changes sign, so it is a point of inflection."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Exactly one point of inflection",
+     "q": "Show that $y=x^3+6x^2-x+4$ has exactly one point of inflection, and find its coordinates.",
+     "start": "Solve $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$, check the sign on both sides, then say what you have found.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2+12x-1,\\qquad\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6x+12",
+       "kind": "math",
+       "why": "Differentiate twice."
+      },
+      {
+       "w": "6x+12=0\\ \\Rightarrow\\ x=-2",
+       "kind": "math",
+       "why": "A linear equation has only one solution.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=-3:\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-6<0\\qquad x=-1:\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6>0",
+       "kind": "math",
+       "why": "One value on each side."
+      },
+      {
+       "w": "$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$ only at $x=-2$, and it changes sign there. So the curve has exactly one point of inflection.",
+       "kind": "text",
+       "why": "The sentence is needed. “$x=-2$” alone does not answer the question.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=-8+24+2+4=22",
+       "kind": "math",
+       "why": "Put $x=-2$ into the curve.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$(-2,\\ 22)$",
+     "check": "Every cubic has one point of inflection, because its second derivative is always linear."
+    },
+    {
+     "k": "example",
+     "title": "When one solution fails the test",
+     "q": "Find the points of inflection of $y=3x^5-10x^4$.",
+     "start": "There may be more than one solution of $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$. Each one needs its own test.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=15x^4-40x^3,\\qquad\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=60x^3-120x^2=60x^2(x-2)",
+       "kind": "math",
+       "why": "Differentiate twice and factorise.",
+       "mark": "M1"
+      },
+      {
+       "w": "60x^2(x-2)=0\\ \\Rightarrow\\ x=0\\text{ or }x=2",
+       "kind": "math",
+       "why": "Two values to test.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=-1:\\ -180\\qquad x=1:\\ -60",
+       "kind": "math",
+       "why": "Both negative, so there is no sign change at $x=0$. It is not a point of inflection.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=1:\\ -60\\qquad x=3:\\ 540",
+       "kind": "math",
+       "why": "Negative to positive, so $x=2$ is a point of inflection.",
+       "mark": "A1"
+      },
+      {
+       "w": "y=96-160=-64",
+       "kind": "math",
+       "why": "$3\\times32=96$ and $10\\times16=160$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(2,\\ -64)$ only",
+     "check": "The factor $x^2$ is never negative. So near $x=0$ the sign comes from $x-2$, which does not change there."
+    },
+    {
+     "k": "trap",
+     "wrong": "“$\\mathrm{f}''(3)=0$, so there is a point of inflection at $x=3$.”",
+     "right": "“$\\mathrm{f}''(3)=0$, and $\\mathrm{f}''$ is negative before $x=3$ and positive after it, so there is a point of inflection.”",
+     "why": "The change of sign has its own mark. $y=x^4$ shows why."
+    }
+   ]
+  },
+  {
+   "id": "stationary",
+   "title": "Stationary or not",
+   "codes": [
+    "1.07p"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "“Stationary” is about the gradient. “Inflection” is about the bend. A point can be one, both or neither. Test them separately."
+    },
+    {
+     "k": "table",
+     "head": [
+      "$\\mathrm{f}'(a)$",
+      "$\\mathrm{f}''(x)$ at $x=a$",
+      "What the point is"
+     ],
+     "rows": [
+      [
+       "0",
+       "positive",
+       "minimum"
+      ],
+      [
+       "0",
+       "negative",
+       "maximum"
+      ],
+      [
+       "0",
+       "0, and changes sign",
+       "stationary point of inflection"
+      ],
+      [
+       "not 0",
+       "0, and changes sign",
+       "point of inflection that is not stationary"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "For $y=x^3$, both $\\mathrm{f}'(0)$ and $\\mathrm{f}''(0)$ are 0, and $\\mathrm{f}''(x)=6x$ changes sign. The curve flattens at the origin, then carries on up. For $y=x^3+x$ the bend is the same, but $\\mathrm{f}'(0)=1$. The curve goes through the origin with gradient 1."
+    },
+    {
+     "k": "example",
+     "title": "Sorting two points of inflection",
+     "q": "Show that $y=x^4-4x^3$ has exactly one point of inflection that is not a stationary point.",
+     "start": "Find all the points of inflection. Then check the gradient at each one.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^3-12x^2=4x^2(x-3)",
+       "kind": "math",
+       "why": "You need this for the last step as well."
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=12x^2-24x=12x(x-2)=0\\ \\Rightarrow\\ x=0\\text{ or }x=2",
+       "kind": "math",
+       "why": "Solve $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "x=-1:\\ 36\\qquad x=1:\\ -12\\qquad x=3:\\ 36",
+       "kind": "math",
+       "why": "The sign changes at 0 and again at 2, so both are points of inflection."
+      },
+      {
+       "w": "x=0:\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0\\qquad x=2:\\ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=16\\times(-1)=-16",
+       "kind": "math",
+       "why": "Check the gradient at each one."
+      },
+      {
+       "w": "$x=0$ is a stationary point of inflection. At $x=2$ the gradient is $-16$, not 0. So exactly one point of inflection, at $x=2$, is not a stationary point.",
+       "kind": "text",
+       "why": "Do not say that only one is a point of inflection. Both are.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "The one at $x=2$, which is $(2,-16)$",
+     "check": "The stationary points are at $x=0$ and $x=3$. Only $x=0$ is in both lists."
+    },
+    {
+     "k": "example",
+     "title": "Finding a constant first",
+     "q": "The curve $y=x^2-14x+k\\ln x$, for $x>0$, has a stationary point where $x=1$. Find $k$. Show that the curve has a point of inflection that is not a stationary point.",
+     "start": "“Stationary” gives an equation in $\\mathrm{f}'$. Use that for $k$, then move on to $\\mathrm{f}''$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x-14+\\dfrac kx",
+       "kind": "math",
+       "why": "Differentiate, with $k$ as a constant.",
+       "mark": "M1"
+      },
+      {
+       "w": "x=1:\\quad2-14+k=0\\ \\Rightarrow\\ k=12",
+       "kind": "math",
+       "why": "The gradient is 0 there.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=2-\\dfrac{12}{x^2}=0\\ \\Rightarrow\\ x^2=6\\ \\Rightarrow\\ x=\\sqrt6",
+       "kind": "math",
+       "why": "$x>0$, so take only the positive root.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "x=2:\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-1<0\\qquad x=3:\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\tfrac23>0",
+       "kind": "math",
+       "why": "$\\sqrt6\\approx2.45$ is between 2 and 3. The sign changes, so it is a point of inflection.",
+       "mark": "B1"
+      },
+      {
+       "w": "x=\\sqrt6:\\quad\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2\\sqrt6-14+\\dfrac{12}{\\sqrt6}=4\\sqrt6-14\\approx-4.20",
+       "kind": "math",
+       "why": "$\\frac{12}{\\sqrt6}=2\\sqrt6$."
+      },
+      {
+       "w": "The gradient there is not 0, so the point of inflection is not a stationary point.",
+       "kind": "text",
+       "why": "Give the value and the conclusion.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$k=12$, with a non-stationary point of inflection at $x=\\sqrt6$",
+     "check": "$2x^2-14x+12=0$ gives stationary points at $x=1$ and $x=6$. Neither is $\\sqrt6$."
+    }
+   ]
+  },
+  {
+   "id": "always",
+   "title": "Proving a curve is always convex",
+   "codes": [
+    "1.07f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "To show that a curve is convex for all $x$, show that $\\mathrm{f}''(x)>0$ for all $x$. Testing a few values is not a proof. Finding one minimum point is not a proof either. Write $\\mathrm{f}''(x)$ so that every part has a sign you can state."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Part",
+      "What you can say",
+      "Why"
+     ],
+     "rows": [
+      [
+       "$(\\text{anything})^2$",
+       "$\\ge0$",
+       "it is 0 when the bracket is 0"
+      ],
+      [
+       "$\\mathrm{e}^{(\\text{anything})}$ or $a^{(\\text{anything})}$ with $a>0$",
+       "$>0$",
+       "a power of a positive number is positive"
+      ],
+      [
+       "$\\ln a$ with $a>1$",
+       "$>0$",
+       "$\\ln1=0$ and $\\ln$ is increasing"
+      ],
+      [
+       "a square plus 3",
+       "$\\ge3$, so $>0$",
+       "the square cannot take it below 3"
+      ]
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "“$(x+2)^2>0$ for all $x$”",
+     "right": "“$(x+2)^2\\ge0$ for all $x$, so $(x+2)^2+1\\ge1>0$”",
+     "why": "The square is 0 at $x=-2$, so the first statement is false. This loses the final mark."
+    },
+    {
+     "k": "example",
+     "title": "Completing the square",
+     "q": "Prove that $y=x^4+2x^3+3x^2$ is convex for all values of $x$.",
+     "start": "$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ will be a quadratic. Complete the square to show it is always positive.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=12x^2+12x+6",
+       "kind": "math",
+       "why": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=4x^3+6x^2+6x$.",
+       "mark": "M1"
+      },
+      {
+       "w": "=12\\left(x+\\tfrac12\\right)^2+3",
+       "kind": "math",
+       "why": "$12\\left(x+\\frac12\\right)^2=12x^2+12x+3$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\left(x+\\tfrac12\\right)^2\\ge0\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\ge3>0",
+       "kind": "math",
+       "why": "Use $\\ge$ for the square.",
+       "mark": "M1"
+      },
+      {
+       "w": "$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ for all $x$, so the curve is convex for all $x$.",
+       "kind": "text",
+       "why": "State what the sign means.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Proved",
+     "check": "Another way: the discriminant is $144-288=-144<0$ and the $x^2$ term is positive, so the quadratic is always positive."
+    },
+    {
+     "k": "example",
+     "title": "A product with an exponential",
+     "q": "Prove that $y=(x^2+3)\\mathrm{e}^x$ is convex for all values of $x$.",
+     "start": "Product rule twice. Take out $\\mathrm{e}^x$ each time, so that you can discuss each factor.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x\\mathrm{e}^x+(x^2+3)\\mathrm{e}^x=(x^2+2x+3)\\mathrm{e}^x",
+       "kind": "math",
+       "why": "Product rule, then take out $\\mathrm{e}^x$.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=(2x+2)\\mathrm{e}^x+(x^2+2x+3)\\mathrm{e}^x=(x^2+4x+5)\\mathrm{e}^x",
+       "kind": "math",
+       "why": "Product rule again.",
+       "mark": "A1"
+      },
+      {
+       "w": "=\\left[(x+2)^2+1\\right]\\mathrm{e}^x",
+       "kind": "math",
+       "why": "Complete the square.",
+       "mark": "M1"
+      },
+      {
+       "w": "$(x+2)^2+1\\ge1>0$ and $\\mathrm{e}^x>0$ for all $x$. So $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ and the curve is convex for all $x$.",
+       "kind": "text",
+       "why": "Deal with both factors. A positive times a positive is positive.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Proved",
+     "check": "At $x=-2$, where the square is 0, $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\mathrm{e}^{-2}$, which is still positive."
+    },
+    {
+     "k": "example",
+     "title": "With a constant a",
+     "q": "$a$ is a constant with $a>1$. Prove that $y=a^{x^2+x}$ is convex for all values of $x$.",
+     "start": "$\\ln a$ is a number. The two functions of $x$ in the product are $2x+1$ and $a^{x^2+x}$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=(2x+1)\\ln a\\times a^{x^2+x}",
+       "kind": "math",
+       "why": "Chain rule, with $a^u\\to a^u\\ln a$.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=2\\ln a\\times a^{x^2+x}+(2x+1)\\ln a\\times(2x+1)\\ln a\\times a^{x^2+x}",
+       "kind": "math",
+       "why": "Product rule. $\\ln a$ stays as a multiplier. Differentiating it as $\\frac1a$ is a common mistake.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "=a^{x^2+x}\\ln a\\left[2+(2x+1)^2\\ln a\\right]",
+       "kind": "math",
+       "why": "Take out the common factors."
+      },
+      {
+       "w": "$a>1$, so $\\ln a>0$. Also $a^{x^2+x}>0$. Since $(2x+1)^2\\ge0$, the bracket is at least 2.",
+       "kind": "text",
+       "why": "Give a reason for every factor, including $\\ln a$.",
+       "mark": "M1"
+      },
+      {
+       "w": "All the factors are positive, so $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ and the curve is convex for all $x$.",
+       "kind": "text",
+       "why": "The conclusion.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "Proved",
+     "check": "With $a=\\mathrm{e}$ and $x=-\\frac12$ the second derivative is $2\\mathrm{e}^{-\\frac14}=1.56$, which is positive."
+    }
+   ]
+  },
+  {
+   "id": "finding",
+   "title": "Inflection with logs, exponentials and unknowns",
+   "codes": [
+    "1.07p",
+    "1.07f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The method is the same for every function. Tidy $\\mathrm{f}'(x)$ before you differentiate again. In a “show that” question, write “$=0$” before you rearrange, and show a line between the second derivative and the printed answer."
+    },
+    {
+     "k": "example",
+     "title": "An exact point",
+     "q": "Find the exact coordinates of the point of inflection of $y=x^2\\ln x$, for $x>0$.",
+     "start": "Product rule, tidy up, then the product rule again.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=2x\\ln x+x^2\\times\\dfrac1x=2x\\ln x+x",
+       "kind": "math",
+       "why": "Cancel straight away.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=2\\ln x+2x\\times\\dfrac1x+1=2\\ln x+3",
+       "kind": "math",
+       "why": "The product rule on $2x\\ln x$, then the 1 from $x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "2\\ln x+3=0\\ \\Rightarrow\\ \\ln x=-\\tfrac32\\ \\Rightarrow\\ x=\\mathrm{e}^{-\\frac32}",
+       "kind": "math",
+       "why": "Set equal to 0.",
+       "mark": "M1"
+      },
+      {
+       "w": "$\\ln x$ is increasing, so $2\\ln x+3$ goes from negative to positive there. So it is a point of inflection.",
+       "kind": "text",
+       "why": "A reason like this can replace two test values.",
+       "mark": "B1"
+      },
+      {
+       "w": "y=\\left(\\mathrm{e}^{-\\frac32}\\right)^2\\times\\left(-\\tfrac32\\right)=-\\tfrac32\\mathrm{e}^{-3}",
+       "kind": "math",
+       "why": "$\\ln x=-\\frac32$ and $x^2=\\mathrm{e}^{-3}$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$\\left(\\mathrm{e}^{-\\frac32},\\ -\\frac32\\mathrm{e}^{-3}\\right)$",
+     "check": "$\\mathrm{e}^{-1.5}=0.223$. At $x=0.2$, $2\\ln x+3=-0.22$. At $x=0.25$ it is $0.23$."
+    },
+    {
+     "k": "example",
+     "title": "Reaching a printed equation",
+     "q": "Show that the $x$-coordinate of the point of inflection of $y=(x^3-6x)\\ln x$ satisfies $x=\\sqrt{\\dfrac{6}{5+6\\ln x}}$.",
+     "start": "“Point of inflection” means $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$. Aim for that, then make one $x$ the subject.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=(3x^2-6)\\ln x+(x^3-6x)\\times\\dfrac1x=(3x^2-6)\\ln x+x^2-6",
+       "kind": "math",
+       "why": "Product rule, with brackets.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=6x\\ln x+\\dfrac{3x^2-6}{x}+2x",
+       "kind": "math",
+       "why": "Product rule on the first part. $x^2-6$ gives $2x$.",
+       "mark": "A1"
+      },
+      {
+       "w": "6x\\ln x+3x-\\dfrac6x+2x=0",
+       "kind": "math",
+       "why": "Set equal to 0 and split the fraction.",
+       "mark": "M1"
+      },
+      {
+       "w": "6x^2\\ln x+5x^2-6=0",
+       "kind": "math",
+       "why": "Multiply every term by $x$."
+      },
+      {
+       "w": "x^2(5+6\\ln x)=6\\ \\Rightarrow\\ x=\\sqrt{\\dfrac{6}{5+6\\ln x}}",
+       "kind": "math",
+       "why": "Take out $x^2$ and divide. Use the positive root because $\\ln x$ needs $x>0$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "As printed",
+     "check": "The solution is $x\\approx1.0594$. There $5+6\\ln x=5.346$ and $\\sqrt{6\\div5.346}=1.0594$."
+    },
+    {
+     "k": "example",
+     "title": "Finding a constant from the point of inflection",
+     "q": "The curve $y=x\\mathrm{e}^{kx}$, where $k$ is a non-zero constant, has a point of inflection at $x=3$. Find $k$, and check that it does give a point of inflection.",
+     "start": "The information is about $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, not $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. Put $x=3$ into $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$ and solve for $k$.",
+     "lines": [
+      {
+       "w": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{kx}+kx\\mathrm{e}^{kx}=(1+kx)\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "Product rule.",
+       "mark": "M1 A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=k\\mathrm{e}^{kx}+k(1+kx)\\mathrm{e}^{kx}=k(2+kx)\\mathrm{e}^{kx}",
+       "kind": "math",
+       "why": "Product rule again.",
+       "mark": "A1"
+      },
+      {
+       "w": "x=3:\\quad k(2+3k)\\mathrm{e}^{3k}=0",
+       "kind": "math",
+       "why": "Set equal to 0 at $x=3$.",
+       "mark": "M1"
+      },
+      {
+       "w": "$\\mathrm{e}^{3k}\\ne0$, and $k\\ne0$ is given. So $2+3k=0$ and $k=-\\frac23$.",
+       "kind": "text",
+       "why": "Say why each other factor cannot be 0.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\tfrac23\\left(2-\\tfrac23x\\right)\\mathrm{e}^{-\\frac23x}=\\tfrac49(x-3)\\mathrm{e}^{-\\frac23x}",
+       "kind": "math",
+       "why": "This is negative for $x<3$ and positive for $x>3$, so the sign changes.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$k=-\\dfrac23$",
+     "check": "With $k=0$ the curve would be the straight line $y=x$, which has no bend."
+    },
+    {
+     "k": "text",
+     "t": "If the question prints the value of the constant, do not start from that value and check it. Start with the unknown and solve for it. If a square gives two values, such as $(k-2)^2=9$, find both and say why one is rejected."
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "title": "Reading the bend from a graph",
+   "codes": [
+    "1.07f",
+    "1.07p"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "You may be given the graph of the gradient, $y=\\mathrm{f}'(x)$, instead of the curve. $\\mathrm{f}''(x)$ is the gradient of that graph."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What $y=\\mathrm{f}'(x)$ does",
+      "What $y=\\mathrm{f}(x)$ does"
+     ],
+     "rows": [
+      [
+       "is going up",
+       "is convex"
+      ],
+      [
+       "is going down",
+       "is concave"
+      ],
+      [
+       "has a maximum or minimum point",
+       "has a point of inflection"
+      ],
+      [
+       "crosses the $x$-axis",
+       "has a turning point"
+      ],
+      [
+       "touches the $x$-axis and turns back",
+       "has a stationary point of inflection"
+      ]
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "The graph of $y=\\mathrm{g}'(x)$ for this example",
+     "t": "Drag along the $x$-axis. When the graph is going up, $\\mathrm{g}$ is convex. The two turning points are where the bend of $\\mathrm{g}$ changes.",
+     "x": [
+      -2.6,
+      2.8
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "params": [
+      {
+       "name": "a",
+       "label": "x",
+       "min": -2.1,
+       "max": 2.4,
+       "step": 0.1,
+       "value": 0.3
+      }
+     ],
+     "curves": [
+      {
+       "y": "x^3-3*x-2",
+       "color": "red",
+       "label": "g'(x)"
+      }
+     ],
+     "points": [
+      {
+       "x": "a",
+       "y": "a^3-3*a-2",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "height, g'(x)",
+       "value": "a^3-3*a-2"
+      },
+      {
+       "label": "gradient of this graph, g''(x)",
+       "value": "3*a^2-3"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "From the gradient graph",
+     "q": "The graph of $y=\\mathrm{g}'(x)$ has a maximum point at $(-1,0)$ and a minimum point at $(1,-4)$. It crosses the $x$-axis at $x=2$. State the $x$-coordinates of the points of inflection of $\\mathrm{g}$, and say whether each is stationary.",
+     "start": "The graph shows the gradient of $\\mathrm{g}$, not $\\mathrm{g}$ itself. Points of inflection of $\\mathrm{g}$ are where this graph turns.",
+     "lines": [
+      {
+       "w": "The graph of $\\mathrm{g}'$ turns at $x=-1$ and $x=1$. So $\\mathrm{g}''(x)=0$ there and changes sign. These are the points of inflection of $\\mathrm{g}$.",
+       "kind": "text",
+       "why": "Going up, then down, then up again: each turn is a change of sign.",
+       "mark": "B1"
+      },
+      {
+       "w": "\\mathrm{g}'(-1)=0,\\qquad\\mathrm{g}'(1)=-4",
+       "kind": "math",
+       "why": "Read the heights. They are the gradients of $\\mathrm{g}$."
+      },
+      {
+       "w": "The one at $x=-1$ is stationary. The one at $x=1$ is not.",
+       "kind": "text",
+       "why": "At $x=2$ the graph crosses the axis but does not turn, so that is a minimum of $\\mathrm{g}$.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "$x=-1$ (stationary) and $x=1$ (not stationary)",
+     "check": "One curve with this gradient graph has $\\mathrm{g}'(x)=x^3-3x-2=(x+1)^2(x-2)$ and $\\mathrm{g}''(x)=3(x+1)(x-1)$."
+    },
+    {
+     "k": "example",
+     "title": "Heights on the gradient graph",
+     "q": "$\\mathrm{f}(x)=x-2\\sin x$ for $0\\le x\\le2\\pi$. The graph of $y=\\mathrm{f}'(x)$ has one turning point between $0$ and $2\\pi$. Find its coordinates, and the point of inflection of $y=\\mathrm{f}(x)$ that goes with it.",
+     "start": "The turning point of $\\mathrm{f}'$ is where $\\mathrm{f}''(x)=0$. Its height is a value of $\\mathrm{f}'$.",
+     "lines": [
+      {
+       "w": "\\mathrm{f}'(x)=1-2\\cos x,\\qquad\\mathrm{f}''(x)=2\\sin x",
+       "kind": "math",
+       "why": "Differentiate twice.",
+       "mark": "M1"
+      },
+      {
+       "w": "\\sin x=0\\ \\Rightarrow\\ x=\\pi",
+       "kind": "math",
+       "why": "The only solution strictly between $0$ and $2\\pi$. $\\sin x$ changes sign there.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{f}'(\\pi)=1-2(-1)=3",
+       "kind": "math",
+       "why": "On the graph of $\\mathrm{f}'$ the height is $\\mathrm{f}'(\\pi)$. So the turning point is $(\\pi,3)$.",
+       "mark": "A1"
+      },
+      {
+       "w": "\\mathrm{f}(\\pi)=\\pi-2\\times0=\\pi",
+       "kind": "math",
+       "why": "On the original curve the height is $\\mathrm{f}(\\pi)$. The point of inflection is $(\\pi,\\pi)$.",
+       "mark": "A1"
+      }
+     ],
+     "answer": "$(\\pi,\\ 3)$ on $y=\\mathrm{f}'(x)$, and $(\\pi,\\ \\pi)$ on $y=\\mathrm{f}(x)$",
+     "check": "The gradient at the point of inflection is 3, which is the largest gradient the curve has."
+    },
+    {
+     "k": "text",
+     "t": "**Estimating an area.** The trapezium rule estimates the area under a curve by joining points on the curve with chords. The page on numerical methods teaches it. Whether the estimate is too big or too small depends on the bend. If the curve is convex, each chord is above the curve, so the total is an over-estimate. If it is concave, each chord is below, so the total is an under-estimate."
+    },
+    {
+     "k": "text",
+     "t": "If the bend changes within the interval, some chords are above and others are below. Then you cannot tell from the shape alone which effect is bigger."
+    },
+    {
+     "k": "example",
+     "title": "When you cannot tell",
+     "q": "A curve lies above the $x$-axis from $x=0$ to $x=4$. It is concave until about $x=2$ and convex after that. The area under it is estimated with 4 trapezia. Explain why it is not clear whether the estimate is too big or too small.",
+     "start": "Give two things: how the curve bends, and what that does to the trapezia.",
+     "lines": [
+      {
+       "w": "The curve is concave at first (its gradient is decreasing) and then convex (its gradient is increasing). So it has a point of inflection.",
+       "kind": "text",
+       "why": "Use the words for the bend, not “it goes up and down”.",
+       "mark": "B1"
+      },
+      {
+       "w": "The first chords are below the curve and under-estimate. The later chords are above the curve and over-estimate. The diagram does not show which effect is larger.",
+       "kind": "text",
+       "why": "Finish the argument by comparing the two effects.",
+       "mark": "B1"
+      }
+     ],
+     "answer": "The two errors work against each other.",
+     "check": "With only one kind of bend, the answer would be certain."
+    },
+    {
+     "k": "text",
+     "t": "**A bell-shaped curve.** The normal curve in statistics is concave near its peak and convex in both tails. So it has two points of inflection, one on each side of the peak at equal distances. They are where the curve is steepest. To read one from a diagram, look for the place where it stops bending down and starts bending up."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Show there is a point of inflection",
+    "asked": "“Show that there is a point of inflection at $x=1$”, or “show that the curve has exactly one point of inflection”.",
+    "do": [
+     "Find $\\mathrm{f}''(x)$ and factorise it.",
+     "Write $\\mathrm{f}''(x)=0$ and solve.",
+     "Test the sign on each side.",
+     "Finish with a sentence that answers the question."
+    ],
+    "refs": [
+     "p3-nov2021 8(a)",
+     "p2-jun2022 5(b)"
+    ]
+   },
+   {
+    "name": "Point of inflection that is not stationary",
+    "asked": "“Show that the point of inflection is not a stationary point.”",
+    "do": [
+     "Find where $\\mathrm{f}''(x)=0$ and changes sign.",
+     "Work out $\\mathrm{f}'(x)$ at each of those points.",
+     "Say which gradient is 0 and which is not."
+    ],
+    "refs": [
+     "p2-jun2025 6(b)",
+     "p3-specimen 6"
+    ]
+   },
+   {
+    "name": "Prove a curve is convex for all x",
+    "asked": "“Show that the curve is convex for all values of $x$.”",
+    "do": [
+     "Find $\\mathrm{f}''(x)$ with the product rule and factorise.",
+     "Complete the square if there is a quadratic.",
+     "Give the sign of every factor, using $\\ge0$ for a square.",
+     "Conclude: $\\mathrm{f}''(x)>0$ for all $x$, so the curve is convex."
+    ],
+    "refs": [
+     "p1-jun2019 12(c)",
+     "p1-jun2023 6(b)"
+    ]
+   },
+   {
+    "name": "Reach a printed equation",
+    "asked": "“Show that the $x$-coordinate of the point of inflection satisfies …”",
+    "do": [
+     "Differentiate twice, tidying in between.",
+     "Write $\\mathrm{f}''(x)=0$ on its own line.",
+     "Show at least one line before the printed answer."
+    ],
+    "refs": [
+     "p3-jun2024 5(a)(i)"
+    ]
+   },
+   {
+    "name": "Find a constant from a point of inflection",
+    "asked": "“The curve has a point of inflection at $x=1$. Show that $k=\\dots$”",
+    "do": [
+     "Put the $x$ value into $\\mathrm{f}''(x)=0$, not $\\mathrm{f}'(x)=0$.",
+     "Solve for the constant.",
+     "Give a reason for any value you reject."
+    ],
+    "refs": [
+     "p3-nov2020 4(a)"
+    ]
+   },
+   {
+    "name": "Read inflection from a graph",
+    "asked": "The graph shown is $y=\\mathrm{f}'(x)$, or a bell-shaped curve.",
+    "do": [
+     "On the graph of $\\mathrm{f}'$, look for turning points.",
+     "On the curve itself, look for the place where the bend changes. It is locally steepest or least steep there."
+    ],
+    "refs": [
+     "p1-nov2021 5(b)(iii)",
+     "p2-jun2024 9(c)(i)",
+     "p2-jun2023 5(b)"
+    ]
+   },
+   {
+    "name": "Over-estimate or under-estimate",
+    "asked": "“State, with a reason, whether the trapezium rule gives an over-estimate”, or “explain why it is not clear”.",
+    "do": [
+     "Say whether the curve is convex or concave.",
+     "Say whether the chords are above or below the curve.",
+     "If the bend changes, say that the effects are opposite and you cannot see which is larger."
+    ],
+    "refs": [
+     "p1-jun2022 1(b)",
+     "p1-jun2024 1(c)",
+     "p3-jun2019 4(d)(iii)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "Why there is a point of inflection",
+    "write": "$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$ at $x=1$. It is negative when $x=0.5$ and positive when $x=1.5$. So the curve changes from concave to convex, and there is a point of inflection.",
+    "why": "It has the zero, the change of sign and the conclusion."
+   },
+   {
+    "for": "Why there is exactly one",
+    "write": "$6x+12=0$ has only the solution $x=-2$, and $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ changes sign there. So there is exactly one point of inflection.",
+    "why": "It deals with “at least one” and “no more than one”."
+   },
+   {
+    "for": "Why a point of inflection is not stationary",
+    "write": "At $x=2$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-16\\ne0$, so it is not a stationary point.",
+    "why": "It gives the value of the gradient."
+   },
+   {
+    "for": "Why a curve is always convex",
+    "write": "$(x+2)^2\\ge0$, so $(x+2)^2+1\\ge1>0$. Also $\\mathrm{e}^x>0$. So $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}>0$ for all $x$ and the curve is convex.",
+    "why": "Every factor has a true sign statement, and the last line says what it means."
+   },
+   {
+    "for": "Why the trapezium rule over-estimates",
+    "write": "The curve is convex, so the top of each trapezium is a chord that lies above the curve.",
+    "why": "It links the bend to the position of the chord."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Setting $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ to find a point of inflection",
+    "fix": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$ finds stationary points. For inflection use $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$.",
+    "refs": [
+     "p3-jun2024 5(a)(i)",
+     "p3-nov2020 4(a)"
+    ]
+   },
+   {
+    "slip": "Showing only $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=0$",
+    "fix": "Test the sign on both sides as well.",
+    "refs": [
+     "p3-nov2021 8(a)",
+     "p3-specimen 6"
+    ]
+   },
+   {
+    "slip": "Stopping at a value of $x$",
+    "fix": "Write the sentence that answers the question.",
+    "refs": [
+     "p2-jun2022 5(b)",
+     "p2-jun2025 6(b)"
+    ]
+   },
+   {
+    "slip": "Writing that a square is always positive",
+    "fix": "A square is $\\ge0$. Add the number that makes the total positive.",
+    "refs": [
+     "p1-jun2019 12(c)",
+     "p1-jun2023 6(b)"
+    ]
+   },
+   {
+    "slip": "Differentiating $\\ln a$ to get $\\dfrac1a$",
+    "fix": "$\\ln a$ is a constant, so its derivative is 0. As a multiplier it stays where it is.",
+    "refs": [
+     "p1-jun2019 12(c)"
+    ]
+   },
+   {
+    "slip": "Checking only the stationary point to prove a curve is convex",
+    "fix": "Convex for all $x$ needs $\\mathrm{f}''(x)>0$ for all $x$.",
+    "refs": [
+     "p1-jun2023 6(b)"
+    ]
+   },
+   {
+    "slip": "Putting the printed constant in and checking it",
+    "fix": "Keep the letter, form an equation and solve it.",
+    "refs": [
+     "p3-nov2020 4(a)"
+    ]
+   },
+   {
+    "slip": "Reading the graph of $\\mathrm{f}'$ as if it were $\\mathrm{f}$",
+    "fix": "Say to yourself: height is gradient, turning point is inflection.",
+    "refs": [
+     "p1-nov2021 5(b)(iii)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "Show that $y=x^3-9x^2+2$ has a point of inflection. What do you find first?",
+   "options": [
+    "The solutions of $\\mathrm{f}'(x)=0$",
+    "$\\mathrm{f}''(x)$",
+    "The value of $y$ at $x=0$",
+    "The solutions of $\\mathrm{f}(x)=0$"
+   ],
+   "right": 1,
+   "why": "$\\mathrm{f}''(x)=6x-18$ is 0 at $x=3$ and changes sign there.",
+   "wrong": {
+    "0": "That finds stationary points.",
+    "2": "That gives only where the curve meets the $y$-axis.",
+    "3": "That finds where the curve meets the $x$-axis."
+   }
+  },
+  {
+   "q": "You have $\\mathrm{f}''(x)=20x^3-20x^2$ and you have found that $\\mathrm{f}''(1)=0$. What do you do next to test $x=1$?",
+   "options": [
+    "State that there is a point of inflection",
+    "Work out $\\mathrm{f}'(1)$",
+    "Work out $\\mathrm{f}''(0.5)$ and $\\mathrm{f}''(1.5)$",
+    "Work out $\\mathrm{f}''(-1)$ and $\\mathrm{f}''(2)$"
+   ],
+   "right": 2,
+   "why": "They are $-2.5$ and $22.5$, so the sign changes.",
+   "wrong": {
+    "0": "A zero is not enough without a change of sign.",
+    "1": "That tells you only whether the point is stationary.",
+    "3": "$\\mathrm{f}''$ is also 0 at $x=0$, which is between $-1$ and 1. The values must be close enough to have no other zero in between."
+   }
+  },
+  {
+   "q": "Prove that $y=\\mathrm{e}^{x^2+x}$ is convex for all $x$. You have $\\mathrm{f}''(x)=\\left[(2x+1)^2+2\\right]\\mathrm{e}^{x^2+x}$. What do you write next?",
+   "options": [
+    "$(2x+1)^2>0$ and $\\mathrm{e}^{x^2+x}>0$",
+    "$\\mathrm{f}^{\\prime\\prime}(0)=3>0$, so it is convex",
+    "There is a minimum at $x=-\\frac12$, so it is convex",
+    "$(2x+1)^2\\ge0$, so the bracket is at least 2"
+   ],
+   "right": 3,
+   "why": "Then add that $\\mathrm{e}^{x^2+x}>0$, so the product is positive for all $x$.",
+   "wrong": {
+    "0": "The square is 0 at $x=-\\frac12$, so the first statement is false.",
+    "1": "One value does not prove it for all $x$.",
+    "2": "One minimum tells you about one point only."
+   }
+  },
+  {
+   "q": "The curve $y=x^4+kx^2$ has a point of inflection at $x=2$. Which equation do you use?",
+   "options": [
+    "$12(2)^2+2k=0$",
+    "$4(2)^3+2k(2)=0$",
+    "$2^4+k(2)^2=0$",
+    "$12(2)^2+2k(2)=0$"
+   ],
+   "right": 0,
+   "why": "$\\mathrm{f}''(x)=12x^2+2k$, so $k=-24$.",
+   "wrong": {
+    "1": "This is $\\mathrm{f}'(2)=0$, for a stationary point.",
+    "2": "This is $\\mathrm{f}(2)=0$, which puts the point on the $x$-axis.",
+    "3": "The second derivative of $kx^2$ is $2k$, with no $x$ left."
+   }
+  },
+  {
+   "q": "The graph shown is $y=\\mathrm{f}'(x)$. Where are the points of inflection of $y=\\mathrm{f}(x)$?",
+   "options": [
+    "Where the graph crosses the $x$-axis",
+    "Where the graph crosses the $y$-axis",
+    "Where the graph has turning points",
+    "Where the graph itself changes its bend"
+   ],
+   "right": 2,
+   "why": "At a turning point of $\\mathrm{f}'$, $\\mathrm{f}''$ is 0 and changes sign.",
+   "wrong": {
+    "0": "That is where $\\mathrm{f}'(x)=0$ and changes sign, so $\\mathrm{f}$ has a turning point.",
+    "1": "That gives only the gradient of $\\mathrm{f}$ at $x=0$.",
+    "3": "That is about the bend of $\\mathrm{f}'$, not the bend of $\\mathrm{f}$."
+   }
+  },
+  {
+   "q": "A curve is concave from $x=0$ to $x=3$. You estimate the area under it with trapezia. What settles whether the estimate is too big?",
+   "options": [
+    "Whether the curve is going up or down",
+    "Where the chords are compared with the curve",
+    "How many trapezia are used",
+    "Whether the curve has a maximum"
+   ],
+   "right": 1,
+   "why": "On a concave curve the chords are below, so it is an under-estimate.",
+   "wrong": {
+    "0": "A concave curve can go up or down. The chords are below it in both cases.",
+    "2": "More trapezia make the error smaller, but it stays on the same side.",
+    "3": "A maximum does not change the side the chords are on."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Convex: what is the gradient doing?",
+   "back": "Increasing. $\\mathrm{f}''(x)>0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Concave: what is the gradient doing?",
+   "back": "Decreasing. $\\mathrm{f}''(x)<0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Two things needed for a point of inflection at $x=a$",
+   "back": "$\\mathrm{f}''(a)=0$, and $\\mathrm{f}''$ changes sign at $a$.",
+   "status": "learn"
+  },
+  {
+   "front": "A curve with $\\mathrm{f}''(a)=0$ but no point of inflection",
+   "back": "$y=x^4$ at $x=0$. $12x^2$ does not change sign.",
+   "status": "derive"
+  },
+  {
+   "front": "When is a point of inflection stationary?",
+   "back": "When $\\mathrm{f}'(a)=0$ as well.",
+   "status": "learn"
+  },
+  {
+   "front": "What does a turning point on $y=\\mathrm{f}'(x)$ mean for $y=\\mathrm{f}(x)$?",
+   "back": "A point of inflection.",
+   "status": "derive"
+  },
+  {
+   "front": "What can you say about a square?",
+   "back": "It is $\\ge0$, not $>0$.",
+   "status": "learn"
+  },
+  {
+   "front": "Chord on a convex curve: above or below?",
+   "back": "Above. So the trapezium rule gives an over-estimate.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p1-jun2019 12(c)": [
+   "always"
+  ],
+  "p1-jun2022 1(b)": [
+   "graphs",
+   "bending"
+  ],
+  "p1-jun2023 6(b)": [
+   "always"
+  ],
+  "p1-jun2024 1(c)": [
+   "graphs"
+  ],
+  "p1-nov2021 5(b)(iii)": [
+   "graphs"
+  ],
+  "p2-jun2022 5(b)": [
+   "inflection"
+  ],
+  "p2-jun2023 5(b)": [
+   "graphs"
+  ],
+  "p2-jun2024 9(c)(i)": [
+   "graphs"
+  ],
+  "p2-jun2025 6(b)": [
+   "stationary"
+  ],
+  "p3-jun2019 4(d)(iii)": [
+   "graphs"
+  ],
+  "p3-jun2024 5(a)(i)": [
+   "finding"
+  ],
+  "p3-jun2026 3(c)": [
+   "graphs",
+   "bending"
+  ],
+  "p3-nov2020 4(a)": [
+   "finding"
+  ],
+  "p3-nov2021 8(a)": [
+   "inflection",
+   "finding"
+  ],
+  "p3-specimen 6": [
+   "stationary"
+  ]
+ }
+}

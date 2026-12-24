@@ -94,7 +94,7 @@ module.exports = [
 } },
 { id: 'small-solve', section: 'small', name: 'Find a small approximate root', level: 3, make(r) {
   const a = 2 * r.int(1, 5), b = r.int(8, 30), c = a - r.int(1, 2); if (c <= 0) return this.make(r); // a cosθ - c = b sinθ
-  const k = a - c, A = a / 2, x = (-b + Math.sqrt(b * b + 4 * A * k)) / (2 * A); let lo = 0, hi = 0.5; for (let i = 0; i < 80; i++) { const z = (lo + hi) / 2; a * Math.cos(z) - c > b * Math.sin(z) ? lo = z : hi = z; } must(Math.abs(lo - x) < 0.002 && x > 0 && x < 0.3, 'root');
+  const k = a - c, A = a / 2, x = (-b + Math.sqrt(b * b + 4 * A * k)) / (2 * A); if (x > 0.2) return this.make(r); /* keep the root small enough for the approximations to be good */ let lo = 0, hi = 0.5; for (let i = 0; i < 80; i++) { const z = (lo + hi) / 2; a * Math.cos(z) - c > b * Math.sin(z) ? lo = z : hi = z; } must(Math.abs(lo - x) < 0.002 && x > 0 && x < 0.3, 'root');
   return out(`Use small angle approximations to find an approximate solution, near 0, of $${a}\\cosθ=${c}+${b}\\sinθ$.`, `$θ≈${s3(x)}$`, m(`${a}\\left(1-½θ²\\right)=${c}+${b}θ`, 'Replace cosine and sine.'), m(`${sum([[A, 'θ²'], [b, 'θ'], [-k, '']])}=0`, 'Collect on one side.'), m(`θ=\\dfrac{-${b}+\\sqrt{${b}^2+${4 * A * k}}}{${2 * A}}=${s3(x)}`, 'The other root is negative and not small, so the approximations do not apply to it.'));
 } },
 ];

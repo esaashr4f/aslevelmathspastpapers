@@ -1,0 +1,2201 @@
+{
+ "id": "forces",
+ "title": "Forces and Newton’s laws",
+ "intro": "Why things speed up, slow down or stay still. You will learn to find every force on an object, and to turn them into one equation: resultant force equals mass times acceleration. Slopes, friction and moments all start from here.",
+ "before": [
+  {
+   "topic": "kinematics",
+   "what": "The constant acceleration formulae, choosing a positive direction, and motion in two stages."
+  },
+  {
+   "topic": "motion2d",
+   "what": "Position, velocity and acceleration as vectors, speed by Pythagoras, bearings, and differentiating or integrating each part."
+  },
+  {
+   "topic": "vectors",
+   "what": "Adding vectors, magnitude, and parallel vectors as multiples of each other."
+  },
+  {
+   "topic": "slopes",
+   "what": "For past-paper parts with a sloping force, a coefficient of friction or a slope, you need the next page as well."
+  },
+  {
+   "topic": "moments",
+   "what": "A few parts listed here belong to longer questions about turning. Leave those until you have done Moments."
+  }
+ ],
+ "sections": [
+  {
+   "id": "diagrams",
+   "title": "Forces, and drawing all of them",
+   "codes": [
+    "3.03a",
+    "3.03r"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A **force** is a push or a pull. It has a size, measured in newtons (N), and a direction. So it is a vector, and you draw it as an arrow. A force can start something moving, stop it, speed it up, slow it down or turn it."
+    },
+    {
+     "k": "text",
+     "t": "Almost every question here is about **one** object at a time. Everything depends on finding all the forces on that object, and no others. To find them, ask two questions. What is touching it? And is it near the Earth? Each thing that touches it can push or pull on it, and the Earth pulls it down."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Force",
+      "Comes from",
+      "Direction"
+     ],
+     "rows": [
+      [
+       "weight, $mg$",
+       "the Earth",
+       "vertically down, always"
+      ],
+      [
+       "normal reaction, $R$ (or normal contact force)",
+       "a surface it touches",
+       "at right angles to the surface, away from it"
+      ],
+      [
+       "friction, $F$",
+       "a rough surface it touches",
+       "along the surface, against sliding"
+      ],
+      [
+       "tension, $T$",
+       "a string, rope or bar being stretched",
+       "along the string, pulling **away** from the object"
+      ],
+      [
+       "thrust, $T$ or $C$",
+       "a bar being squashed",
+       "along the bar, pushing the object"
+      ],
+      [
+       "driving force",
+       "the engine of a vehicle",
+       "forwards"
+      ],
+      [
+       "resistance, or air resistance",
+       "air, water, moving parts",
+       "against the motion"
+      ]
+     ]
+    },
+    {
+     "k": "steps",
+     "title": "Drawing a force diagram",
+     "items": [
+      "Draw the object as a dot or a box, on its own.",
+      "Draw the weight, straight down.",
+      "Go round the object. For each thing that touches it, draw the force that thing exerts.",
+      "Give each arrow a label with a letter or a value. Use different letters for forces that may differ.",
+      "Show the direction of the acceleration beside the diagram, with a different kind of arrow. It is not a force."
+     ]
+    },
+    {
+     "k": "graph",
+     "title": "A box pulled along a rough floor",
+     "t": "The rope pulls to the right. Drag the pull. The box slides, so the friction here stays at 20 N. The weight and the reaction do not change either, because the pull is horizontal.",
+     "x": [
+      -7,
+      9
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "pull (N)",
+       "min": 20,
+       "max": 60,
+       "step": 1,
+       "value": 35
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "-1",
+       "t": [
+        -7,
+        9
+       ],
+       "label": "",
+       "color": "mute"
+      },
+      {
+       "px": "max(-1,min(1,1.6*cos(t)))",
+       "py": "max(-1,min(1,1.6*sin(t)))",
+       "t": [
+        0,
+        6.2832
+       ],
+       "label": "",
+       "color": "ink"
+      }
+     ],
+     "points": [],
+     "read": [
+      {
+       "label": "resultant force (N)",
+       "value": "p-20"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "1",
+       "y": "0",
+       "dx": "p/10",
+       "dy": "0",
+       "label": "pull"
+      },
+      {
+       "x": "-1",
+       "y": "-0.8",
+       "dx": "-2",
+       "dy": "0",
+       "label": "friction"
+      },
+      {
+       "x": "0",
+       "y": "1",
+       "dx": "0",
+       "dy": "3.5",
+       "label": "R"
+      },
+      {
+       "x": "0",
+       "y": "-1",
+       "dx": "0",
+       "dy": "-3.5",
+       "label": "weight"
+      }
+     ]
+    },
+    {
+     "k": "trap",
+     "wrong": "Adding an extra arrow called “force of motion”, or drawing the parts of a force as well as the force.",
+     "right": "Draw only real pushes and pulls. Each one must come from something.",
+     "why": "A moving object needs no forward force to keep it moving. And a force drawn twice is counted twice. Any extra arrow loses the mark."
+    },
+    {
+     "k": "text",
+     "t": "**Friction** acts along the surface. It opposes sliding, or the sliding that would happen without it. On this page its size is given, or you find it from the other forces. The rule linking friction to the reaction is on the Slopes and friction page."
+    },
+    {
+     "k": "text",
+     "t": "If the surface is a slope, the weight still points straight down. The reaction tilts, because it is at right angles to the slope. If the other forces would drag the object down the slope, friction points up it."
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "title": "Mass, weight and g",
+   "codes": [
+    "3.03f",
+    "3.03g"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "mass",
+     "t": "How much matter is in an object, in kilograms. It is the same everywhere. It also measures how hard the object is to accelerate."
+    },
+    {
+     "k": "def",
+     "term": "weight",
+     "t": "The force of gravity on an object, in newtons. It acts vertically downwards."
+    },
+    {
+     "k": "result",
+     "name": "Weight",
+     "tex": "W=mg,\\qquad g=9.8\\text{ m s}^{-2}",
+     "t": "Not in the booklet. A 3 kg object has weight $3\\times9.8=29.4$ N. You may write it as $3g$ while you work.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "Why is it $mg$? An object that falls freely has only its weight acting on it, and its acceleration is $g$. The next sections show that force equals mass times acceleration. So its weight must be $m\\times g$."
+    },
+    {
+     "k": "text",
+     "t": "**Read whether you are given a mass or a weight.** “A 5 kg block” has weight $5g=49$ N. “A block of weight 5 N” has mass $\\dfrac5{9.8}=0.510$ kg. If you multiply 5 N by $g$, you have used $g$ twice."
+    },
+    {
+     "k": "text",
+     "t": "$g$ is not the same everywhere. It changes a little over the Earth’s surface and gets smaller higher up. On the Moon it is about 1.6. In this course treat it as constant, with the value 9.8. OCR Physics A uses 9.81, so change your habit for this exam. The value 9.8 has only two figures, so give final answers to 3 significant figures at most."
+    },
+    {
+     "k": "trap",
+     "wrong": "Using $9.81$, or using 10 because it is easier.",
+     "right": "Use 9.8 unless the question states another value.",
+     "why": "The front of the maths paper tells you to use 9.8. The mark scheme’s answers come from it."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "title": "Newton’s first law: balanced forces",
+   "codes": [
+    "3.03b",
+    "3.03i",
+    "3.03n"
+   ],
+   "blocks": [
+    {
+     "k": "def",
+     "term": "resultant force",
+     "t": "The vector sum of all the forces on an object. Along a line, add those one way and subtract those the other way."
+    },
+    {
+     "k": "result",
+     "name": "Newton's first law",
+     "tex": "\\text{resultant force}=0\\;\\Leftrightarrow\\;\\text{velocity is constant}",
+     "t": "An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "So “at rest”, “in equilibrium”, “constant speed in a straight line” and “constant velocity” all tell you the same thing: **the forces balance**. In each direction, the total one way equals the total the other way."
+    },
+    {
+     "k": "example",
+     "title": "Steady speed",
+     "q": "A 40 kg sledge is pulled along level ground at a constant 2 m s⁻¹ by a horizontal rope. The resistance is 65 N. Find the tension in the rope and the normal reaction.",
+     "start": "Constant velocity means the forces balance. The 2 m s⁻¹ is not needed for anything else. Look at each direction separately.",
+     "lines": [
+      {
+       "w": "\\text{horizontally: }T=65\\text{ N}",
+       "kind": "math",
+       "why": "Forwards equals backwards. The tension is not greater, although the sledge is moving."
+      },
+      {
+       "w": "\\text{vertically: }R=40\\times9.8=392\\text{ N}",
+       "kind": "math",
+       "why": "Up equals down. The sledge does not move up or down."
+      }
+     ],
+     "answer": "65 N and 392 N",
+     "check": "At 5 m s⁻¹ with the same resistance, the tension would be the same."
+    },
+    {
+     "k": "text",
+     "t": "The **normal reaction** is the push of a surface on an object. A floor pushes back just as hard as it needs to. So $R$ is not a fixed number. It equals the weight only if nothing else acts vertically and there is no vertical acceleration. In every other case, find $R$ from an equation."
+    },
+    {
+     "k": "example",
+     "title": "A rope that helps",
+     "q": "A box of mass 8 kg rests on the floor. A vertical rope pulls it upwards with tension 50 N. Find the normal reaction. What tension would just lift the box?",
+     "start": "The box is at rest, so up balances down. Three forces act: the weight, the tension and the reaction.",
+     "lines": [
+      {
+       "w": "R+50=8g=78.4",
+       "kind": "math",
+       "why": "Two forces up, one down."
+      },
+      {
+       "w": "R=28.4\\text{ N}",
+       "kind": "math",
+       "why": "The rope carries part of the weight, so the floor carries less."
+      },
+      {
+       "w": "R=0\\;\\Rightarrow\\;T=78.4\\text{ N}",
+       "kind": "math",
+       "why": "The box is about to leave the floor when the floor stops pushing."
+      }
+     ],
+     "answer": "28.4 N, and 78.4 N",
+     "check": "A larger tension than 78.4 N would accelerate the box upwards."
+    },
+    {
+     "k": "result",
+     "name": "Losing contact",
+     "tex": "R=0",
+     "t": "A surface can push but not pull, so $R$ is never negative. When $R$ reaches 0, contact is lost. If your sum gives a negative $R$, the object has already left the surface.",
+     "status": "learn"
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "title": "Newton’s second law: F = ma",
+   "codes": [
+    "3.03c",
+    "3.03r"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the forces do not balance, the object accelerates in the direction of the resultant force. Twice the resultant gives twice the acceleration. Twice the mass gives half the acceleration."
+    },
+    {
+     "k": "result",
+     "name": "Newton's second law",
+     "tex": "F=ma",
+     "t": "$F$ is the **resultant** force in newtons, $m$ is the mass in kilograms, and $a$ is the acceleration in m s⁻². Not in the booklet. The mass is constant in this course.",
+     "status": "learn"
+    },
+    {
+     "k": "steps",
+     "title": "Writing the equation",
+     "items": [
+      "Choose one object and draw every force on it.",
+      "Choose the positive direction. The direction of the acceleration is best.",
+      "Left side: forces in that direction minus forces against it.",
+      "Right side: the mass times the acceleration. Use the mass here, never the weight.",
+      "Do the same at right angles, where the forces often just balance."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Force to acceleration",
+     "q": "A car of mass 1200 kg has a driving force of 2500 N and total resistance 700 N, on a level road. Find its acceleration, and its speed 8 s after it passes a sign at 10 m s⁻¹.",
+     "start": "The forces give $a$. The forces are constant, so $a$ is constant, and then you can use the constant acceleration formulae.",
+     "lines": [
+      {
+       "w": "2500-700=1200a",
+       "kind": "math",
+       "why": "Resultant forwards equals mass times acceleration. The weight and reaction are vertical, so they are not in this equation."
+      },
+      {
+       "w": "a=\\frac{1800}{1200}=1.5\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Divide by the mass."
+      },
+      {
+       "w": "v=10+1.5\\times8=22\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "$v=u+at$."
+      }
+     ],
+     "answer": "1.5 m s⁻² and 22 m s⁻¹",
+     "check": "The resultant is in the direction of motion, so the car should speed up."
+    },
+    {
+     "k": "example",
+     "title": "Motion to force",
+     "q": "A 0.4 kg puck sliding at 6 m s⁻¹ on level ice comes to rest in 15 m. Find the friction, assuming that it is constant.",
+     "start": "This time the motion gives $a$, and then $F=ma$ gives the force.",
+     "lines": [
+      {
+       "w": "0=6^2+2a(15)\\;\\Rightarrow\\;a=-1.2",
+       "kind": "math",
+       "why": "$v^2=u^2+2as$. Negative means slowing down."
+      },
+      {
+       "w": "-F=0.4\\times(-1.2)",
+       "kind": "math",
+       "why": "Forwards is positive. Friction is the only horizontal force and it acts backwards. No force pushes the puck forwards."
+      },
+      {
+       "w": "F=0.48\\text{ N}",
+       "kind": "math",
+       "why": "Both sides are negative, so the signs cancel."
+      }
+     ],
+     "answer": "0.48 N",
+     "check": "The units work: kg times m s⁻² is N."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $2500=1200a$.",
+     "right": "Subtract the resistance first.",
+     "why": "$F$ in $F=ma$ is the resultant, not whichever force is mentioned first."
+    },
+    {
+     "k": "trap",
+     "wrong": "Writing $49-T=49a$ for a 5 kg object.",
+     "right": "$49-T=5a$",
+     "why": "The right side needs the mass. The weight is a force, so it belongs only on the left."
+    },
+    {
+     "k": "text",
+     "t": "Watch the units. Change grams and tonnes to kilograms (1 tonne is 1000 kg) and kilonewtons to newtons before you start."
+    },
+    {
+     "k": "beyond",
+     "t": "OCR Physics A states the second law as the rate of change of momentum, so it can deal with a changing mass. In this course the mass never changes, and $F=ma$ is all you need."
+    }
+   ]
+  },
+  {
+   "id": "vertical",
+   "title": "Moving up and down: falling, lifting and lifts",
+   "codes": [
+    "3.03c",
+    "3.03f",
+    "3.03i"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "For vertical motion the weight is always in the equation. Forgetting it is the most common mistake. Take the direction of the **acceleration** as positive, and both sides will agree."
+    },
+    {
+     "k": "example",
+     "title": "Falling through air",
+     "q": "A 2 kg object falls with constant air resistance 6 N. Find its acceleration.",
+     "start": "Two forces act: the weight down and the resistance up. It accelerates downwards, so take down as positive.",
+     "lines": [
+      {
+       "w": "2g-6=2a",
+       "kind": "math",
+       "why": "The weight helps the motion and the resistance opposes it."
+      },
+      {
+       "w": "a=\\frac{19.6-6}{2}=6.8\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Less than 9.8, because of the resistance."
+      }
+     ],
+     "answer": "6.8 m s⁻² downwards",
+     "check": "On the way **up**, the resistance would also act downwards. The deceleration would be $\\dfrac{19.6+6}2=12.8$ m s⁻²."
+    },
+    {
+     "k": "example",
+     "title": "A crane",
+     "q": "A crane raises a 250 kg load on a vertical cable. Find the tension when the load accelerates upwards at 0.4 m s⁻², and when it moves up at a constant speed.",
+     "start": "It accelerates upwards, so take up as positive. The tension must beat the weight.",
+     "lines": [
+      {
+       "w": "T-250g=250(0.4)",
+       "kind": "math",
+       "why": "Up minus down equals mass times acceleration."
+      },
+      {
+       "w": "T=2450+100=2550\\text{ N}",
+       "kind": "math",
+       "why": "Add the weight to both sides."
+      },
+      {
+       "w": "\\text{constant speed: }T=250g=2450\\text{ N}",
+       "kind": "math",
+       "why": "No acceleration, so the forces balance."
+      }
+     ],
+     "answer": "2550 N and 2450 N",
+     "check": "If the load moves up but **slows down**, it accelerates downwards. Then the tension is less than 2450 N."
+    },
+    {
+     "k": "trap",
+     "wrong": "Moving up means the upward force is bigger.",
+     "right": "The upward force is bigger if the **acceleration** is upwards.",
+     "why": "The resultant goes with the acceleration, not with the velocity. A lift slowing down on its way up has a downward acceleration."
+    },
+    {
+     "k": "example",
+     "title": "In a lift",
+     "q": "A 60 kg person stands in a lift. Find the force of the floor on the person when the lift accelerates downwards at 1.5 m s⁻².",
+     "start": "Look at the person only. Two forces act on them: weight down and reaction up. The person has the same acceleration as the lift.",
+     "lines": [
+      {
+       "w": "60g-R=60(1.5)",
+       "kind": "math",
+       "why": "Down is positive, because the acceleration is down."
+      },
+      {
+       "w": "R=588-90=498\\text{ N}",
+       "kind": "math",
+       "why": "Rearrange."
+      }
+     ],
+     "answer": "498 N",
+     "check": "It is less than the weight, 588 N. That is why you feel lighter as a lift starts to go down."
+    },
+    {
+     "k": "graph",
+     "title": "The floor of a lift",
+     "t": "The person has mass 60 kg. Drag the acceleration, with up as positive. The weight never changes. At −9.8 the lift is in free fall and the floor does not push at all.",
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      -6,
+      8
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "acceleration upwards (m/s²)",
+       "min": -9.8,
+       "max": 5,
+       "step": 0.1,
+       "value": -1.5
+      }
+     ],
+     "curves": [
+      {
+       "px": "t",
+       "py": "0",
+       "t": [
+        -3,
+        3
+       ],
+       "label": "floor",
+       "color": "mute"
+      }
+     ],
+     "points": [
+      {
+       "x": "0",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "reaction R (N)",
+       "value": "60*(9.8+p)"
+      },
+      {
+       "label": "weight (N)",
+       "value": "588"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "60*(9.8+p)/130",
+       "label": "R"
+      },
+      {
+       "x": "0",
+       "y": "0",
+       "dx": "0",
+       "dy": "-588/130",
+       "label": "weight"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The tension in the lift cable is a force on the **lift**, not on the person. To find it, treat the lift and the person together as one object. If a 400 kg lift carries this person with the same acceleration, then $460g-T=460(1.5)$ and $T=3818$ N."
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "title": "Newton’s third law: forces between two objects",
+   "codes": [
+    "3.03h",
+    "3.03i"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Newton's third law",
+     "tex": "\\text{force of }A\\text{ on }B=-(\\text{force of }B\\text{ on }A)",
+     "t": "When two objects push or pull on each other, the two forces have the same size and opposite directions. Both are the same kind of force.",
+     "status": "learn"
+    },
+    {
+     "k": "text",
+     "t": "The two forces of a pair act on **different** objects. So they never appear together in one object’s diagram, and they never cancel in its equation. If a book presses on a table with 7 N, the table presses on the book with 7 N."
+    },
+    {
+     "k": "trap",
+     "wrong": "The weight and the normal reaction are a third law pair.",
+     "right": "They are two forces on the **same** object. They are equal only when they balance.",
+     "why": "The partner of the reaction is the object’s push on the floor. The partner of the weight is the object’s pull on the Earth."
+    },
+    {
+     "k": "text",
+     "t": "If objects move together, with no movement of one relative to the other, they have the same acceleration. You may then treat them as **one object** with their total mass. The forces between them are inside that object. They are a third law pair and add to zero, so leave them out."
+    },
+    {
+     "k": "example",
+     "title": "One block pushes another",
+     "q": "Blocks $A$ (6 kg) and $B$ (4 kg) touch each other on a smooth level surface. A horizontal force of 35 N pushes $A$ towards $B$. Find the force between the blocks.",
+     "start": "The blocks move together. Use both as one object for the acceleration. Then use $B$ alone, because the force between them is one of the forces on $B$.",
+     "lines": [
+      {
+       "w": "35=10a\\;\\Rightarrow\\;a=3.5",
+       "kind": "math",
+       "why": "Whole system. The force between the blocks is internal."
+      },
+      {
+       "w": "N=4\\times3.5=14\\text{ N}",
+       "kind": "math",
+       "why": "$B$ alone. The only horizontal force on it is the push from $A$."
+      }
+     ],
+     "answer": "14 N",
+     "check": "Check with $A$: $35-14=21=6\\times3.5$. The 35 N is not passed on whole to $B$."
+    },
+    {
+     "k": "example",
+     "title": "One object on top of another",
+     "q": "A 2 kg parcel lies on a 5 kg crate on the floor of a lift. The lift accelerates upwards at 1.2 m s⁻². Find the force of the crate on the parcel, and the force of the floor on the crate.",
+     "start": "The crate touches two things, so two forces act on it that you do not know. Start with the parcel, which touches only the crate.",
+     "lines": [
+      {
+       "w": "\\text{parcel: }N-2g=2(1.2)\\;\\Rightarrow\\;N=22\\text{ N}",
+       "kind": "math",
+       "why": "Up is positive."
+      },
+      {
+       "w": "\\text{both: }R-7g=7(1.2)\\;\\Rightarrow\\;R=77\\text{ N}",
+       "kind": "math",
+       "why": "Together as one object of mass 7 kg."
+      }
+     ],
+     "answer": "22 N upwards, and 77 N upwards",
+     "check": "The crate alone: $77-5g-22=6=5\\times1.2$. The parcel presses **down** on the crate with 22 N, by the third law."
+    }
+   ]
+  },
+  {
+   "id": "joined",
+   "title": "Objects joined in a line",
+   "codes": [
+    "3.03h",
+    "3.03k",
+    "3.03c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "A car pulls a trailer with a towbar. A string joins two particles. The two objects move together, so they have the same speed and the same size of acceleration. The bar or string pulls each end with the same force, the tension $T$."
+    },
+    {
+     "k": "text",
+     "t": "A string under tension pulls **both** ends towards its middle. So it pulls the trailer forwards and the car backwards. A string can only pull. A solid bar can also push, and then the force in it is called a thrust or compression."
+    },
+    {
+     "k": "steps",
+     "title": "Joined objects",
+     "items": [
+      "Draw a separate diagram for each object. Put $T$ on both, in opposite directions.",
+      "To find the acceleration, use the whole system: all outside forces and the total mass. Leave $T$ out.",
+      "To find $T$, use **one** object. Choose the one with fewer forces.",
+      "Check with the other object."
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Car and trailer",
+     "q": "A car of mass 1100 kg pulls a trailer of mass 700 kg along a level road. The driving force is 3400 N. The resistances are 400 N on the car and 300 N on the trailer. Find the acceleration and the tension in the towbar.",
+     "start": "The whole system gives $a$ without $T$. Then the trailer alone gives $T$.",
+     "lines": [
+      {
+       "w": "3400-400-300=1800a\\;\\Rightarrow\\;a=1.5\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Whole system: total mass 1800 kg."
+      },
+      {
+       "w": "T-300=700(1.5)",
+       "kind": "math",
+       "why": "Trailer alone. The driving force acts on the car, so it is not here."
+      },
+      {
+       "w": "T=1350\\text{ N}",
+       "kind": "math",
+       "why": "Add 300."
+      }
+     ],
+     "answer": "1.5 m s⁻² and 1350 N",
+     "check": "The car: $3400-400-1350=1650=1100\\times1.5$."
+    },
+    {
+     "k": "example",
+     "title": "Braking",
+     "q": "The same car and trailer now brake. The driving force is replaced by a braking force of 2900 N on the car, and the resistances are unchanged. Find the force in the towbar, and say whether it is a tension or a thrust.",
+     "start": "Keep forwards as positive and keep $T$ as a tension. If it is really a thrust, $T$ will come out negative.",
+     "lines": [
+      {
+       "w": "-2900-400-300=1800a\\;\\Rightarrow\\;a=-2",
+       "kind": "math",
+       "why": "Every horizontal force on the system acts backwards."
+      },
+      {
+       "w": "T-300=700(-2)",
+       "kind": "math",
+       "why": "Trailer alone, exactly as before."
+      },
+      {
+       "w": "T=-1100",
+       "kind": "math",
+       "why": "Negative: the bar pushes the trailer back."
+      }
+     ],
+     "answer": "A thrust of 1100 N",
+     "check": "The trailer’s own resistance could slow it at only $\\dfrac{300}{700}=0.43$ m s⁻². So the car must push back on it."
+    },
+    {
+     "k": "text",
+     "t": "Is $T$ just the driving force? No. It has only the trailer to move. With several carriages, the tension in each joint depends on everything **behind** that joint. So treat all the carriages behind it as one object."
+    },
+    {
+     "k": "example",
+     "title": "One hanging below another",
+     "q": "A vertical cable raises a 20 kg crate. A 5 kg box hangs from the crate on a light string. The tension in the cable is 275 N. Find the acceleration and the tension in the string.",
+     "start": "Whole system first. The string is inside it, so its tension does not appear.",
+     "lines": [
+      {
+       "w": "275-25g=25a\\;\\Rightarrow\\;a=\\frac{275-245}{25}=1.2\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Up is positive. Total mass 25 kg."
+      },
+      {
+       "w": "T-5g=5(1.2)\\;\\Rightarrow\\;T=55\\text{ N}",
+       "kind": "math",
+       "why": "The box alone. It has fewer forces."
+      }
+     ],
+     "answer": "1.2 m s⁻² upwards and 55 N",
+     "check": "The crate: the string pulls it **down**, so $275-20g-55=24=20\\times1.2$."
+    },
+    {
+     "k": "text",
+     "t": "The same method works when both objects are falling and each has its own air resistance. The string is only in tension if the lower object would fall faster on its own."
+    },
+    {
+     "k": "trap",
+     "wrong": "Including $T$ in the equation for the whole system.",
+     "right": "Leave it out, or write one equation for one object.",
+     "why": "It pulls one object forwards and the other backwards by the same amount, so it adds to zero."
+    }
+   ]
+  },
+  {
+   "id": "pulleys",
+   "title": "Strings over pulleys",
+   "codes": [
+    "3.03k",
+    "3.03c"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "Now the string passes over a pulley, so the two ends move in different directions. When one end goes down, the other comes up. The model says that the string is **light** and **inextensible** and that the pulley is **smooth**. These words give you two facts."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Word in the question",
+      "What it lets you say"
+     ],
+     "rows": [
+      [
+       "the string is inextensible (it does not stretch)",
+       "both objects have the same size of acceleration and the same speed"
+      ],
+      [
+       "the string is light, and the pulley is smooth",
+       "the tension is the same all along the string"
+      ]
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Two hanging particles",
+     "q": "Particles of mass 5 kg and 3 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the acceleration, the tension and the force on the pulley.",
+     "start": "The heavier particle goes down. For each particle, take its **own direction of motion** as positive. Then $a$ is positive in both equations.",
+     "lines": [
+      {
+       "w": "5\\text{ kg: }5g-T=5a",
+       "kind": "math",
+       "why": "Down is positive. The weight is with the motion."
+      },
+      {
+       "w": "3\\text{ kg: }T-3g=3a",
+       "kind": "math",
+       "why": "Up is positive. The tension is with the motion."
+      },
+      {
+       "w": "2g=8a\\;\\Rightarrow\\;a=2.45\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Add the equations. $T$ cancels."
+      },
+      {
+       "w": "T=3g+3(2.45)=36.75=36.8\\text{ N}",
+       "kind": "math",
+       "why": "Use the second equation."
+      },
+      {
+       "w": "2T=73.5\\text{ N, downwards}",
+       "kind": "math",
+       "why": "The string pulls down on the pulley on **both** sides."
+      }
+     ],
+     "answer": "2.45 m s⁻², 36.8 N and 73.5 N downwards",
+     "check": "$T$ lies between the two weights, 29.4 N and 49 N. It must, because one particle accelerates down and the other up."
+    },
+    {
+     "k": "trap",
+     "wrong": "Saying that $T=5g$, because the string holds up the 5 kg particle.",
+     "right": "Use $5g-T=5a$.",
+     "why": "$T=5g$ is true only if the particle is in equilibrium. Here it accelerates, so the forces do not balance."
+    },
+    {
+     "k": "graph",
+     "title": "Two masses over a pulley",
+     "t": "The left mass is 4 kg. Drag the right mass. The tension is always between the two weights. When the masses are equal, nothing accelerates.",
+     "x": [
+      -7,
+      7
+     ],
+     "y": [
+      -7,
+      6
+     ],
+     "params": [
+      {
+       "name": "m",
+       "label": "right mass (kg)",
+       "min": 2,
+       "max": 8,
+       "step": 0.1,
+       "value": 6
+      }
+     ],
+     "curves": [
+      {
+       "px": "1.5*cos(t)",
+       "py": "3.5+1.5*sin(t)",
+       "t": [
+        0,
+        6.2832
+       ],
+       "label": "",
+       "color": "mute"
+      },
+      {
+       "px": "-1.5",
+       "py": "t",
+       "t": [
+        0,
+        3.5
+       ],
+       "label": "",
+       "color": "ink"
+      },
+      {
+       "px": "1.5",
+       "py": "t",
+       "t": [
+        0,
+        3.5
+       ],
+       "label": "",
+       "color": "ink"
+      }
+     ],
+     "points": [
+      {
+       "x": "-1.5",
+       "y": "0",
+       "label": ""
+      },
+      {
+       "x": "1.5",
+       "y": "0",
+       "label": ""
+      }
+     ],
+     "read": [
+      {
+       "label": "tension (N)",
+       "value": "2*4*m*9.8/(4+m)"
+      },
+      {
+       "label": "acceleration, right mass down (m/s²)",
+       "value": "(m-4)*9.8/(m+4)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "-1.7",
+       "y": "0",
+       "dx": "0",
+       "dy": "2*4*m*9.8/(4+m)/18",
+       "label": "T"
+      },
+      {
+       "x": "1.7",
+       "y": "0",
+       "dx": "0",
+       "dy": "2*4*m*9.8/(4+m)/18",
+       "label": "T"
+      },
+      {
+       "x": "-1.5",
+       "y": "0",
+       "dx": "0",
+       "dy": "-39.2/18",
+       "label": "39.2 N"
+      },
+      {
+       "x": "1.5",
+       "y": "0",
+       "dx": "0",
+       "dy": "-m*9.8/18",
+       "label": "weight"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "One on a table, one hanging",
+     "q": "A 4 kg block lies on a rough level table. A light string from it passes over a smooth pulley at the edge and holds a 2 kg particle. The friction on the block is 5 N. Find the acceleration and the tension after release.",
+     "start": "The block moves horizontally and the particle moves down. Write one equation for each, along its own motion. The block’s weight is vertical, so it does not pull the block along.",
+     "lines": [
+      {
+       "w": "\\text{block: }T-5=4a",
+       "kind": "math",
+       "why": "Horizontally. Its weight and reaction balance."
+      },
+      {
+       "w": "\\text{particle: }2g-T=2a",
+       "kind": "math",
+       "why": "Vertically, down positive."
+      },
+      {
+       "w": "2g-5=6a\\;\\Rightarrow\\;a=2.433\\ldots=2.43\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Add them."
+      },
+      {
+       "w": "T=5+4(2.433\\ldots)=14.7\\text{ N}",
+       "kind": "math",
+       "why": "Use the unrounded value."
+      }
+     ],
+     "answer": "2.43 m s⁻² and 14.7 N",
+     "check": "$T$ is less than $2g=19.6$ N, so the particle does accelerate downwards."
+    },
+    {
+     "k": "text",
+     "t": "If the question already gives you $a$, one equation is enough. Use the particle with fewer forces. In a “show that”, write the full equation with letters first, then the numbers, then the unrounded result."
+    },
+    {
+     "k": "example",
+     "title": "Three objects, two strings",
+     "q": "A 4 kg block lies on a smooth level table. A string from its left side goes over a smooth pulley to a hanging 5 kg particle. A string from its right side goes over another smooth pulley to a hanging 1 kg particle. Find the acceleration and both tensions.",
+     "start": "There are two strings, so there are two tensions, $T_1$ and $T_2$. The 5 kg particle goes down, the block moves left and the 1 kg particle goes up.",
+     "lines": [
+      {
+       "w": "5g-T_1=5a",
+       "kind": "math",
+       "why": "The 5 kg particle."
+      },
+      {
+       "w": "T_1-T_2=4a",
+       "kind": "math",
+       "why": "The block, with left positive."
+      },
+      {
+       "w": "T_2-g=a",
+       "kind": "math",
+       "why": "The 1 kg particle. Its weight is $1g$."
+      },
+      {
+       "w": "4g=10a\\;\\Rightarrow\\;a=3.92\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Add all three. Both tensions cancel."
+      },
+      {
+       "w": "T_1=5(9.8-3.92)=29.4\\text{ N},\\quad T_2=9.8+3.92=13.7\\text{ N}",
+       "kind": "math",
+       "why": "Put $a$ back."
+      }
+     ],
+     "answer": "3.92 m s⁻², 29.4 N and 13.7 N",
+     "check": "The block: $29.4-13.72=15.68=4\\times3.92$."
+    },
+    {
+     "k": "derive",
+     "title": "The same thing with letters: masses $M$ and $m$, with $M>m$",
+     "lines": [
+      {
+       "w": "Mg-T=Ma,\\qquad T-mg=ma",
+       "kind": "math",
+       "why": "One equation each, along the motion."
+      },
+      {
+       "w": "(M-m)g=(M+m)a\\;\\Rightarrow\\;a=\\frac{(M-m)g}{M+m}",
+       "kind": "math",
+       "why": "Add them and divide."
+      },
+      {
+       "w": "T=mg+ma=\\frac{mg(M+m)+mg(M-m)}{M+m}",
+       "kind": "math",
+       "why": "Put $a$ into the second equation, over one denominator."
+      },
+      {
+       "w": "T=\\frac{2Mmg}{M+m}",
+       "kind": "math",
+       "why": "The $m^2g$ terms cancel."
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Do not learn these two results. Learn to get them. If the answer is wanted \"in terms of $g$\", leave $g$ as a letter and do not put 9.8."
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "title": "When the string goes slack or breaks",
+   "codes": [
+    "3.03k",
+    "3.03f"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "The forces can change part of the way through. A particle lands, a string breaks or a towbar comes loose. Then the old acceleration stops being true. Work out the first stage, find the speed at the change, and start again with a new force diagram."
+    },
+    {
+     "k": "example",
+     "title": "The heavier particle lands",
+     "q": "In the example with 5 kg and 3 kg, the 5 kg particle starts 1 m above the floor and does not bounce. The 3 kg particle does not reach the pulley. Find how far the 3 kg particle rises altogether.",
+     "start": "There are two stages. While the string is tight, $a=2.45$. After the 5 kg particle lands the string is slack, so the tension is 0. The 3 kg particle then moves freely under gravity.",
+     "lines": [
+      {
+       "w": "v^2=0+2(2.45)(1)=4.9",
+       "kind": "math",
+       "why": "Stage 1: both particles travel 1 m."
+      },
+      {
+       "w": "0=4.9-2(9.8)h\\;\\Rightarrow\\;h=0.25",
+       "kind": "math",
+       "why": "Stage 2: it is still moving up, and its acceleration is $-g$."
+      },
+      {
+       "w": "1+0.25=1.25\\text{ m}",
+       "kind": "math",
+       "why": "Add the two distances."
+      }
+     ],
+     "answer": "1.25 m",
+     "check": "It must keep rising after the landing, because it has a speed of 2.21 m s⁻¹ then."
+    },
+    {
+     "k": "trap",
+     "wrong": "Saying that the 3 kg particle stops when the 5 kg particle lands.",
+     "right": "It keeps the speed it had, and slows down under gravity.",
+     "why": "Nothing pulls it down suddenly. A slack string exerts no force."
+    },
+    {
+     "k": "example",
+     "title": "A block that slides on",
+     "q": "In the example with the 4 kg block and 5 N of friction, the hanging particle reaches the floor after falling 0.6 m. Find how far the block slides altogether, if it does not reach the pulley.",
+     "start": "Once the string is slack, friction is the only horizontal force on the block. So it slows down with a new acceleration.",
+     "lines": [
+      {
+       "w": "v^2=2(2.433\\ldots)(0.6)=2.92",
+       "kind": "math",
+       "why": "Stage 1."
+      },
+      {
+       "w": "-5=4a\\;\\Rightarrow\\;a=-1.25",
+       "kind": "math",
+       "why": "Stage 2: a new diagram and a new acceleration."
+      },
+      {
+       "w": "0=2.92-2(1.25)d\\;\\Rightarrow\\;d=1.168",
+       "kind": "math",
+       "why": "It stops."
+      },
+      {
+       "w": "0.6+1.168=1.77\\text{ m}",
+       "kind": "math",
+       "why": "Add the two stages."
+      }
+     ],
+     "answer": "1.77 m",
+     "check": "On a smooth table it would carry on at constant speed, because no horizontal force would act."
+    },
+    {
+     "k": "example",
+     "title": "A string breaks",
+     "q": "A load of 6 kg rises on a vertical string with constant acceleration 0.5 m s⁻², starting from rest on the ground. After 4 s the string breaks. Find the time from then until the load hits the ground.",
+     "start": "At the break the load is already moving up, and it is above the ground. After the break only its weight acts.",
+     "lines": [
+      {
+       "w": "v=0.5(4)=2,\\qquad s=\\tfrac12(0.5)(4^2)=4",
+       "kind": "math",
+       "why": "Speed and height when the string breaks."
+      },
+      {
+       "w": "-4=2t-4.9t^2",
+       "kind": "math",
+       "why": "Up is positive, and the ground is 4 m below."
+      },
+      {
+       "w": "t=\\frac{2+\\sqrt{4+78.4}}{9.8}=1.13\\text{ s}",
+       "kind": "math",
+       "why": "Solve $4.9t^2-2t-4=0$ and take the positive root."
+      }
+     ],
+     "answer": "1.13 s",
+     "check": "Dropped from rest at 4 m it would take 0.904 s. This load goes up first, so it takes longer."
+    },
+    {
+     "k": "text",
+     "t": "When a string goes slack or breaks, find every force that depended on it again. The pulley no longer has $2T$ pulling it down. A block that was partly held up by the string now presses harder on the floor."
+    }
+   ]
+  },
+  {
+   "id": "vectors",
+   "title": "F = ma with vectors",
+   "codes": [
+    "3.03d"
+   ],
+   "blocks": [
+    {
+     "k": "text",
+     "t": "If the forces are given with $\\mathbf i$ and $\\mathbf j$, or as columns, add them as vectors. Newton’s second law then holds in each direction at once."
+    },
+    {
+     "k": "result",
+     "name": "Newton's second law with vectors",
+     "tex": "\\mathbf F=m\\mathbf a",
+     "t": "$\\mathbf F$ is the sum of all the forces. The acceleration is always in the direction of the resultant force. The velocity need not be.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "Two forces and an acceleration",
+     "q": "Forces $(7\\mathbf i-2\\mathbf j)$ N and $(-\\mathbf i+6\\mathbf j)$ N are the only forces on a 2 kg particle. Find its acceleration and the magnitude of the acceleration.",
+     "start": "Add the forces to get the resultant. Then divide by the mass.",
+     "lines": [
+      {
+       "w": "\\mathbf F=6\\mathbf i+4\\mathbf j",
+       "kind": "math",
+       "why": "Add the $\\mathbf i$ parts and the $\\mathbf j$ parts."
+      },
+      {
+       "w": "\\mathbf a=\\tfrac12(6\\mathbf i+4\\mathbf j)=3\\mathbf i+2\\mathbf j",
+       "kind": "math",
+       "why": "Divide both parts by the mass."
+      },
+      {
+       "w": "|\\mathbf a|=\\sqrt{3^2+2^2}=3.61\\text{ m s}^{-2}",
+       "kind": "math",
+       "why": "Pythagoras."
+      }
+     ],
+     "answer": "$(3\\mathbf i+2\\mathbf j)$ m s⁻², with magnitude 3.61 m s⁻²",
+     "check": "Sizes agree too: $|\\mathbf F|=\\sqrt{52}=2\\times3.61$."
+    },
+    {
+     "k": "text",
+     "t": "**Does the weight count?** Look at what $\\mathbf i$ and $\\mathbf j$ mean. If both are horizontal, the weight is balanced by the floor and stays out. If $\\mathbf j$ is vertical and the question says gravity acts, add the weight as a force: $\\begin{pmatrix}0\\\\-mg\\end{pmatrix}$."
+    },
+    {
+     "k": "example",
+     "title": "With gravity",
+     "q": "A 2 kg drone moves in a vertical plane, with $\\mathbf j$ upwards. Its rotors exert a force $(3\\mathbf i+25.6\\mathbf j)$ N. Find its acceleration.",
+     "start": "Two forces act: the force of the rotors, and the weight.",
+     "lines": [
+      {
+       "w": "\\text{weight}=-2(9.8)\\mathbf j=-19.6\\mathbf j",
+       "kind": "math",
+       "why": "A force in newtons. Multiply $g$ by the mass."
+      },
+      {
+       "w": "(3\\mathbf i+25.6\\mathbf j)-19.6\\mathbf j=2\\mathbf a",
+       "kind": "math",
+       "why": "Resultant equals mass times acceleration."
+      },
+      {
+       "w": "\\mathbf a=\\tfrac12(3\\mathbf i+6\\mathbf j)=1.5\\mathbf i+3\\mathbf j",
+       "kind": "math",
+       "why": "Divide both parts by 2."
+      }
+     ],
+     "answer": "$(1.5\\mathbf i+3\\mathbf j)$ m s⁻²",
+     "check": "To hover, the rotors would need exactly $19.6\\mathbf j$ N."
+    },
+    {
+     "k": "trap",
+     "wrong": "Adding $-9.8\\mathbf j$ to the forces.",
+     "right": "Add $-9.8m\\,\\mathbf j$.",
+     "why": "$-9.8\\mathbf j$ is an acceleration, not a force. Multiply by the mass before you add it to forces."
+    },
+    {
+     "k": "example",
+     "title": "Unknowns in a force",
+     "q": "Horizontal forces $(4\\mathbf i+p\\mathbf j)$ N and $(2q\\mathbf i-3\\mathbf j)$ N act on a 5 kg particle. Its acceleration is $(2\\mathbf i-\\mathbf j)$ m s⁻². Find $p$ and $q$.",
+     "start": "Add the forces, set them equal to $5\\mathbf a$, and match the two parts.",
+     "lines": [
+      {
+       "w": "(4+2q)\\mathbf i+(p-3)\\mathbf j=5(2\\mathbf i-\\mathbf j)=10\\mathbf i-5\\mathbf j",
+       "kind": "math",
+       "why": "Copy the letters with care: the second force has $2q$, not $q$."
+      },
+      {
+       "w": "4+2q=10\\;\\Rightarrow\\;q=3",
+       "kind": "math",
+       "why": "Two vectors are equal only if their $\\mathbf i$ parts are equal."
+      },
+      {
+       "w": "p-3=-5\\;\\Rightarrow\\;p=-2",
+       "kind": "math",
+       "why": "And their $\\mathbf j$ parts."
+      }
+     ],
+     "answer": "$p=-2$, $q=3$",
+     "check": "The forces are $4\\mathbf i-2\\mathbf j$ and $6\\mathbf i-3\\mathbf j$, with sum $10\\mathbf i-5\\mathbf j$."
+    },
+    {
+     "k": "text",
+     "t": "If you know only the **size** of the acceleration or the force, use sizes: $|\\mathbf F|=m|\\mathbf a|$. For example, suppose a force $(8\\mathbf i-6\\mathbf j)$ N gives an acceleration of size 4 m s⁻². The force has size 10 N, so $10=4m$ and $m=2.5$ kg."
+    },
+    {
+     "k": "text",
+     "t": "If you know only the **direction** of the resultant, set it equal to $k$ times a vector in that direction. Then remove $k$. Suppose $(5+p)\\mathbf i+q\\mathbf j$ is parallel to $\\mathbf i-2\\mathbf j$. Then $5+p=k$ and $q=-2k$, so $q=-2(5+p)$."
+    },
+    {
+     "k": "example",
+     "title": "On to the motion",
+     "q": "A 0.5 kg particle starts from rest at the point $\\mathbf i+2\\mathbf j$ (in metres). A constant resultant force $(2\\mathbf i-3\\mathbf j)$ N acts on it. Find its position after 3 s.",
+     "start": "The force is constant, so the acceleration is constant. Use the vector formulae from the last page.",
+     "lines": [
+      {
+       "w": "\\mathbf a=\\frac{2\\mathbf i-3\\mathbf j}{0.5}=4\\mathbf i-6\\mathbf j",
+       "kind": "math",
+       "why": "Dividing by 0.5 doubles both parts."
+      },
+      {
+       "w": "\\mathbf s=\\tfrac12(4\\mathbf i-6\\mathbf j)(3^2)=18\\mathbf i-27\\mathbf j",
+       "kind": "math",
+       "why": "$\\mathbf s=\\mathbf ut+\\tfrac12\\mathbf at^2$ with $\\mathbf u=\\mathbf 0$."
+      },
+      {
+       "w": "\\mathbf r=(\\mathbf i+2\\mathbf j)+(18\\mathbf i-27\\mathbf j)=19\\mathbf i-25\\mathbf j",
+       "kind": "math",
+       "why": "Add the starting position."
+      }
+     ],
+     "answer": "$(19\\mathbf i-25\\mathbf j)$ m",
+     "check": "It started from rest, so it moves in the direction of the force."
+    },
+    {
+     "k": "example",
+     "title": "When things change with time",
+     "q": "A 0.4 kg particle has velocity $\\mathbf v=(3t^2-t)\\mathbf i+(8-4t)\\mathbf j$ m s⁻¹. Find the magnitude of the resultant force on it when $t=2$.",
+     "start": "Force comes from acceleration, and acceleration is the derivative of velocity.",
+     "lines": [
+      {
+       "w": "\\mathbf a=(6t-1)\\mathbf i-4\\mathbf j",
+       "kind": "math",
+       "why": "Differentiate each part."
+      },
+      {
+       "w": "t=2:\\ \\mathbf F=0.4(11\\mathbf i-4\\mathbf j)=4.4\\mathbf i-1.6\\mathbf j",
+       "kind": "math",
+       "why": "Multiply both parts by the mass."
+      },
+      {
+       "w": "|\\mathbf F|=\\sqrt{4.4^2+1.6^2}=4.68\\text{ N}",
+       "kind": "math",
+       "why": "Pythagoras."
+      }
+     ],
+     "answer": "4.68 N",
+     "check": "The same as $0.4\\times\\sqrt{11^2+4^2}=0.4\\times11.7$."
+    },
+    {
+     "k": "example",
+     "title": "From a changing force back to velocity",
+     "q": "A 2 kg particle starts from rest. At time $t$ the resultant force on it is $(6t\\mathbf i-4\\mathbf j)$ N. Find its speed at the moment, after the start, when it is moving in the direction of $3\\mathbf i-4\\mathbf j$.",
+     "start": "The force changes with $t$, so the constant acceleration formulae are not allowed. Divide by the mass, then integrate.",
+     "lines": [
+      {
+       "w": "\\mathbf a=3t\\mathbf i-2\\mathbf j",
+       "kind": "math",
+       "why": "Divide both parts by 2."
+      },
+      {
+       "w": "\\mathbf v=\\tfrac32t^2\\mathbf i-2t\\mathbf j",
+       "kind": "math",
+       "why": "Integrate. The constant vector is zero, because $\\mathbf v=\\mathbf 0$ at $t=0$."
+      },
+      {
+       "w": "\\tfrac32t^2=3k,\\quad-2t=-4k\\;\\Rightarrow\\;t=2k,\\ \\tfrac12t^2=k",
+       "kind": "math",
+       "why": "Direction of motion is the direction of $\\mathbf v$."
+      },
+      {
+       "w": "\\tfrac12t^2=\\tfrac12t\\;\\Rightarrow\\;t=1",
+       "kind": "math",
+       "why": "Reject $t=0$, when it is at rest."
+      },
+      {
+       "w": "\\mathbf v=1.5\\mathbf i-2\\mathbf j,\\quad\\text{speed}=2.5\\text{ m s}^{-1}",
+       "kind": "math",
+       "why": "$k=\\tfrac12$ is positive, so the direction is right."
+      }
+     ],
+     "answer": "2.5 m s⁻¹",
+     "check": "Use $\\mathbf v$ and not $\\mathbf F$ for the direction. At $t=1$ the force is $6\\mathbf i-4\\mathbf j$, which points a different way."
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "title": "Equilibrium in two dimensions",
+   "codes": [
+    "3.03n",
+    "3.03b"
+   ],
+   "blocks": [
+    {
+     "k": "result",
+     "name": "Equilibrium",
+     "tex": "\\mathbf F_1+\\mathbf F_2+\\mathbf F_3+\\cdots=\\mathbf 0",
+     "t": "The $\\mathbf i$ parts add to zero, and the $\\mathbf j$ parts add to zero.",
+     "status": "learn"
+    },
+    {
+     "k": "example",
+     "title": "The missing force",
+     "q": "Forces $(5\\mathbf i-3\\mathbf j)$ N, $(-2\\mathbf i+8\\mathbf j)$ N and $\\mathbf P$ keep a particle in equilibrium. Find $\\mathbf P$ and its magnitude.",
+     "start": "The three forces add to zero. So $\\mathbf P$ must cancel the sum of the other two.",
+     "lines": [
+      {
+       "w": "(5\\mathbf i-3\\mathbf j)+(-2\\mathbf i+8\\mathbf j)=3\\mathbf i+5\\mathbf j",
+       "kind": "math",
+       "why": "The resultant of the two known forces."
+      },
+      {
+       "w": "\\mathbf P=-3\\mathbf i-5\\mathbf j",
+       "kind": "math",
+       "why": "Equal and opposite."
+      },
+      {
+       "w": "|\\mathbf P|=\\sqrt{34}=5.83\\text{ N}",
+       "kind": "math",
+       "why": "Pythagoras."
+      }
+     ],
+     "answer": "$(-3\\mathbf i-5\\mathbf j)$ N, of magnitude 5.83 N",
+     "check": "If $\\mathbf P$ is now removed, the resultant is $3\\mathbf i+5\\mathbf j$. The particle accelerates the opposite way to $\\mathbf P$."
+    },
+    {
+     "k": "graph",
+     "title": "Three forces that balance",
+     "t": "The first two arrows are the known forces. Drag the end of the first one. The third force always cancels their sum, so the three arrows drawn nose to tail close up into a triangle.",
+     "x": [
+      -7,
+      9
+     ],
+     "y": [
+      -6,
+      7
+     ],
+     "params": [
+      {
+       "name": "p",
+       "label": "i part of the first force (N)",
+       "min": 1,
+       "max": 6,
+       "step": 0.1,
+       "value": 4
+      },
+      {
+       "name": "q",
+       "label": "j part of the first force (N)",
+       "min": -2,
+       "max": 3,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "curves": [],
+     "points": [
+      {
+       "x": "-3",
+       "y": "-2",
+       "label": "start"
+      }
+     ],
+     "read": [
+      {
+       "label": "third force, i part (N)",
+       "value": "1-p"
+      },
+      {
+       "label": "third force, j part (N)",
+       "value": "-4-q"
+      },
+      {
+       "label": "size of the third force (N)",
+       "value": "sqrt((p-1)^2+(q+4)^2)"
+      }
+     ],
+     "arrows": [
+      {
+       "x": "-3",
+       "y": "-2",
+       "dx": "p",
+       "dy": "q",
+       "label": "first"
+      },
+      {
+       "x": "p-3",
+       "y": "q-2",
+       "dx": "-1",
+       "dy": "4",
+       "label": "second"
+      },
+      {
+       "x": "p-4",
+       "y": "q+2",
+       "dx": "1-p",
+       "dy": "-4-q",
+       "label": "third"
+      }
+     ]
+    },
+    {
+     "k": "example",
+     "title": "Forces at right angles, with a bearing",
+     "q": "A particle on a smooth level table is pulled by 12 N due east and 5 N due north. Find the magnitude and bearing of the third horizontal force that keeps it at rest.",
+     "start": "Find the resultant of the two forces. The third force has the same size and points the opposite way.",
+     "lines": [
+      {
+       "w": "\\sqrt{12^2+5^2}=13\\text{ N}",
+       "kind": "math",
+       "why": "The size of the resultant, and so of the third force."
+      },
+      {
+       "w": "\\tan\\alpha=\\frac{12}{5}\\;\\Rightarrow\\;\\alpha=67.4^\\circ",
+       "kind": "math",
+       "why": "The bearing of the resultant, measured from north towards east."
+      },
+      {
+       "w": "67.4^\\circ+180^\\circ=247^\\circ",
+       "kind": "math",
+       "why": "The opposite direction. If the first bearing were 180° or more, you would subtract 180°."
+      }
+     ],
+     "answer": "13 N on a bearing of $247^\\circ$",
+     "check": "It must point west and south, which is between $180^\\circ$ and $270^\\circ$."
+    },
+    {
+     "k": "example",
+     "title": "Balanced at one moment",
+     "q": "At time $t$ the forces on a particle are $(t^2-5t)\\mathbf i+(3t-1)\\mathbf j$ and $6\\mathbf i-5\\mathbf j$. Find when it is in equilibrium.",
+     "start": "Both parts of the sum must be zero at the **same** time. Solve the easier one, and test the other.",
+     "lines": [
+      {
+       "w": "\\mathbf j:\\ 3t-6=0\\;\\Rightarrow\\;t=2",
+       "kind": "math",
+       "why": "The linear equation is quicker, and it gives only one time to test."
+      },
+      {
+       "w": "\\mathbf i:\\ 2^2-5(2)+6=0",
+       "kind": "math",
+       "why": "It works, so $t=2$ is the answer."
+      }
+     ],
+     "answer": "$t=2$",
+     "check": "The $\\mathbf i$ part is also zero at $t=3$, but then the $\\mathbf j$ part is 3. So $t=3$ is not an answer."
+    },
+    {
+     "k": "example",
+     "title": "Strings, pulleys and equilibrium",
+     "q": "An 8 kg block rests on the floor. A light string goes straight up from it, over a smooth pulley, and holds a 5 kg particle that hangs at rest. Find the normal reaction on the block.",
+     "start": "Start with the object that has fewer forces, which is the hanging particle.",
+     "lines": [
+      {
+       "w": "\\text{particle: }T=5g=49\\text{ N}",
+       "kind": "math",
+       "why": "It is at rest, so the tension equals its weight. That is true here and false when it accelerates."
+      },
+      {
+       "w": "\\text{block: }R+T=8g\\;\\Rightarrow\\;R=78.4-49=29.4\\text{ N}",
+       "kind": "math",
+       "why": "Two forces up and one down."
+      }
+     ],
+     "answer": "29.4 N",
+     "check": "It is positive, so the block really is on the floor. With a hanging mass of more than 8 kg it would lift off."
+    },
+    {
+     "k": "example",
+     "title": "Friction from equilibrium",
+     "q": "A block at rest on a rough level table has a string at each end. The left string goes over a smooth pulley to a hanging 3 kg particle, and the right string to a hanging 5 kg particle. Everything is at rest. Find the friction on the block.",
+     "start": "Each particle gives the tension in its own string. Then balance the block horizontally.",
+     "lines": [
+      {
+       "w": "T_1=3g=29.4,\\qquad T_2=5g=49",
+       "kind": "math",
+       "why": "Two strings, two tensions."
+      },
+      {
+       "w": "F+29.4=49\\;\\Rightarrow\\;F=19.6\\text{ N, to the left}",
+       "kind": "math",
+       "why": "The right string pulls harder, so friction helps the left one."
+      }
+     ],
+     "answer": "19.6 N to the left",
+     "check": "The mass of the block is not needed."
+    },
+    {
+     "k": "text",
+     "t": "If a force is at an angle, split it into a horizontal part and a vertical part before you balance. The Slopes and friction page teaches that. The balancing itself is the same as here."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Modelling words, and how good the model is",
+   "codes": [
+    "3.03j",
+    "3.03g"
+   ],
+   "blocks": [
+    {
+     "k": "table",
+     "head": [
+      "Word",
+      "What it assumes",
+      "What it lets you do"
+     ],
+     "rows": [
+      [
+       "particle",
+       "the size and shape do not matter",
+       "all forces act at one point, and it does not turn"
+      ],
+      [
+       "light (string, rod, pulley)",
+       "it has no mass",
+       "the tension is the same all along the string"
+      ],
+      [
+       "inextensible",
+       "the string does not stretch",
+       "joined objects have the same speed and acceleration"
+      ],
+      [
+       "smooth (surface)",
+       "there is no friction",
+       "the only force from the surface is the normal reaction"
+      ],
+      [
+       "smooth (pulley, peg)",
+       "there is no friction at the pulley",
+       "the tension is the same on both sides"
+      ],
+      [
+       "rough",
+       "there may be friction",
+       "include $F$ along the surface"
+      ],
+      [
+       "rigid rod",
+       "it does not bend or change length",
+       "it can push as well as pull"
+      ]
+     ]
+    },
+    {
+     "k": "text",
+     "t": "No real surface is perfectly smooth. The model works well for ice or a polished surface, and badly for carpet. With friction added, a sliding object would accelerate less. So a value found from the smooth model is too large."
+    },
+    {
+     "k": "text",
+     "t": "Questions ask what an assumption lets you do, whether it is reasonable, or how to improve the model. Answer in one sentence about **this** situation. To improve a model, name one thing that was left out and put it in."
+    },
+    {
+     "k": "trap",
+     "wrong": "“Light means that the string does not stretch.”",
+     "right": "Light means no mass. Inextensible means no stretching.",
+     "why": "Each word has one job. If you swap them, the mark is lost."
+    },
+    {
+     "k": "trap",
+     "wrong": "“The string is inextensible, so the tension is the same on both sides.”",
+     "right": "“The string is inextensible, so both particles have the same acceleration.”",
+     "why": "Equal tension comes from the light string and the smooth pulley."
+    },
+    {
+     "k": "text",
+     "t": "If the string had mass, the tension would change along its length. If it could stretch, the two accelerations could differ. If the pulley were rough or heavy, the tensions on its two sides would differ. In all three cases the equations on this page would no longer hold."
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "patterns": [
+   {
+    "name": "Complete the force diagram",
+    "asked": "A picture shows some of the forces. Add the missing ones, or name them.",
+    "do": [
+     "List what touches the object, and add the weight.",
+     "Weight straight down, reaction at right angles to the surface, friction along it against sliding.",
+     "Label every arrow. Add no components and no extra forces."
+    ],
+    "refs": [
+     "p3-jun2023 9(a)",
+     "p3-nov2021 10(a)"
+    ]
+   },
+   {
+    "name": "One object of a joined pair",
+    "asked": "Use $F=ma$ on a hanging or falling particle to find the tension, the acceleration or a resistance.",
+    "do": [
+     "Choose the object in the question and list only its forces.",
+     "Take the direction of its acceleration as positive.",
+     "Weight goes on the force side as $mg$. Mass goes on the other side as $m$.",
+     "For the other object, use the value you have just found."
+    ],
+    "refs": [
+     "p3-jun2022 10(a)",
+     "p3-jun2025 8(a)",
+     "p3-jun2025 8(b)",
+     "p3-nov2020 9(b)",
+     "p3-jun2019 9(b)"
+    ]
+   },
+   {
+    "name": "Vector forces and acceleration",
+    "asked": "Forces are given as vectors. Find the acceleration, a missing force, letters in a force, or the mass.",
+    "do": [
+     "Add all the forces, and add the weight if gravity acts in the plane.",
+     "Set the sum equal to $m\\mathbf a$ and match the parts.",
+     "If only a size is known, use $|\\mathbf F|=m|\\mathbf a|$.",
+     "If only a direction is known, use $k$ times a vector in that direction."
+    ],
+    "refs": [
+     "p3-jun2018 8(i)",
+     "p3-jun2025 7(a)",
+     "p3-jun2023 10(a)",
+     "p3-jun2023 10(b)"
+    ]
+   },
+   {
+    "name": "Force with calculus",
+    "asked": "The velocity or the force depends on $t$.",
+    "do": [
+     "From velocity to force: differentiate, then multiply by the mass.",
+     "From force to velocity: divide by the mass, then integrate with a constant vector.",
+     "Use $\\mathbf v$ for the direction of motion."
+    ],
+    "refs": [
+     "p3-jun2019 10(a)",
+     "p3-jun2022 12(c)",
+     "p3-specimen 11(b)",
+     "p3-nov2021 13(b)"
+    ]
+   },
+   {
+    "name": "Equilibrium of vector forces",
+    "asked": "Find the force that balances the others, or the time when the forces balance.",
+    "do": [
+     "The sum of the forces is zero, in both parts.",
+     "The missing force is equal and opposite to the resultant of the rest.",
+     "On a bearing, opposite is 180° different."
+    ],
+    "refs": [
+     "p3-jun2024 9(b)",
+     "p3-nov2021 13(a)"
+    ]
+   },
+   {
+    "name": "Balance each direction",
+    "asked": "An object is at rest under several forces, perhaps with a string over a pulley or on supports.",
+    "do": [
+     "Start with the object that has fewest forces.",
+     "Horizontal forces balance. Vertical forces balance.",
+     "Split sloping forces into parts first (Slopes and friction page)."
+    ],
+    "refs": [
+     "p3-jun2018 9(i)",
+     "p3-jun2022 8",
+     "p3-jun2024 10(a)",
+     "p3-jun2024 10(b)"
+    ]
+   },
+   {
+    "name": "Forces in longer questions",
+    "asked": "A weight, a third law pair or a modelling word is one step in a question on friction or moments.",
+    "do": [
+     "Write the weight as $mg$ before you use it.",
+     "Turn a third law force round when you move to the other object.",
+     "The rest comes from the Slopes and friction page and the Moments page."
+    ],
+    "refs": [
+     "p3-jun2022 10(c)",
+     "p3-jun2019 11(a)",
+     "p3-jun2019 11(d)",
+     "p3-jun2025 10(a)"
+    ]
+   }
+  ],
+  "wording": [
+   {
+    "for": "why the acceleration is the same for both particles",
+    "write": "The string is inextensible, so both particles move with the same acceleration.",
+    "why": "The property of the string must be named."
+   },
+   {
+    "for": "why the tension is the same on both sides",
+    "write": "The string is light and the pulley is smooth, so the tension is the same throughout the string.",
+    "why": "These two words, and not “inextensible”, give equal tension."
+   },
+   {
+    "for": "what “smooth” allows you to assume",
+    "write": "There is no friction between the block and the table.",
+    "why": "Say which surfaces you mean."
+   },
+   {
+    "for": "why forces balance",
+    "write": "The box moves at constant velocity, so the resultant force on it is zero.",
+    "why": "It links the motion to the forces, by Newton’s first law."
+   },
+   {
+    "for": "an improvement to the model",
+    "write": "Include friction between the block and the table.",
+    "why": "Name one missing feature of this situation. “Make it more realistic” says nothing."
+   },
+   {
+    "for": "what happens when contact is lost",
+    "write": "The normal reaction is zero, so the block is no longer in contact with the floor.",
+    "why": "$R=0$ is the condition."
+   },
+   {
+    "for": "why the string goes slack",
+    "write": "When $A$ hits the ground it stops, but $B$ is still moving up. So the string is no longer taut and the tension is zero.",
+    "why": "It gives the cause and the effect on $T$."
+   },
+   {
+    "for": "whether a towbar force is a tension or a thrust",
+    "write": "$T$ is negative, so the force in the towbar is a thrust of 1100 N.",
+    "why": "It explains the sign and gives a positive size."
+   },
+   {
+    "for": "the direction of the force that balances",
+    "write": "$\\mathbf F$ has magnitude 13 N and acts on a bearing of $247^\\circ$, opposite to the resultant.",
+    "why": "A force needs a size and a direction."
+   }
+  ],
+  "mistakes": [
+   {
+    "slip": "Leaving the weight out.",
+    "fix": "List the forces before you write the equation. If the motion is vertical, the weight is in it.",
+    "refs": [
+     "p3-jun2018 8(i)",
+     "p3-jun2025 8(a)"
+    ]
+   },
+   {
+    "slip": "Adding $-9.8$ to the forces as if it were a force.",
+    "fix": "Multiply by the mass first.",
+    "refs": [
+     "p3-jun2018 8(i)"
+    ]
+   },
+   {
+    "slip": "Including the weight when all the motion is horizontal.",
+    "fix": "Leave it out. It is balanced by the reaction.",
+    "refs": [
+     "p3-jun2025 7(a)"
+    ]
+   },
+   {
+    "slip": "Writing the mass where the weight belongs, such as $2.5-T$.",
+    "fix": "Weight is $mg$: write $2.5g-T$.",
+    "refs": [
+     "p3-nov2020 9(b)"
+    ]
+   },
+   {
+    "slip": "Using the weight on the $ma$ side.",
+    "fix": "The right side has the mass only.",
+    "refs": [
+     "p3-jun2022 10(a)"
+    ]
+   },
+   {
+    "slip": "Taking the forces one way as positive and the acceleration the other way.",
+    "fix": "Choose one positive direction and use it for both sides.",
+    "refs": [
+     "p3-jun2025 8(a)"
+    ]
+   },
+   {
+    "slip": "Including the tension in the equation for the whole system.",
+    "fix": "Leave it out, or use one object alone.",
+    "refs": [
+     "p3-jun2025 8(b)"
+    ]
+   },
+   {
+    "slip": "Drawing the reaction vertically on a slope, or adding components to the diagram.",
+    "fix": "Draw it at right angles to the surface. Draw each real force once.",
+    "refs": [
+     "p3-jun2023 9(a)",
+     "p3-nov2021 10(a)"
+    ]
+   },
+   {
+    "slip": "Misreading a letter in a vector, such as $3b$ as $b$.",
+    "fix": "Copy the vector out again and check it against the question.",
+    "refs": [
+     "p3-jun2025 7(a)"
+    ]
+   },
+   {
+    "slip": "Leaving out the mass, or multiplying only one part by it.",
+    "fix": "Use brackets: $m(x\\mathbf i+y\\mathbf j)$.",
+    "refs": [
+     "p3-jun2019 10(a)"
+    ]
+   },
+   {
+    "slip": "Using the position or the force for the direction of motion.",
+    "fix": "Direction of motion is the direction of $\\mathbf v$.",
+    "refs": [
+     "p3-jun2022 12(c)"
+    ]
+   },
+   {
+    "slip": "Giving a time that makes only one part zero.",
+    "fix": "Test it in the other part, and reject negative times.",
+    "refs": [
+     "p3-nov2021 13(a)"
+    ]
+   },
+   {
+    "slip": "Skipping steps when the answer is given.",
+    "fix": "Write the equation, substitute, then show the value before rounding.",
+    "refs": [
+     "p3-nov2020 9(b)"
+    ]
+   }
+  ]
+ },
+ "first": [
+  {
+   "q": "A car pulls a trailer. You know the driving force, both masses and both resistances, and want the tension in the towbar. What do you do first?",
+   "options": [
+    "Write $F=ma$ for the trailer alone",
+    "Set the tension equal to the driving force",
+    "Set the tension equal to the trailer’s resistance",
+    "Write $F=ma$ for the car and trailer together"
+   ],
+   "right": 3,
+   "why": "The whole system has only one unknown, the acceleration. Then the trailer alone gives the tension.",
+   "wrong": {
+    "0": "That equation has two unknowns, $T$ and $a$.",
+    "1": "The driving force also has to accelerate the car.",
+    "2": "That is true only at constant speed."
+   }
+  },
+  {
+   "q": "Two particles hang over a smooth pulley. The question gives the acceleration and asks for the tension. What do you do first?",
+   "options": [
+    "Write $T=mg$ for one particle",
+    "Write $F=ma$ for one particle",
+    "Add the two weights",
+    "Write $F=ma$ for the whole system"
+   ],
+   "right": 1,
+   "why": "With $a$ known, one particle’s equation has only $T$ unknown.",
+   "wrong": {
+    "0": "The particle accelerates, so the forces on it do not balance.",
+    "2": "The tension is not the sum of the weights.",
+    "3": "$T$ does not appear in that equation, so it cannot give $T$."
+   }
+  },
+  {
+   "q": "A crate is lowered on a rope and is slowing down. Which way is the resultant force on it?",
+   "options": [
+    "Downwards, because it is moving down",
+    "Zero, because it is about to stop",
+    "Upwards, because it is slowing down",
+    "Downwards, because of its weight"
+   ],
+   "right": 2,
+   "why": "It moves down and slows down, so the acceleration is upwards. The resultant goes with the acceleration.",
+   "wrong": {
+    "0": "The resultant follows the acceleration, not the velocity.",
+    "1": "If the resultant were zero, the speed would not change.",
+    "3": "The weight acts down, but the tension is larger."
+   }
+  },
+  {
+   "q": "A 3 kg particle moves in a vertical plane under gravity and a force $(6\\mathbf i+12\\mathbf j)$ N, with $\\mathbf j$ upwards. You want its acceleration. What do you do first?",
+   "options": [
+    "Divide $6\\mathbf i+12\\mathbf j$ by 3",
+    "Add $-9.8\\mathbf j$ to the force",
+    "Find the size of the force",
+    "Add the weight $-29.4\\mathbf j$ to the force"
+   ],
+   "right": 3,
+   "why": "The resultant includes the weight, as a force in newtons.",
+   "wrong": {
+    "0": "That ignores gravity.",
+    "1": "$-9.8\\mathbf j$ is an acceleration, so it cannot be added to a force.",
+    "2": "A size loses the direction, and the weight is still missing."
+   }
+  },
+  {
+   "q": "A box is dragged at constant velocity along a rough level floor by a horizontal rope. You know the tension. What tells you the friction?",
+   "options": [
+    "The friction equals the tension",
+    "The friction equals the weight",
+    "The friction is less than the tension, because the box moves",
+    "You need the acceleration formulae first"
+   ],
+   "right": 0,
+   "why": "Constant velocity means no resultant force, so the horizontal forces balance.",
+   "wrong": {
+    "1": "The weight is vertical. It does not balance a horizontal force.",
+    "2": "If friction were less, the box would speed up.",
+    "3": "The acceleration is already known: it is zero."
+   }
+  },
+  {
+   "q": "Two particles are joined over a pulley. The heavier one hits the floor. You want the greatest height of the other. What do you do first?",
+   "options": [
+    "Use $a=g$ from the start of the motion",
+    "Say that the lighter one stops at the same moment",
+    "Find the speed at the moment the string goes slack",
+    "Use the first acceleration for the whole motion"
+   ],
+   "right": 2,
+   "why": "The motion has two stages. That speed ends the first stage and starts the second.",
+   "wrong": {
+    "0": "While the string is tight, the acceleration is smaller than $g$.",
+    "1": "It is moving upwards and nothing stops it at once.",
+    "3": "After the landing there is no tension, so the acceleration changes."
+   }
+  },
+  {
+   "q": "Three forces keep a particle in equilibrium. Two of them are known vectors. How do you find the third?",
+   "options": [
+    "Subtract one known force from the other",
+    "Add the two known forces and change the sign of both parts",
+    "Add the two known forces",
+    "Add the sizes of the two known forces"
+   ],
+   "right": 1,
+   "why": "The three must add to zero, so the third is minus the sum of the other two.",
+   "wrong": {
+    "0": "That gives the difference between them, which has no meaning here.",
+    "2": "That is the resultant. The third force must point the opposite way.",
+    "3": "Sizes add only if the forces point the same way."
+   }
+  },
+  {
+   "q": "At time $t$ the force on a particle is $(4t\\mathbf i-2\\mathbf j)$ N. You want the velocity at $t=3$. What do you do first?",
+   "options": [
+    "Put $t=3$ into the force and use $\\mathbf v=\\mathbf u+\\mathbf at$",
+    "Integrate the force and call it velocity",
+    "Differentiate the force",
+    "Divide the force by the mass to get $\\mathbf a$, ready to integrate"
+   ],
+   "right": 3,
+   "why": "$\\mathbf F=m\\mathbf a$ gives the acceleration, and velocity is its integral.",
+   "wrong": {
+    "0": "The force changes with time, so the acceleration is not constant.",
+    "1": "The mass is missing.",
+    "2": "Differentiating takes you away from velocity."
+   }
+  },
+  {
+   "q": "A person stands in a lift. You want the force of the floor on the person while the lift accelerates. What do you draw?",
+   "options": [
+    "The person alone, with weight and reaction",
+    "The person, with weight, reaction and the cable’s tension",
+    "The lift and the person together, with the cable’s tension",
+    "The lift alone, with its weight"
+   ],
+   "right": 0,
+   "why": "The floor’s force acts on the person, so the person’s equation contains it.",
+   "wrong": {
+    "1": "The cable is attached to the lift. It does not touch the person.",
+    "2": "The floor’s force is inside that system, so it does not appear.",
+    "3": "That leaves out the cable and the person’s push on the floor."
+   }
+  }
+ ],
+ "recall": [
+  {
+   "front": "Newton’s first law",
+   "back": "An object stays at rest or keeps a constant velocity unless a resultant force acts on it.",
+   "status": "learn"
+  },
+  {
+   "front": "Newton’s second law",
+   "back": "$F=ma$, or $\\mathbf F=m\\mathbf a$. $F$ is the resultant force.",
+   "status": "learn"
+  },
+  {
+   "front": "Newton’s third law",
+   "back": "If $A$ exerts a force on $B$, then $B$ exerts an equal and opposite force on $A$. The two act on different objects.",
+   "status": "learn"
+  },
+  {
+   "front": "Weight, and the value of $g$",
+   "back": "$W=mg$, with $g=9.8$ m s⁻² unless the question says otherwise.",
+   "status": "learn"
+  },
+  {
+   "front": "When does $R=mg$?",
+   "back": "On a horizontal surface, with no other vertical force and no vertical acceleration.",
+   "status": "derive"
+  },
+  {
+   "front": "Condition for losing contact",
+   "back": "$R=0$",
+   "status": "learn"
+  },
+  {
+   "front": "What “light” gives you",
+   "back": "The string has no mass, so the tension is the same all along it.",
+   "status": "learn"
+  },
+  {
+   "front": "What “inextensible” gives you",
+   "back": "Joined objects have the same speed and the same size of acceleration.",
+   "status": "learn"
+  },
+  {
+   "front": "What a smooth pulley gives you",
+   "back": "The same tension on both sides.",
+   "status": "learn"
+  },
+  {
+   "front": "Force on a pulley with both strings vertical",
+   "back": "$2T$ downwards.",
+   "status": "derive"
+  },
+  {
+   "front": "Equilibrium with vectors",
+   "back": "The sum of the forces is $\\mathbf 0$. The missing force is minus the sum of the others.",
+   "status": "learn"
+  },
+  {
+   "front": "How to find the tension in a towbar",
+   "back": "Whole system for $a$, then the trailer alone for $T$.",
+   "status": "derive"
+  }
+ ],
+ "covers": {
+  "p3-jun2018 8(i)": [
+   "vectors",
+   "weight"
+  ],
+  "p3-jun2018 9(i)": [
+   "balance",
+   "first"
+  ],
+  "p3-jun2019 9(b)": [
+   "pulleys",
+   "weight"
+  ],
+  "p3-jun2019 10(a)": [
+   "vectors"
+  ],
+  "p3-jun2019 11(a)": [
+   "diagrams",
+   "weight"
+  ],
+  "p3-jun2019 11(d)": [
+   "model"
+  ],
+  "p3-jun2022 8": [
+   "balance",
+   "first"
+  ],
+  "p3-jun2022 10(a)": [
+   "pulleys",
+   "vertical"
+  ],
+  "p3-jun2022 10(c)": [
+   "third"
+  ],
+  "p3-jun2022 12(c)": [
+   "vectors"
+  ],
+  "p3-jun2023 9(a)": [
+   "diagrams"
+  ],
+  "p3-jun2023 10(a)": [
+   "vectors"
+  ],
+  "p3-jun2023 10(b)": [
+   "vectors"
+  ],
+  "p3-jun2024 9(b)": [
+   "balance"
+  ],
+  "p3-jun2024 10(a)": [
+   "balance"
+  ],
+  "p3-jun2024 10(b)": [
+   "balance"
+  ],
+  "p3-jun2025 7(a)": [
+   "vectors"
+  ],
+  "p3-jun2025 8(a)": [
+   "joined",
+   "vertical"
+  ],
+  "p3-jun2025 8(b)": [
+   "joined"
+  ],
+  "p3-jun2025 10(a)": [
+   "weight"
+  ],
+  "p3-jun2026 8(a)": [
+   "joined"
+  ],
+  "p3-jun2026 8(b)": [
+   "joined"
+  ],
+  "p3-jun2026 9(c)": [
+   "vectors"
+  ],
+  "p3-jun2026 11(a)": [
+   "pulleys"
+  ],
+  "p3-jun2026 11(b)": [
+   "stages"
+  ],
+  "p3-jun2026 11(c)": [
+   "pulleys",
+   "first"
+  ],
+  "p3-jun2026 11(d)": [
+   "stages"
+  ],
+  "p3-nov2020 9(b)": [
+   "pulleys"
+  ],
+  "p3-nov2021 10(a)": [
+   "diagrams"
+  ],
+  "p3-nov2021 13(a)": [
+   "balance"
+  ],
+  "p3-nov2021 13(b)": [
+   "vectors"
+  ],
+  "p3-specimen 11(b)": [
+   "vectors"
+  ]
+ }
+}

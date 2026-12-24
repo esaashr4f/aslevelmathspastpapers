@@ -28,7 +28,7 @@ module.exports = [
 } },
 { id: 'arrow', section: 'connectives', name: 'Choose the correct symbol', level: 2, make(r) {
   const k = r.int(2, 9), ty = r.int(0, 5), R_ = '\\Rightarrow', L_ = '\\Leftarrow', B_ = '\\Leftrightarrow'; let P, Q, s, w1, w2;
-  if (ty === 0) { P = `x^2=${k}x`; Q = `x=${k}`; s = L_; w1 = `Left to right fails: $x=0$ also gives $x^2=${k}x$.`; w2 = `Right to left works: $${k}^2=${k}\\times${k}$.`; must(0 === k * 0 && k * k === k * k, '0'); }
+  if (ty === 0) { P = `(x+1)^2=${k * k}`; Q = `x=${k - 1}`; s = L_; w1 = `Left to right fails: $x=${-k - 1}$ also gives $(${-k})^2=${k * k}$.`; w2 = `Right to left works: $(${k - 1}+1)^2=${k}^2=${k * k}$.`; must((-k - 1 + 1) ** 2 === k * k && k - 1 !== -k - 1, '0'); }
   else if (ty === 1) { P = `x=${-k}`; Q = `x^2=${k * k}`; s = R_; w1 = `Left to right works: $(${-k})^2=${k * k}$.`; w2 = `Right to left fails: $x=${k}$ has the same square.`; must((-k) ** 2 === k * k, '1'); }
   else if (ty === 2) { P = `x^3=${k ** 3}`; Q = `x=${k}`; s = B_; w1 = `Left to right works: only $${k}$ has the cube ${k ** 3}.`; w2 = `Right to left works: $${k}^3=${k ** 3}$.`; must(Math.round(Math.cbrt(k ** 3)) === k, '2'); }
   else if (ty === 3) { P = `x>${k}`; Q = `x^2>${k * k}`; s = R_; w1 = `Left to right works: a number above ${k} has a square above ${k * k}.`; w2 = `Right to left fails: $x=${-k - 1}$ has square ${(k + 1) ** 2}, but it is not above ${k}.`; must((k + 1) ** 2 > k * k, '3'); }
@@ -77,7 +77,7 @@ module.exports = [
     steps: [t(p === 2 ? 'Test the primes in order, starting with 2.' : `Test the primes $2,3,5,\\dots$ in order. The first one that fails is $p=${p}$.`, 'The value must be prime, or the “if” part is false.'), m(`${a}\\times${p}+${c}=${f(p)}=${s}\\times${f(p) / s}`, 'Factorise the result to show that it is not prime.'), t(`${p} is prime but ${f(p)} is not, so the statement is false.`, 'Say what the numbers show.')] };
 } },
 { id: 'not-prime', section: 'factors', name: 'Prove that an expression is never prime', level: 2, make(r) {
-  const b = r.pick([3, 4, 5, 6, 7]), c = r.int(1, 6); if (b - c > 1 && b - c === 1) return this.make(r); let n0 = 1; while (b ** n0 - c <= 1) n0++; must(b ** n0 - c > 1, 'above 1');
+  const b = r.pick([3, 4, 5, 6, 7]), c = r.int(1, 6); let n0 = 1; while (b ** n0 - c <= 1) n0++; must(b ** n0 - c > 1, 'above 1');
   const N = (b * b) ** n0 - c * c; must(N === (b ** n0 - c) * (b ** n0 + c) && !isP(N), 'factors');
   return { q: `Prove that $${b * b}^n-${c * c}$ is not prime for any integer $n\\ge${n0}$.`, a: `It equals $(${b}^n-${c})(${b}^n+${c})$, and both factors are greater than 1.`,
     steps: [m(`${b * b}^n-${c * c}=(${b}^n)^2${c === 1 ? '-1^2' : `-${c}^2`}`, `$${b * b}^n=(${b}^2)^n=(${b}^n)^2$.`), m(`=(${b}^n-${c})(${b}^n+${c})`, 'Difference of two squares.'), m(`n\\ge${n0}\\ \\Rightarrow\\ ${b}^n-${c}\\ge${b ** n0 - c}\\ \\text{ and }\\ ${b}^n+${c}\\ge${b ** n0 + c}`, 'Use the condition on $n$ to show that neither factor is 1.'), t('It is a product of two integers that are both greater than 1, so it is not prime.', 'Both facts are needed.')] };
@@ -94,13 +94,15 @@ module.exports = [
   return { q: `For which positive integers $n$ is $\\dfrac12\\left(\\dfrac{${A}}{n}-${c}\\right)$ a positive integer?`, a: `$n=${ans.join(',\\ ')}$`,
     steps: [t(`$\\dfrac{${A}}{n}-${c}$ must be an even integer, so $\\dfrac{${A}}{n}$ must be an ${pq} integer.`, `Half of a number is whole only when the number is even. ${c} is ${pq}.`), m(`\\tfrac{${A}}{n}=${good.map(n => A / n).join(',\\ ')}\\ \\Rightarrow\\ n=${good.join(',\\ ')}`, `Take the ${pq} factors of ${A}.`), m(`\\text{values: }${good.map(val).join(',\\ ')}`, 'Substitute each one.'), m(`n=${ans.join(',\\ ')}`, 'Reject any value that is 0 or negative, because it is not positive.')] };
 } },
-{ id: 'inside', section: 'pictures', name: 'Compare areas to prove an inequality', level: 2, make(r) {
-  const w = r.int(2, 6), k = r.int(1, 5), H = w + k; must(w * H < H * H && w * w < w * H, 'areas');
-  return { q: `A rectangle has sides $${w}x$ and $${H}x$, where $x>0$. A square of side $${w}x$ fits inside it, and it fits inside a square of side $${H}x$. The rectangle has area $A$. Prove that $${w * w}<\\dfrac{A}{x^2}<${H * H}$, and find $\\dfrac{A}{x^2}$.`, a: `The inequality follows from the three areas. $\\dfrac{A}{x^2}=${w * H}$`,
-    steps: [m(`(${w}x)^2<A<(${H}x)^2`, 'A shape that fits inside another has a smaller area.'), m(`${w * w}x^2<A<${H * H}x^2`, 'Square the number as well as the $x$.'), m(`${w * w}<\\dfrac{A}{x^2}<${H * H}`, 'Divide by $x^2$. It is positive, so the signs keep their direction.'), m(`A=${w}x\\times${H}x=${w * H}x^2`, `So $\\frac{A}{x^2}=${w * H}$, which is between the two.`)] };
+{ id: 'inside', section: 'pictures', name: 'Trap π between two areas', level: 2, make(r) {
+  const k = r.int(2, 9), I = r.pick([['A square', 2, '2', 4], ['A regular octagon', 2 * Math.SQRT2, '2\\sqrt2', 8], ['A regular 12-sided polygon', 3, '3', 12]]), O = r.pick([['square', 4, '4', 4], ['regular hexagon', 2 * Math.sqrt(3), '2\\sqrt3', 6]]);
+  must(near(I[3] / 2 * Math.sin(2 * Math.PI / I[3]), I[1]) && near(O[3] * Math.tan(Math.PI / O[3]), O[1]) && I[1] < Math.PI && Math.PI < O[1], 'areas');
+  const c = P => `${Number(P[2][0]) * k * k}${P[2].slice(1)}r^2`;
+  return { q: `A circle has radius $${k}r$. ${I[0]} of area $${c(I)}$ fits inside it, with its corners on the circle. The circle fits inside a ${O[0]} of area $${c(O)}$, whose sides touch the circle. Prove that $${I[2]}<\\pi<${O[2]}$.`, a: `$${c(I)}<${k * k}\\pi r^2<${c(O)}$. Dividing by $${k * k}r^2$ gives the result.`,
+    steps: [m(`\\text{area of circle}=\\pi(${k}r)^2=${k * k}\\pi r^2`, 'Square the number as well as the $r$.'), m(`${c(I)}<${k * k}\\pi r^2<${c(O)}`, 'A shape that fits inside another has a smaller area.'), m(`${I[2]}<\\pi<${O[2]}`, `Divide every part by $${k * k}r^2$. It is positive, so the signs keep their direction.`)] };
 } },
 { id: 'no-greatest', section: 'contradiction', name: 'Prove that there is no greatest number of a type', level: 2, make(r) {
-  const k = r.int(3, 12), e = r.int(0, k - 1), ty = e ? `integer that is ${e} more than a multiple of ${k}` : `multiple of ${k}`, N = sum([[k, 'm'], [e, '']]); must((k * 4 + e + k) === k * 5 + e, 'next');
+  let k, e; do { k = r.int(3, 12); e = r.int(0, k - 1); } while (k === 5 && e === 0); const ty = e ? `integer that is ${e} more than a multiple of ${k}` : `multiple of ${k}`, N = sum([[k, 'm'], [e, '']]); must((k * 4 + e + k) === k * 5 + e, 'next');
   return { q: `Prove by contradiction that there is no greatest ${ty}.`, a: `If $N=${N}$ were the greatest, $N+${k}=${k}(m+1)${e ? '+' + e : ''}$ would be a greater one.`,
     steps: [t(`Assume that there is a greatest ${ty}. Call it $N=${N}$, where $m$ is an integer.`, 'Assume the exact opposite, and write it in algebra.'), m(`N+${k}=${sum([[k, 'm'], [e, '']])}+${k}=${k}(m+1)${e ? '+' + e : ''}`, `Add ${k} to reach the next one.`), t(`$m+1$ is an integer, so $N+${k}$ is also ${e ? 'an' : 'a'} ${ty}, and $N+${k}>N$.`, 'It is the right type, and it is greater.'), t(`This contradicts the assumption that $N$ is the greatest. So there is no greatest ${ty}.`, 'Name the contradiction and conclude.')] };
 } },
@@ -121,7 +123,7 @@ module.exports = [
     steps: [t(`Assume that $${ex}=\\dfrac ab$, where $a$ and $b$ are integers and $b\\ne0$.`, 'Assume that it is rational.'), m(`${q}\\sqrt${s}=\\dfrac{${top}}{b}`, `${p > 0 ? 'Subtract' : 'Add'} ${Math.abs(p)}, over the bottom $b$.`), m(`\\sqrt${s}=\\dfrac{${top}}{${q}b}`, `Divide by ${q}.`), t(`This is an integer over a non-zero integer, so $\\sqrt${s}$ is rational. That contradicts the given fact, so $${ex}$ is irrational.`, 'Quote the fact that is contradicted.')] };
 } },
 { id: 'euclid', section: 'primes', name: 'Use Euclid’s step on a short list of primes', level: 2, make(r) {
-  const L = []; const c = r.int(2, 4); while (L.length < c) { const p = r.pick(PR.slice(0, 7)); if (!L.includes(p)) L.push(p); } L.sort((x, y) => x - y); const N = L.reduce((x, y) => x * y, 1) + 1, s = smallest(N); must(L.every(p => N % p === 1) && !L.includes(s) && isP(s), 'new prime');
+  const L = []; L.push(2); const c = r.int(3, 4); while (L.length < c) { const p = r.pick(PR.slice(1, 8)); if (!L.includes(p)) L.push(p); } L.sort((x, y) => x - y); const N = L.reduce((x, y) => x * y, 1) + 1, s = smallest(N); must(L.every(p => N % p === 1) && !L.includes(s) && isP(s), 'new prime');
   return { q: `Someone says that $${L.join(',\\ ')}$ are all the primes. Use Euclid’s method to find a prime that is missing.`, a: `$${L.join('\\times')}+1=${N}$, which ${s === N ? 'is itself prime' : `has the prime factor ${s}`}. So ${s} is missing.`,
     steps: [m(`N=${L.join('\\times')}+1=${N}`, 'Multiply the primes on the list and add 1.'), t(`Dividing $N$ by any prime on the list leaves remainder 1, so none of them is a factor.`, 'The product is a multiple of each, with 1 left over.'), s === N ? t(`${N} is prime, and it is not on the list.`, 'This time $N$ is prime. It does not have to be.') : m(`${N}=${s}\\times${N / s}`, `$N$ is not prime, but its prime factor ${s} is not on the list.`)] };
 } },
