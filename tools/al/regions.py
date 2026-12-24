@@ -51,7 +51,7 @@ def one(args):
         ev = c[k:]; at = []; save = pos
         for j, e in enumerate(ev):
             lo, hi = min(p[key]) - (1 if j == 0 and k == 0 else 0), max(p[key])
-            i = next((i for i in range(pos, len(tk)) if tk[i][3] == e and lo <= tk[i][0] <= hi and (k + j or tk[i][2] < pages[tk[i][0] - 1]['w'] * .16) and (not at or (tk[i][0], tk[i][1]) <= (at[0][0] + 1, 9e9))), None)
+            i = next((i for i in range(pos, len(tk)) if tk[i][3] == e and lo <= tk[i][0] <= hi and (k + j or tk[i][2] < pages[tk[i][0] - 1]['w'] * (.11 if kind == 'qp' else .16)) and (not at or (tk[i][0], tk[i][1]) <= (at[0][0] + 1, 9e9))), None)
             if i is None: break
             at.append(tk[i]); pos = i + 1
         if len(at) < len(ev):
