@@ -1,0 +1,1469 @@
+{
+ "paper": 2,
+ "slug": "specimen",
+ "solutions": {
+  "1(a)": {
+   "start": "Two square roots are multiplied, so put everything under one root first. Then the powers of a add and the root is easy to take.",
+   "lines": [
+    {
+     "w": "\\sqrt{a^3}\\times\\sqrt{16a}=\\sqrt{a^3\\times 16a}",
+     "kind": "math",
+     "why": "Two square roots multiplied together can be written as one root of the product.",
+     "mark": ""
+    },
+    {
+     "w": "=\\sqrt{16a^{3+1}}=\\sqrt{16a^4}",
+     "kind": "math",
+     "why": "The second a is a¹. Multiplying powers of the same letter adds the powers: 3 + 1 = 4.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\sqrt{16}\\times\\sqrt{a^4}",
+     "kind": "math",
+     "why": "Split the root again so that the number and the letter can be dealt with separately.",
+     "mark": ""
+    },
+    {
+     "w": "=4\\times a^{4\\times\\frac12}",
+     "kind": "math",
+     "why": "√16 = 4. A square root is the power ½, and a power of a power multiplies: 4 × ½ = 2.",
+     "mark": ""
+    },
+    {
+     "w": "=4a^2",
+     "kind": "math",
+     "why": "Nothing is left under a root, so this is fully simplified.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "4a²",
+   "check": "Try a = 4: √64 × √64 = 64, and 4 × 4² = 64.",
+   "trap": "Forgetting to take the square root of 16 as well, giving 16a².",
+   "alt": "Use powers: a^(3/2) × 4a^(1/2) = 4a^(3/2 + 1/2) = 4a².",
+   "verified": "sympy simplifies the product to 4a² for a > 0"
+  },
+  "1(b)": {
+   "start": "A power is applied to a whole bracket, so give that power to the 4 and to the b⁶ separately.",
+   "lines": [
+    {
+     "w": "(4b^6)^{\\frac52}=4^{\\frac52}\\times(b^6)^{\\frac52}",
+     "kind": "math",
+     "why": "Everything multiplied inside the bracket gets the outside power.",
+     "mark": ""
+    },
+    {
+     "w": "4^{\\frac52}=(\\sqrt4)^5=2^5",
+     "kind": "math",
+     "why": "The bottom of the fraction (2) means square root; the top (5) means power 5. Root first keeps the numbers small.",
+     "mark": ""
+    },
+    {
+     "w": "2^5=32",
+     "kind": "math",
+     "why": "2 × 2 × 2 × 2 × 2 = 32.",
+     "mark": "B1"
+    },
+    {
+     "w": "(b^6)^{\\frac52}=b^{6\\times\\frac52}=b^{\\frac{30}{2}}=b^{15}",
+     "kind": "math",
+     "why": "A power of a power multiplies: 6 × 5 = 30, then 30 ÷ 2 = 15.",
+     "mark": "B1"
+    },
+    {
+     "w": "(4b^6)^{\\frac52}=32b^{15}",
+     "kind": "math",
+     "why": "Put the two pieces back together.",
+     "mark": ""
+    }
+   ],
+   "answer": "32b¹⁵",
+   "check": "Try b = 1: 4^(5/2) = 32 on a calculator.",
+   "trap": "Multiplying 4 by 5/2 to get 10 instead of raising 4 to that power.",
+   "alt": "Write the bracket as (2b³)², so the expression is (2b³)⁵ = 32b¹⁵.",
+   "verified": "sympy: (4b⁶)^(5/2) = 32b¹⁵ for b > 0"
+  },
+  "2(a)": {
+   "start": "Both terms are powers of x, so use the power rule: multiply by the power, then take one off the power. Do it a second time for the second derivative.",
+   "lines": [
+    {
+     "w": "y=x^5-5x^4",
+     "kind": "math",
+     "why": "Copy the equation; each term is differentiated on its own.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx}=5x^{5-1}-5\\times4x^{4-1}",
+     "kind": "math",
+     "why": "Multiply by the old power, then reduce the power by 1. The −5 is a multiplier, so it stays.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{dy}{dx}=5x^4-20x^3",
+     "kind": "math",
+     "why": "Tidy up: 5 × 4 = 20.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\frac{d^2y}{dx^2}=5\\times4x^{4-1}-20\\times3x^{3-1}",
+     "kind": "math",
+     "why": "The second derivative means differentiate dy/dx again with the same rule.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{d^2y}{dx^2}=20x^3-60x^2",
+     "kind": "math",
+     "why": "5 × 4 = 20 and 20 × 3 = 60.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "dy/dx = 5x⁴ − 20x³, d²y/dx² = 20x³ − 60x²",
+   "check": "Each power should drop by exactly one each time: 5, 4 then 4, 3 then 3, 2.",
+   "trap": "Dropping the −5 multiplier and writing 4x³ instead of 20x³.",
+   "alt": "",
+   "verified": "sympy diff applied twice"
+  },
+  "2(b)": {
+   "start": "\"Verify\" means test the given value. A stationary point is where the gradient is zero, so put x = 4 into dy/dx and show it gives 0.",
+   "lines": [
+    {
+     "w": "\\frac{dy}{dx}=5(4)^4-20(4)^3",
+     "kind": "math",
+     "why": "Replace every x in dy/dx from part (a) with 4.",
+     "mark": "M1"
+    },
+    {
+     "w": "=5\\times256-20\\times64",
+     "kind": "math",
+     "why": "Powers come before multiplying: 4⁴ = 256 and 4³ = 64.",
+     "mark": ""
+    },
+    {
+     "w": "=1280-1280=0",
+     "kind": "math",
+     "why": "5 × 256 = 1280 and 20 × 64 = 1280, so they cancel.",
+     "mark": ""
+    },
+    {
+     "w": "$\\frac{dy}{dx}=0$ when $x=4$, so the curve has a stationary point there.",
+     "kind": "text",
+     "why": "State the reason and the conclusion: zero gradient is what stationary means.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "dy/dx = 0 at x = 4, so there is a stationary point",
+   "check": "Factorise: 5x³(x − 4) is zero when x = 4.",
+   "trap": "Showing the value 0 but giving no concluding sentence.",
+   "alt": "Solve dy/dx = 0: 5x³(x − 4) = 0 gives x = 0 or x = 4, so x = 4 is a stationary point.",
+   "verified": "sympy: derivative at x = 4 is 0"
+  },
+  "2(c)": {
+   "start": "\"Nature\" means maximum or minimum. You already have the second derivative, so put x = 4 into it and look at the sign.",
+   "lines": [
+    {
+     "w": "\\frac{d^2y}{dx^2}=20(4)^3-60(4)^2",
+     "kind": "math",
+     "why": "Replace x with 4 in the second derivative from part (a).",
+     "mark": "M1"
+    },
+    {
+     "w": "=20\\times64-60\\times16",
+     "kind": "math",
+     "why": "4³ = 64 and 4² = 16.",
+     "mark": ""
+    },
+    {
+     "w": "=1280-960=320",
+     "kind": "math",
+     "why": "Work out each product, then subtract.",
+     "mark": ""
+    },
+    {
+     "w": "$\\frac{d^2y}{dx^2}=320>0$, so the stationary point is a minimum.",
+     "kind": "text",
+     "why": "A positive second derivative means the gradient is increasing: it goes from negative to positive, which is the bottom of a dip.",
+     "mark": "E1FT"
+    }
+   ],
+   "answer": "Minimum",
+   "check": "Check the gradient each side: at x = 3 it is −135 and at x = 5 it is 625, so the curve goes down then up.",
+   "trap": "Thinking positive means maximum. Positive curves up like a smile, so it is a minimum.",
+   "alt": "Find the sign of dy/dx just below and just above x = 4.",
+   "verified": "sympy: second derivative at 4 is 320; y(3), y(4), y(5) = −162, −256, 0 confirm a minimum"
+  },
+  "3(a)": {
+   "start": "Read each assumption, then look at the same end of graph A. The line keeps going up, so look at what happens when p is high.",
+   "lines": [
+    {
+     "w": "In model A the total profit $t$ is large when the price $p$ is high.",
+     "kind": "text",
+     "why": "The graph is a straight line going up, so its greatest profit is at the greatest price.",
+     "mark": "B1"
+    },
+    {
+     "w": "The second assumption says that the total profit should be small when the price is high, so model A does not fit it.",
+     "kind": "text",
+     "why": "Finish by naming the assumption that is broken.",
+     "mark": ""
+    }
+   ],
+   "answer": "Model A gives a large profit at a high price, but the assumption says the profit should be small.",
+   "check": "Model A does fit the first assumption (low price, small profit), so the problem must be at the high end.",
+   "trap": "Only saying \"it is a straight line\". You must link high price to large profit.",
+   "alt": "",
+   "verified": "reasoning from the graph: t rises from 0 to 7200 as p goes from 0 to 12"
+  },
+  "3(b)": {
+   "start": "The graph crosses the p-axis at 0 and 12, and those roots give the factors. Then the labelled top point (6, 7200) gives k.",
+   "lines": [
+    {
+     "w": "The curve crosses the $p$-axis at $p=0$ and $p=12$.",
+     "kind": "text",
+     "why": "Read these from the graph. The question says that the curve is quadratic, so there are only two roots.",
+     "mark": ""
+    },
+    {
+     "w": "t=k\\times p\\times(12-p)",
+     "kind": "math",
+     "why": "A root at 0 gives the factor p. A root at 12 gives the factor (12 − p), which is 0 when p = 12.",
+     "mark": "B1"
+    },
+    {
+     "w": "t=k(12p-p^2)",
+     "kind": "math",
+     "why": "Multiply p into the bracket: p × 12 = 12p and p × p = p². This is the form asked for.",
+     "mark": ""
+    },
+    {
+     "w": "7200=k(12\\times6-6^2)",
+     "kind": "math",
+     "why": "The point (6, 7200) is on the curve, so put p = 6 and t = 7200 into the equation.",
+     "mark": ""
+    },
+    {
+     "w": "7200=k(72-36)=36k",
+     "kind": "math",
+     "why": "Work out the bracket: 72 − 36 = 36.",
+     "mark": ""
+    },
+    {
+     "w": "k=\\frac{7200}{36}=200",
+     "kind": "math",
+     "why": "Divide both sides by 36 to leave k alone.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "t = 200(12p − p²), so k = 200",
+   "check": "At p = 12: 12 × 12 − 12² = 0, so the profit is 0 as on the graph.",
+   "trap": "Using the point (12, 0) to find k. It gives 0 = 0 and tells you nothing.",
+   "alt": "Use the vertex form t = −k(p − 6)² + 7200 and the point (0, 0): 36k = 7200, so k = 200.",
+   "verified": "sympy solve gives k = 200"
+  },
+  "3(c)": {
+   "start": "\"At least £6400\" means t ≥ 6400. Put your formula for t in, make one side zero, solve for the two edge prices, then decide between or outside.",
+   "lines": [
+    {
+     "w": "200(12p-p^2)\\ge6400",
+     "kind": "math",
+     "why": "Replace t with the equation from part (b). \"At least\" means ≥.",
+     "mark": "M1"
+    },
+    {
+     "w": "12p-p^2\\ge32",
+     "kind": "math",
+     "why": "Divide both sides by 200 to make the numbers small: 6400 ÷ 200 = 32. Dividing by a positive number keeps the sign.",
+     "mark": ""
+    },
+    {
+     "w": "0\\ge32-12p+p^2",
+     "kind": "math",
+     "why": "Add p² to both sides and subtract 12p from both sides, so that the p² term is positive.",
+     "mark": ""
+    },
+    {
+     "w": "p^2-12p+32\\le0",
+     "kind": "math",
+     "why": "The same statement written the other way round.",
+     "mark": "A1FT"
+    },
+    {
+     "w": "(p-4)(p-8)=0",
+     "kind": "math",
+     "why": "Solve the equation first to find the edges. Two numbers that multiply to 32 and add to −12 are −4 and −8.",
+     "mark": ""
+    },
+    {
+     "w": "p=4\\quad\\text{or}\\quad p=8",
+     "kind": "math",
+     "why": "Each bracket equals 0 in turn.",
+     "mark": "A1FT"
+    },
+    {
+     "w": "$y=p^2-12p+32$ is a U-shape, so it is at or below 0 between the roots: $4\\le p\\le8$.",
+     "kind": "text",
+     "why": "A positive p² gives a U-shape. The part under the axis lies between the two crossing points.",
+     "mark": ""
+    },
+    {
+     "w": "The price must be between £4 and £8.",
+     "kind": "text",
+     "why": "Answer the question in context, with units.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Between £4 and £8 (4 ≤ p ≤ 8)",
+   "check": "Test p = 6: profit 7200, which is above 6400. Test p = 3: 200 × 27 = 5400, which is too small.",
+   "trap": "Stopping at p = 4, 8, or choosing the outside region.",
+   "alt": "Read it from the graph: draw t = 6400 across the curve. The curve is above the line between p = 4 and p = 8.",
+   "verified": "sympy solve gives 4 and 8; values at p = 3, 6 and 9 tested"
+  },
+  "3(d)": {
+   "start": "There are two bullets for two marks. For each price, work out what the model says the profit is, then say whether that makes sense for a real publisher.",
+   "lines": [
+    {
+     "w": "p=0:\\quad t=200(0-0)=0",
+     "kind": "math",
+     "why": "Put p = 0 into the model to see what it predicts.",
+     "mark": ""
+    },
+    {
+     "w": "The book is given away free but still costs money to print, so there should be a loss. A profit of exactly 0 is not realistic.",
+     "kind": "text",
+     "why": "Compare the prediction with real life and give a judgement.",
+     "mark": "E1"
+    },
+    {
+     "w": "p=12.1:\\quad t=200(12\\times12.1-12.1^2)=200(145.2-146.41)=-242",
+     "kind": "math",
+     "why": "Do the same for the second price. The result is negative.",
+     "mark": ""
+    },
+    {
+     "w": "The model predicts a loss of about £242. This could be realistic, because hardly anyone buys a very expensive book and the costs are not covered.",
+     "kind": "text",
+     "why": "Say what a negative t means, then judge it.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "p = 0: unrealistic, because giving books away should make a loss. p = 12.1: a loss, which is possible if the price is too high.",
+   "check": "",
+   "trap": "Writing only \"unrealistic\" with no reason linked to the profit.",
+   "alt": "For p = 0 you could say that a publisher would never sell a book for nothing.",
+   "verified": "Python: t(0) = 0 and t(12.1) = −242"
+  },
+  "4(a)": {
+   "start": "The bottom has two different linear brackets, so split it into one fraction for each bracket with unknown tops A and B.",
+   "lines": [
+    {
+     "w": "\\frac{1}{(x-1)(x+2)}\\equiv\\frac{A}{x-1}+\\frac{B}{x+2}",
+     "kind": "math",
+     "why": "One fraction for each factor. Each top is a constant because each bottom is linear.",
+     "mark": ""
+    },
+    {
+     "w": "1\\equiv A(x+2)+B(x-1)",
+     "kind": "math",
+     "why": "Multiply every term by (x − 1)(x + 2). In each fraction, the matching bracket cancels.",
+     "mark": "M1"
+    },
+    {
+     "w": "x=1:\\quad1=A(1+2)+B(0)",
+     "kind": "math",
+     "why": "This is true for every x, so choose x = 1 to make the B bracket zero.",
+     "mark": ""
+    },
+    {
+     "w": "1=3A\\ \\Rightarrow\\ A=\\frac13",
+     "kind": "math",
+     "why": "Divide both sides by 3.",
+     "mark": ""
+    },
+    {
+     "w": "x=-2:\\quad1=A(0)+B(-2-1)",
+     "kind": "math",
+     "why": "Now choose x = −2 to make the A bracket zero.",
+     "mark": ""
+    },
+    {
+     "w": "1=-3B\\ \\Rightarrow\\ B=-\\frac13",
+     "kind": "math",
+     "why": "Divide both sides by −3.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{1}{(x-1)(x+2)}=\\frac{1}{3(x-1)}-\\frac{1}{3(x+2)}",
+     "kind": "math",
+     "why": "Put A and B back. One third over a bracket is the same as 1 over 3 times the bracket.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "1/(3(x − 1)) − 1/(3(x + 2))",
+   "check": "Put x = 0: the left is −1/2; the right is −1/3 − 1/6 = −1/2.",
+   "trap": "Losing the minus sign on B.",
+   "alt": "Compare coefficients: A + B = 0 and 2A − B = 1, so 3A = 1.",
+   "verified": "sympy apart gives the same result"
+  },
+  "4(b)": {
+   "start": "\"Hence\" tells you to use the two fractions from part (a). Each has a linear bottom, so each integrates to a logarithm. Detailed reasoning means that every step must be written.",
+   "lines": [
+    {
+     "w": "\\int_2^3\\frac{1}{(x-1)(x+2)}\\,dx=\\int_2^3\\left(\\frac{1}{3(x-1)}-\\frac{1}{3(x+2)}\\right)dx",
+     "kind": "math",
+     "why": "Swap the hard fraction for the two easy ones from part (a).",
+     "mark": ""
+    },
+    {
+     "w": "=\\left[\\frac13\\ln(x-1)-\\frac13\\ln(x+2)\\right]_2^3",
+     "kind": "math",
+     "why": "1/(x + a) integrates to ln(x + a), and the ⅓ stays in front. Both brackets are positive for x from 2 to 3.",
+     "mark": "M1 A1FT"
+    },
+    {
+     "w": "=\\left(\\frac13\\ln2-\\frac13\\ln5\\right)-\\left(\\frac13\\ln1-\\frac13\\ln4\\right)",
+     "kind": "math",
+     "why": "Put in x = 3: brackets 2 and 5. Put in x = 2: brackets 1 and 4. Top limit minus bottom limit.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac13\\left(\\ln2-\\ln5-\\ln1+\\ln4\\right)",
+     "kind": "math",
+     "why": "Take out the common ⅓. The minus sign outside the second bracket changes both signs inside it.",
+     "mark": "A1"
+    },
+    {
+     "w": "=\\frac13\\left(\\ln2+\\ln4-\\ln5\\right)",
+     "kind": "math",
+     "why": "ln 1 = 0, so that term disappears. Group the positive logs together.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac13\\left(\\ln8-\\ln5\\right)",
+     "kind": "math",
+     "why": "Adding logs multiplies the numbers: 2 × 4 = 8.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac13\\ln\\frac85",
+     "kind": "math",
+     "why": "Subtracting logs divides the numbers. One log is the simplest form.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(1/3) ln(8/5)",
+   "check": "Calculator: the integral is 0.1567, and (1/3) ln 1.6 = 0.1567.",
+   "trap": "A sign slip on the last term: minus a minus makes + ln 4.",
+   "alt": "",
+   "verified": "sympy: exact integral equals (1/3) ln(8/5) = 0.15667"
+  },
+  "5(a)": {
+   "start": "Q is where the two curves meet, so its coordinates must fit both equations. You need to write the equation of the circle yourself.",
+   "lines": [
+    {
+     "w": "x^2+y^2=4",
+     "kind": "math",
+     "why": "The centre is (0, 0) and the radius is 2, and 2² = 4.",
+     "mark": "B1"
+    },
+    {
+     "w": "1^2+(\\sqrt3)^2=1+3=4",
+     "kind": "math",
+     "why": "Put x = 1 and y = √3 into the left side. Squaring undoes the square root.",
+     "mark": ""
+    },
+    {
+     "w": "This equals $4$, so $(1,\\sqrt3)$ is on the circle.",
+     "kind": "text",
+     "why": "Say what the calculation shows.",
+     "mark": "E1"
+    },
+    {
+     "w": "\\frac{1}{\\sqrt3}(4-1^2)=\\frac{3}{\\sqrt3}",
+     "kind": "math",
+     "why": "Put x = 1 into the parabola equation: 4 − 1 = 3.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{3}{\\sqrt3}=\\frac{3\\sqrt3}{\\sqrt3\\times\\sqrt3}=\\frac{3\\sqrt3}{3}=\\sqrt3",
+     "kind": "math",
+     "why": "Multiply the top and bottom by √3, then cancel the 3s.",
+     "mark": ""
+    },
+    {
+     "w": "This is the $y$-coordinate of $Q$, so $(1,\\sqrt3)$ is on the parabola too. Both curves pass through it, on the right side as shown, so this is $Q$.",
+     "kind": "text",
+     "why": "The point is on both curves, so they meet there. P has a negative x value.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "(1, √3) satisfies both equations, so it is Q",
+   "check": "√3 ≈ 1.732, which is just under the radius 2, as in the diagram.",
+   "trap": "Checking the parabola but forgetting the circle.",
+   "alt": "Solve the two equations together: x² = 4 − √3 y gives y² − √3 y = 0, so y = √3 (or 0) and then x = ±1.",
+   "verified": "sympy: both equations hold at (1, √3)"
+  },
+  "5(b)": {
+   "start": "The shaded area is (area under the parabola) − (area under the arc), both from x = −1 to x = 1. The area under the arc splits into a sector and two triangles. Draw N at (1, 0).",
+   "lines": [
+    {
+     "w": "By symmetry $P$ is $(-1,\\sqrt3)$, so both areas go from $x=-1$ to $x=1$.",
+     "kind": "text",
+     "why": "The circle and the parabola are both symmetrical about the y-axis, so P is the reflection of Q.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Area under parabola}=\\frac{1}{\\sqrt3}\\int_{-1}^{1}(4-x^2)\\,dx",
+     "kind": "math",
+     "why": "Area under a curve is its integral. The constant 1/√3 can wait outside.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{1}{\\sqrt3}\\left[4x-\\frac{x^3}{3}\\right]_{-1}^{1}",
+     "kind": "math",
+     "why": "Integrate each term: add 1 to the power, then divide by the new power.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{1}{\\sqrt3}\\left(\\left(4-\\frac13\\right)-\\left(-4+\\frac13\\right)\\right)",
+     "kind": "math",
+     "why": "Put in 1, then −1, and subtract. (−1)³ = −1, so −x³/3 becomes +⅓.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{1}{\\sqrt3}\\times\\left(8-\\frac23\\right)=\\frac{1}{\\sqrt3}\\times\\frac{22}{3}",
+     "kind": "math",
+     "why": "4 + 4 = 8 and −⅓ − ⅓ = −⅔. Then 8 = 24/3, so 24/3 − 2/3 = 22/3.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{22}{3\\sqrt3}=\\frac{22\\sqrt3}{9}",
+     "kind": "math",
+     "why": "Multiply the top and bottom by √3: 3√3 × √3 = 9.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\text{Area of triangle }OQN=\\frac12\\times1\\times\\sqrt3=\\frac{\\sqrt3}{2}",
+     "kind": "math",
+     "why": "N is (1, 0), directly below Q, so the base is 1 and the height is √3.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\tan QON=\\frac{\\sqrt3}{1}\\ \\Rightarrow\\ QON=\\frac{\\pi}{3}",
+     "kind": "math",
+     "why": "In the right-angled triangle OQN, opposite is √3 and adjacent is 1. Use radians because a sector is coming.",
+     "mark": "M1"
+    },
+    {
+     "w": "POQ=\\pi-\\frac{\\pi}{3}-\\frac{\\pi}{3}=\\frac{\\pi}{3}",
+     "kind": "math",
+     "why": "The angles above the x-axis at O add to π. The left triangle also uses π/3 by symmetry.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\text{Sector }POQ=\\frac12\\times2^2\\times\\frac{\\pi}{3}=\\frac{2\\pi}{3}",
+     "kind": "math",
+     "why": "Sector area is ½r²θ with r = 2. Half of 4 is 2.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{Shaded}=\\frac{22\\sqrt3}{9}-2\\times\\frac{\\sqrt3}{2}-\\frac{2\\pi}{3}",
+     "kind": "math",
+     "why": "Under the arc there are two equal triangles and one sector. Take them all away from the parabola area.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{22\\sqrt3}{9}-\\frac{9\\sqrt3}{9}-\\frac{2\\pi}{3}",
+     "kind": "math",
+     "why": "2 × √3/2 = √3, which is 9√3/9 as ninths.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{13\\sqrt3}{9}-\\frac{2\\pi}{3}",
+     "kind": "math",
+     "why": "22 − 9 = 13. The surd and π terms cannot be combined, so stop here.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "13√3/9 − 2π/3",
+   "check": "Decimal check: 2.502 − 2.094 = 0.407. The region is about 2 wide and at most 0.31 high, so 0.41 is sensible.",
+   "trap": "Subtracting only the sector. The two triangles below OP and OQ are also under the arc.",
+   "alt": "Find the area under the arc by integrating √(4 − x²) from −1 to 1 with x = 2 sin u. This gives 2π/3 + √3.",
+   "verified": "sympy: exact integral of parabola minus semicircle from −1 to 1 equals 13√3/9 − 2π/3 = 0.40746"
+  },
+  "6(a)": {
+   "start": "\"Rate of increase of y\" means how fast y changes with time, which is dy/dt. \"Is\" means equals.",
+   "lines": [
+    {
+     "w": "\\frac{dy}{dt}=ky",
+     "kind": "math",
+     "why": "Rate of increase of y is dy/dt, and the question says that it is ky.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "dy/dt = ky",
+   "check": "",
+   "trap": "Writing y = ky or using x instead of t.",
+   "alt": "",
+   "verified": "reasoning: direct translation, and its solution y = 4000e^(kt) satisfies it"
+  },
+  "6(b)": {
+   "start": "The equation mixes y and its rate, so separate the variables: get every y on the left and every t on the right, then integrate. The start value £4000 gives c.",
+   "lines": [
+    {
+     "w": "\\frac{1}{y}\\,\\frac{dy}{dt}=k",
+     "kind": "math",
+     "why": "Divide both sides by y, so that all the y terms are on the left.",
+     "mark": ""
+    },
+    {
+     "w": "\\int\\frac1y\\,dy=\\int k\\,dt",
+     "kind": "math",
+     "why": "Integrate both sides with respect to t. The left side becomes an integral in y.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\ln y=kt+c",
+     "kind": "math",
+     "why": "1/y integrates to ln y, and y is positive because it is money. The constant k integrates to kt.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\ln4000=k\\times0+c\\ \\Rightarrow\\ c=\\ln4000",
+     "kind": "math",
+     "why": "At the start t = 0 and y = 4000. Put these in to find c.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\ln y=kt+\\ln4000",
+     "kind": "math",
+     "why": "Put the value of c back into the equation.",
+     "mark": ""
+    },
+    {
+     "w": "y=e^{kt+\\ln4000}",
+     "kind": "math",
+     "why": "To undo ln, make each side the power of e.",
+     "mark": ""
+    },
+    {
+     "w": "y=e^{kt}\\times e^{\\ln4000}",
+     "kind": "math",
+     "why": "Adding powers means multiplying: e^(a+b) = eᵃ × eᵇ.",
+     "mark": ""
+    },
+    {
+     "w": "y=4000e^{kt}",
+     "kind": "math",
+     "why": "e and ln undo each other, so e^(ln 4000) = 4000.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "y = 4000e^(kt)",
+   "check": "At t = 0, y = 4000 × 1 = 4000. Differentiating gives 4000ke^(kt) = ky.",
+   "trap": "Forgetting + c, or adding 4000 at the end instead of multiplying.",
+   "alt": "Use limits: integrate 1/y from 4000 to y and k from 0 to t. This gives ln(y/4000) = kt.",
+   "verified": "Python: differentiating 4000e^(kt) gives ky, and y(0) = 4000"
+  },
+  "6(c)": {
+   "start": "You have the formula y = 4000e^(kt) and a rule for k. Put r = 6 into k, then t = 90 into y.",
+   "lines": [
+    {
+     "w": "k=\\frac{1}{365}\\ln\\left(1+\\frac{6}{100}\\right)=\\frac{1}{365}\\ln1.06",
+     "kind": "math",
+     "why": "The rate is 6%, so r = 6, and 1 + 0.06 = 1.06. Keep it exact for now.",
+     "mark": ""
+    },
+    {
+     "w": "y=4000e^{\\frac{90}{365}\\ln1.06}",
+     "kind": "math",
+     "why": "Put k and t = 90 into y = 4000e^(kt). The power is 90 × (1/365) × ln 1.06.",
+     "mark": "M1"
+    },
+    {
+     "w": "y=4057.8855\\ldots",
+     "kind": "math",
+     "why": "Type it into the calculator in one go so that nothing is rounded early.",
+     "mark": ""
+    },
+    {
+     "w": "Her investment is worth £4057.89 after 90 days.",
+     "kind": "text",
+     "why": "Money is rounded to the nearest penny.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "£4057.89",
+   "check": "A full year would add 6% of 4000 = £240. A quarter of a year should add a bit under £60, and it adds about £58.",
+   "trap": "Rounding k to something like 0.00016 before using it.",
+   "alt": "e^((90/365) ln 1.06) is the same as 1.06^(90/365), so work out 4000 × 1.06^(90/365).",
+   "verified": "Python: 4057.8855"
+  },
+  "6(d)": {
+   "start": "The rate changes after a year, so split the time into two stages. First find how much money there is after 365 days, then work out how long the 5% stage takes to reach £8000.",
+   "lines": [
+    {
+     "w": "\\text{After 365 days: }y=4000\\times1.06=4240",
+     "kind": "math",
+     "why": "Put t = 365 into part (c): the power becomes ln 1.06, and e^(ln 1.06) = 1.06.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{8000}{4240}=\\frac{2}{1.06}",
+     "kind": "math",
+     "why": "Double means 8000. This is the extra factor still needed after the first year.",
+     "mark": "M1"
+    },
+    {
+     "w": "k=\\frac{1}{365}\\ln1.05",
+     "kind": "math",
+     "why": "For the second stage the rate is 5%, so 1 + 5/100 = 1.05.",
+     "mark": ""
+    },
+    {
+     "w": "4240e^{\\frac{t}{365}\\ln1.05}=8000",
+     "kind": "math",
+     "why": "Start the clock again. Let t be the number of days after the first year, and begin from 4240.",
+     "mark": "M1"
+    },
+    {
+     "w": "e^{\\frac{t}{365}\\ln1.05}=\\frac{2}{1.06}",
+     "kind": "math",
+     "why": "Divide both sides by 4240, using the factor above.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\frac{t}{365}\\ln1.05=\\ln\\frac{2}{1.06}",
+     "kind": "math",
+     "why": "Take ln of both sides. ln undoes e, so the power comes down.",
+     "mark": "M1"
+    },
+    {
+     "w": "t=\\frac{365}{\\ln1.05}\\times\\ln\\frac{2}{1.06}",
+     "kind": "math",
+     "why": "Multiply both sides by 365 and divide both sides by ln 1.05.",
+     "mark": ""
+    },
+    {
+     "w": "t=4749.5\\ldots",
+     "kind": "math",
+     "why": "Type it in one go. This is only the time after the first year.",
+     "mark": ""
+    },
+    {
+     "w": "365+4749.5\\ldots=5114.5\\ldots",
+     "kind": "math",
+     "why": "Add the first year to get the total time.",
+     "mark": ""
+    },
+    {
+     "w": "It takes 5115 days in total, about 14 years.",
+     "kind": "text",
+     "why": "Round up to a whole day, because after 5114 days it has not quite doubled.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "5115 days (about 14.0 years)",
+   "check": "Work it out forwards: 4000 × 1.06 × 1.05^(4749.5/365) = 8000.",
+   "trap": "Giving 4750 days and forgetting the first year.",
+   "alt": "Write 1.06 × 1.05^n = 2, where n is the number of years after the first. Then n = ln(2/1.06) ÷ ln 1.05 = 13.01, so the total is 14.01 years.",
+   "verified": "Python: t = 4749.53, total 5114.53; forward substitution gives 8000"
+  },
+  "7(a)": {
+   "start": "\"Normally distributed\" with a mean and standard deviation means use the normal cd function. \"All three\" means that you then multiply three equal probabilities.",
+   "lines": [
+    {
+     "w": "X\\sim N(178,8^2)",
+     "kind": "math",
+     "why": "Define the height X of one man. The second number in the brackets is the standard deviation squared.",
+     "mark": ""
+    },
+    {
+     "w": "P(X<194)",
+     "kind": "math",
+     "why": "This is the probability for one man, which is needed first.",
+     "mark": "M1"
+    },
+    {
+     "w": "P(X<194)=0.97724\\ldots",
+     "kind": "math",
+     "why": "Normal cd: lower a very negative number such as −9999, upper 194, σ = 8, μ = 178.",
+     "mark": "A1"
+    },
+    {
+     "w": "P(\\text{all three})=0.97724\\ldots^3",
+     "kind": "math",
+     "why": "The men are chosen at random, so they are independent. Multiply the same probability three times.",
+     "mark": ""
+    },
+    {
+     "w": "=0.933\\ (3\\text{ s.f.})",
+     "kind": "math",
+     "why": "Keep the full calculator value when cubing, and round only at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.933",
+   "check": "194 is exactly 2 standard deviations above 178, so about 97.5% of men are below it. Cubing makes the answer a little smaller.",
+   "trap": "Forgetting to cube.",
+   "alt": "",
+   "verified": "Python NormalDist: 0.977250, cubed is 0.933291"
+  },
+  "7(b)": {
+   "start": "The mean is under the peak. The standard deviation is the sideways distance from the mean to the point where the curve changes from bending down to bending up.",
+   "lines": [
+    {
+     "w": "\\text{mean}\\approx163.5",
+     "kind": "math",
+     "why": "The curve is symmetrical, so the mean is directly below the highest point.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{point of inflection at }x\\approx170",
+     "kind": "math",
+     "why": "On the right, the curve bends downwards near the peak, then starts to flatten out. The change is at about 170.",
+     "mark": ""
+    },
+    {
+     "w": "\\sigma\\approx170-163.5",
+     "kind": "math",
+     "why": "The inflection point is one standard deviation from the mean, so subtract.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\sigma\\approx6.5\\text{ cm}",
+     "kind": "math",
+     "why": "Any value from 6 to 7 is accepted, because it is read by eye.",
+     "mark": "A1"
+    },
+    {
+     "w": "I used the fact that the points of inflection of a normal curve are one standard deviation from the mean.",
+     "kind": "text",
+     "why": "The question asks you to explain the method, and this has its own mark.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "About 6.5 cm",
+   "check": "Three standard deviations each side gives about 144 to 183, which is where the curve reaches the axis.",
+   "trap": "Giving a number without saying which property you used.",
+   "alt": "The curve almost reaches zero at about 145 and 183. This is about 6 standard deviations wide, so σ ≈ (183 − 145)/6 ≈ 6.3.",
+   "verified": "Read from an enlarged page image: peak near 163.5, inflection near 170; matches the accepted range 6 to 7"
+  },
+  "8(a)": {
+   "start": "Look at the row of frequencies 0, 3, 29, 36, 30, 2, 0 and describe its shape. Give two features of a normal shape that you can see.",
+   "lines": [
+    {
+     "w": "The frequencies are roughly symmetrical about the middle class (29 and 30 on each side, then 3 and 2).",
+     "kind": "text",
+     "why": "A normal distribution is symmetrical, and quoting the numbers shows that you used the table.",
+     "mark": ""
+    },
+    {
+     "w": "The highest frequency is in the middle and the frequencies fall to 0 at both ends.",
+     "kind": "text",
+     "why": "A normal distribution has one central peak and small tails. You need two features for the mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Roughly symmetrical, highest in the middle and tailing off at both ends",
+   "check": "",
+   "trap": "Writing only \"it is bell shaped\". That is not accepted on its own.",
+   "alt": "",
+   "verified": "reasoning: frequencies 3, 29, 36, 30, 2 are nearly symmetrical about the middle class"
+  },
+  "8(b)(i)": {
+   "start": "The question asks for a number of plums. Find the normal probability for the range, then multiply by the 100 plums in the sample.",
+   "lines": [
+    {
+     "w": "M\\sim N(47.5,10^2)",
+     "kind": "math",
+     "why": "This is the model given. The standard deviation is 10, not 100.",
+     "mark": ""
+    },
+    {
+     "w": "P(35\\le M<45)=0.2956\\ldots",
+     "kind": "math",
+     "why": "Normal cd: lower 35, upper 45, σ = 10, μ = 47.5. The < and ≤ signs make no difference for a normal distribution.",
+     "mark": "M1"
+    },
+    {
+     "w": "100\\times0.2956\\ldots=29.6",
+     "kind": "math",
+     "why": "There are 100 plums, so multiply the probability by 100.",
+     "mark": ""
+    },
+    {
+     "w": "The model predicts about 30 plums.",
+     "kind": "text",
+     "why": "Round to a whole number of plums. The value 29.6 is also accepted.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "About 30 plums",
+   "check": "The actual frequency in the table is 29, which is close.",
+   "trap": "Stopping at the probability 0.296.",
+   "alt": "",
+   "verified": "Python NormalDist: probability 0.295644, so 29.56 plums"
+  },
+  "8(b)(ii)": {
+   "start": "Use the same method as the last part, but for a tail: everything below 25 g.",
+   "lines": [
+    {
+     "w": "P(M<25)=0.01222\\ldots",
+     "kind": "math",
+     "why": "Normal cd: lower a very negative number such as −9999, upper 25, σ = 10, μ = 47.5.",
+     "mark": "M1"
+    },
+    {
+     "w": "100\\times0.01222\\ldots=1.22\\ldots",
+     "kind": "math",
+     "why": "Multiply by the 100 plums in the sample.",
+     "mark": ""
+    },
+    {
+     "w": "The model predicts about 1 plum.",
+     "kind": "text",
+     "why": "Round to a whole number of plums. The value 1.2 is also accepted.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "About 1 plum",
+   "check": "25 is 2.25 standard deviations below the mean, so only about 1% should be below it.",
+   "trap": "Misreading 0.0122 as 12 plums.",
+   "alt": "",
+   "verified": "Python NormalDist: probability 0.0122245, so 1.22 plums"
+  },
+  "8(c)": {
+   "start": "Put each prediction next to the actual number in the table. Then finish with a judgement about the model.",
+   "lines": [
+    {
+     "w": "For 35 to 45 g the model predicts 29.6 and the actual number was 29. For under 25 g it predicts 1.2 and the actual number was 0.",
+     "kind": "text",
+     "why": "Quote both pairs of numbers, because both are needed for the mark.",
+     "mark": ""
+    },
+    {
+     "w": "Both predictions are close to the data, so the model could be suitable.",
+     "kind": "text",
+     "why": "Finish with a clear judgement. \"Could be\" is right, because only two classes were checked.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Both predictions are close to the data (29.6 and 29; 1.2 and 0), so the model could be suitable.",
+   "check": "",
+   "trap": "Comparing only one class, or forgetting the conclusion.",
+   "alt": "You can argue the other way: the model predicts some plums under 25 g but there were none, so it is not suitable.",
+   "verified": "reasoning with the table and the Python values 29.56 and 1.22"
+  },
+  "8(d)": {
+   "start": "The model was made from this year’s plums. Think of something real that could change the masses next year.",
+   "lines": [
+    {
+     "w": "The plan may not work well. Different weather next year, such as less rain, could make the plums lighter or more varied, so the mean and standard deviation could change.",
+     "kind": "text",
+     "why": "You need a reason in context, not just \"it may be different\".",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Not reliable, because conditions such as the weather may differ next year and change the masses",
+   "check": "",
+   "trap": "Giving no real reason for a change.",
+   "alt": "Other reasons: pests, a change of fertiliser, or older trees.",
+   "verified": "reasoning; matches the type of reason that the scheme accepts"
+  },
+  "9(a)": {
+   "start": "Stratifying means taking the right share from each age group. That matters only if the age groups behave differently, so compare how much the lines for men and women change with age.",
+   "lines": [
+    {
+     "w": "The percentage of men who cycle to work changes a lot with age, from about 7% or 5% for ages 16–19 down to about 2% for 65+.",
+     "kind": "text",
+     "why": "Read the men’s lines from left to right: they fall a long way.",
+     "mark": ""
+    },
+    {
+     "w": "For women it stays between about 1% and 3% at every age. So a sample of men with the wrong mix of ages would give a misleading result, but for women it would matter much less.",
+     "kind": "text",
+     "why": "Compare with the women, and say why the difference matters for sampling.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "Men’s cycling varies much more with age than women’s, so the mix of ages matters more in a sample of men.",
+   "check": "",
+   "trap": "Explaining what stratified sampling is without comparing men and women.",
+   "alt": "",
+   "verified": "read from the graph: men 7.3 to 2.0 (2001) and 5.4 to 1.6 (2011); women between 1.2 and 2.7"
+  },
+  "9(b)": {
+   "start": "The same men are followed. Ten years pass between 2001 and 2011, so they are ten years older in 2011. You must look at a different age column for the second reading.",
+   "lines": [
+    {
+     "w": "In 2001 these men were aged 30–34, and about 4.3% cycled to work.",
+     "kind": "text",
+     "why": "Read the solid line (2001 males) above 30–34.",
+     "mark": ""
+    },
+    {
+     "w": "In 2011 they were aged 40–44, and about 3.9% of that age group cycled to work.",
+     "kind": "text",
+     "why": "Add ten years to the ages, then read the dashed line (2011 males) above 40–44.",
+     "mark": "B1"
+    },
+    {
+     "w": "3.9% is less than 4.3%, so the diagram suggests that the proportion has decreased.",
+     "kind": "text",
+     "why": "State the direction clearly.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Decreased: about 4.3% at age 30–34 in 2001 and about 3.9% at age 40–44 in 2011",
+   "check": "",
+   "trap": "Reading 30–34 for both years. That compares two different groups of men and wrongly suggests an increase.",
+   "alt": "",
+   "verified": "read from the page image: 2001 males 30–34 at 4.3, 2011 males 40–44 at 3.9"
+  },
+  "9(c)": {
+   "start": "The conclusion treats the men aged 30–34 in 2001 as the same men who were 40–44 in 2011. Say what must be true for that to be fair.",
+   "lines": [
+    {
+     "w": "I assume that very few men in this age group joined or left the workforce between 2001 and 2011, so that the two age groups contain mostly the same men.",
+     "kind": "text",
+     "why": "If many men joined or left, the 2011 figure would describe a different set of people.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Very few men in this age group joined or left the workforce between 2001 and 2011",
+   "check": "",
+   "trap": "Making a comment that does not matter to the conclusion.",
+   "alt": "You could also say that the sample is representative of all men of that age.",
+   "verified": "reasoning; it is one of the assumptions that the scheme lists"
+  },
+  "10": {
+   "start": "A mean, a known standard deviation and a sample of 50 mean a normal test for a mean. \"Has changed\" could be up or down, so it is two-tailed.",
+   "lines": [
+    {
+     "w": "H_0:\\mu=32.5",
+     "kind": "math",
+     "why": "The null hypothesis is that nothing has changed. Use the population mean μ, never the sample mean 34.5.",
+     "mark": "B1"
+    },
+    {
+     "w": "H_1:\\mu\\ne32.5",
+     "kind": "math",
+     "why": "\"Changed\" has no direction, so use ≠.",
+     "mark": ""
+    },
+    {
+     "w": "where $\\mu$ is the mean time, in minutes, spent in the library by all customers.",
+     "kind": "text",
+     "why": "You must define the letter in context to earn this mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\bar X\\sim N\\left(32.5,\\frac{8.2^2}{50}\\right)",
+     "kind": "math",
+     "why": "If H₀ is true, the mean of 50 customers has the same centre, but its variance is divided by n = 50.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\bar X\\ge34.5)",
+     "kind": "math",
+     "why": "34.5 is above 32.5, so find the chance of getting a mean this high or higher.",
+     "mark": "M1"
+    },
+    {
+     "w": "=0.0423",
+     "kind": "math",
+     "why": "Normal cd: lower 34.5, upper 9999, σ = 8.2/√50 = 1.1597, μ = 32.5.",
+     "mark": "A1"
+    },
+    {
+     "w": "0.0423>0.025",
+     "kind": "math",
+     "why": "It is two-tailed, so the 5% is split into 2.5% for each end. Compare with 0.025.",
+     "mark": "A1"
+    },
+    {
+     "w": "Do not reject $H_0$.",
+     "kind": "text",
+     "why": "The result is not unusual enough, because its probability is bigger than 0.025.",
+     "mark": "M1"
+    },
+    {
+     "w": "There is insufficient evidence at the 5% level that the mean time spent in the library has changed.",
+     "kind": "text",
+     "why": "Put it in context and do not sound certain: you have not proved that it stayed the same.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "Do not reject H₀: insufficient evidence that the mean time has changed (P = 0.0423 > 0.025)",
+   "check": "z = (34.5 − 32.5) ÷ (8.2/√50) = 1.725, which is less than 1.96. This gives the same decision.",
+   "trap": "Comparing 0.0423 with 0.05. That would wrongly reject H₀.",
+   "alt": "Critical value: 32.5 + 1.96 × 8.2/√50 = 34.77. The sample mean 34.5 is below it, so do not reject H₀.",
+   "verified": "Python NormalDist: tail probability 0.042295, z = 1.72465, upper critical value 34.773"
+  },
+  "11(a)": {
+   "start": "Overlapping groups mean draw a Venn diagram. The middle is unknown, so call it x and fill in the other regions from the inside outwards.",
+   "lines": [
+    {
+     "w": "Let $x$ be the number who play all three sports.",
+     "kind": "text",
+     "why": "The centre is what the question asks for, so it gets the letter.",
+     "mark": ""
+    },
+    {
+     "w": "Squash and hockey only: $8-x$. Hockey and tennis only: $9-x$. Squash and tennis only: $11-x$.",
+     "kind": "text",
+     "why": "The 8 who play squash and hockey include the x who play all three, so take x away. The same is true for the others.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Squash only}=18-(8-x)-(11-x)-x=x-1",
+     "kind": "math",
+     "why": "Take the three overlap regions away from 18: 18 − 8 − 11 = −1, and +x + x − x = +x.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Hockey only}=19-(8-x)-(9-x)-x=x+2",
+     "kind": "math",
+     "why": "19 − 8 − 9 = 2, and the x terms leave +x.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Tennis only}=17-(9-x)-(11-x)-x=x-3",
+     "kind": "math",
+     "why": "17 − 9 − 11 = −3, and the x terms leave +x.",
+     "mark": ""
+    },
+    {
+     "w": "(x-1)+(x+2)+(x-3)+(8-x)+(9-x)+(11-x)+x=30",
+     "kind": "math",
+     "why": "Every student plays at least one sport, so all seven regions add to 30.",
+     "mark": "M1"
+    },
+    {
+     "w": "x+26=30",
+     "kind": "math",
+     "why": "Letters: 3x − 3x + x = x. Numbers: −1 + 2 − 3 + 8 + 9 + 11 = 26.",
+     "mark": ""
+    },
+    {
+     "w": "x=4",
+     "kind": "math",
+     "why": "Subtract 26 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "So 4 students play all three sports.",
+     "kind": "text",
+     "why": "You must say what 4 means to earn the last mark.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "4 students",
+   "check": "The regions are 3, 6, 1, 4, 5, 7 and 4. They add to 30.",
+   "trap": "Writing 8 in the squash–hockey region without taking off the centre.",
+   "alt": "Inclusion–exclusion: 18 + 19 + 17 − 8 − 9 − 11 + x = 30, so 26 + x = 30 and x = 4.",
+   "verified": "Python: a class of 30 built from the regions 3, 6, 1, 4, 5, 7, 4 gives every total in the question"
+  },
+  "11(b)": {
+   "start": "\"Given that this student plays squash\" means that you look only at the 18 squash players. Count how many of them do not play hockey.",
+   "lines": [
+    {
+     "w": "18-8=10",
+     "kind": "math",
+     "why": "Of the 18 squash players, 8 also play hockey, so the other 10 do not.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{not hockey}\\mid\\text{squash})=\\frac{10}{18}=\\frac59",
+     "kind": "math",
+     "why": "Divide by 18, the size of the reduced group. Then cancel by 2.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "5/9",
+   "check": "8/18 of the squash players do play hockey, and 8/18 + 10/18 = 1.",
+   "trap": "Using 30 on the bottom.",
+   "alt": "Formula: P(squash and not hockey) ÷ P(squash) = (10/30) ÷ (18/30) = 10/18.",
+   "verified": "Python count: 10 of the 18 squash players do not play hockey"
+  },
+  "11(c)": {
+   "start": "The second probability depends on whether the first student also plays hockey, because that changes how many hockey players are left. So split into two cases.",
+   "lines": [
+    {
+     "w": "Case 1: the first student (who plays squash) does not play hockey.",
+     "kind": "text",
+     "why": "Part (b) gives this probability: 5/9.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac59\\times\\frac{19}{29}",
+     "kind": "math",
+     "why": "All 19 hockey players are still there, and 29 students are left.",
+     "mark": "B1"
+    },
+    {
+     "w": "Case 2: the first student plays squash and hockey.",
+     "kind": "text",
+     "why": "8 of the 18 squash players do this: 8/18 = 4/9.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac49\\times\\frac{18}{29}",
+     "kind": "math",
+     "why": "One hockey player has gone, so 18 are left out of 29.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac59\\times\\frac{19}{29}+\\frac49\\times\\frac{18}{29}",
+     "kind": "math",
+     "why": "The two cases cannot both happen, so add them.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{95}{261}+\\frac{72}{261}",
+     "kind": "math",
+     "why": "9 × 29 = 261. The tops are 5 × 19 = 95 and 4 × 18 = 72.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{167}{261}=0.640\\ (3\\text{ s.f.})",
+     "kind": "math",
+     "why": "Add the tops. The bottoms are already the same.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "167/261 ≈ 0.640",
+   "check": "It must be between 18/29 = 0.621 and 19/29 = 0.655, and it is.",
+   "trap": "Ignoring the case split and writing just 19/29.",
+   "alt": "Count pairs: 18 × 29 = 522 ordered pairs have squash first. Of these, 10 × 19 + 8 × 18 = 334 have hockey second, and 334/522 = 167/261.",
+   "verified": "Python: counting every ordered pair in a matching class gives 167/261"
+  },
+  "12": {
+   "start": "A count out of 10 000 with a fixed proportion is binomial, and the question says to use a normal distribution. \"Higher, at 2.5%\" means that m is in the top 2.5%, so you work backwards from that tail.",
+   "lines": [
+    {
+     "w": "p=\\frac{8\\,473\\,617}{56\\,075\\,912}=0.1511\\ (4\\text{ s.f.})",
+     "kind": "math",
+     "why": "Proportion is children divided by total population. This is what we compare the other country with.",
+     "mark": "B1"
+    },
+    {
+     "w": "X\\sim B(10000,\\,0.1511)",
+     "kind": "math",
+     "why": "X is the number of children in the sample if the other country has the same proportion.",
+     "mark": ""
+    },
+    {
+     "w": "np=10000\\times0.1511=1511",
+     "kind": "math",
+     "why": "The mean of a binomial is np.",
+     "mark": ""
+    },
+    {
+     "w": "np(1-p)=1511\\times0.8489=1283",
+     "kind": "math",
+     "why": "The variance of a binomial is np(1 − p), and 1 − 0.1511 = 0.8489.",
+     "mark": "M1"
+    },
+    {
+     "w": "X\\approx N(1511,\\,1283)",
+     "kind": "math",
+     "why": "n is very large, so a normal with the same mean and variance fits well. 1283 is the variance, not the standard deviation.",
+     "mark": ""
+    },
+    {
+     "w": "P(X\\ge m)=0.025\\ \\Rightarrow\\ P(X<m)=0.975",
+     "kind": "math",
+     "why": "Evidence of \"higher\" at 2.5% means that m is where the top 2.5% begins.",
+     "mark": ""
+    },
+    {
+     "w": "m=1511+1.96\\times\\sqrt{1283}",
+     "kind": "math",
+     "why": "0.975 matches z = 1.96 in the booklet table. The value is the mean plus z standard deviations.",
+     "mark": "M1"
+    },
+    {
+     "w": "=1511+1.96\\times35.82=1581.2",
+     "kind": "math",
+     "why": "√1283 = 35.82. The inverse normal function with area 0.975, σ = √1283 and μ = 1511 gives the same.",
+     "mark": "A1FT"
+    },
+    {
+     "w": "The smallest possible value of $m$ is about 1581.",
+     "kind": "text",
+     "why": "The question asks for an estimate. Any value from 1580 to 1585 is accepted.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "m ≈ 1581",
+   "check": "Normal cd above 1581.2 with these values gives 0.025.",
+   "trap": "Putting 1283 in as σ. You must take the square root first.",
+   "alt": "Use inverse normal straight away: area 0.975, σ = √1283, μ = 1511 gives 1581.2.",
+   "verified": "Python NormalDist inverse: 1581.29 with unrounded p, 1581.20 with rounded values",
+   "dispute": "The cut-off is about 1581.2, so strictly the smallest whole number in the critical region is 1582 (1583 with the exact binomial). The scheme gives 1581 as an estimate and accepts 1580 to 1585, so 1582 also earns full marks."
+  },
+  "13(a)": {
+   "start": "Look for the row in the table that stands out most and match it first. Leave the two regions with nearly equal means until last, and separate them by spread.",
+   "lines": [
+    {
+     "w": "London has by far the lowest means (driving 0.257, passenger 0.017). Only Region D has points that low on both axes, so D is London.",
+     "kind": "text",
+     "why": "Both means are much lower than for the other regions, so this is the easiest match.",
+     "mark": "E1"
+    },
+    {
+     "w": "Wales has the highest means (0.644 and 0.068) and the smallest driving standard deviation (0.045). Region B is furthest to the right and its heights vary least, so B is Wales.",
+     "kind": "text",
+     "why": "Passenger is on the horizontal axis, so a high passenger mean puts the points further right.",
+     "mark": "E1"
+    },
+    {
+     "w": "South East and South West have almost equal means, but the South West has a larger driving standard deviation (0.084 against 0.064).",
+     "kind": "text",
+     "why": "When the means do not separate two groups, compare the spreads.",
+     "mark": ""
+    },
+    {
+     "w": "Region C has a point far below the rest (about 0.19), which increases the driving standard deviation. So C is the South West and A is the South East.",
+     "kind": "text",
+     "why": "One extreme value makes the standard deviation larger. The other region follows by elimination.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "A = South East, B = Wales, C = South West, D = London",
+   "check": "The passenger spread agrees: Region C is narrower across (0.007) than Region A (0.010), apart from its one outlier.",
+   "trap": "Giving the letters without reasons. Each mark needs the reason.",
+   "alt": "",
+   "verified": "reasoning from the table and page image: D is clustered near 0–0.03, B reaches 0.10, and C has one point near (0.02, 0.19)"
+  },
+  "13(b)": {
+   "start": "The question asks about \"the data given\". Ask what the scatter diagram really tells you about that point: only its two proportions.",
+   "lines": [
+    {
+     "w": "No. The data show only that a small proportion of workers in this Local Authority drive or are passengers in a car or van. They say nothing about whether it is an island.",
+     "kind": "text",
+     "why": "Low car use has many possible causes, so the data are not enough to support the claim.",
+     "mark": ""
+    },
+    {
+     "w": "For example, many Local Authorities in Region D (London) have similar low proportions and they are not small islands.",
+     "kind": "text",
+     "why": "Using other data from the question makes the argument stronger.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "No, the data show low car use but not the reason, so they do not support the claim",
+   "check": "",
+   "trap": "Saying \"yes, it is the Isles of Scilly\". That uses facts not in the data and does not score.",
+   "alt": "",
+   "verified": "reasoning: the outlier is near (0.02, 0.19), similar to several points in Region D"
+  },
+  "13(c)": {
+   "start": "An outlier needs an unusual pattern of travel. Think about how people get to work on a large island with roads and towns.",
+   "lines": [
+    {
+     "w": "I would not expect it to be an outlier. A large island has a normal road network and similar public transport, so the proportions who drive or are passengers should be like those in other Local Authorities.",
+     "kind": "text",
+     "why": "Say whether you expect it or not, and give a reason about how people travel.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "No, because travel to work on a large island is likely to be similar to other areas",
+   "check": "",
+   "trap": "Naming the island without explaining how people travel there.",
+   "alt": "",
+   "verified": "reasoning; agrees with the scheme"
+  },
+  "14(a)": {
+   "start": "X takes only whole number values up to 40. List the values bigger than 39: there is only one.",
+   "lines": [
+    {
+     "w": "P(X>39)=P(X=40)",
+     "kind": "math",
+     "why": "40 is the only possible value greater than 39.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{1}{860}(1+40)",
+     "kind": "math",
+     "why": "Put x = 40 into the formula given.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{41}{860}",
+     "kind": "math",
+     "why": "1 + 40 = 41. This does not cancel, because 41 is prime and 860 is not a multiple of 41.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "41/860 (≈ 0.0477)",
+   "check": "40 values with an average probability of 1/40 = 0.025. The last one is the biggest, so 0.048 is sensible.",
+   "trap": "Adding P(X = 39) as well.",
+   "alt": "",
+   "verified": "Python fractions: 41/860, and all 40 probabilities add to 1"
+  },
+  "14(b)": {
+   "start": "\"Given that\" means use the conditional probability formula. You need two sums: the even values below 10 (top) and all the even values (bottom).",
+   "lines": [
+    {
+     "w": "P(X<10\\mid X\\text{ even})=\\frac{P(X<10\\text{ and }X\\text{ even})}{P(X\\text{ even})}",
+     "kind": "math",
+     "why": "This formula is in the booklet. Writing it first makes the reasoning clear, which earns a mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "P(X\\text{ even})=\\frac{1}{860}\\left[(1+2)+(1+4)+\\ldots+(1+40)\\right]",
+     "kind": "math",
+     "why": "Add the formula for x = 2, 4, 6, …, 40. Take the common 1/860 outside.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{1}{860}\\left[20+(2+4+6+\\ldots+40)\\right]",
+     "kind": "math",
+     "why": "There are 20 even numbers from 2 to 40, so the twenty 1s add to 20.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{1}{860}\\left[20+\\frac{20}{2}(2+40)\\right]",
+     "kind": "math",
+     "why": "2, 4, …, 40 is an arithmetic series: use ½n(first + last) with n = 20.",
+     "mark": "A1"
+    },
+    {
+     "w": "=\\frac{1}{860}\\left[20+420\\right]=\\frac{440}{860}=\\frac{22}{43}",
+     "kind": "math",
+     "why": "10 × 42 = 420. Cancel 440/860 by 20.",
+     "mark": "A1"
+    },
+    {
+     "w": "P(X=2,4,6\\text{ or }8)=\\frac{1}{860}(3+5+7+9)",
+     "kind": "math",
+     "why": "The even values below 10 are 2, 4, 6 and 8. Each top is 1 + x.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{24}{860}",
+     "kind": "math",
+     "why": "3 + 5 + 7 + 9 = 24. Leave it over 860, because that will cancel in the next step.",
+     "mark": ""
+    },
+    {
+     "w": "P(X<10\\mid X\\text{ even})=\\frac{24}{860}\\div\\frac{440}{860}=\\frac{24}{440}",
+     "kind": "math",
+     "why": "Both fractions are over 860, so the 860s cancel.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{3}{55}=0.0545\\ (3\\text{ s.f.})",
+     "kind": "math",
+     "why": "Cancel by 8.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "3/55 (≈ 0.0545)",
+   "check": "Four of the 20 even values is 0.2, but small values are much less likely here, so a small answer makes sense.",
+   "trap": "Dividing by 1 or by the number of values instead of by P(X even).",
+   "alt": "You can ignore 1/860 from the start, because it cancels: 24 ÷ 440.",
+   "verified": "Python fractions: P(even) = 22/43, P(2, 4, 6, 8) = 6/215, ratio 3/55"
+  }
+ }
+}

@@ -1,0 +1,1512 @@
+{
+ "paper": 1,
+ "slug": "jun2018",
+ "solutions": {
+  "1": {
+   "start": "You need a line and you already have a point on it, (2, 8). The missing piece is the gradient, and \"perpendicular to AB\" gives it. So start with the gradient of AB.",
+   "lines": [
+    {
+     "w": "m_{AB} = \\frac{17-5}{4-1}",
+     "kind": "math",
+     "why": "Gradient is change in y over change in x. Keep the same order, B minus A, on the top and on the bottom.",
+     "mark": "M1"
+    },
+    {
+     "w": "m_{AB} = \\frac{12}{3} = 4",
+     "kind": "math",
+     "why": "Work out top and bottom, then divide.",
+     "mark": ""
+    },
+    {
+     "w": "m_{\\text{perp}} = -\\frac{1}{4}",
+     "kind": "math",
+     "why": "Perpendicular gradients multiply to -1. So turn 4 upside down and change its sign. Check: 4 × (-1/4) = -1.",
+     "mark": "M1"
+    },
+    {
+     "w": "y - 8 = -\\frac{1}{4}(x - 2)",
+     "kind": "math",
+     "why": "Use y - y₁ = m(x - x₁) with the point (2, 8), because the new line goes through that point, not through A or B.",
+     "mark": "M1"
+    },
+    {
+     "w": "4(y - 8) = -(x - 2)",
+     "kind": "math",
+     "why": "Multiply both sides by 4 to remove the fraction. On the right, 4 × (-1/4) = -1.",
+     "mark": ""
+    },
+    {
+     "w": "4y - 32 = -x + 2",
+     "kind": "math",
+     "why": "Expand both brackets. The minus sign changes both signs in (x - 2).",
+     "mark": ""
+    },
+    {
+     "w": "x + 4y - 32 = 2",
+     "kind": "math",
+     "why": "Add x to both sides, so that x and y are together on the left.",
+     "mark": ""
+    },
+    {
+     "w": "x + 4y = 34",
+     "kind": "math",
+     "why": "Add 32 to both sides. This is the form ax + by = c that was asked for.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x + 4y = 34",
+   "check": "Put in the point (2, 8): 2 + 4 × 8 = 34. The gradient of x + 4y = 34 is -1/4, as needed.",
+   "trap": "Stopping at y = -x/4 + 17/2. The question asks for ax + by = c, so x and y must be on the same side.",
+   "alt": "Use y = mx + c: 8 = -(1/4)(2) + c gives c = 17/2, then rearrange y = -x/4 + 17/2.",
+   "verified": "Substitution of (2, 8) and gradient product 4 × (-1/4) = -1 checked in Python"
+  },
+  "2(i)": {
+   "start": "The method is named and the formula is in the booklet. The width is h = 0.5 and you go from 0 to 2, so first list the five x-values and find y at each.",
+   "lines": [
+    {
+     "w": "h = 0.5,\\quad x = 0,\\ 0.5,\\ 1,\\ 1.5,\\ 2",
+     "kind": "math",
+     "why": "Start at 0 and add 0.5 until you reach 2. Four strips have five edges, so there are five x-values.",
+     "mark": ""
+    },
+    {
+     "w": "y_0 = e^{0^2} = 1,\\quad y_1 = e^{0.5^2} = 1.28403,\\quad y_2 = e^{1^2} = 2.71828",
+     "kind": "math",
+     "why": "Square x first, then raise e to that power. Keep at least 5 significant figures so rounding does not build up.",
+     "mark": ""
+    },
+    {
+     "w": "y_3 = e^{1.5^2} = 9.48774,\\quad y_4 = e^{2^2} = 54.59815",
+     "kind": "math",
+     "why": "Same method for the last two x-values. All five correct y-values earn the first mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\int_0^2 e^{x^2}\\,dx \\approx \\frac{1}{2}(0.5)\\{(1 + 54.59815) + 2(1.28403 + 2.71828 + 9.48774)\\}",
+     "kind": "math",
+     "why": "Booklet formula: first plus last once, middle values doubled. The curly bracket shows that ½h multiplies everything.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.25\\{55.59815 + 2(13.49005)\\}",
+     "kind": "math",
+     "why": "Add the numbers inside each round bracket. Half of 0.5 is 0.25.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.25\\{55.59815 + 26.98010\\} = 0.25 \\times 82.57825",
+     "kind": "math",
+     "why": "Double the middle total, then add. Multiply by 0.25 last.",
+     "mark": ""
+    },
+    {
+     "w": "= 20.6446 = 20.6\\ \\text{(3 s.f.)}",
+     "kind": "math",
+     "why": "Round only at the very end, to the accuracy the question asks for.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "20.6 (3 s.f.)",
+   "check": "The curve bends upwards, so trapezia sit above it and the estimate is too big. The calculator value of the integral is about 16.5, so 20.6 is reasonable.",
+   "trap": "Missing the big bracket, so that only the first part is multiplied by ½h. That gives 40.9.",
+   "alt": "Add the areas of four separate trapezia, ½(0.5)(sum of the two sides) each.",
+   "verified": "Trapezium sum computed in Python: 20.64456"
+  },
+  "2(ii)": {
+   "start": "One mark for one clear statement. Think about what makes the straight tops of the trapezia fit the curve better.",
+   "lines": [
+    {
+     "w": "Use more trapezia, each with a smaller width, between the same limits $x=0$ and $x=2$.",
+     "kind": "text",
+     "why": "Narrow strips have shorter straight tops. These stay closer to the curve, so the error is smaller.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Use more, narrower trapezia over the same interval from 0 to 2.",
+   "check": "With 8 strips the estimate falls to about 17.6, much closer to the true 16.45.",
+   "trap": "Being vague, such as \"be more accurate\". Name the change: more strips, or a smaller width.",
+   "alt": "",
+   "verified": "Compared 4-strip and 8-strip estimates with the true integral in Python"
+  },
+  "3": {
+   "start": "The powers are x⁴, x² and a number. Since x⁴ = (x²)², this is a quadratic in x². Get everything on one side first, then write u = x². Detailed reasoning means every step must be shown.",
+   "lines": [
+    {
+     "w": "x^4 - 4x^2 - 5 = 0",
+     "kind": "math",
+     "why": "Subtract 4x² from both sides, so one side is zero. You need zero on one side before you can factorise.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Let } u = x^2:\\quad u^2 - 4u - 5 = 0",
+     "kind": "math",
+     "why": "x⁴ is (x²)², so it becomes u². Now it looks like an ordinary quadratic.",
+     "mark": ""
+    },
+    {
+     "w": "(u - 5)(u + 1) = 0",
+     "kind": "math",
+     "why": "Find two numbers that multiply to -5 and add to -4. They are -5 and +1.",
+     "mark": "M1"
+    },
+    {
+     "w": "u = 5 \\quad\\text{or}\\quad u = -1",
+     "kind": "math",
+     "why": "If two brackets multiply to zero, one of them must be zero.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 = 5 \\quad\\text{or}\\quad x^2 = -1",
+     "kind": "math",
+     "why": "Change back from u to x². The question asks for x, not u.",
+     "mark": "A1"
+    },
+    {
+     "w": "$x^2 = -1$ has no real solutions, because the square of a real number is never negative.",
+     "kind": "text",
+     "why": "This sentence earns a mark. You must say why this root is thrown away, not just cross it out.",
+     "mark": "B1"
+    },
+    {
+     "w": "x = \\sqrt{5} \\quad\\text{or}\\quad x = -\\sqrt{5}",
+     "kind": "math",
+     "why": "Square root both sides of x² = 5. Both signs work, because (-√5)² is also 5. Leave the surd, as exact form is needed.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = √5 or x = -√5",
+   "check": "Put x² = 5 into the equation: left side 25 - 5 = 20, right side 4 × 5 = 20.",
+   "trap": "Leaving out the reason for rejecting x² = -1. Writing \"not possible\" is not enough.",
+   "alt": "Factorise straight away as (x² - 5)(x² + 1) = 0, or use the quadratic formula for x².",
+   "verified": "sympy solve gives ±√5 and two non-real roots"
+  },
+  "4": {
+   "start": "\"Prove for all integers\" and \"odd\" suggest splitting into two cases: n even and n odd. Every positive integer is one or the other. Begin by writing an even n as 2m.",
+   "lines": [
+    {
+     "w": "Case 1: $n$ is even, so $n = 2m$ for some positive integer $m$.",
+     "kind": "text",
+     "why": "Even means a multiple of 2. Say what 2m stands for, because the mark needs it.",
+     "mark": ""
+    },
+    {
+     "w": "n^3 + 3n - 1 = (2m)^3 + 3(2m) - 1 = 8m^3 + 6m - 1",
+     "kind": "math",
+     "why": "Replace n by 2m. Cube the 2 as well as the m: (2m)³ = 8m³.",
+     "mark": "E1"
+    },
+    {
+     "w": "= 2(4m^3 + 3m) - 1",
+     "kind": "math",
+     "why": "Take out a factor of 2 from the first two terms, so you can see an even number.",
+     "mark": ""
+    },
+    {
+     "w": "$4m^3 + 3m$ is an integer, so $2(4m^3+3m)$ is even. One less than an even number is odd, so the expression is odd.",
+     "kind": "text",
+     "why": "Give the reason, not just the word \"odd\". Two times an integer is even.",
+     "mark": "E1"
+    },
+    {
+     "w": "Case 2: $n$ is odd, so $n = 2m + 1$ for some integer $m \\ge 0$.",
+     "kind": "text",
+     "why": "Odd numbers are one more than an even number. m = 0 gives n = 1, the first positive integer.",
+     "mark": ""
+    },
+    {
+     "w": "(2m+1)^3 = 8m^3 + 12m^2 + 6m + 1",
+     "kind": "math",
+     "why": "Binomial pattern 1, 3, 3, 1: (2m)³ + 3(2m)²(1) + 3(2m)(1)² + 1³.",
+     "mark": ""
+    },
+    {
+     "w": "n^3 + 3n - 1 = 8m^3 + 12m^2 + 6m + 1 + 3(2m + 1) - 1",
+     "kind": "math",
+     "why": "Put n = 2m + 1 into the whole expression, using the cube you have just expanded.",
+     "mark": ""
+    },
+    {
+     "w": "= 8m^3 + 12m^2 + 6m + 1 + 6m + 3 - 1 = 8m^3 + 12m^2 + 12m + 3",
+     "kind": "math",
+     "why": "Expand 3(2m + 1) = 6m + 3. Then collect: 6m + 6m = 12m and 1 + 3 - 1 = 3.",
+     "mark": "E1"
+    },
+    {
+     "w": "= 2(4m^3 + 6m^2 + 6m) + 3",
+     "kind": "math",
+     "why": "Take the factor 2 out of the three terms with m, so an even part stands out.",
+     "mark": ""
+    },
+    {
+     "w": "$4m^3 + 6m^2 + 6m$ is an integer, so $2(4m^3+6m^2+6m)$ is even. Even plus 3 is odd, so the expression is odd.",
+     "kind": "text",
+     "why": "Same reasoning as before: even plus odd is odd.",
+     "mark": "E1"
+    },
+    {
+     "w": "Every positive integer is either even or odd, so $n^3 + 3n - 1$ is odd for all positive integers $n$.",
+     "kind": "text",
+     "why": "Finish by saying that the two cases cover everything. This closes the proof.",
+     "mark": ""
+    }
+   ],
+   "answer": "Both cases give an even number plus or minus an odd number, so n³ + 3n - 1 is always odd.",
+   "check": "Try n = 1: 1 + 3 - 1 = 3, odd. Try n = 2: 8 + 6 - 1 = 13, odd.",
+   "trap": "Writing 2m and 2m + 1 without saying they are \"even\" and \"odd\", or writing \"so odd\" without a reason.",
+   "alt": "In the odd case you can write it as 2(4m³ + 6m² + 6m + 1) + 1, which is exactly the form 2k + 1.",
+   "verified": "Both expansions confirmed with sympy; oddness tested for n = 1 to 499"
+  },
+  "5(i)": {
+   "start": "The equation is expanded, so the centre and radius are hidden. Group the x terms and the y terms, then complete the square on each.",
+   "lines": [
+    {
+     "w": "x^2 + 6x + y^2 - 2y - 10 = 0",
+     "kind": "math",
+     "why": "Put the x terms together and the y terms together. Nothing has changed except the order.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 + 6x = (x + 3)^2 - 9",
+     "kind": "math",
+     "why": "Halve 6 to get 3. Expanding (x + 3)² gives an extra 9, so take 9 away.",
+     "mark": ""
+    },
+    {
+     "w": "y^2 - 2y = (y - 1)^2 - 1",
+     "kind": "math",
+     "why": "Halve -2 to get -1. Expanding (y - 1)² gives an extra 1, so take 1 away.",
+     "mark": ""
+    },
+    {
+     "w": "(x + 3)^2 - 9 + (y - 1)^2 - 1 - 10 = 0",
+     "kind": "math",
+     "why": "Replace both groups in the equation. Keep the constants -9 and -1.",
+     "mark": "M1"
+    },
+    {
+     "w": "(x + 3)^2 + (y - 1)^2 = 20",
+     "kind": "math",
+     "why": "-9 - 1 - 10 = -20, so add 20 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Centre } (-3,\\ 1)",
+     "kind": "math",
+     "why": "The centre makes both brackets zero. x + 3 = 0 gives x = -3, and y - 1 = 0 gives y = 1.",
+     "mark": "B1"
+    },
+    {
+     "w": "r = \\sqrt{20} = \\sqrt{4}\\sqrt{5} = 2\\sqrt{5}",
+     "kind": "math",
+     "why": "The right side is r², not r, so take the square root. 20 = 4 × 5 simplifies the surd.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Centre (-3, 1), radius 2√5",
+   "check": "Expand (x + 3)² + (y - 1)² - 20. You should get back x² + y² + 6x - 2y - 10.",
+   "trap": "Wrong signs in the centre, or giving 20 as the radius.",
+   "alt": "For x² + y² + 2gx + 2fy + c = 0 the centre is (-g, -f) and r² = g² + f² - c. Here r² = 9 + 1 + 10 = 20.",
+   "verified": "sympy: expanded form minus original is 0"
+  },
+  "5(ii)": {
+   "start": "\"Meets\" means both equations are true at the same point. The line already gives y in terms of x, so put 2x - 3 in place of every y in the circle.",
+   "lines": [
+    {
+     "w": "x^2 + (2x - 3)^2 + 6x - 2(2x - 3) - 10 = 0",
+     "kind": "math",
+     "why": "Replace y by 2x - 3 in both places. Use brackets so the square and the -2 act on the whole of it.",
+     "mark": "M1"
+    },
+    {
+     "w": "(2x - 3)^2 = 4x^2 - 12x + 9",
+     "kind": "math",
+     "why": "Multiply (2x - 3)(2x - 3). The middle term is -6x - 6x = -12x.",
+     "mark": ""
+    },
+    {
+     "w": "-2(2x - 3) = -4x + 6",
+     "kind": "math",
+     "why": "Minus times minus gives +6.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 + 4x^2 - 12x + 9 + 6x - 4x + 6 - 10 = 0",
+     "kind": "math",
+     "why": "Put the expanded pieces back in.",
+     "mark": ""
+    },
+    {
+     "w": "5x^2 - 10x + 5 = 0",
+     "kind": "math",
+     "why": "Collect like terms: x² + 4x² = 5x²; -12x + 6x - 4x = -10x; 9 + 6 - 10 = 5.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 - 2x + 1 = 0",
+     "kind": "math",
+     "why": "Divide every term by 5, which makes it easier to factorise.",
+     "mark": "A1"
+    },
+    {
+     "w": "(x - 1)^2 = 0",
+     "kind": "math",
+     "why": "Two numbers that multiply to 1 and add to -2 are -1 and -1.",
+     "mark": ""
+    },
+    {
+     "w": "x = 1",
+     "kind": "math",
+     "why": "Both brackets are the same, so there is only one root.",
+     "mark": "A1"
+    },
+    {
+     "w": "y = 2(1) - 3 = -1",
+     "kind": "math",
+     "why": "Use the line to find y, because it is the simpler equation.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{They meet only at } (1,\\ -1)",
+     "kind": "math",
+     "why": "The question asks for coordinates, so give the full point.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(1, -1)",
+   "check": "Put (1, -1) in the circle: 1 + 1 + 6 + 2 - 10 = 0. Correct.",
+   "trap": "Expanding (2x - 3)² as 4x² + 9 or 4x² - 9 and losing the -12x term.",
+   "alt": "Use (x + 3)² + (y - 1)² = 20. Then y - 1 = 2x - 4, so (x + 3)² + (2x - 4)² = 20.",
+   "verified": "sympy solve of both equations gives only (1, -1)"
+  },
+  "5(iii)": {
+   "start": "Look back at how many points you found in part (ii). One point tells you how the line sits against the circle.",
+   "lines": [
+    {
+     "w": "The line meets the circle at exactly one point, so it is a tangent to the circle at $(1, -1)$.",
+     "kind": "text",
+     "why": "A line can miss a circle, cut it twice, or touch it once. One repeated root means it touches.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The line is a tangent to the circle at (1, -1).",
+   "check": "The radius from (-3, 1) to (1, -1) has gradient -1/2. The line has gradient 2. They are perpendicular, as a tangent should be.",
+   "trap": "Saying only \"they intersect once\" and leaving out the geometry. Use the word tangent.",
+   "alt": "",
+   "verified": "Gradients multiplied in Python: -1/2 × 2 = -1"
+  },
+  "6(i)": {
+   "start": "You are given one factor, (x - 3). So f(x) is (x - 3) times a quadratic. Write that quadratic with unknown numbers and work them out one at a time.",
+   "lines": [
+    {
+     "w": "2x^3 - 7x^2 + 2x + 3 = (x - 3)(ax^2 + bx + c)",
+     "kind": "math",
+     "why": "A cubic divided by a linear factor leaves a quadratic. Call its three numbers a, b and c.",
+     "mark": ""
+    },
+    {
+     "w": "x^3:\\quad a = 2",
+     "kind": "math",
+     "why": "Only x × ax² makes x³, and the cubic has 2x³.",
+     "mark": ""
+    },
+    {
+     "w": "x^2:\\quad b - 3a = -7 \\;\\Rightarrow\\; b = -7 + 6 = -1",
+     "kind": "math",
+     "why": "x² comes from x × bx and from -3 × ax². Put a = 2 and add 6 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{constant}:\\quad -3c = 3 \\;\\Rightarrow\\; c = -1",
+     "kind": "math",
+     "why": "The constant comes only from -3 × c. Divide both sides by -3.",
+     "mark": "M1"
+    },
+    {
+     "w": "f(x) = (x - 3)(2x^2 - x - 1)",
+     "kind": "math",
+     "why": "Put a, b and c in. Check the x term: -3b + c = 3 - 1 = 2, which matches the cubic.",
+     "mark": "A1"
+    },
+    {
+     "w": "2x^2 - x - 1 = 2x^2 - 2x + x - 1",
+     "kind": "math",
+     "why": "Multiply 2 × (-1) = -2. Two numbers that multiply to -2 and add to -1 are -2 and 1, so split -x that way.",
+     "mark": ""
+    },
+    {
+     "w": "= 2x(x - 1) + 1(x - 1) = (2x + 1)(x - 1)",
+     "kind": "math",
+     "why": "Factorise in pairs. Both pairs contain (x - 1), so take it out.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) = (x - 3)(2x + 1)(x - 1)",
+     "kind": "math",
+     "why": "Fully factorised means a product of three linear brackets.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "f(x) = (x - 3)(2x + 1)(x - 1)",
+   "check": "Put x = 0: (-3)(1)(-1) = 3, which is the constant in f(x). The leading term is x × 2x × x = 2x³.",
+   "trap": "Writing (x + 1/2) instead of (2x + 1). The product then starts with x³, not 2x³.",
+   "alt": "Use algebraic long division of the cubic by (x - 3), then factorise the quotient.",
+   "verified": "sympy factor gives (x - 3)(x - 1)(2x + 1)"
+  },
+  "6(ii)": {
+   "start": "Part (i) gives the roots straight away: set each bracket equal to zero. Then find where the curve crosses the y-axis, and draw a positive cubic through those points.",
+   "lines": [
+    {
+     "w": "x - 3 = 0,\\ 2x + 1 = 0,\\ x - 1 = 0 \\;\\Rightarrow\\; x = 3,\\ -\\tfrac{1}{2},\\ 1",
+     "kind": "math",
+     "why": "The curve meets the x-axis where f(x) = 0, and a product is zero when one bracket is zero.",
+     "mark": ""
+    },
+    {
+     "w": "f(0) = 3",
+     "kind": "math",
+     "why": "On the y-axis x = 0, so only the constant term is left.",
+     "mark": ""
+    },
+    {
+     "w": "Draw a smooth curve that starts at the bottom left, goes up to a maximum, down to a minimum, and then up to the top right.",
+     "kind": "text",
+     "why": "The x³ term is 2x³, which is positive. So y is large and negative on the left, large and positive on the right.",
+     "mark": "B1"
+    },
+    {
+     "w": "Label the crossing points $(-\\frac{1}{2}, 0)$, $(1, 0)$, $(3, 0)$ and $(0, 3)$.",
+     "kind": "text",
+     "why": "The question asks for coordinates of all crossings with both axes. The maximum is just to the right of the y-axis.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Positive cubic crossing the axes at (-1/2, 0), (0, 3), (1, 0) and (3, 0)",
+   "check": "Test a point between roots: f(2) = 16 - 28 + 4 + 3 = -5, so the curve is below the x-axis between 1 and 3.",
+   "trap": "Forgetting to label (0, 3).",
+   "alt": "",
+   "verified": "Roots and f(0) by sympy; turning points at x ≈ 0.153 and 2.180",
+   "sketch": {
+    "curves": [
+     "y = 2x^3 - 7x^2 + 2x + 3"
+    ],
+    "points": [
+     "(-1/2, 0)",
+     "(0, 3)",
+     "(1, 0)",
+     "(3, 0)",
+     "max near (0.15, 3.15)",
+     "min near (2.18, -5.19)"
+    ],
+    "asymptotes": []
+   }
+  },
+  "6(iii)": {
+   "start": "f(x) < 0 means the curve is below the x-axis. Look at your sketch and read off the x-values for those pieces. Then write them in set notation.",
+   "lines": [
+    {
+     "w": "The curve is below the $x$-axis to the left of $-\\frac{1}{2}$, and between $1$ and $3$.",
+     "kind": "text",
+     "why": "Negative y-values are below the axis. The curve starts at the bottom left, crosses at -1/2, then dips again between 1 and 3.",
+     "mark": ""
+    },
+    {
+     "w": "x < -\\frac{1}{2} \\quad\\text{or}\\quad 1 < x < 3",
+     "kind": "math",
+     "why": "Use strict signs, because at the roots f(x) equals 0, which is not less than 0.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\{x : x < -\\tfrac{1}{2}\\} \\cup \\{x : 1 < x < 3\\}",
+     "kind": "math",
+     "why": "Set notation: {x : condition} means \"all x such that\". ∪ joins sets when x can be in either one.",
+     "mark": "A1ft"
+    }
+   ],
+   "answer": "{x : x < -1/2} ∪ {x : 1 < x < 3}",
+   "check": "Test values: f(-1) = -2 - 7 - 2 + 3 = -8 (negative), f(0) = 3 (positive), f(2) = -5 (negative).",
+   "trap": "Joining inequalities with ∪ but no set brackets. ∪ goes between sets, not between inequalities.",
+   "alt": "Interval notation (-∞, -1/2) ∪ (1, 3) is also accepted.",
+   "verified": "sympy inequality solver gives x < -1/2 or 1 < x < 3"
+  },
+  "6(iv)": {
+   "start": "A stretch parallel to the x-axis changes x, not y. For scale factor 1/2, replace x by 2x, because the number inside is one over the scale factor.",
+   "lines": [
+    {
+     "w": "y = f(2x)",
+     "kind": "math",
+     "why": "y = f(ax) has scale factor 1/a. We need 1/a = 1/2, so a = 2.",
+     "mark": ""
+    },
+    {
+     "w": "y = 2(2x)^3 - 7(2x)^2 + 2(2x) + 3",
+     "kind": "math",
+     "why": "Replace every x by (2x). The brackets make sure that the 2 is also cubed and squared.",
+     "mark": "M1"
+    },
+    {
+     "w": "y = 2(8x^3) - 7(4x^2) + 4x + 3",
+     "kind": "math",
+     "why": "2³ = 8 and 2² = 4.",
+     "mark": ""
+    },
+    {
+     "w": "y = 16x^3 - 28x^2 + 4x + 3",
+     "kind": "math",
+     "why": "Multiply out. Keep \"y =\", because the question asks for an equation.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "y = 16x³ - 28x² + 4x + 3",
+   "check": "The roots should halve to 3/2, -1/4 and 1/2. At x = 1/2: 2 - 7 + 2 + 3 = 0. Correct.",
+   "trap": "Using f(x/2), or multiplying each term by 2. The inside of f works the opposite way round to what you expect.",
+   "alt": "Use the factors: y = (2x - 3)(4x + 1)(2x - 1).",
+   "verified": "sympy: f(2x) expanded and factorised"
+  },
+  "7(i)": {
+   "start": "\"Geometric progression\" means each time is the previous time multiplied by the same number r. Find r from the first two times. To prove the thirteenth is the first below 120, you must also show that the twelfth is not.",
+   "lines": [
+    {
+     "w": "r = \\frac{147}{150} = 0.98",
+     "kind": "math",
+     "why": "The common ratio is the second term divided by the first.",
+     "mark": "B1"
+    },
+    {
+     "w": "u_n = 150 \\times 0.98^{\\,n-1}",
+     "kind": "math",
+     "why": "The nth term is ar^(n-1). The power is one less than n, because the first term has not been multiplied yet.",
+     "mark": ""
+    },
+    {
+     "w": "u_{12} = 150 \\times 0.98^{11}",
+     "kind": "math",
+     "why": "For the twelfth race n = 12, so the power is 11.",
+     "mark": "M1"
+    },
+    {
+     "w": "u_{12} = 120.1\\ldots",
+     "kind": "math",
+     "why": "Keep the decimal, so you can see that it is just above 120.",
+     "mark": "A1"
+    },
+    {
+     "w": "u_{13} = 150 \\times 0.98^{12} = 117.7\\ldots",
+     "kind": "math",
+     "why": "For the thirteenth race n = 13, so the power is 12.",
+     "mark": ""
+    },
+    {
+     "w": "$u_{12} = 120.1 > 120$ and $u_{13} = 117.7 < 120$. The times keep decreasing, so he first runs under 120 minutes on his thirteenth half marathon.",
+     "kind": "text",
+     "why": "Both comparisons are needed. The first shows that he has not done it earlier; the second shows that he has done it now.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: u₁₂ = 120.1 > 120 and u₁₃ = 117.7 < 120",
+   "check": "Multiply 120.1 by 0.98: you get 117.7, the next term.",
+   "trap": "Only finding u₁₃. That shows he is under 120 on race 13, but not that it is the first time.",
+   "alt": "Solve 150 × 0.98^(n-1) < 120. Taking logs, n - 1 > ln 0.8 / ln 0.98 = 11.05 (the sign flips because ln 0.98 is negative), so n = 13.",
+   "verified": "Python: u12 = 120.1097, u13 = 117.7075, critical n = 12.045"
+  },
+  "7(ii)": {
+   "start": "\"Total\" means add up all the times, so use the sum of a geometric series, not the nth term. The formula is in the booklet. You know a = 150 and r = 0.98 from part (i).",
+   "lines": [
+    {
+     "w": "\\frac{150(1 - 0.98^n)}{1 - 0.98} = 2974",
+     "kind": "math",
+     "why": "Put a = 150, r = 0.98 into the sum formula, and make it equal to the total time.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{150(1 - 0.98^n)}{0.02} = 2974",
+     "kind": "math",
+     "why": "Work out the bottom: 1 - 0.98 = 0.02.",
+     "mark": ""
+    },
+    {
+     "w": "150(1 - 0.98^n) = 2974 \\times 0.02 = 59.48",
+     "kind": "math",
+     "why": "Multiply both sides by 0.02 to remove the fraction.",
+     "mark": ""
+    },
+    {
+     "w": "1 - 0.98^n = \\frac{59.48}{150} = 0.396533\\ldots",
+     "kind": "math",
+     "why": "Divide both sides by 150, so the bracket is alone.",
+     "mark": ""
+    },
+    {
+     "w": "0.98^n = 1 - 0.396533\\ldots = 0.603466\\ldots",
+     "kind": "math",
+     "why": "Add 0.98ⁿ to both sides and subtract 0.3965. Now the power is alone.",
+     "mark": ""
+    },
+    {
+     "w": "n\\ln 0.98 = \\ln 0.603466\\ldots",
+     "kind": "math",
+     "why": "Take ln of both sides. The power n comes down to the front, because ln(aⁿ) = n ln a.",
+     "mark": ""
+    },
+    {
+     "w": "n = \\frac{\\ln 0.603466}{\\ln 0.98} = 24.99\\ldots",
+     "kind": "math",
+     "why": "Divide by ln 0.98 to leave n.",
+     "mark": "M1"
+    },
+    {
+     "w": "The total was rounded to the nearest minute, so $n = 25$. Chris has run 25 half marathons.",
+     "kind": "text",
+     "why": "The number of races is a whole number. Say what 25 means, because the mark needs the context.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "25 half marathons",
+   "check": "Put n = 25 in: 150(1 - 0.98²⁵)/0.02 = 2974.01, which rounds to 2974.",
+   "trap": "Writing just \"n = 25\". The last mark needs the number of half marathons.",
+   "alt": "Type the sum formula into the calculator table and look for 2974, or use its equation solver.",
+   "verified": "Python: n = 24.9998 and S25 = 2974.015"
+  },
+  "7(iii)": {
+   "start": "Two marks need two different reasons. Think of one about single races (what might change on the day) and one about the long term (what happens after many races).",
+   "lines": [
+    {
+     "w": "His time depends on conditions on the day, such as hot weather, a hilly course or an injury. The model ignores these, so a real time could be slower than the one before.",
+     "kind": "text",
+     "why": "Name a real factor. \"Times may vary\" alone is too vague to earn the mark.",
+     "mark": "E1"
+    },
+    {
+     "w": "The model says that he gets 2% faster every time, for ever. In real life he will reach a point where he cannot improve any more.",
+     "kind": "text",
+     "why": "This is a long-term limit of the model. Human running speed has a limit, but the model does not level off at a sensible time.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "Conditions such as weather, terrain or injury change each time; and he cannot keep improving for ever.",
+   "check": "",
+   "trap": "Being vague, or saying that the model will reach 0 minutes. It never reaches 0: it only gets closer to it.",
+   "alt": "Other named factors work for the first reason: illness, tiredness, or a missed training week.",
+   "verified": "Reasoning; 150 × 0.98^(n-1) is always positive, so it never equals 0"
+  },
+  "8(i)": {
+   "start": "The power -1/2 is not a positive whole number, so use the booklet series for (1 + x)ⁿ. That series needs a 1 at the start of the bracket. So take the 4 out first.",
+   "lines": [
+    {
+     "w": "(4 - x)^{-\\frac{1}{2}} = \\left[4\\left(1 - \\frac{x}{4}\\right)\\right]^{-\\frac{1}{2}}",
+     "kind": "math",
+     "why": "Take 4 out of both terms: 4 × 1 = 4 and 4 × x/4 = x.",
+     "mark": ""
+    },
+    {
+     "w": "= 4^{-\\frac{1}{2}}\\left(1 - \\frac{x}{4}\\right)^{-\\frac{1}{2}}",
+     "kind": "math",
+     "why": "The power acts on both parts of a product, so the 4 also gets the power -1/2.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{1}{2}\\left(1 - \\frac{x}{4}\\right)^{-\\frac{1}{2}}",
+     "kind": "math",
+     "why": "Power 1/2 is a square root and the minus sign means \"one over\". So it is 1/√4 = 1/2.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(1 - \\frac{x}{4}\\right)^{-\\frac{1}{2}} = 1 + \\left(-\\frac{1}{2}\\right)\\left(-\\frac{x}{4}\\right) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}\\left(-\\frac{x}{4}\\right)^2 + \\ldots",
+     "kind": "math",
+     "why": "Use the booklet series with n = -1/2, and put (-x/4) in place of x. Next number down: n - 1 = -3/2.",
+     "mark": "B1 M1"
+    },
+    {
+     "w": "\\left(-\\frac{1}{2}\\right)\\left(-\\frac{x}{4}\\right) = \\frac{x}{8}",
+     "kind": "math",
+     "why": "Minus times minus is plus. Multiply the tops and multiply the bottoms.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2} = \\frac{3}{4} \\div 2 = \\frac{3}{8}",
+     "kind": "math",
+     "why": "First multiply (-1/2)(-3/2) = 3/4. Then divide by 2! = 2.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(-\\frac{x}{4}\\right)^2 = \\frac{x^2}{16}",
+     "kind": "math",
+     "why": "Square the sign, the x and the 4.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{3}{8} \\times \\frac{x^2}{16} = \\frac{3x^2}{128}",
+     "kind": "math",
+     "why": "Multiply the two parts of the third term: 8 × 16 = 128.",
+     "mark": "A1"
+    },
+    {
+     "w": "(4 - x)^{-\\frac{1}{2}} = \\frac{1}{2}\\left(1 + \\frac{x}{8} + \\frac{3x^2}{128} + \\ldots\\right)",
+     "kind": "math",
+     "why": "Bring back the 1/2 that you took out at the start.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{1}{2} + \\frac{x}{16} + \\frac{3x^2}{256} + \\ldots",
+     "kind": "math",
+     "why": "Multiply every term by 1/2, which doubles each denominator.",
+     "mark": "B1ft"
+    }
+   ],
+   "answer": "1/2 + x/16 + 3x²/256",
+   "check": "Put x = 0.1. The series gives 0.5063672 and (3.9)^(-1/2) = 0.5063697. Very close.",
+   "trap": "Taking out 4 but forgetting to give it the power -1/2, so the front number is wrong.",
+   "alt": "",
+   "verified": "sympy series of (4 - x)^(-1/2) gives 1/2 + x/16 + 3x²/256"
+  },
+  "8(ii)": {
+   "start": "1/√(4 - x) is the same as (4 - x)^(-1/2), which you expanded in part (i). So multiply (a + bx) by that expansion and match it to 16 - x.",
+   "lines": [
+    {
+     "w": "\\frac{a + bx}{\\sqrt{4 - x}} = (a + bx)(4 - x)^{-\\frac{1}{2}}",
+     "kind": "math",
+     "why": "Dividing by a square root is the same as multiplying by the power -1/2.",
+     "mark": ""
+    },
+    {
+     "w": "= (a + bx)\\left(\\frac{1}{2} + \\frac{x}{16} + \\ldots\\right)",
+     "kind": "math",
+     "why": "Use the answer to part (i). Only the constant and x terms are needed, as the target stops at x.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{a}{2} + \\frac{a}{16}x + \\frac{b}{2}x + \\ldots",
+     "kind": "math",
+     "why": "Constant: a × 1/2. The x terms: a × x/16 and bx × 1/2. The product bx × x/16 gives x², so ignore it.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{a}{2} = 16 \\;\\Rightarrow\\; a = 32",
+     "kind": "math",
+     "why": "The constant terms must match. Multiply both sides by 2.",
+     "mark": "B1ft"
+    },
+    {
+     "w": "\\frac{a}{16} + \\frac{b}{2} = -1",
+     "kind": "math",
+     "why": "The x coefficients must match. -x means -1 times x.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{32}{16} + \\frac{b}{2} = -1 \\;\\Rightarrow\\; 2 + \\frac{b}{2} = -1",
+     "kind": "math",
+     "why": "Put in a = 32.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{b}{2} = -3",
+     "kind": "math",
+     "why": "Subtract 2 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "b = -6",
+     "kind": "math",
+     "why": "Multiply both sides by 2.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "a = 32, b = -6",
+   "check": "Put x = 0.1: (32 - 0.6)/√3.9 = 15.900, and 16 - 0.1 = 15.9.",
+   "trap": "Using only b/2 = -1 and forgetting that a × x/16 also makes an x term.",
+   "alt": "Write a + bx = (16 - x)√(4 - x) and expand √(4 - x) = 2 - x/4 + ...: constant 32, x coefficient -4 - 2 = -6.",
+   "verified": "sympy series of (32 - 6x)/√(4 - x) begins 16 - x"
+  },
+  "9(i)": {
+   "start": "The range f(x) ≤ 19 says that the biggest value of f is 19. The x² term is negative, so the graph is an upside-down U with a maximum. Find that maximum in terms of c.",
+   "lines": [
+    {
+     "w": "f(x) = c - (x^2 - 8x)",
+     "kind": "math",
+     "why": "Take -1 out of the x terms, so x² is positive inside the bracket. The sign of 8x changes too.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 - 8x = (x - 4)^2 - 16",
+     "kind": "math",
+     "why": "Halve -8 to get -4. Expanding (x - 4)² gives an extra 16, so take 16 away.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) = c - \\left[(x - 4)^2 - 16\\right]",
+     "kind": "math",
+     "why": "Put the completed square back. Keep the square bracket, because the minus acts on all of it.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) = c + 16 - (x - 4)^2",
+     "kind": "math",
+     "why": "The minus outside turns -16 into +16.",
+     "mark": "M1"
+    },
+    {
+     "w": "$(x-4)^2 \\ge 0$, so the greatest value of $f(x)$ is $c + 16$, when $x = 4$.",
+     "kind": "text",
+     "why": "You are taking away a square, which is never negative. The most you can have is when the square is 0.",
+     "mark": ""
+    },
+    {
+     "w": "c + 16 = 19",
+     "kind": "math",
+     "why": "The range says that the greatest value is 19.",
+     "mark": "M1"
+    },
+    {
+     "w": "c = 3",
+     "kind": "math",
+     "why": "Subtract 16 from both sides. c is one number, so use = and not ≤.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "c = 3",
+   "check": "With c = 3, f(4) = 3 + 32 - 16 = 19, the maximum.",
+   "trap": "Writing c ≤ 3. The range has an inequality, but c is a single value.",
+   "alt": "Differentiate: f'(x) = 8 - 2x = 0 gives x = 4. Then f(4) = c + 16 = 19, so c = 3.",
+   "verified": "sympy: solving f(4) = 19 gives c = 3"
+  },
+  "9(ii)": {
+   "start": "ff(2) means f(f(2)): work out f(2) first, then put that answer into f. The word \"instead\" tells you that c is unknown again, so do not use c = 3.",
+   "lines": [
+    {
+     "w": "f(2) = c + 8(2) - 2^2 = c + 16 - 4 = c + 12",
+     "kind": "math",
+     "why": "Replace x by 2 in c + 8x - x². This is the inside part, so do it first.",
+     "mark": "B1"
+    },
+    {
+     "w": "f(c + 12) = c + 8(c + 12) - (c + 12)^2",
+     "kind": "math",
+     "why": "Now replace x by the whole of c + 12. The first c is part of the rule, so it stays.",
+     "mark": "M1"
+    },
+    {
+     "w": "8(c + 12) = 8c + 96",
+     "kind": "math",
+     "why": "Multiply both terms in the bracket by 8.",
+     "mark": ""
+    },
+    {
+     "w": "(c + 12)^2 = c^2 + 24c + 144",
+     "kind": "math",
+     "why": "(c + 12)(c + 12): the middle term is 12c + 12c = 24c.",
+     "mark": ""
+    },
+    {
+     "w": "ff(2) = c + 8c + 96 - c^2 - 24c - 144",
+     "kind": "math",
+     "why": "The minus sign in front of the square changes all three signs.",
+     "mark": ""
+    },
+    {
+     "w": "ff(2) = -c^2 - 15c - 48",
+     "kind": "math",
+     "why": "Collect terms: c + 8c - 24c = -15c, and 96 - 144 = -48.",
+     "mark": ""
+    },
+    {
+     "w": "-c^2 - 15c - 48 = 8",
+     "kind": "math",
+     "why": "The question says that ff(2) is 8.",
+     "mark": ""
+    },
+    {
+     "w": "c^2 + 15c + 56 = 0",
+     "kind": "math",
+     "why": "Add c² + 15c + 48 to both sides: 0 = c² + 15c + 56. This keeps c² positive.",
+     "mark": "M1"
+    },
+    {
+     "w": "(c + 7)(c + 8) = 0",
+     "kind": "math",
+     "why": "Two numbers that multiply to 56 and add to 15 are 7 and 8.",
+     "mark": ""
+    },
+    {
+     "w": "c = -7 \\quad\\text{or}\\quad c = -8",
+     "kind": "math",
+     "why": "Set each bracket equal to zero. \"Possible values\" tells you to expect more than one.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "c = -7 or c = -8",
+   "check": "c = -7: f(2) = 5, and f(5) = -7 + 40 - 25 = 8. c = -8: f(2) = 4, and f(4) = -8 + 32 - 16 = 8.",
+   "trap": "Squaring f(2) instead of putting it back into f. ff(2) is not f(2) × f(2).",
+   "alt": "Find ff(x) first, then put x = 2. It works, but the algebra is longer and easier to get wrong.",
+   "verified": "sympy solve of ff(2) = 8 gives -8 and -7"
+  },
+  "10(i)": {
+   "start": "x and y are both given in terms of t, so this is a parametric curve. Find dx/dt and dy/dt separately, then divide. First write 2/t as a power of t.",
+   "lines": [
+    {
+     "w": "x = t + 2t^{-1},\\qquad y = t - 2t^{-1}",
+     "kind": "math",
+     "why": "1/t is t⁻¹. In this form you can use the power rule.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dx}{dt} = 1 - 2t^{-2}",
+     "kind": "math",
+     "why": "Multiply by the power, then take 1 off it: 2 × (-1) = -2, and the new power is -2.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dt} = 1 + 2t^{-2}",
+     "kind": "math",
+     "why": "Here -2 × (-1) = +2, so the sign is plus.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dx} = \\frac{dy}{dt} \\div \\frac{dx}{dt} = \\frac{1 + 2t^{-2}}{1 - 2t^{-2}}",
+     "kind": "math",
+     "why": "The y derivative goes on top, just as dy is on top in dy/dx.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{t^2(1 + 2t^{-2})}{t^2(1 - 2t^{-2})}",
+     "kind": "math",
+     "why": "Multiply the top and the bottom by t², which does not change the value. It removes the negative powers.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{t^2 + 2}{t^2 - 2}",
+     "kind": "math",
+     "why": "t² × 1 = t², and t² × 2t⁻² = 2t⁰ = 2. Nothing more cancels, because the t² terms are added, not multiplied.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "dy/dx = (t² + 2)/(t² - 2)",
+   "check": "Put t = 2: dx/dt = 1/2 and dy/dt = 3/2, so dy/dx = 3. The formula gives 6/2 = 3.",
+   "trap": "Cancelling the t² or the 2 in the final fraction. You can only cancel factors of the whole top and whole bottom.",
+   "alt": "Write each derivative as one fraction, (t² - 2)/t² and (t² + 2)/t², then divide. The t² cancels.",
+   "verified": "sympy: ratio of the derivatives simplifies to (t² + 2)/(t² - 2)"
+  },
+  "10(ii)": {
+   "start": "A stationary point is where the gradient is zero. So say that first, then show that your dy/dx from part (i) can never be zero.",
+   "lines": [
+    {
+     "w": "At a stationary point $\\frac{dy}{dx} = 0$.",
+     "kind": "text",
+     "why": "Say this in words. The first mark needs the reason for setting the derivative equal to zero.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{t^2 + 2}{t^2 - 2} = 0 \\;\\Rightarrow\\; t^2 + 2 = 0",
+     "kind": "math",
+     "why": "A fraction is zero only when its top is zero. Multiply both sides by the bottom to see it.",
+     "mark": "E1ft"
+    },
+    {
+     "w": "But $t^2 \\ge 0$ for all real $t$, so $t^2 + 2 \\ge 2$. So $t^2 + 2 = 0$ has no real solutions.",
+     "kind": "text",
+     "why": "A square is never negative, so t² + 2 can never come down to 0.",
+     "mark": ""
+    },
+    {
+     "w": "The gradient is never zero, so the curve has no stationary points.",
+     "kind": "text",
+     "why": "Link back to the question. This last sentence is part of the second mark.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "dy/dx = 0 would need t² + 2 = 0, but t² + 2 ≥ 2, so there are no stationary points.",
+   "check": "",
+   "trap": "Missing out \"at a stationary point dy/dx = 0\" or the final conclusion.",
+   "alt": "",
+   "verified": "Reasoning; sympy finds no real root of t² + 2 = 0"
+  },
+  "10(iii)": {
+   "start": "You must get rid of t. The hint says to add x and y: the 2/t parts have opposite signs, so they cancel. That gives t in terms of x and y, which you can then put back.",
+   "lines": [
+    {
+     "w": "x + y = \\left(t + \\frac{2}{t}\\right) + \\left(t - \\frac{2}{t}\\right) = 2t",
+     "kind": "math",
+     "why": "Follow the hint. The +2/t and -2/t cancel, leaving 2t.",
+     "mark": ""
+    },
+    {
+     "w": "t = \\frac{x + y}{2}",
+     "kind": "math",
+     "why": "Divide both sides by 2, so t is alone.",
+     "mark": "B1"
+    },
+    {
+     "w": "x = \\frac{x + y}{2} + 2 \\div \\frac{x + y}{2}",
+     "kind": "math",
+     "why": "Replace t in x = t + 2/t. Either equation would work.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = \\frac{x + y}{2} + \\frac{4}{x + y}",
+     "kind": "math",
+     "why": "To divide by a fraction, turn it upside down and multiply: 2 × 2/(x + y) = 4/(x + y).",
+     "mark": ""
+    },
+    {
+     "w": "2x(x + y) = (x + y)^2 + 8",
+     "kind": "math",
+     "why": "Multiply every term by 2(x + y). First term on the right: the 2 cancels. Second: the (x + y) cancels, leaving 2 × 4 = 8.",
+     "mark": ""
+    },
+    {
+     "w": "2x^2 + 2xy = x^2 + 2xy + y^2 + 8",
+     "kind": "math",
+     "why": "Expand both sides, because the answer must have no brackets. (x + y)² has a middle term 2xy.",
+     "mark": "M1"
+    },
+    {
+     "w": "2x^2 = x^2 + y^2 + 8",
+     "kind": "math",
+     "why": "Subtract 2xy from both sides. It is the same on each side, so it disappears.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 - y^2 = 8",
+     "kind": "math",
+     "why": "Subtract x² and y² from both sides. No fractions and no brackets, as asked.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x² - y² = 8",
+   "check": "Take t = 1: x = 3, y = -1, and 9 - 1 = 8. Take t = 2: x = 3, y = 1, and 9 - 1 = 8.",
+   "trap": "Multiplying only some of the terms by 2(x + y). Every term on both sides must be multiplied.",
+   "alt": "Quicker: x + y = 2t and x - y = 4/t. Multiply them: (x + y)(x - y) = 8, so x² - y² = 8.",
+   "verified": "sympy: x² - y² simplifies to 8 for all t"
+  },
+  "11(i)": {
+   "start": "\"Half of its original value\" needs the starting mass first, so put t = 0. Then make M equal to half of that and solve for t. The unknown is in a power, so logs will be needed.",
+   "lines": [
+    {
+     "w": "t = 0:\\quad M = 300e^{0} = 300",
+     "kind": "math",
+     "why": "Original means at time zero. Anything to the power 0 is 1.",
+     "mark": "B1"
+    },
+    {
+     "w": "300e^{-0.05t} = 150",
+     "kind": "math",
+     "why": "Half of 300 is 150.",
+     "mark": ""
+    },
+    {
+     "w": "e^{-0.05t} = \\frac{150}{300} = 0.5",
+     "kind": "math",
+     "why": "Divide both sides by 300. Get the e part alone before using ln.",
+     "mark": ""
+    },
+    {
+     "w": "-0.05t = \\ln 0.5",
+     "kind": "math",
+     "why": "Take ln of both sides. ln and e undo each other, so only the power is left.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{\\ln 0.5}{-0.05}",
+     "kind": "math",
+     "why": "Divide both sides by -0.05.",
+     "mark": ""
+    },
+    {
+     "w": "t = 13.9\\ \\text{minutes (3 s.f.)}",
+     "kind": "math",
+     "why": "ln 0.5 is negative, and negative divided by negative is positive. That makes sense for a time.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "13.9 minutes",
+   "check": "300 × e^(-0.05 × 13.863) = 150.0.",
+   "trap": "Taking ln of 300e^(-0.05t) as if it were 300 × (-0.05t). Divide by 300 first.",
+   "alt": "Take logs without dividing: ln 300 - 0.05t = ln 150. This gives the same t.",
+   "verified": "Python: 20 ln 2 = 13.8629"
+  },
+  "11(ii)": {
+   "start": "First you need a formula for the second mass, since only two readings are given. \"Decaying exponentially\" tells you to use 400e^(kt). Then \"same rate\" means that the derivatives are equal, not the masses.",
+   "lines": [
+    {
+     "w": "M_2 = 400e^{kt}",
+     "kind": "math",
+     "why": "Exponential model with starting value 400. k is unknown and will be negative, because the mass falls.",
+     "mark": "B1"
+    },
+    {
+     "w": "320 = 400e^{10k}",
+     "kind": "math",
+     "why": "After 10 minutes the mass is 320, so put t = 10 and M₂ = 320.",
+     "mark": ""
+    },
+    {
+     "w": "e^{10k} = \\frac{320}{400} = 0.8",
+     "kind": "math",
+     "why": "Divide both sides by 400 to get the e part alone.",
+     "mark": ""
+    },
+    {
+     "w": "10k = \\ln 0.8 \\;\\Rightarrow\\; k = 0.1\\ln 0.8 = -0.0223144",
+     "kind": "math",
+     "why": "Take ln of both sides, then divide by 10. Store the full value in your calculator.",
+     "mark": "M1"
+    },
+    {
+     "w": "M_2 = 400e^{-0.0223144t}",
+     "kind": "math",
+     "why": "Write out the full model for the second substance.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\frac{dM_1}{dt} = 300 \\times (-0.05)e^{-0.05t} = -15e^{-0.05t}",
+     "kind": "math",
+     "why": "Rate means dM/dt. The derivative of e^(kt) is ke^(kt), so multiply by the number in the power.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{dM_2}{dt} = 400 \\times (-0.0223144)e^{-0.0223144t} = -8.92574e^{-0.0223144t}",
+     "kind": "math",
+     "why": "Same rule for the second mass. Both rates are negative, because both masses are falling.",
+     "mark": "A1ft"
+    },
+    {
+     "w": "-15e^{-0.05t} = -8.92574e^{-0.0223144t}",
+     "kind": "math",
+     "why": "Same rate means the two derivatives are equal.",
+     "mark": ""
+    },
+    {
+     "w": "15e^{-0.05t} = 8.92574e^{-0.0223144t}",
+     "kind": "math",
+     "why": "Multiply both sides by -1. This avoids taking a log of a negative number later.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{15}{8.92574} = \\frac{e^{-0.0223144t}}{e^{-0.05t}}",
+     "kind": "math",
+     "why": "Divide both sides by 8.92574 and by e^(-0.05t). Numbers go on one side and e terms on the other.",
+     "mark": ""
+    },
+    {
+     "w": "1.68053 = e^{-0.0223144t + 0.05t} = e^{0.0276856t}",
+     "kind": "math",
+     "why": "When you divide powers of e, subtract the powers. Subtracting -0.05t is the same as adding 0.05t.",
+     "mark": "M1"
+    },
+    {
+     "w": "0.0276856t = \\ln 1.68053 = 0.519111",
+     "kind": "math",
+     "why": "Take ln of both sides, to bring the power down.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{0.519111}{0.0276856} = 18.75\\ \\text{minutes}",
+     "kind": "math",
+     "why": "Divide by 0.0276856. Give the units, as the mark needs them.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "18.75 minutes (18.8 to 3 s.f.)",
+   "check": "At t = 18.75 both rates are about -5.87 grams per minute.",
+   "trap": "Making the masses equal instead of the rates. \"Rate\" always tells you to differentiate.",
+   "alt": "Use a base of 0.8: M₂ = 400 × 0.8^(t/10). Differentiating gives 40 ln 0.8 × 0.8^(t/10), the same function.",
+   "verified": "Python with exact k: t = 18.7502; both derivatives equal -5.874"
+  },
+  "12": {
+   "start": "The shaded region crosses the x-axis, so split it into two: the area under the curve from 0 to π/4, and a triangle below the axis made by the normal. The answer has the same two parts, ln(9/4) and π²/128. Start with the gradient, because you need the normal.",
+   "lines": [
+    {
+     "w": "Total area = (area under the curve from $0$ to $\\frac{\\pi}{4}$) + (triangle below the $x$-axis under the normal).",
+     "kind": "text",
+     "why": "Look at the diagram. The x-axis cuts the shaded region into these two pieces.",
+     "mark": ""
+    },
+    {
+     "w": "u = 4\\cos 2x,\\ \\frac{du}{dx} = -8\\sin 2x;\\qquad v = 3 - \\sin 2x,\\ \\frac{dv}{dx} = -2\\cos 2x",
+     "kind": "math",
+     "why": "The curve is one function divided by another, so use the quotient rule. The 2 inside multiplies each derivative.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = \\frac{(3 - \\sin 2x)(-8\\sin 2x) - (4\\cos 2x)(-2\\cos 2x)}{(3 - \\sin 2x)^2}",
+     "kind": "math",
+     "why": "Quotient rule from the booklet: v du/dx minus u dv/dx, all over v squared.",
+     "mark": "M1 A1"
+    },
+    {
+     "w": "x = \\frac{\\pi}{4}:\\quad 2x = \\frac{\\pi}{2},\\quad \\sin\\frac{\\pi}{2} = 1,\\quad \\cos\\frac{\\pi}{2} = 0",
+     "kind": "math",
+     "why": "Find the exact values first. The angle is 2x, so double π/4.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = \\frac{(3 - 1)(-8) - (0)(0)}{(3 - 1)^2} = \\frac{-16 - 0}{4} = -4",
+     "kind": "math",
+     "why": "Show every number going in. With detailed reasoning, just writing -4 earns nothing.",
+     "mark": "M1"
+    },
+    {
+     "w": "m_{\\text{normal}} = \\frac{-1}{-4} = \\frac{1}{4}",
+     "kind": "math",
+     "why": "The normal is perpendicular to the curve, so the two gradients multiply to -1.",
+     "mark": "B1ft"
+    },
+    {
+     "w": "y - 0 = \\frac{1}{4}\\left(x - \\frac{\\pi}{4}\\right)",
+     "kind": "math",
+     "why": "Equation of the normal through (π/4, 0).",
+     "mark": ""
+    },
+    {
+     "w": "x = 0:\\quad y = \\frac{1}{4} \\times \\left(-\\frac{\\pi}{4}\\right) = -\\frac{\\pi}{16}",
+     "kind": "math",
+     "why": "The triangle's corner is where the normal meets the y-axis, so put x = 0. The point is below the x-axis.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Triangle} = \\frac{1}{2} \\times \\frac{\\pi}{4} \\times \\frac{\\pi}{16} = \\frac{\\pi^2}{128}",
+     "kind": "math",
+     "why": "Half × base × height. The height is a length, so use π/16 without the minus sign. 2 × 4 × 16 = 128.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{Area under curve} = \\int_0^{\\pi/4} \\frac{4\\cos 2x}{3 - \\sin 2x}\\,dx",
+     "kind": "math",
+     "why": "The curve is above the x-axis from 0 to π/4, so this integral is positive.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{d}{dx}(3 - \\sin 2x) = -2\\cos 2x,\\qquad 4\\cos 2x = -2 \\times (-2\\cos 2x)",
+     "kind": "math",
+     "why": "The top is a multiple of the derivative of the bottom. That points to the rule f'(x)/f(x) → ln|f(x)|.",
+     "mark": ""
+    },
+    {
+     "w": "\\int \\frac{4\\cos 2x}{3 - \\sin 2x}\\,dx = -2\\int \\frac{-2\\cos 2x}{3 - \\sin 2x}\\,dx = -2\\ln|3 - \\sin 2x|",
+     "kind": "math",
+     "why": "Take out the -2, so the top is exactly the derivative of the bottom. Then use the booklet rule.",
+     "mark": "M1 A1"
+    },
+    {
+     "w": "\\Big[-2\\ln|3 - \\sin 2x|\\Big]_0^{\\pi/4} = -2\\ln\\left(3 - \\sin\\frac{\\pi}{2}\\right) - \\left(-2\\ln(3 - \\sin 0)\\right)",
+     "kind": "math",
+     "why": "Put in the top limit, then subtract the value at the bottom limit. Keep brackets round the second part.",
+     "mark": ""
+    },
+    {
+     "w": "= -2\\ln 2 + 2\\ln 3",
+     "kind": "math",
+     "why": "sin(π/2) = 1 gives 3 - 1 = 2. sin 0 = 0 gives 3. Minus a minus is plus.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\ln 3^2 - \\ln 2^2 = \\ln 9 - \\ln 4",
+     "kind": "math",
+     "why": "Log law: n ln a = ln(aⁿ). Show this line, because one log law must be seen.",
+     "mark": ""
+    },
+    {
+     "w": "= \\ln\\frac{9}{4}",
+     "kind": "math",
+     "why": "Log law: ln a - ln b = ln(a/b).",
+     "mark": "A1"
+    },
+    {
+     "w": "\\text{Total area} = \\ln\\frac{9}{4} + \\frac{\\pi^2}{128}",
+     "kind": "math",
+     "why": "Add the two pieces. This matches the given answer, so the result is shown.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "ln(9/4) + π²/128, as required",
+   "check": "Decimal check: ln 2.25 + π²/128 = 0.8109 + 0.0771 = 0.8880. A calculator integral of curve minus normal from 0 to π/4 gives the same.",
+   "trap": "Stating the gradient -4 or ln(9/4) without the steps. The answer is given, so the marks are for the working.",
+   "alt": "Integrate (curve - normal) from 0 to π/4 in one go. Or use the substitution u = 3 - sin 2x, with du = -2cos 2x dx and limits 3 to 2.",
+   "verified": "sympy: gradient -4, antiderivative differentiates back to the curve; numerical area 0.888037 equals the given value"
+  },
+  "13(a)": {
+   "start": "Turn the sentence into symbols piece by piece. \"Rate of increase of the number of insects\" is dN/dt. \"Inversely proportional to the number\" is k divided by N.",
+   "lines": [
+    {
+     "w": "\\frac{dN}{dt} = \\frac{k}{N}",
+     "kind": "math",
+     "why": "Inversely proportional means one over N, times a constant k. We do not know the constant yet, so leave it as k.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "dN/dt = k/N",
+   "check": "As N gets bigger, k/N gets smaller. That is what \"inversely\" means.",
+   "trap": "Writing k/t. The rate depends on the number of insects, not on the time.",
+   "alt": "dN/dt = 1/(kN) is also correct, with a different constant.",
+   "verified": "Reasoning; the solution in the next part satisfies N dN/dt = 16800, a constant (sympy)",
+   "printed_label": "13(i)(a)"
+  },
+  "13(b)": {
+   "start": "You have dN/dt with N on the right, so separate the variables: move every N to the dN side and leave k with dt. There are two unknowns, k and the constant c. You are given two pairs of values to find them.",
+   "lines": [
+    {
+     "w": "N\\,\\frac{dN}{dt} = k",
+     "kind": "math",
+     "why": "Multiply both sides by N, so that all the N terms are on the left.",
+     "mark": ""
+    },
+    {
+     "w": "\\int N\\,dN = \\int k\\,dt",
+     "kind": "math",
+     "why": "Integrate both sides: the left with respect to N, the right with respect to t.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{1}{2}N^2 = kt + c",
+     "kind": "math",
+     "why": "Add 1 to the power and divide by the new power. k is just a number, so its integral is kt. One + c is enough.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = 0,\\ N = 400:\\quad \\frac{1}{2}(400)^2 = 0 + c \\;\\Rightarrow\\; c = 80\\,000",
+     "kind": "math",
+     "why": "Use the starting values first, because t = 0 removes k. 400² = 160 000, and half is 80 000.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = 1,\\ N = 440:\\quad \\frac{1}{2}(440)^2 = k + 80\\,000",
+     "kind": "math",
+     "why": "Now use the second pair of values. 440² = 193 600, and half is 96 800.",
+     "mark": ""
+    },
+    {
+     "w": "k = 96\\,800 - 80\\,000 = 16\\,800",
+     "kind": "math",
+     "why": "Subtract 80 000 from both sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{1}{2}N^2 = 16\\,800t + 80\\,000",
+     "kind": "math",
+     "why": "Put both constants into the equation.",
+     "mark": ""
+    },
+    {
+     "w": "N^2 = 33\\,600t + 160\\,000",
+     "kind": "math",
+     "why": "Multiply every term by 2.",
+     "mark": ""
+    },
+    {
+     "w": "N = \\sqrt{33\\,600t + 160\\,000}",
+     "kind": "math",
+     "why": "Square root the whole right side as one piece. Take the positive root, because N counts insects.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "N = √(33600t + 160000)",
+   "check": "t = 0 gives √160000 = 400. t = 1 gives √193600 = 440.",
+   "trap": "Square rooting each term separately: √(33600t + 160000) is not √(33600t) + 400.",
+   "alt": "Put c on the t side as in the scheme: kt = N²/2 + c gives c = -80000. The final answer is the same.",
+   "verified": "sympy: N dN/dt = 16800, N(0) = 400 and N(1) = 440",
+   "printed_label": "13(i)(b)"
+  },
+  "13(ii)": {
+   "start": "Again N and t are mixed, so separate the variables. It is easier to take 3988 over to the N side with N², because this leaves only the exponential with dt.",
+   "lines": [
+    {
+     "w": "\\frac{3988}{N^2}\\,\\frac{dN}{dt} = \\frac{1}{e^{0.2t}}",
+     "kind": "math",
+     "why": "Multiply both sides by 3988 and divide both sides by N². Now N is on one side and t is on the other.",
+     "mark": ""
+    },
+    {
+     "w": "\\int 3988N^{-2}\\,dN = \\int e^{-0.2t}\\,dt",
+     "kind": "math",
+     "why": "Write both as powers so that you can integrate: 1/N² = N⁻² and 1/e^(0.2t) = e^(-0.2t).",
+     "mark": "M1"
+    },
+    {
+     "w": "3988 \\times \\frac{N^{-1}}{-1} = \\frac{e^{-0.2t}}{-0.2} + c",
+     "kind": "math",
+     "why": "Left: add 1 to the power (-2 + 1 = -1) and divide by -1. Right: divide by the number multiplying t.",
+     "mark": ""
+    },
+    {
+     "w": "-\\frac{3988}{N} = -5e^{-0.2t} + c",
+     "kind": "math",
+     "why": "1 ÷ 0.2 = 5, so 1 ÷ (-0.2) = -5.",
+     "mark": "M1 A1"
+    },
+    {
+     "w": "t = 0,\\ N = 400:\\quad -\\frac{3988}{400} = -5e^0 + c",
+     "kind": "math",
+     "why": "Use the starting values, because e⁰ = 1 makes them easy.",
+     "mark": ""
+    },
+    {
+     "w": "-9.97 = -5 + c \\;\\Rightarrow\\; c = -4.97",
+     "kind": "math",
+     "why": "3988 ÷ 400 = 9.97. Add 5 to both sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "-\\frac{3988}{N} = -5e^{-0.2t} - 4.97",
+     "kind": "math",
+     "why": "Put c back into the equation.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{3988}{N} = 5e^{-0.2t} + 4.97",
+     "kind": "math",
+     "why": "Multiply every term by -1, so that everything is positive.",
+     "mark": ""
+    },
+    {
+     "w": "3988 = N\\left(5e^{-0.2t} + 4.97\\right)",
+     "kind": "math",
+     "why": "Multiply both sides by N. Keep the whole right side in one bracket.",
+     "mark": "M1"
+    },
+    {
+     "w": "N = \\frac{3988}{5e^{-0.2t} + 4.97}",
+     "kind": "math",
+     "why": "Divide both sides by the whole bracket.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "N = 3988/(5e^(-0.2t) + 4.97)",
+   "check": "t = 0: 3988/9.97 = 400. t = 1: 3988/(4.0937 + 4.97) = 440.0, which matches the other given value.",
+   "trap": "Turning each term upside down separately. From 3988/N = A + B you get N = 3988/(A + B), not 3988/A + 3988/B.",
+   "alt": "Keep 3988 on the right: -1/N = -(5/3988)e^(-0.2t) + c, with c = -497/398800. It gives the same final formula.",
+   "verified": "sympy: the solution satisfies the differential equation, N(0) = 400, N(1) = 439.999"
+  },
+  "13(iii)": {
+   "start": "\"Long-term\" means t gets very large. Look at each formula for N and ask what happens to the part with t in it. One mark is for each model.",
+   "lines": [
+    {
+     "w": "First model: $N = \\sqrt{33600t + 160000}$. As $t$ increases, $N$ keeps increasing without any limit.",
+     "kind": "text",
+     "why": "33600t grows for ever, so its square root does too. Do not add that the rate is steady or faster, because it slows down.",
+     "mark": "E1"
+    },
+    {
+     "w": "\\text{Second model: as } t \\to \\infty,\\quad e^{-0.2t} \\to 0",
+     "kind": "math",
+     "why": "A negative power of e gets closer and closer to zero as t gets bigger.",
+     "mark": ""
+    },
+    {
+     "w": "N \\to \\frac{3988}{0 + 4.97} = 802.4\\ldots",
+     "kind": "math",
+     "why": "With the exponential part gone, only 4.97 is left on the bottom.",
+     "mark": ""
+    },
+    {
+     "w": "Second model: the number of insects increases towards a limit of about 802.",
+     "kind": "text",
+     "why": "Give the number, not just \"a limit\". The mark needs the value.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "First model: the population grows without limit. Second model: the population levels off at about 802.",
+   "check": "Put t = 50 into the second formula: N = 802.4 (it barely changes after that). The first gives 1356 and is still rising.",
+   "trap": "Leaving out the value 802, or adding an incorrect extra comment that cancels a correct one.",
+   "alt": "",
+   "verified": "Python: 3988/4.97 = 802.41, and N₂(50) = 802.38"
+  }
+ }
+}

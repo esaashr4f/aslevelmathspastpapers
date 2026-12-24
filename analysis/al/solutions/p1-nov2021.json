@@ -1,0 +1,1740 @@
+{
+ "paper": 1,
+ "slug": "nov2021",
+ "solutions": {
+  "1": {
+   "start": "\"Two distinct real roots\" is the signal for the discriminant. Write down a, b and c, then use b² − 4ac > 0.",
+   "lines": [
+    {
+     "w": "a=1,\\quad b=4,\\quad c=k+3",
+     "kind": "math",
+     "why": "Compare with ax² + bx + c = 0. The whole bracket k + 3 is the constant term.",
+     "mark": ""
+    },
+    {
+     "w": "b^2-4ac=4^2-4(1)(k+3)",
+     "kind": "math",
+     "why": "Put these into the discriminant. Keep k + 3 in a bracket.",
+     "mark": "M1"
+    },
+    {
+     "w": "16-4(k+3)>0",
+     "kind": "math",
+     "why": "Two different real roots need the discriminant to be greater than 0.",
+     "mark": "A1"
+    },
+    {
+     "w": "16-4k-12>0",
+     "kind": "math",
+     "why": "Multiply out: −4 × k = −4k and −4 × 3 = −12.",
+     "mark": ""
+    },
+    {
+     "w": "4-4k>0",
+     "kind": "math",
+     "why": "16 − 12 = 4.",
+     "mark": ""
+    },
+    {
+     "w": "4>4k",
+     "kind": "math",
+     "why": "Add 4k to both sides. This keeps the k term positive, so no sign has to be reversed.",
+     "mark": "M1"
+    },
+    {
+     "w": "k<1",
+     "kind": "math",
+     "why": "Divide both sides by 4. \"1 is greater than k\" is the same as k < 1.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "k < 1",
+   "check": "Try k = 0: x² + 4x + 3 = (x + 1)(x + 3), which has two roots. Try k = 1: (x + 2)² = 0, which has only one.",
+   "trap": "Dividing by −4 without reversing the inequality, which gives k > 1.",
+   "alt": "Complete the square: (x + 2)² = 1 − k. This has two solutions only when 1 − k > 0, so k < 1.",
+   "verified": "sympy discriminant 4 − 4k; roots checked at k = 0, 1 and 2"
+  },
+  "2(a)": {
+   "start": "Build each cost as \"fixed charge + rate × minutes charged\". Choose pounds or pence and use it everywhere.",
+   "lines": [
+    {
+     "w": "4\\text{p}=\\pounds 0.04,\\qquad 6\\text{p}=\\pounds 0.06",
+     "kind": "math",
+     "why": "The set-up cost is in pounds, so change the rates into pounds too.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Cost of }A=40+0.04m\\ \\text{ pounds}",
+     "kind": "math",
+     "why": "£40 to start, then £0.04 for each of the m minutes.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Minutes charged on }B=m-100",
+     "kind": "math",
+     "why": "The first 100 minutes are free, so take them away.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Cost of }B=0.06(m-100)\\ \\text{ pounds}",
+     "kind": "math",
+     "why": "No set-up cost. Each charged minute costs £0.06.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "A = 40 + 0.04m and B = 0.06(m − 100), both in pounds",
+   "check": "Try m = 200: A costs £48. B charges 100 minutes at 6p, which is £6.",
+   "trap": "Writing 40 + 4m. That adds pounds to pence.",
+   "alt": "Work in pence: A = 4000 + 4m and B = 6(m − 100).",
+   "verified": "values checked in Python at m = 200 and m = 2300"
+  },
+  "2(b)": {
+   "start": "\"Cost the same\" means the two expressions from part (a) are equal.",
+   "lines": [
+    {
+     "w": "40+0.04m=0.06(m-100)",
+     "kind": "math",
+     "why": "Set cost A equal to cost B.",
+     "mark": ""
+    },
+    {
+     "w": "40+0.04m=0.06m-6",
+     "kind": "math",
+     "why": "Multiply out: 0.06 × 100 = 6.",
+     "mark": ""
+    },
+    {
+     "w": "46+0.04m=0.06m",
+     "kind": "math",
+     "why": "Add 6 to both sides to gather the numbers.",
+     "mark": ""
+    },
+    {
+     "w": "46=0.02m",
+     "kind": "math",
+     "why": "Subtract 0.04m from both sides to gather the m terms.",
+     "mark": "M1"
+    },
+    {
+     "w": "m=\\frac{46}{0.02}=2300",
+     "kind": "math",
+     "why": "Divide by 0.02. This is the same as multiplying by 50.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "m = 2300 minutes",
+   "check": "A costs 40 + 0.04 × 2300 = £132. B costs 0.06 × 2200 = £132.",
+   "trap": "Expanding 0.06(m − 100) as 0.06m − 100.",
+   "alt": "In pence: 4000 + 4m = 6m − 600, so 2m = 4600.",
+   "verified": "sympy solve gives 2300; both costs are £132"
+  },
+  "3(a)": {
+   "start": "\"Proportional to\" means \"equals a constant times\". Write the statement with a constant k, then use the given numbers to find k.",
+   "lines": [
+    {
+     "w": "x=ky^2\\sqrt z",
+     "kind": "math",
+     "why": "\"Product\" means multiply the square of y by the square root of z. k is the unknown constant.",
+     "mark": ""
+    },
+    {
+     "w": "30=k\\times 2^2\\times\\sqrt9",
+     "kind": "math",
+     "why": "Put in x = 30, y = 2 and z = 9.",
+     "mark": ""
+    },
+    {
+     "w": "30=k\\times 4\\times 3=12k",
+     "kind": "math",
+     "why": "2² = 4 and the positive root of 9 is 3.",
+     "mark": "M1"
+    },
+    {
+     "w": "k=\\frac{30}{12}=2.5",
+     "kind": "math",
+     "why": "Divide both sides by 12.",
+     "mark": ""
+    },
+    {
+     "w": "x=2.5\\,y^2\\sqrt z",
+     "kind": "math",
+     "why": "Put k back into the equation. This is what the question asks for.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 2.5y²√z",
+   "check": "Put y = 2 and z = 9 back in: 2.5 × 4 × 3 = 30.",
+   "trap": "Giving only k = 2.5. You must write the full equation.",
+   "alt": "",
+   "verified": "evaluated in Python"
+  },
+  "3(b)": {
+   "start": "Use the equation from part (a) with the new values.",
+   "lines": [
+    {
+     "w": "x=2.5\\times 3^2\\times\\sqrt{25}",
+     "kind": "math",
+     "why": "Replace y with 3 and z with 25.",
+     "mark": ""
+    },
+    {
+     "w": "x=2.5\\times 9\\times 5",
+     "kind": "math",
+     "why": "Work out the power and the root before you multiply.",
+     "mark": "M1"
+    },
+    {
+     "w": "x=112.5",
+     "kind": "math",
+     "why": "9 × 5 = 45, and 2.5 × 45 = 112.5.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 112.5",
+   "check": "Use scale factors: y² goes from 4 to 9 and √z from 3 to 5, so x = 30 × (9/4) × (5/3) = 112.5.",
+   "trap": "Squaring the 2.5 as well. Only y is squared.",
+   "alt": "",
+   "verified": "evaluated in Python"
+  },
+  "4(a)": {
+   "start": "The factor theorem says (2x − 1) is a factor if f(x) = 0 at the x-value that makes 2x − 1 zero. Find that value first.",
+   "lines": [
+    {
+     "w": "2x-1=0\\ \\Rightarrow\\ x=\\tfrac12",
+     "kind": "math",
+     "why": "This is the value to put into f.",
+     "mark": ""
+    },
+    {
+     "w": "f\\left(\\tfrac12\\right)=2\\left(\\tfrac12\\right)^3-3\\left(\\tfrac12\\right)^2-11\\left(\\tfrac12\\right)+6",
+     "kind": "math",
+     "why": "Replace every x with ½. The working must be seen.",
+     "mark": ""
+    },
+    {
+     "w": "=2\\times\\tfrac18-3\\times\\tfrac14-\\tfrac{11}{2}+6",
+     "kind": "math",
+     "why": "(½)³ = ⅛ and (½)² = ¼.",
+     "mark": ""
+    },
+    {
+     "w": "=0.25-0.75-5.5+6=0",
+     "kind": "math",
+     "why": "0.25 − 0.75 = −0.5, then −0.5 − 5.5 = −6, then −6 + 6 = 0.",
+     "mark": "B1"
+    },
+    {
+     "w": "$f\\left(\\tfrac12\\right)=0$, so by the factor theorem $(2x-1)$ is a factor of $f(x)$.",
+     "kind": "text",
+     "why": "Finish by naming the theorem and stating the result.",
+     "mark": ""
+    }
+   ],
+   "answer": "f(½) = 0, so (2x − 1) is a factor",
+   "check": "",
+   "trap": "Writing only \"f(½) = 0\". You must show the numbers.",
+   "alt": "",
+   "verified": "sympy: f(1/2) = 0"
+  },
+  "4(b)": {
+   "start": "Part (a) gives one factor. Divide it out to leave a quadratic, then factorise the quadratic.",
+   "lines": [
+    {
+     "w": "2x^3-3x^2-11x+6=(2x-1)(ax^2+bx+c)",
+     "kind": "math",
+     "why": "A cubic divided by a linear factor leaves a quadratic. Find a, b and c by comparing both sides.",
+     "mark": ""
+    },
+    {
+     "w": "x^3:\\ 2a=2\\ \\Rightarrow\\ a=1",
+     "kind": "math",
+     "why": "The only way to make x³ is 2x × ax².",
+     "mark": ""
+    },
+    {
+     "w": "\\text{constant: } -c=6\\ \\Rightarrow\\ c=-6",
+     "kind": "math",
+     "why": "The only way to make a plain number is −1 × c.",
+     "mark": ""
+    },
+    {
+     "w": "x^2:\\ 2b-a=-3\\ \\Rightarrow\\ 2b=-2\\ \\Rightarrow\\ b=-1",
+     "kind": "math",
+     "why": "x² comes from 2x × bx and −1 × ax². Put in a = 1.",
+     "mark": "M1"
+    },
+    {
+     "w": "x:\\ 2c-b=-12+1=-11",
+     "kind": "math",
+     "why": "This is a check. The x term on the left is −11x, so it matches.",
+     "mark": ""
+    },
+    {
+     "w": "f(x)=(2x-1)(x^2-x-6)",
+     "kind": "math",
+     "why": "Write the quadratic factor clearly. It must be seen.",
+     "mark": "A1"
+    },
+    {
+     "w": "x^2-x-6=(x-3)(x+2)",
+     "kind": "math",
+     "why": "Find two numbers that multiply to −6 and add to −1. These are −3 and 2.",
+     "mark": ""
+    },
+    {
+     "w": "f(x)=(2x-1)(x-3)(x+2)",
+     "kind": "math",
+     "why": "Write all three factors as one product.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(2x − 1)(x − 3)(x + 2)",
+   "check": "Multiply the constants: −1 × −3 × 2 = 6, which matches. Also f(3) = 54 − 27 − 33 + 6 = 0.",
+   "trap": "Writing only the answer. \"Detailed reasoning\" means the quadratic factor must be shown.",
+   "alt": "Use algebraic long division by (2x − 1). It gives x² − x − 6 with remainder 0.",
+   "verified": "sympy factor"
+  },
+  "4(c)": {
+   "start": "The numbers 2, −3, −11 and 6 are the same as in f(x). So look for one thing that can play the part of x: 8, 4 and 2 are all powers of 2.",
+   "lines": [
+    {
+     "w": "8^y=(2^3)^y=(2^y)^3,\\qquad 4^y=(2^2)^y=(2^y)^2",
+     "kind": "math",
+     "why": "Index laws let you swap the order of the powers: 3 × y = y × 3.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Let }x=2^y:\\quad 2x^3-3x^2-11x+6=0",
+     "kind": "math",
+     "why": "Now the equation is exactly f(x) = 0.",
+     "mark": "B1"
+    },
+    {
+     "w": "(2x-1)(x-3)(x+2)=0",
+     "kind": "math",
+     "why": "Use the factors from part (b).",
+     "mark": ""
+    },
+    {
+     "w": "x=\\tfrac12,\\quad x=3,\\quad x=-2",
+     "kind": "math",
+     "why": "If a product is 0, at least one factor is 0.",
+     "mark": ""
+    },
+    {
+     "w": "2^y=\\tfrac12=2^{-1}\\ \\Rightarrow\\ y=-1",
+     "kind": "math",
+     "why": "Change x back to 2ʸ. A half is 2 to the power −1.",
+     "mark": "M1"
+    },
+    {
+     "w": "2^y=3\\ \\Rightarrow\\ y=\\log_2 3=1.58\\ (3\\text{ s.f.})",
+     "kind": "math",
+     "why": "A log undoes a power: \"the power of 2 that gives 3\".",
+     "mark": ""
+    },
+    {
+     "w": "$2^y=-2$ has no solution, because $2^y>0$ for all values of $y$.",
+     "kind": "text",
+     "why": "You must give a reason for throwing this root away.",
+     "mark": ""
+    },
+    {
+     "w": "y=-1\\ \\text{ or }\\ y=\\log_2 3",
+     "kind": "math",
+     "why": "These are the only two solutions.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "y = −1 or y = log₂3 ≈ 1.58",
+   "check": "Put y = −1 in: 2 × ⅛ − 3 × ¼ − 11 × ½ + 6 = 0.25 − 0.75 − 5.5 + 6 = 0.",
+   "trap": "Crossing out 2ʸ = −2 without a reason. Writing \"no solution\" alone loses the last mark.",
+   "alt": "",
+   "verified": "both values substituted back in Python; each gives 0"
+  },
+  "5(a)(i)": {
+   "start": "The + 3 is outside the bracket, so it changes y only.",
+   "lines": [
+    {
+     "w": "f(2)=6",
+     "kind": "math",
+     "why": "P is on y = f(x), so x = 2 gives 6.",
+     "mark": ""
+    },
+    {
+     "w": "y=f(2)+3=6+3=9",
+     "kind": "math",
+     "why": "The x-value stays at 2. The output goes up by 3.",
+     "mark": ""
+    },
+    {
+     "w": "(2,\\,9)",
+     "kind": "math",
+     "why": "Write both coordinates.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "(2, 9)",
+   "check": "Outside the bracket changes y, and 9 is 3 more than 6.",
+   "trap": "Moving sideways to (5, 6) or (−1, 6). That is for f(x − 3) and f(x + 3).",
+   "alt": "",
+   "verified": "substitution f(2) = 6"
+  },
+  "5(a)(ii)": {
+   "start": "You only know one value of f: f(2) = 6. So make the inside of the bracket equal to 2.",
+   "lines": [
+    {
+     "w": "3x-1=2",
+     "kind": "math",
+     "why": "The input to f has to be 2, because that is the only value we know.",
+     "mark": ""
+    },
+    {
+     "w": "3x=3",
+     "kind": "math",
+     "why": "Add 1 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "x=1",
+     "kind": "math",
+     "why": "Divide both sides by 3.",
+     "mark": "B1"
+    },
+    {
+     "w": "y=2f(2)=2\\times 6=12",
+     "kind": "math",
+     "why": "The 2 outside the bracket doubles the output.",
+     "mark": "B1"
+    },
+    {
+     "w": "(1,\\,12)",
+     "kind": "math",
+     "why": "Write the point.",
+     "mark": ""
+    }
+   ],
+   "answer": "(1, 12)",
+   "check": "Put x = 1 back in: 2f(3 × 1 − 1) = 2f(2) = 12.",
+   "trap": "Putting x = 2 into 3x − 1 to get 5. The inside must equal 2; you solve for x.",
+   "alt": "As steps: move right 1 to get (3, 6), divide x by 3 to get (1, 6), then double y to get (1, 12).",
+   "verified": "substitution f(2) = 6"
+  },
+  "5(a)(iii)": {
+   "start": "An inverse function undoes f, so inputs and outputs swap.",
+   "lines": [
+    {
+     "w": "f(2)=6\\ \\Rightarrow\\ f^{-1}(6)=2",
+     "kind": "math",
+     "why": "f takes 2 to 6, so the inverse takes 6 back to 2.",
+     "mark": ""
+    },
+    {
+     "w": "(6,\\,2)",
+     "kind": "math",
+     "why": "The input 6 is the x-coordinate and the output 2 is the y-coordinate.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "(6, 2)",
+   "check": "(6, 2) is the reflection of (2, 6) in the line y = x.",
+   "trap": "Reading f⁻¹ as \"one over f\". It means the inverse function.",
+   "alt": "",
+   "verified": "definition of an inverse function"
+  },
+  "5(b)(i)": {
+   "start": "Read the axis label first: this is the graph of g′, the gradient of g. A stationary point of g is where the gradient is 0.",
+   "lines": [
+    {
+     "w": "g'(x)=0",
+     "kind": "math",
+     "why": "Stationary means that the gradient is zero.",
+     "mark": ""
+    },
+    {
+     "w": "x=-2\\ \\text{ and }\\ x=4",
+     "kind": "math",
+     "why": "g′ is 0 where its graph meets the x-axis. It touches at 4, and touching still counts.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x = −2 and x = 4",
+   "check": "",
+   "trap": "Reading the graph as if it were g. Then you would look for its turning points and miss x = −2.",
+   "alt": "",
+   "verified": "read from the figure; the question states the intersections"
+  },
+  "5(b)(ii)": {
+   "start": "g is decreasing where its gradient is negative. So look for the part of the g′ graph that is below the x-axis.",
+   "lines": [
+    {
+     "w": "g'(x)<0",
+     "kind": "math",
+     "why": "A negative gradient means that g goes downhill.",
+     "mark": ""
+    },
+    {
+     "w": "x<-2",
+     "kind": "math",
+     "why": "The graph is below the axis only to the left of −2.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x < −2",
+   "check": "Pick x = −3: the graph is below the axis, so the gradient of g is negative there.",
+   "trap": "Answering 0 < x < 4, where the g′ graph falls. There g′ is falling but still positive, so g is increasing.",
+   "alt": "",
+   "verified": "read from the figure"
+  },
+  "5(b)(iii)": {
+   "start": "At a point of inflection the gradient of g stops falling and starts rising, or the other way round. So look for a turning point on the g′ graph.",
+   "lines": [
+    {
+     "w": "g''(x)=0\\text{ and changes sign}",
+     "kind": "math",
+     "why": "g″ is the gradient of the g′ graph. It changes sign at a turning point of that graph.",
+     "mark": ""
+    },
+    {
+     "w": "x=4",
+     "kind": "math",
+     "why": "The g′ graph has its lowest point (on the right-hand part) at x = 4. It is flat there, falling before and rising after.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x = 4",
+   "check": "At x = 4 the gradient of g is 0 but positive on both sides, so g flattens and then rises again. That is a stationary point of inflection.",
+   "trap": "Including x = −2. The g′ graph is not flat there, so −2 is a minimum of g, not an inflection.",
+   "alt": "",
+   "verified": "read from the figure; sign of the slope of g′ on each side of 4"
+  },
+  "6(a)": {
+   "start": "The power is a fraction, so use the (1 + x)ⁿ series on the formula sheet. It needs a 1 at the front, so take the 8 out first.",
+   "lines": [
+    {
+     "w": "(8-3x)^{1/3}=\\left[8\\left(1-\\tfrac38x\\right)\\right]^{1/3}",
+     "kind": "math",
+     "why": "Take 8 out as a factor: 3x ÷ 8 = ⅜x.",
+     "mark": ""
+    },
+    {
+     "w": "=8^{1/3}\\left(1-\\tfrac38x\\right)^{1/3}=2\\left(1-\\tfrac38x\\right)^{1/3}",
+     "kind": "math",
+     "why": "The power acts on both factors. The cube root of 8 is 2.",
+     "mark": ""
+    },
+    {
+     "w": "n=\\tfrac13,\\qquad X=-\\tfrac38x",
+     "kind": "math",
+     "why": "Match with (1 + X)ⁿ. The minus sign belongs to X.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(1-\\tfrac38x\\right)^{1/3}=1+\\tfrac13\\left(-\\tfrac38x\\right)+\\frac{\\frac13\\left(-\\frac23\\right)}{2!}\\left(-\\tfrac38x\\right)^2+\\ldots",
+     "kind": "math",
+     "why": "Put n and X into the formula. n − 1 = ⅓ − 1 = −⅔.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac13\\times\\left(-\\tfrac38x\\right)=-\\tfrac18x",
+     "kind": "math",
+     "why": "The 3s cancel. So the first two terms are 1 − ⅛x.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{\\frac13\\left(-\\frac23\\right)}{2}=-\\tfrac29\\div 2=-\\tfrac19",
+     "kind": "math",
+     "why": "Work out the number part first: ⅓ × −⅔ = −2/9, then halve it.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(-\\tfrac38x\\right)^2=\\tfrac{9}{64}x^2",
+     "kind": "math",
+     "why": "Square everything in the bracket. A negative squared is positive.",
+     "mark": "M1"
+    },
+    {
+     "w": "-\\tfrac19\\times\\tfrac{9}{64}x^2=-\\tfrac{1}{64}x^2",
+     "kind": "math",
+     "why": "The 9s cancel.",
+     "mark": "A1"
+    },
+    {
+     "w": "(8-3x)^{1/3}=2\\left(1-\\tfrac18x-\\tfrac1{64}x^2+\\ldots\\right)",
+     "kind": "math",
+     "why": "Put back the 2 that was taken out at the start.",
+     "mark": ""
+    },
+    {
+     "w": "=2-\\tfrac14x-\\tfrac1{32}x^2+\\ldots",
+     "kind": "math",
+     "why": "Multiply every term by 2 and simplify the fractions.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "2 − ¼x − (1/32)x²",
+   "check": "Put x = 0.1 in: 7.7^(1/3) = 1.97468, and the series gives 2 − 0.025 − 0.0003125 = 1.97469.",
+   "trap": "Taking 8 outside the bracket and leaving it as 8. It must become 8^(1/3) = 2.",
+   "alt": "",
+   "verified": "sympy series; numerical check at x = 0.1"
+  },
+  "6(b)": {
+   "start": "The formula sheet says the (1 + X)ⁿ series works only when |X| < 1. Here X = −⅜x.",
+   "lines": [
+    {
+     "w": "\\left|-\\tfrac38x\\right|<1",
+     "kind": "math",
+     "why": "The X part of the bracket must have size less than 1.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac38|x|<1",
+     "kind": "math",
+     "why": "The modulus removes the minus sign.",
+     "mark": ""
+    },
+    {
+     "w": "|x|<\\tfrac83",
+     "kind": "math",
+     "why": "Multiply both sides by 8/3, which is 1 divided by ⅜.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "|x| < 8/3 (the same as −8/3 < x < 8/3)",
+   "check": "At x = 8/3 the bracket 8 − 3x is 0, which is the edge of the range.",
+   "trap": "Turning the fraction the wrong way up, or writing ≤ instead of <.",
+   "alt": "",
+   "verified": "reasoning: |3x/8| < 1"
+  },
+  "6(c)": {
+   "start": "Dividing by (1 + 2x)² is the same as multiplying by (1 + 2x)⁻². Expand that, then multiply it by the series from part (a).",
+   "lines": [
+    {
+     "w": "\\frac{(8-3x)^{1/3}}{(1+2x)^2}=(8-3x)^{1/3}\\times(1+2x)^{-2}",
+     "kind": "math",
+     "why": "A power on the bottom becomes a negative power on the top. This gives two series to multiply.",
+     "mark": ""
+    },
+    {
+     "w": "(1+2x)^{-2}=1+(-2)(2x)+\\frac{(-2)(-3)}{2!}(2x)^2+\\ldots",
+     "kind": "math",
+     "why": "Use the formula with n = −2 and X = 2x. n − 1 = −3.",
+     "mark": "M1"
+    },
+    {
+     "w": "=1-4x+3\\times 4x^2+\\ldots=1-4x+12x^2+\\ldots",
+     "kind": "math",
+     "why": "(−2)(−3) ÷ 2 = 3, and (2x)² = 4x². Square the 2 as well.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\left(2-\\tfrac14x-\\tfrac1{32}x^2\\right)\\left(1-4x+12x^2\\right)",
+     "kind": "math",
+     "why": "Put the two series side by side. You need only the x² terms.",
+     "mark": ""
+    },
+    {
+     "w": "2\\times 12x^2,\\qquad -\\tfrac14x\\times(-4x),\\qquad -\\tfrac1{32}x^2\\times 1",
+     "kind": "math",
+     "why": "These are the only pairs that make x²: number × x², x × x, and x² × number.",
+     "mark": "M1"
+    },
+    {
+     "w": "24+1-\\tfrac1{32}",
+     "kind": "math",
+     "why": "−¼ × −4 = +1. Add the three coefficients.",
+     "mark": ""
+    },
+    {
+     "w": "=25-\\tfrac{1}{32}=\\tfrac{800}{32}-\\tfrac1{32}=\\tfrac{799}{32}",
+     "kind": "math",
+     "why": "Write 25 as 800/32 so that the denominators match.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "799/32 (= 24.96875)",
+   "check": "The first two series multiply to 2 − 8.25x + 24.96875x² + …. At x = 0.01 this gives 1.92000, and the calculator gives 1.91984 for the original fraction.",
+   "trap": "Trying to cancel terms with the expanded denominator. You cannot cancel single terms in a sum.",
+   "alt": "Set up a grid with one series along the top and the other down the side, then add the x² diagonal.",
+   "verified": "sympy series: x² coefficient 799/32"
+  },
+  "7(a)": {
+   "start": "A stationary point is where dy/dx = 0. The curve is one function times another, so use the product rule.",
+   "lines": [
+    {
+     "w": "u=x^2-2,\\qquad v=\\ln x",
+     "kind": "math",
+     "why": "Name the two functions that are multiplied.",
+     "mark": ""
+    },
+    {
+     "w": "u'=2x,\\qquad v'=\\frac1x",
+     "kind": "math",
+     "why": "x² − 2 differentiates to 2x. The derivative of ln x is 1/x.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx}=u'v+uv'=2x\\ln x+\\frac{x^2-2}{x}",
+     "kind": "math",
+     "why": "Product rule. (x² − 2) × 1/x is written as one fraction.",
+     "mark": "M1"
+    },
+    {
+     "w": "2x\\ln x+\\frac{x^2-2}{x}=0",
+     "kind": "math",
+     "why": "The gradient is 0 at a stationary point. Write this before you clear the fraction.",
+     "mark": ""
+    },
+    {
+     "w": "x\\times 2x\\ln x+x\\times\\frac{x^2-2}{x}=0",
+     "kind": "math",
+     "why": "Multiply every term by x to remove the fraction. x is not 0, because ln x needs x > 0.",
+     "mark": ""
+    },
+    {
+     "w": "2x^2\\ln x+x^2-2=0",
+     "kind": "math",
+     "why": "x × 2x = 2x², and the x cancels in the second term. This is the printed equation.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: 2x² ln x + x² − 2 = 0",
+   "check": "At x = 1.206 the left side is about −0.0007, which is close to 0, so the equation fits a point near x = 1.",
+   "trap": "Clearing the fraction before writing \"= 0\". An expression cannot be multiplied by x unless it is part of an equation.",
+   "alt": "",
+   "verified": "sympy: x × dy/dx equals 2x² ln x + x² − 2"
+  },
+  "7(b)": {
+   "start": "Newton-Raphson solves f(x) = 0. Here f(x) is the left side of the equation in part (a), not the original curve. Find f′(x), then put both into the formula.",
+   "lines": [
+    {
+     "w": "f(x)=2x^2\\ln x+x^2-2",
+     "kind": "math",
+     "why": "The question says \"the equation in part (a)\", so this is f.",
+     "mark": ""
+    },
+    {
+     "w": "f'(x)=4x\\ln x+2x^2\\times\\frac1x+2x",
+     "kind": "math",
+     "why": "Use the product rule on 2x² ln x. The x² differentiates to 2x, and −2 goes.",
+     "mark": "B1"
+    },
+    {
+     "w": "f'(x)=4x\\ln x+2x+2x=4x\\ln x+4x",
+     "kind": "math",
+     "why": "2x² ÷ x = 2x. Then add the two 2x terms.",
+     "mark": ""
+    },
+    {
+     "w": "x_{n+1}=x_n-\\frac{2x_n^2\\ln x_n+x_n^2-2}{4x_n\\ln x_n+4x_n}",
+     "kind": "math",
+     "why": "This is the formula on the sheet: xₙ − f(xₙ)/f′(xₙ).",
+     "mark": "M1"
+    },
+    {
+     "w": "x_{n+1}=\\frac{x_n(4x_n\\ln x_n+4x_n)}{4x_n\\ln x_n+4x_n}-\\frac{2x_n^2\\ln x_n+x_n^2-2}{4x_n\\ln x_n+4x_n}",
+     "kind": "math",
+     "why": "To subtract fractions they need the same bottom. Multiply xₙ top and bottom by the denominator.",
+     "mark": ""
+    },
+    {
+     "w": "x_{n+1}=\\frac{4x_n^2\\ln x_n+4x_n^2-(2x_n^2\\ln x_n+x_n^2-2)}{4x_n\\ln x_n+4x_n}",
+     "kind": "math",
+     "why": "Multiply out the first bracket and join the fractions. Keep the second numerator in a bracket.",
+     "mark": ""
+    },
+    {
+     "w": "x_{n+1}=\\frac{4x_n^2\\ln x_n+4x_n^2-2x_n^2\\ln x_n-x_n^2+2}{4x_n\\ln x_n+4x_n}",
+     "kind": "math",
+     "why": "The minus sign changes every sign in the bracket, so −2 becomes +2.",
+     "mark": "M1"
+    },
+    {
+     "w": "x_{n+1}=\\frac{2x_n^2\\ln x_n+3x_n^2+2}{4x_n(\\ln x_n+1)}",
+     "kind": "math",
+     "why": "Collect like terms: 4 − 2 = 2 and 4 − 1 = 3. Take 4xₙ out of the bottom.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: xₙ₊₁ = (2xₙ² ln xₙ + 3xₙ² + 2)/(4xₙ(ln xₙ + 1))",
+   "check": "Put xₙ = 1 in both forms. Before: 1 − (0 + 1 − 2)/(0 + 4) = 1.25. After: (0 + 3 + 2)/(4 × 1) = 1.25.",
+   "trap": "Using the original curve as f(x). That would find where the curve crosses the x-axis, not its stationary point.",
+   "alt": "",
+   "verified": "sympy: the two forms are identical"
+  },
+  "7(c)": {
+   "start": "Put x₁ = 1 into the formula from part (b), then put the answer back in. On the calculator, type 1 = and then use ANS in place of xₙ.",
+   "lines": [
+    {
+     "w": "x_2=\\frac{2(1)^2\\ln 1+3(1)^2+2}{4(1)(\\ln 1+1)}",
+     "kind": "math",
+     "why": "Replace every xₙ with 1.",
+     "mark": ""
+    },
+    {
+     "w": "x_2=\\frac{0+3+2}{4\\times 1}=\\frac54=1.25",
+     "kind": "math",
+     "why": "ln 1 = 0, so the log terms go.",
+     "mark": ""
+    },
+    {
+     "w": "x_3=\\frac{2(1.25)^2\\ln 1.25+3(1.25)^2+2}{4(1.25)(\\ln 1.25+1)}=1.2075\\ldots",
+     "kind": "math",
+     "why": "Now replace every xₙ with 1.25.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x₂ = 1.25, x₃ = 1.2075 (4 d.p.)",
+   "check": "The values should be getting closer together: 1, 1.25, 1.2075.",
+   "trap": "Using log₁₀ instead of ln on the calculator.",
+   "alt": "",
+   "verified": "iterated in Python: 1.25, 1.2075154"
+  },
+  "7(d)": {
+   "start": "Keep iterating until the first three decimal places stop changing. Then find y from the original curve.",
+   "lines": [
+    {
+     "w": "x_4=1.20612\\ldots,\\qquad x_5=1.20612\\ldots",
+     "kind": "math",
+     "why": "Press = again from part (c). Two values agree, so the answer has settled.",
+     "mark": ""
+    },
+    {
+     "w": "x=1.206\\ (3\\text{ d.p.})",
+     "kind": "math",
+     "why": "Round only now.",
+     "mark": "B1"
+    },
+    {
+     "w": "y=(1.20612\\ldots^2-2)\\ln 1.20612\\ldots",
+     "kind": "math",
+     "why": "The point is on the curve y = (x² − 2) ln x, so use that equation with the unrounded x.",
+     "mark": ""
+    },
+    {
+     "w": "y=-0.10218\\ldots=-0.102\\ (3\\text{ d.p.})",
+     "kind": "math",
+     "why": "1.206² is less than 2, so the bracket is negative and y is negative.",
+     "mark": "B1"
+    },
+    {
+     "w": "(1.206,\\,-0.102)",
+     "kind": "math",
+     "why": "The question asks for coordinates, so write the pair.",
+     "mark": ""
+    }
+   ],
+   "answer": "(1.206, −0.102)",
+   "check": "Test the sign of 2x² ln x + x² − 2 at 1.2055 and 1.2065: −0.0036 and +0.0022. The sign changes, so x = 1.206 to 3 d.p.",
+   "trap": "Stopping at x₃. It rounds to 1.208, which is wrong.",
+   "alt": "",
+   "verified": "iterated in Python to 1.2061232; y = −0.1021891; sign change confirmed"
+  },
+  "8(a)(i)": {
+   "start": "The range means all the possible outputs. Do a quick sketch of tan x to see how high and low it goes.",
+   "lines": [
+    {
+     "w": "The graph of $y=\\tan x$ goes from $-\\infty$ to $+\\infty$ between its asymptotes at $x=\\tfrac{\\pi}{2}$ and $x=\\tfrac{3\\pi}{2}$.",
+     "kind": "text",
+     "why": "This branch lies inside the domain, so every height is reached.",
+     "mark": ""
+    },
+    {
+     "w": "f(x)\\in\\mathbb R",
+     "kind": "math",
+     "why": "Doubling every real number still gives every real number.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "f(x) can be any real number: f(x) ∈ ℝ",
+   "check": "",
+   "trap": "Writing x ∈ ℝ. The range describes f(x) or y, not x.",
+   "alt": "",
+   "verified": "properties of the tan graph"
+  },
+  "8(a)(ii)": {
+   "start": "sec x is 1 ÷ cos x. Think about what happens to 1 ÷ (a number between −1 and 1), or sketch the graph.",
+   "lines": [
+    {
+     "w": "\\sec x=\\frac{1}{\\cos x},\\qquad -1\\le\\cos x\\le 1",
+     "kind": "math",
+     "why": "Use the definition of sec and the known range of cos.",
+     "mark": ""
+    },
+    {
+     "w": "When $0<\\cos x\\le 1$, $\\sec x\\ge 1$. When $-1\\le\\cos x<0$, $\\sec x\\le -1$.",
+     "kind": "text",
+     "why": "1 divided by a small number is large. The smallest size happens when cos x is ±1.",
+     "mark": ""
+    },
+    {
+     "w": "g(x)\\le -1\\ \\text{ or }\\ g(x)\\ge 1",
+     "kind": "math",
+     "why": "There is a gap between −1 and 1 with no values.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "g(x) ≤ −1 or g(x) ≥ 1",
+   "check": "sec 0 = 1 and sec π = −1, so both end values are reached.",
+   "trap": "Giving only g(x) ≥ 1. The lower part of the graph counts too.",
+   "alt": "",
+   "verified": "properties of 1/cos x"
+  },
+  "8(b)(i)": {
+   "start": "fg(0.6) means put 0.6 into g first, then put the answer into f. The domain is in radians, so set the calculator to radians.",
+   "lines": [
+    {
+     "w": "g(0.6)=\\sec 0.6=\\frac{1}{\\cos 0.6}=\\frac{1}{0.82533\\ldots}",
+     "kind": "math",
+     "why": "The calculator has no sec key, so use 1 ÷ cos.",
+     "mark": ""
+    },
+    {
+     "w": "g(0.6)=1.21162\\ldots",
+     "kind": "math",
+     "why": "Write this value down. A \"show that\" needs the in-between step.",
+     "mark": ""
+    },
+    {
+     "w": "fg(0.6)=f(1.21162\\ldots)=2\\tan(1.21162\\ldots)",
+     "kind": "math",
+     "why": "Now put that answer into f.",
+     "mark": "M1"
+    },
+    {
+     "w": "=2\\times 2.66344\\ldots=5.32689\\ldots",
+     "kind": "math",
+     "why": "Show more figures than the printed value.",
+     "mark": ""
+    },
+    {
+     "w": "=5.33\\ (3\\text{ s.f.})",
+     "kind": "math",
+     "why": "Round to match the printed answer.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: fg(0.6) = 5.3269 = 5.33 (3 s.f.)",
+   "check": "If you get a value near 0.04, the calculator is in degrees.",
+   "trap": "Doing f first. In fg(x), the letter next to the bracket goes first.",
+   "alt": "",
+   "verified": "evaluated in Python: 5.326894"
+  },
+  "8(b)(ii)": {
+   "start": "For f⁻¹ to exist, f must be one-one. Check whether two different x-values can give the same f(x).",
+   "lines": [
+    {
+     "w": "f\\left(\\tfrac{\\pi}{4}\\right)=2\\tan\\tfrac{\\pi}{4}=2,\\qquad f\\left(\\tfrac{5\\pi}{4}\\right)=2\\tan\\tfrac{5\\pi}{4}=2",
+     "kind": "math",
+     "why": "tan repeats every π, so two inputs in the domain give the same output.",
+     "mark": ""
+    },
+    {
+     "w": "$f$ is a many-one function for $0\\le x\\le 2\\pi$, so $f$ has no inverse. So $f^{-1}g(0.6)$ is not defined.",
+     "kind": "text",
+     "why": "An inverse would have to send 2 back to two different values, which a function cannot do.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "f is many-one on 0 ≤ x ≤ 2π, so f⁻¹ does not exist",
+   "check": "",
+   "trap": "Saying \"g(0.6) is outside the domain\". The problem is that f⁻¹ does not exist at all.",
+   "alt": "",
+   "verified": "tan(π/4) = tan(5π/4) = 1 confirms f is many-one"
+  },
+  "8(c)": {
+   "start": "The equation has tan² and sec in it. Use the identity that links them, 1 + tan²x = sec²x, so that only sec x is left.",
+   "lines": [
+    {
+     "w": "(2\\tan x)^2+6\\sec x=0\\ \\Rightarrow\\ 4\\tan^2x+6\\sec x=0",
+     "kind": "math",
+     "why": "Put in f and g. Square the 2 as well as the tan.",
+     "mark": ""
+    },
+    {
+     "w": "4(\\sec^2x-1)+6\\sec x=0",
+     "kind": "math",
+     "why": "Rearrange 1 + tan²x = sec²x to get tan²x = sec²x − 1, then substitute.",
+     "mark": "M1"
+    },
+    {
+     "w": "4\\sec^2x+6\\sec x-4=0",
+     "kind": "math",
+     "why": "Multiply out the bracket. This is a quadratic in sec x.",
+     "mark": "A1"
+    },
+    {
+     "w": "2\\sec^2x+3\\sec x-2=0",
+     "kind": "math",
+     "why": "Divide every term by 2 to make it easier to factorise.",
+     "mark": ""
+    },
+    {
+     "w": "(2\\sec x-1)(\\sec x+2)=0",
+     "kind": "math",
+     "why": "Treat sec x as one letter, s: 2s² + 3s − 2 = (2s − 1)(s + 2). Middle term: 4s − s = 3s.",
+     "mark": ""
+    },
+    {
+     "w": "\\sec x=\\tfrac12\\ \\text{ or }\\ \\sec x=-2",
+     "kind": "math",
+     "why": "One of the brackets must be 0.",
+     "mark": ""
+    },
+    {
+     "w": "$\\sec x=\\tfrac12$ has no solutions, because $\\sec x\\le -1$ or $\\sec x\\ge 1$.",
+     "kind": "text",
+     "why": "This uses the range from part (a)(ii). It would need cos x = 2, which is impossible.",
+     "mark": ""
+    },
+    {
+     "w": "\\sec x=-2\\ \\Rightarrow\\ \\cos x=-\\tfrac12",
+     "kind": "math",
+     "why": "sec is 1 ÷ cos, so turn −2 upside down.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\cos\\tfrac{\\pi}{3}=\\tfrac12\\ \\text{ and cos is negative, so } x=\\pi-\\tfrac{\\pi}{3}=\\tfrac{2\\pi}{3}",
+     "kind": "math",
+     "why": "The related angle is π/3. cos is negative between π/2 and 3π/2.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\text{or } x=\\pi+\\tfrac{\\pi}{3}=\\tfrac{4\\pi}{3}",
+     "kind": "math",
+     "why": "The cos graph is symmetrical about x = π, so there is a second solution.",
+     "mark": ""
+    },
+    {
+     "w": "x=\\tfrac{2\\pi}{3},\\ \\tfrac{4\\pi}{3}",
+     "kind": "math",
+     "why": "Both lie between 0 and 2π. Give exact values in radians.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 2π/3 and x = 4π/3",
+   "check": "Check x = 2π/3: tan = −√3, so (2 tan x)² = 12. sec x = −2, so 6 sec x = −12. The total is 0.",
+   "trap": "Giving only the calculator answer 2π/3. Use the symmetry of the cos graph to find 4π/3.",
+   "alt": "Use cos instead: write tan² as sin²/cos² and multiply by cos²x. You get 4cos²x − 6cos x − 4 = 0, so cos x = −½ or 2.",
+   "verified": "both answers substituted into the original equation in Python; each gives 0"
+  },
+  "9(a)": {
+   "start": "A point on the x-axis has y = 0. So ask whether y = 2e⁻³ᵗ can ever be 0.",
+   "lines": [
+    {
+     "w": "To cross the $x$-axis the particle would need $y=0$.",
+     "kind": "text",
+     "why": "Every point on the x-axis has y-coordinate 0.",
+     "mark": ""
+    },
+    {
+     "w": "But $e^{-3t}>0$ for all $t$, so $y=2e^{-3t}>0$. So $y$ is never 0 and the path never crosses the $x$-axis.",
+     "kind": "text",
+     "why": "e to any power is positive, and doubling keeps it positive.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "e⁻³ᵗ > 0 for all t, so y > 0 and the path never reaches the x-axis",
+   "check": "",
+   "trap": "Setting x = 0. That is the y-axis.",
+   "alt": "",
+   "verified": "property of the exponential function"
+  },
+  "9(b)": {
+   "start": "On the y-axis, x = 0. Set the x expression to 0. It is a quadratic in eᵗ, because e²ᵗ = (eᵗ)².",
+   "lines": [
+    {
+     "w": "e^{2t}-4e^t+3=0",
+     "kind": "math",
+     "why": "Every point on the y-axis has x-coordinate 0.",
+     "mark": ""
+    },
+    {
+     "w": "(e^t)^2-4(e^t)+3=0",
+     "kind": "math",
+     "why": "Write e²ᵗ as (eᵗ)² to see the quadratic.",
+     "mark": ""
+    },
+    {
+     "w": "(e^t-1)(e^t-3)=0",
+     "kind": "math",
+     "why": "Two numbers that multiply to 3 and add to −4 are −1 and −3.",
+     "mark": "M1"
+    },
+    {
+     "w": "e^t=1\\ \\text{ or }\\ e^t=3",
+     "kind": "math",
+     "why": "One of the brackets must be 0.",
+     "mark": ""
+    },
+    {
+     "w": "t=\\ln 1=0\\ \\text{ or }\\ t=\\ln 3",
+     "kind": "math",
+     "why": "ln undoes e. Both times satisfy t ≥ 0. Write 0, not ln 1.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "t = 0 and t = ln 3",
+   "check": "t = 0 gives x = 1 − 4 + 3 = 0. t = ln 3 gives x = 9 − 12 + 3 = 0.",
+   "trap": "Taking ln of each term separately. You cannot take logs term by term in a sum.",
+   "alt": "Let u = eᵗ and solve u² − 4u + 3 = 0.",
+   "verified": "sympy solve gives 0 and log 3"
+  },
+  "9(c)": {
+   "start": "x and y are both given in terms of t, so differentiate each one with respect to t and divide.",
+   "lines": [
+    {
+     "w": "\\frac{dx}{dt}=2e^{2t}-4e^t",
+     "kind": "math",
+     "why": "The power times t comes down as a multiplier. The 3 is a constant, so it goes.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dt}=2\\times(-3)e^{-3t}=-6e^{-3t}",
+     "kind": "math",
+     "why": "The multiplier from the power is −3.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dx}=\\frac{dy}{dt}\\div\\frac{dx}{dt}=\\frac{-6e^{-3t}}{2e^{2t}-4e^t}",
+     "kind": "math",
+     "why": "By the chain rule, dy/dx is dy/dt over dx/dt.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{-3e^{-3t}}{e^{2t}-2e^t}",
+     "kind": "math",
+     "why": "Divide the top and every term on the bottom by 2.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{3e^{-3t}}{2e^t-e^{2t}}",
+     "kind": "math",
+     "why": "Multiply top and bottom by −1. This changes every sign and gives the +3 we want.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{3e^{-3t}\\times e^{3t}}{(2e^t-e^{2t})\\times e^{3t}}",
+     "kind": "math",
+     "why": "Multiply top and bottom by e³ᵗ to remove the negative power.",
+     "mark": ""
+    },
+    {
+     "w": "=\\frac{3}{2e^{4t}-e^{5t}}",
+     "kind": "math",
+     "why": "Add the indices: −3t + 3t = 0 and e⁰ = 1; t + 3t = 4t; 2t + 3t = 5t.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: dy/dx = 3/(2e⁴ᵗ − e⁵ᵗ)",
+   "check": "At t = 0: −6 ÷ (2 − 4) = 3, and the printed form gives 3/(2 − 1) = 3.",
+   "trap": "Jumping from e⁻³ᵗ to the answer. The scheme needs to see how you dealt with it.",
+   "alt": "",
+   "verified": "sympy: the difference between the two forms simplifies to 0"
+  },
+  "9(d)": {
+   "start": "Parallel to the y-axis means vertical. A vertical line has no gradient, so the bottom of dy/dx must be 0.",
+   "lines": [
+    {
+     "w": "2e^{4t}-e^{5t}=0",
+     "kind": "math",
+     "why": "dy/dx is undefined when its denominator is 0. That is when the path is vertical.",
+     "mark": "M1"
+    },
+    {
+     "w": "e^{4t}(2-e^t)=0",
+     "kind": "math",
+     "why": "Take out the common factor e⁴ᵗ, because e⁵ᵗ = e⁴ᵗ × eᵗ.",
+     "mark": ""
+    },
+    {
+     "w": "e^t=2\\quad(\\text{since }e^{4t}\\ne 0)",
+     "kind": "math",
+     "why": "e⁴ᵗ is always positive, so the other bracket must be 0.",
+     "mark": ""
+    },
+    {
+     "w": "t=\\ln 2",
+     "kind": "math",
+     "why": "ln undoes e.",
+     "mark": "A1"
+    },
+    {
+     "w": "x=(e^t)^2-4e^t+3=2^2-4(2)+3=-1",
+     "kind": "math",
+     "why": "Use eᵗ = 2 directly. There is no need for a decimal value of t.",
+     "mark": ""
+    },
+    {
+     "w": "y=2e^{-3t}=\\frac{2}{(e^t)^3}=\\frac{2}{2^3}=\\frac14",
+     "kind": "math",
+     "why": "e⁻³ᵗ is 1 over (eᵗ)³.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(-1,\\ \\tfrac14\\right)",
+     "kind": "math",
+     "why": "The question asks for the coordinates.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(−1, ¼)",
+   "check": "dx/dt = 2(2²) − 4(2) = 0 when eᵗ = 2, so x is momentarily not changing. That is a vertical path.",
+   "trap": "Setting the 3 on top equal to 0, or setting dy/dx = 0. That is for a horizontal path.",
+   "alt": "Set dx/dt = 0: 2e²ᵗ − 4eᵗ = 0 gives eᵗ = 2.",
+   "verified": "sympy substitution of t = ln 2 gives (−1, 1/4)"
+  },
+  "10(a)(i)": {
+   "start": "Find the right-angled triangle that contains angle y and side a. It is triangle BCD.",
+   "lines": [
+    {
+     "w": "Triangle $BCD$ has a right angle at $D$. The hypotenuse is $BC=a$, and $CD$ is next to angle $y$.",
+     "kind": "text",
+     "why": "Say which triangle you are using and name its sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos y=\\frac{\\text{adjacent}}{\\text{hypotenuse}}=\\frac{CD}{a}",
+     "kind": "math",
+     "why": "This is the definition of cos.",
+     "mark": ""
+    },
+    {
+     "w": "CD=a\\cos y",
+     "kind": "math",
+     "why": "Multiply both sides by a.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "In triangle BCD, cos y = CD/a, so CD = a cos y",
+   "check": "",
+   "trap": "Writing only CD = a cos y. That is given, so you must show where it comes from.",
+   "alt": "",
+   "verified": "right-angled triangle definition of cosine"
+  },
+  "10(a)(ii)": {
+   "start": "Triangle ADC has sides AC and CD with angle x between them. Use area = ½ × side × side × sin(angle between).",
+   "lines": [
+    {
+     "w": "\\text{Area of }ADC=\\tfrac12\\times AC\\times CD\\times\\sin x",
+     "kind": "math",
+     "why": "x is the angle at C, between sides AC and CD.",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac12\\times b\\times(a\\cos y)\\times\\sin x",
+     "kind": "math",
+     "why": "AC = b is given, and CD = a cos y from part (i).",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac12ab\\sin x\\cos y",
+     "kind": "math",
+     "why": "Multiplication can be done in any order. This is the printed form.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Shown: area of ADC = ½ab sin x cos y",
+   "check": "",
+   "trap": "Mixing up the letters. In the formula ½ab sin C, a and b are any two sides, not always the a and b in the diagram.",
+   "alt": "Use base AD = b sin x and height CD = a cos y: area = ½ × b sin x × a cos y.",
+   "verified": "numerical check with a = 5, x = 0.4, y = 0.6 in Python"
+  },
+  "10(a)(iii)": {
+   "start": "Part (ii) found the area of one small triangle, which hints at areas. Find the areas of the other small triangle and of the whole triangle, then use whole = sum of parts.",
+   "lines": [
+    {
+     "w": "\\text{In triangle }ACD:\\ \\cos x=\\frac{CD}{b}\\ \\Rightarrow\\ CD=b\\cos x",
+     "kind": "math",
+     "why": "For triangle BCD we want both a and b in the area, so write CD using b this time.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Area of }BCD=\\tfrac12\\times BC\\times CD\\times\\sin y",
+     "kind": "math",
+     "why": "Angle y is between sides BC and CD.",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac12\\times a\\times(b\\cos x)\\times\\sin y=\\tfrac12ab\\cos x\\sin y",
+     "kind": "math",
+     "why": "Put in BC = a and CD = b cos x.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Area of }ABC=\\tfrac12\\times AC\\times BC\\times\\sin(x+y)=\\tfrac12ab\\sin(x+y)",
+     "kind": "math",
+     "why": "The whole angle at C is x + y, between sides b and a.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Area of }ABC=\\text{Area of }ADC+\\text{Area of }BCD",
+     "kind": "math",
+     "why": "CD cuts the big triangle into exactly these two pieces.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac12ab\\sin(x+y)=\\tfrac12ab\\sin x\\cos y+\\tfrac12ab\\cos x\\sin y",
+     "kind": "math",
+     "why": "Put in the three areas. The first small one is from part (ii).",
+     "mark": ""
+    },
+    {
+     "w": "\\sin(x+y)=\\sin x\\cos y+\\cos x\\sin y",
+     "kind": "math",
+     "why": "Divide every term by ½ab, which is not 0. This is the result.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Proved: sin(x + y) = sin x cos y + cos x sin y",
+   "check": "Try x = y = 45°: sin 90° = 1, and the right side is ½ + ½ = 1.",
+   "trap": "Using CD = a cos y in triangle BCD. That gives a² and the areas will not combine.",
+   "alt": "Use lengths: AB = AD + DB = b sin x + a sin y. Then the area of ABC is ½ × AB × CD, with CD written in the most helpful way for each term.",
+   "verified": "identity and the three areas checked numerically in Python"
+  },
+  "10(b)": {
+   "start": "Both sides are compound angles, so expand them with the formulas on the sheet. Then put in exact values and collect sin α and cos α to make tan α.",
+   "lines": [
+    {
+     "w": "\\sin30^\\circ\\cos\\alpha+\\cos30^\\circ\\sin\\alpha=\\cos45^\\circ\\cos\\alpha+\\sin45^\\circ\\sin\\alpha",
+     "kind": "math",
+     "why": "Use sin(A + B) on the left and cos(A − B) on the right. cos(A − B) has a plus sign in the middle.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\tfrac12\\cos\\alpha+\\tfrac{\\sqrt3}{2}\\sin\\alpha=\\tfrac{\\sqrt2}{2}\\cos\\alpha+\\tfrac{\\sqrt2}{2}\\sin\\alpha",
+     "kind": "math",
+     "why": "Exact values: sin 30° = ½, cos 30° = √3/2, and sin 45° = cos 45° = √2/2.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\cos\\alpha+\\sqrt3\\sin\\alpha=\\sqrt2\\cos\\alpha+\\sqrt2\\sin\\alpha",
+     "kind": "math",
+     "why": "Multiply every term by 2 to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "\\sqrt3\\sin\\alpha-\\sqrt2\\sin\\alpha=\\sqrt2\\cos\\alpha-\\cos\\alpha",
+     "kind": "math",
+     "why": "Put the sin α terms on the left and the cos α terms on the right.",
+     "mark": ""
+    },
+    {
+     "w": "(\\sqrt3-\\sqrt2)\\sin\\alpha=(\\sqrt2-1)\\cos\\alpha",
+     "kind": "math",
+     "why": "Take out the common factor on each side.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{\\sin\\alpha}{\\cos\\alpha}=\\tan\\alpha=\\frac{\\sqrt2-1}{\\sqrt3-\\sqrt2}",
+     "kind": "math",
+     "why": "Divide both sides by cos α and by (√3 − √2). Sin over cos is tan.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{(\\sqrt2-1)(\\sqrt3+\\sqrt2)}{(\\sqrt3-\\sqrt2)(\\sqrt3+\\sqrt2)}",
+     "kind": "math",
+     "why": "The printed answer has no fraction, so rationalise. Multiply by the bottom with its middle sign changed.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\frac{\\sqrt6+2-\\sqrt3-\\sqrt2}{3-2}",
+     "kind": "math",
+     "why": "Top: √2√3 = √6, √2√2 = 2, then −√3 and −√2. Bottom: difference of two squares, 3 − 2.",
+     "mark": ""
+    },
+    {
+     "w": "=2+\\sqrt6-\\sqrt3-\\sqrt2",
+     "kind": "math",
+     "why": "3 − 2 = 1, so the fraction disappears. This matches the printed answer.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: tan α = 2 + √6 − √3 − √2",
+   "check": "The value is 1.3032, so α = 52.5°. Then sin 82.5° = cos(−7.5°), which is true.",
+   "trap": "Stopping at (√2 − 1)/(√3 − √2). Compare with the printed form to see that you must rationalise.",
+   "alt": "",
+   "verified": "sympy radsimp gives the printed form; α = 52.5° satisfies the original equation"
+  },
+  "11(a)": {
+   "start": "The substitution is given as u², so differentiate it as it stands. Do not take the square root first. Then replace every x.",
+   "lines": [
+    {
+     "w": "u^2=x^2+3\\ \\Rightarrow\\ 2u\\frac{du}{dx}=2x",
+     "kind": "math",
+     "why": "Differentiate both sides with respect to x. u² gives 2u du/dx by the chain rule.",
+     "mark": ""
+    },
+    {
+     "w": "u\\,du=x\\,dx",
+     "kind": "math",
+     "why": "Divide by 2 and separate du from dx. This links the two.",
+     "mark": "B1"
+    },
+    {
+     "w": "x^2=u^2-3,\\qquad \\sqrt{x^2+3}=u",
+     "kind": "math",
+     "why": "Rearrange the substitution to replace the other x parts.",
+     "mark": ""
+    },
+    {
+     "w": "\\int\\frac{4x^3}{\\sqrt{x^2+3}}\\,dx=\\int\\frac{4x^2}{\\sqrt{x^2+3}}\\times x\\,dx",
+     "kind": "math",
+     "why": "Split x³ into x² × x, so that x dx is there to be replaced.",
+     "mark": ""
+    },
+    {
+     "w": "=\\int\\frac{4(u^2-3)}{u}\\times u\\,du",
+     "kind": "math",
+     "why": "Replace x² with u² − 3, the root with u, and x dx with u du.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\int(4u^2-12)\\,du",
+     "kind": "math",
+     "why": "The u on the bottom cancels with the u in u du. Then multiply out.",
+     "mark": "A1"
+    },
+    {
+     "w": "=\\tfrac43u^3-12u+c",
+     "kind": "math",
+     "why": "Add 1 to each power and divide by the new power.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\tfrac43u(u^2-9)+c",
+     "kind": "math",
+     "why": "Take out 4/3 and u. 12 ÷ 4/3 = 12 × 3/4 = 9. Show this step.",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac43\\sqrt{x^2+3}\\,(x^2+3-9)+c",
+     "kind": "math",
+     "why": "Change back to x: u is the root, and u² is x² + 3.",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac43(x^2-6)\\sqrt{x^2+3}+c",
+     "kind": "math",
+     "why": "3 − 9 = −6. This is the printed answer.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Shown: ∫ 4x³/√(x² + 3) dx = (4/3)(x² − 6)√(x² + 3) + c",
+   "check": "Multiply 4/3 × u × (u² − 9) out again to check the factorising: it gives (4/3)u³ − 12u.",
+   "trap": "Skipping the factorising step. The answer is printed, so the examiner needs to see where the 9 and the −6 come from.",
+   "alt": "Write u = (x² + 3)^(1/2), so du/dx = x/u. This gives the same link u du = x dx.",
+   "verified": "sympy: differentiating the answer returns 4x³/√(x² + 3)"
+  },
+  "11(b)": {
+   "start": "The paper has a misprint: the first line under the graph should also say √(x² + 3), and (1, 2) lies on that curve. Draw the normal at (1, 2) on the diagram. It slopes down to the x-axis, so the region is the area under the curve from 0 to 1, plus a triangle.",
+   "lines": [
+    {
+     "w": "\\text{Area }1=\\int_0^1\\frac{4x^3}{\\sqrt{x^2+3}}\\,dx=\\left[\\tfrac43(x^2-6)\\sqrt{x^2+3}\\right]_0^1",
+     "kind": "math",
+     "why": "Use the result of part (a). The curve starts at x = 0 and the normal takes over at x = 1.",
+     "mark": ""
+    },
+    {
+     "w": "=\\tfrac43(1-6)\\sqrt4-\\tfrac43(0-6)\\sqrt3",
+     "kind": "math",
+     "why": "Top limit minus bottom limit. The bottom limit does not give 0, so take care.",
+     "mark": "M1"
+    },
+    {
+     "w": "=\\tfrac43(-10)-\\tfrac43(-6\\sqrt3)=8\\sqrt3-\\tfrac{40}{3}",
+     "kind": "math",
+     "why": "−5 × 2 = −10. Subtracting a negative adds, and 4/3 × 6 = 8.",
+     "mark": "A1"
+    },
+    {
+     "w": "u=4x^3,\\ v=(x^2+3)^{1/2}:\\quad \\frac{du}{dx}=12x^2,\\ \\frac{dv}{dx}=\\tfrac12(x^2+3)^{-1/2}\\times 2x",
+     "kind": "math",
+     "why": "For the normal we need the gradient. The curve is a fraction, so prepare for the quotient rule. Use the chain rule on v.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx}=\\frac{v\\frac{du}{dx}-u\\frac{dv}{dx}}{v^2}",
+     "kind": "math",
+     "why": "This is the quotient rule on the formula sheet. The order of the subtraction matters.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{dy}{dx}=\\frac{12x^2(x^2+3)^{1/2}-4x^3\\times x(x^2+3)^{-1/2}}{x^2+3}",
+     "kind": "math",
+     "why": "Put the pieces in. ½ × 2x = x, and squaring the root gives x² + 3.",
+     "mark": "A1"
+    },
+    {
+     "w": "x=1:\\quad \\frac{dy}{dx}=\\frac{12\\times 2-4\\times\\frac12}{4}=\\frac{22}{4}=\\frac{11}{2}",
+     "kind": "math",
+     "why": "√(1 + 3) = 2, so the power ½ gives 2 and the power −½ gives ½.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{gradient of normal}=-\\tfrac{2}{11}",
+     "kind": "math",
+     "why": "The normal is perpendicular to the tangent. Turn the fraction over and change the sign.",
+     "mark": "M1"
+    },
+    {
+     "w": "y-2=-\\tfrac{2}{11}(x-1)",
+     "kind": "math",
+     "why": "Equation of a line through (1, 2) with this gradient.",
+     "mark": ""
+    },
+    {
+     "w": "y=0:\\ -2=-\\tfrac2{11}(x-1)\\ \\Rightarrow\\ x-1=11\\ \\Rightarrow\\ x=12",
+     "kind": "math",
+     "why": "On the x-axis y = 0. Multiply both sides by −11/2.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{Area }2=\\tfrac12\\times(12-1)\\times 2=11",
+     "kind": "math",
+     "why": "The triangle has base from x = 1 to x = 12, and height 2.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Total}=8\\sqrt3-\\tfrac{40}{3}+11",
+     "kind": "math",
+     "why": "Add the two pieces.",
+     "mark": ""
+    },
+    {
+     "w": "=8\\sqrt3-\\tfrac{40}{3}+\\tfrac{33}{3}=8\\sqrt3-\\tfrac73",
+     "kind": "math",
+     "why": "Write 11 as 33/3 to combine the fractions. Leave √3 in, because the question says exact.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "8√3 − 7/3 (≈ 11.5)",
+   "check": "The area under the curve is 0.523 and the triangle is 11, giving 11.523. Your exact answer should have the same value.",
+   "trap": "Putting 0 for the lower limit. At x = 0 the bracket gives −6√3, not 0.",
+   "alt": "Find the u-limits instead: x = 0 gives u = √3 and x = 1 gives u = 2. Then use [(4/3)u³ − 12u].",
+   "verified": "sympy: area under curve 8√3 − 40/3, gradient 11/2 at x = 1, total 11.5231"
+  },
+  "12(a)(i)": {
+   "start": "\"Rate\" means a derivative with respect to time. \"Constant\" means equal to a fixed number, and \"decrease\" means negative.",
+   "lines": [
+    {
+     "w": "\\frac{d\\theta}{dt}=-k,\\quad k>0\\text{ constant}",
+     "kind": "math",
+     "why": "dθ/dt is how fast the temperature changes. The minus sign shows it is falling.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "dθ/dt = −k, where k is a positive constant",
+   "check": "The numbers give k = (160 − 125)/10 = 3.5, so dθ/dt = −3.5 is also correct.",
+   "trap": "Writing θ = −kt. That is a solution, not a differential equation.",
+   "alt": "",
+   "verified": "drop of 35 °C in 10 minutes gives a rate of −3.5"
+  },
+  "12(a)(ii)": {
+   "start": "Integrate with respect to t, then use the two temperatures you are told: 160 at t = 0 and 125 at t = 10.",
+   "lines": [
+    {
+     "w": "\\frac{d\\theta}{dt}=-k\\ \\Rightarrow\\ \\theta=-kt+c",
+     "kind": "math",
+     "why": "Integrating a constant −k gives −kt. Remember the + c.",
+     "mark": ""
+    },
+    {
+     "w": "t=0,\\ \\theta=160:\\quad 160=0+c\\ \\Rightarrow\\ c=160",
+     "kind": "math",
+     "why": "The cake is at 160 °C when it leaves the oven.",
+     "mark": ""
+    },
+    {
+     "w": "t=10,\\ \\theta=125:\\quad 125=-10k+160",
+     "kind": "math",
+     "why": "Use the second pair of values.",
+     "mark": ""
+    },
+    {
+     "w": "10k=35\\ \\Rightarrow\\ k=3.5",
+     "kind": "math",
+     "why": "Add 10k to both sides and subtract 125. Then divide by 10.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\theta=160-3.5t",
+     "kind": "math",
+     "why": "Put both constants into the equation.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "θ = 160 − 3.5t",
+   "check": "At t = 10: 160 − 35 = 125.",
+   "trap": "Leaving the answer with k or c in it. Two facts are given, so both can be found.",
+   "alt": "The drop is 35 °C in 10 minutes, which is 3.5 °C per minute, so subtract 3.5t from 160.",
+   "verified": "checked in Python at t = 0 and t = 10"
+  },
+  "12(a)(iii)": {
+   "start": "Ask what the formula says after a long time, and whether that could really happen.",
+   "lines": [
+    {
+     "w": "The model predicts that the temperature keeps falling at the same rate for ever. So it would drop below room temperature, and later below freezing, which would not happen.",
+     "kind": "text",
+     "why": "After 50 minutes the formula gives 160 − 175 = −15 °C, which makes no sense for a cake in a kitchen.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "It predicts temperatures below room temperature as t increases, which is not realistic",
+   "check": "",
+   "trap": "Saying only \"the model is unrealistic\". Say what goes wrong.",
+   "alt": "",
+   "verified": "θ(50) = −15 from the formula"
+  },
+  "12(b)(i)": {
+   "start": "Translate piece by piece: rate of decrease → −dθ/dt; proportional to → k times; difference between cake and room → θ − 20.",
+   "lines": [
+    {
+     "w": "\\text{difference in temperature}=\\theta-20",
+     "kind": "math",
+     "why": "The cake is hotter than the room, so do cake minus room.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{d\\theta}{dt}=-k(\\theta-20),\\quad k>0",
+     "kind": "math",
+     "why": "Proportional means multiply by a constant k. The minus sign is there because θ is falling.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "dθ/dt = −k(θ − 20)",
+   "check": "When θ = 20 the rate is 0, so the cake stops cooling at room temperature. That makes sense.",
+   "trap": "Putting k = 3.5 from part (a). This is a new model with a new constant.",
+   "alt": "",
+   "verified": "reasoning: sign and equilibrium checked"
+  },
+  "12(b)(ii)": {
+   "start": "The right side contains θ, so you cannot just integrate with respect to t. Separate the variables first, then integrate each side.",
+   "lines": [
+    {
+     "w": "\\frac{1}{\\theta-20}\\frac{d\\theta}{dt}=-k",
+     "kind": "math",
+     "why": "Divide both sides by (θ − 20) to get all the θ terms on the left.",
+     "mark": ""
+    },
+    {
+     "w": "\\int\\frac{1}{\\theta-20}\\,d\\theta=\\int -k\\,dt",
+     "kind": "math",
+     "why": "Integrate both sides with respect to t.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\ln|\\theta-20|=-kt+c",
+     "kind": "math",
+     "why": "1 over a linear bracket integrates to ln of the bracket. One + c is enough.",
+     "mark": "A1"
+    },
+    {
+     "w": "t=0,\\ \\theta=160:\\quad \\ln 140=c",
+     "kind": "math",
+     "why": "Put in the starting temperature: 160 − 20 = 140, and the kt term is 0.",
+     "mark": "M1"
+    },
+    {
+     "w": "t=10,\\ \\theta=125:\\quad \\ln 105=-10k+\\ln 140",
+     "kind": "math",
+     "why": "Put in the second fact: 125 − 20 = 105.",
+     "mark": ""
+    },
+    {
+     "w": "10k=\\ln 140-\\ln 105",
+     "kind": "math",
+     "why": "Add 10k to both sides and subtract ln 105.",
+     "mark": ""
+    },
+    {
+     "w": "-10k=\\ln\\frac{105}{140}=\\ln 0.75\\ \\Rightarrow\\ -k=0.1\\ln 0.75",
+     "kind": "math",
+     "why": "Change all the signs. Subtracting logs divides: 105 ÷ 140 = 0.75. Then divide by 10.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\ln(\\theta-20)=(0.1\\ln 0.75)t+\\ln 140",
+     "kind": "math",
+     "why": "Put both constants back. The cake is hotter than 20 °C, so the modulus is not needed.",
+     "mark": ""
+    },
+    {
+     "w": "\\theta-20=e^{(0.1\\ln 0.75)t+\\ln 140}",
+     "kind": "math",
+     "why": "e undoes ln. The whole right side goes into the power.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\theta-20=e^{(0.1\\ln 0.75)t}\\times e^{\\ln 140}=140e^{(0.1\\ln 0.75)t}",
+     "kind": "math",
+     "why": "Adding in a power means multiplying. And e to the ln 140 is just 140.",
+     "mark": ""
+    },
+    {
+     "w": "\\theta=20+140e^{(0.1\\ln 0.75)t}\\approx 20+140e^{-0.0288t}",
+     "kind": "math",
+     "why": "Add 20 to both sides.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "θ = 20 + 140e^((0.1 ln 0.75)t) ≈ 20 + 140e^(−0.0288t)",
+   "check": "At t = 0: 20 + 140 = 160. At t = 10: 20 + 140 × 0.75 = 125. Both match.",
+   "trap": "Writing θ = 20 + e^(−0.0288t) + 140. Powers that are added become a product, not a sum.",
+   "alt": "Use the shape at once: θ − 20 = Aeᵏᵗ. Then A = 140 and e^(10k) = 0.75, so θ = 20 + 140(0.75)^(t/10).",
+   "verified": "Python: the answer gives 160 at t = 0 and 125 at t = 10; it satisfies dθ/dt = 0.1 ln(0.75)(θ − 20)"
+  },
+  "12(c)": {
+   "start": "Put θ = 25 into each formula, solve for t each time, then subtract.",
+   "lines": [
+    {
+     "w": "25=160-3.5t\\ \\Rightarrow\\ 3.5t=135",
+     "kind": "math",
+     "why": "Simple model from part (a)(ii). Add 3.5t and subtract 25.",
+     "mark": ""
+    },
+    {
+     "w": "t=\\frac{135}{3.5}=38.57\\ldots",
+     "kind": "math",
+     "why": "Divide by 3.5. Keep the full value on the calculator.",
+     "mark": ""
+    },
+    {
+     "w": "25=20+140e^{(0.1\\ln 0.75)t}\\ \\Rightarrow\\ 5=140e^{(0.1\\ln 0.75)t}",
+     "kind": "math",
+     "why": "Revised model from part (b)(ii). Subtract 20 first to leave the exponential term.",
+     "mark": ""
+    },
+    {
+     "w": "e^{(0.1\\ln 0.75)t}=\\frac{5}{140}=\\frac{1}{28}",
+     "kind": "math",
+     "why": "Divide by 140, so that the exponential is on its own before you use logs.",
+     "mark": ""
+    },
+    {
+     "w": "(0.1\\ln 0.75)t=\\ln\\frac{1}{28}",
+     "kind": "math",
+     "why": "Take ln of both sides. ln undoes e.",
+     "mark": ""
+    },
+    {
+     "w": "t=\\frac{\\ln\\frac1{28}}{0.1\\ln 0.75}=115.82\\ldots",
+     "kind": "math",
+     "why": "Divide by 0.1 ln 0.75. Both logs are negative, so t is positive.",
+     "mark": "M1"
+    },
+    {
+     "w": "115.82\\ldots-38.57\\ldots=77.25\\ldots\\approx 77\\text{ minutes}",
+     "kind": "math",
+     "why": "Subtract, and round only at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "77 minutes",
+   "check": "Put t = 115.8 into the revised model: it gives about 25.0 °C.",
+   "trap": "Taking ln before subtracting the 20. You cannot split ln(20 + 140e…) into two logs.",
+   "alt": "Use the form 140(0.75)^(t/10) = 5 and take logs of both sides.",
+   "verified": "Python: 38.571 and 115.829, difference 77.258"
+  }
+ }
+}

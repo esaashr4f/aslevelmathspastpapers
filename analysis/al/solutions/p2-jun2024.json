@@ -1,0 +1,1570 @@
+{
+ "paper": 2,
+ "slug": "jun2024",
+ "solutions": {
+  "1(a)": {
+   "start": "\"Differentiate\" with powers of $x$ means use the power rule. The term with $x^2$ underneath must first be written as a negative power.",
+   "lines": [
+    {
+     "w": "y = 3x^4 - \\frac{2}{x^2} = 3x^4 - 2x^{-2}",
+     "kind": "math",
+     "why": "The power rule only works on terms written as a number times a power of x. Dividing by x² is the same as multiplying by x to the power −2.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{d}{dx}\\left(3x^4\\right) = 4 \\times 3x^{4-1} = 12x^3",
+     "kind": "math",
+     "why": "Multiply by the power, then take 1 off the power.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{d}{dx}\\left(-2x^{-2}\\right) = (-2)\\times(-2)x^{-2-1} = +4x^{-3}",
+     "kind": "math",
+     "why": "Same rule. Two negatives multiply to a positive, and one less than −2 is −3.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dx} = 12x^3 + 4x^{-3} = 12x^3 + \\frac{4}{x^3}",
+     "kind": "math",
+     "why": "Add the two results, because a sum is differentiated term by term. Either form is accepted.",
+     "mark": ""
+    }
+   ],
+   "answer": "12x³ + 4x⁻³",
+   "check": "Put x = 1: the gradient should be 12 + 4 = 16. Your calculator's derivative button gives the same.",
+   "trap": "Writing the new power as −1. Going down by 1 from −2 gives −3.",
+   "alt": "",
+   "verified": "sympy diff gives 12x³ + 4/x³"
+  },
+  "1(b)": {
+   "start": "A square root must be written as a power before you can differentiate. So start by changing $\\sqrt{x}$ to $x^{1/2}$.",
+   "lines": [
+    {
+     "w": "y = 4\\sqrt{x} - 9 = 4x^{\\frac12} - 9",
+     "kind": "math",
+     "why": "A square root is the power one half, and the power rule needs a power.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{d}{dx}\\left(4x^{\\frac12}\\right) = \\tfrac12 \\times 4x^{\\frac12 - 1} = 2x^{-\\frac12}",
+     "kind": "math",
+     "why": "Multiply by the power 1/2, so 4 becomes 2. Take 1 off the power: 1/2 − 1 = −1/2.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{d}{dx}(-9) = 0",
+     "kind": "math",
+     "why": "A constant never changes, so its rate of change is 0 and it disappears.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\frac{dy}{dx} = 2x^{-\\frac12} = \\frac{2}{\\sqrt{x}}",
+     "kind": "math",
+     "why": "A negative power means \"one over\", and the power 1/2 is a root. Either form earns the marks.",
+     "mark": ""
+    }
+   ],
+   "answer": "2x^(−1/2)",
+   "check": "At x = 4 the gradient is 2/2 = 1. The calculator derivative at x = 4 also gives 1.",
+   "trap": "Copying −9 into the answer. A constant differentiates to 0.",
+   "alt": "",
+   "verified": "sympy diff gives 2/√x"
+  },
+  "2": {
+   "start": "You are given a length and an angle and want the across and up parts. Draw a right-angled triangle with hypotenuse 6 and angle 60° at the origin.",
+   "lines": [
+    {
+     "w": "Right-angled triangle: hypotenuse $6$, angle $60^\\circ$ with the $x$-axis, side $a$ along, side $b$ up.",
+     "kind": "text",
+     "why": "The angle is measured from the positive x-axis, so a is next to the angle and b is opposite it.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos 60^\\circ = \\frac{a}{6} \\;\\Rightarrow\\; a = 6\\cos 60^\\circ",
+     "kind": "math",
+     "why": "Cosine is adjacent over hypotenuse. Multiply both sides by 6 to get a alone.",
+     "mark": "M1"
+    },
+    {
+     "w": "a = 6 \\times \\frac12 = 3",
+     "kind": "math",
+     "why": "cos 60° is exactly 1/2.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\sin 60^\\circ = \\frac{b}{6} \\;\\Rightarrow\\; b = 6\\sin 60^\\circ",
+     "kind": "math",
+     "why": "Sine is opposite over hypotenuse. Multiply both sides by 6.",
+     "mark": "M1"
+    },
+    {
+     "w": "b = 6 \\times \\frac{\\sqrt3}{2} = 3\\sqrt3",
+     "kind": "math",
+     "why": "sin 60° is exactly √3/2, and 6 ÷ 2 = 3. Keep the root because the question says exact.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "a = 3, b = 3√3",
+   "check": "Length: 3² + (3√3)² = 9 + 27 = 36 = 6². Direction: 3√3 ÷ 3 = √3 = tan 60°.",
+   "trap": "Giving the answers without the lines 6cos60° and 6sin60°. \"Determine\" needs the method, so answers alone score at most 2.",
+   "alt": "Use a² + b² = 36 with b/a = tan 60° = √3. Put b = √3a into the first: 4a² = 36, so a = 3 (positive) and b = 3√3.",
+   "verified": "Python: magnitude 6 and tan of the angle √3 confirmed exactly"
+  },
+  "3(a)": {
+   "start": "\"Show that $(x-3)$ is a factor\" points to the factor theorem. Put $x = 3$ into $f(x)$, the value that makes $x-3$ zero.",
+   "lines": [
+    {
+     "w": "f(3) = 3^3 - 3^2 - 5\\times 3 - 3",
+     "kind": "math",
+     "why": "The factor theorem tests the value that makes the bracket zero: x − 3 = 0 gives x = 3. Show the numbers going in.",
+     "mark": ""
+    },
+    {
+     "w": "= 27 - 9 - 15 - 3 = 0",
+     "kind": "math",
+     "why": "Work out each term, then combine: 27 − 9 = 18, 18 − 15 = 3, 3 − 3 = 0.",
+     "mark": "B1"
+    },
+    {
+     "w": "$f(3) = 0$, so by the factor theorem $(x-3)$ is a factor of $f(x)$.",
+     "kind": "text",
+     "why": "Finish a \"show that\" by saying what has been shown.",
+     "mark": ""
+    }
+   ],
+   "answer": "f(3) = 0, so (x − 3) is a factor",
+   "check": "Expand your answer to part (b): it should give f(x) back.",
+   "trap": "Substituting x = −3. The factor (x − 3) goes with x = +3.",
+   "alt": "Divide f(x) by (x − 3) and show that the remainder is 0.",
+   "verified": "Python: f(3) = 0"
+  },
+  "3(b)": {
+   "start": "Part (a) gives one factor, $(x-3)$. So write $f(x)$ as $(x-3)$ times a quadratic and find the quadratic.",
+   "lines": [
+    {
+     "w": "x^3 - x^2 - 5x - 3 = (x-3)(px^2 + qx + r)",
+     "kind": "math",
+     "why": "A cubic divided by a linear factor leaves a quadratic. The letters p, q, r are its unknown coefficients.",
+     "mark": "M1"
+    },
+    {
+     "w": "x^3:\\; p = 1 \\qquad \\text{constant: } -3r = -3 \\Rightarrow r = 1",
+     "kind": "math",
+     "why": "Compare the x³ terms and the constants on both sides. Only one product makes each of these.",
+     "mark": ""
+    },
+    {
+     "w": "x^2:\\; q - 3p = -1 \\Rightarrow q - 3 = -1 \\Rightarrow q = 2",
+     "kind": "math",
+     "why": "x² comes from x times qx and from −3 times px². The left side has −1 of them. Add 3 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "x:\\; r - 3q = 1 - 6 = -5",
+     "kind": "math",
+     "why": "Check using the x terms: x times r and −3 times qx. It matches −5x, so the quadratic is right.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) = (x-3)(x^2 + 2x + 1)",
+     "kind": "math",
+     "why": "Put p = 1, q = 2, r = 1 back into the bracket.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 + 2x + 1 = (x+1)(x+1)",
+     "kind": "math",
+     "why": "Two numbers that multiply to 1 and add to 2 are 1 and 1.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) = (x-3)(x+1)(x+1) = (x-3)(x+1)^2",
+     "kind": "math",
+     "why": "\"Completely\" means every factor is linear, so the quadratic must be split too.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(x − 3)(x + 1)²",
+   "check": "Put x = 0: (−3)(1)² = −3, the constant term. Put x = −1 in f: −1 − 1 + 5 − 3 = 0.",
+   "trap": "Writing (x + 1)(x − 1) for x² + 2x + 1. That product is x² − 1.",
+   "alt": "Long division of f(x) by (x − 3) gives the same quadratic.",
+   "verified": "sympy factor gives (x − 3)(x + 1)²"
+  },
+  "3(c)": {
+   "start": "Factors tell you roots. For every $a$ the curve must meet the $x$-axis at $x = 1$, $x = -1$ and $x = a$, so read the roots off each graph.",
+   "lines": [
+    {
+     "w": "$y = 0$ when $x = a$, $x = 1$ or $x = -1$. So a correct graph must pass through $-1$ and $1$ whatever $a$ is.",
+     "kind": "text",
+     "why": "A product is 0 only when one of its brackets is 0. The brackets (x − 1) and (x + 1) are always there.",
+     "mark": ""
+    },
+    {
+     "w": "Fig. 1.1: the roots are $0$, $1$ and $2$. The curve does not meet the axis at $x = -1$, so there is no value of $a$.",
+     "kind": "text",
+     "why": "The root −1 is forced by the bracket (x + 1). This graph lacks it, so changing a cannot fix it.",
+     "mark": "B1"
+    },
+    {
+     "w": "Fig. 1.2: the roots are $-1$, $1$ and $2$. The roots $-1$ and $1$ are the fixed ones, so $a = 2$.",
+     "kind": "text",
+     "why": "Cross off the two fixed roots. The one left over must be a.",
+     "mark": "B1"
+    },
+    {
+     "w": "Fig. 1.3: the curve crosses at $-1$ and only touches the axis at $1$. So $1$ is a repeated root and $a = 1$.",
+     "kind": "text",
+     "why": "Touching means the bracket (x − 1) appears twice: y = (x − 1)²(x + 1). The second one comes from (x − a).",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Fig 1.1: no value of a. Fig 1.2: a = 2. Fig 1.3: a = 1",
+   "check": "Fig 1.3 at x = 0: (0 − 1)²(0 + 1) = 1, positive, and the curve is above the axis there.",
+   "trap": "Saying \"no value\" for Fig 1.3 because it shows only two roots. A touching point counts as two equal roots.",
+   "alt": "Use x = 0: y = (−a)(−1)(1) = a, so the y-intercept has the sign of a. Fig 1.1 passes through 0, which would need a = 0, but then x = 2 could not be a root.",
+   "verified": "reasoning from the roots, with y-values at x = 0 checked"
+  },
+  "4(a)": {
+   "start": "The method is named: sign change. Call the left side $f(x)$, find a small interval where $f$ changes sign, then test the rounding limits.",
+   "lines": [
+    {
+     "w": "f(x) = xe^{1-3x} - 0.2",
+     "kind": "math",
+     "why": "Give the left side a name. A root is a value where f(x) = 0.",
+     "mark": ""
+    },
+    {
+     "w": "f(0.5) = 0.1033 > 0, \\qquad f(1) = -0.0647 < 0",
+     "kind": "math",
+     "why": "Test the two ends given. Different signs mean the curve crosses zero somewhere between them, as f is continuous.",
+     "mark": "M1"
+    },
+    {
+     "w": "f(0.7) = 0.0330 > 0, \\qquad f(0.8) = -0.0027 < 0",
+     "kind": "math",
+     "why": "Narrow the interval. The root is now between 0.7 and 0.8, and f is much nearer zero at 0.8.",
+     "mark": ""
+    },
+    {
+     "w": "f(0.78) = 0.0042 > 0",
+     "kind": "math",
+     "why": "Still positive, so the root lies between 0.78 and 0.80. The likely answer is 0.79.",
+     "mark": ""
+    },
+    {
+     "w": "f(0.785) = 0.0025 > 0, \\qquad f(0.795) = -0.0010 < 0",
+     "kind": "math",
+     "why": "These are the limits of the numbers that round to 0.79. A sign change here proves the rounded answer.",
+     "mark": "A1"
+    },
+    {
+     "w": "The sign changes between $0.785$ and $0.795$, so the root is $x = 0.79$ to 2 decimal places.",
+     "kind": "text",
+     "why": "Every number between those limits rounds to 0.79, so the root must too.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x = 0.79 (2 d.p.)",
+   "check": "The calculator's equation solver gives 0.7921…, which rounds to 0.79.",
+   "trap": "Stopping at f(0.79) and f(0.80). Those signs differ, but the root could then be 0.797, which rounds to 0.80.",
+   "alt": "Any two values between 0.785 and 0.795 with opposite signs will do, such as f(0.79) = 0.0007 and f(0.793) = −0.0003.",
+   "verified": "Python evaluated f at every value shown"
+  },
+  "4(b)": {
+   "start": "At a maximum the gradient is 0, so differentiate. $y$ is $x$ multiplied by $e^{1-3x}$, a product, so use the product rule.",
+   "lines": [
+    {
+     "w": "u = x, \\quad v = e^{1-3x}",
+     "kind": "math",
+     "why": "Name the two parts being multiplied.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{du}{dx} = 1, \\quad \\frac{dv}{dx} = -3e^{1-3x}",
+     "kind": "math",
+     "why": "For e to a power, keep it the same and multiply by the derivative of the power. The derivative of 1 − 3x is −3.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = v\\frac{du}{dx} + u\\frac{dv}{dx} = e^{1-3x} + x\\left(-3e^{1-3x}\\right)",
+     "kind": "math",
+     "why": "Product rule: each part times the derivative of the other, then add.",
+     "mark": "M1"
+    },
+    {
+     "w": "e^{1-3x} - 3xe^{1-3x} = 0",
+     "kind": "math",
+     "why": "The gradient is 0 at a maximum.",
+     "mark": ""
+    },
+    {
+     "w": "e^{1-3x}(1 - 3x) = 0",
+     "kind": "math",
+     "why": "Both terms contain e to the 1 − 3x, so take it out as a factor. What is left is 1 and −3x.",
+     "mark": ""
+    },
+    {
+     "w": "$e^{1-3x} > 0$ for every $x$, so it is never $0$. Therefore $1 - 3x = 0$.",
+     "kind": "text",
+     "why": "A product is 0 only if one factor is 0. An exponential is never 0, so it must be the bracket.",
+     "mark": "B1"
+    },
+    {
+     "w": "3x = 1 \\;\\Rightarrow\\; x = \\frac13",
+     "kind": "math",
+     "why": "Add 3x to both sides, then divide by 3. Leave it as a fraction because the question says exact.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 1/3",
+   "check": "The graph's highest point is a little to the right of 0.3, which fits 1/3.",
+   "trap": "Writing 0.33, or adding x = 0 as a second answer. Neither is a correct exact solution.",
+   "alt": "Divide both sides of the gradient equation by e^(1−3x), saying that this is allowed because it is never 0.",
+   "verified": "sympy: derivative solved, only root 1/3"
+  },
+  "4(c)": {
+   "start": "Area under a curve means integrate. The curve meets the $x$-axis at $x = 0$, so the limits are 0 and 1. $x$ times an exponential is the sign for integration by parts.",
+   "lines": [
+    {
+     "w": "\\text{Area} = \\int_0^1 xe^{1-3x}\\,dx",
+     "kind": "math",
+     "why": "The curve starts at the origin and the region stops at x = 1. The curve is above the axis, so the integral is the area.",
+     "mark": ""
+    },
+    {
+     "w": "u = x, \\quad \\frac{dv}{dx} = e^{1-3x}",
+     "kind": "math",
+     "why": "Choose u = x because it becomes simpler (just 1) when differentiated.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{du}{dx} = 1, \\quad v = \\frac{e^{1-3x}}{-3} = -\\frac13 e^{1-3x}",
+     "kind": "math",
+     "why": "Integrating e to a linear power: keep it and divide by the number in front of x, here −3.",
+     "mark": ""
+    },
+    {
+     "w": "\\int_0^1 xe^{1-3x}\\,dx = \\left[x\\left(-\\tfrac13 e^{1-3x}\\right)\\right]_0^1 - \\int_0^1 \\left(-\\tfrac13 e^{1-3x}\\right)\\times 1\\,dx",
+     "kind": "math",
+     "why": "Put the four pieces into uv − ∫v(du/dx)dx, which is in the formula booklet. Keep the limits on both parts.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\left[-\\tfrac13 xe^{1-3x}\\right]_0^1 + \\tfrac13\\int_0^1 e^{1-3x}\\,dx",
+     "kind": "math",
+     "why": "Minus a minus is a plus. The number 1/3 can come outside the integral.",
+     "mark": "A1"
+    },
+    {
+     "w": "= \\left[-\\tfrac13 xe^{1-3x}\\right]_0^1 + \\left[-\\tfrac19 e^{1-3x}\\right]_0^1",
+     "kind": "math",
+     "why": "Integrate the exponential again, dividing by −3 again: 1/3 × (−1/3) = −1/9.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\left[-\\tfrac13 xe^{1-3x}\\right]_0^1 = -\\tfrac13(1)e^{-2} - 0 = -\\tfrac13 e^{-2}",
+     "kind": "math",
+     "why": "At x = 1 the power is 1 − 3 = −2. At x = 0 the factor x makes the term 0.",
+     "mark": ""
+    },
+    {
+     "w": "\\left[-\\tfrac19 e^{1-3x}\\right]_0^1 = -\\tfrac19 e^{-2} - \\left(-\\tfrac19 e^{1}\\right) = -\\tfrac19 e^{-2} + \\tfrac19 e",
+     "kind": "math",
+     "why": "At x = 0 the power is 1, so this term is not 0. Subtracting a negative gives plus e/9.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Area} = \\tfrac19 e - \\tfrac19 e^{-2} - \\tfrac13 e^{-2} = \\tfrac19 e - \\tfrac49 e^{-2}",
+     "kind": "math",
+     "why": "Collect the e to the −2 terms: −1/9 − 3/9 = −4/9.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(1/9)e − (4/9)e⁻²",
+   "check": "As a decimal it is 0.2419. The calculator's integral button gives 0.2419 for the same limits.",
+   "trap": "Thinking x = 0 makes everything 0. The second term has no factor x, so it leaves +e/9.",
+   "alt": "",
+   "verified": "sympy integral equals e/9 − 4e⁻²/9 exactly; decimal 0.24188"
+  },
+  "5(a)": {
+   "start": "You must explain two things: why it is $\\frac{dP}{dt}$ and why there is a minus sign. Look for the word \"decline\" in the question.",
+   "lines": [
+    {
+     "w": "$\\frac{dP}{dt}$ is the rate of change of the population with time.",
+     "kind": "text",
+     "why": "This names the left side of the equation.",
+     "mark": ""
+    },
+    {
+     "w": "The population is in decline, so its rate of change is negative. The size of the rate is $\\frac{1}{80}P^2$, so $\\frac{dP}{dt} = -\\frac{1}{80}P^2$.",
+     "kind": "text",
+     "why": "The mark is for joining \"decline\" to the minus sign. Say both in the same sentence.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The population is declining, so dP/dt is negative: dP/dt = −P²/80",
+   "check": "",
+   "trap": "Writing only \"it is decreasing\". You must say this is why the sign is negative.",
+   "alt": "",
+   "verified": "reasoning: P > 0 and P falls, so dP/dt < 0"
+  },
+  "5(b)": {
+   "start": "The equation has $\\frac{dP}{dt}$ equal to something in $P$. You want $P$ in terms of $t$, so separate the variables and integrate both sides.",
+   "lines": [
+    {
+     "w": "\\frac{dP}{dt} = -\\frac{1}{80}P^2 \\;\\Rightarrow\\; \\frac{1}{P^2}\\,dP = -\\frac{1}{80}\\,dt",
+     "kind": "math",
+     "why": "Divide both sides by P² and multiply by dt. Now all the P is on one side and the t is on the other.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\int P^{-2}\\,dP = \\int -\\frac{1}{80}\\,dt",
+     "kind": "math",
+     "why": "Write 1/P² as a power so the power rule for integration can be used.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{P^{-1}}{-1} = -\\frac{t}{80} + c \\;\\Rightarrow\\; -\\frac1P = -\\frac{t}{80} + c",
+     "kind": "math",
+     "why": "Add 1 to the power (−2 + 1 = −1), then divide by it. One constant c is enough.",
+     "mark": "A1"
+    },
+    {
+     "w": "t = 0,\\; P = 120: \\quad -\\frac{1}{120} = 0 + c \\;\\Rightarrow\\; c = -\\frac{1}{120}",
+     "kind": "math",
+     "why": "The starting population is 120. Put both values in to find c.",
+     "mark": "M1"
+    },
+    {
+     "w": "-\\frac1P = -\\frac{t}{80} - \\frac{1}{120}",
+     "kind": "math",
+     "why": "Put the value of c back.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac1P = \\frac{t}{80} + \\frac{1}{120}",
+     "kind": "math",
+     "why": "Multiply every term by −1 so that all signs become positive.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac1P = \\frac{3t}{240} + \\frac{2}{240} = \\frac{3t+2}{240}",
+     "kind": "math",
+     "why": "Make one fraction first. 240 is a common multiple: 80 × 3 = 240 and 120 × 2 = 240.",
+     "mark": ""
+    },
+    {
+     "w": "P = \\frac{240}{3t+2}",
+     "kind": "math",
+     "why": "Now each side is a single fraction, so both can be turned upside down.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "P = 240/(3t + 2)",
+   "check": "At t = 0, P = 240/2 = 120, as given. As t grows, P falls.",
+   "trap": "Turning 1/P = t/80 + 1/120 into P = 80/t + 120. You must combine into one fraction before flipping.",
+   "alt": "Write dt/dP = −80/P² and integrate with respect to P: t = 80/P + c, with c = −2/3. Then rearrange.",
+   "verified": "sympy: dP/dt + P²/80 = 0 and P(0) = 120"
+  },
+  "5(c)": {
+   "start": "You have a formula for $P$ and are told $P = 10$. Put 10 in and solve for $t$.",
+   "lines": [
+    {
+     "w": "10 = \\frac{240}{3t+2}",
+     "kind": "math",
+     "why": "Replace P by 10 in the answer to part (b).",
+     "mark": "M1"
+    },
+    {
+     "w": "10(3t+2) = 240",
+     "kind": "math",
+     "why": "Multiply both sides by 3t + 2 to clear the fraction. The whole denominator needs a bracket.",
+     "mark": ""
+    },
+    {
+     "w": "3t + 2 = 24",
+     "kind": "math",
+     "why": "Divide both sides by 10.",
+     "mark": ""
+    },
+    {
+     "w": "3t = 22",
+     "kind": "math",
+     "why": "Subtract 2 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "t = \\frac{22}{3} = 7\\tfrac13 \\text{ years}",
+     "kind": "math",
+     "why": "Divide both sides by 3. As a decimal it is 7.33.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "t = 7⅓ years (7.33 to 3 s.f.)",
+   "check": "3 × 22/3 + 2 = 24 and 240 ÷ 24 = 10.",
+   "trap": "Expanding wrongly to 30t + 2 = 240. The 10 multiplies both terms.",
+   "alt": "",
+   "verified": "sympy solve gives 22/3"
+  },
+  "5(d)": {
+   "start": "The question hints at $t = 160$. Put it into the model and ask whether the result could be a real number of animals.",
+   "lines": [
+    {
+     "w": "t = 160: \\quad P = \\frac{240}{3\\times160 + 2} = \\frac{240}{482} \\approx 0.498",
+     "kind": "math",
+     "why": "Use the formula from (b). P only gets smaller after this, because the denominator grows.",
+     "mark": ""
+    },
+    {
+     "w": "For $t \\ge 160$ the model gives a population of less than 1. You cannot have part of an animal, so the real population would be 0. The model is not valid for large $t$.",
+     "kind": "text",
+     "why": "The mark needs a clash between the model and real animals. \"P is small\" alone is not enough.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The model gives P < 1 (about 0.5), which is impossible for animals: the species would really be extinct, so the model is not valid for large t",
+   "check": "",
+   "trap": "Repeating that the population never reaches zero. That is in the question and earns nothing.",
+   "alt": "P falls below 1 as soon as t is more than 238/3, about 79 years.",
+   "verified": "Python: P(160) = 0.498; P = 1 at t = 79.3"
+  },
+  "6(a)(i)": {
+   "start": "The question tells you to use $\\cos(A+B)$. Split $3\\theta$ into $2\\theta + \\theta$. The target has only $\\cos\\theta$, so change every sine into cosine.",
+   "lines": [
+    {
+     "w": "\\cos 3\\theta = \\cos(2\\theta + \\theta)",
+     "kind": "math",
+     "why": "This gives something of the form A + B, with A = 2θ and B = θ.",
+     "mark": ""
+    },
+    {
+     "w": "= \\cos 2\\theta\\cos\\theta - \\sin 2\\theta\\sin\\theta",
+     "kind": "math",
+     "why": "The formula for cos(A + B), from the booklet. The sign in the middle is minus.",
+     "mark": ""
+    },
+    {
+     "w": "= (2\\cos^2\\theta - 1)\\cos\\theta - (2\\sin\\theta\\cos\\theta)\\sin\\theta",
+     "kind": "math",
+     "why": "Double angle formulae, which you must know. Pick 2cos²θ − 1 because the answer uses only cosines.",
+     "mark": "B1"
+    },
+    {
+     "w": "= 2\\cos^3\\theta - \\cos\\theta - 2\\sin^2\\theta\\cos\\theta",
+     "kind": "math",
+     "why": "Multiply out the first bracket. In the second part sin θ × sin θ is sin²θ.",
+     "mark": ""
+    },
+    {
+     "w": "= 2\\cos^3\\theta - \\cos\\theta - 2(1 - \\cos^2\\theta)\\cos\\theta",
+     "kind": "math",
+     "why": "sin²θ + cos²θ = 1, so sin²θ = 1 − cos²θ. Now only cosines are left. Keep the bracket.",
+     "mark": "B1"
+    },
+    {
+     "w": "= 2\\cos^3\\theta - \\cos\\theta - 2\\cos\\theta + 2\\cos^3\\theta",
+     "kind": "math",
+     "why": "Multiply the bracket by −2cos θ. The last term is plus, because minus times minus is plus.",
+     "mark": ""
+    },
+    {
+     "w": "= 4\\cos^3\\theta - 3\\cos\\theta \\quad\\text{as required}",
+     "kind": "math",
+     "why": "Collect like terms: 2 + 2 = 4 of the cubes, and −1 − 2 = −3 of the cosines.",
+     "mark": ""
+    }
+   ],
+   "answer": "cos 3θ = 4cos³θ − 3cos θ (shown)",
+   "check": "Try θ = 60°: cos 180° = −1, and 4 × 1/8 − 3 × 1/2 = 0.5 − 1.5 = −1.",
+   "trap": "Losing the bracket round 1 − cos²θ. That gives the wrong sign on the last cos³θ.",
+   "alt": "Use cos 2θ = cos²θ − sin²θ or 1 − 2sin²θ instead. Then replace every sin²θ in the same way.",
+   "verified": "numerical check at several angles and by the double angle expansion"
+  },
+  "6(a)(ii)": {
+   "start": "\"Use this result\" means replace $4\\cos^3\\theta - 3\\cos\\theta$ by $\\cos 3\\theta$. That turns a cubic into a simple cosine equation.",
+   "lines": [
+    {
+     "w": "\\cos 3\\theta - \\frac{\\sqrt2}{2} = 0 \\;\\Rightarrow\\; \\cos 3\\theta = \\frac{\\sqrt2}{2}",
+     "kind": "math",
+     "why": "Part (a)(i) says the first two terms are cos 3θ. Then add √2/2 to both sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "0^\\circ \\le \\theta \\le 180^\\circ \\;\\Rightarrow\\; 0^\\circ \\le 3\\theta \\le 540^\\circ",
+     "kind": "math",
+     "why": "Multiply the whole range by 3, so you know how far to look for values of 3θ.",
+     "mark": ""
+    },
+    {
+     "w": "3\\theta = 45^\\circ",
+     "kind": "math",
+     "why": "cos 45° = √2/2 is an exact value to know. This is the first angle.",
+     "mark": ""
+    },
+    {
+     "w": "3\\theta = 360^\\circ - 45^\\circ = 315^\\circ, \\quad 3\\theta = 360^\\circ + 45^\\circ = 405^\\circ",
+     "kind": "math",
+     "why": "Cosine is symmetrical, so 360° minus the angle also works. Adding a full turn gives another. Next is 675°, beyond 540°.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\theta = 15^\\circ,\\; 105^\\circ,\\; 135^\\circ",
+     "kind": "math",
+     "why": "Divide each value of 3θ by 3 at the very end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "θ = 15°, 105°, 135°",
+   "check": "Each of cos 45°, cos 315° and cos 405° is 0.7071 on the calculator.",
+   "trap": "Writing the three angles without the line for 3θ. In a detailed reasoning question that costs a mark.",
+   "alt": "",
+   "verified": "Python: all three satisfy the cubic, and a cubic in cos θ has at most three roots"
+  },
+  "6(b)(i)": {
+   "start": "Start from the side with brackets and multiply out. Each term in the first bracket multiplies all three terms in the second.",
+   "lines": [
+    {
+     "w": "\\left(x + \\tfrac{\\sqrt2}{2}\\right)\\left(4x^2 - 2\\sqrt2\\,x - 1\\right)",
+     "kind": "math",
+     "why": "Start with the left side and work towards the given cubic.",
+     "mark": ""
+    },
+    {
+     "w": "x \\times (4x^2 - 2\\sqrt2\\,x - 1) = 4x^3 - 2\\sqrt2\\,x^2 - x",
+     "kind": "math",
+     "why": "Multiply each term by x: each power of x goes up by 1.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac{\\sqrt2}{2} \\times 4x^2 = 2\\sqrt2\\,x^2",
+     "kind": "math",
+     "why": "4 ÷ 2 = 2, and √2 stays.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac{\\sqrt2}{2} \\times (-2\\sqrt2\\,x) = -\\tfrac{2\\times2}{2}x = -2x",
+     "kind": "math",
+     "why": "√2 × √2 = 2, so the top is 2 × 2 = 4, and 4 ÷ 2 = 2.",
+     "mark": ""
+    },
+    {
+     "w": "= 4x^3 - 2\\sqrt2\\,x^2 - x + 2\\sqrt2\\,x^2 - 2x - \\tfrac{\\sqrt2}{2}",
+     "kind": "math",
+     "why": "Put all six products in one line. This is the line the examiner looks for.",
+     "mark": "B1"
+    },
+    {
+     "w": "= 4x^3 - 3x - \\tfrac{\\sqrt2}{2} \\quad\\text{as required}",
+     "kind": "math",
+     "why": "The x² terms cancel, and −x − 2x = −3x. End with exactly the given expression.",
+     "mark": ""
+    }
+   ],
+   "answer": "4x³ − 3x − √2/2 (shown)",
+   "check": "Put x = 0: (√2/2)(−1) = −√2/2, which matches the constant.",
+   "trap": "Stopping at the six-term line. You must simplify to the given answer.",
+   "alt": "",
+   "verified": "sympy expand gives 4x³ − 3x − √2/2"
+  },
+  "6(b)(ii)": {
+   "start": "\"Hence\" means use the brackets from (b)(i). A product is zero when one bracket is zero, so solve each bracket separately.",
+   "lines": [
+    {
+     "w": "\\left(x + \\tfrac{\\sqrt2}{2}\\right)\\left(4x^2 - 2\\sqrt2\\,x - 1\\right) = 0",
+     "kind": "math",
+     "why": "Replace the cubic by its factorised form from (b)(i).",
+     "mark": ""
+    },
+    {
+     "w": "x + \\tfrac{\\sqrt2}{2} = 0 \\;\\Rightarrow\\; x = -\\tfrac{\\sqrt2}{2}",
+     "kind": "math",
+     "why": "First bracket equal to 0. Subtract √2/2 from both sides.",
+     "mark": "B1"
+    },
+    {
+     "w": "4x^2 - 2\\sqrt2\\,x - 1 = 0: \\quad a = 4,\\; b = -2\\sqrt2,\\; c = -1",
+     "kind": "math",
+     "why": "Second bracket equal to 0. It will not factorise easily, so use the quadratic formula. Write a, b, c first.",
+     "mark": ""
+    },
+    {
+     "w": "b^2 - 4ac = (-2\\sqrt2)^2 - 4(4)(-1) = 8 + 16 = 24",
+     "kind": "math",
+     "why": "(−2√2)² = 4 × 2 = 8. Minus 4 times 4 times −1 is plus 16.",
+     "mark": ""
+    },
+    {
+     "w": "x = \\frac{-(-2\\sqrt2) \\pm \\sqrt{24}}{2\\times4} = \\frac{2\\sqrt2 \\pm \\sqrt{24}}{8}",
+     "kind": "math",
+     "why": "Put the values into the formula. Minus a negative gives +2√2.",
+     "mark": ""
+    },
+    {
+     "w": "\\sqrt{24} = \\sqrt{4\\times6} = 2\\sqrt6",
+     "kind": "math",
+     "why": "4 is a square number, so it comes out of the root as 2.",
+     "mark": ""
+    },
+    {
+     "w": "x = \\frac{2\\sqrt2 \\pm 2\\sqrt6}{8} = \\frac{\\sqrt2 \\pm \\sqrt6}{4}",
+     "kind": "math",
+     "why": "Divide top and bottom by 2. The ± stays with √6 only.",
+     "mark": "B1"
+    },
+    {
+     "w": "x = -\\frac{\\sqrt2}{2}, \\quad x = \\frac{\\sqrt2 + \\sqrt6}{4}, \\quad x = \\frac{\\sqrt2 - \\sqrt6}{4}",
+     "kind": "math",
+     "why": "List all three roots clearly. Part (c) needs them.",
+     "mark": ""
+    }
+   ],
+   "answer": "x = −√2/2, x = (√2 + √6)/4, x = (√2 − √6)/4",
+   "check": "As decimals: −0.707, 0.966, −0.259. They add to 0, as they should because the cubic has no x² term.",
+   "trap": "Writing ±(√2 + √6)/4. Only √6 changes sign.",
+   "alt": "",
+   "verified": "sympy solve gives the same three roots"
+  },
+  "6(c)": {
+   "start": "The equations in (a)(ii) and (b)(ii) look the same, with $\\cos\\theta$ in place of $x$. So put $x = \\cos\\theta$ and match the solutions.",
+   "lines": [
+    {
+     "w": "Let $x = \\cos\\theta$. Then $4x^3 - 3x - \\frac{\\sqrt2}{2} = 0$ becomes the equation in (a)(ii).",
+     "kind": "text",
+     "why": "This is the link between the two parts, and it earns a mark on its own.",
+     "mark": ""
+    },
+    {
+     "w": "So $\\cos 15^\\circ$, $\\cos 105^\\circ$ and $\\cos 135^\\circ$ are the three roots found in (b)(ii).",
+     "kind": "text",
+     "why": "The angles 15°, 105° and 135° solve the equation, so their cosines solve the equation in x.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\cos 105^\\circ < 0, \\quad \\cos 135^\\circ < 0, \\quad \\cos 15^\\circ > 0",
+     "kind": "math",
+     "why": "Cosine is positive for angles below 90° and negative from 90° to 180°.",
+     "mark": ""
+    },
+    {
+     "w": "-\\frac{\\sqrt2}{2} < 0, \\quad \\frac{\\sqrt2 - \\sqrt6}{4} < 0, \\quad \\frac{\\sqrt2 + \\sqrt6}{4} > 0",
+     "kind": "math",
+     "why": "√6 is bigger than √2, so √2 − √6 is negative. Only one root is positive.",
+     "mark": "B1"
+    },
+    {
+     "w": "$\\cos 15^\\circ$ is the only positive root, so $\\cos 15^\\circ = \\frac{\\sqrt2 + \\sqrt6}{4}$ as required.",
+     "kind": "text",
+     "why": "One positive cosine and one positive root must be the same number.",
+     "mark": ""
+    }
+   ],
+   "answer": "cos 15° = (√2 + √6)/4 (shown)",
+   "check": "cos 15° = 0.9659 and (√2 + √6)/4 = 0.9659.",
+   "trap": "Writing the result with no reason for picking that root. You must say it is the only positive one.",
+   "alt": "Match all three pairs: cos 135° = −√2/2, cos 105° = (√2 − √6)/4, which leaves cos 15° = (√2 + √6)/4.",
+   "verified": "Python: decimals of all three pairs agree"
+  },
+  "7(a)": {
+   "start": "You need a formula for $a_i$ and one for $b_i$. Both are arithmetic, so use \"first term + (number of steps) × difference\". B starts where A ends.",
+   "lines": [
+    {
+     "w": "a_i = 4 + (i-1)d",
+     "kind": "math",
+     "why": "A starts at 4 and goes up by d. Getting to term i takes i − 1 steps.",
+     "mark": ""
+    },
+    {
+     "w": "b_1 = a_{100} = 4 + 99d",
+     "kind": "math",
+     "why": "The last term of A is 99 steps after the first. The question says B starts at this value.",
+     "mark": "B1"
+    },
+    {
+     "w": "B goes from $4 + 99d$ to $4$ in 99 steps, so its common difference is $\\frac{4 - (4 + 99d)}{99} = -d$.",
+     "kind": "text",
+     "why": "Change divided by number of steps gives the step size. B is A backwards, so it goes down by d each time.",
+     "mark": "B1"
+    },
+    {
+     "w": "b_i = (4 + 99d) + (i-1)(-d)",
+     "kind": "math",
+     "why": "First term of B, plus i − 1 steps of size −d.",
+     "mark": "M1"
+    },
+    {
+     "w": "b_i = 4 + 99d - id + d = 4 + 100d - id",
+     "kind": "math",
+     "why": "Multiply out: (i − 1)(−d) = −id + d. Then 99d + d = 100d.",
+     "mark": "A1"
+    },
+    {
+     "w": "b_i = 10 + a_i: \\quad 4 + 100d - id = 10 + 4 + (i-1)d",
+     "kind": "math",
+     "why": "This is the condition given in the question, with both formulas put in.",
+     "mark": "M1"
+    },
+    {
+     "w": "4 + 100d - id = 14 + id - d",
+     "kind": "math",
+     "why": "Multiply out (i − 1)d = id − d, and add 10 + 4.",
+     "mark": ""
+    },
+    {
+     "w": "101d - 10 = 2id",
+     "kind": "math",
+     "why": "Add id to both sides, add d to both sides, and subtract 14 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "i = \\frac{101d - 10}{2d}",
+     "kind": "math",
+     "why": "Divide both sides by 2d. This is allowed because d is positive, so it is not 0.",
+     "mark": ""
+    },
+    {
+     "w": "i = \\frac{101d}{2d} - \\frac{10}{2d} = \\frac{101}{2} - \\frac{5}{d} \\quad\\text{as required}",
+     "kind": "math",
+     "why": "Split the fraction into two and cancel: d cancels in the first, and 10/2 = 5 in the second.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "i = 101/2 − 5/d (shown)",
+   "check": "Take d = 2: i = 50.5 − 2.5 = 48. Then a₄₈ = 4 + 94 = 98 and b₄₈ = 202 − 94 = 108, which is 10 more.",
+   "trap": "Using +d as the difference of B. It must be −d because B counts down.",
+   "alt": "B is A in reverse, so bᵢ = a₁₀₁₋ᵢ = 4 + (100 − i)d. Set this equal to 10 + 4 + (i − 1)d and rearrange.",
+   "verified": "sympy solve gives 101/2 − 5/d; checked with d = 2 and d = 10"
+  },
+  "7(b)": {
+   "start": "Use the result of (a) even if you could not prove it. $i$ is the position of a term, so it must be a whole number from 1 to 100. Ask which $d$ allow that.",
+   "lines": [
+    {
+     "w": "$i$ is the position of a term, so $i$ must be an integer from 1 to 100.",
+     "kind": "text",
+     "why": "You cannot have term number 45.5. This idea earns the first mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "i = \\frac{101}{2} - \\frac{5}{d} = \\frac{1}{2}\\left(101 - \\frac{10}{d}\\right)",
+     "kind": "math",
+     "why": "Take out a factor of 1/2 so that the fraction part is easy to study: 5/d = ½ × 10/d.",
+     "mark": ""
+    },
+    {
+     "w": "For $i$ to be an integer, $101 - \\frac{10}{d}$ must be even. As $101$ is odd, $\\frac{10}{d}$ must be an odd integer.",
+     "kind": "text",
+     "why": "Half of a number is whole only if the number is even. Odd minus odd is even.",
+     "mark": ""
+    },
+    {
+     "w": "d = 1:\\; \\tfrac{10}{1} = 10 \\qquad d = 2:\\; \\tfrac{10}{2} = 5 \\qquad d = 5:\\; \\tfrac{10}{5} = 2 \\qquad d = 10:\\; \\tfrac{10}{10} = 1",
+     "kind": "math",
+     "why": "d is a positive integer, and 10/d is whole only when d is a factor of 10. So test 1, 2, 5 and 10.",
+     "mark": ""
+    },
+    {
+     "w": "Only $5$ and $1$ are odd, so $d = 2$ (giving $i = 48$) or $d = 10$ (giving $i = 50$). For every other $d$ the equation is impossible.",
+     "kind": "text",
+     "why": "Both values of i lie between 1 and 100, so both work.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "d = 2 or d = 10",
+   "check": "d = 2: 50.5 − 2.5 = 48. d = 10: 50.5 − 0.5 = 50. Both are whole.",
+   "trap": "Stopping at d = 2. Check every factor of 10, and reject d = 1 and d = 5.",
+   "alt": "i ends in .5 before subtracting, so 5/d must also end in .5. For d a positive integer, 5/d can only be 2.5 or 0.5, so d = 2 or 10.",
+   "verified": "Python tested d from 1 to 999: only 2 and 10 give an integer"
+  },
+  "8(a)(i)": {
+   "start": "A fixed number of sweets (15), each orange or not, with the same chance 0.3. So $X$ is binomial. \"Equal to 4\" needs the pd function.",
+   "lines": [
+    {
+     "w": "X \\sim B(15,\\,0.3)",
+     "kind": "math",
+     "why": "n = 15 sweets in a packet, p = 0.3 chance of orange.",
+     "mark": ""
+    },
+    {
+     "w": "P(X = 4) = \\binom{15}{4}(0.3)^4(0.7)^{11} = 0.219 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "On the calculator: Binomial pd with x = 4, N = 15, p = 0.3. It gives 0.21862.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0.219",
+   "check": "The mean is 15 × 0.3 = 4.5, so 4 should be one of the most likely values. 0.219 is sensible.",
+   "trap": "Using binomial cd, which gives P(X ≤ 4) = 0.515.",
+   "alt": "",
+   "verified": "Python: 0.218623"
+  },
+  "8(a)(ii)": {
+   "start": "\"At least 4\" covers many values. The calculator's cd function gives \"less than or equal to\", so use 1 minus the opposite.",
+   "lines": [
+    {
+     "w": "P(X \\ge 4) = 1 - P(X \\le 3)",
+     "kind": "math",
+     "why": "The values 0, 1, 2, 3 are everything not in \"4 or more\". All probabilities add to 1.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 1 - 0.2969",
+     "kind": "math",
+     "why": "Binomial cd with x = 3, N = 15, p = 0.3 gives 0.29687.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.703 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Subtract, then round at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.703",
+   "check": "P(X ≥ 4) must be more than P(X = 4) = 0.219.",
+   "trap": "Writing 1 − P(X ≤ 4). That removes 4, which should be kept.",
+   "alt": "Some calculators let you enter a lower limit 4 and an upper limit 15 in binomial cd.",
+   "verified": "Python: 0.703132"
+  },
+  "8(b)(i)": {
+   "start": "The formula is in the booklet. Put in $n = 15$ and $p = 0.3$, and use the letter $r$ from the question.",
+   "lines": [
+    {
+     "w": "P(X = r) = \\binom{15}{r}(0.3)^r(0.7)^{15-r}",
+     "kind": "math",
+     "why": "r oranges each with chance 0.3, and the other 15 − r sweets each with chance 0.7. The bracket counts the possible orders.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "¹⁵Cᵣ × 0.3^r × 0.7^(15−r)",
+   "check": "Put r = 4: it should give 0.219 from part (a)(i).",
+   "trap": "Writing the power of 0.7 as 1 − r. The powers must add up to 15.",
+   "alt": "",
+   "verified": "Python: r = 4 gives 0.21862"
+  },
+  "8(b)(ii)": {
+   "start": "Compare your formula in (b)(i) with the general term of $(a+b)^n$. They match when $a = 0.7$, $b = 0.3$ and the powers add to 15.",
+   "lines": [
+    {
+     "w": "$n = 15$.",
+     "kind": "text",
+     "why": "The powers in (b)(i) are 15 − r and r, which add to 15. State the value clearly for the first mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "(0.7+0.3)^{15} = 0.7^{15} + \\binom{15}{1}(0.7)^{14}(0.3) + \\dots + \\binom{15}{r}(0.7)^{15-r}(0.3)^r + \\dots + 0.3^{15}",
+     "kind": "math",
+     "why": "Write out the binomial expansion. The general term is exactly the expression in (b)(i).",
+     "mark": ""
+    },
+    {
+     "w": "$P(X = r)$ is the $(r+1)$th term in the expansion of $(0.7 + 0.3)^{15}$.",
+     "kind": "text",
+     "why": "The first term is r = 0, so the term containing r is number r + 1. The word \"term\" earns the mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "n = 15; P(X = r) is the (r + 1)th term of the expansion of (0.7 + 0.3)¹⁵",
+   "check": "(0.7 + 0.3)¹⁵ = 1¹⁵ = 1, which fits: all the probabilities add to 1.",
+   "trap": "Saying \"it is the expansion\". It is one term of the expansion.",
+   "alt": "",
+   "verified": "algebraic comparison; Python: the 16 terms add to 1"
+  },
+  "9(a)": {
+   "start": "The masses are normal, and you want the probability between two values. Use normal cd, but first turn the variance into a standard deviation.",
+   "lines": [
+    {
+     "w": "\\sigma = \\sqrt{2.25} = 1.5",
+     "kind": "math",
+     "why": "N(1002, 2.25) gives the variance. The calculator asks for the standard deviation, so take the square root.",
+     "mark": ""
+    },
+    {
+     "w": "P(1000 < M < 1005) = 0.886 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Normal cd with lower 1000, upper 1005, σ = 1.5, μ = 1002. It gives 0.88604.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "0.886",
+   "check": "1000 is 1.33 and 1005 is 2 standard deviations from the mean, so most of the curve is included. 0.886 is sensible.",
+   "trap": "Using 2.25 as σ. That gives 0.722.",
+   "alt": "",
+   "verified": "Python NormalDist: 0.886039"
+  },
+  "9(b)": {
+   "start": "Two percentages and two unknowns means two equations. Turn each percentage into a $z$-value with inverse normal, then use $z = \\frac{x-\\mu}{\\sigma}$.",
+   "lines": [
+    {
+     "w": "20% are above 502, so 80% are below it. $P(X < 502) = 0.8$ and $P(X < 499) = 0.3$.",
+     "kind": "text",
+     "why": "Inverse normal needs the area to the left, so change \"greater than\" into \"less than\" first.",
+     "mark": ""
+    },
+    {
+     "w": "z_1 = \\Phi^{-1}(0.8) = 0.84162, \\qquad z_2 = \\Phi^{-1}(0.3) = -0.52440",
+     "kind": "math",
+     "why": "Inverse normal with area 0.8, then 0.3, using μ = 0 and σ = 1. The second is negative because it is below the mean.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{502-\\mu}{\\sigma} = 0.84162, \\qquad \\frac{499-\\mu}{\\sigma} = -0.52440",
+     "kind": "math",
+     "why": "z counts how many standard deviations a value is from the mean.",
+     "mark": "A1"
+    },
+    {
+     "w": "502 - \\mu = 0.84162\\sigma \\quad (1), \\qquad 499 - \\mu = -0.52440\\sigma \\quad (2)",
+     "kind": "math",
+     "why": "Multiply both sides of each equation by σ to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "(502-\\mu) - (499-\\mu) = 0.84162\\sigma - (-0.52440\\sigma)",
+     "kind": "math",
+     "why": "Subtract (2) from (1). The μ terms cancel, which leaves only σ.",
+     "mark": ""
+    },
+    {
+     "w": "3 = 1.36602\\sigma",
+     "kind": "math",
+     "why": "502 − 499 = 3. Subtracting a negative means adding: 0.84162 + 0.52440.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\sigma = \\frac{3}{1.36602} = 2.19616",
+     "kind": "math",
+     "why": "Divide both sides by 1.36602. Keep extra figures for the next step.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\mu = 502 - 0.84162\\times 2.19616 = 500.1517",
+     "kind": "math",
+     "why": "Rearrange (1): add μ to both sides and subtract 0.84162σ.",
+     "mark": ""
+    },
+    {
+     "w": "$\\mu = 500.15$ and $\\sigma = 2.20$ (2 d.p.)",
+     "kind": "text",
+     "why": "The question asks for 2 decimal places, so write 2.20, not 2.2.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "μ = 500.15, σ = 2.20",
+   "check": "Normal cd with these values: P(X > 502) comes out as 0.20 and P(X < 499) as 0.30.",
+   "trap": "Using z = +0.5244 for the 30%. 499 is below the mean, so z must be negative.",
+   "alt": "Divide the two equations to remove σ: (502 − μ)/(499 − μ) = 0.84162/(−0.52440), then solve for μ first.",
+   "verified": "Python: μ = 500.1517, σ = 2.19616; both percentages recovered"
+  },
+  "9(c)(i)": {
+   "start": "A point of inflection is where the curve stops bending one way and starts bending the other. On a bell shape there is one on each side, where it is steepest.",
+   "lines": [
+    {
+     "w": "The curve changes from bending upwards to bending downwards at about $x = 0.5$, and back again at about $x = 3.5$.",
+     "kind": "text",
+     "why": "Look for the steepest place on each side. The two must be the same distance from the centre, x = 2.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "x ≈ 0.5 and x ≈ 3.5",
+   "check": "The halfway point is (0.5 + 3.5)/2 = 2, the peak of the curve.",
+   "trap": "Giving one value only. There are two points of inflection.",
+   "alt": "",
+   "verified": "graph heights compared in Python with N(2, 1.5²): height at x = 0 is 0.41 of the peak, as on the graph"
+  },
+  "9(c)(ii)": {
+   "start": "\"Hence\" means use the points of inflection. The fact to know: they are exactly one standard deviation each side of the mean.",
+   "lines": [
+    {
+     "w": "The points of inflection are one standard deviation from the mean, and the mean is about $2$. So $\\sigma \\approx 3.5 - 2 = 1.5$.",
+     "kind": "text",
+     "why": "The mean is under the peak. The question asks you to explain, so the fact must be written as well as the number.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "σ ≈ 1.5, since the points of inflection are at μ ± σ",
+   "check": "The curve almost reaches zero at 2 ± 4.5, that is −2.5 and 6.5, which is three standard deviations. That fits the graph.",
+   "trap": "Writing only 1.5. Without the reason there is no mark.",
+   "alt": "Half the gap between the points: (3.5 − 0.5)/2 = 1.5.",
+   "verified": "property of the normal curve; matches the drawn curve width"
+  },
+  "10(a)": {
+   "start": "The test is for \"whether there is correlation\", with no direction, so it is two-tailed. There are 12 months in a year, so $n = 12$.",
+   "lines": [
+    {
+     "w": "H_0: \\rho = 0 \\qquad H_1: \\rho \\ne 0",
+     "kind": "math",
+     "why": "ρ is the letter for the correlation of the whole population. H₀ says there is none. \"Not equal\" because either direction counts.",
+     "mark": "B1"
+    },
+    {
+     "w": "where $\\rho$ is the population correlation coefficient between the number of customers, $c$, and the amount spent on heating, $h$.",
+     "kind": "text",
+     "why": "You must say what your letter means. Use the full words \"correlation coefficient\".",
+     "mark": "B1"
+    },
+    {
+     "w": "n = 12,\\; 1\\%\\text{ two-tail}: \\quad \\text{critical value} = 0.7079",
+     "kind": "math",
+     "why": "One value for each month gives 12 pairs. Use the two-tail row of headings, 1% column, row 12.",
+     "mark": ""
+    },
+    {
+     "w": "|-0.798| = 0.798 > 0.7079",
+     "kind": "math",
+     "why": "Compare sizes with the same sign. The minus sign only tells you the direction.",
+     "mark": "B1"
+    },
+    {
+     "w": "Reject $H_0$.",
+     "kind": "text",
+     "why": "r is further from 0 than the critical value, so it is unlikely if there is no correlation.",
+     "mark": "M1"
+    },
+    {
+     "w": "There is sufficient evidence, at the 1% level, of a linear correlation between the number of customers and the amount spent on heating.",
+     "kind": "text",
+     "why": "Mention both variables. \"Evidence of\" is right because a test never proves anything.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Reject H₀: there is evidence at the 1% level of linear correlation between number of customers and amount spent on heating",
+   "check": "The one-tail 1% value 0.6581 is the wrong column. The last column (0.5% one-tail, 1% two-tail) gives 0.7079.",
+   "trap": "Not defining ρ. Leaving that out costs a mark even when everything else is right.",
+   "alt": "Write the comparison with signs: −0.798 < −0.7079.",
+   "verified": "table read from the page image; Python t-distribution value for n = 12 agrees with 0.7079"
+  },
+  "10(b)": {
+   "start": "Turn the number $-0.798$ into a picture. Its size tells you one feature and its sign tells you the other.",
+   "lines": [
+    {
+     "w": "The points lie fairly close to a straight line.",
+     "kind": "text",
+     "why": "0.798 is fairly near to 1, so the linear correlation is strong but not perfect. Use the word \"line\".",
+     "mark": "B1"
+    },
+    {
+     "w": "The line slopes downwards from left to right (it has a negative gradient).",
+     "kind": "text",
+     "why": "The minus sign means that as one variable goes up, the other tends to go down.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The points are fairly close to a straight line, and the line has negative gradient",
+   "check": "",
+   "trap": "Writing \"negative correlation\". That repeats r and does not describe what the diagram looks like.",
+   "alt": "",
+   "verified": "reasoning from the meaning of r"
+  },
+  "10(c)": {
+   "start": "The manager moves from \"they are linked\" to \"one causes the other\". Say why that is wrong, then give an example from the store.",
+   "lines": [
+    {
+     "w": "Correlation does not imply causation, so the value of $r$ does not show that heating keeps customers away.",
+     "kind": "text",
+     "why": "This is the fact being tested. State it first.",
+     "mark": "B1"
+    },
+    {
+     "w": "A third factor, such as cold winter weather, could increase the heating bill and also keep customers at home. Spending less on heating might not bring more customers.",
+     "kind": "text",
+     "why": "You must name an actual factor. Saying \"something else\" earns nothing.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Correlation does not imply causation. Cold weather, for example, could raise heating costs and also reduce customer numbers.",
+   "check": "",
+   "trap": "Saying only \"there may be another factor\". Name it and link it to the store.",
+   "alt": "Say that a colder store might put more customers off, so cutting heating could make things worse.",
+   "verified": "reasoning"
+  },
+  "10(d)": {
+   "start": "Find 0.7155 in the table: row $n = 10$, column 1% one-tail (2% two-tail). The column heading is the probability; 0.7155 is a value of $r$.",
+   "lines": [
+    {
+     "w": "Suppose there is no correlation in the population, and a sample of 10 pairs is taken.",
+     "kind": "text",
+     "why": "Critical values are worked out as if H₀ is true. This condition is needed for the first mark.",
+     "mark": "B1"
+    },
+    {
+     "w": "P(r > 0.7155) = 0.01",
+     "kind": "math",
+     "why": "In words: by chance alone, the sample correlation coefficient would be above 0.7155 only 1% of the time.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "If there is no correlation in the population, then for a random sample of 10 pairs P(r > 0.7155) = 0.01",
+   "check": "",
+   "trap": "Treating 0.7155 as a probability. It is a value of r; the probability is the 1%.",
+   "alt": "Two-tail version: P(|r| > 0.7155) = 0.02, where |r| ignores the sign.",
+   "verified": "Python: r = 0.7155 with n = 10 gives t = 2.897 on 8 degrees of freedom, the 1% one-tail point"
+  },
+  "11(a)(i)": {
+   "start": "Dark shading means a big percentage increase. Look down each column for the one that is dark in every row.",
+   "lines": [
+    {
+     "w": "Train, because all five areas had an increase of more than 50% (two of them more than 90%).",
+     "kind": "text",
+     "why": "The train column is all in the two darkest shades. Underground also has two black cells, but one area is white.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Train: every area shows an increase of over 50%",
+   "check": "Underground: two black, two dark, one white. Train: two black, three dark. Train is at least as dark in total and has no weak area.",
+   "trap": "Naming the train without a reason, which scores 0.",
+   "alt": "",
+   "verified": "chart read from the page image"
+  },
+  "11(a)(ii)": {
+   "start": "Ask what the chart does not tell you. Each shade covers a range of percentages, not one value.",
+   "lines": [
+    {
+     "w": "The chart only shows the range each increase lies in, so the exact percentage increases are not known. For example, a black cell could be far above 90%.",
+     "kind": "text",
+     "why": "Say what is missing (exact values), not just \"it is grouped\".",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Only ranges are shown, so exact percentage increases are unknown",
+   "check": "",
+   "trap": "Writing \"the data is grouped\" and stopping. Add that exact values are not known.",
+   "alt": "Say that the number of workers in each area is not known, so the areas cannot be combined fairly.",
+   "verified": "reasoning"
+  },
+  "11(b)": {
+   "start": "Now you are combining methods within one area. To combine percentages you need the exact percentages and how many people each applies to. The chart gives neither.",
+   "lines": [
+    {
+     "w": "The chart does not show how many people used each method in 2001, so the percentages cannot be combined.",
+     "kind": "text",
+     "why": "50% of 10 people is 5, but 20% of 10 000 people is 2000. The starting numbers matter.",
+     "mark": "B1"
+    },
+    {
+     "w": "The exact percentage increases are not known. Only ranges are given, and the top one (\"more than 90%\") has no upper limit.",
+     "kind": "text",
+     "why": "This is a different reason from the first, so it earns the second mark.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The starting numbers for each method are not known, and the exact percentage increases are not known",
+   "check": "",
+   "trap": "Talking about the size of each area. Here you look at one area at a time, so that does not matter.",
+   "alt": "",
+   "verified": "reasoning"
+  },
+  "11(c)": {
+   "start": "Think about a percentage increase on a tiny number, like the 4 people mentioned. What happens if just 4 more people join?",
+   "lines": [
+    {
+     "w": "\\text{e.g. } 4 \\to 8: \\quad \\frac{8-4}{4}\\times 100 = 100\\%",
+     "kind": "math",
+     "why": "Percentage increase is the change divided by the original. A tiny original makes this large.",
+     "mark": ""
+    },
+    {
+     "w": "The starting numbers are very small, so a small rise in the number of people gives a very large percentage increase. The chart then suggests a bigger trend than there really is.",
+     "kind": "text",
+     "why": "Mention both the small numbers and the large percentages.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Small starting numbers mean a small rise in people gives a large percentage increase, so the chart is misleading",
+   "check": "",
+   "trap": "Saying the sample is too small. These are the actual numbers of people, not a sample.",
+   "alt": "",
+   "verified": "reasoning with the example 4 to 8"
+  },
+  "11(d)": {
+   "start": "The fact is about increases. So write each increase as a percentage of its 2001 value, using the middle of the range on the chart.",
+   "lines": [
+    {
+     "w": "Vale of Glamorgan, driving: the range is $10\\%$ to $30\\%$, so estimate $20\\%$. Working from home: the range is $30\\%$ to $50\\%$, so estimate $40\\%$.",
+     "kind": "text",
+     "why": "The key gives ranges. The midpoint is the fairest single value: (10 + 30)/2 = 20 and (30 + 50)/2 = 40.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\text{increase in } D = 0.2D, \\qquad \\text{increase in } H = 0.4H",
+     "kind": "math",
+     "why": "D and H are the 2001 numbers. The increase is that percentage of the starting number.",
+     "mark": ""
+    },
+    {
+     "w": "0.2D = 3.5 \\times 0.4H",
+     "kind": "math",
+     "why": "\"The increase in D was 3.5 times the increase in H\": the D increase is the bigger one, so 3.5 multiplies the H side.",
+     "mark": "M1"
+    },
+    {
+     "w": "0.2D = 1.4H",
+     "kind": "math",
+     "why": "3.5 × 0.4 = 1.4.",
+     "mark": ""
+    },
+    {
+     "w": "D = \\frac{1.4}{0.2}H = 7H",
+     "kind": "math",
+     "why": "Divide both sides by 0.2.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{D}{H} = 7 \\;\\Rightarrow\\; D : H \\approx 7 : 1",
+     "kind": "math",
+     "why": "Divide both sides by H to see the ratio. There are 7 drivers for each home worker, so D is the 7.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "D : H ≈ 7 : 1",
+   "check": "Try D = 700, H = 100. Increases: 140 and 40, and 140 ÷ 40 = 3.5.",
+   "trap": "Using 1.2D and 1.4H. Those are the 2011 totals, but the fact is about the increases.",
+   "alt": "Work with the ends of both ranges and take a middle value. This gives about 8 : 1, which was also accepted.",
+   "verified": "numerical check with D = 700, H = 100"
+  },
+  "12(a)": {
+   "start": "A random choice gives all 11 students the same chance. \"Show that\" needs evidence, so find two students whose chances are different.",
+   "lines": [
+    {
+     "w": "P(\\text{total } 2) = P(1,1) = \\frac{1}{36}",
+     "kind": "math",
+     "why": "There are 6 × 6 = 36 equally likely outcomes. Only one of them adds to 2.",
+     "mark": ""
+    },
+    {
+     "w": "P(\\text{total } 3) = P(1,2) + P(2,1) = \\frac{2}{36}",
+     "kind": "math",
+     "why": "Two outcomes add to 3, because the dice can be either way round.",
+     "mark": "M1"
+    },
+    {
+     "w": "So student B is twice as likely to be chosen as student A. The probabilities are not all equal, so the method is not random.",
+     "kind": "text",
+     "why": "Finish with the general statement about unequal probabilities. It earns the second mark.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "P(A) = 1/36 and P(B) = 2/36, so the students are not equally likely and the method is not random",
+   "check": "A total of 7 has 6 ways, so P(F) = 6/36, the largest. That also differs from 1/36.",
+   "trap": "Only saying \"the students do not have equal chances\". You need two actual probabilities to show it.",
+   "alt": "Count ways instead: there are 3 ways to get 4 but only 1 way to get 2, so student C is more likely than student A.",
+   "verified": "Python listing of all 36 outcomes"
+  },
+  "12(b)(i)": {
+   "start": "The table lists 11 pairs, but two dice can give 36. Ask what should happen with the other 25.",
+   "lines": [
+    {
+     "w": "If the pair of scores is not in the table, throw both dice again. Repeat until one of the listed pairs comes up.",
+     "kind": "text",
+     "why": "Outcomes such as (3, 4) have no student. Throwing again keeps the 11 students equally likely.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "If the pair is not in the table, throw again until a listed pair is obtained",
+   "check": "",
+   "trap": "Suggesting that the scores are added. That goes back to the method in part (a).",
+   "alt": "Say that the dice must be different colours, so that (1, 2) and (2, 1) can be told apart.",
+   "verified": "reasoning: 11 listed ordered pairs out of 36"
+  },
+  "12(b)(ii)": {
+   "start": "With the instruction from (b)(i), you throw until a student is chosen. All 11 pairs are equally likely.",
+   "lines": [
+    {
+     "w": "P(E) = \\frac{1}{11}",
+     "kind": "math",
+     "why": "Each listed pair has the same chance, 1/36, on any throw. Someone is always chosen in the end, so the 11 students share the probability equally.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "1/11",
+   "check": "11 students × 1/11 = 1, so the probabilities add to 1.",
+   "trap": "",
+   "alt": "The mark scheme also accepts 1/36, the chance that E is chosen on one particular throw.",
+   "verified": "Python: (1/36) ÷ (11/36) = 1/11"
+  },
+  "13(a)": {
+   "start": "$Y$ copies the binomial $X$, so it has the same mean and variance. Then \"find $y$ given a probability\" means inverse normal.",
+   "lines": [
+    {
+     "w": "X \\sim B(200,\\,0.2)",
+     "kind": "math",
+     "why": "Under H₀, 200 voters are asked and each supports the party with probability 0.2.",
+     "mark": ""
+    },
+    {
+     "w": "\\mu = np = 200\\times0.2 = 40, \\qquad \\sigma^2 = np(1-p) = 200\\times0.2\\times0.8 = 32",
+     "kind": "math",
+     "why": "Both formulas are in the booklet. So Y has the distribution N(40, 32).",
+     "mark": "M1"
+    },
+    {
+     "w": "P(Y > y) = 0.05 \\;\\Rightarrow\\; P(Y < y) = 0.95",
+     "kind": "math",
+     "why": "Inverse normal needs the area on the left: 1 − 0.05 = 0.95.",
+     "mark": ""
+    },
+    {
+     "w": "y = 49.3 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Inverse normal with area 0.95, σ = √32, μ = 40. It gives 49.3047. Type √32, not 32.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "y = 49.3",
+   "check": "y should be above the mean by about 1.645 standard deviations: 40 + 1.645 × 5.657 = 49.3.",
+   "trap": "Using area 0.05, which gives 30.7. That is on the wrong side of the mean.",
+   "alt": "",
+   "verified": "Python: 49.3047"
+  },
+  "13(b)": {
+   "start": "Part (a) says the 5% point is near 49.3, so the critical value is probably 49 or 50. $X$ is really binomial, so test both with binomial cd.",
+   "lines": [
+    {
+     "w": "$H_0$ is rejected when $P(X \\ge x) \\le 0.05$, with $X \\sim B(200, 0.2)$.",
+     "kind": "text",
+     "why": "H₁ is p > 0.2, so large values of X count against H₀. We need the smallest such value.",
+     "mark": ""
+    },
+    {
+     "w": "P(X \\ge 50) = 1 - P(X \\le 49) = 1 - 0.95065 = 0.0494",
+     "kind": "math",
+     "why": "Binomial cd with x = 49, N = 200, p = 0.2. The opposite of \"50 or more\" is \"49 or fewer\".",
+     "mark": "M1"
+    },
+    {
+     "w": "0.0494 < 0.05",
+     "kind": "math",
+     "why": "So X = 50 is in the critical region, and H₀ is rejected.",
+     "mark": ""
+    },
+    {
+     "w": "P(X \\ge 49) = 1 - P(X \\le 48) = 1 - 0.93097 = 0.0690",
+     "kind": "math",
+     "why": "Test the next value down, using binomial cd with x = 48.",
+     "mark": "M1"
+    },
+    {
+     "w": "0.0690 > 0.05",
+     "kind": "math",
+     "why": "So X = 49 is not in the critical region.",
+     "mark": ""
+    },
+    {
+     "w": "The smallest value of $X$ that leads to rejecting $H_0$ is $50$.",
+     "kind": "text",
+     "why": "50 works and 49 does not, so 50 is the smallest.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "X = 50",
+   "check": "50 is the first whole number above 49.3, so it agrees with part (a).",
+   "trap": "Just rounding 49.3 up to 50. \"Determine\" needs the two binomial probabilities either side of 0.05.",
+   "alt": "",
+   "verified": "Python: P(X ≥ 50) = 0.04935, P(X ≥ 49) = 0.06903"
+  },
+  "14": {
+   "start": "You cannot find any probability until you know $p$. The probabilities in the table must add to 1, so start there.",
+   "lines": [
+    {
+     "w": "p + \\tfrac16p + p^2 + \\tfrac12 = 1",
+     "kind": "math",
+     "why": "One of the four values must happen, so their probabilities add to 1.",
+     "mark": "M1"
+    },
+    {
+     "w": "6p + p + 6p^2 + 3 = 6",
+     "kind": "math",
+     "why": "Multiply every term by 6 to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "6p^2 + 7p - 3 = 0",
+     "kind": "math",
+     "why": "Collect terms: 6p + p = 7p. Subtract 6 from both sides: 3 − 6 = −3.",
+     "mark": ""
+    },
+    {
+     "w": "6p^2 + 9p - 2p - 3 = 0",
+     "kind": "math",
+     "why": "To factorise, 6 × (−3) = −18. The numbers 9 and −2 multiply to −18 and add to 7, so split 7p.",
+     "mark": ""
+    },
+    {
+     "w": "3p(2p+3) - 1(2p+3) = 0 \\;\\Rightarrow\\; (3p-1)(2p+3) = 0",
+     "kind": "math",
+     "why": "Factorise in pairs. The bracket 2p + 3 is common to both.",
+     "mark": "M1"
+    },
+    {
+     "w": "p = \\tfrac13 \\quad\\text{or}\\quad p = -\\tfrac32",
+     "kind": "math",
+     "why": "Set each bracket equal to 0 and solve.",
+     "mark": "A1"
+    },
+    {
+     "w": "$p$ is a probability, so it cannot be negative. Reject $p = -\\frac32$, so $p = \\frac13$.",
+     "kind": "text",
+     "why": "You must mention the other root and reject it. This is a mark that many students miss.",
+     "mark": "B1"
+    },
+    {
+     "w": "P(1) = \\tfrac13, \\quad P(2) = \\tfrac16\\times\\tfrac13 = \\tfrac1{18}, \\quad P(3) = \\left(\\tfrac13\\right)^2 = \\tfrac19, \\quad P(4) = \\tfrac12",
+     "kind": "math",
+     "why": "Put p = 1/3 into each cell. Check that they add to 1: 6/18 + 1/18 + 2/18 + 9/18 = 18/18.",
+     "mark": "A1"
+    },
+    {
+     "w": "P(X_2 = 2X_1 \\mid X_2 > X_1) = \\frac{P(X_2 = 2X_1 \\text{ and } X_2 > X_1)}{P(X_2 > X_1)} = \\frac{P(X_2 = 2X_1)}{P(X_2 > X_1)}",
+     "kind": "math",
+     "why": "Conditional probability formula, in the booklet. All values are positive, so double X₁ is always more than X₁. The \"and\" part is just X₂ = 2X₁.",
+     "mark": ""
+    },
+    {
+     "w": "Top: the pairs $(X_1, X_2)$ with $X_2 = 2X_1$ are $(1,2)$ and $(2,4)$.",
+     "kind": "text",
+     "why": "Double 1 is 2 and double 2 is 4. Doubling 3 or 4 goes past the largest value, 4.",
+     "mark": ""
+    },
+    {
+     "w": "P(X_2 = 2X_1) = \\tfrac13\\times\\tfrac1{18} + \\tfrac1{18}\\times\\tfrac12 = \\tfrac1{54} + \\tfrac1{36} = \\tfrac{2}{108} + \\tfrac{3}{108} = \\tfrac{5}{108}",
+     "kind": "math",
+     "why": "The two values are independent, so multiply within each pair. Then add the pairs, using the common denominator 108.",
+     "mark": "M1"
+    },
+    {
+     "w": "Bottom: the pairs with $X_2 > X_1$ are $(1,2), (1,3), (1,4), (2,3), (2,4), (3,4)$.",
+     "kind": "text",
+     "why": "List in order, starting from X₁ = 1, so that none are missed. There are six.",
+     "mark": ""
+    },
+    {
+     "w": "P(X_2 > X_1) = \\tfrac13\\times\\tfrac1{18} + \\tfrac13\\times\\tfrac19 + \\tfrac13\\times\\tfrac12 + \\tfrac1{18}\\times\\tfrac19 + \\tfrac1{18}\\times\\tfrac12 + \\tfrac19\\times\\tfrac12",
+     "kind": "math",
+     "why": "Multiply within each pair, then add all six.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac1{54} + \\tfrac1{27} + \\tfrac16 + \\tfrac1{162} + \\tfrac1{36} + \\tfrac1{18} = \\tfrac{6+12+54+2+9+18}{324} = \\tfrac{101}{324}",
+     "kind": "math",
+     "why": "324 is a common multiple of all the denominators. The calculator can do this sum.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{5/108}{101/324} = \\frac{5}{108}\\times\\frac{324}{101}",
+     "kind": "math",
+     "why": "Top divided by bottom. Dividing by a fraction is the same as multiplying by it upside down.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{5\\times3}{101} = \\frac{15}{101} \\;(\\approx 0.149)",
+     "kind": "math",
+     "why": "324 ÷ 108 = 3.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "15/101 (≈ 0.149)",
+   "check": "P(X₂ > X₁) by another route: (1 − P(equal))/2. P(equal) = 1/9 + 1/324 + 1/81 + 1/4 = 122/324, and (1 − 122/324)/2 = 101/324.",
+   "trap": "Forgetting to reject p = −3/2 in writing. Examiners took a mark off otherwise perfect answers for this.",
+   "alt": "Find the bottom by symmetry: X₂ > X₁ and X₂ < X₁ are equally likely, so P(X₂ > X₁) = ½(1 − P(X₁ = X₂)) = 101/324.",
+   "verified": "Python exact fractions over all 16 pairs: (5/108)/(101/324) = 15/101"
+  }
+ }
+}

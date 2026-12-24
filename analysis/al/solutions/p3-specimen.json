@@ -1,0 +1,1661 @@
+{
+ "paper": 3,
+ "slug": "specimen",
+ "solutions": {
+  "1(a)": {
+   "start": "The question says |x| = 3, which is a distance of 3 from zero. So x can be 3 or −3. Write both down first, then test each one.",
+   "lines": [
+    {
+     "w": "|x| = 3 \\Rightarrow x = 3 \\text{ or } x = -3",
+     "kind": "math",
+     "why": "|x| is the distance from 0. Two numbers are a distance 3 from 0.",
+     "mark": ""
+    },
+    {
+     "w": "x = 3:\\quad |2(3) - 1| = |6 - 1| = |5| = 5",
+     "kind": "math",
+     "why": "Put 3 in place of x. 5 is already positive, so the modulus leaves it alone.",
+     "mark": "B1"
+    },
+    {
+     "w": "x = -3:\\quad |2(-3) - 1|",
+     "kind": "math",
+     "why": "The other value of x needs its own substitution. The brackets keep the minus sign safe.",
+     "mark": "M1"
+    },
+    {
+     "w": "= |-6 - 1| = |-7|",
+     "kind": "math",
+     "why": "2 × (−3) = −6, and taking away 1 more gives −7.",
+     "mark": ""
+    },
+    {
+     "w": "= 7",
+     "kind": "math",
+     "why": "The modulus gives the size, so −7 becomes 7.",
+     "mark": "A1"
+    },
+    {
+     "w": "The possible values are 5 and 7.",
+     "kind": "text",
+     "why": "The question asks for all possible values, so state both together.",
+     "mark": ""
+    }
+   ],
+   "answer": "5 or 7",
+   "check": "Both answers must be positive or zero, because a modulus is never negative.",
+   "trap": "Forgetting x = −3 and giving only 5.",
+   "alt": "Use |2x − 1| as the distance of 2x from 1. With 2x = 6 the distance is 5, with 2x = −6 it is 7.",
+   "verified": "Python: abs(2x−1) at x = 3 and x = −3 gives 5 and 7"
+  },
+  "1(b)": {
+   "start": "The modulus hides two cases: the inside can be used as it is, or with its sign changed. Solve one inequality for each case, then join the answers.",
+   "lines": [
+    {
+     "w": "Case 1: use $2x-1$ as it is.",
+     "kind": "text",
+     "why": "If the inside is positive or zero, the modulus changes nothing.",
+     "mark": ""
+    },
+    {
+     "w": "2x - 1 > x + 1",
+     "kind": "math",
+     "why": "Replace |2x − 1| by 2x − 1.",
+     "mark": ""
+    },
+    {
+     "w": "x - 1 > 1",
+     "kind": "math",
+     "why": "Subtract x from both sides to collect the x terms.",
+     "mark": ""
+    },
+    {
+     "w": "x > 2",
+     "kind": "math",
+     "why": "Add 1 to both sides.",
+     "mark": "B1"
+    },
+    {
+     "w": "Case 2: change the sign of $2x-1$.",
+     "kind": "text",
+     "why": "If the inside is negative, the modulus multiplies it by −1.",
+     "mark": ""
+    },
+    {
+     "w": "-(2x - 1) > x + 1",
+     "kind": "math",
+     "why": "Replace |2x − 1| by −(2x − 1). Keep the bracket so both terms change sign.",
+     "mark": "M1"
+    },
+    {
+     "w": "-2x + 1 > x + 1",
+     "kind": "math",
+     "why": "Multiply out the bracket: −1 × −1 = +1.",
+     "mark": ""
+    },
+    {
+     "w": "-2x > x",
+     "kind": "math",
+     "why": "Subtract 1 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "0 > 3x",
+     "kind": "math",
+     "why": "Add 2x to both sides. This avoids dividing by a negative number.",
+     "mark": ""
+    },
+    {
+     "w": "x < 0",
+     "kind": "math",
+     "why": "Divide by 3, which is positive, so the sign keeps its direction. 0 > x is the same as x < 0.",
+     "mark": "A1"
+    },
+    {
+     "w": "Check the cases: $x>2$ makes $2x-1$ positive, and $x<0$ makes it negative.",
+     "kind": "text",
+     "why": "Each answer must fit the case it came from. Both do, so nothing is thrown away.",
+     "mark": ""
+    },
+    {
+     "w": "\\{x : x < 0\\} \\cup \\{x : x > 2\\}",
+     "kind": "math",
+     "why": "The question asks for set notation. ∪ means \"in one set or the other\".",
+     "mark": "A1"
+    }
+   ],
+   "answer": "{x : x < 0} ∪ {x : x > 2}",
+   "check": "Test numbers: x = −1 gives 3 > 0, true. x = 1 gives 1 > 2, false. x = 3 gives 5 > 4, true.",
+   "trap": "Leaving the answer as inequalities. The question asks for set notation and it carries a mark.",
+   "alt": "Sketch y = |2x − 1| and y = x + 1. They meet at x = 0 and x = 2, and the V is above the line outside those values.",
+   "verified": "sympy solveset gives (−∞, 0) ∪ (2, ∞)",
+   "sketch": {
+    "curves": [
+     "y = |2x - 1|",
+     "y = x + 1"
+    ],
+    "points": [
+     "(0, 1)",
+     "(2, 3)",
+     "(1/2, 0)"
+    ],
+    "asymptotes": []
+   }
+  },
+  "2(a)": {
+   "start": "The method is named. Four strips of width 0.25 from 0 to 1 need five x-values. Start with a table of x and y.",
+   "lines": [
+    {
+     "w": "x:\\quad 0,\\ 0.25,\\ 0.5,\\ 0.75,\\ 1",
+     "kind": "math",
+     "why": "Start at 0 and add the strip width 0.25 until you reach 1. Four strips have five edges.",
+     "mark": ""
+    },
+    {
+     "w": "y_0 = \\frac{1}{\\sqrt{1+0^2}} = 1",
+     "kind": "math",
+     "why": "Put x = 0 into the function.",
+     "mark": ""
+    },
+    {
+     "w": "y_1 = \\frac{1}{\\sqrt{1+0.25^2}} = 0.97014",
+     "kind": "math",
+     "why": "Put x = 0.25. Keep at least 4 decimal places.",
+     "mark": ""
+    },
+    {
+     "w": "y_2 = \\frac{1}{\\sqrt{1+0.5^2}} = 0.89443",
+     "kind": "math",
+     "why": "Put x = 0.5.",
+     "mark": ""
+    },
+    {
+     "w": "y_3 = \\frac{1}{\\sqrt{1+0.75^2}} = 0.8",
+     "kind": "math",
+     "why": "Put x = 0.75. This one is exact.",
+     "mark": ""
+    },
+    {
+     "w": "y_4 = \\frac{1}{\\sqrt{1+1^2}} = 0.70711",
+     "kind": "math",
+     "why": "Put x = 1. All five heights are now ready.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\int_0^1 y\\,dx \\approx \\tfrac{1}{2}(0.25)\\{(1 + 0.70711) + 2(0.97014 + 0.89443 + 0.8)\\}",
+     "kind": "math",
+     "why": "Booklet formula with h = 0.25. The end heights are used once and the middle ones twice.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.125\\{1.70711 + 2(2.66457)\\}",
+     "kind": "math",
+     "why": "Work out ½ × 0.25 and add inside each bracket.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.125 \\times 7.03625",
+     "kind": "math",
+     "why": "2 × 2.66457 = 5.32914, then add 1.70711.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.880 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Round only at the end. The unrounded value is 0.87953.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.880 (3 s.f.)",
+   "check": "The calculator integral button gives 0.8814. The estimate should be close to that, and it is.",
+   "trap": "Losing the outer brackets, so that ½h only multiplies the first bracket.",
+   "alt": "",
+   "verified": "Python: trapezium sum = 0.8795308; true value 0.8813736"
+  },
+  "2(b)": {
+   "start": "One mark, so one clear sentence. Think about why trapezia miss the curve: each top edge is straight but the curve bends.",
+   "lines": [
+    {
+     "w": "Use more strips, each of smaller width, between $x=0$ and $x=1$.",
+     "kind": "text",
+     "why": "Over a narrow strip the curve is almost straight, so the top of the trapezium follows it more closely.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Use more strips of smaller width over the same interval.",
+   "check": "With 8 strips the estimate is 0.8809, which is nearer the true 0.8814.",
+   "trap": "Saying only \"be more accurate\" without mentioning the number or width of strips.",
+   "alt": "",
+   "verified": "Python: 4 strips give 0.87953, 8 strips give 0.88091, true value 0.88137"
+  },
+  "3": {
+   "start": "The two sides use different angles, 2x and x. Change sin 2x with the double angle identity so everything is in terms of x.",
+   "lines": [
+    {
+     "w": "\\sin 2x = 2\\sin x\\cos x",
+     "kind": "math",
+     "why": "The double angle identity. Get it from the booklet formula for sin(A + B) with A = B = x.",
+     "mark": ""
+    },
+    {
+     "w": "5(2\\sin x\\cos x) = 3\\cos x",
+     "kind": "math",
+     "why": "Replace sin 2x in the equation.",
+     "mark": ""
+    },
+    {
+     "w": "10\\sin x\\cos x = 3\\cos x",
+     "kind": "math",
+     "why": "Multiply 5 by 2.",
+     "mark": "B1"
+    },
+    {
+     "w": "10\\sin x\\cos x - 3\\cos x = 0",
+     "kind": "math",
+     "why": "Bring everything to one side. Do not divide by cos x yet, because it might be zero.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos x\\,(10\\sin x - 3) = 0",
+     "kind": "math",
+     "why": "cos x is in both terms, so take it out as a common factor.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\cos x = 0 \\quad\\text{or}\\quad 10\\sin x - 3 = 0",
+     "kind": "math",
+     "why": "If two things multiply to zero, at least one of them is zero.",
+     "mark": ""
+    },
+    {
+     "w": "For $0^\\circ < x < 90^\\circ$, $\\cos x$ is greater than 0, so $\\cos x \\neq 0$.",
+     "kind": "text",
+     "why": "cos x is zero at 90°, but 90° is not in the interval. This reason earns its own mark.",
+     "mark": "E1"
+    },
+    {
+     "w": "10\\sin x = 3",
+     "kind": "math",
+     "why": "So the other bracket must be zero. Add 3 to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\sin x = \\frac{3}{10}",
+     "kind": "math",
+     "why": "Divide by 10. The question wants sin x, so do not find x.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "sin x = 3/10",
+   "check": "x = sin⁻¹(0.3) = 17.46°. Then 5 sin 34.92° = 2.862 and 3 cos 17.46° = 2.862.",
+   "trap": "Cancelling cos x with no reason. That loses two marks.",
+   "alt": "Divide by cos x, but only after stating that cos x is not 0 in the given interval.",
+   "verified": "Python: both sides equal 2.861818 when sin x = 0.3"
+  },
+  "4": {
+   "start": "\"Small angle\" and \"radians\" tell you to use the booklet approximation for cos θ. Replace every cos θ, then expand.",
+   "lines": [
+    {
+     "w": "\\cos\\theta \\approx 1 - \\tfrac{1}{2}\\theta^2",
+     "kind": "math",
+     "why": "Given in the formulae booklet for small θ in radians.",
+     "mark": ""
+    },
+    {
+     "w": "1 + \\cos\\theta - 3\\cos^2\\theta \\approx 1 + \\left(1 - \\tfrac12\\theta^2\\right) - 3\\left(1 - \\tfrac12\\theta^2\\right)^2",
+     "kind": "math",
+     "why": "Replace each cos θ. Remember cos²θ means the whole of cos θ squared.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\left(1 - \\tfrac12\\theta^2\\right)^2 = 1 - 2\\left(\\tfrac12\\theta^2\\right) + \\left(\\tfrac12\\theta^2\\right)^2",
+     "kind": "math",
+     "why": "Use (a − b)² = a² − 2ab + b² with a = 1 and b = ½θ².",
+     "mark": ""
+    },
+    {
+     "w": "= 1 - \\theta^2 + \\tfrac14\\theta^4",
+     "kind": "math",
+     "why": "2 × ½ = 1, and ½ squared is ¼.",
+     "mark": ""
+    },
+    {
+     "w": "1 + 1 - \\tfrac12\\theta^2 - 3\\left(1 - \\theta^2 + \\tfrac14\\theta^4\\right)",
+     "kind": "math",
+     "why": "Put the expanded square back in.",
+     "mark": ""
+    },
+    {
+     "w": "= 1 + 1 - \\tfrac12\\theta^2 - 3 + 3\\theta^2 - \\tfrac34\\theta^4",
+     "kind": "math",
+     "why": "Multiply every term in the bracket by −3. Note −3 × −θ² = +3θ².",
+     "mark": "M1"
+    },
+    {
+     "w": "= -1 + \\tfrac52\\theta^2 - \\tfrac34\\theta^4",
+     "kind": "math",
+     "why": "Numbers: 1 + 1 − 3 = −1. θ² terms: 3 − ½ = 5/2.",
+     "mark": ""
+    },
+    {
+     "w": "$\\theta$ is small, so $\\theta^4$ is very small compared with $\\theta^2$ and can be ignored.",
+     "kind": "text",
+     "why": "The target has no θ⁴ term, so you must say why it goes.",
+     "mark": "E1"
+    },
+    {
+     "w": "1 + \\cos\\theta - 3\\cos^2\\theta \\approx -1 + \\tfrac52\\theta^2",
+     "kind": "math",
+     "why": "This is the given result. Keep the ≈ sign, because it is not exact.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "given: 1 + cos θ − 3cos²θ ≈ −1 + (5/2)θ²",
+   "check": "Try θ = 0.1: the exact expression is −0.97510 and the approximation is −0.975.",
+   "trap": "Letting the θ⁴ term vanish without a sentence to explain it.",
+   "alt": "Write 3cos²θ = 3/2 + (3/2)cos 2θ first, then use cos 2θ ≈ 1 − ½(2θ)² = 1 − 2θ².",
+   "verified": "sympy: expansion is −1 + 5θ²/2 − 3θ⁴/4; the true series agrees up to θ²"
+  },
+  "5(a)": {
+   "start": "The power 1/3 is not a whole number, so use the booklet series for (1 + x)ⁿ with n = 1/3 and px in place of x. \"Three terms\" means stop at x².",
+   "lines": [
+    {
+     "w": "(1 + X)^n = 1 + nX + \\frac{n(n-1)}{2!}X^2 + \\dots",
+     "kind": "math",
+     "why": "Given in the booklet. Here X = px and n = 1/3.",
+     "mark": ""
+    },
+    {
+     "w": "nX = \\tfrac13 px",
+     "kind": "math",
+     "why": "Multiply the power by px. With the leading 1, this gives the first two terms.",
+     "mark": "B1"
+    },
+    {
+     "w": "n - 1 = \\tfrac13 - 1 = -\\tfrac23",
+     "kind": "math",
+     "why": "Work this out separately to avoid a sign slip.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{\\left(\\frac13\\right)\\left(-\\frac23\\right)}{2}(px)^2",
+     "kind": "math",
+     "why": "Put n and n − 1 into the third term. 2! = 2.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{-\\frac29}{2}\\,p^2x^2",
+     "kind": "math",
+     "why": "⅓ × −⅔ = −2/9. Squaring px squares both letters.",
+     "mark": ""
+    },
+    {
+     "w": "= -\\tfrac19 p^2x^2",
+     "kind": "math",
+     "why": "Half of 2/9 is 1/9.",
+     "mark": ""
+    },
+    {
+     "w": "(1 + px)^{\\frac13} = 1 + \\tfrac13 px - \\tfrac19 p^2x^2 + \\dots",
+     "kind": "math",
+     "why": "Write the three terms in order, each simplified.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "1 + (1/3)px − (1/9)p²x²",
+   "check": "Try p = 1, x = 0.1: the series gives 1.03222 and 1.1^(1/3) = 1.03228.",
+   "trap": "Writing (px)² as px². The p must be squared as well.",
+   "alt": "",
+   "verified": "sympy series gives 1 + px/3 − p²x²/9"
+  },
+  "5(b)": {
+   "start": "Use your answer to (a). Multiply it by (1 + qx), then match the x and x² coefficients with the ones given. Two unknowns need two equations.",
+   "lines": [
+    {
+     "w": "(1 + qx)\\left(1 + \\tfrac13 px - \\tfrac19 p^2x^2\\right)",
+     "kind": "math",
+     "why": "Replace the cube-root bracket by the series from part (a).",
+     "mark": ""
+    },
+    {
+     "w": "= 1 + \\tfrac13 px - \\tfrac19 p^2x^2 + qx + \\tfrac13 pq\\,x^2 + \\dots",
+     "kind": "math",
+     "why": "Multiply by 1, then by qx. Ignore x³ because only terms up to x² are given.",
+     "mark": ""
+    },
+    {
+     "w": "= 1 + \\left(\\tfrac13 p + q\\right)x + \\left(\\tfrac13 pq - \\tfrac19 p^2\\right)x^2 + \\dots",
+     "kind": "math",
+     "why": "Collect the x terms together and the x² terms together.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac13 p + q = 1 \\quad (1)",
+     "kind": "math",
+     "why": "The given expansion has 1 lot of x.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac13 pq - \\tfrac19 p^2 = -\\tfrac29 \\quad (2)",
+     "kind": "math",
+     "why": "The given expansion has −2/9 of x².",
+     "mark": ""
+    },
+    {
+     "w": "q = 1 - \\tfrac13 p",
+     "kind": "math",
+     "why": "Rearrange (1). It is linear, so it is the easy one to substitute from.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac13 p\\left(1 - \\tfrac13 p\\right) - \\tfrac19 p^2 = -\\tfrac29",
+     "kind": "math",
+     "why": "Replace q in (2). Now there is only one unknown.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac13 p - \\tfrac19 p^2 - \\tfrac19 p^2 = -\\tfrac29",
+     "kind": "math",
+     "why": "Multiply out: ⅓p × ⅓p = 1/9 p².",
+     "mark": ""
+    },
+    {
+     "w": "3p - p^2 - p^2 = -2",
+     "kind": "math",
+     "why": "Multiply every term by 9 to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "2p^2 - 3p - 2 = 0",
+     "kind": "math",
+     "why": "Move everything to the right-hand side so that p² is positive.",
+     "mark": ""
+    },
+    {
+     "w": "(2p + 1)(p - 2) = 0",
+     "kind": "math",
+     "why": "Factorise. Check: 2p × −2 + 1 × p = −3p, and 1 × −2 = −2.",
+     "mark": "M1"
+    },
+    {
+     "w": "p = 2 \\quad\\text{or}\\quad p = -\\tfrac12",
+     "kind": "math",
+     "why": "Set each bracket equal to zero.",
+     "mark": "A1"
+    },
+    {
+     "w": "p = 2:\\quad q = 1 - \\tfrac23 = \\tfrac13",
+     "kind": "math",
+     "why": "Use q = 1 − ⅓p for the first value of p.",
+     "mark": ""
+    },
+    {
+     "w": "p = -\\tfrac12:\\quad q = 1 + \\tfrac16 = \\tfrac76",
+     "kind": "math",
+     "why": "−⅓ × −½ = +1/6.",
+     "mark": ""
+    },
+    {
+     "w": "So $p=2,\\ q=\\tfrac13$ or $p=-\\tfrac12,\\ q=\\tfrac76$.",
+     "kind": "text",
+     "why": "Write the pairs together, so it is clear which q belongs to which p.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "p = 2 and q = 1/3, or p = −1/2 and q = 7/6",
+   "check": "Put p = 2, q = 1/3 into (2): ⅓ × 2 × ⅓ − 4/9 = 2/9 − 4/9 = −2/9. Correct.",
+   "trap": "Listing p and q values without pairing them.",
+   "alt": "Substitute p = 3 − 3q instead. This gives 18q² − 27q + 7 = 0 and the same pairs.",
+   "verified": "sympy solve gives (2, 1/3) and (−1/2, 7/6)"
+  },
+  "6": {
+   "start": "A minimum at x = −2 means dy/dx = 0 there, which gives k. A point of inflection means d²y/dx² changes sign, so you will need the second derivative too.",
+   "lines": [
+    {
+     "w": "y = x^2 + kx - 4x^{-1}",
+     "kind": "math",
+     "why": "Copy the curve. It is already in powers of x, so it is ready to differentiate.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = 2x + k + 4x^{-2}",
+     "kind": "math",
+     "why": "Multiply by the power, then reduce it by 1. For the last term −4 × −1 = +4 and −1 − 1 = −2.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = -2:\\quad 2(-2) + k + 4(-2)^{-2} = 0",
+     "kind": "math",
+     "why": "The gradient is zero at a minimum point.",
+     "mark": ""
+    },
+    {
+     "w": "(-2)^{-2} = \\frac{1}{(-2)^2} = \\frac14",
+     "kind": "math",
+     "why": "A negative power means \"one over\". Squaring −2 gives +4.",
+     "mark": ""
+    },
+    {
+     "w": "-4 + k + 1 = 0",
+     "kind": "math",
+     "why": "4 × ¼ = 1.",
+     "mark": "M1"
+    },
+    {
+     "w": "k = 3",
+     "kind": "math",
+     "why": "Add 3 to both sides.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\frac{d^2y}{dx^2} = 2 - 8x^{-3}",
+     "kind": "math",
+     "why": "Differentiate again. The constant k disappears, and 4 × −2 = −8.",
+     "mark": ""
+    },
+    {
+     "w": "2 - 8x^{-3} = 0",
+     "kind": "math",
+     "why": "d²y/dx² must be zero at a point of inflection.",
+     "mark": ""
+    },
+    {
+     "w": "2 = \\frac{8}{x^3}",
+     "kind": "math",
+     "why": "Add 8x⁻³ to both sides and write it as a fraction.",
+     "mark": ""
+    },
+    {
+     "w": "2x^3 = 8",
+     "kind": "math",
+     "why": "Multiply both sides by x³.",
+     "mark": "M1"
+    },
+    {
+     "w": "x^3 = 4 \\Rightarrow x = 4^{\\frac13}\\ (\\approx 1.587)",
+     "kind": "math",
+     "why": "Divide by 2, then take the cube root.",
+     "mark": "A1"
+    },
+    {
+     "w": "x = 1:\\quad \\frac{d^2y}{dx^2} = 2 - 8 = -6 < 0",
+     "kind": "math",
+     "why": "Test a value just below 1.587. A zero second derivative alone does not prove an inflection.",
+     "mark": ""
+    },
+    {
+     "w": "x = 2:\\quad \\frac{d^2y}{dx^2} = 2 - \\frac88 = 1 > 0",
+     "kind": "math",
+     "why": "Test a value just above 1.587.",
+     "mark": ""
+    },
+    {
+     "w": "The second derivative changes from negative to positive, so the curve changes from concave to convex. There is a point of inflection at $x=4^{\\frac13}$.",
+     "kind": "text",
+     "why": "The change of sign is what proves it.",
+     "mark": "E1"
+    },
+    {
+     "w": "x = 4^{\\frac13}:\\quad \\frac{dy}{dx} = 2(1.587) + 3 + \\frac{4}{(1.587)^2} = 7.76",
+     "kind": "math",
+     "why": "Put the x-value into dy/dx with k = 3 to test whether the point is stationary.",
+     "mark": ""
+    },
+    {
+     "w": "$\\frac{dy}{dx} = 7.76 \\neq 0$, so this point of inflection is not a stationary point.",
+     "kind": "text",
+     "why": "Stationary would need a gradient of zero. This finishes the \"show that\".",
+     "mark": "E1"
+    }
+   ],
+   "answer": "k = 3; the curve has a point of inflection at x = 4^(1/3), and dy/dx is about 7.76 there, so it is not stationary",
+   "check": "At x = −2, d²y/dx² = 2 − 8/(−8) = 3 > 0, so x = −2 really is a minimum.",
+   "trap": "Stopping at d²y/dx² = 0. You also need the sign change and the non-zero gradient.",
+   "alt": "For the last mark: 2x + 3 + 4/x² = 0 gives 2x³ + 3x² + 4 = (x + 2)(2x² − x + 2) = 0. The quadratic has discriminant −15, so x = −2 is the only stationary point.",
+   "verified": "sympy: k = 3, second derivative zero at 4^(1/3), values −6 at x = 1 and 1 at x = 2, gradient 7.7622"
+  },
+  "7(a)": {
+   "start": "The awkward part is the square root of x² + 1. Let u be the inside of the root. This works because its derivative, 2x, can be made from the x³ outside.",
+   "lines": [
+    {
+     "w": "u = x^2 + 1",
+     "kind": "math",
+     "why": "Choose the expression inside the root, so the root becomes a simple power of u.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{du}{dx} = 2x \\Rightarrow x\\,dx = \\tfrac12\\,du",
+     "kind": "math",
+     "why": "Differentiate, then rearrange. This lets us swap x dx for ½ du.",
+     "mark": "M1"
+    },
+    {
+     "w": "x^2 = u - 1",
+     "kind": "math",
+     "why": "Rearrange the substitution, because one x² will be left over.",
+     "mark": ""
+    },
+    {
+     "w": "\\int 5x^3\\sqrt{x^2+1}\\,dx = \\int 5\\,x^2\\sqrt{x^2+1}\\;x\\,dx",
+     "kind": "math",
+     "why": "Split x³ into x² × x. The single x goes with dx.",
+     "mark": ""
+    },
+    {
+     "w": "= \\int 5(u-1)\\,u^{\\frac12}\\cdot\\tfrac12\\,du",
+     "kind": "math",
+     "why": "Replace x² by u − 1, the root by u^½ and x dx by ½ du. No x is left.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac52\\int (u-1)\\,u^{\\frac12}\\,du",
+     "kind": "math",
+     "why": "Take the constant 5 × ½ outside.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\tfrac52\\int \\left(u^{\\frac32} - u^{\\frac12}\\right)du",
+     "kind": "math",
+     "why": "Multiply out. u × u^½ = u^{3/2} because the powers add.",
+     "mark": "A1"
+    },
+    {
+     "w": "= \\tfrac52\\left(\\frac{u^{\\frac52}}{\\frac52} - \\frac{u^{\\frac32}}{\\frac32}\\right) + c",
+     "kind": "math",
+     "why": "Add 1 to each power and divide by the new power.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\tfrac52\\left(\\tfrac25u^{\\frac52} - \\tfrac23u^{\\frac32}\\right) + c",
+     "kind": "math",
+     "why": "Dividing by 5/2 is the same as multiplying by 2/5.",
+     "mark": ""
+    },
+    {
+     "w": "= u^{\\frac52} - \\tfrac53u^{\\frac32} + c",
+     "kind": "math",
+     "why": "5/2 × 2/5 = 1, and 5/2 × 2/3 = 5/3.",
+     "mark": ""
+    },
+    {
+     "w": "= (x^2+1)^{\\frac52} - \\tfrac53(x^2+1)^{\\frac32} + c",
+     "kind": "math",
+     "why": "The question was in x, so change back from u.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "(x² + 1)^(5/2) − (5/3)(x² + 1)^(3/2) + c",
+   "check": "Differentiate: 5x(x² + 1)^(3/2) − 5x(x² + 1)^(1/2) = 5x(x² + 1)^(1/2) × x². This is the original.",
+   "trap": "Writing du = dx, which ignores the 2x and loses the first mark.",
+   "alt": "Integrate by parts with u = (5/2)x² and dv/dx = 2x√(x² + 1). It gives an equivalent answer.",
+   "verified": "sympy: derivative of the answer minus the integrand simplifies to 0"
+  },
+  "7(b)": {
+   "start": "There are two different kinds of function multiplied together, θ and tan²θ. That suggests integration by parts. You cannot integrate tan²θ directly, so change it to sec²θ − 1 first.",
+   "lines": [
+    {
+     "w": "\\sec^2\\theta = 1 + \\tan^2\\theta \\Rightarrow \\tan^2\\theta = \\sec^2\\theta - 1",
+     "kind": "math",
+     "why": "Rearrange the identity. We know how to integrate sec²θ but not tan²θ.",
+     "mark": ""
+    },
+    {
+     "w": "\\int \\tan^2\\theta\\,d\\theta = \\int (\\sec^2\\theta - 1)\\,d\\theta",
+     "kind": "math",
+     "why": "Replace tan²θ.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\tan\\theta - \\theta",
+     "kind": "math",
+     "why": "The booklet says tan θ differentiates to sec²θ, so sec²θ integrates to tan θ.",
+     "mark": "A1"
+    },
+    {
+     "w": "u = \\theta,\\quad \\frac{dv}{d\\theta} = \\tan^2\\theta",
+     "kind": "math",
+     "why": "Choose u = θ because it becomes 1 when differentiated.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{du}{d\\theta} = 1,\\quad v = \\tan\\theta - \\theta",
+     "kind": "math",
+     "why": "Differentiate u. We have just found v.",
+     "mark": ""
+    },
+    {
+     "w": "\\int\\theta\\tan^2\\theta\\,d\\theta = \\theta(\\tan\\theta - \\theta) - \\int(\\tan\\theta - \\theta)\\,d\\theta",
+     "kind": "math",
+     "why": "Use the booklet formula uv − ∫v (du/dθ) dθ. Keep the bracket.",
+     "mark": "A1"
+    },
+    {
+     "w": "= \\theta\\tan\\theta - \\theta^2 - \\int\\tan\\theta\\,d\\theta + \\int\\theta\\,d\\theta",
+     "kind": "math",
+     "why": "Split the integral. The minus outside turns −θ into +θ.",
+     "mark": ""
+    },
+    {
+     "w": "= \\theta\\tan\\theta - \\theta^2 - \\ln|\\sec\\theta| + \\tfrac12\\theta^2 + c",
+     "kind": "math",
+     "why": "Use the result the question supplies, and add 1 to the power for θ.",
+     "mark": ""
+    },
+    {
+     "w": "= \\theta\\tan\\theta - \\ln|\\sec\\theta| - \\tfrac12\\theta^2 + c",
+     "kind": "math",
+     "why": "−θ² + ½θ² = −½θ².",
+     "mark": "A1"
+    }
+   ],
+   "answer": "θ tan θ − ln|sec θ| − ½θ² + c",
+   "check": "Differentiate: tan θ + θ sec²θ − tan θ − θ = θ(sec²θ − 1) = θ tan²θ.",
+   "trap": "Losing the sign change when the minus meets −θ in the last integral.",
+   "alt": "Write θ tan²θ = θ sec²θ − θ first. Use parts on θ sec²θ only and integrate θ directly.",
+   "verified": "sympy: derivative of the answer minus θ tan²θ simplifies to 0"
+  },
+  "8(a)": {
+   "start": "BC is a side of the large triangle ABC. You know its angles, so you need one of its sides. AB is easiest: AE is given and BE comes from triangle BDE.",
+   "lines": [
+    {
+     "w": "BE^2 + DE^2 = DB^2",
+     "kind": "math",
+     "why": "Triangle BDE has a right angle at E, so use Pythagoras. DB is the longest side.",
+     "mark": ""
+    },
+    {
+     "w": "BE^2 = 2^2 - 1^2 = 3",
+     "kind": "math",
+     "why": "Put in DB = 2 and DE = 1, then subtract 1.",
+     "mark": ""
+    },
+    {
+     "w": "BE = \\sqrt3",
+     "kind": "math",
+     "why": "Take the positive root, since it is a length. Keep it exact.",
+     "mark": "B1"
+    },
+    {
+     "w": "AB = AE + EB = 1 + \\sqrt3",
+     "kind": "math",
+     "why": "E lies on AB, so the two pieces add up.",
+     "mark": ""
+    },
+    {
+     "w": "\\cos 45^\\circ = \\frac{BC}{AB} \\Rightarrow BC = AB\\cos 45^\\circ",
+     "kind": "math",
+     "why": "In triangle ABC, the right angle is at C, so AB is the hypotenuse. BC is next to angle B.",
+     "mark": "M1"
+    },
+    {
+     "w": "BC = (1+\\sqrt3)\\times\\frac{1}{\\sqrt2} = \\frac{1+\\sqrt3}{\\sqrt2}",
+     "kind": "math",
+     "why": "The exact value of cos 45° is 1/√2. The mark scheme needs this line.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{(1+\\sqrt3)\\times\\sqrt2}{\\sqrt2\\times\\sqrt2}",
+     "kind": "math",
+     "why": "Multiply top and bottom by √2 to remove the root from the bottom.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{\\sqrt2 + \\sqrt6}{2}",
+     "kind": "math",
+     "why": "1 × √2 = √2 and √3 × √2 = √6. This is the given answer.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "given: BC = (√2 + √6)/2",
+   "check": "Decimals as a private check: (1 + 1.732)/1.414 = 1.932, and (1.414 + 2.449)/2 = 1.932.",
+   "trap": "Jumping straight to the given answer without showing (1 + √3)/√2.",
+   "alt": "Let BC = AC = y. Pythagoras gives 2y² = (1 + √3)², so y = (1 + √3)/√2.",
+   "verified": "Python: both forms equal 1.931852"
+  },
+  "8(b)": {
+   "start": "You are told to use triangle BCD. It has a right angle at C and the 15° angle at B, with DB = 2. So you need the opposite side, CD.",
+   "lines": [
+    {
+     "w": "\\sin 15^\\circ = \\frac{CD}{BD} = \\frac{CD}{2}",
+     "kind": "math",
+     "why": "Opposite over hypotenuse in triangle BCD. BD is opposite the right angle at C.",
+     "mark": ""
+    },
+    {
+     "w": "AD^2 = AE^2 + DE^2 = 1^2 + 1^2 = 2",
+     "kind": "math",
+     "why": "Triangle AED has a right angle at E. We need AD to find CD.",
+     "mark": ""
+    },
+    {
+     "w": "AD = \\sqrt2",
+     "kind": "math",
+     "why": "Take the positive square root.",
+     "mark": ""
+    },
+    {
+     "w": "Angles $CAB$ and $ABC$ are both $45^\\circ$, so triangle $ABC$ is isosceles and $AC = BC$.",
+     "kind": "text",
+     "why": "Sides opposite equal angles are equal.",
+     "mark": ""
+    },
+    {
+     "w": "AC = CD + AD = CD + \\sqrt2",
+     "kind": "math",
+     "why": "D lies on AC, so AC is made of two pieces.",
+     "mark": "B1"
+    },
+    {
+     "w": "CD = \\frac{\\sqrt2+\\sqrt6}{2} - \\sqrt2",
+     "kind": "math",
+     "why": "Subtract √2 from AC, using the length BC from part (a).",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\frac{\\sqrt2+\\sqrt6}{2} - \\frac{2\\sqrt2}{2}",
+     "kind": "math",
+     "why": "Write √2 as a fraction over 2 so the fractions can be combined.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{\\sqrt6 - \\sqrt2}{2}",
+     "kind": "math",
+     "why": "√2 − 2√2 = −√2.",
+     "mark": ""
+    },
+    {
+     "w": "\\sin 15^\\circ = \\frac{\\sqrt6-\\sqrt2}{2}\\div 2 = \\frac{\\sqrt6-\\sqrt2}{4}",
+     "kind": "math",
+     "why": "Divide by BD = 2, which doubles the bottom. This is the given answer.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "given: sin 15° = (√6 − √2)/4",
+   "check": "Calculator check only: sin 15° = 0.2588 and (2.449 − 1.414)/4 = 0.2588.",
+   "trap": "Using sin(45° − 30°). It is true, but it is not the method asked for and earns only 1 mark.",
+   "alt": "",
+   "verified": "Python: difference between sin 15° and (√6 − √2)/4 is 0"
+  },
+  "9(a)": {
+   "start": "Two forces point in different directions, so you cannot just add 2 and 5. Split the 2 N force into a part along the 5 N force and a part at right angles to it.",
+   "lines": [
+    {
+     "w": "X = 5 + 2\\cos 40^\\circ",
+     "kind": "math",
+     "why": "Along the 5 N force: all of the 5, plus the part of the 2 N force next to the 40° angle.",
+     "mark": "M1"
+    },
+    {
+     "w": "X = 5 + 1.5321 = 6.5321",
+     "kind": "math",
+     "why": "Calculator in degrees. Keep 4 decimal places.",
+     "mark": "A1"
+    },
+    {
+     "w": "Y = 2\\sin 40^\\circ = 1.2856",
+     "kind": "math",
+     "why": "At right angles: only the 2 N force has a part this way, opposite the angle.",
+     "mark": ""
+    },
+    {
+     "w": "R = \\sqrt{X^2 + Y^2} = \\sqrt{6.5321^2 + 1.2856^2}",
+     "kind": "math",
+     "why": "X and Y are at right angles, so R is the hypotenuse of a right-angled triangle.",
+     "mark": ""
+    },
+    {
+     "w": "R = \\sqrt{44.321} = 6.66\\ \\text{N (3 s.f.)}",
+     "kind": "math",
+     "why": "Take the square root and round at the end.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "6.66 N (3 s.f.)",
+   "check": "The answer must lie between 5 − 2 = 3 and 5 + 2 = 7. The angle is small, so near 7 makes sense.",
+   "trap": "In the cosine rule the angle is 180° − 40° = 140°, not 40°.",
+   "alt": "Triangle of forces: R² = 2² + 5² − 2(2)(5)cos 140° = 44.32.",
+   "verified": "Python: R = 6.65739"
+  },
+  "9(b)": {
+   "start": "You already have the two components of the resultant from (a). The 5 N force lies along X, so the angle is found from Y over X.",
+   "lines": [
+    {
+     "w": "\\tan\\theta = \\frac{Y}{X} = \\frac{2\\sin40^\\circ}{5 + 2\\cos40^\\circ}",
+     "kind": "math",
+     "why": "In the right-angled triangle, Y is opposite the angle at the 5 N force and X is next to it.",
+     "mark": ""
+    },
+    {
+     "w": "\\theta = \\tan^{-1}\\left(\\frac{1.2856}{6.5321}\\right) = 11.1^\\circ \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Use inverse tan to get the angle back.",
+     "mark": "B1FT"
+    }
+   ],
+   "answer": "11.1° (3 s.f.)",
+   "check": "The resultant should be closer to the larger force. 11.1° is less than 40° − 11.1° = 28.9°, so it is.",
+   "trap": "Using X over Y, which gives 78.9°.",
+   "alt": "Sine rule: sin θ/2 = sin 140°/6.657.",
+   "verified": "Python: 11.1340°"
+  },
+  "10(a)": {
+   "start": "\"On the point of sliding down\" tells you two things: the body is still in equilibrium, and friction is at its maximum, acting up the slope. Draw the forces first.",
+   "lines": [
+    {
+     "w": "Diagram: weight $20g$ straight down, normal reaction $R$ at right angles to the slope, 100 N up the slope, friction $F$ up the slope.",
+     "kind": "text",
+     "why": "Friction opposes the motion that is about to happen. The body would slide down, so friction acts up.",
+     "mark": "B1"
+    },
+    {
+     "w": "Resolve parallel to the slope, taking up the slope as positive.",
+     "kind": "text",
+     "why": "The body is at rest, so the forces along the slope add to zero.",
+     "mark": ""
+    },
+    {
+     "w": "100 + F - 20g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "The part of the weight along the slope is 20g sin α, pointing down.",
+     "mark": "M1"
+    },
+    {
+     "w": "R = 20g\\cos\\alpha",
+     "kind": "math",
+     "why": "At right angles to the slope, R balances the part of the weight pushing into the slope.",
+     "mark": ""
+    },
+    {
+     "w": "F = \\mu R = 20g\\mu\\cos\\alpha",
+     "kind": "math",
+     "why": "On the point of sliding, friction has its largest value μR. Then replace R.",
+     "mark": "M1"
+    },
+    {
+     "w": "100 + 20g\\mu\\cos\\alpha - 20g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "Put this F into the first equation.",
+     "mark": ""
+    },
+    {
+     "w": "20g\\sin\\alpha = 20g\\mu\\cos\\alpha + 100",
+     "kind": "math",
+     "why": "Add 20g sin α to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "g\\sin\\alpha = g\\mu\\cos\\alpha + 5",
+     "kind": "math",
+     "why": "Divide every term by 20. This is the given result.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "given: g sin α = gμ cos α + 5",
+   "check": "Check the sense: with no friction (μ = 0), 20g sin α = 100, so P alone balances the weight component.",
+   "trap": "Drawing friction the wrong way. It must act up the slope here.",
+   "alt": "",
+   "verified": "Reasoning, plus substitution: with g = 9.8 and sin α = 25/(4g), 20g sin α = 125 and F = 25, so 100 + 25 − 125 = 0"
+  },
+  "10(b)": {
+   "start": "Now the body is about to slide up, so friction acts down the slope. R has not changed, so friction has the same size as in (a). Write the new equation and combine it with the old one.",
+   "lines": [
+    {
+     "w": "$R = 20g\\cos\\alpha$ as before, so $F = 20g\\mu\\cos\\alpha$ again, now acting down the slope.",
+     "kind": "text",
+     "why": "P is parallel to the slope, so changing it does not change R. Friction still opposes the motion about to happen.",
+     "mark": ""
+    },
+    {
+     "w": "150 - F - 20g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "Up the slope is positive. Friction and the weight component both act down.",
+     "mark": "B1"
+    },
+    {
+     "w": "150 - 20g\\mu\\cos\\alpha - 20g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "Replace F.",
+     "mark": ""
+    },
+    {
+     "w": "7.5 - g\\mu\\cos\\alpha - g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "Divide every term by 20, to match the form in part (a).",
+     "mark": ""
+    },
+    {
+     "w": "g\\mu\\cos\\alpha = g\\sin\\alpha - 5",
+     "kind": "math",
+     "why": "Rearrange the result from part (a). We want to remove μ.",
+     "mark": ""
+    },
+    {
+     "w": "7.5 - (g\\sin\\alpha - 5) - g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "Replace gμ cos α. Keep the bracket, because the whole expression is subtracted.",
+     "mark": ""
+    },
+    {
+     "w": "12.5 - 2g\\sin\\alpha = 0",
+     "kind": "math",
+     "why": "7.5 + 5 = 12.5, and there are two lots of −g sin α.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\sin\\alpha = \\frac{12.5}{2g} = \\frac{25}{4g}",
+     "kind": "math",
+     "why": "Add 2g sin α, divide by 2g, then double top and bottom to clear the decimal.",
+     "mark": ""
+    },
+    {
+     "w": "\\alpha = \\sin^{-1}\\left(\\frac{25}{4g}\\right)",
+     "kind": "math",
+     "why": "Undo sine. Leave g as a letter because the question says \"in terms of g\".",
+     "mark": "A1"
+    }
+   ],
+   "answer": "α = sin⁻¹(25/(4g))",
+   "check": "With g = 9.8, α = 39.6°. Then 20g sin α = 125, which is halfway between 100 and 150, as it should be.",
+   "trap": "Leaving friction pointing up the slope.",
+   "alt": "Add the two parallel equations: (100 + F − 20g sin α) + (150 − F − 20g sin α) = 0, so 250 = 40g sin α.",
+   "verified": "Python: arcsin(25/39.2) = 39.62°, and the two equilibrium equations balance with F = 25"
+  },
+  "11(a)": {
+   "start": "\"The bearing on which it is moving\" is the direction of the velocity, not of the position. So differentiate r first, then put in t = 0.7.",
+   "lines": [
+    {
+     "w": "\\mathbf{r} = 2t^3\\mathbf{i} + (5t^2 - 4t)\\mathbf{j}",
+     "kind": "math",
+     "why": "i is east and j is north. Treat each direction separately.",
+     "mark": ""
+    },
+    {
+     "w": "\\mathbf{v} = \\frac{d\\mathbf{r}}{dt} = 6t^2\\mathbf{i} + (10t - 4)\\mathbf{j}",
+     "kind": "math",
+     "why": "Velocity is the rate of change of position. Differentiate each component.",
+     "mark": "B1"
+    },
+    {
+     "w": "t = 0.7:\\quad 6(0.7)^2 = 2.94,\\qquad 10(0.7) - 4 = 3",
+     "kind": "math",
+     "why": "Put t = 0.7 into each component.",
+     "mark": ""
+    },
+    {
+     "w": "\\mathbf{v} = 2.94\\mathbf{i} + 3\\mathbf{j}",
+     "kind": "math",
+     "why": "So it moves 2.94 east for every 3 north.",
+     "mark": ""
+    },
+    {
+     "w": "Sketch: 3 up (north) and 2.94 across (east). The bearing $\\theta$ is the angle between north and $\\mathbf{v}$.",
+     "kind": "text",
+     "why": "Bearings start at north and turn clockwise.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\theta = \\frac{2.94}{3}",
+     "kind": "math",
+     "why": "Measured from north, the east part is opposite the angle and the north part is next to it.",
+     "mark": ""
+    },
+    {
+     "w": "\\theta = \\tan^{-1}(0.98) = 44.4^\\circ",
+     "kind": "math",
+     "why": "Inverse tan gives the angle from north directly.",
+     "mark": "M1"
+    },
+    {
+     "w": "The bearing is $044^\\circ$ to the nearest degree, as required.",
+     "kind": "text",
+     "why": "A bearing has three figures, so put a 0 in front.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "given: bearing ≈ 044° (44.4°)",
+   "check": "2.94 is slightly less than 3, so the direction is just north of north-east. The bearing should be just under 045°.",
+   "trap": "Using r instead of v. The position tells you where it is, not which way it is going.",
+   "alt": "Find the angle from east first: tan⁻¹(3/2.94) = 45.6°. Then 90° − 45.6° = 44.4°.",
+   "verified": "Python: arctan(2.94/3) = 44.4213°",
+   "dispute": "Misprint in the scheme, answer unaffected. It writes 90 − tan⁻¹(2.94/3), which equals 45.6°. It should be 90 − tan⁻¹(3/2.94) = 44.4°, as its own guidance column (90 − 45.578) shows."
+  },
+  "11(b)": {
+   "start": "Force links to acceleration through F = ma. You have v, so differentiate once more to get a. \"Magnitude\" means finish with Pythagoras.",
+   "lines": [
+    {
+     "w": "\\mathbf{v} = 6t^2\\mathbf{i} + (10t-4)\\mathbf{j}",
+     "kind": "math",
+     "why": "From part (a).",
+     "mark": ""
+    },
+    {
+     "w": "\\mathbf{a} = \\frac{d\\mathbf{v}}{dt} = 12t\\,\\mathbf{i} + 10\\,\\mathbf{j}",
+     "kind": "math",
+     "why": "Acceleration is the rate of change of velocity. The constant −4 disappears.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = 0.7:\\quad \\mathbf{a} = 8.4\\mathbf{i} + 10\\mathbf{j}",
+     "kind": "math",
+     "why": "12 × 0.7 = 8.4. The j part does not depend on t.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\mathbf{F} = m\\mathbf{a} = 0.12(8.4\\mathbf{i} + 10\\mathbf{j}) = 1.008\\mathbf{i} + 1.2\\mathbf{j}",
+     "kind": "math",
+     "why": "Newton's second law. Multiply each component by the mass.",
+     "mark": ""
+    },
+    {
+     "w": "|\\mathbf{F}| = \\sqrt{1.008^2 + 1.2^2}",
+     "kind": "math",
+     "why": "The components are at right angles, so use Pythagoras for the size.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\sqrt{2.456} = 1.57\\ \\text{N (3 s.f.)}",
+     "kind": "math",
+     "why": "Square, add, take the root and round.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "1.57 N (3 s.f.)",
+   "check": "|a| = √(8.4² + 10²) = 13.06, and 0.12 × 13.06 = 1.57. Same answer.",
+   "trap": "Forgetting to multiply by the mass, or finding the size of v instead of a.",
+   "alt": "Find |a| first, then multiply by 0.12.",
+   "verified": "Python: 0.12√(8.4² + 10²) = 1.56718"
+  },
+  "11(c)": {
+   "start": "045° is exactly north-east, so the particle moves east and north at the same rate. Set the i and j components of v equal, then check they are positive.",
+   "lines": [
+    {
+     "w": "6t^2 = 10t - 4",
+     "kind": "math",
+     "why": "On a bearing of 045° the east and north components of the velocity are the same.",
+     "mark": ""
+    },
+    {
+     "w": "6t^2 - 10t + 4 = 0",
+     "kind": "math",
+     "why": "Bring everything to one side so it is a quadratic equal to zero.",
+     "mark": ""
+    },
+    {
+     "w": "3t^2 - 5t + 2 = 0",
+     "kind": "math",
+     "why": "Divide every term by 2 to make it simpler.",
+     "mark": ""
+    },
+    {
+     "w": "(3t - 2)(t - 1) = 0",
+     "kind": "math",
+     "why": "Factorise. Check: 3t × −1 + −2 × t = −5t, and −2 × −1 = 2.",
+     "mark": ""
+    },
+    {
+     "w": "t = \\tfrac23 \\quad\\text{or}\\quad t = 1",
+     "kind": "math",
+     "why": "Set each bracket equal to zero.",
+     "mark": "M1"
+    },
+    {
+     "w": "For both times $6t^2 > 0$, so both components are positive. The particle is moving north-east, not south-west, so both times are valid.",
+     "kind": "text",
+     "why": "Equal negative components would give a bearing of 225°, so this check is needed for the mark.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "t = 2/3 and t = 1",
+   "check": "t = 1: v = 6i + 6j. t = 2/3: v = (8/3)i + (8/3)j. Equal and positive both times.",
+   "trap": "Missing the comment. The second mark is only for the reason.",
+   "alt": "",
+   "verified": "sympy solve gives t = 2/3 and t = 1"
+  },
+  "12(a)(i)": {
+   "start": "Greatest height only involves the vertical motion. At the top the ball is momentarily not rising, so its vertical velocity is 0.",
+   "lines": [
+    {
+     "w": "u_y = 10\\sin 40^\\circ = 6.4279",
+     "kind": "math",
+     "why": "The vertical part of the velocity is opposite the 40° angle, so use sine.",
+     "mark": "B1"
+    },
+    {
+     "w": "Vertically, upwards positive: $u = 6.4279$, $v = 0$, $a = -9.8$.",
+     "kind": "text",
+     "why": "Gravity acts downwards, so the acceleration is negative.",
+     "mark": ""
+    },
+    {
+     "w": "v = u + at:\\quad 0 = 6.4279 - 9.8t",
+     "kind": "math",
+     "why": "This equation links the velocity and time we know about.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{6.4279}{9.8} = 0.65591",
+     "kind": "math",
+     "why": "Add 9.8t to both sides, then divide by 9.8. Keep extra figures.",
+     "mark": "A1"
+    },
+    {
+     "w": "s = ut + \\tfrac12at^2 = 6.4279(0.65591) - 4.9(0.65591)^2",
+     "kind": "math",
+     "why": "Height gained above the throwing point. ½ × 9.8 = 4.9.",
+     "mark": "M1"
+    },
+    {
+     "w": "s = 4.2161 - 2.1080 = 2.1080",
+     "kind": "math",
+     "why": "Work out each term, then subtract.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{height above ground} = 2.108 + 1.5 = 3.61\\ \\text{m (3 s.f.)}",
+     "kind": "math",
+     "why": "The ball started 1.5 m above the ground, so add it on.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "3.61 m (3 s.f.)",
+   "check": "Use v² = u² + 2as: 0 = 6.4279² − 19.6s gives s = 2.108. Same height gained.",
+   "trap": "Stopping at 2.11 m. That is the height above her hand, not above the ground.",
+   "alt": "Use v² = u² + 2as directly, which skips finding t.",
+   "verified": "Python: 3.6080404 m"
+  },
+  "12(a)(ii)": {
+   "start": "\"Vertically above the hoop\" means the ball has gone 6 m across. Use the horizontal motion to find the time, then the vertical motion to find the height.",
+   "lines": [
+    {
+     "w": "u_x = 10\\cos 40^\\circ = 7.6604",
+     "kind": "math",
+     "why": "The horizontal part of the velocity is next to the 40° angle, so use cosine.",
+     "mark": "B1"
+    },
+    {
+     "w": "6 = 7.6604\\,t",
+     "kind": "math",
+     "why": "No horizontal force acts, so the horizontal speed stays the same and distance = speed × time.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{6}{7.6604} = 0.78324",
+     "kind": "math",
+     "why": "Divide both sides by 7.6604.",
+     "mark": "A1"
+    },
+    {
+     "w": "s = 6.4279(0.78324) - 4.9(0.78324)^2",
+     "kind": "math",
+     "why": "Vertical motion with the same time: s = ut + ½at² with u = 10 sin 40° and a = −9.8.",
+     "mark": ""
+    },
+    {
+     "w": "s = 5.0346 - 3.0060 = 2.0286",
+     "kind": "math",
+     "why": "This is the height above the throwing point.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{height above ground} = 2.0286 + 1.5 = 3.5286",
+     "kind": "math",
+     "why": "The throw starts 1.5 m above the ground.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{distance above hoop} = 3.5286 - 2.5 = 1.03\\ \\text{m (3 s.f.)}",
+     "kind": "math",
+     "why": "The hoop is 2.5 m above the ground, so subtract.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "1.03 m (3 s.f.)",
+   "check": "The hoop is 1 m above her hand, so the gap is 2.0286 − 1 = 1.0286.",
+   "trap": "Answering 2.03 m or 3.53 m. The question wants the gap between ball and hoop.",
+   "alt": "",
+   "verified": "Python: 1.0285862 m"
+  },
+  "12(b)": {
+   "start": "The ball must be at the hoop: 6 m across and 2.5 − 1.5 = 1 m up from her hand. U and the time are both unknown, so write two equations and remove t.",
+   "lines": [
+    {
+     "w": "\\text{Horizontally: } 6 = (U\\cos40^\\circ)\\,t",
+     "kind": "math",
+     "why": "Constant horizontal speed, so distance = speed × time.",
+     "mark": ""
+    },
+    {
+     "w": "t = \\frac{6}{U\\cos40^\\circ}",
+     "kind": "math",
+     "why": "Make t the subject, ready to substitute.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Vertically: } 1 = (U\\sin40^\\circ)\\,t - 4.9t^2",
+     "kind": "math",
+     "why": "s = ut + ½at² with s = 1, because the hoop is 1 m above her hand.",
+     "mark": ""
+    },
+    {
+     "w": "1 = U\\sin40^\\circ\\times\\frac{6}{U\\cos40^\\circ} - 4.9\\left(\\frac{6}{U\\cos40^\\circ}\\right)^2",
+     "kind": "math",
+     "why": "Replace t in both places.",
+     "mark": ""
+    },
+    {
+     "w": "1 = 6\\tan40^\\circ - \\frac{4.9\\times36}{U^2\\cos^240^\\circ}",
+     "kind": "math",
+     "why": "U cancels in the first term and sin ÷ cos = tan. In the second, square the top and the whole of the bottom.",
+     "mark": "M1"
+    },
+    {
+     "w": "1 = 5.0346 - \\frac{300.60}{U^2}",
+     "kind": "math",
+     "why": "6 tan 40° = 5.0346, and 176.4 ÷ cos²40° = 300.60.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{300.60}{U^2} = 4.0346",
+     "kind": "math",
+     "why": "Add the fraction to both sides, then subtract 1.",
+     "mark": ""
+    },
+    {
+     "w": "U^2 = \\frac{300.60}{4.0346} = 74.506",
+     "kind": "math",
+     "why": "Multiply both sides by U², then divide by 4.0346.",
+     "mark": "M1"
+    },
+    {
+     "w": "U = 8.63\\ \\text{(3 s.f.)}",
+     "kind": "math",
+     "why": "Take the positive square root, because U is a speed.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "U = 8.63 (3 s.f.)",
+   "check": "At U = 10 the ball passed 1.03 m too high, so U should be a little less than 10. It is.",
+   "trap": "Using 2.5 for the height risen. The ball starts at 1.5 m, so it only rises 1 m.",
+   "alt": "Use y = x tan θ − gx²sec²θ/(2U²) from memory with x = 6 and y = 1.",
+   "verified": "Python: U² = 74.5059, U = 8.631677"
+  },
+  "12(c)": {
+   "start": "Give a judgement and one reason tied to the netball. Look at the assumptions listed: particle, point hoop, exact speed and angle.",
+   "lines": [
+    {
+     "w": "It is not very appropriate, because it ignores air resistance. A real netball would slow down and fall short of the predicted path.",
+     "kind": "text",
+     "why": "State how suitable the model is, name what it leaves out, and say what effect that has.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "Not very appropriate: it ignores air resistance, which would make the real ball fall short.",
+   "check": "Ask yourself: have I given a judgement and a reason?",
+   "trap": "Naming \"air resistance\" on its own without saying what it does to the ball.",
+   "alt": "Other valid reasons: she cannot throw at an exact speed and angle, or the hoop is a ring with some width rather than a point.",
+   "verified": "reasoning: matches one of the scheme’s accepted types of comment"
+  },
+  "12(d)": {
+   "start": "Take one assumption that is unrealistic and say what you would put in its place.",
+   "lines": [
+    {
+     "w": "Include air resistance, by adding a force on the ball that acts against its motion.",
+     "kind": "text",
+     "why": "This replaces the particle assumption with something closer to a real, large, light ball.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "Include air resistance acting on the ball.",
+   "check": "It should be a change to the model, not a change to how the girl throws.",
+   "trap": "Repeating the criticism from (c) without giving a change.",
+   "alt": "Model the hoop as a line of points with width, or let the speed and angle take a range of values.",
+   "verified": "reasoning: matches one of the scheme’s accepted improvements"
+  },
+  "13(a)": {
+   "start": "Two particles joined by a string need one F = ma equation each. First turn the inverse tans into exact sines and cosines, then find the friction on A.",
+   "lines": [
+    {
+     "w": "\\tan\\alpha = \\tfrac34 \\Rightarrow \\sin\\alpha = \\tfrac35,\\ \\cos\\alpha = \\tfrac45",
+     "kind": "math",
+     "why": "Draw a right-angled triangle with sides 3 and 4. Its hypotenuse is 5.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\beta = \\tfrac43 \\Rightarrow \\sin\\beta = \\tfrac45,\\ \\cos\\beta = \\tfrac35",
+     "kind": "math",
+     "why": "The same 3-4-5 triangle with the other angle. β is the slope that B is on.",
+     "mark": ""
+    },
+    {
+     "w": "For $A$: weight $mg$ down, reaction $R$ at right angles to the slope, tension $T$ up the slope, friction $F$ down the slope.",
+     "kind": "text",
+     "why": "A moves up towards the pulley, so friction acts down the slope, against the motion.",
+     "mark": ""
+    },
+    {
+     "w": "R = mg\\cos\\alpha = \\tfrac45mg",
+     "kind": "math",
+     "why": "A does not move at right angles to the slope, so those forces balance.",
+     "mark": "B1"
+    },
+    {
+     "w": "F = \\mu R = \\tfrac13\\times\\tfrac45mg = \\tfrac{4}{15}mg",
+     "kind": "math",
+     "why": "A is sliding, so friction takes its full value μR.",
+     "mark": "B1"
+    },
+    {
+     "w": "A:\\quad T - F - mg\\sin\\alpha = ma",
+     "kind": "math",
+     "why": "F = ma up the slope, the direction A moves. Friction and the weight component pull back.",
+     "mark": ""
+    },
+    {
+     "w": "T - \\tfrac{4}{15}mg - \\tfrac35mg = ma",
+     "kind": "math",
+     "why": "Put in the friction and sin α.",
+     "mark": ""
+    },
+    {
+     "w": "T - \\tfrac{13}{15}mg = ma \\quad (1)",
+     "kind": "math",
+     "why": "3/5 = 9/15, and 4/15 + 9/15 = 13/15.",
+     "mark": ""
+    },
+    {
+     "w": "B:\\quad 4mg\\sin\\beta - T = 4ma",
+     "kind": "math",
+     "why": "B moves down its slope, so that is positive. Its slope is smooth, so there is no friction.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac{16}{5}mg - T = 4ma \\quad (2)",
+     "kind": "math",
+     "why": "4 × 4/5 = 16/5. The string is taut and does not stretch, so T and a match those for A.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\tfrac{16}{5}mg - \\tfrac{13}{15}mg = 5ma",
+     "kind": "math",
+     "why": "Add (1) and (2). The T terms cancel.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac{48}{15}mg - \\tfrac{13}{15}mg = \\tfrac{35}{15}mg = \\tfrac73mg",
+     "kind": "math",
+     "why": "Use a common denominator: 16/5 = 48/15.",
+     "mark": ""
+    },
+    {
+     "w": "5ma = \\tfrac73mg \\Rightarrow 5a = \\tfrac73g",
+     "kind": "math",
+     "why": "m is in every term and is not zero, so divide by it.",
+     "mark": ""
+    },
+    {
+     "w": "a = \\tfrac{7g}{15}\\ \\text{m s}^{-2}",
+     "kind": "math",
+     "why": "Divide by 5. It is positive, so A does move towards the pulley. This is the given answer.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "given: a = 7g/15 m/s²",
+   "check": "Find T from (1): 7/15 + 13/15 = 20/15, so T = (4/3)mg. In (2): 16/5 − 4/3 = 28/15 = 4 × 7/15. It works.",
+   "trap": "Using the same angle for both slopes. A is on the 3/4 slope, B on the 4/3 slope.",
+   "alt": "Treat the string and both particles as one system of mass 5m: driving force 16mg/5 minus resistance 13mg/15.",
+   "verified": "sympy: solving the two equations gives a = 7g/15, T = 4mg/3"
+  },
+  "13(b)": {
+   "start": "You know the start speed, the final speed and the acceleration, and you want distance. No time is mentioned, so use v² = u² + 2as.",
+   "lines": [
+    {
+     "w": "u = 0,\\quad v = \\sqrt{\\tfrac{7g}{30}},\\quad a = \\tfrac{7g}{15}",
+     "kind": "math",
+     "why": "A is released from rest, and a is constant, from part (a).",
+     "mark": ""
+    },
+    {
+     "w": "v^2 = u^2 + 2as",
+     "kind": "math",
+     "why": "Given in the booklet. It is the one without t.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{7g}{30} = 0^2 + 2\\times\\frac{7g}{15}\\times s",
+     "kind": "math",
+     "why": "Squaring v removes the square root.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\frac{7g}{30} = \\frac{14g}{15}\\,s",
+     "kind": "math",
+     "why": "2 × 7 = 14.",
+     "mark": ""
+    },
+    {
+     "w": "s = \\frac{7g}{30}\\times\\frac{15}{14g}",
+     "kind": "math",
+     "why": "Divide by 14g/15, which means multiply by its reciprocal.",
+     "mark": ""
+    },
+    {
+     "w": "s = \\frac{105g}{420g} = \\frac14\\ \\text{m}",
+     "kind": "math",
+     "why": "g cancels, and 105 goes into 420 four times. This is the given answer.",
+     "mark": "E1"
+    }
+   ],
+   "answer": "given: distance = 1/4 m",
+   "check": "Work backwards: 2 × 7g/15 × ¼ = 7g/30, which is v².",
+   "trap": "Writing the answer without the substitution line. In a \"show that\" the working is what earns the marks.",
+   "alt": "Start with s = ¼ and show v² = 2 × (7g/15) × ¼ = 7g/30.",
+   "verified": "sympy fraction check: (7/30) ÷ (14/15) = 1/4"
+  },
+  "14": {
+   "start": "\"Limiting equilibrium\" means friction is at its maximum at both ends, and everything balances. Draw all the forces, find the contact forces by resolving, then take moments to bring in x.",
+   "lines": [
+    {
+     "w": "Diagram: at $A$, reaction $R_G$ up and friction $F_G$ towards the wall. At $B$, reaction $R_W$ away from the wall and friction $F_W$ up.",
+     "kind": "text",
+     "why": "The foot would slip away from the wall and the top would slip down, so friction acts the other way at each end.",
+     "mark": "B1"
+    },
+    {
+     "w": "Weights: $35g$ at the midpoint, 3.5 m from $A$, and $70g$ at $C$, $x$ m from $A$.",
+     "kind": "text",
+     "why": "The ladder is uniform, so its weight acts at the middle.",
+     "mark": ""
+    },
+    {
+     "w": "F_G = \\tfrac12R_G,\\qquad F_W = \\tfrac13R_W",
+     "kind": "math",
+     "why": "Friction is limiting at both ends, so F = μR at each.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Horizontally: } F_G = R_W",
+     "kind": "math",
+     "why": "These are the only two horizontal forces, so they must balance.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Vertically: } R_G + F_W = 35g + 70g = 105g",
+     "kind": "math",
+     "why": "Two forces up balance two weights down.",
+     "mark": "B1"
+    },
+    {
+     "w": "R_G = 2F_G = 2R_W",
+     "kind": "math",
+     "why": "Rearrange the ground friction law, then use F_G = R_W. Now everything can be written with R_W.",
+     "mark": ""
+    },
+    {
+     "w": "2R_W + \\tfrac13R_W = 105g",
+     "kind": "math",
+     "why": "Replace R_G and F_W in the vertical equation, leaving one unknown.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac73R_W = 105g",
+     "kind": "math",
+     "why": "2 = 6/3, and 6/3 + 1/3 = 7/3.",
+     "mark": ""
+    },
+    {
+     "w": "R_W = 105g\\times\\tfrac37 = 45g",
+     "kind": "math",
+     "why": "Dividing by 7/3 is multiplying by 3/7.",
+     "mark": ""
+    },
+    {
+     "w": "F_W = \\tfrac13(45g) = 15g",
+     "kind": "math",
+     "why": "Use the wall friction law.",
+     "mark": "B1"
+    },
+    {
+     "w": "Take moments about $A$.",
+     "kind": "text",
+     "why": "R_G and F_G both act at A, so they have no turning effect about A and drop out.",
+     "mark": ""
+    },
+    {
+     "w": "35g(3.5\\cos45^\\circ) + 70g(x\\cos45^\\circ) = 45g(7\\sin45^\\circ) + 15g(7\\cos45^\\circ)",
+     "kind": "math",
+     "why": "Clockwise = anticlockwise. Vertical forces use horizontal distances (cos). R_W is horizontal, so it uses the height (sin).",
+     "mark": "M1"
+    },
+    {
+     "w": "35(3.5) + 70x = 45(7) + 15(7)",
+     "kind": "math",
+     "why": "sin 45° = cos 45°, so divide every term by g cos 45°.",
+     "mark": "A1"
+    },
+    {
+     "w": "122.5 + 70x = 315 + 105 = 420",
+     "kind": "math",
+     "why": "Work out each product.",
+     "mark": ""
+    },
+    {
+     "w": "70x = 297.5",
+     "kind": "math",
+     "why": "Subtract 122.5 from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "x = 4.25",
+     "kind": "math",
+     "why": "Divide by 70.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x = 4.25",
+   "check": "Take moments about B with R_G = 90g, F_G = 45g: 90(7) = 45(7) + 35(3.5) + 70(7 − 4.25) gives 630 = 630.",
+   "trap": "Forgetting the friction force at the wall. The wall is rough, so it helps hold the ladder up.",
+   "alt": "Take moments about B instead, using R_G = 90g and F_G = 45g.",
+   "verified": "sympy: 122.5 + 70x = 420 gives x = 4.25; moments about B also balance"
+  }
+ }
+}

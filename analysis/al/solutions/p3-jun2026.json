@@ -1,0 +1,1702 @@
+{
+ "paper": 3,
+ "slug": "jun2026",
+ "solutions": {
+  "1(a)": {
+   "start": "The length between two points is the longest side of a right-angled triangle. Find how far apart the x-values are and how far apart the y-values are, then use Pythagoras.",
+   "lines": [
+    {
+     "w": "AB = \\sqrt{(3-(-2))^2 + (-1-11)^2}",
+     "kind": "math",
+     "why": "Pythagoras with the differences in x and y. Put brackets round negatives.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\sqrt{5^2 + (-12)^2}",
+     "kind": "math",
+     "why": "3 − (−2) = 3 + 2 = 5, and −1 − 11 = −12.",
+     "mark": ""
+    },
+    {
+     "w": "= \\sqrt{25 + 144} = \\sqrt{169}",
+     "kind": "math",
+     "why": "Squaring −12 gives +144.",
+     "mark": ""
+    },
+    {
+     "w": "= 13",
+     "kind": "math",
+     "why": "169 is a square number, so finish it. Take the positive root, since it is a length.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "13",
+   "check": "5, 12, 13 is a well-known right-angled triangle.",
+   "trap": "Stopping at √169. The scheme does not accept it.",
+   "alt": "",
+   "verified": "Python: sqrt(25 + 144) = 13"
+  },
+  "1(b)": {
+   "start": "The midpoint is halfway, so average the two x-values and average the two y-values.",
+   "lines": [
+    {
+     "w": "C = \\left(\\frac{3+(-2)}{2},\\ \\frac{-1+11}{2}\\right)",
+     "kind": "math",
+     "why": "Add the two values and divide by 2, once for x and once for y.",
+     "mark": "M1"
+    },
+    {
+     "w": "= \\left(\\frac12,\\ \\frac{10}{2}\\right)",
+     "kind": "math",
+     "why": "3 − 2 = 1 and −1 + 11 = 10.",
+     "mark": ""
+    },
+    {
+     "w": "= \\left(\\frac12,\\ 5\\right)",
+     "kind": "math",
+     "why": "Simplify fully. The scheme does not accept 10/2.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "C(1/2, 5)",
+   "check": "From A to C: x changes by −2.5, y by +6. From C to B: x changes by −2.5, y by +6. The same, so C is halfway.",
+   "trap": "Subtracting instead of adding. That gives half the difference, not the middle.",
+   "alt": "",
+   "verified": "Python: means are 0.5 and 5"
+  },
+  "2(a)(i)": {
+   "start": "Range means the possible outputs. The rule is already in completed square form, so look at how small the square can be.",
+   "lines": [
+    {
+     "w": "For $x<4$, $x-4$ is negative and never zero, so $(x-4)^2>0$.",
+     "kind": "text",
+     "why": "The square would be 0 only at x = 4, and 4 is not in the domain.",
+     "mark": ""
+    },
+    {
+     "w": "f(x) > 2",
+     "kind": "math",
+     "why": "Add 2 to both sides. Use >, because 2 is never reached.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "f(x) > 2",
+   "check": "f(3.9) = 2.01 and f(0) = 18. Outputs get close to 2 but stay above it.",
+   "trap": "Writing ≥ 2. The value 2 needs x = 4, which is not allowed.",
+   "alt": "",
+   "verified": "Python: f(3.999) = 2.000001, and f grows as x decreases"
+  },
+  "2(a)(ii)": {
+   "start": "To reverse a function, write y = f(x), make x the subject, then swap the letters. The domain x < 4 will decide which square root to keep.",
+   "lines": [
+    {
+     "w": "y = (x-4)^2 + 2",
+     "kind": "math",
+     "why": "Call the output y. We want to work back from y to x.",
+     "mark": ""
+    },
+    {
+     "w": "y - 2 = (x-4)^2",
+     "kind": "math",
+     "why": "The last thing done was + 2, so undo it first.",
+     "mark": ""
+    },
+    {
+     "w": "x - 4 = \\pm\\sqrt{y-2}",
+     "kind": "math",
+     "why": "Undo the square. A square root has two possible signs.",
+     "mark": ""
+    },
+    {
+     "w": "x = 4 \\pm\\sqrt{y-2}",
+     "kind": "math",
+     "why": "Add 4 to both sides.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = 4 - \\sqrt{y-2}",
+     "kind": "math",
+     "why": "The domain is x < 4, so we must subtract the root. Adding it would give x > 4.",
+     "mark": ""
+    },
+    {
+     "w": "f^{-1}(x) = 4 - \\sqrt{x-2}",
+     "kind": "math",
+     "why": "Swap y for x, because the answer must be a function of x.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "f⁻¹(x) = 4 − √(x − 2)",
+   "check": "f(1) = 9 + 2 = 11, and f⁻¹(11) = 4 − √9 = 1. It goes back to the start.",
+   "trap": "Keeping ± or choosing +. Only the minus sign gives values below 4.",
+   "alt": "Swap x and y at the start: x = (y − 4)² + 2, then make y the subject.",
+   "verified": "Python: f⁻¹(f(x)) = x for x = 1, −3, 3.5"
+  },
+  "2(a)(iii)": {
+   "start": "An inverse swaps inputs and outputs. So the outputs of f⁻¹ are the inputs of f, and the question gives those: x < 4.",
+   "lines": [
+    {
+     "w": "f^{-1}(x) < 4",
+     "kind": "math",
+     "why": "The range of the inverse is the domain of f. Write it with f⁻¹(x), not x, because it describes outputs.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "f⁻¹(x) < 4",
+   "check": "f⁻¹(x) = 4 − √(x − 2) is 4 minus something positive (as x > 2), so it is always below 4.",
+   "trap": "Writing x < 4. That describes inputs, and scores 0.",
+   "alt": "",
+   "verified": "reasoning: 4 − √(x − 2) < 4 for all x > 2"
+  },
+  "2(a)(iv)": {
+   "start": "This is a fact to recall. Name the transformation and give the line.",
+   "lines": [
+    {
+     "w": "Each graph is the reflection of the other in the line $y=x$.",
+     "kind": "text",
+     "why": "An inverse swaps the x and y coordinates of every point, and that is what this reflection does.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Each graph is the reflection of the other in the line y = x.",
+   "check": "(1, 11) is on y = f(x) and (11, 1) is on y = f⁻¹(x). They are mirror images in y = x.",
+   "trap": "Saying \"symmetrical\" instead of \"reflection\". The scheme gives that 0.",
+   "alt": "",
+   "verified": "Python: point (1, 11) on f and (11, 1) on f⁻¹"
+  },
+  "2(b)": {
+   "start": "Compare the two rules piece by piece. The x has become 3x, and the number at the end has gone from 2 to 6.",
+   "lines": [
+    {
+     "w": "f(3x) = (3x-4)^2 + 2",
+     "kind": "math",
+     "why": "Replacing x by 3x turns (x − 4)² into (3x − 4)². This change is inside the bracket, so it acts on x.",
+     "mark": ""
+    },
+    {
+     "w": "f(3x) + 4 = (3x-4)^2 + 6",
+     "kind": "math",
+     "why": "2 + 4 = 6. This change is outside the function, so it acts on y.",
+     "mark": ""
+    },
+    {
+     "w": "The two transformations are a stretch and a translation.",
+     "kind": "text",
+     "why": "Multiplying x is a stretch. Adding a number to y is a translation.",
+     "mark": "M1"
+    },
+    {
+     "w": "Stretch, scale factor $\\frac13$, parallel to the $x$-axis.",
+     "kind": "text",
+     "why": "Changing x to 3x makes each point three times closer to the y-axis, so the factor is 1/3, not 3.",
+     "mark": "A1"
+    },
+    {
+     "w": "Translation by the vector $\\begin{pmatrix}0\\\\4\\end{pmatrix}$.",
+     "kind": "text",
+     "why": "Nothing moves sideways, and every point goes up by 4. A vector is the safest way to say this.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Stretch with scale factor 1/3 parallel to the x-axis, and a translation by the vector (0, 4). Either order works.",
+   "check": "The lowest point (4, 2) goes to (4/3, 2), then to (4/3, 6). Put x = 4/3 in the new rule: (4 − 4)² + 6 = 6.",
+   "trap": "Giving scale factor 3, or loose words like \"squash\" or \"up\". The wording is marked strictly.",
+   "alt": "",
+   "verified": "sympy: f(3x) + 4 expands to the same as (3x − 4)² + 6"
+  },
+  "3(a)": {
+   "start": "Look at the diagram: there are four strips of width 0.25. The lower rectangles stop at the curve on their left side, and the taller ones reach the curve on their right side.",
+   "lines": [
+    {
+     "w": "y_0=\\log_2 3 = 1.58496,\\quad y_1=\\log_2 3.5 = 1.80735,\\quad y_2=\\log_2 4 = 2",
+     "kind": "math",
+     "why": "Put x = 0, 0.25 and 0.5 into 2x + 3, then take log base 2.",
+     "mark": ""
+    },
+    {
+     "w": "y_3=\\log_2 4.5 = 2.16993,\\quad y_4=\\log_2 5 = 2.32193",
+     "kind": "math",
+     "why": "Put in x = 0.75 and x = 1.",
+     "mark": ""
+    },
+    {
+     "w": "The curve is increasing, so left-hand heights give rectangles below it and right-hand heights give rectangles above it.",
+     "kind": "text",
+     "why": "This tells you which four heights go with which bound.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Lower} = 0.25(1.58496 + 1.80735 + 2 + 2.16993)",
+     "kind": "math",
+     "why": "Each area is 0.25 × height. Take 0.25 out as a common factor. Use the heights at 0, 0.25, 0.5 and 0.75.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 0.25 \\times 7.56224 = 1.89",
+     "kind": "math",
+     "why": "Add, multiply, then round to 3 significant figures.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Upper} = 0.25(1.80735 + 2 + 2.16993 + 2.32193)",
+     "kind": "math",
+     "why": "Now use the heights at 0.25, 0.5, 0.75 and 1.",
+     "mark": ""
+    },
+    {
+     "w": "= 0.25 \\times 8.29921 = 2.07",
+     "kind": "math",
+     "why": "The unrounded value is 2.0748.",
+     "mark": ""
+    },
+    {
+     "w": "So $1.89 < \\int_0^1 \\log_2(2x+3)\\,dx < 2.07$ to 3 s.f.",
+     "kind": "text",
+     "why": "State both bounds clearly.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "Lower bound 1.89, upper bound 2.07 (3 s.f.)",
+   "check": "The true value is 1.985, which lies between the two bounds.",
+   "trap": "Writing down the two answers without the sums. That earns only 1 mark.",
+   "alt": "",
+   "verified": "Python: 1.890561 and 2.074802. The scheme also takes 2.08, because rounding an upper bound up keeps it safely above."
+  },
+  "3(b)": {
+   "start": "The method is named, but the number of strips has changed to 5. Ignore the diagram and work out a new width and six new heights.",
+   "lines": [
+    {
+     "w": "h = \\frac{1-0}{5} = 0.2",
+     "kind": "math",
+     "why": "Strip width = length of the interval ÷ number of strips.",
+     "mark": ""
+    },
+    {
+     "w": "x:\\ 0,\\ 0.2,\\ 0.4,\\ 0.6,\\ 0.8,\\ 1",
+     "kind": "math",
+     "why": "Start at 0 and add 0.2 each time. Five strips have six edges.",
+     "mark": ""
+    },
+    {
+     "w": "2x+3:\\ 3,\\ 3.4,\\ 3.8,\\ 4.2,\\ 4.6,\\ 5",
+     "kind": "math",
+     "why": "Work out the inside of the log first.",
+     "mark": ""
+    },
+    {
+     "w": "y:\\ 1.58496,\\ 1.76553,\\ 1.92600,\\ 2.07039,\\ 2.20163,\\ 2.32193",
+     "kind": "math",
+     "why": "Take log base 2 of each value.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Area} \\approx \\tfrac12(0.2)\\,\\{\\dots\\}",
+     "kind": "math",
+     "why": "The booklet formula starts with ½h.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\{\\dots\\} = (1.58496 + 2.32193) + 2(1.76553 + 1.92600 + 2.07039 + 2.20163)",
+     "kind": "math",
+     "why": "First and last heights once, the four middle heights doubled.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 3.90689 + 2(7.96355) = 19.83399",
+     "kind": "math",
+     "why": "Add inside each bracket, double the second one, then add.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Area} \\approx 0.1 \\times 19.83399 = 1.98 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "The unrounded value is 1.98340.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "1.98 (3 s.f.)",
+   "check": "It should lie between the bounds in (a), 1.89 and 2.07. It does.",
+   "trap": "Using 4 strips because the diagram has 4. It also rounds to 1.98, but earns only 1 mark.",
+   "alt": "",
+   "verified": "Python: 1.9834005"
+  },
+  "3(c)": {
+   "start": "Look at the shape of the curve. Imagine joining two points on it with a straight line: is that line above or below the curve?",
+   "lines": [
+    {
+     "w": "It is an under-estimate. The curve is concave (its gradient is decreasing), so the straight top of each trapezium lies below the curve.",
+     "kind": "text",
+     "why": "Each trapezium misses a thin piece between its top and the curve, so the total is too small.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "Under-estimate, because the tops of the trapezia lie below the curve.",
+   "check": "The calculator value is 1.98468, which is larger than 1.98340.",
+   "trap": "Saying \"under-estimate\" with no reason, or calling the curve a \"line\".",
+   "alt": "",
+   "verified": "Python: trapezium 1.98340 is less than the true value 1.98468"
+  },
+  "4": {
+   "start": "\"Normal\" means the line at right angles to the curve. You need a gradient, so differentiate, put in x = 2, and take the negative reciprocal. \"Detailed reasoning\" means the derivative must be written out.",
+   "lines": [
+    {
+     "w": "y = 2x^3 - 6x^2 + 4x - 8x^{-1}",
+     "kind": "math",
+     "why": "Write 8/x as a power of x so the power rule works on it.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dy}{dx} = 6x^2 - 12x + 4 + 8x^{-2}",
+     "kind": "math",
+     "why": "Multiply by the power, then reduce it by 1. For the last term −8 × −1 = +8 and −1 − 1 = −2.",
+     "mark": "M1"
+    },
+    {
+     "w": "x = 2:\\quad \\frac{dy}{dx} = 6(4) - 12(2) + 4 + \\frac{8}{4}",
+     "kind": "math",
+     "why": "Put in x = 2. x⁻² means 1/x², which is ¼ here.",
+     "mark": ""
+    },
+    {
+     "w": "= 24 - 24 + 4 + 2 = 6",
+     "kind": "math",
+     "why": "This is the gradient of the curve, and of the tangent, at the point.",
+     "mark": "A1"
+    },
+    {
+     "w": "m_N = -\\frac16",
+     "kind": "math",
+     "why": "The normal is perpendicular to the tangent, so the gradients multiply to −1.",
+     "mark": "A1FT"
+    },
+    {
+     "w": "y - (-4) = -\\frac16(x - 2)",
+     "kind": "math",
+     "why": "Use y − y₁ = m(x − x₁) with the point (2, −4).",
+     "mark": "M1"
+    },
+    {
+     "w": "y + 4 = -\\frac16(x-2)",
+     "kind": "math",
+     "why": "Subtracting −4 is adding 4.",
+     "mark": ""
+    },
+    {
+     "w": "6y + 24 = -(x - 2)",
+     "kind": "math",
+     "why": "Multiply both sides by 6 to clear the fraction. Remember 6 × 4 = 24.",
+     "mark": ""
+    },
+    {
+     "w": "6y + 24 = -x + 2",
+     "kind": "math",
+     "why": "Take the minus through the bracket: −1 × −2 = +2.",
+     "mark": ""
+    },
+    {
+     "w": "x + 6y + 22 = 0",
+     "kind": "math",
+     "why": "Add x and subtract 2 on both sides. All three numbers are integers, as asked.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x + 6y + 22 = 0",
+   "check": "Put (2, −4) into the answer: 2 − 24 + 22 = 0. The point is on the line.",
+   "trap": "Giving the tangent, or leaving the answer without \"= 0\".",
+   "alt": "Use y = mx + c with m = −1/6: −4 = −1/3 + c, so c = −11/3. Then multiply by 6.",
+   "verified": "sympy: dy/dx = 6 at x = 2, y(2) = −4, and the line passes through (2, −4)"
+  },
+  "5(a)": {
+   "start": "The patch keeps growing but slows down. Ask what happens to the formula when t is very large.",
+   "lines": [
+    {
+     "w": "As $t$ gets very large, $e^{-0.3t}$ gets closer and closer to 0.",
+     "kind": "text",
+     "why": "A negative power means 1 over a huge number.",
+     "mark": ""
+    },
+    {
+     "w": "r \\to 10(1 - 0) = 10\\ \\text{m}",
+     "kind": "math",
+     "why": "Replace the exponential by its limiting value, 0.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "10 m",
+   "check": "At t = 20, r = 10(1 − e⁻⁶) = 9.98, which is very near 10.",
+   "trap": "Writing 9.99. The limit itself is 10.",
+   "alt": "",
+   "verified": "Python: r(20) = 9.975, r(50) = 9.999997"
+  },
+  "5(b)": {
+   "start": "You are given r and want t, which is in a power. Get the exponential alone first, then use ln to bring the power down.",
+   "lines": [
+    {
+     "w": "10(1 - e^{-0.3t}) = 6",
+     "kind": "math",
+     "why": "Put r = 6 into the model.",
+     "mark": ""
+    },
+    {
+     "w": "1 - e^{-0.3t} = 0.6",
+     "kind": "math",
+     "why": "Divide both sides by 10.",
+     "mark": ""
+    },
+    {
+     "w": "e^{-0.3t} = 1 - 0.6 = 0.4",
+     "kind": "math",
+     "why": "Add the exponential to both sides and subtract 0.6.",
+     "mark": "M1"
+    },
+    {
+     "w": "-0.3t = \\ln 0.4",
+     "kind": "math",
+     "why": "Take ln of both sides. ln undoes e, leaving the power.",
+     "mark": "M1"
+    },
+    {
+     "w": "t = \\frac{\\ln 0.4}{-0.3} = \\frac{-0.91629}{-0.3}",
+     "kind": "math",
+     "why": "Divide by −0.3. ln 0.4 is negative because 0.4 is less than 1.",
+     "mark": ""
+    },
+    {
+     "w": "t = 3.05 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Negative ÷ negative is positive, as a time must be. The unrounded value is 3.0543 hours.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "t = 3.05 (3 s.f.)",
+   "check": "r(3.0543) = 10(1 − e^(−0.91629)) = 10(1 − 0.4) = 6.",
+   "trap": "Trying ln(1 − e^(−0.3t)). You cannot split the log of a subtraction.",
+   "alt": "",
+   "verified": "Python: t = 3.054302"
+  },
+  "5(c)": {
+   "start": "\"Rate at which the area is increasing\" is dA/dt. You know how r changes with t, and how A depends on r. The chain rule joins them.",
+   "lines": [
+    {
+     "w": "\\frac{dA}{dt} = \\frac{dA}{dr}\\times\\frac{dr}{dt}",
+     "kind": "math",
+     "why": "The chain rule. The dr parts match up, leaving dA over dt.",
+     "mark": ""
+    },
+    {
+     "w": "A = \\pi r^2 \\Rightarrow \\frac{dA}{dr} = 2\\pi r",
+     "kind": "math",
+     "why": "The patch is a circle. π is just a number, so only r² is differentiated.",
+     "mark": ""
+    },
+    {
+     "w": "r = 6:\\quad \\frac{dA}{dr} = 12\\pi",
+     "kind": "math",
+     "why": "Put in r = 6.",
+     "mark": "B1*"
+    },
+    {
+     "w": "r = 10 - 10e^{-0.3t}",
+     "kind": "math",
+     "why": "Multiply out the bracket so it is easy to differentiate.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dr}{dt} = -10\\times(-0.3)e^{-0.3t} = 3e^{-0.3t}",
+     "kind": "math",
+     "why": "The 10 disappears. e^{kt} differentiates to k e^{kt}, with k = −0.3.",
+     "mark": "M1*"
+    },
+    {
+     "w": "e^{-0.3t} = 0.4 \\Rightarrow \\frac{dr}{dt} = 3\\times0.4 = 1.2",
+     "kind": "math",
+     "why": "We found this value in part (b) for r = 6. Using it avoids rounding.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{dA}{dt} = 12\\pi\\times1.2 = 14.4\\pi",
+     "kind": "math",
+     "why": "Multiply the two rates.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "= 45\\ \\text{m}^2\\text{ per hour (2 s.f.)}",
+     "kind": "math",
+     "why": "14.4π = 45.24, and the question asks for 2 significant figures.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "45 m² per hour (2 s.f.)",
+   "check": "Estimate from the model: the area at t = 3.0543 and at t = 3.0643 differs by about 0.45, so the rate is about 45.",
+   "trap": "Writing dA/dt = 2πr. That is dA/dr, and it loses the B mark.",
+   "alt": "Write A = 100π(1 − e^(−0.3t))². Then dA/dt = 60πe^(−0.3t)(1 − e^(−0.3t)) = 60π(0.4)(0.6) = 14.4π.",
+   "verified": "Python: 14.4π = 45.2389"
+  },
+  "6(a)": {
+   "start": "The bottom has a single factor (2 + x) and a repeated factor (1 − 2x)². A repeated factor needs two fractions, so there are three constants to find.",
+   "lines": [
+    {
+     "w": "\\frac{5-35x}{(2+x)(1-2x)^2} = \\frac{A}{2+x} + \\frac{B}{1-2x} + \\frac{C}{(1-2x)^2}",
+     "kind": "math",
+     "why": "One fraction for 2 + x, and one for each power of 1 − 2x.",
+     "mark": "B1*"
+    },
+    {
+     "w": "5 - 35x = A(1-2x)^2 + B(1-2x)(2+x) + C(2+x)",
+     "kind": "math",
+     "why": "Multiply every term by (2 + x)(1 − 2x)². Each constant keeps the factors its own fraction was missing.",
+     "mark": ""
+    },
+    {
+     "w": "x = \\tfrac12:\\quad 5 - \\tfrac{35}{2} = C\\left(\\tfrac52\\right)",
+     "kind": "math",
+     "why": "x = ½ makes 1 − 2x zero, so the A and B terms vanish.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "-\\tfrac{25}{2} = \\tfrac52C \\Rightarrow C = -5",
+     "kind": "math",
+     "why": "5 − 17.5 = −12.5. Divide by 2.5.",
+     "mark": "A1"
+    },
+    {
+     "w": "x = -2:\\quad 5 + 70 = A(1+4)^2",
+     "kind": "math",
+     "why": "x = −2 makes 2 + x zero, so the B and C terms vanish.",
+     "mark": ""
+    },
+    {
+     "w": "75 = 25A \\Rightarrow A = 3",
+     "kind": "math",
+     "why": "Divide both sides by 25.",
+     "mark": ""
+    },
+    {
+     "w": "x = 0:\\quad 5 = A(1)^2 + B(1)(2) + C(2)",
+     "kind": "math",
+     "why": "No value makes only B survive, so use an easy number.",
+     "mark": ""
+    },
+    {
+     "w": "5 = 3 + 2B - 10",
+     "kind": "math",
+     "why": "Put in A = 3 and C = −5.",
+     "mark": ""
+    },
+    {
+     "w": "2B = 12 \\Rightarrow B = 6",
+     "kind": "math",
+     "why": "Add 10, subtract 3, then halve.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{5-35x}{(2+x)(1-2x)^2} = \\frac{3}{2+x} + \\frac{6}{1-2x} - \\frac{5}{(1-2x)^2}",
+     "kind": "math",
+     "why": "Write the full answer, not just the three constants.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "3/(2 + x) + 6/(1 − 2x) − 5/(1 − 2x)²",
+   "check": "Try x = 1: the left side is −30/3 = −10. The right side is 1 − 6 − 5 = −10.",
+   "trap": "Using only A/(2 + x) + B/(1 − 2x)². It cannot work, and most of the marks go.",
+   "alt": "Find B by comparing x² terms: 0 = 4A − 2B, so B = 2A = 6.",
+   "verified": "sympy apart() gives the same three fractions"
+  },
+  "6(b)": {
+   "start": "\"Hence\" means use the partial fractions. Each one is a bracket to a negative power, so the booklet series works. It needs brackets that start with 1.",
+   "lines": [
+    {
+     "w": "3(2+x)^{-1} + 6(1-2x)^{-1} - 5(1-2x)^{-2}",
+     "kind": "math",
+     "why": "A bracket on the bottom has a negative power when moved to the top.",
+     "mark": "B1FT"
+    },
+    {
+     "w": "(2+x)^{-1} = \\left[2\\left(1+\\tfrac12x\\right)\\right]^{-1} = \\tfrac12\\left(1+\\tfrac12x\\right)^{-1}",
+     "kind": "math",
+     "why": "The series needs 1 + something, so take out 2. The power −1 also acts on the 2, giving ½.",
+     "mark": "B1"
+    },
+    {
+     "w": "(1+X)^n = 1 + nX + \\dots",
+     "kind": "math",
+     "why": "Given in the booklet. We only need terms up to x.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(1+\\tfrac12x\\right)^{-1} = 1 + (-1)\\left(\\tfrac12x\\right) + \\dots = 1 - \\tfrac12x + \\dots",
+     "kind": "math",
+     "why": "Here n = −1 and X = ½x.",
+     "mark": "M1"
+    },
+    {
+     "w": "(1-2x)^{-1} = 1 + (-1)(-2x) + \\dots = 1 + 2x + \\dots",
+     "kind": "math",
+     "why": "Here n = −1 and X = −2x. Two negatives make a positive.",
+     "mark": ""
+    },
+    {
+     "w": "(1-2x)^{-2} = 1 + (-2)(-2x) + \\dots = 1 + 4x + \\dots",
+     "kind": "math",
+     "why": "Here n = −2 and X = −2x.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac32\\left(1-\\tfrac12x\\right) + 6(1+2x) - 5(1+4x)",
+     "kind": "math",
+     "why": "Put the series in. The first number is 3 × ½ = 3/2.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac32 - \\tfrac34x + 6 + 12x - 5 - 20x",
+     "kind": "math",
+     "why": "Multiply out each bracket. −5 × 4x = −20x.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Constants: } \\tfrac32 + 6 - 5 = \\tfrac52",
+     "kind": "math",
+     "why": "Collect the plain numbers.",
+     "mark": ""
+    },
+    {
+     "w": "x\\text{ terms: } -\\tfrac34 + 12 - 20 = -\\tfrac{35}{4}",
+     "kind": "math",
+     "why": "12 − 20 = −8 = −32/4, and −32/4 − 3/4 = −35/4.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{5-35x}{(2+x)(1-2x)^2} = \\tfrac52 - \\tfrac{35}{4}x + \\dots",
+     "kind": "math",
+     "why": "State the expansion up to the x term.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "5/2 − (35/4)x + …",
+   "check": "Put x = 0 in the original: 5/(2 × 1) = 5/2. This matches the constant term.",
+   "trap": "Writing (2 + x)⁻¹ = 2(1 + ½x)⁻¹. The 2 must become ½.",
+   "alt": "",
+   "verified": "sympy series gives 5/2 − 35x/4 − …"
+  },
+  "6(c)": {
+   "start": "At A the line and curve have the same y-value. A is very close to x = 0, so replace the curve by the simple straight-line expansion from (b).",
+   "lines": [
+    {
+     "w": "\\tfrac52 - \\tfrac{35}{4}x = \\tfrac{11}{5} - \\tfrac13x",
+     "kind": "math",
+     "why": "Curve (approximately) = line.",
+     "mark": "M1"
+    },
+    {
+     "w": "\\tfrac52 - \\tfrac{11}{5} = \\tfrac{35}{4}x - \\tfrac13x",
+     "kind": "math",
+     "why": "Move the x terms to the right and the numbers to the left.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac{25}{10} - \\tfrac{22}{10} = \\tfrac{105}{12}x - \\tfrac{4}{12}x",
+     "kind": "math",
+     "why": "Use common denominators: 10 on the left and 12 on the right.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac{3}{10} = \\tfrac{101}{12}x",
+     "kind": "math",
+     "why": "Subtract the tops.",
+     "mark": ""
+    },
+    {
+     "w": "x = \\tfrac{3}{10}\\times\\tfrac{12}{101} = \\tfrac{36}{1010}",
+     "kind": "math",
+     "why": "Divide by 101/12, which means multiply by 12/101.",
+     "mark": ""
+    },
+    {
+     "w": "x = 0.0356\\ldots = 0.036 \\text{ (3 d.p.)}",
+     "kind": "math",
+     "why": "Round to 3 decimal places as asked.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "x ≈ 0.036",
+   "check": "The exact crossing is at 0.0311, so an estimate of 0.036 is reasonable. On the diagram A is just right of the y-axis.",
+   "trap": "Solving the original equation on a calculator, which gives 0.031 and no marks.",
+   "alt": "Multiply every term by 60 first: 150 − 525x = 132 − 20x, so 18 = 505x.",
+   "verified": "sympy: x = 18/505 = 0.035644; true intersection 0.031109"
+  },
+  "6(d)": {
+   "start": "An infinite binomial series only works for small x. Find how small, then compare with where B is on the diagram.",
+   "lines": [
+    {
+     "w": "(1-2x)^{-1},\\ (1-2x)^{-2}:\\quad |2x| < 1 \\Rightarrow |x| < \\tfrac12",
+     "kind": "math",
+     "why": "The booklet says (1 + X)ⁿ needs |X| < 1. Here X = −2x.",
+     "mark": ""
+    },
+    {
+     "w": "\\left(1+\\tfrac12x\\right)^{-1}:\\quad \\left|\\tfrac12x\\right| < 1 \\Rightarrow |x| < 2",
+     "kind": "math",
+     "why": "This one allows more values. All parts must work together, so the tighter condition wins.",
+     "mark": ""
+    },
+    {
+     "w": "The expansion is only valid for $|x|<\\frac12$. From the diagram, the $x$-coordinate of $B$ is about 7, which is greater than $\\frac12$, so more terms would not help.",
+     "kind": "text",
+     "why": "Both facts are needed: the valid interval, and that B is outside it.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The expansion is only valid for |x| < 1/2, but the x-coordinate of B is about 7, so it is outside that interval.",
+   "check": "Try x = 7 in the expansion: the terms get bigger and bigger instead of settling down.",
+   "trap": "Writing |x| < 2. That is only the condition for one of the three brackets.",
+   "alt": "",
+   "verified": "sympy: the true x-coordinate of B is 7.065, outside |x| < 0.5"
+  },
+  "7": {
+   "start": "You are given dy/dx and want the circle, so solve the differential equation. Completing the square will show the radius in terms of k, and \"at least 13\" then gives an inequality.",
+   "lines": [
+    {
+     "w": "\\frac{dy}{dx} = \\frac{k-x}{y+4}",
+     "kind": "math",
+     "why": "Copy the differential equation. The y terms can be put on one side and the x terms on the other.",
+     "mark": ""
+    },
+    {
+     "w": "\\int (y+4)\\,dy = \\int (k-x)\\,dx",
+     "kind": "math",
+     "why": "Multiply both sides by (y + 4) and by dx, then integrate. This is separating the variables.",
+     "mark": "M1*"
+    },
+    {
+     "w": "\\tfrac12y^2 + 4y = kx - \\tfrac12x^2 + c",
+     "kind": "math",
+     "why": "Integrate each side. k is a constant, so it becomes kx. One constant c is enough.",
+     "mark": "A1"
+    },
+    {
+     "w": "(2,1):\\quad \\tfrac12 + 4 = 2k - 2 + c",
+     "kind": "math",
+     "why": "The circle passes through (2, 1), so x = 2 and y = 1 must fit. ½ × 2² = 2.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "c = \\tfrac{13}{2} - 2k",
+     "kind": "math",
+     "why": "4.5 + 2 = 6.5. Subtract 2k from both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\tfrac12y^2 + 4y = kx - \\tfrac12x^2 + \\tfrac{13}{2} - 2k",
+     "kind": "math",
+     "why": "Put c back in.",
+     "mark": ""
+    },
+    {
+     "w": "y^2 + 8y = 2kx - x^2 + 13 - 4k",
+     "kind": "math",
+     "why": "Multiply every term by 2 to clear the fractions.",
+     "mark": ""
+    },
+    {
+     "w": "x^2 - 2kx + y^2 + 8y = 13 - 4k",
+     "kind": "math",
+     "why": "Move the x terms to the left, to look like a circle equation.",
+     "mark": ""
+    },
+    {
+     "w": "(x-k)^2 - k^2 + (y+4)^2 - 16 = 13 - 4k",
+     "kind": "math",
+     "why": "Complete the square twice. Halve −2k and 8, then subtract the squares k² and 4².",
+     "mark": ""
+    },
+    {
+     "w": "(x-k)^2 + (y+4)^2 = k^2 - 4k + 29",
+     "kind": "math",
+     "why": "Add k² and 16 to both sides: 13 + 16 = 29.",
+     "mark": "A1"
+    },
+    {
+     "w": "So the radius satisfies $r^2 = k^2-4k+29$.",
+     "kind": "text",
+     "why": "In (x − a)² + (y − b)² = r², the right-hand side is the radius squared.",
+     "mark": ""
+    },
+    {
+     "w": "r \\ge 13 \\Rightarrow k^2 - 4k + 29 \\ge 169",
+     "kind": "math",
+     "why": "\"At least\" means ≥. Both sides are positive, so square: 13² = 169.",
+     "mark": "M1"
+    },
+    {
+     "w": "k^2 - 4k - 140 \\ge 0",
+     "kind": "math",
+     "why": "Subtract 169 from both sides.",
+     "mark": "A1"
+    },
+    {
+     "w": "(k-14)(k+10) \\ge 0",
+     "kind": "math",
+     "why": "Find two numbers that multiply to −140 and add to −4: they are −14 and 10.",
+     "mark": ""
+    },
+    {
+     "w": "Critical values: $k=14$ and $k=-10$. The graph is a U shape, so it is on or above zero outside these values.",
+     "kind": "text",
+     "why": "A quick sketch shows which side of each value to take.",
+     "mark": ""
+    },
+    {
+     "w": "k \\le -10 \\quad\\text{or}\\quad k \\ge 14",
+     "kind": "math",
+     "why": "These are the two outer regions. The ends are included because of ≥.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\{k : k \\le -10\\} \\cup \\{k : k \\ge 14\\}",
+     "kind": "math",
+     "why": "Set notation is asked for. ∪ means one set or the other.",
+     "mark": "A1FT"
+    }
+   ],
+   "answer": "{k : k ≤ −10} ∪ {k : k ≥ 14}",
+   "check": "At k = 14, the centre is (14, −4). Its distance from (2, 1) is √(12² + 5²) = 13, exactly the smallest radius allowed.",
+   "trap": "Writing −10 ≤ k ≤ 14. That region makes the radius less than 13.",
+   "alt": "The centre is (k, −4), so r² is the squared distance to (2, 1): (k − 2)² + 25 ≥ 169, so (k − 2)² ≥ 144. You still need to show the integration first.",
+   "verified": "sympy: (2 − k)² + 25 = 169 gives k = −10 and 14; implicit differentiation of the circle gives back the differential equation"
+  },
+  "8(a)": {
+   "start": "Look only at the trailer. Two horizontal forces act on it: the towbar pulls it forwards and the resistance pulls it back.",
+   "lines": [
+    {
+     "w": "Let the resistance on the trailer be $R_T$ N. Forwards is positive.",
+     "kind": "text",
+     "why": "Name the unknown and choose a direction before writing an equation.",
+     "mark": ""
+    },
+    {
+     "w": "650 - R_T = 500 \\times 0.6",
+     "kind": "math",
+     "why": "Resultant force = mass × acceleration, using only the trailer's mass.",
+     "mark": "M1"
+    },
+    {
+     "w": "650 - R_T = 300",
+     "kind": "math",
+     "why": "Work out the right-hand side.",
+     "mark": ""
+    },
+    {
+     "w": "R_T = 650 - 300 = 350\\ \\text{N}",
+     "kind": "math",
+     "why": "Add R_T to both sides and subtract 300.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "350 N",
+   "check": "Resultant = 650 − 350 = 300 N, and 300 ÷ 500 = 0.6. Correct.",
+   "trap": "Using 1700 kg. The towbar force acts on the trailer only.",
+   "alt": "",
+   "verified": "Python: 650 − 500 × 0.6 = 350"
+  },
+  "8(b)": {
+   "start": "Now look only at the car. The engine drives it forwards, and two forces hold it back: its own resistance and the towbar.",
+   "lines": [
+    {
+     "w": "Let the resistance on the car be $R_C$ N. The towbar pulls the car backwards with 650 N.",
+     "kind": "text",
+     "why": "Newton's third law: the towbar pulls the trailer forwards and the car backwards with equal force.",
+     "mark": ""
+    },
+    {
+     "w": "2200 - 650 - R_C = 1200 \\times 0.6",
+     "kind": "math",
+     "why": "Resultant force = mass × acceleration, with the car's mass and the same acceleration.",
+     "mark": "M1"
+    },
+    {
+     "w": "1550 - R_C = 720",
+     "kind": "math",
+     "why": "Simplify each side.",
+     "mark": ""
+    },
+    {
+     "w": "R_C = 1550 - 720 = 830\\ \\text{N}",
+     "kind": "math",
+     "why": "Add R_C to both sides and subtract 720.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "830 N",
+   "check": "Whole system: 2200 − 350 − 830 = 1020 and 1700 × 0.6 = 1020. They agree.",
+   "trap": "Forgetting that the towbar pulls back on the car.",
+   "alt": "Treat car and trailer as one: 2200 − 350 − R = 1700 × 0.6. The towbar force is internal, so it is left out.",
+   "verified": "Python: car and system equations both give 830"
+  },
+  "9(a)": {
+   "start": "You have position and want velocity. Velocity is the rate of change of position, so differentiate each component with respect to t.",
+   "lines": [
+    {
+     "w": "\\mathbf{v} = \\frac{d\\mathbf{r}}{dt}",
+     "kind": "math",
+     "why": "Velocity is the derivative of the position vector.",
+     "mark": ""
+    },
+    {
+     "w": "\\mathbf{v} = 8t\\,\\mathbf{i} + (6t^2 - 12t - 18)\\,\\mathbf{j}",
+     "kind": "math",
+     "why": "i: 4t² gives 8t and −3 disappears. j: 2t³ gives 6t², −6t² gives −12t and −18t gives −18.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "v = 8t i + (6t² − 12t − 18) j",
+   "check": "Every power should drop by one: t² to t in i, t³ to t² in j.",
+   "trap": "Leaving out i and j. The answer must be a vector.",
+   "alt": "",
+   "verified": "sympy derivative matches"
+  },
+  "9(b)": {
+   "start": "The particle moves in the direction of its velocity. To be parallel to i, the velocity must have no j part. Put t = 3 into both components.",
+   "lines": [
+    {
+     "w": "t=3:\\quad \\mathbf{v} = (8\\times3)\\,\\mathbf{i} + (6\\times3^2 - 12\\times3 - 18)\\,\\mathbf{j}",
+     "kind": "math",
+     "why": "Show the numbers going in. The scheme needs to see this.",
+     "mark": "M1"
+    },
+    {
+     "w": "= 24\\mathbf{i} + (54 - 36 - 18)\\,\\mathbf{j}",
+     "kind": "math",
+     "why": "6 × 9 = 54 and 12 × 3 = 36.",
+     "mark": ""
+    },
+    {
+     "w": "= 24\\mathbf{i} + 0\\,\\mathbf{j} = 24\\mathbf{i}",
+     "kind": "math",
+     "why": "54 − 36 − 18 = 0.",
+     "mark": ""
+    },
+    {
+     "w": "The velocity has no $\\mathbf{j}$ component and is not zero, so $P$ is moving parallel to the $\\mathbf{i}$-direction.",
+     "kind": "text",
+     "why": "Finish a \"show that\" with a sentence that answers it.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "given: at t = 3, v = 24i, so P is moving parallel to i",
+   "check": "The i component is 24, not 0, so the particle really is moving.",
+   "trap": "Writing 24i without showing the substitution into the j component. That scores only 1.",
+   "alt": "Solve 6t² − 12t − 18 = 0: 6(t − 3)(t + 1) = 0, so t = 3, and then v = 24i. Show the factorising.",
+   "verified": "sympy: v(3) = (24, 0)"
+  },
+  "9(c)": {
+   "start": "Force comes from F = ma, so you need the acceleration. Differentiate the velocity, put in t = 3, multiply by the mass, then find the size.",
+   "lines": [
+    {
+     "w": "\\mathbf{a} = \\frac{d\\mathbf{v}}{dt} = 8\\,\\mathbf{i} + (12t - 12)\\,\\mathbf{j}",
+     "kind": "math",
+     "why": "Differentiate each part of v. 8t gives 8, 6t² gives 12t, −12t gives −12 and −18 disappears.",
+     "mark": "B1"
+    },
+    {
+     "w": "t=3:\\quad \\mathbf{a} = 8\\mathbf{i} + (36-12)\\mathbf{j} = 8\\mathbf{i} + 24\\mathbf{j}",
+     "kind": "math",
+     "why": "Put t = 3 into the j component. The i component is always 8.",
+     "mark": ""
+    },
+    {
+     "w": "\\mathbf{F} = m\\mathbf{a} = 0.2(8\\mathbf{i} + 24\\mathbf{j}) = 1.6\\mathbf{i} + 4.8\\mathbf{j}",
+     "kind": "math",
+     "why": "Newton's second law. Multiply both components by the mass.",
+     "mark": "M1*"
+    },
+    {
+     "w": "|\\mathbf{F}| = \\sqrt{1.6^2 + 4.8^2}",
+     "kind": "math",
+     "why": "\"Magnitude\" means size. The components are at right angles, so use Pythagoras.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "= \\sqrt{25.6} = 5.06\\ \\text{N (3 s.f.)}",
+     "kind": "math",
+     "why": "2.56 + 23.04 = 25.6. Take the root and round.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "5.06 N (3 s.f.)",
+   "check": "|a| = √(64 + 576) = √640 = 25.3, and 0.2 × 25.3 = 5.06.",
+   "trap": "Forgetting to multiply by the mass 0.2.",
+   "alt": "Find |a| first, then multiply by 0.2.",
+   "verified": "sympy: |F| = 8√10/5 = 5.05964"
+  },
+  "10(a)": {
+   "start": "Acceleration is the gradient of a velocity–time graph. The first section is a straight line from (0, 2) to (4, 8).",
+   "lines": [
+    {
+     "w": "a = \\frac{8-2}{4-0} = \\frac64 = 1.5\\ \\text{m s}^{-2}",
+     "kind": "math",
+     "why": "Change in velocity ÷ change in time. The line starts at 2, not 0.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "1.5 m/s²",
+   "check": "Start at 2 and add 1.5 each second for 4 seconds: 2 + 6 = 8.",
+   "trap": "Using 8 ÷ 4 = 2. The velocity starts at 2, so it only rises by 6.",
+   "alt": "v = u + at: 8 = 2 + 4a.",
+   "verified": "Python: 6/4 = 1.5"
+  },
+  "10(b)": {
+   "start": "Distance is the area under the graph. The first two sections are straight, so use shapes. The last is curved, so integrate. First you need T, which is when v = 0.",
+   "lines": [
+    {
+     "w": "0.5t^2 - 18t + 162 = 0",
+     "kind": "math",
+     "why": "P comes to rest at t = T, so the velocity there is 0.",
+     "mark": "M1*"
+    },
+    {
+     "w": "t^2 - 36t + 324 = 0",
+     "kind": "math",
+     "why": "Multiply every term by 2 to clear the 0.5.",
+     "mark": ""
+    },
+    {
+     "w": "(t-18)^2 = 0",
+     "kind": "math",
+     "why": "18 × 18 = 324 and 18 + 18 = 36, so it is a perfect square.",
+     "mark": ""
+    },
+    {
+     "w": "T = 18",
+     "kind": "math",
+     "why": "The only solution.",
+     "mark": "A1"
+    },
+    {
+     "w": "0 \\le t \\le 4:\\quad \\tfrac12(2+8)\\times4 = 20",
+     "kind": "math",
+     "why": "Area of a trapezium with parallel sides 2 and 8, and width 4.",
+     "mark": ""
+    },
+    {
+     "w": "4 \\le t \\le 14:\\quad 8\\times10 = 80",
+     "kind": "math",
+     "why": "Area of a rectangle: height 8 and width 14 − 4 = 10.",
+     "mark": ""
+    },
+    {
+     "w": "20 + 80 = 100",
+     "kind": "math",
+     "why": "Distance travelled in the first 14 seconds.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\int (0.5t^2 - 18t + 162)\\,dt = \\tfrac16t^3 - 9t^2 + 162t",
+     "kind": "math",
+     "why": "Add 1 to each power and divide by it: 0.5 ÷ 3 = 1/6 and 18 ÷ 2 = 9.",
+     "mark": "M1*"
+    },
+    {
+     "w": "\\left(\\tfrac16(18)^3 - 9(18)^2 + 162(18)\\right) - \\left(\\tfrac16(14)^3 - 9(14)^2 + 162(14)\\right)",
+     "kind": "math",
+     "why": "Top limit minus bottom limit. Write all six terms and keep both brackets.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "= (972 - 2916 + 2916) - \\left(\\tfrac{1372}{3} - 1764 + 2268\\right)",
+     "kind": "math",
+     "why": "Work out each term. 14³/6 = 2744/6 = 1372/3.",
+     "mark": ""
+    },
+    {
+     "w": "= 972 - \\tfrac{2884}{3}",
+     "kind": "math",
+     "why": "−1764 + 2268 = 504 = 1512/3, and 1372/3 + 1512/3 = 2884/3.",
+     "mark": ""
+    },
+    {
+     "w": "= \\tfrac{2916}{3} - \\tfrac{2884}{3} = \\tfrac{32}{3}",
+     "kind": "math",
+     "why": "Write 972 as 2916/3, then subtract.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Total distance} = 100 + \\tfrac{32}{3} = \\tfrac{332}{3} = 111\\ \\text{m (3 s.f.)}",
+     "kind": "math",
+     "why": "Add all three sections. The velocity is never negative, so there is no backwards motion to allow for.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "332/3 m = 111 m (3 s.f.)",
+   "check": "A triangle in the last section would have area ½ × 4 × 8 = 16. The curve dips below that line, so 10.7 is sensible.",
+   "trap": "Letting the calculator do the integral. In a detailed reasoning question the integration and the limits must be written.",
+   "alt": "Write v = ½(t − 18)². Its integral is (t − 18)³/6. From 14 to 18 this gives 0 − (−64/6) = 32/3.",
+   "verified": "sympy: integral = 32/3 and total = 332/3 = 110.67"
+  },
+  "11(a)": {
+   "start": "Two particles joined by a string need one F = ma equation each. Since m > 2, P has mass more than 4, so P is heavier: it goes down and Q goes up.",
+   "lines": [
+    {
+     "w": "Let the tension be $T$ and the acceleration $a$. For $P$ take down as positive, for $Q$ take up as positive.",
+     "kind": "text",
+     "why": "Choosing the direction each one moves keeps a positive in both equations.",
+     "mark": ""
+    },
+    {
+     "w": "P:\\quad 2mg - T = 2ma \\quad (1)",
+     "kind": "math",
+     "why": "The weight 2mg pulls P down and the string pulls it up. Its mass is 2m.",
+     "mark": "M1*"
+    },
+    {
+     "w": "Q:\\quad T - 4g = 4a \\quad (2)",
+     "kind": "math",
+     "why": "The string pulls Q up and its weight 4g pulls it down. T and a are the same for both.",
+     "mark": "A1"
+    },
+    {
+     "w": "2mg - 4g = 2ma + 4a",
+     "kind": "math",
+     "why": "Add (1) and (2). −T and +T cancel.",
+     "mark": ""
+    },
+    {
+     "w": "2g(m-2) = 2a(m+2)",
+     "kind": "math",
+     "why": "Take out the common factor on each side.",
+     "mark": ""
+    },
+    {
+     "w": "g(m-2) = a(m+2)",
+     "kind": "math",
+     "why": "Divide both sides by 2.",
+     "mark": ""
+    },
+    {
+     "w": "a = \\frac{(m-2)g}{m+2}",
+     "kind": "math",
+     "why": "Divide by (m + 2). It is positive because m > 2.",
+     "mark": "A1"
+    },
+    {
+     "w": "T = 4g + 4a = 4g + \\frac{4(m-2)g}{m+2}",
+     "kind": "math",
+     "why": "Rearrange (2) and put in the expression for a.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "= \\frac{4g(m+2)}{m+2} + \\frac{4g(m-2)}{m+2}",
+     "kind": "math",
+     "why": "Write 4g over the same denominator so the fractions can be added.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{4gm + 8g + 4gm - 8g}{m+2}",
+     "kind": "math",
+     "why": "Multiply out the tops.",
+     "mark": ""
+    },
+    {
+     "w": "= \\frac{8mg}{m+2}",
+     "kind": "math",
+     "why": "+8g and −8g cancel, leaving 8mg. This is the form asked for.",
+     "mark": "A1"
+    },
+    {
+     "w": "So $k=8$, which is an integer.",
+     "kind": "text",
+     "why": "The question asks you to find k.",
+     "mark": ""
+    }
+   ],
+   "answer": "a = (m − 2)g/(m + 2); T = 8mg/(m + 2), so k = 8",
+   "check": "If m = 2 the masses are equal: a = 0 and T = 16g/4 = 4g, which just balances Q. Sensible.",
+   "trap": "Writing P’s mass as m. It is 2m, in both the weight and the \"ma\" term.",
+   "alt": "Use the whole system: 2mg − 4g = (2m + 4)a gives a in one step.",
+   "verified": "sympy solve gives a = g(m − 2)/(m + 2) and T = 8gm/(m + 2)"
+  },
+  "11(b)": {
+   "start": "Q moves in two stages. First the string pulls it up while P falls 0.75 m. Then P lands, the string goes slack, and Q slows down under gravity alone until it stops at 1.77 m.",
+   "lines": [
+    {
+     "w": "Stage 1: $P$ falls 0.75 m, so $Q$ rises 0.75 m. $Q$ is then $0.75+0.75=1.5$ m above the ground.",
+     "kind": "text",
+     "why": "The string does not stretch, so both move the same distance. Q started at 0.75 m.",
+     "mark": ""
+    },
+    {
+     "w": "v^2 = 0^2 + 2\\times\\frac{(m-2)g}{m+2}\\times0.75",
+     "kind": "math",
+     "why": "v² = u² + 2as from rest, with a from part (a). v is the speed when P lands.",
+     "mark": "M1*"
+    },
+    {
+     "w": "v^2 = \\frac{1.5g(m-2)}{m+2}",
+     "kind": "math",
+     "why": "2 × 0.75 = 1.5.",
+     "mark": ""
+    },
+    {
+     "w": "Stage 2: the string is slack, so $Q$ has acceleration $g$ downwards. It rises a further $1.77-1.5=0.27$ m and stops.",
+     "kind": "text",
+     "why": "With no tension, the only force on Q is its weight.",
+     "mark": ""
+    },
+    {
+     "w": "0 = \\frac{1.5g(m-2)}{m+2} - 2g(0.27)",
+     "kind": "math",
+     "why": "v² = u² + 2as again. The final speed is 0 and a = −g, because up is positive.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "\\frac{1.5g(m-2)}{m+2} = 0.54g",
+     "kind": "math",
+     "why": "Add 0.54g to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "\\frac{m-2}{m+2} = 0.36",
+     "kind": "math",
+     "why": "Divide both sides by 1.5g. The g cancels, and 0.54 ÷ 1.5 = 0.36.",
+     "mark": ""
+    },
+    {
+     "w": "m - 2 = 0.36(m+2)",
+     "kind": "math",
+     "why": "Multiply both sides by (m + 2) to clear the fraction.",
+     "mark": ""
+    },
+    {
+     "w": "m - 2 = 0.36m + 0.72",
+     "kind": "math",
+     "why": "Multiply out the bracket.",
+     "mark": ""
+    },
+    {
+     "w": "0.64m = 2.72",
+     "kind": "math",
+     "why": "Subtract 0.36m from both sides and add 2.",
+     "mark": ""
+    },
+    {
+     "w": "m = \\frac{2.72}{0.64} = 4.25",
+     "kind": "math",
+     "why": "Divide by 0.64. This is the given value.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "given: m = 4.25",
+   "check": "With m = 4.25, a = 2.25g/6.25 = 0.36g = 3.528. Then v² = 1.5 × 3.528 = 5.292, and 5.292 ÷ 19.6 = 0.27.",
+   "trap": "Using the wrong distance in stage 2. Q starts that stage at 1.5 m, not at 0.75 m or at the ground.",
+   "alt": "Work backwards. 0 = u² − 2g(0.27) gives u² = 5.292. Then 5.292 = 2a(0.75) gives a = 3.528. Set that equal to (m − 2)g/(m + 2).",
+   "verified": "sympy: solving g(m − 2)/(m + 2) = 3.528 gives m = 4.25"
+  },
+  "11(c)": {
+   "start": "Look only at the pulley. It is not moving, so the pull up from the chain equals everything pulling down: its own weight and the string on both sides.",
+   "lines": [
+    {
+     "w": "T = \\frac{8mg}{m+2} = \\frac{8(4.25)(9.8)}{4.25+2}",
+     "kind": "math",
+     "why": "The string tension while the particles are moving, from part (a) with m = 4.25.",
+     "mark": ""
+    },
+    {
+     "w": "T = \\frac{333.2}{6.25} = 53.312\\ \\text{N}",
+     "kind": "math",
+     "why": "Work out the top and bottom, then divide.",
+     "mark": ""
+    },
+    {
+     "w": "Let the tension in the chain be $C$. The string pulls down on the pulley with force $T$ on each side.",
+     "kind": "text",
+     "why": "Use a new letter, because the chain and the string have different tensions.",
+     "mark": ""
+    },
+    {
+     "w": "C = 0.5g + 2T",
+     "kind": "math",
+     "why": "The pulley is at rest: up = down.",
+     "mark": "M1"
+    },
+    {
+     "w": "C = 0.5(9.8) + 2(53.312) = 4.9 + 106.624",
+     "kind": "math",
+     "why": "Put in the numbers.",
+     "mark": ""
+    },
+    {
+     "w": "C = 111.524 = 112\\ \\text{N (3 s.f.)}",
+     "kind": "math",
+     "why": "Add and round.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "112 N (3 s.f.)",
+   "check": "The weights total 0.5g + 8.5g + 4g = 13g = 127 N. The answer is a little less, because the heavier particle is accelerating downwards.",
+   "trap": "Adding the weights of P and Q. They are accelerating, so the string tension is not equal to either weight.",
+   "alt": "",
+   "verified": "Python: 0.5g + 2 × 53.312 = 111.524"
+  },
+  "11(d)": {
+   "start": "Use the same balance as in (c), C = 0.5g + 2T. Ask what happens to T when P hits the ground.",
+   "lines": [
+    {
+     "w": "When $P$ strikes the ground the string goes slack, so its tension is zero. The chain then only holds up the weight of the pulley, $0.5g = 0.5\\times9.8 = 4.9$ N.",
+     "kind": "text",
+     "why": "Give both facts: the string tension is zero, and 4.9 is the pulley's weight.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The string goes slack so T = 0, and the chain supports only the pulley: 0.5g = 4.9 N.",
+   "check": "In C = 0.5g + 2T, putting T = 0 gives 4.9.",
+   "trap": "Saying only \"the string is slack\". You must also link 4.9 N to the weight 0.5g.",
+   "alt": "",
+   "verified": "Python: 0.5 × 9.8 = 4.9"
+  },
+  "12(a)": {
+   "start": "You are told to take moments about A. That removes the contact forces at A. Only the weight, at the midpoint, and H, at the top, have moments. First find the angles.",
+   "lines": [
+    {
+     "w": "The slope is $30^\\circ$ to the horizontal and the rod is at right angles to it, so the rod is $30^\\circ$ to the vertical.",
+     "kind": "text",
+     "why": "Turning both the slope and the horizontal through 90° keeps the angle between them the same.",
+     "mark": ""
+    },
+    {
+     "w": "The weight $1.2g$ acts at the midpoint, $0.8$ m from $A$.",
+     "kind": "text",
+     "why": "The rod is uniform, so its weight acts halfway along 1.6 m.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Weight: horizontal distance from } A = 0.8\\sin30^\\circ",
+     "kind": "math",
+     "why": "The weight is vertical, so its distance from A is measured horizontally. That side is opposite the 30° angle.",
+     "mark": ""
+    },
+    {
+     "w": "H\\text{: vertical distance from } A = 1.6\\cos30^\\circ",
+     "kind": "math",
+     "why": "H is horizontal, so its distance is the height of B above A. That side is next to the 30° angle.",
+     "mark": ""
+    },
+    {
+     "w": "H \\times 1.6\\cos30^\\circ = 1.2g \\times 0.8\\sin30^\\circ",
+     "kind": "math",
+     "why": "H turns the rod clockwise, the weight turns it anticlockwise. In equilibrium they balance.",
+     "mark": "M1"
+    },
+    {
+     "w": "1.38564\\,H = 4.704",
+     "kind": "math",
+     "why": "Work out both sides with g = 9.8 and the calculator in degrees.",
+     "mark": ""
+    },
+    {
+     "w": "H = \\frac{4.704}{1.38564} = 3.3948\\ldots",
+     "kind": "math",
+     "why": "Divide. Show extra figures before rounding, because the answer is given.",
+     "mark": ""
+    },
+    {
+     "w": "H = 3.39 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "This matches the given value.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "given: H = 3.39 (3 s.f.), from 3.3948…",
+   "check": "H = ½ × 1.2g × tan 30° = 5.88 × 0.57735 = 3.3948.",
+   "trap": "Swapping sin and cos. Draw the rod and mark its 30° angle to the vertical.",
+   "alt": "Split each force into parts along and at right angles to the rod. The parts at right angles are H cos 30° and 1.2g sin 30°.",
+   "verified": "Python: H = 3.394820 = 49√3/25"
+  },
+  "12(b)": {
+   "start": "\"Limiting equilibrium\" means friction is at its maximum, so F = μR. Find F and R by balancing forces along the slope and at right angles to it.",
+   "lines": [
+    {
+     "w": "At $A$: normal reaction $R$ at right angles to the slope, friction $F$ along the slope. Take $F$ as acting up the slope.",
+     "kind": "text",
+     "why": "If this direction is wrong, F will come out negative.",
+     "mark": ""
+    },
+    {
+     "w": "$H$ is horizontal and points into the hill, so it has a part $H\\cos30^\\circ$ up the slope and a part $H\\sin30^\\circ$ into the slope.",
+     "kind": "text",
+     "why": "The slope makes 30° with the horizontal, so the part along the slope uses cos.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Along the slope: } F + H\\cos30^\\circ = 1.2g\\sin30^\\circ",
+     "kind": "math",
+     "why": "Up the slope: F and part of H. Down the slope: part of the weight.",
+     "mark": "M1*"
+    },
+    {
+     "w": "F = 5.88 - 3.39482\\cos30^\\circ = 5.88 - 2.94 = 2.94",
+     "kind": "math",
+     "why": "1.2 × 9.8 × ½ = 5.88. Use the unrounded H from (a). F is positive, so the direction was right.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\text{At right angles: } R = 1.2g\\cos30^\\circ + H\\sin30^\\circ",
+     "kind": "math",
+     "why": "R pushes out. The weight and H both have parts pushing into the slope.",
+     "mark": ""
+    },
+    {
+     "w": "R = 10.18446 + 1.69741 = 11.88187",
+     "kind": "math",
+     "why": "11.76 × cos 30° = 10.18446 and 3.39482 × ½ = 1.69741.",
+     "mark": "A1"
+    },
+    {
+     "w": "F = \\mu R:\\quad 2.94 = \\mu\\times11.88187",
+     "kind": "math",
+     "why": "Friction is limiting, so it equals μR.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "\\mu = \\frac{2.94}{11.88187} = 0.247 \\text{ (3 s.f.)}",
+     "kind": "math",
+     "why": "Divide by R. The exact value is √3/7. Using H = 3.39 gives 0.248, which is also accepted.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "μ = 0.247 (exactly √3/7). Using the rounded H = 3.39 gives 0.248, also accepted.",
+   "check": "Moments about B: 1.6F = 0.8 × 1.2g sin 30° gives F = 2.94 at once.",
+   "trap": "Missing H sin 30° in R. H pushes the rod into the slope, so it makes R bigger.",
+   "alt": "Resolve horizontally, H + F cos 30° = R sin 30°, and vertically, R cos 30° + F sin 30° = 1.2g. Solve for F and R.",
+   "verified": "Python: F = 2.94, R = 11.88186, μ = 0.247436 = √3/7"
+  },
+  "13(a)": {
+   "start": "Greatest height is about the vertical motion only. At the top the vertical velocity is 0. No time is given or wanted, so use v² = u² + 2as.",
+   "lines": [
+    {
+     "w": "u_y = 12\\sin15^\\circ = 3.10583",
+     "kind": "math",
+     "why": "The vertical part of the velocity is opposite the 15° angle, so use sine.",
+     "mark": ""
+    },
+    {
+     "w": "v^2 = u^2 + 2as:\\quad 0 = (12\\sin15^\\circ)^2 + 2(-9.8)h",
+     "kind": "math",
+     "why": "Upwards is positive, so gravity gives a = −9.8. At the top v = 0.",
+     "mark": "M1"
+    },
+    {
+     "w": "19.6h = 9.64617",
+     "kind": "math",
+     "why": "Square 3.10583 and add 19.6h to both sides.",
+     "mark": ""
+    },
+    {
+     "w": "h = 0.49215",
+     "kind": "math",
+     "why": "Divide by 19.6. This is the height gained above A.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{Maximum height} = 2 + 0.49215 = 2.49\\ \\text{m (3 s.f.)}",
+     "kind": "math",
+     "why": "A is 2 m above the ground, so add it on.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "2.49 m (3 s.f.)",
+   "check": "The ball reaches the top after 3.106 ÷ 9.8 = 0.317 s, and gains ½ × 3.106 × 0.317 = 0.492 m.",
+   "trap": "Giving 0.492 m. The question asks for the height above the ground.",
+   "alt": "Find the time to the top with v = u + at, then use s = ut + ½at².",
+   "verified": "Python: 2.4921516 m"
+  },
+  "13(b)": {
+   "start": "Direction of motion means the direction of the velocity. You need its horizontal and vertical parts at the wall. The horizontal distance gives the time, and the time gives the vertical velocity.",
+   "lines": [
+    {
+     "w": "5 = (12\\cos15^\\circ)\\,t",
+     "kind": "math",
+     "why": "Horizontally there is no force, so the speed stays at 12 cos 15° and distance = speed × time.",
+     "mark": "B1"
+    },
+    {
+     "w": "t = \\frac{5}{11.59111} = 0.431365",
+     "kind": "math",
+     "why": "Divide by 12 cos 15° = 11.59111. Keep extra figures.",
+     "mark": ""
+    },
+    {
+     "w": "v = u + at:\\quad v_y = 12\\sin15^\\circ - 9.8(0.431365)",
+     "kind": "math",
+     "why": "Vertical motion, upwards positive, for the same time.",
+     "mark": "M1*"
+    },
+    {
+     "w": "v_y = 3.10583 - 4.22738 = -1.12155",
+     "kind": "math",
+     "why": "The minus sign shows the ball is moving down by then.",
+     "mark": "A1"
+    },
+    {
+     "w": "At the wall the ball moves at 11.59111 horizontally and 1.12155 downwards.",
+     "kind": "text",
+     "why": "The horizontal velocity has not changed.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\theta = \\frac{1.12155}{11.59111}",
+     "kind": "math",
+     "why": "θ is the angle below the horizontal: the vertical part is opposite and the horizontal part is next to it.",
+     "mark": "M1dep*"
+    },
+    {
+     "w": "\\theta = \\tan^{-1}(0.096759) = 5.53^\\circ",
+     "kind": "math",
+     "why": "Inverse tan gives the angle.",
+     "mark": ""
+    },
+    {
+     "w": "The ball is moving at $5.53^\\circ$ below the horizontal.",
+     "kind": "text",
+     "why": "The last mark needs the direction in words, not just an angle.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "5.53° below the horizontal",
+   "check": "The ball reaches the top at 0.317 s and the wall at 0.431 s. It has just started to fall, so a small downward angle fits.",
+   "trap": "Stopping at 5.53°. You must say \"below the horizontal\".",
+   "alt": "",
+   "verified": "Python: v_y = −1.121549, angle = 5.5267°"
+  },
+  "13(c)": {
+   "start": "C and D are on the same vertical wall, so CD is a difference in heights. You already know the time to reach the wall, so find how high the ball is then.",
+   "lines": [
+    {
+     "w": "s = ut + \\tfrac12at^2 = 3.10583(0.431365) - 4.9(0.431365)^2",
+     "kind": "math",
+     "why": "Vertical displacement from A, using the time from part (b) and u = 12 sin 15°.",
+     "mark": "M1"
+    },
+    {
+     "w": "s = 1.339746 - 0.911772 = 0.427974",
+     "kind": "math",
+     "why": "Work out each term, then subtract. C is 0.428 m above the level of A.",
+     "mark": ""
+    },
+    {
+     "w": "\\text{height of } C = 2 + 0.42797 = 2.42797",
+     "kind": "math",
+     "why": "A is 2 m above the ground.",
+     "mark": ""
+    },
+    {
+     "w": "CD = 2.7 - 2.42797 = 0.272\\ \\text{m (3 s.f.)}",
+     "kind": "math",
+     "why": "D is 2.7 m above the ground.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "0.272 m (3 s.f.)",
+   "check": "C is a little below the greatest height of 2.49 m, which fits a ball that has just started to fall.",
+   "trap": "Finding 2.7 − 0.428. Both heights must be measured from the same level.",
+   "alt": "Use y = x tan θ − gx²/(2u²cos²θ) with x = 5 to get 0.428.",
+   "verified": "Python: CD = 0.2720256 m"
+  },
+  "13(d)": {
+   "start": "The angle and the time are both unknown. Write a horizontal and a vertical equation, remove t, and turn everything into tan θ. The ball must rise 2.7 − 2 = 0.7 m.",
+   "lines": [
+    {
+     "w": "\\text{Horizontally: } 5 = (12\\cos\\theta)\\,t \\Rightarrow t = \\frac{5}{12\\cos\\theta}",
+     "kind": "math",
+     "why": "Constant horizontal speed. Make t the subject, ready to substitute.",
+     "mark": "B1"
+    },
+    {
+     "w": "\\text{Vertically: } 0.7 = (12\\sin\\theta)\\,t - 4.9t^2",
+     "kind": "math",
+     "why": "s = ut + ½at² with s = 0.7 and a = −9.8.",
+     "mark": ""
+    },
+    {
+     "w": "0.7 = 12\\sin\\theta\\times\\frac{5}{12\\cos\\theta} - 4.9\\left(\\frac{5}{12\\cos\\theta}\\right)^2",
+     "kind": "math",
+     "why": "Replace t in both places. Now θ is the only unknown.",
+     "mark": "M1"
+    },
+    {
+     "w": "0.7 = 5\\tan\\theta - \\frac{4.9\\times25}{144\\cos^2\\theta}",
+     "kind": "math",
+     "why": "The 12s cancel in the first term and sin ÷ cos = tan. Square the top and bottom in the second.",
+     "mark": ""
+    },
+    {
+     "w": "0.7 = 5\\tan\\theta - \\frac{122.5}{144}\\left(1+\\tan^2\\theta\\right)",
+     "kind": "math",
+     "why": "Use 1/cos²θ = sec²θ = 1 + tan²θ, so that only tan θ is left.",
+     "mark": ""
+    },
+    {
+     "w": "0.7 = 5\\tan\\theta - \\frac{245}{288}\\left(1+\\tan^2\\theta\\right)",
+     "kind": "math",
+     "why": "Double the top and bottom to remove the decimal.",
+     "mark": ""
+    },
+    {
+     "w": "201.6 = 1440\\tan\\theta - 245 - 245\\tan^2\\theta",
+     "kind": "math",
+     "why": "Multiply every term by 288 and take −245 through the bracket.",
+     "mark": ""
+    },
+    {
+     "w": "245\\tan^2\\theta - 1440\\tan\\theta + 446.6 = 0",
+     "kind": "math",
+     "why": "Move everything to the left: 201.6 + 245 = 446.6. This is a quadratic in tan θ.",
+     "mark": "A1"
+    },
+    {
+     "w": "\\tan\\theta = \\frac{1440 \\pm\\sqrt{1440^2 - 4(245)(446.6)}}{2(245)}",
+     "kind": "math",
+     "why": "Quadratic formula with a = 245, b = −1440 and c = 446.6.",
+     "mark": ""
+    },
+    {
+     "w": "\\tan\\theta = 0.32850 \\quad\\text{or}\\quad 5.54905",
+     "kind": "math",
+     "why": "The square root is 1279.036. Use minus, then plus.",
+     "mark": ""
+    },
+    {
+     "w": "\\theta = 18.2^\\circ \\quad\\text{or}\\quad 79.8^\\circ",
+     "kind": "math",
+     "why": "Take inverse tan of each value.",
+     "mark": ""
+    },
+    {
+     "w": "$\\theta<45$, so reject $79.8$. The answer is $\\theta=18.2$ (3 s.f.).",
+     "kind": "text",
+     "why": "The question gives this condition so that you can choose between the two.",
+     "mark": "A1"
+    }
+   ],
+   "answer": "θ = 18.2 (3 s.f.)",
+   "check": "At 15° the ball hit 0.272 m too low, so a slightly bigger angle makes sense.",
+   "trap": "Not rejecting 79.8°, or getting the answer without showing the quadratic in tan θ.",
+   "alt": "Quote the path equation y = x tan θ − gx²/(2u²cos²θ) with x = 5, y = 0.7 and u = 12, then use 1/cos²θ = 1 + tan²θ.",
+   "verified": "Python: tan θ = 0.3284988 gives 18.1853°; the other root gives 79.7843°"
+  },
+  "13(e)": {
+   "start": "The calculation treated the ball and the target as single points. Think about what is different in real life.",
+   "lines": [
+    {
+     "w": "The ball and the target both have size and are not single points. So the ball can touch some part of $D$ when it arrives slightly higher or lower, and slightly different angles still hit.",
+     "kind": "text",
+     "why": "Mention size. Then link it to a range of heights, and so a range of angles.",
+     "mark": "B1"
+    }
+   ],
+   "answer": "The ball and target have real size, so the ball can hit D at slightly different heights and so from a range of angles.",
+   "check": "Your sentence should include a word like size, area or dimensions.",
+   "trap": "Saying only that the ball is \"a particle\". The scheme wants the idea of size.",
+   "alt": "",
+   "verified": "reasoning: matches the point in the scheme"
+  }
+ }
+}
